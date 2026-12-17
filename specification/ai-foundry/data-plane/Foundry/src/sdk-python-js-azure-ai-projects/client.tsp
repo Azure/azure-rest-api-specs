@@ -608,6 +608,7 @@ namespace JavaScriptToolCompatibility {
   "ring_timeout",
   "python"
 );
+@@clientName(KnowledgeBaseCorsConfig.max_age_in_seconds, "max_age", "python");
 
 // --------------------------------------------------------------------------------
 // Beta Voice Agent Conversations sub-client

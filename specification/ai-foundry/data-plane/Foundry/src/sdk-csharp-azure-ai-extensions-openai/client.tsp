@@ -954,6 +954,7 @@ namespace Azure.AI.Projects {
   @@usage(KnowledgeBaseToolParameters, Usage.input | Usage.output);
   @@access(KnowledgeBasePreviewTool, Access.public);
   @@access(KnowledgeBaseToolParameters, Access.public);
+  @@clientName(KnowledgeBaseToolParameters, "ProjectKnowledgeBaseReference");
   @@clientName(
     CaptureStructuredOutputsTool.outputs,
     "OutputDefinition",

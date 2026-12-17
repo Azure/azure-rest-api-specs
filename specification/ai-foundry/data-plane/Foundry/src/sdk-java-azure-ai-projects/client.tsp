@@ -105,6 +105,28 @@ namespace Azure.AI.Projects;
 @@clientName(Insights.get, "getInsight");
 @@clientName(Insights.generate, "generateInsight");
 
+// Knowledge bases
+@@clientName(KnowledgeBases.create, "createKnowledgeBase", "java");
+@@clientName(
+  KnowledgeBases.createOrUpdate,
+  "createOrUpdateKnowledgeBase",
+  "java"
+);
+@@clientName(KnowledgeBases.get, "getKnowledgeBase", "java");
+@@clientName(KnowledgeBases.list, "listKnowledgeBases", "java");
+@@clientName(KnowledgeBases.delete, "deleteKnowledgeBase", "java");
+
+// Knowledge sources
+@@clientName(KnowledgeSources.create, "createKnowledgeSource", "java");
+@@clientName(KnowledgeSources.update, "updateKnowledgeSource", "java");
+@@clientName(KnowledgeSources.get, "getKnowledgeSource", "java");
+@@clientName(KnowledgeSources.list, "listKnowledgeSources", "java");
+@@clientName(KnowledgeSources.getStatus, "getKnowledgeSourceStatus", "java");
+@@clientName(KnowledgeSources.delete, "deleteKnowledgeSource", "java");
+@@clientName(KnowledgeSources.uploadFile, "uploadKnowledgeSourceFile", "java");
+@@clientName(KnowledgeSources.listFiles, "listKnowledgeSourceFiles", "java");
+@@clientName(KnowledgeSources.deleteFile, "deleteKnowledgeSourceFile", "java");
+
 // Red Teams
 @@clientName(RedTeams.list, "listRedTeams");
 @@clientName(RedTeams.get, "getRedTeam");
@@ -363,6 +385,40 @@ model ListAgentInsightRunsOptions {
 );
 @@clientName(DatasetEvaluationRuleAction.evalId, "evaluationId", "java");
 @@clientName(TraceEvaluationRuleAction.evalId, "evaluationId", "java");
+@@clientName(KnowledgeBaseCorsConfig, "KnowledgeBaseCorsConfiguration", "java");
+@@clientName(KnowledgeBaseCorsConfig.max_age_in_seconds, "maxAge", "java");
+@@clientName(KnowledgeSourceSynchronizationState.start_time, "startAt", "java");
+@@clientName(
+  KnowledgeSourceCompletedSynchronizationState.start_time,
+  "startAt",
+  "java"
+);
+@@clientName(
+  KnowledgeSourceCompletedSynchronizationState.end_time,
+  "endAt",
+  "java"
+);
+@@clientName(KnowledgeSourceSynchronizationError.doc_id, "documentId", "java");
+@@clientName(
+  FileKnowledgeSource.embedding_model_name,
+  "embeddingDeploymentName",
+  "java"
+);
+@@clientName(
+  KnowledgeSourceUpdate.embedding_model_name,
+  "embeddingDeploymentName",
+  "java"
+);
+@@clientName(
+  KnowledgeSourceIngestionParameters.embedding_model,
+  "embeddingDeploymentName",
+  "java"
+);
+@@clientName(
+  KnowledgeSourceIngestionParameters.chat_completion_model,
+  "chatCompletionDeploymentName",
+  "java"
+);
 @@clientName(Index, "AIProjectIndex", "java");
 @@clientName(Azure.Core.Foundations.ResourceBody.resource, "schedule");
 @@clientName(BlobReference.blobUri, "blobUrl");
