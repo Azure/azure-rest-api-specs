@@ -81,6 +81,7 @@ interface Deployments {
   /**
    * You can provide the template and parameters directly in the request or link to JSON files.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Deploys resources at a given scope.")
   @tag("Deployments")
@@ -270,6 +271,7 @@ interface DeploymentsExtendedTenant {
   /**
    * You can provide the template and parameters directly in the request or link to JSON files.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Deploys resources at tenant scope.")
   @tag("Deployments")
@@ -479,6 +481,7 @@ interface DeploymentExtendedManagementGroup {
   /**
    * You can provide the template and parameters directly in the request or link to JSON files.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Deploys resources at management group scope.")
   @tag("Deployments")
@@ -682,6 +685,7 @@ interface DeploymentExtendedSubscriptionGroup {
   /**
    * You can provide the template and parameters directly in the request or link to JSON files.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Deploys resources at subscription scope.")
   @tag("Deployments")
@@ -887,6 +891,7 @@ interface DeploymentExtendedOperationGroup {
   /**
    * You can provide the template and parameters directly in the request or link to JSON files.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @summary("Deploys resources to a resource group.")

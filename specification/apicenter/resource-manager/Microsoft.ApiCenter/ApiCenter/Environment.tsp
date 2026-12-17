@@ -26,6 +26,7 @@ model Environment is ProxyResource<EnvironmentProperties> {
 interface Environments {
   @doc("Returns details of the environment.")
   get is ArmResourceRead<Environment>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
   @doc("Checks if specified environment exists.")
   @head
   head(
