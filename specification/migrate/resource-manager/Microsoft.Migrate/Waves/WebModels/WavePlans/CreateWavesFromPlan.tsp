@@ -23,7 +23,8 @@ model WaveSelectionItem {
 @added(ApiVersions.v2026_06_01_preview)
 model CreateWavesFromPlanRequest {
   @doc("The assessment ARM ID to capture migration preference, saving and scope.")
-  assessmentArmId: string;
+  @typeChangedFrom(ApiVersions.v2026_09_01_preview, string)
+  assessmentArmId: armResourceIdentifier;
 
   @doc("The migration path preference.")
   migrationPath: string;

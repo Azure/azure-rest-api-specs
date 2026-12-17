@@ -14,7 +14,7 @@ namespace Microsoft.Migrate;
 @added(ApiVersions.v2026_09_01_preview)
 model ValidateWavePlanRequest {
   @doc("The assessment ARM ID identifying the staged wave plan.")
-  assessmentArmId: string;
+  assessmentArmId: armResourceIdentifier;
 
   @doc("The migration path identifying the staged wave plan.")
   migrationPath: string;
@@ -28,7 +28,7 @@ model ValidateWavePlanRequest {
 model ValidateWavePlanResponse {
   @doc("The assessment ARM ID that was validated.")
   @visibility(Lifecycle.Read)
-  assessmentArmId?: string;
+  assessmentArmId?: armResourceIdentifier;
 
   @doc("The migration path that was validated.")
   @visibility(Lifecycle.Read)

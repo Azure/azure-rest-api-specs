@@ -30,7 +30,8 @@ model FetchSasUriRequest {
 
   @doc("The assessment ARM ID identifying the wave plan to amend.")
   @madeOptional(ApiVersions.v2026_09_01_preview)
-  assessmentArmId?: string;
+  @typeChangedFrom(ApiVersions.v2026_09_01_preview, string)
+  assessmentArmId?: armResourceIdentifier;
 
   @doc("The migration path identifying the wave plan to amend.")
   @madeOptional(ApiVersions.v2026_09_01_preview)

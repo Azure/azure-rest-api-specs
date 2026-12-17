@@ -1,8 +1,10 @@
 import "@typespec/versioning";
+import "@azure-tools/typespec-azure-core";
 import "../Enums/Enums.tsp";
 import "./WavePlanCommon.tsp";
 
 using TypeSpec.Versioning;
+using Azure.Core;
 
 namespace Microsoft.Migrate;
 
@@ -11,7 +13,8 @@ namespace Microsoft.Migrate;
 @added(ApiVersions.v2025_12_01_preview)
 model GenerateWavePlanRequest {
   @doc("ARM Id of the assessment for which the wave plan report is to be generated.")
-  assessmentArmId?: string;
+  @typeChangedFrom(ApiVersions.v2026_09_01_preview, string)
+  assessmentArmId?: armResourceIdentifier;
 
   @doc("Optional. Specify the migration path for which the wave plan report is to be generated. If not specified, the default will be used")
   migrationPath?: string;
@@ -48,8 +51,9 @@ model GenerateWavePlanResponse {
 
   @doc("The assessment ARM ID this plan was generated for.")
   @added(ApiVersions.v2026_06_01_preview)
+  @typeChangedFrom(ApiVersions.v2026_09_01_preview, string)
   @visibility(Lifecycle.Read)
-  assessmentArmId: string;
+  assessmentArmId: armResourceIdentifier;
 
   @doc("The canonical migration-path string this plan was generated for.")
   @added(ApiVersions.v2026_06_01_preview)

@@ -108,8 +108,9 @@ model WavePlanListItemBase {
   wavePlanName: string;
 
   @doc("The assessment ARM identifier the plan belongs to.")
+  @typeChangedFrom(ApiVersions.v2026_09_01_preview, string)
   @visibility(Lifecycle.Read)
-  assessmentArmId: string;
+  assessmentArmId: armResourceIdentifier;
 
   @doc("The migration path the plan was generated for.")
   @visibility(Lifecycle.Read)

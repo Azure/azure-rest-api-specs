@@ -4400,6 +4400,7 @@
       "properties": {
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID to capture migration preference, saving and scope."
         },
         "migrationPath": {
@@ -4538,6 +4539,7 @@
         },
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID identifying the wave plan to amend."
         },
         "migrationPath": {
@@ -4591,6 +4593,7 @@
       "properties": {
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "ARM Id of the assessment for which the wave plan report is to be generated."
         },
         "migrationPath": {
@@ -4620,6 +4623,7 @@
         },
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID this plan was generated for.",
           "readOnly": true
         },
@@ -4654,6 +4658,7 @@
       "properties": {
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID to scope the listing to."
         },
         "migrationPath": {
@@ -4761,6 +4766,7 @@
       "properties": {
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID to scope the import to."
         },
         "migrationPath": {
@@ -4788,6 +4794,7 @@
         },
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM identifier the plan belongs to.",
           "readOnly": true
         },
@@ -4819,6 +4826,24 @@
         "provisioningState",
         "planSource",
         "artifactProperties"
+      ]
+    },
+    "MessageParameter": {
+      "type": "object",
+      "description": "Name-value pair used to format an error message.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Parameter name."
+        },
+        "value": {
+          "type": "string",
+          "description": "Parameter value."
+        }
+      },
+      "required": [
+        "name",
+        "value"
       ]
     },
     "MigrationEntity": {
@@ -5340,7 +5365,7 @@
           "type": "array",
           "description": "Parameters used to format the error message.",
           "items": {
-            "$ref": "#/definitions/OperationErrorMessageParameter"
+            "$ref": "#/definitions/MessageParameter"
           },
           "x-ms-identifiers": [
             "name"
@@ -5353,24 +5378,6 @@
         "severity",
         "message",
         "timestamp"
-      ]
-    },
-    "OperationErrorMessageParameter": {
-      "type": "object",
-      "description": "Name-value pair used to format an error message.",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Parameter name."
-        },
-        "value": {
-          "type": "string",
-          "description": "Parameter value."
-        }
-      },
-      "required": [
-        "name",
-        "value"
       ]
     },
     "PlanSource": {
@@ -5536,6 +5543,7 @@
       "properties": {
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID identifying the wave plan whose status is refreshed."
         },
         "migrationPath": {
@@ -5559,6 +5567,7 @@
         },
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID the plan belongs to.",
           "readOnly": true
         },
@@ -6677,6 +6686,7 @@
       "properties": {
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID identifying the staged wave plan."
         },
         "migrationPath": {
@@ -6700,6 +6710,7 @@
       "properties": {
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID that was validated.",
           "readOnly": true
         },
@@ -6961,6 +6972,7 @@
         },
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM identifier the plan belongs to.",
           "readOnly": true
         },

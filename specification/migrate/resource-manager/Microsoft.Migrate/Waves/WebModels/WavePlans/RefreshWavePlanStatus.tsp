@@ -13,7 +13,7 @@ namespace Microsoft.Migrate;
 @added(ApiVersions.v2026_09_01_preview)
 model RefreshWavePlanStatusRequest {
   @doc("The assessment ARM ID identifying the wave plan whose status is refreshed.")
-  assessmentArmId: string;
+  assessmentArmId: armResourceIdentifier;
 
   @doc("The migration path identifying the wave plan whose status is refreshed.")
   migrationPath: string;
@@ -28,7 +28,7 @@ model RefreshWavePlanStatusResponse {
 
   @doc("The assessment ARM ID the plan belongs to.")
   @visibility(Lifecycle.Read)
-  assessmentArmId: string;
+  assessmentArmId: armResourceIdentifier;
 
   @doc("The migration path the plan was generated for.")
   @visibility(Lifecycle.Read)
