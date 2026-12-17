@@ -6,6 +6,8 @@ using Azure.Core;
 using LiftrBase;
 using LiftrBase.Storage;
 
+@@clientName(MarketplaceDetails.saasResourceId, "SaaSResourceID", "go");
+
 @@clientName(Dell.Storage, "DellStorageMgmtClient", "python");
 @@clientName(Dell.Storage, "DellStorageMgmtClient", "java");
 
@@ -110,5 +112,15 @@ using LiftrBase.Storage;
 @@alternateType(
   FileSystemResourceUpdate.identity,
   Azure.ResourceManager.Foundations.ManagedServiceIdentity,
+  "csharp"
+);
+@@alternateType(
+  MarketplaceDetails.saasResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  Dell.Storage.LatestLinkedSaaSResponse.saaSResourceId,
+  armResourceIdentifier,
   "csharp"
 );
