@@ -51,6 +51,7 @@ interface ReservationOrderAliasResponses {
   /**
    * Create a reservation order alias.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @armResourceCreateOrUpdate(ReservationOrderAliasResponse)
   create is Azure.ResourceManager.Foundations.ArmCreateOperation<

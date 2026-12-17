@@ -94,6 +94,7 @@ interface AnalyticsItemsOperationGroup {
   /**
    * Adds or Updates a specific Analytics Item within an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: analytics items use the existing PUT path ending in {scopePath}/item."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published Analytics Items operation does not define an error response."
