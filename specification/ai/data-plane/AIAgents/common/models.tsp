@@ -150,6 +150,7 @@ union ResponseFormat {
  */
 model ResponseFormatJsonSchemaType {
   /** Type */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   type: "json_schema";
 
   /** The JSON schema, describing response format. */

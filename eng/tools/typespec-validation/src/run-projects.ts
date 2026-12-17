@@ -1,7 +1,7 @@
 import { ConsoleLogger } from "@azure-tools/specs-shared/logger";
 import { getRootFolder } from "@azure-tools/specs-shared/simple-git";
 import { findTypeSpecProjects } from "@azure-tools/specs-shared/typespec-projects";
-import { getSuppressions } from "@azure-tools/suppressions";
+import { getSuppressions, isWholeToolSuppression } from "@azure-tools/suppressions";
 import { spawn } from "node:child_process";
 import { appendFile, stat } from "node:fs/promises";
 import { relative, resolve } from "pathe";
@@ -170,7 +170,7 @@ async function runProjects(
       const suppressions = await getSuppressions("TypeSpecValidationAll", project, {
         ...context,
       });
-      const suppression = suppressions.find((s) => !s.rules?.length && !s.subRules?.length);
+      const suppression = suppressions.find(isWholeToolSuppression);
       if (suppression) {
         counts.SUPPRESSED++;
         printProjectGroup(githubActions, "skip", name, [

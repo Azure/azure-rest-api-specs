@@ -1,9 +1,8 @@
 import { Stats } from "node:fs";
 import { access, constants, lstat, readFile } from "node:fs/promises";
-import { minimatch } from "minimatch";
 import { createRequire } from "node:module";
 import { dirname, join, resolve, sep } from "node:path";
-import { sep as posixSep } from "node:path/posix";
+import { matchesGlob as matchesGlobPosix, sep as posixSep } from "node:path/posix";
 import process from "node:process";
 import vm from "node:vm";
 import { isSeq, LineCounter, parse as yamlParse, parseDocument } from "yaml";
@@ -25,6 +24,12 @@ export interface Suppression {
 export interface SuppressionOptions {
   /** Include the YAML entry's source location. */
   includeSource?: boolean;
+}
+
+export function isWholeToolSuppression(
+  suppression: Pick<Suppression, "rules" | "subRules">,
+): boolean {
+  return !suppression.rules?.length && !suppression.subRules?.length;
 }
 
 const suppressionSchema = z.array(
@@ -237,7 +242,7 @@ export function getSuppressionsFromYaml(
           const pattern: string = join(dirname(suppressionsFile), suppressionPath)
             .split(sep)
             .join(posixSep);
-          return minimatch(pathPosix, pattern);
+          return matchesGlobPosix(pathPosix, pattern);
         });
       })
       // If

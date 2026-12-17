@@ -31,11 +31,20 @@ AutoRest and TCGC using that pair; runs analyzers; records compiler-derived
 documentation presence; calculates deterministic hunk coverage; writes bounded
 `model-input.json` once; and builds `agent-workspace`.
 
-Dependency setup supports npm and pnpm repositories. npm uses `npm ci`; pnpm
-uses the exact version declared by `packageManager`, a frozen lockfile, and a
-shared content-addressed store for the base and target worktrees. Both modes
-disable lifecycle scripts and verify the installed TypeSpec toolchain against
-the selected revision's lockfile.
+Dependency installation always uses pnpm with a frozen lockfile, lifecycle
+scripts and pnpm hooks disabled. Native pnpm revisions use their exact
+`packageManager` version. Historical npm revisions are supported: the
+coordinator imports their `package-lock.json` with the assessment host's pinned
+pnpm, rejects newly resolved dependency versions, and verifies the installed
+toolchain against the original lockfile. It never substitutes current/head
+dependencies for a historical baseline.
+
+Complete environments are cached outside assessment outputs and shared only
+when all installation inputs match. Local packages are copied from the selected
+revision, not linked to the user's mutable checkout. Base/current worktrees
+attach the prepared `node_modules` through directory links. Use `--cache-dir`
+or `AZSDK_ASSESSMENT_CACHE_DIR` to override the OS user-cache location. Cache
+cleanup is manual; remove a cache only after assessments using it have stopped.
 
 For head, select the newest newly added API version, otherwise its latest
 version. When no version was added and that head version exists in base, compile
