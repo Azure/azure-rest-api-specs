@@ -1,10 +1,12 @@
 import "@typespec/rest";
 import "@typespec/http";
+import "@typespec/versioning";
 import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
 
 using TypeSpec.Rest;
 using TypeSpec.Http;
+using TypeSpec.Versioning;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Foundations;
 
@@ -941,6 +943,12 @@ model QuotaProperties {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-unknown" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   properties?: unknown;
+
+  /**
+   * Optional reason for the quota request. Echoed in a synchronous (200) quota update response and returned in the quota request details. Not returned when reading current quota limits, so it's absent from the final result of a quota update that completes asynchronously. Don't include personal or confidential information.
+   */
+  @added(Versions.v2026_12_01_preview)
+  comment?: string;
 }
 
 /**
@@ -1036,6 +1044,13 @@ model SubRequest {
    * Resource quota limit properties.
    */
   limit?: LimitJsonObject;
+
+  /**
+   * Reason submitted with the quota request. Don't include personal or confidential information.
+   */
+  @added(Versions.v2026_12_01_preview)
+  @visibility(Lifecycle.Read)
+  comment?: string;
 }
 
 /**
