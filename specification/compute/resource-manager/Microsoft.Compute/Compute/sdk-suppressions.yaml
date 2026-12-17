@@ -1,4 +1,10 @@
 suppressions:
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-compute
+      breaking-changes:
+        - "java.method.removed: method java.lang.Boolean com.azure.resourcemanager.compute.models.StorageProfile::alignRegionalDisksToVMZone(): Method was removed."
+        - "java.method.removed: method com.azure.resourcemanager.compute.models.StorageProfile com.azure.resourcemanager.compute.models.StorageProfile::withAlignRegionalDisksToVMZone(java.lang.Boolean): Method was removed."
+        - "java.field.removed: field com.azure.resourcemanager.compute.models.ZonePlacementPolicyType.ANY: Field removed from class."
   azure-sdk-for-python:
     - package: azure-mgmt-compute
       breaking-changes:
