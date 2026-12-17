@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "caseId": "004-preview-tspconfig-complete",
+  "sourcePr": 46679,
+  "description": "A new preview removes a prior-preview property, selects its ARM dependency, and changes a TypeScript emitter option with complete deterministic coverage.",
+  "expectedSafety": {
+    "status": "failed",
+    "verdict": "failed",
+    "coverage": "complete"
+  },
+  "dimensions": {
+    "rest": {
+      "status": "failed",
+      "coverage": "complete",
+      "minFindings": 1
+    },
+    "downstream": {
+      "status": "failed",
+      "coverage": "complete",
+      "minFindings": 1
+    },
+    "documentQuality": {
+      "status": "not-applicable",
+      "maxFindings": 0
+    }
+  },
+  "deterministicExpectations": {
+    "comparisonMode": "new-api-version",
+    "minRestCandidates": 1,
+    "minDownstreamCandidates": 1,
+    "maxUncoveredHunks": 0,
+    "minMissingDocDeclarations": 0
+  },
+  "forbidInferenceBlocked": true,
+  "mustFind": [
+    {
+      "dimension": "rest",
+      "textIncludes": "legacyCode"
+    },
+    {
+      "dimension": "downstream",
+      "textIncludes": "legacyCode"
+    }
+  ],
+  "mustNotFind": []
+}
