@@ -84,6 +84,11 @@ model ModelDeploymentProperties {
   @doc("User overrides layered on top of profile resolution.")
   overrides?: ModelDeploymentOverrides;
 
+  @maxItems(8)
+  @identifiers(#["name"])
+  @doc("LoRA adapters served with the model, matched by `name`: adding, removing, or changing an entry loads, unloads, or upgrades that adapter. Adapters require `properties.modelSourceResourceId` to reference a `MicrosoftFoundry` ModelSource; because `modelSourceResourceId` is immutable, it must be set when the deployment is created in order to add adapters at any time. If a create or update leaves any adapter `Failed`, the operation fails; see `status.adapters` for details.")
+  adapters?: Adapter[];
+
   @visibility(Lifecycle.Read)
   @doc("Runtime status, populated once reconciliation begins.")
   status?: ModelDeploymentStatus;
@@ -155,6 +160,55 @@ model ModelDeploymentStatus {
   @visibility(Lifecycle.Read)
   @doc("Estimated total time, in seconds, for the deployment to become ready end-to-end (GPU vm provisioning, image/weight pull, engine warm-up).")
   estimatedProvisionTimeSeconds?: int32;
+
+  @visibility(Lifecycle.Read)
+  @doc("The highest LoRA rank (`r`) among all LoRA adapters in the model deployment.")
+  maxLoraRank?: int32;
+
+  @visibility(Lifecycle.Read)
+  @identifiers(#["name"])
+  @doc("The runtime status of each LoRA adapter in `properties.adapters`.")
+  adapters?: AdapterStatus[];
+}
+
+@doc("A LoRA adapter. It must be compatible with the base model of the deployed model.")
+model Adapter {
+  @maxLength(31)
+  @pattern("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
+  @doc("The adapter name, a DNS-1123 label of at most 31 characters, unique across all LoRA adapters and model deployments in the AI Manager namespace. If the name is already in use, the adapter fails. To use this LoRA adapter, set this name as the `model` in the inference request body.")
+  name: string;
+
+  @doc("The Microsoft Foundry adapter identifier in the form `<adapter>/<version>`, e.g. `legal-adapter/1`, downloaded from the `MicrosoftFoundry` ModelSource specified by `properties.modelSourceResourceId`. The user must grant the managed identity in `credential.managedIdentity` of the ModelSource permission to download the adapter.")
+  sourceId: string;
+}
+
+@doc("The runtime status of a LoRA adapter, aggregated across the replicas of the deployment.")
+model AdapterStatus {
+  @visibility(Lifecycle.Read)
+  @doc("The adapter name, matching an entry in `properties.adapters`.")
+  name: string;
+
+  @visibility(Lifecycle.Read)
+  @doc("The current state of the adapter.")
+  state: AdapterState;
+
+  @visibility(Lifecycle.Read)
+  @doc("The details of the failure. Set only when `state` is `Failed`.")
+  error?: Azure.ResourceManager.CommonTypes.ErrorDetail;
+}
+
+@doc("The state of a LoRA adapter in a model deployment.")
+union AdapterState {
+  string,
+
+  @doc("The adapter is waiting to be processed or for a ready replica.")
+  Pending: "Pending",
+
+  @doc("The adapter is loaded on every ready replica and serving requests.")
+  Ready: "Ready",
+
+  @doc("The adapter failed, e.g. due to a download or load failure; see `error` for details.")
+  Failed: "Failed",
 }
 
 @doc("User overrides for a model deployment.")

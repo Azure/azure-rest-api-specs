@@ -1,0 +1,76 @@
+{
+  "title": "Get a ModelDeployment with a failed LoRA adapter",
+  "operationId": "ModelDeployments_Get",
+  "parameters": {
+    "api-version": "2027-01-02-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rgaimanagers",
+    "aiManagerName": "aimanager1",
+    "namespaceName": "namespace-1",
+    "modelDeploymentName": "llama-support"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "properties": {
+          "provisioningState": "Failed",
+          "modelResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/customAIModels/llama-support",
+          "modelSourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/modelSources/foundry",
+          "vmSize": "Standard_NC24ads_A100_v4",
+          "scale": {
+            "manual": {
+              "replicas": 2
+            }
+          },
+          "adapters": [
+            {
+              "name": "legal",
+              "sourceId": "legal-adapter/1"
+            },
+            {
+              "name": "support",
+              "sourceId": "llama-support-adapter/4"
+            }
+          ],
+          "status": {
+            "endpoint": "https://team-alpha.aks-cluster.eastus.aksapp.io/v1",
+            "engine": "vllm",
+            "engineVersion": "0.20.0",
+            "maxModelLen": 32768,
+            "quantization": "fp16",
+            "desiredReplicas": 2,
+            "currentReplicas": 2,
+            "maxLoraRank": 16,
+            "adapters": [
+              {
+                "name": "legal",
+                "state": "Ready"
+              },
+              {
+                "name": "support",
+                "state": "Failed",
+                "error": {
+                  "code": "LoraAdapterIncompatibleBaseModel",
+                  "message": "The adapter 'support' was trained from base model 'Qwen/Qwen3.8-27B', which does not match the base model 'meta-llama/Llama-3.1-8B-Instruct' of the deployed model.",
+                  "target": "properties.adapters[support].sourceId"
+                }
+              }
+            ]
+          }
+        },
+        "eTag": "\"abc123def457\"",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgaimanagers/providers/Microsoft.ContainerService/aiManagers/aimanager1/namespaces/namespace-1/modelDeployments/llama-support",
+        "name": "llama-support",
+        "type": "Microsoft.ContainerService/aiManagers/namespaces/modelDeployments",
+        "systemData": {
+          "createdBy": "user@example.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T08:00:00.000Z",
+          "lastModifiedBy": "user@example.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-02T09:18:00.000Z"
+        }
+      }
+    }
+  }
+}
