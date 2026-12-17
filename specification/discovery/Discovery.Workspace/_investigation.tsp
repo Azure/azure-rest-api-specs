@@ -94,10 +94,12 @@ union DiscoveryEngineStatus {
 @added(Versions.`2026-02-01-preview`)
 union WorkingMemoryEntryType {
   /** Thought */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @removed(Versions.`2026-06-01`)
   thought: "thought",
 
   /** Thought */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.`2026-06-01`)
   Thought: "Thought",
 
@@ -227,6 +229,7 @@ interface Investigations {
   @added(Versions.`2026-06-01`)
   update is StandardResourceOperations.ResourceUpdate<Investigation>;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Investigations.deleteInvestigationLegacy; renaming it would change the client API."
   @doc("Delete a Investigation.")
   @sharedRoute
   @removed(Versions.`2026-02-01-preview`)
@@ -277,6 +280,7 @@ interface Investigations {
     Azure.Core.Foundations.CustomPage<Investigation>
   >;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Investigations.getInvestigationData; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @doc("Get data assets linked to an investigation.")
   @route("/projects/{projectName}/investigations/{investigationName}/data")

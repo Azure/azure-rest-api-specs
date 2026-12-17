@@ -5836,6 +5836,7 @@ model TableProperties {
   /**
    * Table name under the specified account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only table name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   tableName?: string;
 

@@ -38,6 +38,7 @@ interface Operations extends Azure.ResourceManager.Operations {}
 @armResourceOperations(Products)
 interface ProductList {
   /** Lists products for tenant. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   @route("/providers/Microsoft.Marketplace/products")
   @get
   @armResourceList(ProductSummary)
@@ -80,6 +81,7 @@ interface ProductList {
     | DiscoveryErrorPayload;
 
   /** Lists products for subscription. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   listBySubscription is ArmListBySubscriptionCustom<
     Products,
     Parameters = {
@@ -115,6 +117,7 @@ interface ProductList {
   >;
 
   /** Lists products for billing account. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   listByBillingAccount is ArmListByBillingAccount<
     Products,
     Parameters = {
@@ -154,6 +157,7 @@ interface ProductList {
   >;
 
   /** Lists products for billing profile. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   listByBillingProfile is ArmListByBillingProfile<
     Products,
     Parameters = {
@@ -196,6 +200,8 @@ interface ProductList {
 @armResourceOperations(ProductSingle)
 interface ProductGet {
   /** Gets a single product by tenant. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   @autoRoute
   @get
   @armResourceRead(ProductSingle)
@@ -203,40 +209,50 @@ interface ProductGet {
     ...ApiVersionParameter,
     ...ProductIdParameter,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByTenant.market retains the market query parameter for GET operations; preserve wire compatibility."
     @doc(MarketSingleParameterDescription)
     @query
     market: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByTenant.includeStopSoldPlans retains the includeStopSoldPlans query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeStopSoldPlansParameterDescription)
     @query
     includeStopSoldPlans?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByTenant.language retains the language query parameter for GET operations; preserve wire compatibility."
     @doc(LanguageParameterDescription)
     @query
     language?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByTenant.pricingAudience retains the pricingAudience query parameter for GET operations; preserve wire compatibility."
     @doc(PricingAudienceParameterDescription)
     @query
     pricingAudience?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByTenant.includeHiddenPlans retains the includeHiddenPlans query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeHiddenPlansParameterDescription)
     @query
     includeHiddenPlans?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByTenant.includeServiceInstructionTemplates retains the includeServiceInstructionTemplates query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeServiceInstructionTemplatesParameterDescription)
     @query
     includeServiceInstructionTemplates?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByTenant.planId retains the planId query parameter for GET operations; preserve wire compatibility."
     @doc(PlanIdParameterDescription)
     @query
     planId?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByTenant.skuId retains the skuId query parameter for GET operations; preserve wire compatibility."
     @doc(SkuIdParameterDescription)
     @query
     skuId?: string,
   ): ArmResponse<ProductDetails> | DiscoveryErrorPayload;
 
   /** Gets a single product by subscription. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   @autoRoute
   @get
   @armResourceRead(ProductSingle)
@@ -245,36 +261,45 @@ interface ProductGet {
     ...SubscriptionIdParameter,
     ...ProductIdParameter,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getBySubscription.includeStopSoldPlans retains the includeStopSoldPlans query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeStopSoldPlansParameterDescription)
     @query
     includeStopSoldPlans?: boolean,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getBySubscription.language retains the language query parameter for GET operations; preserve wire compatibility."
     @doc(LanguageParameterDescription)
     @query
     language?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getBySubscription.includeHiddenPlans retains the includeHiddenPlans query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeHiddenPlansParameterDescription)
     @query
     includeHiddenPlans?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getBySubscription.includeServiceInstructionTemplates retains the includeServiceInstructionTemplates query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeServiceInstructionTemplatesParameterDescription)
     @query
     includeServiceInstructionTemplates?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getBySubscription.planId retains the planId query parameter for GET operations; preserve wire compatibility."
     @doc(PlanIdParameterDescription)
     @query
     planId?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getBySubscription.skuId retains the skuId query parameter for GET operations; preserve wire compatibility."
     @doc(SkuIdParameterDescription)
     @query
     skuId?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getBySubscription.lookUpOfferInTenantLevel retains the lookUpOfferInTenantLevel query parameter for GET operations; preserve wire compatibility."
     @doc(LookUpOfferInTenantLevelParameterDescription)
     @query
     lookUpOfferInTenantLevel?: boolean = false,
   ): ArmResponse<ProductDetails> | DiscoveryErrorPayload;
 
   /** Gets a single product by billing account. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   @autoRoute
   @get
   @armResourceRead(ProductSingle)
@@ -283,32 +308,40 @@ interface ProductGet {
     ...BillingAccountIdParameter,
     ...ProductIdParameter,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingAccount.includeStopSoldPlans retains the includeStopSoldPlans query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeStopSoldPlansParameterDescription)
     @query
     includeStopSoldPlans?: boolean,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingAccount.language retains the language query parameter for GET operations; preserve wire compatibility."
     @doc(LanguageParameterDescription)
     @query
     language?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingAccount.includeHiddenPlans retains the includeHiddenPlans query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeHiddenPlansParameterDescription)
     @query
     includeHiddenPlans?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingAccount.includeServiceInstructionTemplates retains the includeServiceInstructionTemplates query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeServiceInstructionTemplatesParameterDescription)
     @query
     includeServiceInstructionTemplates?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingAccount.planId retains the planId query parameter for GET operations; preserve wire compatibility."
     @doc(PlanIdParameterDescription)
     @query
     planId?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingAccount.skuId retains the skuId query parameter for GET operations; preserve wire compatibility."
     @doc(SkuIdParameterDescription)
     @query
     skuId?: string,
   ): ArmResponse<ProductDetails> | DiscoveryErrorPayload;
 
   /** Gets a single product by billing profile. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   @autoRoute
   @get
   @armResourceRead(ProductSingle)
@@ -318,26 +351,32 @@ interface ProductGet {
     ...BillingProfileIdParameter,
     ...ProductIdParameter,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingProfile.includeStopSoldPlans retains the includeStopSoldPlans query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeStopSoldPlansParameterDescription)
     @query
     includeStopSoldPlans?: boolean,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingProfile.language retains the language query parameter for GET operations; preserve wire compatibility."
     @doc(LanguageParameterDescription)
     @query
     language?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingProfile.includeHiddenPlans retains the includeHiddenPlans query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeHiddenPlansParameterDescription)
     @query
     includeHiddenPlans?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingProfile.includeServiceInstructionTemplates retains the includeServiceInstructionTemplates query parameter for GET operations; preserve wire compatibility."
     @doc(IncludeServiceInstructionTemplatesParameterDescription)
     @query
     includeServiceInstructionTemplates?: boolean = false,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingProfile.planId retains the planId query parameter for GET operations; preserve wire compatibility."
     @doc(PlanIdParameterDescription)
     @query
     planId?: string,
 
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByBillingProfile.skuId retains the skuId query parameter for GET operations; preserve wire compatibility."
     @doc(SkuIdParameterDescription)
     @query
     skuId?: string,

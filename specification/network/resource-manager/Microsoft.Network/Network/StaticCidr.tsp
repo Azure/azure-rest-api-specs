@@ -68,12 +68,14 @@ interface StaticCidrs {
   /**
    * Gets the specific Static CIDR resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Gets the specific Static CIDR resource.")
   get is ArmResourceRead<StaticCidr, Error = CommonErrorResponse>;
 
   /**
    * Creates/Updates the Static CIDR resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Creates/Updates the Static CIDR resource.")
   create is StaticCidrOps.CreateOrUpdateSync<
     StaticCidr,
@@ -85,6 +87,7 @@ interface StaticCidrs {
   /**
    * Delete the Static CIDR resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Delete the Static CIDR resource.")
   delete is ArmResourceDeleteWithoutOkAsync<
     StaticCidr,
@@ -94,6 +97,7 @@ interface StaticCidrs {
   /**
    * Gets list of Static CIDR resources at Network Manager level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @summary("Gets list of Static CIDR resources at Network Manager level.")
   list is ArmResourceListByParent<
     StaticCidr,

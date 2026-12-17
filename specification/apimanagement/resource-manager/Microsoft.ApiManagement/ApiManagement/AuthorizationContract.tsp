@@ -89,6 +89,7 @@ interface AuthorizationContracts {
   /**
    * Lists a collection of authorization providers defined within a authorization provider.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Authorization.listByAuthorizationProvider; renaming it would change the client API."
   listByAuthorizationProvider is ArmResourceListByParent<
     AuthorizationContract,
     Parameters = {
@@ -118,6 +119,7 @@ interface AuthorizationContracts {
   /**
    * Confirm valid consent code to suppress Authorizations anti-phishing page.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published confirmConsentCode operation returns HTTP 200 without a response body."
   confirmConsentCode is ArmResourceActionSync<
     AuthorizationContract,
     AuthorizationConfirmConsentCodeRequestContract,

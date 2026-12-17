@@ -25,3 +25,14 @@ suppressions:
         - Type of `DataPoint.ObservabilityMode` has been changed from `*DataPointsObservabilityMode` to `*DataPointObservabilityMode`
         - Type of `Event.ObservabilityMode` has been changed from `*EventsObservabilityMode` to `*EventObservabilityMode`
         - Struct `ErrorAdditionalInfoInfo` has been removed
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-deviceregistry
+      breaking-changes:
+        - "`models.NamespaceMigrateResponse` was removed"
+        - "`models.Error` was removed"
+        - "`models.MigrateResultType` was removed"
+        - "`models.MigrateResult` was removed"
+        - "`models.Namespaces`: `models.NamespaceMigrateResponse migrate(java.lang.String,java.lang.String,models.NamespaceMigrateRequest,com.azure.core.util.Context)` -> `void migrate(java.lang.String,java.lang.String,models.NamespaceMigrateRequest,com.azure.core.util.Context)`"
+        - "`models.Namespaces`: `models.NamespaceMigrateResponse migrate(java.lang.String,java.lang.String,models.NamespaceMigrateRequest)` -> `void migrate(java.lang.String,java.lang.String,models.NamespaceMigrateRequest)`"
+        - "`models.Namespace`: `models.NamespaceMigrateResponse migrate(models.NamespaceMigrateRequest)` -> `void migrate(models.NamespaceMigrateRequest)`"
+        - "`models.Namespace`: `models.NamespaceMigrateResponse migrate(models.NamespaceMigrateRequest,com.azure.core.util.Context)` -> `void migrate(models.NamespaceMigrateRequest,com.azure.core.util.Context)`"

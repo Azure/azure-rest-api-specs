@@ -23,6 +23,8 @@ namespace NetworkSecurityManagementClient {
   "!(csharp, python, java, javascript, go)"
 );
 
+@@scope(Microsoft.NetworkSecurity.OperationStatus.get, "!csharp");
+
 @@clientName(
   NetworkSecurityManagementClient,
   "NetworkSecurityMgmtClient",

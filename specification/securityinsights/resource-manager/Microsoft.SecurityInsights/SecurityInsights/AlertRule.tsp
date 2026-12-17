@@ -39,12 +39,14 @@ interface AlertRules {
   /**
    * Gets the alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alert Rules")
   get is Extension.Read<OperationalInsights, AlertRule, Error = CloudError>;
 
   /**
    * Creates or updates the alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alert Rules")
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -55,6 +57,7 @@ interface AlertRules {
   /**
    * Delete the alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alert Rules")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -65,6 +68,7 @@ interface AlertRules {
   /**
    * Gets all alert rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Alert Rules")
   list is Extension.ListByTarget<
     OperationalInsights,
