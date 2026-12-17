@@ -103,6 +103,7 @@ enum EncryptionAlgorithmTypeCustom {
   None: "None",
 
   /** AES256 */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AES256: "AES256",
 }
 

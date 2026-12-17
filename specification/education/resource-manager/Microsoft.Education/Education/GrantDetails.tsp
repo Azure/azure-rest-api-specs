@@ -78,6 +78,7 @@ interface Grants {
   /**
    * Get details for a specific grant linked to the provided billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   get is BillingProfileGrantOps.Read<
     GrantDetails,
     Parameters = {
@@ -94,6 +95,7 @@ interface Grants {
   /**
    * Get details for a specific grant linked to the provided billing account and billing profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   list is BillingProfileGrantOps.List<
     GrantDetails,
     Parameters = {
@@ -110,6 +112,7 @@ interface Grants {
   /**
    * Get a list of grants that Microsoft has provided.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   listAll is EducationGrantOps.List<
     GrantDetails,
     Parameters = {

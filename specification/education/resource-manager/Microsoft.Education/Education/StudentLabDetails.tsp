@@ -29,6 +29,7 @@ interface StudentLabs {
   /**
    * Get the details for a specified lab associated with the student lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   get is ArmResourceRead<
     StudentLabDetails,
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,
@@ -38,6 +39,7 @@ interface StudentLabs {
   /**
    * Get a list of all labs associated with the caller of the API.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   listAll is ArmResourceListByParent<
     StudentLabDetails,
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,

@@ -327,6 +327,7 @@ interface Workspaces {
   /**
    * Gets the shared keys for a workspace.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method SharedKeys.getSharedKeys."
   @tag("Workspaces")
   @action("sharedKeys")
   @autoRoute
@@ -385,6 +386,7 @@ interface Workspaces {
   /**
    * Gets status of an ongoing purge operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("Workspaces")
   @autoRoute
   getPurgeStatus is PurgeOps.Read<

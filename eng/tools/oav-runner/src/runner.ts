@@ -14,7 +14,7 @@ import {
 import { untilLastSegment } from "@azure-tools/specs-shared/path";
 import { Swagger } from "@azure-tools/specs-shared/swagger";
 import { SWAGGER_SUPPRESSION_TOOLS } from "@azure-tools/specs-shared/swagger-suppressions";
-import { getSuppressionsForTools } from "@azure-tools/suppressions";
+import { getSuppressionsForTools, isWholeToolSuppression } from "@azure-tools/suppressions";
 import { inspect } from "node:util";
 import { type ReportableOavError } from "./formatting.ts";
 
@@ -34,9 +34,7 @@ export async function preCheckFiltering(
       [suppressionTool, SWAGGER_SUPPRESSION_TOOLS.all],
       path.join(rootDirectory, swaggerFile),
     );
-    const isSuppressed = suppressions.some(
-      (suppression) => !suppression.rules?.length && !suppression.subRules?.length,
-    );
+    const isSuppressed = suppressions.some(isWholeToolSuppression);
 
     if (isSuppressed) {
       console.log(`Skipping suppressed Swagger file: ${swaggerFile}`);
