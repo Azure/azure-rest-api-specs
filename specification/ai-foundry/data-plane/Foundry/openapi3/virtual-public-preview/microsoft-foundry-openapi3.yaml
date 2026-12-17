@@ -53106,6 +53106,18 @@ components:
         model:
           type: string
           description: The model targeted in this attempt.
+        parameters_dropped:
+          type: array
+          items:
+            type: string
+          description: |-
+            Parameter paths actually removed from this attempt's isolated request payload.
+            Empty when nothing was removed, including in strict mode. Unknown native parameters
+            are never included. A later attempt can retain parameters removed for an earlier attempt.
+            Omitted when compatibility metadata is unavailable.
+          x-ms-foundry-meta:
+            conditional_previews:
+              - ModelRouterControls=V1Preview
         result:
           $ref: '#/components/schemas/ModelRouterAttemptResult'
           description: How this attempt concluded — whether the model served the request successfully or encountered an error.
@@ -53163,12 +53175,50 @@ components:
         session_affinity:
           $ref: '#/components/schemas/SessionAffinityDetails'
           description: Session affinity metadata for the routing decision. Omitted when affinity metadata is unavailable or the preview feature is not enabled.
+        parameter_compatibility:
+          $ref: '#/components/schemas/ModelRouterParameterCompatibility'
+          description: Effective parameter compatibility policy and excluded candidates. Omitted when compatibility metadata is unavailable or the preview feature is not enabled.
+          x-ms-foundry-meta:
+            conditional_previews:
+              - ModelRouterControls=V1Preview
         routing_trace:
           type: array
           items:
             $ref: '#/components/schemas/RoutingTraceEntry'
           description: Ordered trace of routing decisions. Contains one entry for Chat Completions, and may contain multiple entries for Responses API or agent scenarios where multiple inference turns occur.
       description: Routing decision metadata from Model Router.
+      x-ms-foundry-meta:
+        conditional_previews:
+          - ModelRouterControls=V1Preview
+    ModelRouterExcludedCandidate:
+      type: object
+      required:
+        - model
+        - reason_code
+        - incompatible_parameters
+      properties:
+        model:
+          type: string
+          description: The excluded model.
+        reason_code:
+          $ref: '#/components/schemas/ModelRouterExclusionReason'
+          description: The reason this candidate was excluded.
+        incompatible_parameters:
+          type: array
+          items:
+            type: string
+          description: Known parameter paths that prevent eligibility, without parameter values. Empty when the exclusion has no incompatible parameters.
+      description: A model excluded before execution because it cannot satisfy routing eligibility requirements.
+      x-ms-foundry-meta:
+        conditional_previews:
+          - ModelRouterControls=V1Preview
+    ModelRouterExclusionReason:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - unsupported_by_model_capability
+      description: Reasons a model can be excluded before an inference attempt.
       x-ms-foundry-meta:
         conditional_previews:
           - ModelRouterControls=V1Preview
@@ -53181,6 +53231,24 @@ components:
             - cost
             - quality
       description: The routing mode used by Model Router for the request.
+      x-ms-foundry-meta:
+        conditional_previews:
+          - ModelRouterControls=V1Preview
+    ModelRouterParameterCompatibility:
+      type: object
+      required:
+        - require_parameters
+        - excluded_candidates
+      properties:
+        require_parameters:
+          type: boolean
+          description: The effective inference setting after resolving the request value or the false default.
+        excluded_candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/ModelRouterExcludedCandidate'
+          description: Candidates excluded by eligibility checks, not attempted calls. Empty when no candidates were excluded.
+      description: Effective parameter compatibility metadata for Model Router inference.
       x-ms-foundry-meta:
         conditional_previews:
           - ModelRouterControls=V1Preview
@@ -88801,6 +88869,14 @@ components:
         reason_code:
           $ref: '#/components/schemas/RankExclusionReasonCode'
           description: Why the model was excluded. Treat unknown values as exclusions.
+        incompatible_parameters:
+          type: array
+          items:
+            type: string
+          description: |-
+            Blocking parameter paths when parameters caused the exclusion, without parameter values.
+            Omit for non-parameter exclusions, rather than returning an empty list.
+            This rule applies to successful Rank responses and error.additionalInfo.exclusions diagnostics.
       description: An offered model that is not eligible for the request.
       x-ms-foundry-meta:
         required_previews:
@@ -88810,8 +88886,8 @@ components:
         - type: string
         - type: string
           enum:
-            - unsupported_model
-            - incompatible_request
+            - unsupported_by_ranker
+            - unsupported_by_model_capability
       description: Reason codes for an offered model that Rank excluded.
       x-ms-foundry-meta:
         required_previews:
