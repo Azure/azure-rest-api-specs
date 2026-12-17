@@ -212,6 +212,11 @@ using Microsoft.Billing;
   "csharp"
 );
 @@clientName(
+  BillingAccounts.savingsPlansListByBillingAccount,
+  "GetByBillingAccount",
+  "csharp"
+);
+@@clientName(
   BillingAccounts.resolveByBillingAccount,
   "resolveByBillingAccountBillingRoleAssignment",
   "csharp"
@@ -254,6 +259,7 @@ using Microsoft.Billing;
 );
 @@clientName(BillingRelationshipType.CSPCustomer, "CspCustomer", "csharp");
 @@clientName(BillingRelationshipType.CSPPartner, "CspPartner", "csharp");
+@@clientName(BillingRequest, exact("BillingRequest"), "csharp");
 @@clientName(BillingRequestProperties.type, "RequestType", "csharp");
 @@clientName(
   BillingSubscriptionAliasProperties.beneficiaryTenantId,
@@ -797,12 +803,6 @@ using Microsoft.Billing;
   InvoiceSections,
   "csharp"
 );
-
-// Workaround for MPG emitter no-matching-items-property error on
-// BillingAccounts.savingsPlansListByBillingAccount — the C# emitter cannot resolve inherited
-// value/nextLink properties through `extends SavingsPlanModelList is Page<SavingsPlanModel>`.
-// Tracking: https://github.com/Azure/azure-sdk-for-net/issues/59567. Remove once fixed.
-@@scope(BillingAccounts.savingsPlansListByBillingAccount, "!csharp");
 
 // Restore public setters / parameterless ctors on input models that the new spec marks output-only.
 // MPG generator drops setters and ctors when usage is read-only; @@usage(Usage.input, "csharp")

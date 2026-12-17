@@ -15,18 +15,16 @@ using TypeSpec.OpenAPI;
 namespace Azure.AI.Projects;
 @route("openai/v1/chat")
 @tag("Chat")
-interface Chat {
-  /**
-   * Lists chat completions matching the request filters.
-   */
+interface ChatGenerated {
+  /**List stored Chat Completions. Only Chat Completions that have been stored
+  with the `store` parameter set to `true` will be returned.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("List chat completions")
   @list
   @route("completions")
   @get
+  @summary("List Chat Completions")
   listChatCompletions is OpenAIOperation<
     {
       /** The model used to generate the Chat Completions. */
@@ -43,7 +41,6 @@ interface Chat {
 
       /** Identifier for the last chat completion from the previous pagination request. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
-      #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
@@ -51,6 +48,7 @@ interface Chat {
 
       /** Number of Chat Completions to retrieve. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
+      #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 20;
 
@@ -62,36 +60,14 @@ interface Chat {
     OpenAI.ChatCompletionList
   >;
 
-  /**
-   * Creates a chat completion from the supplied request.
-   */
-  #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
-  #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
-  #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create a chat completion")
-  @route("completions")
-  @post
-  createChatCompletion is OpenAIOperation<
-    {
-      /** The request body. */
-      @body
-      body: OpenAI.CreateChatCompletionRequest;
-    },
-    OpenAI.CreateChatCompletionResponse
-  >;
-
-  /**
-   * Deletes a chat completion by its identifier.
-   */
+  /**Delete a stored chat completion. Only Chat Completions that have been
+  created with the `store` parameter set to `true` can be deleted.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Delete a chat completion")
   @route("completions/{completion_id}")
   @delete
+  @summary("Delete a chat completion")
   deleteChatCompletion is OpenAIOperation<
     {
       /** The ID of the chat completion to delete. */
@@ -102,16 +78,14 @@ interface Chat {
     OpenAI.ChatCompletionDeleted
   >;
 
-  /**
-   * Retrieves a chat completion by its identifier.
-   */
+  /**Get a stored chat completion. Only Chat Completions that have been created
+  with the `store` parameter set to `true` will be returned.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Get a chat completion")
   @route("completions/{completion_id}")
   @get
+  @summary("Get a chat completion")
   getChatCompletion is OpenAIOperation<
     {
       /** The ID of the chat completion to retrieve. */
@@ -122,16 +96,15 @@ interface Chat {
     OpenAI.CreateChatCompletionResponse
   >;
 
-  /**
-   * Updates a chat completion with the supplied changes.
-   */
+  /**Modify a stored chat completion. Only Chat Completions that have been
+  created with the `store` parameter set to `true` can be modified. Currently,
+  the only supported modification is to update the `metadata` field.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Update a chat completion")
   @route("completions/{completion_id}")
   @post
+  @summary("Update a chat completion")
   updateChatCompletion is OpenAIOperation<
     {
       /** The ID of the chat completion to update. */
@@ -139,25 +112,24 @@ interface Chat {
       @path
       completion_id: string;
 
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.UpdateChatCompletionParametersBody;
     },
     OpenAI.CreateChatCompletionResponse
   >;
 
-  /**
-   * Retrieves chat completion messages by its identifier.
-   */
+  /**Get the messages in a stored chat completion. Only Chat Completions that
+  have been created with the `store` parameter set to `true` will be
+  returned.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-names" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Get chat completion messages")
   @list
   @route("completions/{completion_id}/messages")
   @get
+  @summary("Get chat completion messages")
   getChatCompletionMessages is OpenAIOperation<
     {
       /** The ID of the chat completion to retrieve messages from. */
@@ -167,7 +139,6 @@ interface Chat {
 
       /** Identifier for the last message from the previous pagination request. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
-      #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
@@ -175,6 +146,7 @@ interface Chat {
 
       /** Number of messages to retrieve. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
+      #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 20;
 

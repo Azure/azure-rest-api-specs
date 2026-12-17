@@ -6,6 +6,17 @@ using Azure.ClientGenerator.Core.Legacy;
 using Azure.Core;
 using Microsoft.Sql;
 
+@@clientName(ReaderEndpoints.createOrUpdate::parameters.resource, "parameters");
+@@clientName(ReaderEndpoints.update::parameters.properties, "parameters");
+
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Preserves x-ms-client-flatten from the source reader endpoint Swagger. Approval is required for flattening on this new public API."
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(ReaderEndpoint.properties);
+
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Preserves x-ms-client-flatten from the source reader endpoint PATCH Swagger. Approval is required for flattening on this new public API."
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  ReaderEndpointUpdate.properties
+);
+
 // TODO: remove this when breaking change is allowed
 @@alternateType(
   SecurityAlertsPolicyProperties.state,
@@ -19,6 +30,21 @@ using Microsoft.Sql;
 );
 
 @@clientName(Microsoft.Sql, "SqlManagementClient", "java,javascript,python");
+
+@@clientName(ServerProtectionSettingsOperations, "ServerProtectionSettings");
+@@clientName(
+  ServerProtectionSettingsOperations.createOrUpdate::parameters.resource,
+  "parameters"
+);
+
+@@clientName(
+  ManagedInstanceServerProtectionSettingsOperations,
+  "ManagedInstanceServerProtectionSettings"
+);
+@@clientName(
+  ManagedInstanceServerProtectionSettingsOperations.createOrUpdate::parameters.resource,
+  "parameters"
+);
 
 @@clientName(SyncAgentLinkedDatabaseProperties.userName, "username", "java");
 @@clientName(SyncMemberProperties.userName, "username", "java");
@@ -120,6 +146,35 @@ using Microsoft.Sql;
 );
 
 // C# resource and type mappings migrated from autorest.md.bak prepend-rp-prefix
+@@clientName(
+  BackupShortTermRetentionPolicyProperties.lockImmutability,
+  "ShouldLockImmutability",
+  "csharp"
+);
+@@clientName(
+  ManagedBackupShortTermRetentionPolicyProperties.lockImmutability,
+  "ShouldLockImmutability",
+  "csharp"
+);
+@@clientName(
+  DistributedAvailabilityGroupProperties.mostRecentError,
+  "MostRecentErrorCode",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the released SQL built-in roles and role assignment helpers."
+@@clientOption(
+  Microsoft.Sql.Server,
+  "resource-rbac-roles",
+  #{
+    SqlDBContributor: "9b7fa17d-e63e-47b0-bb0a-15c516ac86ec",
+    SqlManagedInstanceContributor: "4939a1f6-9ae0-4e48-a1e0-f2cbe897382d",
+    SqlSecurityManager: "056cd41c-7e88-42e1-933e-88ba6a50c9c3",
+    SqlServerContributor: "6d8ee4ec-f05a-4a1d-8b00-a9b17e38b437",
+    AzureConnectedSqlServerOnboarding: "e8113dce-c529-4d33-91fa-e9b972617508",
+  },
+  "csharp"
+);
+
 @@clientName(DatabaseAutomaticTuning, "SqlDatabaseAutomaticTuning", "csharp");
 @@clientName(
   DatabaseBlobAuditingPolicy,
@@ -650,8 +705,26 @@ using Microsoft.Sql;
   "csharp"
 );
 
+@@alternateType(
+  DatabaseUserIdentity,
+  Azure.ResourceManager.CommonTypes.UserAssignedIdentity,
+  "csharp"
+);
+@@alternateType(
+  JobAgentUserAssignedIdentity,
+  Azure.ResourceManager.CommonTypes.UserAssignedIdentity,
+  "csharp"
+);
+@@alternateType(
+  ResourceIdentity,
+  Azure.ResourceManager.CommonTypes.ManagedServiceIdentity,
+  "csharp"
+);
+
 @@alternateType(Advisor.location, azureLocation, "csharp");
 @@alternateType(EncryptionProtector.location, azureLocation, "csharp");
+@@alternateType(PartnerRegionInfo.location, azureLocation, "csharp");
+@@alternateType(PartnerInfo.location, azureLocation, "csharp");
 @@alternateType(
   ManagedDatabaseProperties.defaultSecondaryLocation,
   azureLocation,
@@ -716,6 +789,16 @@ using Microsoft.Sql;
 @@alternateType(global.Microsoft.Sql.Usage.type, armResourceType, "csharp");
 @@alternateType(ResourceWithWritableName.id, armResourceIdentifier, "csharp");
 @@alternateType(ManagedInstancePecProperty.id, armResourceIdentifier, "csharp");
+@@alternateType(
+  ManagedInstancePairInfo.partnerManagedInstanceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  ManagedInstancePairInfo.primaryManagedInstanceId,
+  armResourceIdentifier,
+  "csharp"
+);
 @@alternateType(ResourceMoveDefinition.id, armResourceIdentifier, "csharp");
 @@alternateType(PartnerInfo.id, armResourceIdentifier, "csharp");
 @@alternateType(
@@ -726,6 +809,12 @@ using Microsoft.Sql;
 @@alternateType(ServerInfo.serverId, armResourceIdentifier, "csharp");
 @@alternateType(ServicePrincipal.principalId, uuid, "csharp");
 @@alternateType(ServicePrincipal.clientId, uuid, "csharp");
+@@alternateType(ServicePrincipal.tenantId, uuid, "csharp");
+@@alternateType(
+  ManagedDatabaseProperties.legacyRestorableDroppedDatabaseId,
+  armResourceIdentifier,
+  "csharp"
+);
 @@alternateType(
   ManagedDatabaseProperties.restorableDroppedDatabaseId,
   armResourceIdentifier,
@@ -1450,6 +1539,11 @@ union SqlNameAvailabilityResourceType {
   "csharp"
 );
 @@alternateType(ManagedInstanceOperation.name, uuid, "csharp");
+@@alternateType(
+  DistributedAvailabilityGroupDatabaseOperation.name,
+  uuid,
+  "csharp"
+);
 @@alternateType(InstancePoolOperation.name, uuid, "csharp");
 @@clientName(ElasticPools.cancel, "CancelElasticPoolOperation", "csharp");
 
@@ -1865,6 +1959,7 @@ namespace Azure.ResourceManager.Models {
 /**
  * The name of the blob auditing policy.
  */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing SDK contract; preserve the existing extensible union representation."
 union BlobAuditingPolicyNameType {
   BlobAuditingPolicyName,
   string,

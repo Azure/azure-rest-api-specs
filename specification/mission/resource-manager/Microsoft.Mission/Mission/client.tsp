@@ -4,6 +4,53 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.Mission;
 
+@@clientName(
+  GovernedServiceItemOption,
+  "VirtualEnclaveGovernedServiceItemOption",
+  "csharp"
+);
+@@clientName(
+  GovernedServiceItemEnforcement,
+  "VirtualEnclaveGovernedServiceItemEnforcement",
+  "csharp"
+);
+@@clientName(
+  GovernedServiceItemPolicyAction,
+  "VirtualEnclaveGovernedServiceItemPolicyAction",
+  "csharp"
+);
+@@clientName(
+  MaintenanceModeConfigurationModelMode,
+  "VirtualEnclaveMaintenanceModeConfigurationMode",
+  "csharp"
+);
+@@clientName(
+  MaintenanceModeConfigurationModelMode.CanNotDelete,
+  "CannotDelete",
+  "csharp"
+);
+@@clientName(
+  MaintenanceModeConfigurationModelJustification,
+  "VirtualEnclaveMaintenanceModeJustification",
+  "csharp"
+);
+@@clientName(PrincipalType, "VirtualEnclavePrincipalType", "csharp");
+@@clientName(
+  ApprovalCallbackRequestResourceRequestAction,
+  "VirtualEnclaveApprovalCallbackResourceAction",
+  "csharp"
+);
+@@clientName(
+  ApprovalDeletionCallbackRequestResourceRequestAction,
+  "VirtualEnclaveApprovalDeletionCallbackResourceAction",
+  "csharp"
+);
+@@clientName(
+  Azure.ResourceManager.CommonTypes.MoboBrokerResource,
+  "VirtualEnclaveManagedOnBehalfOfBroker",
+  "csharp"
+);
+
 @@clientName(ApprovalResource, "VirtualEnclaveApproval", "csharp");
 @@clientName(ApprovalProperties, "VirtualEnclaveApprovalProperties", "csharp");
 @@clientName(
@@ -118,6 +165,9 @@ using Microsoft.Mission;
   "csharp"
 );
 @@clientName(ServiceIdentifier.AKS, "Aks", "csharp");
+@@clientName(SubnetPurpose, "VirtualEnclaveSubnetPurpose", "csharp");
+@@clientName(SubnetPurpose.AKS, "Aks", "csharp");
+@@clientName(SubnetPurpose.AKSApiServer, "AksApiServer", "csharp");
 @@clientName(
   MaintenanceModeConfigurationModel,
   "VirtualEnclaveMaintenanceModeConfiguration",
@@ -251,5 +301,33 @@ using Microsoft.Mission;
 );
 @@clientName(TransitOptionType, "VirtualEnclaveTransitOptionType", "csharp");
 @@clientName(UpdateMode, "VirtualEnclaveUpdateMode", "csharp");
+@@clientName(
+  RuleDirection,
+  "VirtualEnclaveCommunityEndpointRuleDirection",
+  "csharp"
+);
+@@clientName(SyncStatus, "CommunityEndpointSyncStatus", "csharp");
+@@clientName(
+  SyncDestinationStatus,
+  "CommunityEndpointSyncDestinationStatus",
+  "csharp"
+);
+@@clientName(SyncDestinationStatus.lastSyncTime, "LastSyncedOn", "csharp");
+@@clientName(SyncPerformedBy, "CommunityEndpointSyncPrincipal", "csharp");
+@@clientName(
+  CommunityEndpointProperties.syncTo,
+  "SyncDestinationCommunityIds",
+  "csharp"
+);
+@@clientName(
+  CommunityEndpointPatchProperties.syncTo,
+  "SyncDestinationCommunityIds",
+  "csharp"
+);
+@@clientName(
+  CommunityEndpointProperties.syncFrom,
+  "SyncSourceEndpointId",
+  "csharp"
+);
 
 @@clientName(Microsoft.Mission, "EnclaveMgmtClient", "python");

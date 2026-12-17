@@ -13,34 +13,43 @@ namespace Azure.AI.Projects;
 @route("openai/v1/uploads")
 @tag("Uploads")
 interface Uploads {
-  /**
-   * Creates an upload from the supplied request.
-   */
+  /**Creates an intermediate [Upload](https://developers.openai.com/api/reference/resources/uploads) object
+  that you can add [Parts](https://developers.openai.com/api/reference/resources/uploads/subresources/parts) to.
+  Currently, an Upload can accept at most 8 GB in total and expires after an
+  hour after you create it.
+  Once you complete the Upload, we will create a
+  [File](https://developers.openai.com/api/reference/resources/files) object that contains all the parts
+  you uploaded. This File is usable in the rest of our platform as a regular
+  File object.
+  For certain `purpose` values, the correct `mime_type` must be specified.
+  Please refer to documentation for the
+  [supported MIME types for your use case](https://developers.openai.com/api/docs/guides/tools-file-search#supported-files).
+  For guidance on the proper filename extensions for each purpose, please
+  follow the documentation on [creating a
+  File](https://developers.openai.com/api/reference/resources/files/methods/create).
+  Returns the Upload object with status `pending`.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create an upload")
   @post
+  @summary("Create an upload")
   createUpload is OpenAIOperation<
     {
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CreateUploadRequest;
     },
     OpenAI.Upload
   >;
 
-  /**
-   * Cancels an upload by its identifier.
-   */
+  /**Cancels the Upload. No Parts may be added after an Upload is cancelled.
+  Returns the Upload object with status `cancelled`.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Cancel an upload")
   @route("{upload_id}/cancel")
   @post
+  @summary("Cancel an upload")
   cancelUpload is OpenAIOperation<
     {
       /** The ID of the Upload. */
@@ -51,16 +60,17 @@ interface Uploads {
     OpenAI.Upload
   >;
 
-  /**
-   * Creates an upload from the supplied request.
-   */
+  /**Completes the [Upload](https://developers.openai.com/api/reference/resources/uploads).
+  Within the returned Upload object, there is a nested [File](https://developers.openai.com/api/reference/resources/files) object that is ready to use in the rest of the platform.
+  You can specify the order of the Parts by passing in an ordered list of the Part IDs.
+  The number of bytes uploaded upon completion must match the number of bytes initially specified when creating the Upload object. No Parts may be added after an Upload is completed.
+  Returns the Upload object with status `completed`, including an additional `file` property containing the created usable File object.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create an upload")
   @route("{upload_id}/complete")
   @post
+  @summary("Complete an upload")
   completeUpload is OpenAIOperation<
     {
       /** The ID of the Upload. */
@@ -68,24 +78,23 @@ interface Uploads {
       @path
       upload_id: string;
 
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CompleteUploadRequest;
     },
     OpenAI.Upload
   >;
 
-  /**
-   * Adds an upload part to the parent resource.
-   */
+  /**Adds a [Part](https://developers.openai.com/api/reference/resources/uploads/subresources/parts) to an [Upload](https://developers.openai.com/api/reference/resources/uploads) object. A Part represents a chunk of bytes from the file you are trying to upload.
+  Each Part can be at most 64 MB, and you can add Parts until you hit the Upload maximum of 8 GB.
+  It is possible to add multiple Parts in parallel. You can decide the intended order of the Parts when you [complete the Upload](https://developers.openai.com/api/reference/resources/uploads/methods/complete).*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Add an upload part")
   @route("{upload_id}/parts")
   @post
+  @summary("Add an upload part")
   addUploadPart is OpenAIOperation<
     {
       /** The ID of the Upload. */
@@ -93,11 +102,11 @@ interface Uploads {
       @path
       upload_id: string;
 
-      /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
       contentType: "multipart/form-data";
 
-      /** The multipart request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @multipartBody
       body: OpenAI.AddUploadPartRequest;
     },

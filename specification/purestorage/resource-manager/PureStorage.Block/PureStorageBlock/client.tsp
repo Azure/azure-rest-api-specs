@@ -35,6 +35,56 @@ using PureStorage.Block;
 );
 
 // CSharp
+@@clientName(
+  VolumeOverwriteRequest,
+  "PureStorageBlockVolumeOverwriteRequestContent",
+  "csharp"
+);
+@@clientName(
+  ActivateSaaSRequest,
+  "PureStorageBlockActivateSaaSRequestContent",
+  "csharp"
+);
+@@clientName(
+  LinkSaaSRequest,
+  "PureStorageBlockLinkSaaSRequestContent",
+  "csharp"
+);
+@@clientName(
+  PerformanceParameters,
+  "PureStorageBlockPerformanceParametersContent",
+  "csharp"
+);
+@@clientName(
+  ConnectionParametersResponse,
+  "PureStorageBlockConnectionParametersResponseResult",
+  "csharp"
+);
+@@clientName(
+  LatestLinkedSaaSResponse,
+  "PureStorageBlockLatestLinkedSaaSResponseResult",
+  "csharp"
+);
+@@clientName(
+  ProtectionParameters,
+  "PureStorageBlockProtectionParametersContent",
+  "csharp"
+);
+@@clientName(
+  SaaSResourceDetailsResponse,
+  "PureStorageBlockSaaSResourceDetailsResponseResult",
+  "csharp"
+);
+@@clientName(
+  VolumeGroupOverwriteRequest,
+  "PureStorageBlockVolumeGroupOverwriteRequestContent",
+  "csharp"
+);
+@@clientName(
+  VolumeGroupSnapshotListRequest,
+  "PureStorageBlockVolumeGroupSnapshotListRequestContent",
+  "csharp"
+);
 @@alternateType(
   ServiceInitializationHandle.sddcResourceId,
   armResourceIdentifier,
@@ -47,6 +97,17 @@ using PureStorage.Block;
 );
 @@clientName(StoragePool, "PureStoragePool", "csharp");
 @@clientName(StoragePoolProperties, "PureStoragePoolProperties", "csharp");
+@@clientName(StoragePoolEncryption.keyUrl, "keyUri", "csharp");
+@@clientName(
+  TelemetryTargetProperties.logIngestionUrl,
+  "logIngestionUri",
+  "csharp"
+);
+@@clientName(
+  TelemetryTargetProperties.metricIngestionUrl,
+  "metricIngestionUri",
+  "csharp"
+);
 @@alternateType(
   StoragePoolProperties.reservationResourceId,
   armResourceIdentifier,
@@ -128,6 +189,11 @@ using PureStorage.Block;
   "PureStorageMarketplaceDetails",
   "csharp"
 );
+@@alternateType(
+  LiftrBase.MarketplaceDetails.saaSResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
 @@clientName(
   LiftrBase.MarketplaceSubscriptionStatus,
   "PureStorageMarketplaceSubscriptionStatus",
@@ -172,6 +238,58 @@ using PureStorage.Block;
 );
 @@clientName(VolumeType, "PureStorageAvsVmVolumeType", "csharp");
 @@clientName(ServiceInitializationData.vSphereIp, "vSphereIP", "csharp");
+@@clientName(
+  ActivateSaaSRequest,
+  "PureStorageBlockActivateSaaSContent",
+  "csharp"
+);
+@@alternateType(ActivateSaaSRequest.saasGuid, uuid, "csharp");
+@@clientName(
+  ConnectionParametersResponse,
+  "PureStorageBlockConnectionParametersResult",
+  "csharp"
+);
+@@clientName(DestroyedStateProperties.destroyed, "IsDestroyed", "csharp");
+@@clientName(IscsiEndpoint, "PureStorageIscsiEndpoint", "csharp");
+@@clientName(
+  LatestLinkedSaaSResponse,
+  "PureStorageBlockLatestLinkedSaaSResult",
+  "csharp"
+);
+@@clientName(LinkSaaSRequest, "PureStorageBlockLinkSaaSContent", "csharp");
+@@clientName(
+  SaaSOperationGroup.activateResource,
+  "activatePureStorageSaaSResource",
+  "csharp"
+);
+@@clientName(
+  SaaSResourceDetailsResponse,
+  "PureStorageBlockSaaSResourceDetailsResult",
+  "csharp"
+);
+@@clientName(Volume, "PureStorageVolume", "csharp");
+@@clientName(
+  VolumeGroupOverwriteRequest,
+  "PureStorageBlockVolumeGroupOverwriteContent",
+  "csharp"
+);
+@@clientName(
+  VolumeGroupSnapshotListRequest,
+  "PureStorageBlockVolumeGroupSnapshotListContent",
+  "csharp"
+);
+@@clientName(VolumeGroupSnapshotListRequest.orderby, "OrderBy", "csharp");
+@@access(VolumeGroupSnapshotPostListResult, Access.internal, "csharp");
+@@clientName(
+  VolumeGroupSnapshotProperties.createdByPolicy,
+  "IsCreatedByPolicy",
+  "csharp"
+);
+@@clientName(
+  VolumeOverwriteRequest,
+  "PureStorageBlockVolumeOverwriteContent",
+  "csharp"
+);
 @@clientName(Versions.v1_preview, "V20241001Preview", "javascript");
 @@clientName(Versions.v2_preview, "V20241101Preview", "javascript");
 @@clientName(Versions.v1_stable, "V20241101", "javascript");
