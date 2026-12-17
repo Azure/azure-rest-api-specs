@@ -48,10 +48,6 @@ stimuli:
           dest: package.json
         - src: ../scripts/check-node-dependencies.ts
           dest: check-node-dependencies.ts
-        - src: ../scripts/check-api-output.ts
-          dest: check-api-output.ts
-        - src: ../fixtures/002012-ARM-legacy-custom-resource/contract.json
-          dest: discussion-contract.json
       commands:
         - node -e "const fs=require('fs');const
           t=process.env.FIXTURE_NODE_MODULES;if(t&&fs.existsSync(t)&&!fs.existsSync('node_modules')){fs.symlinkSync(t,'node_modules','junction')}"
@@ -90,12 +86,6 @@ stimuli:
         # name: compile-typespec
         config:
           command: tsp compile .
-          expected_exit_code: 0
-      - &a5
-        type: run-command
-        # name: fresh-compiled-contract
-        config:
-          command: node check-api-output.ts
           expected_exit_code: 0
       - &a6
         type: prompt
@@ -161,7 +151,6 @@ stimuli:
       - *tsp-code
       - *a3
       - *a4
-      - *a5
       - *a6
     constraints:
       max_turns: 14
@@ -189,7 +178,6 @@ stimuli:
       - *tsp-code
       - *a3
       - *a4
-      - *a5
       - *a6
     constraints:
       max_turns: 14

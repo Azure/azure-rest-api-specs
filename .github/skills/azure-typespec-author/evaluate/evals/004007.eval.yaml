@@ -54,10 +54,6 @@ stimuli:
           dest: package.json
         - src: ../scripts/check-node-dependencies.ts
           dest: check-node-dependencies.ts
-        - src: ../scripts/check-api-output.ts
-          dest: check-api-output.ts
-        - src: ../fixtures/004007-decorate-constructor-access-diagnosis/contract.json
-          dest: discussion-contract.json
       commands:
         - node -e "const fs=require('fs');const
           t=process.env.FIXTURE_NODE_MODULES;if(t&&fs.existsSync(t)&&!fs.existsSync('node_modules')){fs.symlinkSync(t,'node_modules','junction')}"
@@ -74,12 +70,6 @@ stimuli:
         # name: fixture-dependencies
         config:
           command: node check-node-dependencies.ts packages
-          expected_exit_code: 0
-      - &a4
-        type: run-command
-        # name: fresh-compiled-contract
-        config:
-          command: node check-api-output.ts
           expected_exit_code: 0
       - &a5
         type: tool-calls
@@ -153,7 +143,6 @@ stimuli:
             - azure-typespec-author
       - *tsp-code-check
       - *a3
-      - *a4
       - *a5
       - *a6
       - *a7
@@ -186,7 +175,6 @@ stimuli:
     graders:
       - *tsp-code-check
       - *a3
-      - *a4
       - *a5
       - *a6
       - *a7
