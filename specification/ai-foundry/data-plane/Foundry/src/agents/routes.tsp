@@ -720,20 +720,19 @@ interface Agents {
       /** The opaque Session identifier. */
       @path("session_name") session_id: string;
 
-      /** Exactly one message, cancellation, function result, or supported approval response in an events array. */
+      /** Exactly one client event in an events array: a message, a cancellation, a tool result, an approval result, or an elicitation result. */
       @body body: SessionSubmitEventsContent;
     },
     SessionEventsAccepted
   >;
 
   /**
-   * Streams Firefly lifecycle events and native Copilot events as SSE.
-   * Build state from agent.session.* events, saved items, and GET responses. These win on conflict.
-   * copilot.* events carry native camelCase data for live text, reasoning, tool progress, usage, and notices.
-   * They can be ignored without losing durable state and must not drive client state transitions.
-   * Root and child turns share event types; turn.subagent_id distinguishes them when a turn is present.
-   * A native event's turn_id is the running root Firefly turn; data.turnId, when present, is a Copilot loop turn.
-   * Native subagent_id identifies the child. Item history uses the item's own containing turn_id.
+   * Streams Session events as SSE.
+   * Session, turn, item, subagent, and Environment events report saved state. Saved items and GET responses win on conflict.
+   * Message, reasoning summary, and tool output deltas and tool progress are live only. They do not replay,
+   * and a client that ignores them still sees the correct final state.
+   * Root and child turns share event types. An event's subagent_id names the child agent, or is null for the root agent.
+   * Item history uses the item's own turn_id.
    * This is not a durable event list, replay API, or dedicated child-history endpoint.
    * No Last-Event-ID or sequence cursor is accepted. Reconnect by buffering a new stream and
    * reconciling Session, turn, and item snapshots. Live events can be lost on disconnect or takeover.
@@ -809,7 +808,7 @@ interface Agents {
   >;
 
   /**
-   * Lists saved items for one root turn, with the same native payloads and page shape as the Session items list.
+   * Lists saved items for one root turn, with the same item shapes and page shape as the Session items list.
    * A missing turn or a child/subagent turn returns 404 on this root-turn route.
    * Uses existing endpoint interact/action authorization and service-side creator isolation.
    */

@@ -2,752 +2,492 @@ using TypeSpec.OpenAPI;
 
 namespace Azure.AI.Projects;
 
-/** Firefly's saved-item envelope. Resource metadata may be absent on older stored items. */
+/** The item envelope. Each kind's own fields sit next to these fields, with no data wrapper. */
 model SessionItemBase {
-  /** The item discriminator. */
-  type: string;
+  /** The item kind. Clients must accept unknown kinds. */
+  kind: string;
 
-  /** The stable item identifier. */
+  /** The item identifier. An answer to a waiting item names it by this ID. */
   id: string;
 
-  /** The resource kind, when returned. */
-  object?: "agent.session.item";
+  /** The item's state. Every kind uses the same values. */
+  status: SessionItemStatus;
 
-  /** The owning Session, when returned. */
-  session_id?: string;
-
-  /** The containing turn, not the target turn of a subagent call. */
+  /** The turn that contains the item. */
   turn_id: string;
 
-  /** The child that ran or received the item, or null for the root. A task's child link is child_subagent_id instead. */
-  subagent_id?: string | null;
+  /** The child agent that made the item, or null for the root agent. A subagent tool call names the child it acts on in child_subagent_id instead. */
+  subagent_id: string | null;
 
   /** Creation time as Unix seconds. */
   @encode("unixTimestamp", int64)
   created_at: utcDateTime;
 
-  /** Completion time as Unix seconds, when returned, or null before completion. */
+  /** Completion time as Unix seconds, or null until the item is final. */
   @encode("unixTimestamp", int64)
-  completed_at?: utcDateTime | null;
-
-  /** The item's current state. Tool calls are completed in place. */
-  status: SessionItemStatus;
+  completed_at: utcDateTime | null;
 }
 
-/** States of a saved message or tool execution. */
+/** Item states. Every kind uses the same values. Clients must accept unknown values. */
 union SessionItemStatus {
   string,
 
-  /** The item is being produced or executed. */
+  /** The item is running or streaming. */
   in_progress: "in_progress",
 
-  /** A caller-run function is waiting for its result. */
+  /** The item waits for the caller. It is in the Session's required_actions, and the Session is requires_action. */
   waiting: "waiting",
 
-  /** The item completed successfully. */
+  /** The item ended normally. For an approval, this includes a denial; the answer is in decision. */
   completed: "completed",
 
-  /** The turn ended before the item completed. */
-  incomplete: "incomplete",
-
-  /** The item failed. */
+  /** The item ended with an error. */
   failed: "failed",
+
+  /** The item stopped before it ended: a cancellation, a timeout, or the end of its turn. */
+  incomplete: "incomplete",
 }
 
-/** Four current item kinds and older shapes returned as stored until their Sessions expire. Clients must ignore unknown item types and fields. */
-@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
+/** One saved record of a Session: an input, a reply, a reasoning summary, a tool call, or a request to the caller. Clients must accept unknown kinds and fields. */
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "kind" })
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
 union SessionItem extends SessionItemBase {
   `user.message`: SessionUserMessageItem,
-  `copilot.assistant.message`: SessionCopilotAssistantMessageItem,
-  `copilot.assistant.reasoning`: SessionCopilotAssistantReasoningItem,
-  `copilot.tool.execution`: SessionCopilotToolExecutionItem,
-  message: SessionMessageItem,
-  reasoning: SessionReasoningItem,
-  function_call: SessionFunctionCallItem,
-  function_call_output: SessionFunctionCallOutputItem,
-  mcp_call: SessionMcpCallItem,
-  command_execution: SessionCommandExecutionItem,
-  tool_call: SessionLegacyToolCallItem,
-  subagent_call: SessionSubagentCallItem,
-  create_subagent_call: SessionCreateSubagentCallItem,
-  send_subagent_input_call: SessionSendSubagentInputCallItem,
-  wait_for_subagents_call: SessionWaitForSubagentsCallItem,
-  agent_message: SessionAgentMessageItem,
-  task_call: SessionTaskCallItem,
-  read_agent_call: SessionReadAgentCallItem,
-  write_agent_call: SessionWriteAgentCallItem,
-  bash_call: SessionBashCallItem,
-  read_bash_call: SessionReadBashCallItem,
-  stop_bash_call: SessionStopBashCallItem,
-  list_bash_call: SessionListBashCallItem,
-  view_call: SessionViewCallItem,
-  create_call: SessionCreateCallItem,
-  edit_call: SessionEditCallItem,
-  glob_call: SessionGlobCallItem,
-  grep_call: SessionGrepCallItem,
-  web_fetch_call: SessionWebFetchCallItem,
-  todo_create_call: SessionTodoCreateCallItem,
-  todo_update_call: SessionTodoUpdateCallItem,
-  todo_list_call: SessionTodoListCallItem,
-  todo_get_call: SessionTodoGetCallItem,
+  `assistant.message`: SessionAssistantMessageItem,
+  `assistant.reasoning`: SessionAssistantReasoningItem,
+  `tool.call`: SessionToolCallItem,
+  `approval.request`: SessionApprovalRequestItem,
+  `elicitation.request`: SessionElicitationRequestItem,
 }
 
-/** A user message saved by the service. */
+/** Common discriminator for typed content blocks. */
+model SessionContentBlockBase {
+  /** The block kind, which is a media type such as text. Clients must accept unknown block kinds. */
+  kind: string;
+}
+
+/** One piece of content of one kind. Text is the only block kind at launch. A long text is one block that can stream as many deltas. */
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "kind" })
+union SessionContentBlock extends SessionContentBlockBase {
+  text: SessionTextBlock,
+}
+
+/** A text block. Structured data is sent as JSON text in a text block. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+@example(#{ kind: "text", text: "README.md\n" })
+model SessionTextBlock extends SessionContentBlockBase {
+  /** The block kind. */
+  kind: "text";
+
+  /** The text. */
+  text: string;
+}
+
+/** The input that a user or client sent. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 @example(#{
-  type: "user.message",
-  id: "item_input",
-  turn_id: "turn_1",
-  created_at: utcDateTime.fromISO("2026-11-05T18:00:00Z"),
+  kind: "user.message",
+  id: "item_U",
   status: "completed",
-  data: #{ content: "Summarize the release notes." },
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:00Z"),
+  completed_at: utcDateTime.fromISO("2026-12-16T10:00:00Z"),
+  content: #[#{ kind: "text", text: "Summarize the README" }],
 })
 model SessionUserMessageItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "user.message";
+  /** The item kind. */
+  kind: "user.message";
 
-  /** The message text and retained file attachments. */
-  data: SessionUserMessageData;
+  /** The message content as typed blocks. */
+  content: SessionContentBlock[];
 }
 
-/** The native user-message payload. */
-model SessionUserMessageData {
-  /** The message text. */
-  content: string;
-
-  /** Public file references; internal file digests are not returned. */
-  attachments?: SessionItemInputFile[];
-
-  ...Record<unknown>;
-}
-
-/** A root assistant message, including commentary, or a child's final message. Split messages are joined into one saved item. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionCopilotAssistantMessageItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "copilot.assistant.message";
-
-  /** The native message payload. */
-  data: SessionCopilotAssistantMessageData;
-}
-
-/** Assistant message text and available Copilot metadata. Copied metadata may be omitted to meet item size limits. */
-model SessionCopilotAssistantMessageData {
-  /** The message text. */
-  content: string;
-
-  /** The Copilot message identifier, when retained. */
-  messageId?: string;
-
-  /** Whether the text is commentary or a final answer. */
-  phase?: SessionMessagePhase;
-
-  /** The model that produced the message. */
-  `model`?: string;
-
-  /** The output token count reported by Copilot. */
-  outputTokens?: int64;
-
-  /** Native tool requests, including their Copilot names and metadata. Arguments may be omitted; the execution item retains them. */
-  toolRequests?: Record<unknown>[];
-
-  ...Record<unknown>;
-}
-
-/** A provider-supplied reasoning summary, not raw reasoning. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionCopilotAssistantReasoningItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "copilot.assistant.reasoning";
-
-  /** The native summary payload. */
-  data: SessionCopilotAssistantReasoningData;
-}
-
-/** Reasoning-summary text and available Copilot metadata. */
-model SessionCopilotAssistantReasoningData {
-  /** The reasoning summary. */
-  content: string;
-
-  /** The Copilot reasoning identifier, when retained. */
-  reasoningId?: string;
-
-  /** The model that produced the summary. */
-  `model`?: string;
-
-  ...Record<unknown>;
-}
-
-/** One built-in, MCP, subagent, or caller-run function execution, updated in place with its result. */
+/** A reply from the model. Its text streams in agent.session.turn.message.delta events; this item is the source of truth. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 @example(#{
-  type: "copilot.tool.execution",
-  id: "item_tool",
-  turn_id: "turn_1",
-  created_at: utcDateTime.fromISO("2026-11-05T18:00:01Z"),
-  status: "waiting",
-  data: #{
-    toolCallId: "call_1",
-    toolName: "fn-lookup_release",
-    arguments: #{ version: "1.0" },
-  },
-})
-@example(#{
-  type: "copilot.tool.execution",
-  id: "item_shell",
-  turn_id: "turn_1",
-  created_at: utcDateTime.fromISO("2026-11-05T18:00:02Z"),
+  kind: "assistant.message",
+  id: "item_M",
   status: "completed",
-  data: #{
-    toolCallId: "call_2",
-    toolName: "bash",
-    arguments: #{ command: "pwd", description: "Show the working directory" },
-    success: true,
-    result: #{ content: "/workspace" },
-    shellExecution: #{ exitCode: 0 },
-  },
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:04Z"),
+  completed_at: utcDateTime.fromISO("2026-12-16T10:00:06Z"),
+  phase: "final_answer",
+  content: #[
+    #{
+      kind: "text",
+      text: "The README explains how to build and test the project.",
+    }
+  ],
 })
-model SessionCopilotToolExecutionItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "copilot.tool.execution";
+model SessionAssistantMessageItem extends SessionItemBase {
+  /** The item kind. */
+  kind: "assistant.message";
 
-  /** The child started by a task call, or null when no child was linked. This is not the child executing the item. */
-  child_subagent_id?: string | null;
+  /** The reply as typed blocks. Today Firefly sends one text block for each message; clients must accept more than one. */
+  content: SessionContentBlock[];
 
-  /** Native Copilot start fields and, once ended, completion fields. */
-  data: SessionCopilotToolExecutionData;
-}
-
-/** Native start and completion data after Firefly's field filtering. Additional native fields retain their names and values. */
-model SessionCopilotToolExecutionData {
-  /** The tool call identifier, also used to answer a caller-run function. */
-  toolCallId: string;
-
-  /** Copilot's tool name, such as bash, task, read_agent, an MCP tool, or a caller function's fn- runtime name. */
-  toolName: string;
-
-  /** The model's tool arguments, unchanged. */
-  arguments: Record<unknown>;
-
-  /** The configured MCP server label, when applicable. */
-  mcpServerName?: string;
-
-  /** The tool name on its MCP server, when applicable. */
-  mcpToolName?: string;
-
-  /** Whether the execution succeeded, present after completion. */
-  success?: boolean;
-
-  /** The successful result as received by the model. */
-  result?: SessionCopilotToolExecutionResult;
-
-  /** The failure as received by the model. */
-  error?: SessionCopilotToolExecutionError;
-
-  /** The environment-reported exit code for a shell execution. */
-  shellExecution?: SessionShellExecutionResult;
-
-  ...Record<unknown>;
-}
-
-/** The native successful result, including available detailed or structured content and citations. Internal binaryResultsForLlm and uiResource fields are not returned. */
-model SessionCopilotToolExecutionResult {
-  /** The full result text. */
-  content: string;
-
-  ...Record<unknown>;
-}
-
-/** A failed or interrupted tool execution. */
-model SessionCopilotToolExecutionError {
-  /** The failure text received by the model. */
-  message: string;
-
-  /** A failure category, when available. */
-  code?: string;
-
-  ...Record<unknown>;
-}
-
-/** The shell result reported by the Environment. */
-model SessionShellExecutionResult {
-  /** The process exit code. A nonzero code does not by itself mean the tool failed. */
-  exitCode: int64;
+  /** Whether the reply is a step or the final answer. */
+  phase?: SessionMessagePhase;
 }
 
 /** The purpose of an assistant message. */
 union SessionMessagePhase {
   string,
 
-  /** Progress or explanatory text. */
+  /** A step, such as progress or explanatory text. */
   commentary: "commentary",
 
   /** A final answer. */
   final_answer: "final_answer",
 }
 
-/** Common discriminator for content in older saved messages. */
-model SessionItemContentBase {
-  /** The content discriminator. */
-  type: string;
-}
-
-/** Content parts preserved in older saved messages. */
-@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
-union SessionItemContent extends SessionItemContentBase {
-  input_text: SessionItemInputText,
-  output_text: SessionItemOutputText,
-  input_file: SessionItemInputFile,
-}
-
-/** A saved input text part. */
+/** A summary of the model's reasoning, the same as the summary of an OpenAI reasoning item. Raw and encrypted reasoning are never sent. A model with no reasoning makes none. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionItemInputText extends SessionItemContentBase {
-  /** The content discriminator. */
-  type: "input_text";
+@example(#{
+  kind: "assistant.reasoning",
+  id: "item_R",
+  status: "completed",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:01Z"),
+  completed_at: utcDateTime.fromISO("2026-12-16T10:00:03Z"),
+  summary: #[#{ kind: "text", text: "Read README.md, then summarize it." }],
+})
+model SessionAssistantReasoningItem extends SessionItemBase {
+  /** The item kind. */
+  kind: "assistant.reasoning";
 
-  /** The input text. */
-  text: string;
+  /** The summary as typed blocks. Today Firefly sends one text block for each summary; clients must accept more than one. */
+  summary: SessionContentBlock[];
 }
 
-/** A saved output text part. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionItemOutputText extends SessionItemContentBase {
-  /** The content discriminator. */
-  type: "output_text";
-
-  /** The output text. */
-  text: string;
-}
-
-/** A public file attachment in a saved message. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionItemInputFile extends SessionItemContentBase {
-  /** The content discriminator. */
-  type: "input_file";
-
-  /** The file's workspace path. */
-  path: string;
-
-  /** The Foundry file identifier, when referenced. */
-  file_id?: string;
-
-  /** The supplied filename, when available. */
-  filename?: string;
-
-  /** The file size, when known. */
-  bytes?: int64;
-}
-
-/** An older message record. New messages use user.message or copilot.assistant.message. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionMessageItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "message";
-
-  /** The message author. */
-  role: SessionMessageRole;
-
-  /** The assistant message phase, when recorded. */
-  phase?: SessionMessagePhase;
-
-  /** The saved message content. */
-  content: SessionItemContent[];
-}
-
-/** Authors of older saved message items. */
-union SessionMessageRole {
-  /** A caller-supplied message. */
-  user: "user",
-
-  /** A harness-generated message. */
-  assistant: "assistant",
-}
-
-/** An older reasoning-summary record. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionReasoningItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "reasoning";
-
-  /** The saved summary parts. */
-  summary: SessionSummaryText[];
-}
-
-/** A reasoning-summary text part. */
-model SessionSummaryText {
-  /** The content discriminator. */
-  type: "summary_text";
-
-  /** The summary text. */
-  text: string;
-}
-
-/** An older caller-run function record. New calls use copilot.tool.execution. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionFunctionCallItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "function_call";
-
-  /** The function call identifier. */
-  call_id: string;
-
-  /** The configured function name. */
-  name: string;
-
-  /** The function arguments as JSON text. */
-  arguments: string;
-}
-
-/** An older caller-run function result. New results complete their execution item in place. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionFunctionCallOutputItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "function_call_output";
-
-  /** The answered function call. */
-  call_id: string;
-
-  /** The successful output, omitted on failure. */
-  output?: SessionFunctionCallOutput;
-
-  /** The caller's error text, omitted on success. */
-  error?: string;
-}
-
-/** The successful output of an older caller-run function. */
-#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Function output accepts text or an array of text parts, not models with a shared discriminator."
-union SessionFunctionCallOutput {
+/** Where a called tool comes from. Clients show a default card with the tool name, arguments, and output text for an unknown value. */
+union SessionToolType {
   string,
-  SessionItemInputText[],
+
+  /** A function the customer declares. The client runs it and sends the result. */
+  function: "function",
+
+  /** A tool on an MCP server the customer declares. */
+  mcp: "mcp",
+
+  /** A tool that comes with every managed agent and is not declared, such as bash, view, edit, grep, skill, or a subagent tool. Firefly runs it. */
+  builtin: "builtin",
+
+  /** The Foundry hosted web search tool. */
+  web_search: "web_search",
+
+  /** The Foundry hosted code interpreter tool. */
+  code_interpreter: "code_interpreter",
+
+  /** The Foundry hosted file search tool. */
+  file_search: "file_search",
+
+  /** A Foundry hosted OpenAPI tool. */
+  openapi: "openapi",
 }
 
-/** An older MCP execution record. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionMcpCallItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "mcp_call";
+/** The called tool. For declared tools, type selects the client card; for builtin tools, name does. */
+@example(#{ type: "mcp", name: "microsoft_docs_search", server_label: "learn" })
+model SessionTool {
+  /** Where the tool comes from. A hosted tool uses the type of its entry in agent_definition.tools. */
+  type: SessionToolType;
 
-  /** The MCP tool name. */
+  /** What the model called: the function, the MCP tool, the hosted tool's operation, or the builtin tool. */
   name: string;
 
-  /** The configured server label. */
+  /** The label the customer gave the declared tool in agent_definition.tools: its server_label for MCP, its name for OpenAPI or another named hosted tool, otherwise its type. Absent for function and builtin tools. */
+  server_label?: string;
+}
+
+/** Item failure categories. Clients must accept unknown values. */
+union SessionItemErrorCode {
+  string,
+
+  /** The tool reported an error. */
+  tool_error: "tool_error",
+
+  /** The caller denied the approval for the call. */
+  denied: "denied",
+
+  /** No approval for the call arrived in time. */
+  approval_timeout: "approval_timeout",
+
+  /** A sign-in that the call needs did not complete. */
+  sign_in_required: "sign_in_required",
+}
+
+/** Why an item failed. */
+model SessionItemError {
+  /** A machine-readable failure category. */
+  code: SessionItemErrorCode;
+
+  /** A customer-safe explanation. */
+  message: string;
+}
+
+/** Every tool call: builtin, hosted, MCP, and customer function, including subagent operations and skill loads. Only a customer function waits for the caller; while an approval or sign-in for the call waits, the call stays in_progress. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+@example(#{
+  kind: "tool.call",
+  id: "item_A",
+  status: "completed",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:01Z"),
+  completed_at: utcDateTime.fromISO("2026-12-16T10:00:02Z"),
+  tool: #{ type: "builtin", name: "bash" },
+  arguments: #{ command: "ls" },
+  output: #[#{ kind: "text", text: "README.md\n" }],
+  exit_code: 0,
+})
+@example(#{
+  kind: "tool.call",
+  id: "item_F",
+  status: "waiting",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:03Z"),
+  completed_at: null,
+  tool: #{ type: "function", name: "get_weather" },
+  arguments: #{ city: "Paris" },
+})
+@example(#{
+  kind: "tool.call",
+  id: "item_W",
+  status: "completed",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:04Z"),
+  completed_at: utcDateTime.fromISO("2026-12-16T10:00:05Z"),
+  tool: #{ type: "web_search", name: "web_search", server_label: "web_search" },
+  arguments: #{ query: "Firefly release notes" },
+  output: #[#{ kind: "text", text: "Firefly 1.2 adds approvals." }],
+})
+@example(#{
+  kind: "tool.call",
+  id: "item_D",
+  status: "failed",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:06Z"),
+  completed_at: utcDateTime.fromISO("2026-12-16T10:00:09Z"),
+  tool: #{ type: "mcp", name: "microsoft_docs_search", server_label: "learn" },
+  arguments: #{ query: "AKS pod budget" },
+  error: #{ code: "denied", message: "not now" },
+})
+@example(#{
+  kind: "tool.call",
+  id: "item_S",
+  status: "completed",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:10Z"),
+  completed_at: utcDateTime.fromISO("2026-12-16T10:00:10Z"),
+  tool: #{ type: "builtin", name: "create_subagent" },
+  child_subagent_id: "sub_1",
+  arguments: #{
+    agent_type: "explore",
+    name: "scan",
+    prompt: "Find every TODO in src/",
+    background: true,
+  },
+  output: #[],
+})
+model SessionToolCallItem extends SessionItemBase {
+  /** The item kind. */
+  kind: "tool.call";
+
+  /** The called tool. */
+  tool: SessionTool;
+
+  /** The model's arguments. Keys are the tool's own and are not renamed. */
+  arguments: Record<unknown>;
+
+  /** The output as typed blocks, present when the call completed. It can be empty, such as for a background subagent. */
+  output?: SessionContentBlock[];
+
+  /** Why the call failed, present when the status is failed. */
+  error?: SessionItemError;
+
+  /** The process exit code of a shell call. A nonzero code does not by itself mean the call failed. */
+  exit_code?: int32;
+
+  /** The child agent that a subagent tool call acts on. Items that the child itself makes carry its ID in subagent_id. */
+  child_subagent_id?: string;
+}
+
+/** Common discriminator for what an approval or elicitation is about. */
+model SessionRequestSubjectBase {
+  /** What the subject is. When the subject is an item, this is the item's kind. Clients must accept unknown values. */
+  kind: string;
+}
+
+/** What an approval or elicitation is about. An item subject points to the item and copies none of its fields; any other subject carries its own fields. */
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "kind" })
+union SessionRequestSubject extends SessionRequestSubjectBase {
+  `tool.call`: SessionToolCallSubject,
+  `mcp.server`: SessionMcpServerSubject,
+}
+
+/** A tool.call item that needs an approval or a sign-in. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionToolCallSubject extends SessionRequestSubjectBase {
+  /** The subject kind. */
+  kind: "tool.call";
+
+  /** The tool.call item. */
+  item_id: string;
+}
+
+/** An MCP server that needs a sign-in before any call, or that asks the user for input. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+model SessionMcpServerSubject extends SessionRequestSubjectBase {
+  /** The subject kind. */
+  kind: "mcp.server";
+
+  /** The customer's label for the MCP server in agent_definition.tools. */
   server_label: string;
-
-  /** The arguments as JSON text. */
-  arguments: string;
-
-  /** The result, or null before completion or on failure. */
-  output: string | null;
-
-  /** The recorded JSON error, or null when no error was reported. */
-  error: unknown;
-
-  /** The child whose call this is, when applicable. */
-  subagent_id?: string;
 }
 
-/** An older command execution record. */
+/** The caller's answer to an approval. */
+model SessionApprovalDecision {
+  /** Whether the caller allowed the action. */
+  approved: boolean;
+
+  /** The caller's reason. The model gets the reason for a denial. */
+  reason?: string;
+}
+
+/** A yes or no question that only the caller can answer, such as whether a tool can run. Each approval is its own item, and the turn continues when every waiting item has an answer. A denial or a timeout fails the tool call with denied or approval_timeout. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionCommandExecutionItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "command_execution";
+@example(#{
+  kind: "approval.request",
+  id: "item_B",
+  status: "waiting",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:07Z"),
+  completed_at: null,
+  message: "Allow microsoft_docs_search on learn?",
+  subject: #{ kind: "tool.call", item_id: "item_A" },
+})
+@example(#{
+  kind: "approval.request",
+  id: "item_B",
+  status: "completed",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:07Z"),
+  completed_at: utcDateTime.fromISO("2026-12-16T10:00:09Z"),
+  message: "Allow microsoft_docs_search on learn?",
+  subject: #{ kind: "tool.call", item_id: "item_A" },
+  decision: #{ approved: false, reason: "not now" },
+})
+model SessionApprovalRequestItem extends SessionItemBase {
+  /** The item kind. */
+  kind: "approval.request";
 
-  /** The command that ran. */
-  command: string;
+  /** The question to show with Allow and Deny. A client that does not know the subject kind shows this message. */
+  message: string;
 
-  /** The working directory, when recorded. */
-  cwd?: string;
+  /** What needs approval. Only tool.call exists at launch. */
+  subject: SessionRequestSubject;
 
-  /** The process exit code, when recorded. */
-  exit_code?: int64;
-
-  /** The captured output, when recorded. */
-  output?: string;
-
-  /** The elapsed duration in milliseconds, when recorded. */
-  duration_ms?: int64;
-
-  /** The child whose command this is, when applicable. */
-  subagent_id?: string;
+  /** The caller's answer, present once answered. */
+  decision?: SessionApprovalDecision;
 }
 
-/** Informational child token usage, already included in root-turn usage. */
-model SessionSubagentUsage {
-  /** The child's total token count. */
-  @minValue(0)
-  total_tokens: int64;
+/** How the user answers an elicitation. Clients must accept unknown values. */
+union SessionElicitationMode {
+  string,
+
+  /** The user opens a link, such as a sign-in page, then answers. */
+  url: "url",
+
+  /** The user fills a form. Reserved; not sent at launch. */
+  form: "form",
 }
 
-/** An older foreground delegation record. */
+/** The user's answer to an elicitation. */
+union SessionElicitationAction {
+  string,
+
+  /** The user did what was asked. For a sign-in, the user signed in. */
+  accept: "accept",
+
+  /** The user declined. */
+  decline: "decline",
+
+  /** The user dismissed the request without choosing. */
+  cancel: "cancel",
+}
+
+/** The caller's answer to an elicitation. */
+model SessionElicitationAnswer {
+  /** The user's answer. */
+  action: SessionElicitationAction;
+
+  /** The form values, only for accept in form mode. Keys are the form's own. */
+  content?: Record<unknown>;
+}
+
+/** A request that the user does something: sign in at a link, or fill a form (reserved). The turn waits in the same way as for an approval. A client that did not declare the mode at Session creation gets the item as incomplete at once. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionSubagentCallItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "subagent_call";
-
-  /** The child executing the call. */
-  subagent_id: string;
-
-  /** The harness-defined child agent type. */
-  agent_type: string;
-
-  /** The child name. */
-  name: string;
-
-  /** The delegated task description. */
-  description: string;
-
-  /** The prompt sent to the child. */
-  prompt: string;
-
-  /** The child's output, or null before a result is available. */
-  output: string | null;
-
-  /** The recorded JSON error, or null when no error was reported. */
-  error: unknown;
-
-  /** Child token usage, when reported. */
-  usage?: SessionSubagentUsage;
-}
-
-/** An older background delegation record. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionCreateSubagentCallItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "create_subagent_call";
-
-  /** The requesting agent. */
-  agent_id: string;
-
-  /** The created child, or null when refused. */
-  subagent_id: string | null;
-
-  /** The child agent type, when known. */
-  agent_type: string | null;
-
-  /** The child name, when known. */
-  name: string | null;
-
-  /** The prompt as saved content parts. */
-  content: SessionItemContent[];
-
-  /** The selected model, when known. */
-  `model`: string | null;
-
-  /** The selected effort, when known. */
-  reasoning_effort: string | null;
-
-  /** The recorded JSON error, or null when no error was reported. */
-  error: unknown;
-}
-
-/** An older message sent to one child. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionSendSubagentInputCallItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "send_subagent_input_call";
-
-  /** The requesting agent. */
-  sender_agent_id: string;
-
-  /** The target child, or null if it could not be resolved. */
-  recipient_agent_id: string | null;
-
-  /** The message as saved content parts. */
-  content: SessionItemContent[];
-
-  /** The recorded JSON error, or null when no error was reported. */
-  error: unknown;
-}
-
-/** An older child-status read. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionWaitForSubagentsCallItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "wait_for_subagents_call";
-
-  /** The requesting agent. */
-  sender_agent_id: string;
-
-  /** The children whose status was requested. */
-  recipient_agent_ids: string[];
-
-  /** The recorded JSON error, or null when no error was reported. */
-  error: unknown;
-}
-
-/** An older child-to-parent message. New child answers are returned in the read_agent execution result. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionAgentMessageItem extends SessionItemBase {
-  /** The original item discriminator. */
-  type: "agent_message";
-
-  /** The child sending the message. */
-  sender_agent_id: string;
-
-  /** The agent receiving the message. */
-  recipient_agent_id: string;
-
-  /** The saved answer text. */
-  content: SessionItemOutputText[];
-}
-
-/** An older Copilot task call. New task calls use copilot.tool.execution. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionTaskCallItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "task_call";
-
-  /** The native task arguments as JSON text. */
-  arguments: string;
-
-  /** The child started by the call, or null when refused. */
-  subagent_id: string | null;
-
-  /** The foreground child's output, when available. */
-  output?: string;
-
-  /** The foreground child's token usage, when available. */
-  usage?: SessionSubagentUsage;
-
-  /** The recorded JSON error, or null when no error was reported. */
-  error: unknown;
-}
-
-/** An older Copilot read_agent call. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionReadAgentCallItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "read_agent_call";
-
-  /** The native arguments as JSON text. */
-  arguments: string;
-
-  /** The result received by the model, when available. */
-  output?: string;
-
-  /** The recorded JSON error, or null when no error was reported. */
-  error: unknown;
-}
-
-/** An older Copilot write_agent call. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionWriteAgentCallItem extends SessionItemBase {
-  /** The item discriminator. */
-  type: "write_agent_call";
-
-  /** The native arguments as JSON text. */
-  arguments: string;
-
-  /** The recorded JSON error, or null when no error was reported. */
-  error: unknown;
-}
-
-/** An older built-in tool record, retained under its original discriminator. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionBuiltinCallItem<Type extends string> extends SessionItemBase {
-  /** The original built-in call discriminator. */
-  type: Type;
-
-  /** The model's call identifier. */
-  call_id: string;
-
-  /** The native arguments, unchanged. */
-  arguments: unknown;
-
-  /** The result received by the model, or null when unavailable. */
-  output: string | null;
-
-  /** The recorded JSON error, or null when no error was reported. */
-  error: unknown;
-
-  /** The child whose call this is, when applicable. */
-  subagent_id?: string;
-
-  /** The process exit code, when recorded. */
-  exit_code?: int64;
-
-  /** The shell identifier, when recorded. */
-  shell_id?: string;
-
-  /** The elapsed duration in milliseconds, when recorded. */
-  duration_ms?: int64;
-}
-
-/** An older generic tool invocation accepted by the gateway. New calls use copilot.tool.execution. */
-model SessionLegacyToolCallItem is SessionBuiltinCallItem<"tool_call">;
-
-/** An older bash invocation. */
-model SessionBashCallItem is SessionBuiltinCallItem<"bash_call">;
-
-/** An older read_bash invocation. */
-model SessionReadBashCallItem is SessionBuiltinCallItem<"read_bash_call">;
-
-/** An older stop_bash invocation. */
-model SessionStopBashCallItem is SessionBuiltinCallItem<"stop_bash_call">;
-
-/** An older list_bash invocation. */
-model SessionListBashCallItem is SessionBuiltinCallItem<"list_bash_call">;
-
-/** An older view invocation. */
-model SessionViewCallItem is SessionBuiltinCallItem<"view_call">;
-
-/** An older create invocation. */
-model SessionCreateCallItem is SessionBuiltinCallItem<"create_call">;
-
-/** An older edit invocation. */
-model SessionEditCallItem is SessionBuiltinCallItem<"edit_call">;
-
-/** An older glob invocation. */
-model SessionGlobCallItem is SessionBuiltinCallItem<"glob_call">;
-
-/** An older grep invocation. */
-model SessionGrepCallItem is SessionBuiltinCallItem<"grep_call">;
-
-/** An older web_fetch invocation. */
-model SessionWebFetchCallItem is SessionBuiltinCallItem<"web_fetch_call">;
-
-/** An older todo_create invocation. */
-model SessionTodoCreateCallItem is SessionBuiltinCallItem<"todo_create_call">;
-
-/** An older todo_update invocation. */
-model SessionTodoUpdateCallItem is SessionBuiltinCallItem<"todo_update_call">;
-
-/** An older todo_list invocation. */
-model SessionTodoListCallItem is SessionBuiltinCallItem<"todo_list_call">;
-
-/** An older todo_get invocation. */
-model SessionTodoGetCallItem is SessionBuiltinCallItem<"todo_get_call">;
-
-/** Common fields for current harness output items. */
-model SessionOutputItemBase {
-  ...SessionItemBase;
-}
-
-/** Current Copilot output, excluding user messages and older history-only shapes. */
-@discriminated(#{ envelope: "none", discriminatorPropertyName: "type" })
-@extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
-union SessionOutputItem extends SessionOutputItemBase {
-  `copilot.assistant.message`: SessionOutputMessageItem,
-  `copilot.assistant.reasoning`: SessionOutputReasoningItem,
-  `copilot.tool.execution`: SessionOutputToolExecutionItem,
-}
-
-/** A native assistant message returned as output. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputMessageItem extends SessionOutputItemBase {
-  ...SessionCopilotAssistantMessageItem;
-}
-
-/** A native reasoning summary returned as output. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputReasoningItem extends SessionOutputItemBase {
-  ...SessionCopilotAssistantReasoningItem;
-}
-
-/** A native tool execution returned as output. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionOutputToolExecutionItem extends SessionOutputItemBase {
-  ...SessionCopilotToolExecutionItem;
+@example(#{
+  kind: "elicitation.request",
+  id: "item_C",
+  status: "waiting",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:11Z"),
+  completed_at: null,
+  mode: "url",
+  subject: #{ kind: "tool.call", item_id: "item_G" },
+  message: "Sign in to github to use its tools.",
+  url: "https://login.example/consent",
+})
+@example(#{
+  kind: "elicitation.request",
+  id: "item_E",
+  status: "completed",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:12Z"),
+  completed_at: utcDateTime.fromISO("2026-12-16T10:00:20Z"),
+  mode: "form",
+  subject: #{ kind: "mcp.server", server_label: "deploy" },
+  message: "Pick a region",
+  requested_schema: #{
+    type: "object",
+    properties: #{
+      region: #{ type: "string", `enum`: #["westus2", "eastus"] },
+    },
+    required: #["region"],
+  },
+  response: #{ action: "accept", content: #{ region: "westus2" } },
+})
+model SessionElicitationRequestItem extends SessionItemBase {
+  /** The item kind. */
+  kind: "elicitation.request";
+
+  /** How the user answers. */
+  mode: SessionElicitationMode;
+
+  /** What the request is about. A later form request can have no subject. */
+  subject?: SessionRequestSubject;
+
+  /** The text to show the user. */
+  message: string;
+
+  /** The link for the user to open, in url mode. */
+  url?: url;
+
+  /** The JSON Schema of the form, in form mode. Keys are the server's own. */
+  requested_schema?: Record<unknown>;
+
+  /** The caller's answer, present once answered. */
+  response?: SessionElicitationAnswer;
 }

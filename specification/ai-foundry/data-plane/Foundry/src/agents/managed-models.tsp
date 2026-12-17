@@ -330,8 +330,8 @@ model Session {
   /** The active root turn, or null when no turn is active. */
   active_turn_id: string | null;
 
-  /** Pending client actions, included by GET but not by creation or Session events. */
-  required_actions?: SessionRequiredAction[];
+  /** The items that wait for the caller: customer-function tool calls, approvals, and elicitations. They have the same shape as in the items list. Present when the Session is requires_action. */
+  required_actions?: SessionItem[];
 
   /** Environment selection and current state. */
   environment: SessionEnvironmentState;
