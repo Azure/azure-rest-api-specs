@@ -13,7 +13,7 @@ using TypeSpec.Versioning;
 )
 @service(#{ title: "Microsoft Foundry" })
 @server(
-  "{project_endpoint}",
+  "{endpoint}",
   "Microsoft Foundry",
   {
     @doc("""
