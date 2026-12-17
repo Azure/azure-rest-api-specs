@@ -148,6 +148,15 @@ model ScenarioRunProperties {
   /**
    * Business errors from fault injection — permission and resource state issues.
    */
+  @removed(Microsoft.Chaos.Versions.v2027_01_01)
+  @renamedFrom(Microsoft.Chaos.Versions.v2027_01_01, "executionErrors")
+  @visibility(Lifecycle.Read)
+  legacyExecutionErrors?: ScenarioErrors;
+
+  /**
+   * Business errors encountered during the scenario run, including permission, resource state, and fault cleanup failures when a run fails or is canceled.
+   */
+  @added(Microsoft.Chaos.Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
   executionErrors?: ScenarioErrors;
 
