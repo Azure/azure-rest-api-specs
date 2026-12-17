@@ -26,11 +26,11 @@ using TypeSpec.Versioning;
  * Monitor Management Client
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/missing-operations-endpoint" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
 @armProviderNamespace("microsoft.insights")
 @service(#{ title: "MonitorManagementClient" })
 @versioned(Versions)
 // FIXME: Common type version v2 is not supported for now. Set to v3.
-#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
 @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
 namespace AlertRulesIncidentsApi;
 
