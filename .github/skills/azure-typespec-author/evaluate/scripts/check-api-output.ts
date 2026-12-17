@@ -18,7 +18,7 @@ import {
 } from "@azure-tools/typespec-azure-resource-manager";
 import { createTCGCContext, getAccessOverride } from "@azure-tools/typespec-client-generator-core";
 
-interface DiscussionContract {
+interface CaseContract {
   id: string;
   sourceCase: string;
   mode: "edit" | "diagnosis";
@@ -70,11 +70,11 @@ type Documents = ReadonlyMap<string, SwaggerDocument>;
 const state = process.argv[2] ?? "expected";
 assert.ok(
   ["input", "expected"].includes(state),
-  "Usage: node check-discussion-case.ts [input|expected]",
+  "Usage: node check-api-output.ts [input|expected]",
 );
 const contract = JSON.parse(
   fs.readFileSync("discussion-contract.json", "utf8"),
-) as DiscussionContract;
+) as CaseContract;
 const stable = "stable/2021-11-01/widget.json";
 const preview = "preview/2024-10-01-preview/widget.json";
 const collection =

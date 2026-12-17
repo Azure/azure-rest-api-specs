@@ -100,7 +100,7 @@ function workspace(t: TestContext, fixture: Fixture, state: "input" | "expected"
     path.join(root, "discussion-contract.json"),
   );
   fs.copyFileSync(
-    path.join(evaluate, "scripts", "check-discussion-case.ts"),
+    path.join(evaluate, "scripts", "check-api-output.ts"),
     path.join(root, "check.ts"),
   );
   return root;
@@ -199,7 +199,7 @@ void test("all YAML modes have valid fixture mappings and share the same outcome
         "Trigger, forced, and no-skill modes must grade the same actual outcome.",
       );
       assert.ok(
-        graders.some((grader) => grader.config.command === "node check-discussion-case.ts"),
+        graders.some((grader) => grader.config.command === "node check-api-output.ts"),
       );
       assert.equal(
         graders.some((grader) => grader.config.command === "tsp compile ."),
