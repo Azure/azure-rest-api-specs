@@ -283,6 +283,7 @@ interface Databases {
   /**
    * Cancels the asynchronous operation on the database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DatabaseOperations_Cancel POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DatabaseOperations")
   @Azure.ResourceManager.Legacy.feature(Features.DatabaseOperations)
@@ -350,6 +351,7 @@ interface Databases {
   /**
    * Renames a database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Databases_Rename POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("move")
   @tag("Databases")
@@ -550,6 +552,88 @@ interface Databases {
     Database,
     void,
     ArmResponse<ResourceListResult<SynapseLinkWorkspace>>
+  >;
+}
+
+@armResourceOperations(#{ omitTags: true })
+interface Queries {
+  /**
+   * Get top resource consuming queries of a database
+   */
+  #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Required so this QPI operation is emitted into the existing databases.json file under legacy feature-file output splitting instead of creating a new feature file."
+  @added(Versions.v2026_11_01_preview)
+  @Azure.ResourceManager.Legacy.feature(Features.Databases)
+  @tag("Queries")
+  @list
+  @get
+  @action("topQueries")
+  listByDatabase is ArmResourceActionSync<
+    Database,
+    void,
+    ArmResponse<TopQueriesDatabaseListResult>
+  >;
+}
+
+@armResourceOperations(#{ omitTags: true })
+interface TopQueryStatistics {
+  /**
+   * Get query statistics.
+   */
+  #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Required so this QPI operation is emitted into the existing databases.json file under legacy feature-file output splitting instead of creating a new feature file."
+  @added(Versions.v2026_11_01_preview)
+  @Azure.ResourceManager.Legacy.feature(Features.Databases)
+  @tag("Queries")
+  @list
+  @get
+  @action("statistics")
+  listByQuery is ArmResourceActionSync<
+    Database,
+    void,
+    ArmResponse<QueryStatisticsDatabaseListResult>,
+    Parameters = {
+      /** The query ID. */
+      @path
+      @segment("topQueries")
+      @pattern("^[0-9]*$")
+      topQueryName: string;
+    }
+  >;
+}
+
+/**
+ * Query text operations for top resource consuming database queries.
+ */
+@armResourceOperations(#{ omitTags: true })
+interface TopQueriesQueryText {
+  /**
+   * Gets the text of a query in a database.
+   */
+  #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keep this operation in the existing databases OpenAPI feature file."
+  @added(Versions.v2026_11_01_preview)
+  @tag("Queries")
+  @list
+  @get
+  @action("queryText")
+  @Azure.ResourceManager.Legacy.feature(Features.Databases)
+  listByQuery is ArmResourceActionSync<
+    Database,
+    void,
+    ArmResponse<QueryTextResult>,
+    Parameters = {
+      /**
+       * The numeric query identifier.
+       */
+      @path
+      @segment("topQueries")
+      @pattern("^[0-9]+$")
+      topQueryName: string;
+
+      /**
+       * Whether to include query text in the response. Defaults to false.
+       */
+      @query
+      includeQueryText?: boolean = false;
+    }
   >;
 }
 

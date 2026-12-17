@@ -34,7 +34,7 @@ model DataTransferJobGetResults
 @added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface DataTransferJobs {
   /**
    * Get a Data Transfer Job.

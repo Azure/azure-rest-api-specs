@@ -125,10 +125,17 @@ export async function getPrStatus(
   }
 }
 
-function findLanguageInfo(items: SdkInfo[], language: SdkLanguage): SdkInfo | undefined {
+function findLanguageInfo(
+  items: SdkInfo[],
+  language: SdkLanguage,
+  isProvisioning = false,
+): SdkInfo | undefined {
   return items.find((item) => {
     const name = item.Language ?? "";
-    return name.trim().toLowerCase() === language.toLowerCase();
+    return (
+      name.trim().toLowerCase() === language.toLowerCase() &&
+      (item.IsProvisioning ?? false) === isProvisioning
+    );
   });
 }
 
@@ -146,13 +153,18 @@ export function isLanguageExcluded(languageInfo: SdkInfo): boolean {
 
 export async function checkIfSdkNeedsToBeGenerated(params: {
   language: SdkLanguage;
+  isProvisioning?: boolean;
   outcomeNormalized: string;
   sdkInfoItems: SdkInfo[];
   octokit: OctokitLike;
 }): Promise<boolean> {
-  const { language, outcomeNormalized, sdkInfoItems, octokit } = params;
+  const { language, isProvisioning = false, outcomeNormalized, sdkInfoItems, octokit } = params;
 
-  const languageInfo = findLanguageInfo(sdkInfoItems, language);
+  const languageInfo = findLanguageInfo(sdkInfoItems, language, isProvisioning);
+  if (isProvisioning && !languageInfo?.PackageName?.trim()) {
+    console.log(`No provisioning package name found for '${language}'. Skipping SDK generation.`);
+    return false;
+  }
 
   // Exclusion must be validated before any other decision (including newly created plans),
   // since an excluded language cannot be generated and would fail the whole stage.
@@ -225,7 +237,6 @@ export async function runGenerateSdk(
   deps: GenerateSdkDependencies,
 ): Promise<void> {
   const { readArtifact, runner, octokit } = deps;
-  const languages = SDK_LANGUAGES;
 
   const artifactRaw = readArtifact(args.artifactFile);
   const artifact = JSON.parse(artifactRaw) as EnsureReleasePlanResult;
@@ -282,23 +293,29 @@ export async function runGenerateSdk(
 
   const sdkInfoItems = planDetails?.SDKInfo ?? [];
   const outcomeNormalized = outcome.toLowerCase();
-  const failedLanguages: SdkLanguage[] = [];
+  const failedLanguages: string[] = [];
+  const sdkTargets = [
+    ...SDK_LANGUAGES.map((language) => ({ language, isProvisioning: false })),
+    { language: ".NET" as const, isProvisioning: true },
+  ];
 
-  for (const language of languages) {
-    console.log(`Checking if SDK needs to be generated for language '${language}'.`);
+  for (const { language, isProvisioning } of sdkTargets) {
+    const sdkLabel = isProvisioning ? `${language} provisioning` : language;
+    console.log(`Checking if SDK needs to be generated for '${sdkLabel}'.`);
     const shouldGenerate = await checkIfSdkNeedsToBeGenerated({
       language,
+      isProvisioning,
       outcomeNormalized,
       sdkInfoItems,
       octokit,
     });
 
     if (!shouldGenerate) {
-      console.log(`SDK generation is not required for language '${language}'.`);
+      console.log(`SDK generation is not required for '${sdkLabel}'.`);
       continue;
     }
 
-    console.log(`Generating SDK for language '${language}'.`);
+    console.log(`Generating SDK for '${sdkLabel}'.`);
     const generateResult = runner([
       "spec-workflow",
       "generate-sdk",
@@ -310,18 +327,19 @@ export async function runGenerateSdk(
       language,
       "--workitem-id",
       workItemId,
+      ...(isProvisioning ? ["--is-provisioning"] : []),
     ]);
 
     if (generateResult.exitCode !== 0) {
-      console.log(`SDK generation failed for language '${language}'.`);
+      console.log(`SDK generation failed for '${sdkLabel}'.`);
       if (generateResult.stderr.trim()) {
         console.log(generateResult.stderr.trim());
       } else if (generateResult.stdout.trim()) {
         console.log(generateResult.stdout.trim());
       }
-      failedLanguages.push(language);
+      failedLanguages.push(sdkLabel);
     } else {
-      console.log(`SDK generation succeeded for language '${language}'.`);
+      console.log(`SDK generation succeeded for '${sdkLabel}'.`);
       if (generateResult.stdout.trim()) {
         console.log(generateResult.stdout.trim());
       }

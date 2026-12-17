@@ -41,7 +41,7 @@ model SqlStoredProcedureGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface SqlStoredProcedureGetResultsOperationGroup {
   /**
    * Gets the SQL storedProcedure under an existing Azure Cosmos DB database account.

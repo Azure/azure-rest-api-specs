@@ -6,7 +6,9 @@
 
 import "../../common/models.tsp";
 import "@typespec/http";
+import "@azure-tools/openai-typespec/models/common";
 import "@typespec/openapi";
+import "@azure-tools/openai-typespec/models/assistants";
 using TypeSpec.Http;
 using OpenAI;
 using TypeSpec.OpenAPI;
@@ -14,22 +16,20 @@ namespace Azure.AI.Projects;
 @route("openai/v1/assistants")
 @tag("Assistants")
 interface Assistants {
-  /**
-   * Lists assistants matching the request filters.
-   */
+  /** Returns a list of assistants. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("List assistants")
   @list
   @get
+  @summary("List assistants")
   listAssistants is OpenAIOperation<
     {
       /** A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
+      #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 20;
 
@@ -40,7 +40,6 @@ interface Assistants {
 
       /** A cursor for use in pagination. `after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of the list. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
-      #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
@@ -54,38 +53,32 @@ interface Assistants {
     OpenAI.ListAssistantsResponse
   >;
 
-  /**
-   * Creates an assistant from the supplied request.
-   */
+  /** Create an assistant with a model and instructions. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create an assistant")
   @post
+  @summary("Create an assistant")
   createAssistant is OpenAIOperation<
     {
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CreateAssistantRequest;
     },
     OpenAI.AssistantObject
   >;
 
-  /**
-   * Deletes an assistant by its identifier.
-   */
+  /** Delete an assistant. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Delete an assistant")
   @route("{assistant_id}")
   @delete
+  @summary("Delete an assistant")
   deleteAssistant is OpenAIOperation<
     {
       /** The ID of the assistant to delete. */
@@ -96,18 +89,15 @@ interface Assistants {
     OpenAI.DeleteAssistantResponse
   >;
 
-  /**
-   * Retrieves an assistant by its identifier.
-   */
+  /** Retrieves an assistant. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Get an assistant")
   @route("{assistant_id}")
   @get
+  @summary("Retrieve an assistant")
   getAssistant is OpenAIOperation<
     {
       /** The ID of the assistant to retrieve. */
@@ -118,18 +108,15 @@ interface Assistants {
     OpenAI.AssistantObject
   >;
 
-  /**
-   * Updates an assistant with the supplied changes.
-   */
+  /** Modifies an assistant. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
   #deprecated "deprecated"
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Update an assistant")
   @route("{assistant_id}")
   @post
+  @summary("Modify an assistant")
   modifyAssistant is OpenAIOperation<
     {
       /** The ID of the assistant to modify. */
@@ -137,7 +124,7 @@ interface Assistants {
       @path
       assistant_id: string;
 
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.ModifyAssistantRequest;
     },

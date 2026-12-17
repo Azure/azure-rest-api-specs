@@ -5053,6 +5053,7 @@ model HybridConnectionProperties {
   /**
    * The name of the Service Bus relay.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published hybrid connection PUT accepts relayName in both the path and the request body."
   @visibility(Lifecycle.Read, Lifecycle.Create)
   relayName?: string;
 
@@ -5231,6 +5232,7 @@ model VnetGatewayProperties {
   /**
    * The Virtual Network name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published virtual network gateway PUT accepts vnetName in both the path and the request body."
   @visibility(Lifecycle.Read, Lifecycle.Create)
   vnetName?: string;
 
@@ -12195,6 +12197,7 @@ model HostNameBindingProperties {
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model RelayServiceConnectionEntityProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published relay connection PUT accepts entityName in both the path and the request body."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   entityName?: string;
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

@@ -6,7 +6,9 @@
 
 import "../../common/models.tsp";
 import "@typespec/http";
+import "@azure-tools/openai-typespec/models/common";
 import "@typespec/openapi";
+import "@azure-tools/openai-typespec/models/files";
 using TypeSpec.Http;
 using OpenAI;
 using TypeSpec.OpenAPI;
@@ -14,16 +16,13 @@ namespace Azure.AI.Projects;
 @route("openai/v1/files")
 @tag("Files")
 interface Files {
-  /**
-   * Lists files matching the request filters.
-   */
+  /** Returns a list of files. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("List files")
   @list
   @get
+  @summary("List files")
   listFiles is OpenAIOperation<
     {
       /** Only return files with the given purpose. */
@@ -33,6 +32,7 @@ interface Files {
 
       /** A limit on the number of objects to be returned. Limit can range between 1 and 10,000, and the default is 10,000. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
+      #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Auto-suppressed warnings non-applicable rules during import."
       @query(#{ explode: true })
       limit?: integer = 10000;
 
@@ -43,7 +43,6 @@ interface Files {
 
       /** A cursor for use in pagination. `after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of the list. */
       #suppress "@azure-tools/typespec-azure-core/no-query-explode" "Auto-suppressed warnings non-applicable rules during import."
-      #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
       @extension("x-ms-list-continuation-token", true)
       @continuationToken
       @query(#{ explode: true })
@@ -52,39 +51,55 @@ interface Files {
     OpenAI.ListFilesResponse
   >;
 
-  /**
-   * Creates a file from the supplied request.
-   */
+  /**Upload a file that can be used across various endpoints. Individual files
+  can be up to 512 MB, and each project can store up to 2.5 TB of files in
+  total. There is no organization-wide storage limit. Uploads to this
+  endpoint are rate-limited to 1,000 requests per minute per authenticated
+  user.
+  - The Assistants API supports files up to 2 million tokens and of specific
+  file types. See the [Assistants Tools guide](https://developers.openai.com/api/docs/guides/tools) for
+  details.
+  - The Fine-tuning API only supports `.jsonl` files. The input also has
+  certain required formats for fine-tuning
+  [chat](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) or
+  [completions](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) models.
+  - The Batch API only supports `.jsonl` files up to 200 MB in size. The input
+  also has a specific required
+  [format](https://developers.openai.com/api/docs/guides/batch#1-prepare-your-batch-file).
+  - For Retrieval or `file_search` ingestion, upload files here first. If
+  you need to attach multiple uploaded files to the same vector store, use
+  [`/vector_stores/{vector_store_id}/file_batches`](https://developers.openai.com/api/reference/resources/vector_stores/subresources/file_batches/methods/create)
+  instead of attaching them one by one. Vector store attachment has separate
+  limits from file upload, including 2,000 attached files per minute per
+  organization.
+  Please [contact us](https://help.openai.com/) if you need to increase these
+  storage limits.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create a file")
   @post
+  @summary("Upload a file")
   createFile is OpenAIOperation<
     {
-      /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
       contentType: "multipart/form-data";
 
-      /** The multipart request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @multipartBody
       body: OpenAI.CreateFileRequest;
     },
     OpenAI.OpenAIFile
   >;
 
-  /**
-   * Deletes a file by its identifier.
-   */
+  /** Delete a file and remove it from all vector stores. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Delete a file")
   @route("{file_id}")
   @delete
+  @summary("Delete a file")
   deleteFile is OpenAIOperation<
     {
       /** The ID of the file to use for this request. */
@@ -95,17 +110,14 @@ interface Files {
     OpenAI.DeleteFileResponse
   >;
 
-  /**
-   * Retrieves a file by its identifier.
-   */
+  /** Returns information about a specific file. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-names" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Get a file")
   @route("{file_id}")
   @get
+  @summary("Retrieve a file")
   retrieveFile is OpenAIOperation<
     {
       /** The ID of the file to use for this request. */
@@ -116,17 +128,14 @@ interface Files {
     OpenAI.OpenAIFile
   >;
 
-  /**
-   * Downloads a file.
-   */
+  /** Returns a response containing the contents of the specified file. */
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/use-standard-names" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Download a file")
   @route("{file_id}/content")
   @get
+  @summary("Retrieve a file's content")
   downloadFile is OpenAIOperation<
     {
       /** The ID of the file to use for this request. */
@@ -134,6 +143,12 @@ interface Files {
       @path
       file_id: string;
     },
-    TypeSpec.Http.Body<string>
+    {
+      @header
+      contentType: "application/octet-stream";
+
+      @body
+      body: bytes;
+    }
   >;
 }

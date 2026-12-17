@@ -25,7 +25,7 @@ model SqlRoleAssignmentGetResults
   >;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface SqlRoleAssignmentGetResultsOperationGroup {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB SQL Role Assignment with the given Id.

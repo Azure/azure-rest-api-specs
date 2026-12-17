@@ -451,6 +451,7 @@ interface ScriptExecutionHistory {
   /**
    * Promotes the specified ad-hoc script execution to a persisted script.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published ScriptExecutionHistory_Promote POST response is HTTP 200 without a body."
   @tag("Promote")
   promote is ArmResourceActionSync<
     Cluster,

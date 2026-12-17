@@ -76,6 +76,12 @@ using Azure.ClientGenerator.Core;
   "csharp"
 );
 @@clientName(FailoverMode, "PostgreSqlFlexibleServerFailoverMode", "csharp");
+@@clientName(FipsMode, "PostgreSqlFlexibleServerFipsMode", "csharp");
+@@clientName(
+  ImmutableBackup,
+  "PostgreSqlFlexibleServerImmutableBackupMode",
+  "csharp"
+);
 @@clientName(
   GeographicallyRedundantBackup,
   "PostgreSqlFlexibleServerGeoRedundantBackupEnum",

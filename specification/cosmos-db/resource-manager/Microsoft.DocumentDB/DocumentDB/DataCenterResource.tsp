@@ -25,7 +25,7 @@ model DataCenterResource
   >;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface DataCenterResources {
   /**
    * Get the properties of a managed Cassandra data center.

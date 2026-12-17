@@ -151,6 +151,7 @@ interface OrderItemResources {
   /**
    * Cancel order item.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published OrderItems_Cancel POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   cancel is ArmResourceActionSync<
     OrderItemResource,

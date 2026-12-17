@@ -73,6 +73,7 @@ interface RoleEligibilityScheduleRequests {
   /**
    * Cancels a pending role eligibility schedule request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published role eligibility schedule request cancel operation returns HTTP 200 without a response body."
   @tag("RoleEligibilityScheduleRequests")
   cancel is Extension.ActionSync<
     Extension.ScopeParameter,
