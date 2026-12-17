@@ -5579,6 +5579,7 @@ model AdvisorProperties {
   /**
    * Gets the auto-execute status (whether to let the system execute the recommendations) of this advisor. Possible values are 'Enabled' and 'Disabled'
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published PATCH request body model predates safe PATCH body property rules."
   autoExecuteStatus: AutoExecuteStatus;
 
   /**
@@ -5635,6 +5636,7 @@ model RecommendedActionProperties {
   /**
    * Gets the info of the current state the recommended action is in.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published PATCH request body model predates safe PATCH body property rules."
   state: RecommendedActionStateInfo;
 
   /**
@@ -5767,6 +5769,7 @@ model RecommendedActionStateInfo {
   /**
    * Current state the recommended action is in. Some commonly used states are: Active      -> recommended action is active and no action has been taken yet. Pending     -> recommended action is approved for and is awaiting execution. Executing   -> recommended action is being applied on the user database. Verifying   -> recommended action was applied and is being verified of its usefulness by the system. Success     -> recommended action was applied and improvement found during verification. Pending Revert  -> verification found little or no improvement so recommended action is queued for revert or user has manually reverted. Reverting   -> changes made while applying recommended action are being reverted on the user database. Reverted    -> successfully reverted the changes made by recommended action on user database. Ignored     -> user explicitly ignored/discarded the recommended action.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published PATCH request body model predates safe PATCH body property rules."
   currentValue: RecommendedActionCurrentState;
 
   /**
@@ -6306,6 +6309,7 @@ model Sku {
   /**
    * The name of the SKU, typically, a letter + Number code, e.g. P3.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published PATCH request body model predates safe PATCH body property rules."
   name: string;
 
   /**
@@ -9047,6 +9051,7 @@ model FailoverGroupReadWriteEndpoint {
   /**
    * Failover policy of the read-write endpoint for the failover group. If failoverPolicy is Automatic then failoverWithDataLossGracePeriodMinutes is required.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published PATCH request body model predates safe PATCH body property rules."
   failoverPolicy: ReadWriteEndpointFailoverPolicy;
 
   /**
@@ -9459,11 +9464,13 @@ model InstancePoolProperties {
   /**
    * Count of vCores belonging to this instance pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published PATCH request body model predates safe PATCH body property rules."
   vCores: int32;
 
   /**
    * The license type. Possible values are 'LicenseIncluded' (price for SQL license is included) and 'BasePrice' (without SQL license price).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published PATCH request body model predates safe PATCH body property rules."
   licenseType: InstancePoolLicenseType;
 
   /**
@@ -12916,6 +12923,7 @@ model SensitivityLabelProperties {
  * A list of sensitivity label update operations.
  */
 model SensitivityLabelUpdateList {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published PATCH request body model predates safe PATCH body property rules."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   operations?: SensitivityLabelUpdate[];
 }
@@ -12963,6 +12971,7 @@ model SensitivityLabelUpdateProperties {
  * A list of recommended sensitivity label update operations.
  */
 model RecommendedSensitivityLabelUpdateList {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published PATCH request body model predates safe PATCH body property rules."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   operations?: RecommendedSensitivityLabelUpdate[];
 }
