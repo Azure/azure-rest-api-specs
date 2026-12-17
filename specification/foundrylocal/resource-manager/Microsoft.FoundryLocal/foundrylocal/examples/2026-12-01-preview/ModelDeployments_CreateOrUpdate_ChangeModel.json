@@ -1,18 +1,27 @@
 {
-  "operationId": "ModelDeployments_Update",
-  "title": "Update the model of a ModelDeployment",
+  "operationId": "ModelDeployments_CreateOrUpdate",
+  "title": "Change the catalog model of a ModelDeployment",
   "parameters": {
     "subscriptionId": "00000000-0000-0000-0000-000000000000",
     "resourceGroupName": "rg1",
     "modelsServiceName": "edge",
     "modelDeploymentName": "phi-4-deployment",
     "api-version": "2026-12-01-preview",
-    "properties": {
+    "resource": {
+      "location": "eastus2",
+      "extendedLocation": {
+        "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+        "type": "CustomLocation"
+      },
       "properties": {
         "model": {
           "kind": "Catalog",
           "assetId": "azureml://registries/azureml/models/phi-4/versions/2"
-        }
+        },
+        "compute": "Gpu",
+        "workloadType": "Generative",
+        "runtime": "OnnxGenai",
+        "replicas": 1
       }
     }
   },
@@ -69,11 +78,31 @@
         }
       }
     },
-    "202": {
+    "201": {
       "headers": {
         "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.FoundryLocal/locations/eastus2/operationStatuses/operationId?api-version=2026-12-01-preview",
-        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.FoundryLocal/locations/eastus2/operationStatuses/operationId?api-version=2026-12-01-preview",
         "Retry-After": 10
+      },
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.FoundryLocal/modelsServices/edge/modelDeployments/phi-4-deployment",
+        "name": "phi-4-deployment",
+        "type": "Microsoft.FoundryLocal/modelsServices/modelDeployments",
+        "location": "eastus2",
+        "extendedLocation": {
+          "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+          "type": "CustomLocation"
+        },
+        "properties": {
+          "model": {
+            "kind": "Catalog",
+            "assetId": "azureml://registries/azureml/models/phi-4/versions/2"
+          },
+          "compute": "Gpu",
+          "workloadType": "Generative",
+          "runtime": "OnnxGenai",
+          "replicas": 1,
+          "provisioningState": "Accepted"
+        }
       }
     }
   }

@@ -283,6 +283,9 @@
           }
         },
         "x-ms-examples": {
+          "Create a ModelsService with only the required properties": {
+            "$ref": "./examples/ModelsServices_CreateOrUpdate_Minimal.json"
+          },
           "Create or update a ModelsService": {
             "$ref": "./examples/ModelsServices_CreateOrUpdate.json"
           }
@@ -362,6 +365,12 @@
           }
         },
         "x-ms-examples": {
+          "Update ModelsService tags": {
+            "$ref": "./examples/ModelsServices_Update_Tags.json"
+          },
+          "Update ModelsService tags and display name": {
+            "$ref": "./examples/ModelsServices_Update_Full.json"
+          },
           "Update a ModelsService display name": {
             "$ref": "./examples/ModelsServices_Update.json"
           }
@@ -627,6 +636,15 @@
           }
         },
         "x-ms-examples": {
+          "Change the capacity of a MaaS deployment": {
+            "$ref": "./examples/ModelDeployments_CreateOrUpdate_MaasCapacity.json"
+          },
+          "Change the catalog model of a ModelDeployment": {
+            "$ref": "./examples/ModelDeployments_CreateOrUpdate_ChangeModel.json"
+          },
+          "Change the version of a registered custom model": {
+            "$ref": "./examples/ModelDeployments_CreateOrUpdate_ChangeCustomModel.json"
+          },
           "Create or update a ModelDeployment": {
             "$ref": "./examples/ModelDeployments_CreateOrUpdate.json"
           },
@@ -727,9 +745,6 @@
         "x-ms-examples": {
           "Update a ModelDeployment": {
             "$ref": "./examples/ModelDeployments_Update.json"
-          },
-          "Update the model of a ModelDeployment": {
-            "$ref": "./examples/ModelDeployments_Update_Model.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -865,7 +880,7 @@
       "properties": {
         "assetId": {
           "type": "string",
-          "description": "Asset ID of a private model registered on the cluster, including an exact version. `compute` and `runtime` are inferred if omitted and must match the model if set. Omit `task`. Responses may return the equivalent registry, model name and model version instead.",
+          "description": "Asset ID of a private model registered on the cluster, including an exact version. `compute` and `runtime` are inferred if omitted and must match the model if set. Omit `task`.",
           "minLength": 1,
           "maxLength": 256,
           "pattern": "^azureml://registries/[A-Za-z0-9][A-Za-z0-9_-]*/models/[A-Za-z0-9][A-Za-z0-9_.-]*/versions/[A-Za-z0-9][A-Za-z0-9_.-]*$"
@@ -1029,7 +1044,7 @@
         },
         "path": {
           "type": "string",
-          "description": "URL path of the endpoint. Defaults to the deployment name."
+          "description": "URL path override for the endpoint. If omitted, the endpoint is served under the deployment name and this property stays unset."
         },
         "rewritePath": {
           "type": "string",
@@ -1202,6 +1217,7 @@
         }
       },
       "required": [
+        "properties",
         "extendedLocation"
       ],
       "allOf": [
@@ -1387,15 +1403,11 @@
         },
         "model": {
           "$ref": "#/definitions/DeploymentModel",
-          "description": "The model to serve. Can be changed after creation, but not to or from a `Maas` model."
+          "description": "The model to serve. Can be changed with PUT after creation, but not to or from a `Maas` model."
         },
         "compute": {
           "$ref": "#/definitions/ComputeType",
-          "description": "Compute type. Derived from the model for catalog and registered models. Cannot be set after creation, but can change when the model changes.",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
+          "description": "Compute type. Derived from the model for catalog and registered models; if set, it must match the model. Can be changed with PUT. When the model changes and `compute` is left unchanged, it is derived from the new model."
         },
         "workloadType": {
           "type": "string",
@@ -1428,11 +1440,7 @@
         },
         "runtime": {
           "$ref": "#/definitions/RuntimeType",
-          "description": "Inference runtime. Derived from the model for catalog and registered models. Cannot be set after creation, but can change when the model changes.",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
+          "description": "Inference runtime. Derived from the model for catalog and registered models; if set, it must match the model. Can be changed with PUT. When the model changes and `runtime` is left unchanged, it is derived from the new model."
         },
         "displayName": {
           "type": "string",
@@ -1549,10 +1557,6 @@
       "type": "object",
       "description": "Updatable properties of a model deployment.",
       "properties": {
-        "model": {
-          "$ref": "#/definitions/DeploymentModel",
-          "description": "The model to serve. Cannot be changed to or from a `Maas` model."
-        },
         "displayName": {
           "type": "string",
           "description": "Human-readable deployment name.",
@@ -1778,23 +1782,6 @@
         ]
       },
       "readOnly": true
-    },
-    "RequiredExtendedLocationProperty": {
-      "type": "object",
-      "description": "Required extended location for a Foundry Local resource.",
-      "properties": {
-        "extendedLocation": {
-          "$ref": "#/definitions/Azure.ResourceManager.CommonTypes.ExtendedLocation",
-          "description": "Custom Location of the Arc-enabled Kubernetes cluster. Cannot be changed after creation.",
-          "x-ms-mutability": [
-            "read",
-            "create"
-          ]
-        }
-      },
-      "required": [
-        "extendedLocation"
-      ]
     },
     "ResolvedModel": {
       "type": "object",

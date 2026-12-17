@@ -60,9 +60,3 @@ using Microsoft.FoundryLocal;
 );
 @@clientName(EppConfig.enabled, "isEppEnabled", "csharp");
 @@clientName(ModelDeploymentStatus.endpointUrl, "endpointUri", "csharp");
-
-#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Flatten the single-property PATCH bag so the C# property matches ModelsServiceProperties.DisplayName."
-@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
-  ModelsServiceUpdate.properties,
-  "csharp"
-);

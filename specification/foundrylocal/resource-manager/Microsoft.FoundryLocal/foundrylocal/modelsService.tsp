@@ -66,7 +66,7 @@ interface ModelsServices {
   >;
   delete is ArmResourceDeleteWithoutOkAsync<
     ModelsService,
-    LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, ModelsService> &
+    LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, void> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
   listByResourceGroup is ArmResourceListByParent<ModelsService>;

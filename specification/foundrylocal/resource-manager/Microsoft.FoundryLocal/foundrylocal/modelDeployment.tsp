@@ -27,13 +27,12 @@ union ProvisioningState {
   string,
 }
 
-@doc("Required extended location for a Foundry Local resource.")
-model RequiredExtendedLocationProperty {
+alias RequiredExtendedLocationProperty = {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "Arc-only resources require extendedLocation in the resource envelope (Extended Locations §18)."
   @doc("Custom Location of the Arc-enabled Kubernetes cluster. Cannot be changed after creation.")
   @visibility(Lifecycle.Read, Lifecycle.Create)
   extendedLocation: Foundations.ExtendedLocation;
-}
+};
 
 // ----------------------------------------------------------------------------
 // Status types
@@ -311,7 +310,7 @@ model EndpointConfig {
   @maxLength(253)
   host?: string;
 
-  @doc("URL path of the endpoint. Defaults to the deployment name.")
+  @doc("URL path override for the endpoint. If omitted, the endpoint is served under the deployment name and this property stays unset.")
   path?: string;
 
   @doc("Path that incoming requests are rewritten to.")
@@ -373,7 +372,7 @@ model CustomModelSource {
 model AzureMlCustomModelSource extends CustomModelSource {
   kind: CustomModelSourceKind.AzureML;
 
-  @doc("Asset ID of a private model registered on the cluster, including an exact version. `compute` and `runtime` are inferred if omitted and must match the model if set. Omit `task`. Responses may return the equivalent registry, model name and model version instead.")
+  @doc("Asset ID of a private model registered on the cluster, including an exact version. `compute` and `runtime` are inferred if omitted and must match the model if set. Omit `task`.")
   @minLength(1)
   @maxLength(256)
   @pattern("^azureml://registries/[A-Za-z0-9][A-Za-z0-9_-]*/models/[A-Za-z0-9][A-Za-z0-9_.-]*/versions/[A-Za-z0-9][A-Za-z0-9_.-]*$")
@@ -476,19 +475,17 @@ model ModelDeploymentProperties {
   @visibility(Lifecycle.Read)
   provisioningState?: ProvisioningState;
 
-  @doc("The model to serve. Can be changed after creation, but not to or from a `Maas` model.")
+  @doc("The model to serve. Can be changed with PUT after creation, but not to or from a `Maas` model.")
   `model`: DeploymentModel;
 
-  @doc("Compute type. Derived from the model for catalog and registered models. Cannot be set after creation, but can change when the model changes.")
-  @visibility(Lifecycle.Read, Lifecycle.Create)
+  @doc("Compute type. Derived from the model for catalog and registered models; if set, it must match the model. Can be changed with PUT. When the model changes and `compute` is left unchanged, it is derived from the new model.")
   compute?: ComputeType;
 
   @doc("Inference workload type. Defaults to `Generative`. Cannot be changed after creation.")
   @visibility(Lifecycle.Read, Lifecycle.Create)
   workloadType?: WorkloadType = WorkloadType.Generative;
 
-  @doc("Inference runtime. Derived from the model for catalog and registered models. Cannot be set after creation, but can change when the model changes.")
-  @visibility(Lifecycle.Read, Lifecycle.Create)
+  @doc("Inference runtime. Derived from the model for catalog and registered models; if set, it must match the model. Can be changed with PUT. When the model changes and `runtime` is left unchanged, it is derived from the new model.")
   runtime?: RuntimeType;
 
   @doc("Human-readable deployment name.")
@@ -524,7 +521,10 @@ model ModelDeploymentProperties {
 
 @doc("A model deployment in a ModelsService. Its location and Custom Location must match the parent ModelsService.")
 @TypeSpec.Rest.parentResource(ModelsService)
-model ModelDeployment is TrackedResource<ModelDeploymentProperties> {
+model ModelDeployment is TrackedResource<
+  ModelDeploymentProperties,
+  PropertiesOptional = false
+> {
   ...ResourceNameParameter<
     ModelDeployment,
     NamePattern = "^[a-z]([a-z0-9]*(-[a-z0-9]+)*)?$"
@@ -545,9 +545,6 @@ model ModelDeploymentUpdate {
 
 @doc("Updatable properties of a model deployment.")
 model ModelDeploymentUpdateProperties {
-  @doc("The model to serve. Cannot be changed to or from a `Maas` model.")
-  `model`?: DeploymentModel;
-
   @doc("Human-readable deployment name.")
   @maxLength(256)
   displayName?: string;
@@ -581,7 +578,7 @@ interface ModelDeployments {
   createOrUpdate is ArmResourceCreateOrUpdateAsync<ModelDeployment>;
   delete is ArmResourceDeleteWithoutOkAsync<
     ModelDeployment,
-    LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, ModelDeployment> &
+    LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, void> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
   update is ArmCustomPatchAsync<
