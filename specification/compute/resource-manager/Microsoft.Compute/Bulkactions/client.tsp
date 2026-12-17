@@ -302,30 +302,6 @@ namespace Microsoft.Compute;
   "csharp"
 );
 @@alternateType(
-  BillingProfile,
-  {
-    identity: "Azure.ResourceManager.Compute.Models.BillingProfile",
-    package: "Azure.ResourceManager.Compute",
-  },
-  "csharp"
-);
-@@alternateType(
-  DiagnosticsProfile,
-  {
-    identity: "Azure.ResourceManager.Compute.Models.DiagnosticsProfile",
-    package: "Azure.ResourceManager.Compute",
-  },
-  "csharp"
-);
-@@alternateType(
-  ApplicationProfile,
-  {
-    identity: "Azure.ResourceManager.Compute.Models.ApplicationProfile",
-    package: "Azure.ResourceManager.Compute",
-  },
-  "csharp"
-);
-@@alternateType(
   OSProfile,
   {
     identity: "Azure.ResourceManager.Compute.Models.VirtualMachineOSProfile",
