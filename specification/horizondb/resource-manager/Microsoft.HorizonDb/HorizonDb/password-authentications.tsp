@@ -82,6 +82,7 @@ interface PasswordAuthentications {
   @get
   get is ArmResourceRead<PasswordAuthentication>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Preserve the existing authentications/passwordMethod singleton PUT path; changing the fixed resource name to default would change the authentication resource identity."
   @doc("Creates or replaces the service-created PostgreSQL username-and-password authentication method.")
   @Azure.Core.useFinalStateVia("azure-async-operation")
   createOrReplace is ArmResourceCreateOrReplaceAsync<

@@ -43,11 +43,13 @@ interface Workspaces {
   /**
    * Gets the properties of the specified workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   get is ArmResourceRead<Workspace, Error = ErrorDetails>;
 
   /**
    * Creates or updates a workspace resource with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -69,6 +71,7 @@ interface Workspaces {
   /**
    * Patch workspace details.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
@@ -91,6 +94,7 @@ interface Workspaces {
   /**
    * Deletes a specified workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     Workspace,
@@ -104,6 +108,7 @@ interface Workspaces {
   /**
    * Lists all the available workspaces under the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   listByResourceGroup is ArmResourceListByParent<
     Workspace,
     Response = ArmResponse<WorkspaceList>,
@@ -113,6 +118,7 @@ interface Workspaces {
   /**
    * Lists all the available workspaces under the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   listBySubscription is ArmListBySubscription<
     Workspace,
     Response = ArmResponse<WorkspaceList>,

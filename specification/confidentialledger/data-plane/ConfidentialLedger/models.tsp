@@ -10,6 +10,7 @@ namespace ConfidentialLedger;
 /** Roles */
 model UserDefinedRoles {
   /** Roles */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   roles: Role[];
 }
 
@@ -589,6 +590,7 @@ model ReceiptContents {
   /**
    * Leaf
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   leaf?: string;
 
   /**
@@ -604,11 +606,13 @@ model ReceiptContents {
   /**
    * Proof
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   proof: ReceiptElement[];
 
   /**
    * Root
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   root?: string;
 
   /**
@@ -649,11 +653,13 @@ model ReceiptElement {
   /**
    * Left
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   left?: string;
 
   /**
    * Right
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   right?: string;
 }
 
@@ -866,11 +872,13 @@ model ModuleDef {
   /**
    * Module
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   module: string;
 
   /**
    * Name
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   name: string;
 }
 
