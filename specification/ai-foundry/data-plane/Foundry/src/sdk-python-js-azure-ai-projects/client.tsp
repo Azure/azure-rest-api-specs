@@ -965,6 +965,16 @@ namespace Azure.AI.Projects.Beta {
 @@clientName(DeleteSkillVersionResponse, "DeleteSkillVersionResult", "python");
 @@clientName(DownloadSkillResponse, "DownloadSkillResult", "python");
 
+// The JS emitter omits the operation group prefix from options bag names when the method name contains "_".
+// This keeps skills.listVersions() but gives it SkillsListVersionsOptionalParams instead of sharing
+// ListVersionsOptionalParams with toolboxes.listVersions().
+@@clientName(Skills.listSkillVersions, "listVersions", "javascript");
+@@clientName(
+  CreateSkillVersionFromFilesBody,
+  "CreateSkillFromFilesBody",
+  "javascript"
+);
+
 // --------------------------------------------------------------------------------
 // Beta Evaluation Taxonomies sub-client
 // --------------------------------------------------------------------------------
