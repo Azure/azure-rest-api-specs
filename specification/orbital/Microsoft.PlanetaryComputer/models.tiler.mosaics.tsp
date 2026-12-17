@@ -205,12 +205,14 @@ model RegisterMosaic {
   /**
    * Query
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   #suppress "@azure-tools/typespec-azure-core/bad-record-type" "STAC query requires union types."
   query?: Record<unknown>;
 
   /**
    * Filter
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   #suppress "@azure-tools/typespec-azure-core/bad-record-type" "CQL2-JSON query requires union types."
   filter?: Record<unknown>;
 
@@ -276,6 +278,7 @@ model MosaicMetadata {
   /**
    * Defaults
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   defaults?: Record<string>;
 }
 
@@ -327,6 +330,7 @@ model TilerStacSearchDefinition {
   /**
    * Search
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   #suppress "@azure-tools/typespec-azure-core/property-name-conflict" ""
   #suppress "@azure-tools/typespec-azure-core/bad-record-type" "CQL2-JSON query requires union types."
   search: Record<unknown>;
@@ -376,6 +380,7 @@ model ApplicationJsonResponse {
   /**
    * body
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   #suppress "@azure-tools/typespec-azure-core/bad-record-type" "Third-party API using anonymous array type."
   @bodyRoot
   @summary("Response Assets For Point Api Mosaic  searchId   Lon   Lat  Assets Get")
