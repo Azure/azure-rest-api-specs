@@ -18,26 +18,31 @@ union EnrollmentStatus {
   /**
    * unassigned
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   unassigned: "unassigned",
 
   /**
    * assigning
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   assigning: "assigning",
 
   /**
    * assigned
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   assigned: "assigned",
 
   /**
    * failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   failed: "failed",
 
   /**
    * disabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   disabled: "disabled",
 }
 
@@ -58,21 +63,25 @@ union AssignedDeviceSubstatus {
   /**
    * initialAssignment
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   initialAssignment: "initialAssignment",
 
   /**
    * deviceDataMigrated
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   deviceDataMigrated: "deviceDataMigrated",
 
   /**
    * deviceDataReset
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   deviceDataReset: "deviceDataReset",
 
   /**
    * reprovisionedToInitialAssignment
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   reprovisionedToInitialAssignment: "reprovisionedToInitialAssignment",
 }
 
@@ -85,21 +94,25 @@ union AttestationType {
   /**
    * none
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   none: "none",
 
   /**
    * tpm
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   tpm: "tpm",
 
   /**
    * x509
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   x509: "x509",
 
   /**
    * symmetricKey
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   symmetricKey: "symmetricKey",
 }
 
@@ -112,11 +125,13 @@ union ProvisioningStatus {
   /**
    * enabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   enabled: "enabled",
 
   /**
    * disabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   disabled: "disabled",
 }
 
@@ -140,21 +155,25 @@ union AllocationPolicy {
   /**
    * hashed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   hashed: "hashed",
 
   /**
    * geoLatency
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   geoLatency: "geoLatency",
 
   /**
    * static
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   static: "static",
 
   /**
    * custom
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   custom: "custom",
 }
 
@@ -168,21 +187,25 @@ union BulkEnrollmentMode {
   /**
    * create
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   create: "create",
 
   /**
    * update
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   update: "update",
 
   /**
    * updateIfMatchETag
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   updateIfMatchETag: "updateIfMatchETag",
 
   /**
    * delete
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   delete: "delete",
 }
 

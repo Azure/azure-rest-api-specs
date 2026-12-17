@@ -21,33 +21,39 @@ union AlertRuleKind {
   /**
    * Scheduled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Scheduled: "Scheduled",
 
   /**
    * MicrosoftSecurityIncidentCreation
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MicrosoftSecurityIncidentCreation: "MicrosoftSecurityIncidentCreation",
 
   /**
    * Fusion
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Fusion: "Fusion",
 
   /**
    * MLBehaviorAnalytics
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   MLBehaviorAnalytics: "MLBehaviorAnalytics",
 
   /**
    * ThreatIntelligence
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   ThreatIntelligence: "ThreatIntelligence",
 
   /**
    * NRT
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   NRT: "NRT",
 }
@@ -61,21 +67,25 @@ union CreatedByType {
   /**
    * User
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   User: "User",
 
   /**
    * Application
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Application: "Application",
 
   /**
    * ManagedIdentity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ManagedIdentity: "ManagedIdentity",
 
   /**
    * Key
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Key: "Key",
 }
 
@@ -171,6 +181,7 @@ union BillingStatisticKind {
   /**
    * SapSolutionUsage
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SapSolutionUsage: "SapSolutionUsage",
 }
 
@@ -210,86 +221,103 @@ union AttackTactic {
   /**
    * Reconnaissance
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Reconnaissance: "Reconnaissance",
 
   /**
    * ResourceDevelopment
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ResourceDevelopment: "ResourceDevelopment",
 
   /**
    * InitialAccess
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InitialAccess: "InitialAccess",
 
   /**
    * Execution
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Execution: "Execution",
 
   /**
    * Persistence
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Persistence: "Persistence",
 
   /**
    * PrivilegeEscalation
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PrivilegeEscalation: "PrivilegeEscalation",
 
   /**
    * DefenseEvasion
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenseEvasion: "DefenseEvasion",
 
   /**
    * CredentialAccess
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CredentialAccess: "CredentialAccess",
 
   /**
    * Discovery
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Discovery: "Discovery",
 
   /**
    * LateralMovement
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LateralMovement: "LateralMovement",
 
   /**
    * Collection
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Collection: "Collection",
 
   /**
    * Exfiltration
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Exfiltration: "Exfiltration",
 
   /**
    * CommandAndControl
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CommandAndControl: "CommandAndControl",
 
   /**
    * Impact
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Impact: "Impact",
 
   /**
    * PreAttack
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PreAttack: "PreAttack",
 
   /**
    * ImpairProcessControl
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ImpairProcessControl: "ImpairProcessControl",
 
   /**
    * InhibitResponseFunction
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InhibitResponseFunction: "InhibitResponseFunction",
 }
 
@@ -420,11 +448,13 @@ union PackageKind {
   /**
    * Solution
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Solution: "Solution",
 
   /**
    * Standalone
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Standalone: "Standalone",
 }
 
@@ -437,11 +467,13 @@ union Flag {
   /**
    * true
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `true`: "true",
 
   /**
    * false
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `false`: "false",
 }
 
@@ -454,21 +486,25 @@ union SourceKind {
   /**
    * LocalWorkspace
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LocalWorkspace: "LocalWorkspace",
 
   /**
    * Community
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Community: "Community",
 
   /**
    * Solution
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Solution: "Solution",
 
   /**
    * SourceRepository
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SourceRepository: "SourceRepository",
 }
 
@@ -481,16 +517,19 @@ union SupportTier {
   /**
    * Microsoft
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Microsoft: "Microsoft",
 
   /**
    * Partner
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Partner: "Partner",
 
   /**
    * Community
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Community: "Community",
 }
 
@@ -503,106 +542,127 @@ union Kind {
   /**
    * DataConnector
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DataConnector: "DataConnector",
 
   /**
    * DataType
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DataType: "DataType",
 
   /**
    * Workbook
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Workbook: "Workbook",
 
   /**
    * WorkbookTemplate
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   WorkbookTemplate: "WorkbookTemplate",
 
   /**
    * Playbook
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Playbook: "Playbook",
 
   /**
    * PlaybookTemplate
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PlaybookTemplate: "PlaybookTemplate",
 
   /**
    * AnalyticsRuleTemplate
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AnalyticsRuleTemplate: "AnalyticsRuleTemplate",
 
   /**
    * AnalyticsRule
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AnalyticsRule: "AnalyticsRule",
 
   /**
    * HuntingQuery
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HuntingQuery: "HuntingQuery",
 
   /**
    * InvestigationQuery
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvestigationQuery: "InvestigationQuery",
 
   /**
    * Parser
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Parser: "Parser",
 
   /**
    * Watchlist
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Watchlist: "Watchlist",
 
   /**
    * WatchlistTemplate
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   WatchlistTemplate: "WatchlistTemplate",
 
   /**
    * Solution
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Solution: "Solution",
 
   /**
    * AzureFunction
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AzureFunction: "AzureFunction",
 
   /**
    * LogicAppsCustomConnector
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LogicAppsCustomConnector: "LogicAppsCustomConnector",
 
   /**
    * AutomationRule
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AutomationRule: "AutomationRule",
 
   /**
    * ResourcesDataConnector
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ResourcesDataConnector: "ResourcesDataConnector",
 
   /**
    * Notebook
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Notebook: "Notebook",
 
   /**
    * Standalone
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Standalone: "Standalone",
 
   /**
    * SummaryRule
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SummaryRule: "SummaryRule",
 
   /**
@@ -621,11 +681,13 @@ union MetadataDependencyOperator {
   /**
    * AND
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AND: "AND",
 
   /**
    * OR
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OR: "OR",
 }
 
@@ -639,131 +701,157 @@ union Operator {
   /**
    * Equals
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Equals: "Equals",
 
   /**
    * NotEquals
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NotEquals: "NotEquals",
 
   /**
    * LessThan
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LessThan: "LessThan",
 
   /**
    * LessThanEqual
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LessThanEqual: "LessThanEqual",
 
   /**
    * GreaterThan
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GreaterThan: "GreaterThan",
 
   /**
    * GreaterThanEqual
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GreaterThanEqual: "GreaterThanEqual",
 
   /**
    * StringContains
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StringContains: "StringContains",
 
   /**
    * StringNotContains
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StringNotContains: "StringNotContains",
 
   /**
    * StringStartsWith
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StringStartsWith: "StringStartsWith",
 
   /**
    * StringNotStartsWith
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StringNotStartsWith: "StringNotStartsWith",
 
   /**
    * StringEndsWith
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StringEndsWith: "StringEndsWith",
 
   /**
    * StringNotEndsWith
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StringNotEndsWith: "StringNotEndsWith",
 
   /**
    * StringIsEmpty
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StringIsEmpty: "StringIsEmpty",
 
   /**
    * IsNull
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   IsNull: "IsNull",
 
   /**
    * IsTrue
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   IsTrue: "IsTrue",
 
   /**
    * IsFalse
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   IsFalse: "IsFalse",
 
   /**
    * ArrayContains
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ArrayContains: "ArrayContains",
 
   /**
    * ArrayNotContains
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ArrayNotContains: "ArrayNotContains",
 
   /**
    * OnOrAfterRelative
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OnOrAfterRelative: "OnOrAfterRelative",
 
   /**
    * AfterRelative
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AfterRelative: "AfterRelative",
 
   /**
    * OnOrBeforeRelative
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OnOrBeforeRelative: "OnOrBeforeRelative",
 
   /**
    * BeforeRelative
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   BeforeRelative: "BeforeRelative",
 
   /**
    * OnOrAfterAbsolute
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OnOrAfterAbsolute: "OnOrAfterAbsolute",
 
   /**
    * AfterAbsolute
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AfterAbsolute: "AfterAbsolute",
 
   /**
    * OnOrBeforeAbsolute
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OnOrBeforeAbsolute: "OnOrBeforeAbsolute",
 
   /**
    * BeforeAbsolute
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   BeforeAbsolute: "BeforeAbsolute",
 }
 
@@ -776,6 +864,7 @@ union DataConnectorDefinitionKind {
   /**
    * Customizable
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Customizable: "Customizable",
 }
 
@@ -788,139 +877,164 @@ union DataConnectorKind {
   /**
    * AzureActiveDirectory
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AzureActiveDirectory: "AzureActiveDirectory",
 
   /**
    * AzureSecurityCenter
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AzureSecurityCenter: "AzureSecurityCenter",
 
   /**
    * MicrosoftCloudAppSecurity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MicrosoftCloudAppSecurity: "MicrosoftCloudAppSecurity",
 
   /**
    * ThreatIntelligence
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ThreatIntelligence: "ThreatIntelligence",
 
   /**
    * ThreatIntelligenceTaxii
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   ThreatIntelligenceTaxii: "ThreatIntelligenceTaxii",
 
   /**
    * Office365
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Office365: "Office365",
 
   /**
    * OfficeATP
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   OfficeATP: "OfficeATP",
 
   /**
    * OfficeIRM
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   OfficeIRM: "OfficeIRM",
 
   /**
    * Office365Project
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   Office365Project: "Office365Project",
 
   /**
    * MicrosoftPurviewInformationProtection
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   MicrosoftPurviewInformationProtection: "MicrosoftPurviewInformationProtection",
 
   /**
    * OfficePowerBI
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   OfficePowerBI: "OfficePowerBI",
 
   /**
    * AmazonWebServicesCloudTrail
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AmazonWebServicesCloudTrail: "AmazonWebServicesCloudTrail",
 
   /**
    * AmazonWebServicesS3
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   AmazonWebServicesS3: "AmazonWebServicesS3",
 
   /**
    * AzureAdvancedThreatProtection
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AzureAdvancedThreatProtection: "AzureAdvancedThreatProtection",
 
   /**
    * MicrosoftDefenderAdvancedThreatProtection
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MicrosoftDefenderAdvancedThreatProtection: "MicrosoftDefenderAdvancedThreatProtection",
 
   /**
    * Dynamics365
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   Dynamics365: "Dynamics365",
 
   /**
    * MicrosoftThreatProtection
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   MicrosoftThreatProtection: "MicrosoftThreatProtection",
 
   /**
    * MicrosoftThreatIntelligence
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MicrosoftThreatIntelligence: "MicrosoftThreatIntelligence",
 
   /**
    * PremiumMicrosoftDefenderForThreatIntelligence
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PremiumMicrosoftDefenderForThreatIntelligence: "PremiumMicrosoftDefenderForThreatIntelligence",
 
   /**
    * GenericUI
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   GenericUI: "GenericUI",
 
   /**
    * APIPolling
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   APIPolling: "APIPolling",
 
   /**
    * IOT
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   IOT: "IOT",
 
   /**
    * GCP
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   GCP: "GCP",
 
   /**
    * RestApiPoller
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RestApiPoller: "RestApiPoller",
 
   /**
    * PurviewAudit
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   PurviewAudit: "PurviewAudit",
 }
@@ -935,16 +1049,19 @@ union ConnectAuthKind {
   /**
    * Basic
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Basic: "Basic",
 
   /**
    * OAuth2
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OAuth2: "OAuth2",
 
   /**
    * APIKey
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   APIKey: "APIKey",
 }
 
@@ -958,11 +1075,13 @@ union DataConnectorAuthorizationState {
   /**
    * Valid
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Valid: "Valid",
 
   /**
    * Invalid
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Invalid: "Invalid",
 }
 
@@ -976,16 +1095,19 @@ union DataConnectorLicenseState {
   /**
    * Valid
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Valid: "Valid",
 
   /**
    * Invalid
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Invalid: "Invalid",
 
   /**
    * Unknown
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unknown: "Unknown",
 }
 
@@ -1010,6 +1132,7 @@ union EntityTimelineKind {
   /**
    * activity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Activity: "Activity",
 
   /**
@@ -1025,6 +1148,7 @@ union EntityTimelineKind {
   /**
    * anomaly
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Anomaly: "Anomaly",
 }
 
@@ -1049,16 +1173,19 @@ union EntityQueryKind {
   /**
    * Expansion
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Expansion: "Expansion",
 
   /**
    * Insight
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Insight: "Insight",
 
   /**
    * Activity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Activity: "Activity",
 }
 
@@ -1072,6 +1199,7 @@ union GetInsightsError {
   /**
    * Insight
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Insight: "Insight",
 }
 
@@ -1126,6 +1254,7 @@ union CustomEntityQueryKind {
   /**
    * Activity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Activity: "Activity",
 }
 
@@ -1149,6 +1278,7 @@ union IngestionMode {
   /**
    * Unspecified
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unspecified: "Unspecified",
 }
 
@@ -1218,6 +1348,7 @@ union DeleteStatus {
   /**
    * Unspecified
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unspecified: "Unspecified",
 }
 
@@ -1274,41 +1405,49 @@ union Status {
   /**
    * New
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   New: "New",
 
   /**
    * Active
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Active: "Active",
 
   /**
    * Closed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Closed: "Closed",
 
   /**
    * Backlog
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Backlog: "Backlog",
 
   /**
    * Approved
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Approved: "Approved",
 
   /**
    * Succeeded
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 
   /**
    * InProgress
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InProgress: "InProgress",
 }
 
@@ -1322,16 +1461,19 @@ union HypothesisStatus {
   /**
    * Unknown
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unknown: "Unknown",
 
   /**
    * Invalidated
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Invalidated: "Invalidated",
 
   /**
    * Validated
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Validated: "Validated",
 }
 
@@ -1661,11 +1803,13 @@ union PullRequestState {
   /**
    * Open
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Open: "Open",
 
   /**
    * Closed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Closed: "Closed",
 }
 
@@ -1711,6 +1855,7 @@ union SecurityMLAnalyticsSettingsKind {
   /**
    * Anomaly
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Anomaly: "Anomaly",
 }
 
@@ -1724,21 +1869,25 @@ union SettingKind {
   /**
    * Anomalies
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Anomalies: "Anomalies",
 
   /**
    * EyesOn
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   EyesOn: "EyesOn",
 
   /**
    * EntityAnalytics
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   EntityAnalytics: "EntityAnalytics",
 
   /**
    * Ueba
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Ueba: "Ueba",
 }
 
@@ -1751,16 +1900,19 @@ union RepositoryAccessKind {
   /**
    * OAuth
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OAuth: "OAuth",
 
   /**
    * PAT
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PAT: "PAT",
 
   /**
    * App
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   App: "App",
 }
 
@@ -1773,11 +1925,13 @@ union Version {
   /**
    * V1
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   V1: "V1",
 
   /**
    * V2
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   V2: "V2",
 }
 
@@ -1790,11 +1944,13 @@ union RepoType {
   /**
    * Github
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Github: "Github",
 
   /**
    * AzureDevOps
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AzureDevOps: "AzureDevOps",
 }
 
@@ -1807,31 +1963,37 @@ union ContentType {
   /**
    * AnalyticsRule
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AnalyticsRule: "AnalyticsRule",
 
   /**
    * AutomationRule
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AutomationRule: "AutomationRule",
 
   /**
    * HuntingQuery
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HuntingQuery: "HuntingQuery",
 
   /**
    * Parser
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Parser: "Parser",
 
   /**
    * Playbook
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Playbook: "Playbook",
 
   /**
    * Workbook
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Workbook: "Workbook",
 }
 
@@ -1844,16 +2006,19 @@ union DeploymentFetchStatus {
   /**
    * Success
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Success: "Success",
 
   /**
    * Unauthorized
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unauthorized: "Unauthorized",
 
   /**
    * NotFound
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NotFound: "NotFound",
 }
 
@@ -1866,21 +2031,25 @@ union DeploymentState {
   /**
    * In_Progress
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   In_Progress: "In_Progress",
 
   /**
    * Completed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Completed: "Completed",
 
   /**
    * Queued
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Queued: "Queued",
 
   /**
    * Canceling
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Canceling: "Canceling",
 }
 
@@ -1893,16 +2062,19 @@ union DeploymentResult {
   /**
    * Success
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Success: "Success",
 
   /**
    * Canceled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Canceled: "Canceled",
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 }
 
@@ -1915,26 +2087,31 @@ union WarningCode {
   /**
    * SourceControlWarning_DeleteServicePrincipal
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SourceControlWarning_DeleteServicePrincipal: "SourceControlWarning_DeleteServicePrincipal",
 
   /**
    * SourceControlWarning_DeletePipelineFromAzureDevOps
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SourceControlWarning_DeletePipelineFromAzureDevOps: "SourceControlWarning_DeletePipelineFromAzureDevOps",
 
   /**
    * SourceControlWarning_DeleteWorkflowAndSecretFromGitHub
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SourceControlWarning_DeleteWorkflowAndSecretFromGitHub: "SourceControlWarning_DeleteWorkflowAndSecretFromGitHub",
 
   /**
    * SourceControlWarning_DeleteRoleAssignment
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SourceControlWarning_DeleteRoleAssignment: "SourceControlWarning_DeleteRoleAssignment",
 
   /**
    * SourceControl_DeletedWithWarnings
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SourceControl_DeletedWithWarnings: "SourceControl_DeletedWithWarnings",
 }
 
@@ -1959,16 +2136,19 @@ union ThreatIntelligenceSortingOrder {
   /**
    * unsorted
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   unsorted: "unsorted",
 
   /**
    * ascending
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ascending: "ascending",
 
   /**
    * descending
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   descending: "descending",
 }
 
@@ -2061,36 +2241,43 @@ union WatchlistProvisioningState {
   /**
    * New
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   New: "New",
 
   /**
    * InProgress
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InProgress: "InProgress",
 
   /**
    * Uploading
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Uploading: "Uploading",
 
   /**
    * Deleting
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Deleting: "Deleting",
 
   /**
    * Succeeded
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 
   /**
    * Canceled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Canceled: "Canceled",
 }
 
@@ -2103,21 +2290,25 @@ union JobProvisioningState {
   /**
    * Succeeded
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /**
    * InProgress
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InProgress: "InProgress",
 
   /**
    * Canceled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Canceled: "Canceled",
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 }
 
@@ -2131,26 +2322,31 @@ union ProvisioningState {
   /**
    * Accepted
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Accepted: "Accepted",
 
   /**
    * InProgress
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InProgress: "InProgress",
 
   /**
    * Succeeded
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 
   /**
    * Canceled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Canceled: "Canceled",
 }
 
@@ -2375,11 +2571,13 @@ union EventGroupingAggregationKind {
   /**
    * SingleAlert
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SingleAlert: "SingleAlert",
 
   /**
    * AlertPerResult
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AlertPerResult: "AlertPerResult",
 }
 
@@ -2392,37 +2590,44 @@ union MicrosoftSecurityProductName {
   /**
    * Microsoft Cloud App Security
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Microsoft Cloud App Security`: "Microsoft Cloud App Security",
 
   /**
    * Azure Security Center
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Azure Security Center`: "Azure Security Center",
 
   /**
    * Azure Advanced Threat Protection
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Azure Advanced Threat Protection`: "Azure Advanced Threat Protection",
 
   /**
    * Azure Active Directory Identity Protection
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Azure Active Directory Identity Protection`: "Azure Active Directory Identity Protection",
 
   /**
    * Azure Security Center for IoT
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Azure Security Center for IoT`: "Azure Security Center for IoT",
 
   /**
    * Office 365 Advanced Threat Protection
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   `Office 365 Advanced Threat Protection`: "Office 365 Advanced Threat Protection",
 
   /**
    * Microsoft Defender Advanced Threat Protection
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2025_10_01_preview)
   `Microsoft Defender Advanced Threat Protection`: "Microsoft Defender Advanced Threat Protection",
 }
@@ -2950,16 +3155,19 @@ union ProviderPermissionsScope {
   /**
    * Subscription
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Subscription: "Subscription",
 
   /**
    * ResourceGroup
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ResourceGroup: "ResourceGroup",
 
   /**
    * Workspace
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Workspace: "Workspace",
 }
 
@@ -2972,11 +3180,13 @@ union DataTypeState {
   /**
    * Enabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Enabled: "Enabled",
 
   /**
    * Disabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Disabled: "Disabled",
 }
 
@@ -2990,11 +3200,13 @@ union MtpProvider {
   /**
    * microsoftDefenderForCloudApps
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   microsoftDefenderForCloudApps: "microsoftDefenderForCloudApps",
 
   /**
    * microsoftDefenderForIdentity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   microsoftDefenderForIdentity: "microsoftDefenderForIdentity",
 }
 
@@ -3007,56 +3219,67 @@ union CcpAuthType {
   /**
    * Basic
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Basic: "Basic",
 
   /**
    * APIKey
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   APIKey: "APIKey",
 
   /**
    * OAuth2
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OAuth2: "OAuth2",
 
   /**
    * AWS
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AWS: "AWS",
 
   /**
    * GCP
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GCP: "GCP",
 
   /**
    * Session
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Session: "Session",
 
   /**
    * JwtToken
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   JwtToken: "JwtToken",
 
   /**
    * GitHub
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GitHub: "GitHub",
 
   /**
    * ServiceBus
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ServiceBus: "ServiceBus",
 
   /**
    * Oracle
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Oracle: "Oracle",
 
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 }
 
@@ -3069,21 +3292,25 @@ union HttpMethodVerb {
   /**
    * GET
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GET: "GET",
 
   /**
    * POST
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   POST: "POST",
 
   /**
    * PUT
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PUT: "PUT",
 
   /**
    * DELETE
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DELETE: "DELETE",
 }
 
@@ -3096,36 +3323,43 @@ union RestApiPollerRequestPagingKind {
   /**
    * LinkHeader
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LinkHeader: "LinkHeader",
 
   /**
    * NextPageToken
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NextPageToken: "NextPageToken",
 
   /**
    * NextPageUrl
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NextPageUrl: "NextPageUrl",
 
   /**
    * PersistentToken
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PersistentToken: "PersistentToken",
 
   /**
    * PersistentLinkHeader
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PersistentLinkHeader: "PersistentLinkHeader",
 
   /**
    * Offset
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Offset: "Offset",
 
   /**
    * CountBasedPaging
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CountBasedPaging: "CountBasedPaging",
 }
 
@@ -3162,6 +3396,7 @@ union ConnectivityType {
   /**
    * IsConnectedQuery
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   IsConnectedQuery: "IsConnectedQuery",
 }
 
@@ -3175,31 +3410,37 @@ union ProviderName {
   /**
    * Microsoft.OperationalInsights/solutions
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Microsoft.OperationalInsights/solutions`: "Microsoft.OperationalInsights/solutions",
 
   /**
    * Microsoft.OperationalInsights/workspaces
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Microsoft.OperationalInsights/workspaces`: "Microsoft.OperationalInsights/workspaces",
 
   /**
    * Microsoft.OperationalInsights/workspaces/datasources
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Microsoft.OperationalInsights/workspaces/datasources`: "Microsoft.OperationalInsights/workspaces/datasources",
 
   /**
    * microsoft.aadiam/diagnosticSettings
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `microsoft.aadiam/diagnosticSettings`: "microsoft.aadiam/diagnosticSettings",
 
   /**
    * Microsoft.OperationalInsights/workspaces/sharedKeys
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Microsoft.OperationalInsights/workspaces/sharedKeys`: "Microsoft.OperationalInsights/workspaces/sharedKeys",
 
   /**
    * Microsoft.Authorization/policyAssignments
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Microsoft.Authorization/policyAssignments`: "Microsoft.Authorization/policyAssignments",
 }
 
@@ -3213,16 +3454,19 @@ union PermissionProviderScope {
   /**
    * ResourceGroup
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ResourceGroup: "ResourceGroup",
 
   /**
    * Subscription
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Subscription: "Subscription",
 
   /**
    * Workspace
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Workspace: "Workspace",
 }
 
@@ -3236,16 +3480,19 @@ union SettingType {
   /**
    * CopyableLabel
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CopyableLabel: "CopyableLabel",
 
   /**
    * InstructionStepsGroup
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InstructionStepsGroup: "InstructionStepsGroup",
 
   /**
    * InfoMessage
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InfoMessage: "InfoMessage",
 }
 
@@ -3377,21 +3624,25 @@ union OutputType {
   /**
    * Number
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Number: "Number",
 
   /**
    * String
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   String: "String",
 
   /**
    * Date
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Date: "Date",
 
   /**
    * Entity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Entity: "Entity",
 }
 
@@ -3422,11 +3673,13 @@ union EntityProviders {
   /**
    * ActiveDirectory
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActiveDirectory: "ActiveDirectory",
 
   /**
    * AzureActiveDirectory
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AzureActiveDirectory: "AzureActiveDirectory",
 }
 
@@ -3440,21 +3693,25 @@ union UebaDataSources {
   /**
    * AuditLogs
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AuditLogs: "AuditLogs",
 
   /**
    * AzureActivity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AzureActivity: "AzureActivity",
 
   /**
    * SecurityEvent
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SecurityEvent: "SecurityEvent",
 
   /**
    * SigninLogs
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SigninLogs: "SigninLogs",
 }
 
@@ -3505,16 +3762,19 @@ union DeviceImportance {
   /**
    * Low
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Low: "Low",
 
   /**
    * Normal
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Normal: "Normal",
 
   /**
    * High
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   High: "High",
 }
 
@@ -3527,21 +3787,25 @@ union AntispamMailDirection {
   /**
    * Unknown
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unknown: "Unknown",
 
   /**
    * Inbound
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Inbound: "Inbound",
 
   /**
    * Outbound
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Outbound: "Outbound",
 
   /**
    * Intraorg
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Intraorg: "Intraorg",
 }
 
@@ -3554,51 +3818,61 @@ union RegistryHive {
   /**
    * HKEY_LOCAL_MACHINE
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HKEY_LOCAL_MACHINE: "HKEY_LOCAL_MACHINE",
 
   /**
    * HKEY_CLASSES_ROOT
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HKEY_CLASSES_ROOT: "HKEY_CLASSES_ROOT",
 
   /**
    * HKEY_CURRENT_CONFIG
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HKEY_CURRENT_CONFIG: "HKEY_CURRENT_CONFIG",
 
   /**
    * HKEY_USERS
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HKEY_USERS: "HKEY_USERS",
 
   /**
    * HKEY_CURRENT_USER_LOCAL_SETTINGS
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HKEY_CURRENT_USER_LOCAL_SETTINGS: "HKEY_CURRENT_USER_LOCAL_SETTINGS",
 
   /**
    * HKEY_PERFORMANCE_DATA
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HKEY_PERFORMANCE_DATA: "HKEY_PERFORMANCE_DATA",
 
   /**
    * HKEY_PERFORMANCE_NLSTEXT
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HKEY_PERFORMANCE_NLSTEXT: "HKEY_PERFORMANCE_NLSTEXT",
 
   /**
    * HKEY_PERFORMANCE_TEXT
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HKEY_PERFORMANCE_TEXT: "HKEY_PERFORMANCE_TEXT",
 
   /**
    * HKEY_A
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HKEY_A: "HKEY_A",
 
   /**
    * HKEY_CURRENT_USER
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HKEY_CURRENT_USER: "HKEY_CURRENT_USER",
 }
 
@@ -3611,6 +3885,7 @@ union RegistryValueKind {
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /**
@@ -3657,21 +3932,25 @@ enum TriggerOperator {
   /**
    * GreaterThan
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GreaterThan,
 
   /**
    * LessThan
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LessThan,
 
   /**
    * Equal
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Equal,
 
   /**
    * NotEqual
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NotEqual,
 }
 
@@ -3714,26 +3993,31 @@ enum DeliveryAction {
   /**
    * Unknown
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unknown,
 
   /**
    * DeliveredAsSpam
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DeliveredAsSpam,
 
   /**
    * Delivered
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Delivered,
 
   /**
    * Blocked
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Blocked,
 
   /**
    * Replaced
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Replaced,
 }
 
@@ -3745,46 +4029,55 @@ enum DeliveryLocation {
   /**
    * Unknown
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unknown,
 
   /**
    * Inbox
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Inbox,
 
   /**
    * JunkFolder
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   JunkFolder,
 
   /**
    * DeletedFolder
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DeletedFolder,
 
   /**
    * Quarantine
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Quarantine,
 
   /**
    * External
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   External,
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed,
 
   /**
    * Dropped
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Dropped,
 
   /**
    * Forwarded
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Forwarded,
 }
 

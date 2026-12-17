@@ -30,7 +30,7 @@ Each entry supports the following properties:
 
 - `tool` (required) — name of the tool the suppression applies to (matched exactly).
 - `paths` — array of glob patterns, relative to the `suppressions.yaml` file, that the path under
-  analysis must match. Patterns use [minimatch](https://github.com/isaacs/minimatch) syntax.
+  analysis must match. Patterns use Node.js `path.matchesGlob` syntax.
 - `path` — convenience for a single pattern; if present it is inserted at the start of `paths`. At
   least one of `path` or `paths` must be present.
 - `reason` (required) — human-readable explanation for the suppression.
