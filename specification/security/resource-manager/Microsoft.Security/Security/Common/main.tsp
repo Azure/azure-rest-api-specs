@@ -95,21 +95,25 @@ union ActionType {
   /**
    * LogicApp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LogicApp: "LogicApp",
 
   /**
    * EventHub
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   EventHub: "EventHub",
 
   /**
    * Workspace
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Workspace: "Workspace",
 
   /**
    * Internal
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Internal: "Internal",
 }
 
@@ -128,38 +132,40 @@ model OperationStatus {
   message?: string;
 }
 
-#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-#suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+/**
+ * The name of a Microsoft.Security integration or Defender for Storage setting.
+ */
+#suppress "@azure-tools/typespec-azure-core/casing-style" "The member names preserve the existing SDK names for Microsoft.Security settings, including uppercase integration identifiers and the lowercase 'current' setting."
 union SettingName {
   string,
 
   /**
-   * MCAS
+   * Integration with Microsoft Defender for Cloud Apps (formerly Microsoft Cloud App Security).
    */
   MCAS: "MCAS",
 
   /**
-   * WDATP
+   * Integration with Microsoft Defender for Endpoint (formerly Windows Defender ATP).
    */
   WDATP: "WDATP",
 
   /**
-   * WDATP_EXCLUDE_LINUX_PUBLIC_PREVIEW
+   * Microsoft Defender for Endpoint integration that excludes the Linux public preview.
    */
   WDATP_EXCLUDE_LINUX_PUBLIC_PREVIEW: "WDATP_EXCLUDE_LINUX_PUBLIC_PREVIEW",
 
   /**
-   * WDATP_UNIFIED_SOLUTION
+   * Integration with the Microsoft Defender for Endpoint unified agent solution.
    */
   WDATP_UNIFIED_SOLUTION: "WDATP_UNIFIED_SOLUTION",
 
   /**
-   * Sentinel
+   * Integration with Microsoft Sentinel.
    */
   Sentinel: "Sentinel",
 
   /**
-   * Name of the Defender for Storage Settings name.
+   * The current Defender for Storage setting for the resource.
    */
   current: "current",
 }
@@ -203,6 +209,7 @@ union ProvisioningState {
   /**
    * InProgress
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InProgress: "InProgress",
 }
 
@@ -215,21 +222,25 @@ union CreatedByType {
   /**
    * User
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   User: "User",
 
   /**
    * Application
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Application: "Application",
 
   /**
    * ManagedIdentity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ManagedIdentity: "ManagedIdentity",
 
   /**
    * Key
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Key: "Key",
 }
 /**
@@ -292,11 +303,13 @@ union Source {
   /**
    * Aws
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Aws: "Aws",
 
   /**
    * Gcp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Gcp: "Gcp",
 
   /**
@@ -334,21 +347,25 @@ union Severity {
   /**
    * Low
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Low: "Low",
 
   /**
    * Medium
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Medium: "Medium",
 
   /**
    * High
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   High: "High",
 
   /**
    * Critical
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Critical: "Critical",
 }
 /**

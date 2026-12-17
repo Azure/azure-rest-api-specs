@@ -67,6 +67,7 @@ interface ContainerApps {
   /**
    * Get the properties of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation returns HTTP 404 without an error response body."
   @summary("Get the properties of a Container App.")
   get is ArmResourceRead<
     ContainerApp,
@@ -129,6 +130,7 @@ interface ContainerApps {
       /**
        * Custom hostname.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listCustomHostNameAnalysis POST contract uses customHostname in the query; preserve wire compatibility."
       @query("customHostname")
       customHostname?: string;
     }
@@ -147,6 +149,7 @@ interface ContainerApps {
   /**
    * Get auth token for a container app
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("getAuthtoken")
   @summary("Get auth token for a container app")

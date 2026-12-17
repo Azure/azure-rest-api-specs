@@ -68,6 +68,7 @@ interface AnalysisDefinitions {
   /**
    * Description for Get Site Analysis
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Site Analysis")
   getSiteAnalysis is AnalysisDefinitionOps.Read<
     AnalysisDefinition,
@@ -77,6 +78,7 @@ interface AnalysisDefinitions {
   /**
    * Description for Get Site Analyses
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Site Analyses")
   listSiteAnalyses is AnalysisDefinitionOps.List<
     AnalysisDefinition,
@@ -87,6 +89,7 @@ interface AnalysisDefinitions {
   /**
    * Description for Execute Analysis
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Execute Analysis")
   @action("execute")
   executeSiteAnalysis is AnalysisDefinitionOps.ActionSync<
@@ -97,18 +100,21 @@ interface AnalysisDefinitions {
       /**
        * Start Time
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing executeSiteAnalysis POST contract uses startTime in the query; preserve wire compatibility."
       @query("startTime")
       startTime?: utcDateTime;
 
       /**
        * End Time
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing executeSiteAnalysis POST contract uses endTime in the query; preserve wire compatibility."
       @query("endTime")
       endTime?: utcDateTime;
 
       /**
        * Time Grain
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing executeSiteAnalysis POST contract uses timeGrain in the query; preserve wire compatibility."
       @pattern("PT[1-9][0-9]+[SMH]")
       @query("timeGrain")
       timeGrain?: string;
@@ -159,6 +165,7 @@ interface AnalysisDefinitionOperationGroup {
   /**
    * Description for Get Site Analysis
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Site Analysis")
   getSiteAnalysisSlot is AnalysisDefinitionOperationGroupOps.Read<
     AnalysisDefinition,
@@ -168,6 +175,7 @@ interface AnalysisDefinitionOperationGroup {
   /**
    * Description for Get Site Analyses
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Site Analyses")
   listSiteAnalysesSlot is AnalysisDefinitionOperationGroupOps.List<
     AnalysisDefinition,
@@ -178,6 +186,7 @@ interface AnalysisDefinitionOperationGroup {
   /**
    * Description for Execute Analysis
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Execute Analysis")
   @action("execute")
   executeSiteAnalysisSlot is AnalysisDefinitionOperationGroupOps.ActionSync<
@@ -188,18 +197,21 @@ interface AnalysisDefinitionOperationGroup {
       /**
        * Start Time
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing executeSiteAnalysisSlot POST contract uses startTime in the query; preserve wire compatibility."
       @query("startTime")
       startTime?: utcDateTime;
 
       /**
        * End Time
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing executeSiteAnalysisSlot POST contract uses endTime in the query; preserve wire compatibility."
       @query("endTime")
       endTime?: utcDateTime;
 
       /**
        * Time Grain
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing executeSiteAnalysisSlot POST contract uses timeGrain in the query; preserve wire compatibility."
       @pattern("PT[1-9][0-9]+[SMH]")
       @query("timeGrain")
       timeGrain?: string;

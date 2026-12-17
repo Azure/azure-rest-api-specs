@@ -119,6 +119,7 @@ interface Remediations {
   /**
    * Gets an existing remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAtManagementGroup is RemediationManagementGroupOps.Read<
     Remediation,
     ErrorType = ErrorResponse
@@ -127,6 +128,7 @@ interface Remediations {
   /**
    * Creates or updates a remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdateAtManagementGroup is RemediationManagementGroupOps.CreateOrUpdateSync<
     Remediation,
     Response =
@@ -138,6 +140,8 @@ interface Remediations {
   /**
    * Deletes an existing remediation at management group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   deleteAtManagementGroup is RemediationManagementGroupOps.DeleteSync<
     Remediation,
     Response = ArmResponse<Remediation> | ArmDeletedNoContentResponse,
@@ -147,6 +151,7 @@ interface Remediations {
   /**
    * Gets all remediations for the management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listForManagementGroup is RemediationManagementGroupOps.List<
     Remediation,
     Response = ArmResponse<RemediationListResult>,
@@ -172,6 +177,7 @@ interface Remediations {
   /**
    * Gets an existing remediation at subscription scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAtSubscription is RemediationSubscriptionOps.Read<
     Remediation,
     ErrorType = ErrorResponse
@@ -180,6 +186,7 @@ interface Remediations {
   /**
    * Creates or updates a remediation at subscription scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdateAtSubscription is RemediationSubscriptionOps.CreateOrUpdateSync<
     Remediation,
     ErrorType = ErrorResponse
@@ -188,6 +195,8 @@ interface Remediations {
   /**
    * Deletes an existing remediation at subscription scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   deleteAtSubscription is RemediationSubscriptionOps.DeleteSync<
     Remediation,
     Response = ArmResponse<Remediation> | ArmDeletedNoContentResponse,
@@ -197,6 +206,7 @@ interface Remediations {
   /**
    * Gets all remediations for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listForSubscription is RemediationSubscriptionOps.List<
     Remediation,
     Response = ArmResponse<RemediationListResult>,
@@ -222,6 +232,7 @@ interface Remediations {
   /**
    * Gets all deployments for a remediation at subscription scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @action("listDeployments")
   listDeploymentsAtSubscription is RemediationSubscriptionOps.ActionSync<
@@ -233,6 +244,7 @@ interface Remediations {
        * Maximum number of records to return.
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listDeploymentsAtSubscription POST contract uses $top in the query; preserve wire compatibility."
       @query("$top")
       @minValue(0)
       Top?: int32;
@@ -243,6 +255,7 @@ interface Remediations {
   /**
    * Cancels a remediation at subscription scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("cancel")
   cancelAtSubscription is RemediationSubscriptionOps.ActionSync<
     Remediation,
@@ -254,6 +267,7 @@ interface Remediations {
   /**
    * Gets an existing remediation at resource group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAtResourceGroup is RemediationResourceGroupOps.Read<
     Remediation,
     OverrideErrorType = ErrorResponse
@@ -262,6 +276,7 @@ interface Remediations {
   /**
    * Creates or updates a remediation at resource group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdateAtResourceGroup is RemediationResourceGroupOps.CreateOrUpdateSync<
     Remediation,
     OverrideErrorType = ErrorResponse
@@ -270,6 +285,8 @@ interface Remediations {
   /**
    * Deletes an existing remediation at resource group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   deleteAtResourceGroup is RemediationResourceGroupOps.DeleteSync<
     Remediation,
     Response = ArmResponse<Remediation> | ArmDeletedNoContentResponse,
@@ -279,6 +296,7 @@ interface Remediations {
   /**
    * Gets all remediations for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listForResourceGroup is RemediationResourceGroupOps.List<
     Remediation,
     Response = ArmResponse<RemediationListResult>,
@@ -304,6 +322,7 @@ interface Remediations {
   /**
    * Gets all deployments for a remediation at resource group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @action("listDeployments")
   listDeploymentsAtResourceGroup is RemediationResourceGroupOps.ActionSync<
@@ -315,6 +334,7 @@ interface Remediations {
        * Maximum number of records to return.
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listDeploymentsAtResourceGroup POST contract uses $top in the query; preserve wire compatibility."
       @query("$top")
       @minValue(0)
       Top?: int32;
@@ -325,6 +345,7 @@ interface Remediations {
   /**
    * Cancels a remediation at resource group scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("cancel")
   cancelAtResourceGroup is RemediationResourceGroupOps.ActionSync<
     Remediation,
@@ -336,6 +357,7 @@ interface Remediations {
   /**
    * Gets an existing remediation at resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAtResource is RemediationAtResourceOps.Read<
     Remediation,
     OverrideErrorType = ErrorResponse
@@ -344,6 +366,7 @@ interface Remediations {
   /**
    * Creates or updates a remediation at resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdateAtResource is RemediationAtResourceOps.CreateOrUpdateAsync<
     Remediation,
     Response = ArmResponse<Remediation> | (CreatedResponse & Body<Remediation>)
@@ -352,6 +375,8 @@ interface Remediations {
   /**
    * Deletes an existing remediation at individual resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   deleteAtResource is RemediationAtResourceOps.DeleteSync<
     Remediation,
     Response = ArmResponse<Remediation> | ArmDeletedNoContentResponse
@@ -360,6 +385,7 @@ interface Remediations {
   /**
    * Gets all remediations for a resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listForResource is RemediationAtResourceOps.List<
     Remediation,
     Response = ArmResponse<RemediationListResult>,
@@ -384,6 +410,7 @@ interface Remediations {
   /**
    * Gets all deployments for a remediation at resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("listDeployments")
   @list
   listDeploymentsAtResource is RemediationAtResourceOps.ActionSync<
@@ -395,6 +422,7 @@ interface Remediations {
        * Maximum number of records to return.
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listDeploymentsAtResource POST contract uses $top in the query; preserve wire compatibility."
       @query("$top")
       @minValue(0)
       Top?: int32;
@@ -404,6 +432,7 @@ interface Remediations {
   /**
    * Cancel a remediation at resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("cancel")
   cancelAtResource is RemediationAtResourceOps.ActionSync<
     Remediation,

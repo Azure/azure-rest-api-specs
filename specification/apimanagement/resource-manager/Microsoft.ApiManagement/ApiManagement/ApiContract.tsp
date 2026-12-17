@@ -90,6 +90,7 @@ interface ApiContracts {
   /**
    * Creates new or updates existing specified API of the API Management service instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createOrUpdate is ApiContractOps.CreateOrUpdateAsync<
     ApiContract,
     Request = ApiCreateOrUpdateParameter,
@@ -155,6 +156,7 @@ interface ApiContracts {
       /**
        * Delete all revisions of the Api.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ApiContracts.delete.deleteRevisions retains the deleteRevisions query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteRevisions")
       deleteRevisions?: boolean;
 
@@ -392,6 +394,7 @@ interface WorkspaceApi {
   /**
    * Creates new or updates existing specified API of the workspace in an API Management service instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createOrUpdate is WorkspaceApiOps.CreateOrUpdateAsync<
     ApiContract,
     Request = ApiCreateOrUpdateParameter,
@@ -457,6 +460,7 @@ interface WorkspaceApi {
       /**
        * Delete all revisions of the Api.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WorkspaceApi.delete.deleteRevisions retains the deleteRevisions query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteRevisions")
       deleteRevisions?: boolean;
 

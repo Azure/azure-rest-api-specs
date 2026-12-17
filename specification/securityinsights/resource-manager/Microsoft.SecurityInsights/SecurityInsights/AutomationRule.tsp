@@ -30,51 +30,12 @@ model AutomationRule is Azure.ResourceManager.ProxyResource<
   etag?: string;
 }
 
-// Added manually only to fix optional request body
-alias AutomationRuleOps = Azure.ResourceManager.Legacy.ExtensionOperations<
-  {
-    ...ApiVersionParameter;
-    ...SubscriptionIdParameter;
-    ...ResourceGroupParameter;
-
-    /** the provider namespace */
-    @path
-    @segment("providers")
-    @key
-    providerNamespace: "Microsoft.OperationalInsights";
-
-    /**
-     * The name of the workspace.
-     */
-    @segment("workspaces")
-    @key
-    @path
-    @minLength(1)
-    @maxLength(90)
-    @pattern("^[A-Za-z0-9][A-Za-z0-9-]+[A-Za-z0-9]$")
-    workspaceName: string;
-  },
-  {
-    ...Extension.ExtensionProviderNamespace<AutomationRule>;
-  },
-  {
-    ...Extension.ExtensionProviderNamespace<AutomationRule>;
-
-    /**
-     * The automation rule ID.
-     */
-    @path
-    @key
-    @segment("automationRules")
-    automationRuleId: string;
-  }
->;
-
 @armResourceOperations(#{ omitTags: true })
 interface AutomationRules {
   /**
    * Gets the automation rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("automationRules")
   get is Extension.Read<
     OperationalInsights,
@@ -85,16 +46,19 @@ interface AutomationRules {
   /**
    * Creates or updates the automation rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("automationRules")
-  createOrUpdate is AutomationRuleOps.CreateOrUpdateSync<
+  createOrUpdate is Azure.ResourceManager.Legacy.Extension.CreateOrReplaceSync<
+    OperationalInsights,
     AutomationRule,
-    OptionalRequestBody = true,
-    ErrorType = CloudError
+    Error = CloudError,
+    OptionalRequestBody = true
   >;
 
   /**
    * Delete the automation rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("automationRules")
@@ -113,6 +77,7 @@ interface AutomationRules {
   /**
    * Gets all automation rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("automationRules")
   list is Extension.ListByTarget<
     OperationalInsights,

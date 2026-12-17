@@ -27,7 +27,7 @@ model CassandraRoleDefinitionResource
   >;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface CassandraRoleDefinitionResources {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB Cassandra Role Definition with the given Id.

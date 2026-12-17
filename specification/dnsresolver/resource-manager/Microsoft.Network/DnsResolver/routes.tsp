@@ -32,6 +32,7 @@ interface DnsResolversOperationGroup {
   /**
    * Lists DNS resolver resource IDs linked to a virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @action("listDnsResolvers")
   @list
@@ -43,6 +44,7 @@ interface DnsResolversOperationGroup {
       /**
        * The maximum number of results to return. If not specified, returns up to 100 results.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listByVirtualNetwork POST contract uses $top in the query; preserve wire compatibility."
       @query("$top")
       $top?: int32;
     },
@@ -55,6 +57,7 @@ interface DnsForwardingRulesetsOperationGroup {
   /**
    * Lists DNS forwarding ruleset resource IDs attached to a virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @action("listDnsForwardingRulesets")
   @list
@@ -66,6 +69,7 @@ interface DnsForwardingRulesetsOperationGroup {
       /**
        * The maximum number of results to return. If not specified, returns up to 100 results.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listByVirtualNetwork POST contract uses $top in the query; preserve wire compatibility."
       @query("$top")
       $top?: int32;
     },

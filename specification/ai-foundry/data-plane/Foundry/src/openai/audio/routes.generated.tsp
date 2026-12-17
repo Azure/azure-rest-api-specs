@@ -13,59 +13,60 @@ namespace Azure.AI.Projects;
 @route("openai/v1/audio")
 @tag("Audio")
 interface Audio {
-  /**
-   * Creates a speech from the supplied request.
-   */
+  /**Generates audio from the input text.
+  Returns the audio file content, or a stream of audio events.
+  The `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, and
+  `gpt-4o-mini-tts-2025-12-15` models are deprecated and scheduled to shut down
+  on January 6, 2027. These examples use the existing Speech API; for new
+  integrations, migrate to `gpt-realtime-2.1-mini` through the
+  [Realtime API](https://developers.openai.com/api/docs/guides/realtime). See the
+  [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for migration details.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create a speech")
   @route("speech")
   @post
+  @summary("Generate speech")
   createSpeech is OpenAIOperation<
     {
-      /** The request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @body
       body: OpenAI.CreateSpeechRequest;
     },
     {
-      /** The TransferEncoding header. */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Auto-suppressed warnings non-applicable rules during import."
       @header("Transfer-Encoding")
       TransferEncoding?: string;
 
-      /** The content type of the request body. */
       @header
       contentType: "application/octet-stream";
 
-      /** The request body. */
       @body
       body: bytes;
     }
   >;
 
-  /**
-   * Creates a transcription from the supplied request.
-   */
+  /**Transcribes audio into the input language.
+  Returns a transcription object in `json`, `diarized_json`, or `verbose_json`
+  format, plain text in `text`, `srt`, or `vtt` format, or a stream of
+  transcript events. Supported formats depend on the model.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Type kept for backward compatibility"
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create a transcription")
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Auto-suppressed warnings non-applicable rules during import."
   @route("transcriptions")
   @post
+  @summary("Create a transcription")
   createTranscription is OpenAIOperation<
     {
-      /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
       contentType: "multipart/form-data";
 
-      /** The multipart request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @multipartBody
       body: OpenAI.CreateTranscriptionRequest;
     },
@@ -75,26 +76,30 @@ interface Audio {
       | OpenAI.CreateTranscriptionResponseVerboseJson>
   >;
 
-  /**
-   * Creates a translation from the supplied request.
-   */
+  /**Translates audio into English.
+  This endpoint supports only `whisper-1`. The endpoint and model are deprecated
+  and scheduled to shut down on February 26, 2027. Migrate to
+  `/v1/realtime/translations`, which requires a separate integration. See the
+  [deprecation schedule](https://developers.openai.com/api/docs/deprecations)
+  for details.*/
   #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "OpenAI-based operations are not conventionally versioned"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "OpenAI response templates may intentionally model empty success responses."
+  #suppress "deprecated" "Deprecated OpenAI operation shapes intentionally reference deprecated models."
   #suppress "@azure-tools/typespec-azure-core/byos" "Auto-suppressed warnings non-applicable rules during import."
+  #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "Auto-suppressed warnings non-applicable rules during import."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Type kept for backward compatibility"
-  #suppress "@azure-tools/typespec-autorest/union-unsupported" "Auto-suppressed warnings non-applicable rules during import."
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "Auto-suppressed warnings non-applicable rules during import."
-  @summary("Create a translation")
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Auto-suppressed warnings non-applicable rules during import."
+  #deprecated "deprecated"
   @route("translations")
   @post
+  @summary("Create a translation")
   createTranslation is OpenAIOperation<
     {
-      /** The content type of the request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @header
       contentType: "multipart/form-data";
 
-      /** The multipart request body. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "Auto-suppressed warnings non-applicable rules during import."
       @multipartBody
       body: OpenAI.CreateTranslationRequest;
     },

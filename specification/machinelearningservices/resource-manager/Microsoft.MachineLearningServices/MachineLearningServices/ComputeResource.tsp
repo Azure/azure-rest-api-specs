@@ -94,6 +94,7 @@ interface ComputeResources {
       /**
        * Delete the underlying compute if 'Delete', or detach the underlying compute from workspace if 'Detach'.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ComputeResources.delete.underlyingResourceAction retains the underlyingResourceAction query parameter for DELETE operations; preserve wire compatibility."
       @query("underlyingResourceAction")
       underlyingResourceAction: UnderlyingResourceAction;
     },
@@ -121,6 +122,8 @@ interface ComputeResources {
   /**
    * Updates the custom services list. The list of custom services provided shall be overwritten.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Compute_UpdateCustomServices POST response is HTTP 200 without a body."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing updateCustomServices retains its request-body shape; preserve wire compatibility."
   @removed(Versions.v2025_12_01)
   @added(Versions.v2026_01_15_preview)
   @removed(Versions.v2026_03_01)
@@ -130,6 +133,7 @@ interface ComputeResources {
   @removed(Versions.v2026_07_01)
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
   @action("customServices")
   updateCustomServices is ArmResourceActionSync<
     ComputeResource,
@@ -161,6 +165,8 @@ interface ComputeResources {
   /**
    * Update Data Mounts of a Machine Learning compute.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Compute_UpdateDataMounts POST response is HTTP 200 without a body."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing updateDataMounts retains its request-body shape; preserve wire compatibility."
   @removed(Versions.v2025_12_01)
   @added(Versions.v2026_01_15_preview)
   @removed(Versions.v2026_03_01)
@@ -170,6 +176,7 @@ interface ComputeResources {
   @removed(Versions.v2026_07_01)
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
   @summary("Update Data Mounts of a Machine Learning compute.")
   updateDataMounts is ArmResourceActionSync<
     ComputeResource,
@@ -212,6 +219,7 @@ interface ComputeResources {
   /**
    * Updates the idle shutdown setting of a compute instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Compute_UpdateIdleShutdownSetting POST response is HTTP 200 without a body."
   @removed(Versions.v2025_12_01)
   @added(Versions.v2026_01_15_preview)
   @removed(Versions.v2026_03_01)
@@ -221,6 +229,7 @@ interface ComputeResources {
   @removed(Versions.v2026_07_01)
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
   updateIdleShutdownSetting is ArmResourceActionSync<
     ComputeResource,
     IdleShutdownSetting,
@@ -242,6 +251,7 @@ interface ComputeResources {
   @removed(Versions.v2026_07_01)
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
   @operationId("Compute_getAllowedResizeSizes")
   @action("getAllowedVmSizesForResize")
   getAllowedResizeSizes is ArmResourceActionSync<
@@ -262,6 +272,7 @@ interface ComputeResources {
   @removed(Versions.v2026_07_01)
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
   resize is ArmResourceActionAsyncBase<
     ComputeResource,
     ResizeSchema,

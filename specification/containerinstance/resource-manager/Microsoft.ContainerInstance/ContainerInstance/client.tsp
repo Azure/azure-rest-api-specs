@@ -4,6 +4,31 @@ import "./main.tsp";
 using Azure.ClientGenerator.Core;
 using Microsoft.ContainerInstance;
 
+// Go
+@@clientName(AiAgentsGroups, "AIAgentsGroups", "go");
+@@clientName(
+  AiAgentsGroupProvisioningState,
+  "AIAgentsGroupProvisioningState",
+  "go"
+);
+@@clientName(AiAgentsGroupNetworkProfile, "AIAgentsGroupNetworkProfile", "go");
+@@clientName(AiAgentsGroupProperties, "AIAgentsGroupProperties", "go");
+@@clientName(AiAgentsGroup, "AIAgentsGroup", "go");
+@@clientName(AiAgentsGroupTagsUpdate, "AIAgentsGroupTagsUpdate", "go");
+@@clientName(AiAgentsGroupAccessToken, "AIAgentsGroupAccessToken", "go");
+@@clientName(AiAgentGroupResourceId, "AIAgentGroupResourceID", "go");
+@@clientName(AksClusterResourceId, "AKSClusterResourceID", "go");
+@@clientName(
+  ManagedVirtualNodePoolProperties.aiAgentGroupResourceId,
+  "AIAgentGroupResourceID",
+  "go"
+);
+@@clientName(
+  ManagedVirtualNodePoolProperties.aksClusterResourceId,
+  "AKSClusterResourceID",
+  "go"
+);
+
 @@clientName(
   Microsoft.ContainerInstance,
   "ContainerInstanceManagementClient",
@@ -381,6 +406,11 @@ using Microsoft.ContainerInstance;
 
 // Category D: Property renames for backward compat
 @@clientName(AzureFileVolume.readOnly, "IsReadOnly", "csharp");
+@@clientName(
+  AzureFileVolume.userManagedIdentityClientId,
+  "UserAssignedIdentityClientId",
+  "csharp"
+);
 @@clientName(VolumeMount.readOnly, "IsReadOnly", "csharp");
 @@clientName(SecurityContextDefinition.privileged, "IsPrivileged", "csharp");
 
@@ -403,3 +433,21 @@ using Microsoft.ContainerInstance;
   "csharp"
 );
 @@clientName(SandboxGroupAccessToken.notAfter, "NotAfterOn", "csharp");
+
+// C# naming customizations for preview versions (2026-08-01-preview+)
+@@clientName(AiAgentsGroupAccessToken.notAfter, "NotAfterOn", "csharp");
+@@clientName(
+  ManagedVirtualNodePoolProperties.aiAgentGroupResourceId,
+  "AIAgentsGroupResourceId",
+  "csharp"
+);
+@@clientName(
+  ManagedVirtualNodePoolProperties.targetCount,
+  "TargetContainerGroupCount",
+  "csharp"
+);
+@@clientName(
+  ManagedVirtualNodePoolProperties.readyCount,
+  "ReadyContainerGroupCount",
+  "csharp"
+);

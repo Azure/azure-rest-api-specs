@@ -36,16 +36,19 @@ interface DataControllerResources {
   /**
    * Retrieves a dataController resource
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method DataControllers.getDataController; renaming it would change the client API."
   getDataController is ArmResourceRead<DataControllerResource>;
 
   /**
    * Creates or replaces a dataController resource
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method DataControllers.putDataController; renaming it would change the client API."
   putDataController is ArmResourceCreateOrReplaceAsync<DataControllerResource>;
 
   /**
    * Updates a dataController resource
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method DataControllers.patchDataController; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   patchDataController is ArmCustomPatchAsync<
@@ -58,6 +61,7 @@ interface DataControllerResources {
   /**
    * Deletes a dataController resource
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method DataControllers.deleteDataController; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   deleteDataController is ArmResourceDeleteWithoutOkAsync<
     DataControllerResource,

@@ -1,12 +1,17 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { resolveProjectApiVersions } from "./api-version-selection.ts";
+import {
+  resolveNewProjectApiVersions,
+  resolveProjectApiVersions,
+} from "./api-version-selection.ts";
 import { isMain, parseArgs, runMain, writeJson } from "./cli.ts";
 import { runProjectCompilers } from "./compiler-runner.ts";
+import { unavailableHeadBaselineBlocker, usesTargetOnlyArtifacts } from "./comparison-execution.ts";
 import {
   collectChanges,
   createSparseWorktree,
+  deriveServiceRoot,
   discoverProjects,
   normalizeSparseRoots,
   normalizeSpecification,
@@ -24,6 +29,12 @@ type PreparationManifest = import("./runtime-types.ts").PreparationManifest;
 type PreparationProject = import("./runtime-types.ts").PreparationProject;
 
 type SourceIndex = import("./runtime-types.ts").SourceIndex;
+
+export const WORKSPACE_SUPPORT_ROOTS = ["eng/typespec-rulesets"] as const;
+
+export function workspaceSparseRoots(analysisRoots: string[]): string[] {
+  return [...new Set([...analysisRoots, ...WORKSPACE_SUPPORT_ROOTS])].sort();
+}
 
 function stableProjectId(project: string) {
   return `project-${crypto.createHash("sha256").update(project).digest("hex").slice(0, 12)}`;
@@ -72,7 +83,9 @@ export function prepareProjectRecords({
   workRoot,
   enabled = true,
   resolveApiVersions = resolveProjectApiVersions,
+  resolveNewApiVersions = resolveNewProjectApiVersions,
   runCompilers = runProjectCompilers,
+  projectClassifications = {},
 }: {
   projects: string[];
   sourceIndex: SourceIndex;
@@ -84,7 +97,9 @@ export function prepareProjectRecords({
   workRoot: string;
   enabled?: boolean;
   resolveApiVersions?: typeof resolveProjectApiVersions;
+  resolveNewApiVersions?: typeof resolveNewProjectApiVersions;
   runCompilers?: typeof runProjectCompilers;
+  projectClassifications?: Record<string, "existing" | "new">;
 }): PreparationProject[] {
   const records: PreparationProject[] = [];
   for (const project of projects) {
@@ -110,19 +125,27 @@ export function prepareProjectRecords({
     const record: PreparationProject = {
       id: projectId,
       path: project,
+      classification: projectClassifications[project] ?? "existing",
       sourceChangeIds: projectSourceIds,
       artifacts: {},
       blockers: projectBlockers,
     };
     if (enabled) {
       try {
-        record.artifactComparison = resolveApiVersions({
-          baseWorktree,
-          currentWorktree,
-          project,
-          baseCommit,
-          headCommit,
-        });
+        record.artifactComparison =
+          record.classification === "new"
+            ? resolveNewApiVersions({
+                currentWorktree,
+                project,
+                headCommit,
+              })
+            : resolveApiVersions({
+                baseWorktree,
+                currentWorktree,
+                project,
+                baseCommit,
+                headCommit,
+              });
         record.apiVersions = {
           base: record.artifactComparison.baseline.apiVersion,
           current: record.artifactComparison.target.apiVersion,
@@ -140,7 +163,12 @@ export function prepareProjectRecords({
       }
     }
     if (enabled && !projectBlockers.length) {
-      for (const comparisonRole of ["baseline", "target"] as const) {
+      const baselineBlocker = unavailableHeadBaselineBlocker(record);
+      if (baselineBlocker) addBlocker(baselineBlocker);
+      const comparisonRoles = usesTargetOnlyArtifacts(record)
+        ? (["target"] as const)
+        : (["baseline", "target"] as const);
+      for (const comparisonRole of comparisonRoles) {
         const selection = record.artifactComparison?.[comparisonRole];
         if (!selection) throw new Error(`Missing ${comparisonRole} artifact selection.`);
         if (!selection.commit) {
@@ -245,6 +273,7 @@ export async function prepareAssessment({
   sparseRoots: requestedSparseRoots,
   pullRequest,
   invocation,
+  cache_dir,
 }: {
   repo?: string;
   base?: string;
@@ -256,6 +285,7 @@ export async function prepareAssessment({
   sparse_root?: string | string[];
   sparseRoots?: string | string[];
   pullRequest?: unknown;
+  cache_dir?: string;
   invocation?: {
     timings?: Record<string, number>;
     [key: string]: unknown;
@@ -278,7 +308,7 @@ export async function prepareAssessment({
   );
   const comparisonMs = Math.round(performance.now() - comparisonStarted);
   const rawSparseRoots = requestedSparseRoots ?? sparse_root;
-  const sparseRoots = normalizeSparseRoots(
+  let sparseRoots = normalizeSparseRoots(
     typeof rawSparseRoots === "string" ? [rawSparseRoots] : rawSparseRoots,
     scope,
   );
@@ -287,6 +317,16 @@ export async function prepareAssessment({
     headRef: comparison.headCommit,
     includeWorkingTree,
   }).filter((file) => sparseRoots.some((root) => changeTouchesRoot(file, root)));
+  if (sparseRoots.includes("specification")) {
+    sparseRoots = [
+      ...new Set(
+        changedFiles.flatMap((file) =>
+          [file.path, ...(file.previousPath ? [file.previousPath] : [])].map(deriveServiceRoot),
+        ),
+      ),
+    ].sort();
+  }
+  const checkoutRoots = workspaceSparseRoots(sparseRoots);
   const changeDiscoveryMs = Math.round(performance.now() - changeDiscoveryStarted);
 
   const blockers: PreparationBlocker[] = [];
@@ -307,7 +347,13 @@ export async function prepareAssessment({
         untracked: changedFiles.some((file) => file.origins.includes("untracked")),
       },
     },
-    sparseCheckout: { mode: "cone", roots: sparseRoots, verified: false },
+    sparseCheckout: {
+      mode: "non-cone",
+      roots: sparseRoots,
+      supportRoots: [...WORKSPACE_SUPPORT_ROOTS],
+      workspaceRoots: checkoutRoots,
+      verified: false,
+    },
     changedFiles,
     projects: [],
     blockers,
@@ -346,8 +392,8 @@ export async function prepareAssessment({
   const currentWorktree = path.join(work, "worktrees", "current");
   const workspaceStarted = performance.now();
   try {
-    createSparseWorktree(repository, comparison.mergeBaseCommit, sparseRoots, baseWorktree);
-    createSparseWorktree(repository, comparison.headCommit, sparseRoots, currentWorktree);
+    createSparseWorktree(repository, comparison.mergeBaseCommit, checkoutRoots, baseWorktree);
+    createSparseWorktree(repository, comparison.headCommit, checkoutRoots, currentWorktree);
     manifest.sparseCheckout.verified = true;
     if (includeWorkingTree) {
       copyOverlay(repository, currentWorktree, analysisFiles);
@@ -384,6 +430,15 @@ export async function prepareAssessment({
       message: `No affected tspconfig.yaml was found under ${scope}.`,
     });
   }
+  const projectClassifications = Object.fromEntries(
+    projects.map((project) => [
+      project,
+      fs.existsSync(path.join(baseWorktree, project)) ? "existing" : "new",
+    ]),
+  ) as Record<string, "existing" | "new">;
+  const existingProjects = projects.filter(
+    (project) => projectClassifications[project] === "existing",
+  );
   const externalImports = findExternalLocalImports(currentWorktree, projects, sparseRoots);
   if (externalImports.length) {
     blockers.push({
@@ -398,20 +453,22 @@ export async function prepareAssessment({
     (manifest.timings.setupExcludingFetchMs ?? 0) +
     manifest.timings.workspacePreparationMs +
     manifest.timings.projectDiscoveryMs;
+  const dependencyStarted = performance.now();
+  manifest.dependencySetup = {};
   try {
     if (!blockers.length) {
-      manifest.dependencySetup = {
-        baseline: ensureDependencies({
+      if (existingProjects.length) {
+        manifest.dependencySetup.baseline = await ensureDependencies({
           worktree: baseWorktree,
           work,
-          reuseRoot: repository,
-        }),
-        target: ensureDependencies({
-          worktree: currentWorktree,
-          work,
-          reuseRoot: repository,
-        }),
-      };
+          cacheDir: cache_dir,
+        });
+      }
+      manifest.dependencySetup.target = await ensureDependencies({
+        worktree: currentWorktree,
+        work,
+        cacheDir: cache_dir,
+      });
     }
   } catch (error) {
     blockers.push({
@@ -419,15 +476,31 @@ export async function prepareAssessment({
       message: error instanceof Error ? error.message : String(error),
     });
   }
+  manifest.timings.dependencySetupMs = Math.round(performance.now() - dependencyStarted);
+  const dependencyRecords = Object.values(manifest.dependencySetup);
+  for (const [timing, field] of [
+    ["dependencyLookupMs", "lookupMs"],
+    ["dependencyImportMs", "importMs"],
+    ["dependencyInstallMs", "installMs"],
+  ] as const) {
+    manifest.timings[timing] = dependencyRecords.reduce((sum, record) => sum + record[field], 0);
+  }
+  const compilerEvidenceStarted = performance.now();
   if (!blockers.length && projects.length) {
     await addCompilerEvidence({
       sourceIndex,
       baseWorktree,
       currentWorktree,
       projects,
+      projectsByRevision: {
+        base: existingProjects,
+        current: projects,
+      },
     });
     writeJson(path.join(work, "source", "source-index.json"), sourceIndex);
   }
+  manifest.timings.compilerEvidenceMs = Math.round(performance.now() - compilerEvidenceStarted);
+  const artifactStarted = performance.now();
   manifest.projects.push(
     ...prepareProjectRecords({
       projects,
@@ -439,8 +512,12 @@ export async function prepareAssessment({
       headCommit: comparison.headCommit,
       workRoot: work,
       enabled: !blockers.length,
+      projectClassifications,
     }),
   );
+  manifest.timings.artifactCompilationMs = Math.round(performance.now() - artifactStarted);
+  manifest.timings.typeSpecCompilationMs =
+    manifest.timings.compilerEvidenceMs + manifest.timings.artifactCompilationMs;
   manifest.status = blockers.length ? "blocked" : "ready";
   manifest.timings.totalMs = Math.round(performance.now() - started);
   writeJson(path.join(work, "preparation-manifest.json"), manifest);

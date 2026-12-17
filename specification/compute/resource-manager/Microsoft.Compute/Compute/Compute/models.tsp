@@ -1018,7 +1018,7 @@ union PatchOperationStatus {
 }
 
 /**
- * Specifies the policy for resource's placement in availability zone. Possible values are: **Any** (used for Virtual Machines), **Auto** (used for Virtual Machine Scale Sets) - An availability zone will be automatically picked by system as part of resource creation.
+ * Specifies the policy for the resource's placement in an availability zone. Use **Auto** for Virtual Machines and Virtual Machine Scale Sets to let the system automatically select an availability zone during resource creation. **Any** remains supported for Virtual Machines for backward compatibility.
  */
 union ZonePlacementPolicyType {
   string,
@@ -1026,7 +1026,7 @@ union ZonePlacementPolicyType {
   Any: "Any",
 
   /**
-   * Automatic zone placement in a Virtual Machine Scale Set.
+   * Automatic zone placement for Virtual Machines and Virtual Machine Scale Sets.
    */
   @added(Versions.v2025_04_01)
   Auto: "Auto",
@@ -2396,6 +2396,7 @@ model WindowsConfiguration {
 
   /**
    * Indicates whether VMAgent Platform Updates are enabled for the Windows Virtual Machine.
+   * This property is planned for deprecation and is managed by the platform. Customers cannot modify it through the API.
    */
   @visibility(Lifecycle.Read)
   enableVMAgentPlatformUpdates?: boolean;
@@ -2535,6 +2536,7 @@ model LinuxConfiguration {
 
   /**
    * Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false.
+   * This property is planned for deprecation and is managed by the platform. Customers cannot modify it through the API.
    */
   enableVMAgentPlatformUpdates?: boolean;
 }
@@ -3097,21 +3099,25 @@ model VirtualMachineScaleSetIPConfigurationProperties {
   /**
    * Specifies an array of references to backend address pools of application gateways. A scale set can reference backend address pools of multiple application gateways. Multiple scale sets cannot use the same application gateway.
    */
+  @identifiers(#["id"])
   applicationGatewayBackendAddressPools?: SubResource[];
 
   /**
    * Specifies an array of references to application security group.
    */
+  @identifiers(#["id"])
   applicationSecurityGroups?: SubResource[];
 
   /**
    * Specifies an array of references to backend address pools of load balancers. A scale set can reference backend address pools of one public and one internal load balancer. Multiple scale sets cannot use the same basic sku load balancer.
    */
+  @identifiers(#["id"])
   loadBalancerBackendAddressPools?: SubResource[];
 
   /**
    * Specifies an array of references to inbound Nat pools of the load balancers. A scale set can reference inbound nat pools of one public and one internal load balancer. Multiple scale sets cannot use the same basic sku load balancer.
    */
+  @identifiers(#["id"])
   loadBalancerInboundNatPools?: SubResource[];
 }
 
@@ -4433,21 +4439,25 @@ model VirtualMachineScaleSetUpdateIPConfigurationProperties {
   /**
    * The application gateway backend address pools.
    */
+  @identifiers(#["id"])
   applicationGatewayBackendAddressPools?: SubResource[];
 
   /**
    * Specifies an array of references to application security group.
    */
+  @identifiers(#["id"])
   applicationSecurityGroups?: SubResource[];
 
   /**
    * The load balancer backend address pools.
    */
+  @identifiers(#["id"])
   loadBalancerBackendAddressPools?: SubResource[];
 
   /**
    * The load balancer inbound nat pools.
    */
+  @identifiers(#["id"])
   loadBalancerInboundNatPools?: SubResource[];
 }
 
@@ -5639,7 +5649,7 @@ model StorageProfile {
   diskControllerType?: DiskControllerTypes;
 
   /**
-   * Specifies whether the regional disks should be aligned/moved to the VM zone. This is applicable only for VMs with placement property set. Please note that this change is irreversible. Minimum api-version: 2024-11-01.
+   * Specifies whether the regional disks should be aligned/moved to the VM zone. This is applicable **only** for VMs with placement.zonePlacementPolicy set to **Any**. Please note that this change is irreversible. Minimum api-version: 2024-11-01.
    */
   alignRegionalDisksToVMZone?: boolean;
 
@@ -6256,16 +6266,19 @@ model VirtualMachineNetworkInterfaceIPConfigurationProperties {
   /**
    * Specifies an array of references to application security group.
    */
+  @identifiers(#["id"])
   applicationSecurityGroups?: SubResource[];
 
   /**
    * Specifies an array of references to backend address pools of application gateways. A virtual machine can reference backend address pools of multiple application gateways. Multiple virtual machines cannot use the same application gateway.
    */
+  @identifiers(#["id"])
   applicationGatewayBackendAddressPools?: SubResource[];
 
   /**
    * Specifies an array of references to backend address pools of load balancers. A virtual machine can reference backend address pools of one public and one internal load balancer. [Multiple virtual machines cannot use the same basic sku load balancer].
    */
+  @identifiers(#["id"])
   loadBalancerBackendAddressPools?: SubResource[];
 }
 
@@ -7129,7 +7142,7 @@ model LastPatchInstallationSummary {
  */
 model Placement {
   /**
-   * Specifies the policy for resource's placement in availability zone. Possible values are: **Any** (used for Virtual Machines), **Auto** (used for Virtual Machine Scale Sets) - An availability zone will be automatically picked by system as part of resource creation.
+   * Specifies the policy for the resource's placement in an availability zone. Use **Auto** for Virtual Machines and Virtual Machine Scale Sets to let the system automatically select an availability zone during resource creation. **Any** remains supported for Virtual Machines for backward compatibility.
    */
   zonePlacementPolicy?: ZonePlacementPolicyType;
 
@@ -8035,6 +8048,7 @@ model AvailabilitySetProperties {
   /**
    * A list of references to all virtual machines in the availability set.
    */
+  @identifiers(#["id"])
   virtualMachines?: SubResource[];
 
   /**
@@ -8237,8 +8251,8 @@ model DedicatedHostGroupProperties {
   /**
    * A list of references to all dedicated hosts in the dedicated host group.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/missing-x-ms-identifiers" "For backward compatibility"
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   hosts?: SubResourceReadOnly[];
 
   /**
@@ -8390,6 +8404,7 @@ model DedicatedHostProperties {
    * A list of references to all virtual machines in the Dedicated Host.
    */
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   virtualMachines?: SubResourceReadOnly[];
 
   /**
@@ -8622,6 +8637,7 @@ model InterconnectGroupProfile {
   /**
    * The list of subgroup references within the interconnect group.
    */
+  @identifiers(#["id"])
   subgroups?: SubResource[];
 }
 
@@ -8655,7 +8671,7 @@ model SshPublicKeyGenerateKeyPairResult {
   /**
    * Private key portion of the key pair used to authenticate to a virtual machine through ssh. The private key is returned in RFC3447 format and should be treated as a secret.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "TODO: Check if this is a secret and add @secret or update reason"
+  @secret
   privateKey: string;
 
   /**
@@ -9224,12 +9240,14 @@ model CapacityReservationGroupProperties {
    * A list of all capacity reservation resource ids that belong to capacity reservation group.
    */
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   capacityReservations?: SubResourceReadOnly[];
 
   /**
    * A list of references to all virtual machines associated to the capacity reservation group.
    */
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   virtualMachinesAssociated?: SubResourceReadOnly[];
 
   /**
@@ -9239,7 +9257,7 @@ model CapacityReservationGroupProperties {
   instanceView?: CapacityReservationGroupInstanceView;
 
   /**
-   * Specifies the settings to enable sharing across subscriptions for the capacity reservation group resource. The capacity reservation group resource can generally be shared across subscriptions belonging to a single Azure AAD tenant or across AAD tenants if there is a trust relationship established between the tenants.  Block capacity reservation does not support sharing across subscriptions. **Note:** Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details.
+   * Specifies the settings to enable sharing across subscriptions for the capacity reservation group resource. The capacity reservation group resource can be shared only across subscriptions belonging to the same Microsoft Entra ID tenant. Sharing across tenants is not supported. Block capacity reservation does not support sharing across subscriptions. **Note:** Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details.
    */
   sharingProfile?: ResourceSharingProfile;
 
@@ -9345,6 +9363,7 @@ model CapacityReservationUtilization {
    * A list of all virtual machines resource ids allocated against the capacity reservation.
    */
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   virtualMachinesAllocated?: SubResourceReadOnly[];
 
   /**
@@ -9361,6 +9380,7 @@ model ResourceSharingProfile {
   /**
    * Specifies an array of subscription resource IDs that capacity reservation group is shared with. Block Capacity Reservations does not support sharing across subscriptions. **Note:** Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details.
    */
+  @identifiers(#["id"])
   subscriptionIds?: SubResource[];
 }
 
@@ -9531,6 +9551,7 @@ model CapacityReservationProperties {
    * A list of all virtual machine resource ids that are associated with the capacity reservation.
    */
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   virtualMachinesAssociated?: SubResourceReadOnly[];
 
   /**

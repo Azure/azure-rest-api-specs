@@ -18,6 +18,7 @@ interface AccountsOperationGroup {
   /**
    * Checks if account name is available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Checks the account name availability.")
   @autoRoute
   checkNameAvailability is ArmProviderActionSync<
@@ -33,6 +34,7 @@ alias ScopeTenantIdParameters = {
    * The tenant ID.
    */
   #suppress "@azure-tools/typespec-azure-core/no-format" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing POST contracts using ScopeTenantIdParameters.scopeTenantId retain the scopeTenantId query parameter for wire compatibility."
   @format("uuid")
   @query("scopeTenantId")
   scopeTenantId: string;
@@ -43,6 +45,7 @@ interface DefaultAccountsOperationGroup {
   /**
    * Get the default account for the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the default account information set for the scope.")
   @autoRoute
   @get
@@ -69,6 +72,7 @@ interface DefaultAccountsOperationGroup {
   /**
    * Removes the default account from the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Removes the default account from the scope.")
   @autoRoute
   @action("removeDefaultAccount")
@@ -84,12 +88,14 @@ interface DefaultAccountsOperationGroup {
       /**
        * The scope for the default account.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing remove POST contract uses scopeType in the query; preserve wire compatibility."
       @query("scopeType")
       scopeType: ScopeType;
 
       /**
        * The Id of the scope object, for example if the scope is "Subscription" then it is the ID of that subscription.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing remove POST contract uses scope in the query; preserve wire compatibility."
       @query("scope")
       scope?: string;
     },
@@ -98,6 +104,7 @@ interface DefaultAccountsOperationGroup {
   /**
    * Sets the default account for the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Sets the default account for the scope.")
   @autoRoute
   @action("setDefaultAccount")
@@ -113,6 +120,7 @@ interface FeaturesOperationGroup {
   /**
    * Gets details from a list of feature names.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("""
     Gets a list of features and their status for the location and subscription.
     Status of enabled features will be true. Status of disabled features will be false.
@@ -141,6 +149,7 @@ interface UsagesOperationGroup {
   /**
    * Get the usage quota configuration
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the Usage quota configuration.")
   @autoRoute
   @get

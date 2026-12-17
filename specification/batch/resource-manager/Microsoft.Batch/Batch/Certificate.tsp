@@ -46,25 +46,22 @@ interface Certificates {
   /**
    * Warning: This operation is deprecated and will be removed after February, 2024. Please use the [Azure KeyVault Extension](https://learn.microsoft.com/azure/batch/batch-certificate-migration-guide) instead.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #deprecated "Removal of feature"
   @removed(Versions.v2025_06_01)
   get is ArmResourceRead<
     Certificate,
-    Response = ArmResponse<Certificate> & {
-      /**
-       * The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between requests. In particular, you can pass the ETag to one of the If-Match or If-None-Match headers.
-       */
-      @header("ETag")
-      etag?: string;
-    },
+    Response = ArmResponse<Certificate> & EtagResponseHeaders,
     Error = CloudError
   >;
 
   /**
    * Warning: This operation is deprecated and will be removed after February, 2024. Please use the [Azure KeyVault Extension](https://learn.microsoft.com/azure/batch/batch-certificate-migration-guide) instead.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Legacy behavior"
   #deprecated "Removal of feature"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @removed(Versions.v2025_06_01)
   create is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     Certificate,
@@ -84,19 +81,14 @@ interface Certificates {
       @header("If-None-Match")
       `If-None-Match`?: string;
     },
-    Response = ArmResourceUpdatedResponse<Certificate> & {
-      /**
-       * The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between requests. In particular, you can pass the ETag to one of the If-Match or If-None-Match headers.
-       */
-      @header("ETag")
-      etag?: string;
-    },
+    Response = ArmResourceUpdatedResponse<Certificate> & EtagResponseHeaders,
     Error = CloudError
   >;
 
   /**
    * Warning: This operation is deprecated and will be removed after February, 2024. Please use the [Azure KeyVault Extension](https://learn.microsoft.com/azure/batch/batch-certificate-migration-guide) instead.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #deprecated "Removal of feature"
   @removed(Versions.v2025_06_01)
   @patch(#{ implicitOptionality: false })
@@ -111,19 +103,14 @@ interface Certificates {
       @header("If-Match")
       `If-Match`?: string;
     },
-    Response = ArmResponse<Certificate> & {
-      /**
-       * The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between requests. In particular, you can pass the ETag to one of the If-Match or If-None-Match headers.
-       */
-      @header("ETag")
-      etag?: string;
-    },
+    Response = ArmResponse<Certificate> & EtagResponseHeaders,
     Error = CloudError
   >;
 
   /**
    * Warning: This operation is deprecated and will be removed after February, 2024. Please use the [Azure KeyVault Extension](https://learn.microsoft.com/azure/batch/batch-certificate-migration-guide) instead.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Legacy design"
   #deprecated "Removal of feature"
   @removed(Versions.v2025_06_01)
@@ -139,6 +126,7 @@ interface Certificates {
   /**
    * Warning: This operation is deprecated and will be removed after February, 2024. Please use the [Azure KeyVault Extension](https://learn.microsoft.com/azure/batch/batch-certificate-migration-guide) instead.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #deprecated "Removal of feature"
   @removed(Versions.v2025_06_01)
   listByBatchAccount is ArmResourceListByParent<
@@ -171,19 +159,14 @@ interface Certificates {
    *
    * Warning: This operation is deprecated and will be removed after February, 2024. Please use the [Azure KeyVault Extension](https://learn.microsoft.com/azure/batch/batch-certificate-migration-guide) instead.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #deprecated "Removal of feature"
   @removed(Versions.v2025_06_01)
   @action("cancelDelete")
   cancelDeletion is ArmResourceActionSync<
     Certificate,
     void,
-    Response = ArmResponse<Certificate> & {
-      /**
-       * The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between requests. In particular, you can pass the ETag to one of the If-Match or If-None-Match headers.
-       */
-      @header("ETag")
-      etag?: string;
-    },
+    Response = ArmResponse<Certificate> & EtagResponseHeaders,
     Error = CloudError
   >;
 }

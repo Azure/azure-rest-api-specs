@@ -12,7 +12,6 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Realtime.`create-realtime-call`,
   "x-oaiMeta",
   #{
-    name: "Create call",
     group: "realtime",
     returns: """
       Returns `201 Created` with the SDP answer in the response body. The
@@ -22,24 +21,13 @@ namespace Azure.AI.Projects;
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/realtime/calls \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/realtime/calls \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -F "sdp=<offer.sdp;type=application/sdp" \\
             -F 'session={"type":"realtime","model":"gpt-realtime"};type=application/json'
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          call = client.realtime.calls.create(
-              sdp="sdp",
-          )
-          print(call)
-          content = call.read()
-          print(content)
           """,
       },
       response: """
@@ -72,7 +60,6 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Realtime.`accept-realtime-call`,
   "x-oaiMeta",
   #{
-    name: "Accept call",
     group: "realtime-calls",
     returns: """
       Returns `200 OK` once OpenAI starts ringing the SIP leg with the supplied
@@ -81,8 +68,11 @@ namespace Azure.AI.Projects;
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/realtime/calls/$CALL_ID/accept \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/realtime/calls/$CALL_ID/accept \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{
                   "type": "realtime",
@@ -90,88 +80,7 @@ namespace Azure.AI.Projects;
                   "instructions": "You are Alex, a friendly concierge for Example Corp.",
                 }'
           """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          await client.realtime.calls.accept('call_id', { type: 'realtime' });
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          client.realtime.calls.accept(
-              call_id="call_id",
-              type="realtime",
-          )
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          	"github.com/openai/openai-go/realtime"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	err := client.Realtime.Calls.Accept(
-          		context.TODO(),
-          		"call_id",
-          		realtime.CallAcceptParams{
-          			RealtimeSessionCreateRequest: realtime.RealtimeSessionCreateRequestParam{},
-          		},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.realtime.RealtimeSessionCreateRequest;
-          import com.openai.models.realtime.calls.CallAcceptParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  CallAcceptParams params = CallAcceptParams.builder()
-                      .callId("call_id")
-                      .realtimeSessionCreateRequest(RealtimeSessionCreateRequest.builder().build())
-                      .build();
-                  client.realtime().calls().accept(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          result = openai.realtime.calls.accept("call_id", type: :realtime)
-          
-          puts(result)
-          """,
       },
-      response: "",
     },
   }
 );
@@ -180,84 +89,18 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Realtime.`hangup-realtime-call`,
   "x-oaiMeta",
   #{
-    name: "Hang up call",
     group: "realtime-calls",
     returns: "Returns `200 OK` when OpenAI begins terminating the realtime call.",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/realtime/calls/$CALL_ID/hangup \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
           
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          await client.realtime.calls.hangup('call_id');
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          client.realtime.calls.hangup(
-              "call_id",
-          )
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	err := client.Realtime.Calls.Hangup(context.TODO(), "call_id")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.realtime.calls.CallHangupParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  client.realtime().calls().hangup("call_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          result = openai.realtime.calls.hangup("call_id")
-          
-          puts(result)
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/realtime/calls/$CALL_ID/hangup \\
+            -H "Authorization: Bearer $AZURE_API_KEY"
           """,
       },
-      response: "",
     },
   }
 );
@@ -266,98 +109,20 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Realtime.`refer-realtime-call`,
   "x-oaiMeta",
   #{
-    name: "Refer call",
     group: "realtime-calls",
     returns: "Returns `200 OK` once the REFER is handed off to your SIP provider.",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/realtime/calls/$CALL_ID/refer \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/realtime/calls/$CALL_ID/refer \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{"target_uri": "tel:+14155550123"}'
           """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          await client.realtime.calls.refer('call_id', { target_uri: 'tel:+14155550123' });
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          client.realtime.calls.refer(
-              call_id="call_id",
-              target_uri="tel:+14155550123",
-          )
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          	"github.com/openai/openai-go/realtime"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	err := client.Realtime.Calls.Refer(
-          		context.TODO(),
-          		"call_id",
-          		realtime.CallReferParams{
-          			TargetUri: "tel:+14155550123",
-          		},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.realtime.calls.CallReferParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  CallReferParams params = CallReferParams.builder()
-                      .callId("call_id")
-                      .targetUri("tel:+14155550123")
-                      .build();
-                  client.realtime().calls().refer(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          result = openai.realtime.calls.refer("call_id", target_uri: "tel:+14155550123")
-          
-          puts(result)
-          """,
       },
-      response: "",
     },
   }
 );
@@ -366,91 +131,20 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Realtime.`reject-realtime-call`,
   "x-oaiMeta",
   #{
-    name: "Reject call",
     group: "realtime-calls",
     returns: "Returns `200 OK` after OpenAI sends the SIP status code to the caller.",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/realtime/calls/$CALL_ID/reject \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/realtime/calls/$CALL_ID/reject \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{"status_code": 486}'
           """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          await client.realtime.calls.reject('call_id');
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          client.realtime.calls.reject(
-              call_id="call_id",
-          )
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          	"github.com/openai/openai-go/realtime"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	err := client.Realtime.Calls.Reject(
-          		context.TODO(),
-          		"call_id",
-          		realtime.CallRejectParams{},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.realtime.calls.CallRejectParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  client.realtime().calls().reject("call_id");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          result = openai.realtime.calls.reject("call_id")
-          
-          puts(result)
-          """,
       },
-      response: "",
     },
   }
 );
@@ -459,13 +153,15 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Realtime.`create-realtime-client-secret`,
   "x-oaiMeta",
   #{
-    name: "Create client secret",
     group: "realtime",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/realtime/client_secrets \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/realtime/client_secrets \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{
               "expires_after": {
@@ -479,79 +175,6 @@ namespace Azure.AI.Projects;
               }
             }'
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const clientSecret = await client.realtime.clientSecrets.create();
-          
-          console.log(clientSecret.expires_at);
-          """,
-        python: """
-          import os
-          from openai import OpenAI
-          
-          client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
-          )
-          client_secret = client.realtime.client_secrets.create()
-          print(client_secret.expires_at)
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          	"github.com/openai/openai-go/realtime"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	clientSecret, err := client.Realtime.ClientSecrets.New(context.TODO(), realtime.ClientSecretNewParams{})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", clientSecret.ExpiresAt)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.realtime.clientsecrets.ClientSecretCreateParams;
-          import com.openai.models.realtime.clientsecrets.ClientSecretCreateResponse;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ClientSecretCreateResponse clientSecret = client.realtime().clientSecrets().create();
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          client_secret = openai.realtime.client_secrets.create
-          
-          puts(client_secret)
           """,
       },
       response: """
@@ -583,7 +206,7 @@ namespace Azure.AI.Projects;
                 "transcription": null,
                 "noise_reduction": null,
                 "turn_detection": {
-                  "type": "server_vad",
+                  "type": "server_vad"
                 }
               },
               "output": {
@@ -608,13 +231,15 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Realtime.`create-realtime-session`,
   "x-oaiMeta",
   #{
-    name: "Create session",
     group: "realtime",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/realtime/sessions \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/realtime/sessions \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{
               "model": "gpt-realtime",
@@ -659,13 +284,15 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Realtime.`create-realtime-transcription-session`,
   "x-oaiMeta",
   #{
-    name: "Create transcription session",
     group: "realtime",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/realtime/transcription_sessions \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/realtime/transcription_sessions \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{}'
           
@@ -688,7 +315,10 @@ namespace Azure.AI.Projects;
             "language": null,
             "prompt": ""
           },
-          "client_secret": null
+          "client_secret": {
+            "value": "ek_abc123",
+            "expires_at": 1742188264
+          }
         }
         
         """,
@@ -700,13 +330,15 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Realtime.`create-realtime-translation-client-secret`,
   "x-oaiMeta",
   #{
-    name: "Create translation client secret",
     group: "realtime",
     examples: #{
       request: #{
         curl: """
-          curl -X POST https://api.openai.com/v1/realtime/translations/client_secrets \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X POST https://<foundry-resource>.services.ai.azure.com/openai/v1/realtime/translations/client_secrets \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -H "Content-Type: application/json" \\
             -d '{
               "expires_after": {

@@ -44,7 +44,7 @@ model MongoDBCollectionGetResults
 }
 
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface MongoDBCollectionGetResultsOperationGroup {
   /**
    * Gets the MongoDB collection under an existing Azure Cosmos DB database account.
@@ -55,6 +55,7 @@ interface MongoDBCollectionGetResultsOperationGroup {
    * Create or update an Azure Cosmos DB MongoDB Collection
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createUpdateMongoDBCollection is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     MongoDBCollectionGetResults,
     Request = MongoDBCollectionCreateUpdateParameters,
@@ -87,7 +88,10 @@ interface MongoDBCollectionGetResultsOperationGroup {
   /**
    * Merges the partitions of a MongoDB Collection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   @action("partitionMerge")
   listMongoDBCollectionPartitionMerge is ArmResourceActionAsyncBase<
@@ -104,6 +108,7 @@ interface MongoDBCollectionGetResultsOperationGroup {
   /**
    * Retrieves continuous backup information for a Mongodb collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   retrieveContinuousBackupInformation is ArmResourceActionAsync<
     MongoDBCollectionGetResults,
     ContinuousBackupRestoreLocation,

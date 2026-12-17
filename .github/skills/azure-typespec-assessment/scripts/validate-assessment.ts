@@ -1,6 +1,17 @@
 import path from "node:path";
-import { deriveSafety, dimensionStatus } from "./assessment-display.ts";
-import { isMain, readJsonObject, runMain } from "./cli.ts";
+import { isDeepStrictEqual } from "node:util";
+import {
+  deriveLegacySafety,
+  deriveSafety,
+  dimensionCompatibility,
+  legacyDimensionStatus,
+} from "./assessment-display.ts";
+import { hasOnlyApiVersionDeclarations } from "./semantic-change-facts.ts";
+import {
+  hasUnavailableHeadBaseline,
+  unavailableHeadBaselineBlocker,
+} from "./comparison-execution.ts";
+import { isMain, isRecord, readJsonObject, runMain } from "./cli.ts";
 import { readComplianceCatalog } from "./compliance-assessment.ts";
 import {
   DOCUMENT_QUALITY_ARTIFACT,
@@ -70,10 +81,51 @@ function validateFinding(
     errors.push(`${prefix} has invalid severity.`);
   }
   if (!finding.rationale?.trim()) errors.push(`${prefix} is missing rationale.`);
-  if (!finding.sources?.length) errors.push(`${prefix} has no changed TypeSpec source.`);
+  const unresolvedSource =
+    finding.sourceReview?.outcome === "unresolved" &&
+    Boolean(finding.sourceReview.rationale?.trim()) &&
+    finding.sourceReview.selectedDeclarations.length === 0 &&
+    !finding.displaySources?.length &&
+    Boolean(finding.evidence?.length);
+  if (!finding.sources?.length && !unresolvedSource)
+    errors.push(`${prefix} has no changed TypeSpec source.`);
   for (const source of finding.sources ?? []) {
     if (!source.hunks?.length)
       errors.push(`${prefix} links source ${source.id} without changed hunks.`);
+  }
+  if (finding.sourceReview) {
+    const selectedIds = new Set(
+      finding.sourceReview.selectedDeclarations.map((item) => item.declarationId),
+    );
+    const canonicalIds = new Set(
+      (finding.sources ?? []).flatMap((source) =>
+        (source.declarations ?? []).map((declaration) => declaration.id),
+      ),
+    );
+    const displayIds = new Set(
+      (finding.displaySources ?? []).flatMap((source) =>
+        (source.declarations ?? []).map((declaration) => declaration.id),
+      ),
+    );
+    if (finding.sourceReview.outcome === "not-applicable") {
+      errors.push(`${prefix} cannot use a not-applicable source review.`);
+    }
+    if (finding.sourceReview.outcome === "unresolved") {
+      if (selectedIds.size || finding.displaySources?.length) {
+        errors.push(`${prefix} unresolved source review must not select display source.`);
+      }
+    } else if (!selectedIds.size) {
+      errors.push(`${prefix} source review selects no declarations.`);
+    }
+    for (const id of selectedIds) {
+      if (!canonicalIds.has(id)) errors.push(`${prefix} source review cites unknown ${id}.`);
+      if (!displayIds.has(id)) errors.push(`${prefix} display source omits selected ${id}.`);
+    }
+    for (const id of displayIds) {
+      if (!selectedIds.has(id)) errors.push(`${prefix} display source includes unselected ${id}.`);
+    }
+  } else if (finding.displaySources?.length) {
+    errors.push(`${prefix} has display source without source review provenance.`);
   }
   if (dimension === "REST" && !finding.operationIds?.length) {
     errors.push(`${prefix} has no affected operation.`);
@@ -460,7 +512,7 @@ export function validateAssessment(assessment: AssessmentOutput | LegacyAssessme
       errors.push(`Artifact comparison references unknown project ${comparison.projectId}.`);
     }
     if (
-      !["new-api-version", "existing-api-version", "unversioned", "legacy"].includes(
+      !["new-project", "new-api-version", "existing-api-version", "unversioned", "legacy"].includes(
         comparison.mode ?? "",
       )
     ) {
@@ -468,12 +520,14 @@ export function validateAssessment(assessment: AssessmentOutput | LegacyAssessme
     }
     for (const role of ["baseline", "target"] as const) {
       const selection = comparison[role];
-      if (!selection || !["base", "current"].includes(selection.sourceRevision)) {
+      const newProjectBaseline = comparison.mode === "new-project" && role === "baseline";
+      const allowedRevisions = newProjectBaseline ? ["absent"] : ["base", "current"];
+      if (!selection || !allowedRevisions.includes(selection.sourceRevision)) {
         errors.push(
           `Artifact comparison ${comparison.projectId} has invalid ${role} source revision.`,
         );
       }
-      if (!selection?.commit) {
+      if (!newProjectBaseline && !selection?.commit) {
         errors.push(`Artifact comparison ${comparison.projectId} is missing ${role} commit.`);
       }
       if (!selection?.reason) {
@@ -481,25 +535,146 @@ export function validateAssessment(assessment: AssessmentOutput | LegacyAssessme
           `Artifact comparison ${comparison.projectId} is missing ${role} selection reason.`,
         );
       }
+      if (
+        selection?.availability !== undefined &&
+        (selection.availability !== "unavailable-in-head" ||
+          role !== "baseline" ||
+          comparison.mode !== "new-api-version")
+      ) {
+        errors.push(
+          `Artifact comparison ${comparison.projectId} has invalid ${role} availability.`,
+        );
+      }
     }
     if (
       comparison.mode === "new-api-version" &&
       (comparison.baseline?.sourceRevision !== "current" ||
-        comparison.target?.sourceRevision !== "current" ||
-        comparison.baseline?.commit !== assessment.comparison.headCommit ||
+        comparison.baseline?.commit !== assessment.comparison.headCommit)
+    ) {
+      errors.push(
+        `New-version artifact comparison ${comparison.projectId} must select the baseline from head; cross-revision fallback is forbidden.`,
+      );
+    }
+    if (
+      comparison.mode === "new-api-version" &&
+      (comparison.target?.sourceRevision !== "current" ||
         comparison.target?.commit !== assessment.comparison.headCommit)
     ) {
       errors.push(
-        `New-version artifact comparison ${comparison.projectId} must compile both roles from the head source.`,
+        `New-version artifact comparison ${comparison.projectId} must compile the target from the head source.`,
+      );
+    }
+    if (
+      comparison.mode === "new-project" &&
+      (comparison.baseline?.sourceRevision !== "absent" ||
+        comparison.baseline.commit !== undefined ||
+        comparison.target?.sourceRevision !== "current" ||
+        comparison.target?.commit !== assessment.comparison.headCommit)
+    ) {
+      errors.push(
+        `New-project artifact comparison ${comparison.projectId} must omit the baseline commit and compile only the target from the head source.`,
+      );
+    }
+    if (hasUnavailableHeadBaseline(comparison)) {
+      const project = assessment.projects?.find((item) => item.id === comparison.projectId);
+      const baseline = comparison.baseline?.apiVersion;
+      const target = comparison.target?.apiVersion;
+      if (
+        !baseline ||
+        !target ||
+        baseline === target ||
+        !comparison.available?.base?.includes(baseline) ||
+        comparison.available.current?.includes(baseline) ||
+        !comparison.available.current?.includes(target) ||
+        project?.classification !== "existing" ||
+        !hasUnavailableHeadBaseline(project.artifactComparison) ||
+        !isDeepStrictEqual(comparison.baseline, project.artifactComparison?.baseline) ||
+        !isDeepStrictEqual(comparison.target, project.artifactComparison?.target) ||
+        !isDeepStrictEqual(comparison.available, project.artifactComparison?.available)
+      ) {
+        errors.push(
+          `Unavailable head baseline ${comparison.projectId} requires explicit discovered version and existing-project provenance.`,
+        );
+      }
+      if (project?.artifacts?.baseline || project?.artifacts?.base) {
+        errors.push(
+          `Unavailable head baseline ${comparison.projectId} must not have baseline artifacts.`,
+        );
+      }
+      for (const emitter of ["autorest", "tcgc"] as const) {
+        const artifact = project?.artifacts?.target?.[emitter];
+        if (
+          artifact?.status === "succeeded" &&
+          (artifact.sourceCommit !== assessment.comparison.headCommit ||
+            artifact.sourceRevision !== "current" ||
+            artifact.comparisonRole !== "target" ||
+            artifact.selectedApiVersion !== target)
+        ) {
+          errors.push(
+            `Unavailable head baseline ${comparison.projectId} has invalid target ${emitter} provenance.`,
+          );
+        }
+      }
+    } else if (
+      comparison.mode === "new-api-version" &&
+      comparison.available &&
+      comparison.baseline?.apiVersion &&
+      !comparison.available.current.includes(comparison.baseline.apiVersion)
+    ) {
+      errors.push(
+        `Missing head baseline ${comparison.projectId} must explicitly record unavailable-in-head.`,
       );
     }
   }
+  const unavailableProjects = new Set(
+    (assessment.artifactComparisons ?? [])
+      .filter(hasUnavailableHeadBaseline)
+      .map((comparison) => comparison.projectId),
+  );
   if (!["high", "medium", "low"].includes(assessment.confidence)) {
     errors.push("confidence is invalid.");
   }
   const dimensions = assessment.dimensions ?? {};
   for (const name of ["semantic", "rest", "downstream", "compliance", "documentQuality"]) {
     if (!dimensions[name]) errors.push(`dimensions.${name} is required.`);
+  }
+  for (const name of ["rest", "downstream"] as const) {
+    const dimension = dimensions[name];
+    if (
+      dimension?.findings?.some(
+        (finding) => finding.projectId && unavailableProjects.has(finding.projectId),
+      )
+    ) {
+      errors.push(`${name} findings must not compare an unavailable head baseline.`);
+    }
+    for (const project of assessment.projects ?? []) {
+      const expected = unavailableHeadBaselineBlocker(project);
+      if (
+        expected &&
+        !dimension?.blockers?.some(
+          (blocker) =>
+            isRecord(blocker) &&
+            blocker.code === expected.code &&
+            blocker.projectId === project.id &&
+            blocker.message === expected.message,
+        )
+      ) {
+        errors.push(
+          `${name} must preserve the precise unavailable head baseline reason for ${project.id}.`,
+        );
+      }
+    }
+    if (
+      unavailableProjects.size &&
+      unavailableProjects.size === projectIds.size &&
+      (dimension?.status !== "not-assessed" ||
+        dimension.verdict !== "unknown" ||
+        dimension.coverage !== "blocked")
+    ) {
+      errors.push(
+        `${name} must be not-assessed/unknown/blocked when all head baselines are unavailable.`,
+      );
+    }
   }
   errors.push(
     ...validateDocumentQualityDimension(
@@ -527,6 +702,21 @@ export function validateAssessment(assessment: AssessmentOutput | LegacyAssessme
   if (dimensions.semantic?.status === "assessed") {
     const coveredHunks: string[] = [];
     for (const item of dimensions.semantic.items ?? []) {
+      for (const operation of item.operations ?? []) {
+        const unavailable = unavailableProjects.has(operation.projectId ?? item.projectId);
+        if (
+          unavailable !== Boolean(operation.comparisonUnavailable) ||
+          (unavailable &&
+            (operation.before ||
+              operation.beforeFactId ||
+              operation.restChanged ||
+              operation.changedAspects?.length))
+        ) {
+          errors.push(
+            `Semantic operation ${operation.operationId} must preserve unavailable comparison evidence without inferring historical absence or compatibility.`,
+          );
+        }
+      }
       if (!item.title?.trim() || !item.summary?.trim()) {
         errors.push(`Semantic item ${item.id} is incomplete.`);
       }
@@ -538,6 +728,16 @@ export function validateAssessment(assessment: AssessmentOutput | LegacyAssessme
         !["normal", "api-version-publication", "api-version-wide-change"].includes(item.intentType)
       ) {
         errors.push(`Semantic item ${item.id} has invalid intentType.`);
+      }
+      if (
+        item.classificationVersion !== undefined &&
+        item.classificationVersion >= 3 &&
+        item.intentType === "api-version-publication" &&
+        (!hasOnlyApiVersionDeclarations(item) ||
+          !item.changeFacts?.length ||
+          item.changeFacts.some((fact) => fact.changeType !== "versioning"))
+      ) {
+        errors.push(`Semantic item ${item.id} publication contains non-version declaration facts.`);
       }
       if (!item.sources?.length) errors.push(`Semantic item ${item.id} has no changed source.`);
       for (const source of item.sources ?? []) {
@@ -665,8 +865,9 @@ export function validateAssessment(assessment: AssessmentOutput | LegacyAssessme
       }
     }
     if (
+      impact.affectedMethodCount !== undefined &&
       impact.affectedMethodCount !==
-      new Set((impact.affectedMethods ?? []).map((item) => item.symbol)).size
+        new Set((impact.affectedMethods ?? []).map((item) => item.symbol)).size
     ) {
       errors.push(`SDK type impact ${impact.id} has inconsistent method count.`);
     }
@@ -695,26 +896,54 @@ export function validateAssessment(assessment: AssessmentOutput | LegacyAssessme
       `Downstream aggregate coverage mismatch. Missing: ${missingAggregates.join(", ") || "none"}; duplicate: ${duplicateAggregates.join(", ") || "none"}.`,
     );
   }
-  const expectedRestStatus = dimensionStatus(
-    (dimensions.rest?.blockers ?? []).length > 0,
-    dimensions.rest?.findings ?? [],
+  const validateCompatibilityDimension = (label: string, dimension: typeof dimensions.rest) => {
+    const findings = dimension?.findings ?? [];
+    const blocked = (dimension?.blockers ?? []).length > 0;
+    const usesSeparatedStatus =
+      dimension?.verdict !== undefined || dimension?.coverage !== undefined;
+    if (!usesSeparatedStatus) {
+      const expectedStatus = legacyDimensionStatus(blocked, findings);
+      if (dimension?.status !== expectedStatus) {
+        errors.push(`${label} status must be ${expectedStatus}.`);
+      }
+      return false;
+    }
+    const expected = dimensionCompatibility(
+      blocked,
+      findings,
+      findings.length + (dimension?.rejectedCandidateCount ?? 0),
+    );
+    if (dimension?.status !== expected.status) {
+      errors.push(`${label} status must be ${expected.status}.`);
+    }
+    if (dimension?.verdict !== expected.verdict) {
+      errors.push(`${label} verdict must be ${expected.verdict}.`);
+    }
+    if (dimension?.coverage !== expected.coverage) {
+      errors.push(`${label} coverage must be ${expected.coverage}.`);
+    }
+    return true;
+  };
+  const restUsesSeparatedStatus = validateCompatibilityDimension("REST", dimensions.rest);
+  const downstreamUsesSeparatedStatus = validateCompatibilityDimension(
+    "Downstream",
+    dimensions.downstream,
   );
-  if (dimensions.rest?.status !== expectedRestStatus) {
-    errors.push(`REST status must be ${expectedRestStatus}.`);
-  }
-  const expectedDownstreamStatus = dimensionStatus(
-    (dimensions.downstream?.blockers ?? []).length > 0,
-    dimensions.downstream?.findings ?? [],
-  );
-  if (dimensions.downstream?.status !== expectedDownstreamStatus) {
-    errors.push(`Downstream status must be ${expectedDownstreamStatus}.`);
-  }
-  const expectedSafety = deriveSafety(dimensions.rest, dimensions.downstream);
+  const expectedSafety =
+    restUsesSeparatedStatus || downstreamUsesSeparatedStatus
+      ? deriveSafety(dimensions.rest, dimensions.downstream)
+      : deriveLegacySafety(dimensions.rest, dimensions.downstream);
   if (
     assessment.safety?.scope !== expectedSafety.scope ||
     assessment.safety?.status !== expectedSafety.status
   ) {
     errors.push("Scoped safety is inconsistent with REST/downstream dimensions.");
+  }
+  if ("verdict" in expectedSafety && assessment.safety?.verdict !== expectedSafety.verdict) {
+    errors.push(`Scoped safety verdict must be ${String(expectedSafety.verdict)}.`);
+  }
+  if ("coverage" in expectedSafety && assessment.safety?.coverage !== expectedSafety.coverage) {
+    errors.push(`Scoped safety coverage must be ${String(expectedSafety.coverage)}.`);
   }
   return errors;
 }

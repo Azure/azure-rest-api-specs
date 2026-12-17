@@ -1,8 +1,11 @@
 import { CheckStatus, CommitStatusState, PER_PAGE_MAX } from "../../shared/src/github.ts";
 import { SpecGenSdkArtifactInfoSchema } from "../../shared/src/sdk-types.ts";
-import { getAdoBuildInfoFromUrl, getAzurePipelineArtifact } from "./artifacts.ts";
-import { extractInputs } from "./context.ts";
-import type { CheckRuns, Core, GitHub, GitHubScriptArgs } from "./github.ts";
+import {
+  getAdoBuildInfoFromUrl,
+  getAzurePipelineArtifact,
+} from "@azure-tools/github-core/artifacts";
+import { extractInputs } from "@azure-tools/github-core/context";
+import type { CheckRuns, Core, GitHub, GitHubScriptArgs } from "@azure-tools/github-core/github";
 
 export default async function setSpecGenSdkStatus({
   github,
@@ -139,8 +142,8 @@ async function processResult({
 
   // Create a summary of the results
   let summaryContent = "## SDK Validation CI Checks Result\n\n";
-  summaryContent += "| Language | Status | Required Check |\n";
-  summaryContent += "|----------|--------|---------------|\n";
+  summaryContent += "| Check | Status | Required Check |\n";
+  summaryContent += "|-------|--------|---------------|\n";
 
   for (const checkRun of checkRuns) {
     core.info(`Processing check run: ${checkRun.name} (${checkRun.conclusion})`);
@@ -190,7 +193,10 @@ async function processResult({
               ? "⏳"
               : "❓";
 
-    summaryContent += `| ${shortLanguageName} | ${statusEmoji} ${executionResult} | ${isSpecGenSdkCheckRequired} |\n`;
+    const checkDisplayName = checkRun.name
+      .replace(/^SDK Validation - /, "")
+      .replace(/ Libraries$/, "");
+    summaryContent += `| ${checkDisplayName} | ${statusEmoji} ${executionResult} | ${isSpecGenSdkCheckRequired} |\n`;
   }
 
   if (state === CommitStatusState.FAILURE) {

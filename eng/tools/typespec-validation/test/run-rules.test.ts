@@ -2,11 +2,9 @@ import { ConsoleLogger, defaultLogger } from "@azure-tools/specs-shared/logger";
 import { d } from "@azure-tools/specs-shared/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { verbatim } from "../src/diagnostic-content.ts";
-import { context, runRules } from "../src/index.ts";
+import { runRules } from "../src/index.ts";
 import { type RuleResult } from "../src/rule-result.ts";
 import { type Rule } from "../src/rule.ts";
-import { MultipleNewApiVersionsRule } from "../src/rules/multiple-new-api-versions.ts";
-import { StaleApiVersionPinRule } from "../src/rules/stale-api-version-pin.ts";
 
 function createRule(
   name: string,
@@ -29,6 +27,74 @@ afterEach(() => {
 });
 
 describe("runRules", function () {
+  const suppress = (rule: string, paths = ["."]) => ({
+    tool: "TypeSpecValidation",
+    paths,
+    rules: [rule],
+    reason: "legacy",
+    source: { path: "/test/suppressions.yaml", line: 2, column: 3 },
+  });
+
+  it("fails on suppressions that no longer hide a failure", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const rules = [
+      createRule("Fixed", { success: true }, { suppressable: true }),
+      createRule("Needed", { success: false }, { suppressable: true }),
+    ];
+    const result = await runRules(
+      rules,
+      "/test",
+      rules.map((rule) => suppress(rule.name)),
+      defaultLogger,
+      { fix: true, checkUnusedSuppressions: true },
+    );
+    expect(result.success).toBe(false);
+    expect(result.failed).toEqual(["Fixed"]);
+    expect(result.suppressed).toEqual(["Needed"]);
+    expect(rules[0].executeFn).toHaveBeenCalledWith("/test", defaultLogger, {
+      fix: false,
+      checkUnusedSuppressions: true,
+    });
+    expect(error).toHaveBeenCalledExactlyOnceWith(expect.stringContaining("unused-suppression"));
+  });
+
+  it("keeps the suppression and warns when the audit throws", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const rule = createRule("Unavailable", { success: true }, { suppressable: true });
+    rule.executeFn.mockRejectedValue(new Error("Cannot read configuration"));
+    const result = await runRules([rule], "/test", [suppress(rule.name)], defaultLogger, {
+      checkUnusedSuppressions: true,
+    });
+    expect(result.success).toBe(true);
+    expect(result.suppressed).toEqual(["Unavailable"]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("suppression-audit-incomplete"));
+  });
+
+  it("warns instead of auditing suppressions shared across projects", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const rule = createRule("Shared", { success: true }, { suppressable: true });
+    const result = await runRules([rule], "/test", [suppress(rule.name, ["*"])], defaultLogger, {
+      checkUnusedSuppressions: true,
+    });
+    expect(result.success).toBe(true);
+    expect(rule.executeFn).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("suppression-audit-skipped-shared"));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("Split it into project-specific"));
+  });
+
+  it("forwards fix mode while still running validation-only rules", async () => {
+    const fixable = createRule("Fixable", { success: true });
+    const validationOnly = createRule("ValidationOnly", { success: true });
+
+    const result = await runRules([fixable, validationOnly], "/test", [], defaultLogger, {
+      fix: true,
+    });
+
+    expect(result.executed).toEqual(["Fixable", "ValidationOnly"]);
+    expect(fixable.executeFn).toHaveBeenCalledWith("/test", defaultLogger, { fix: true });
+    expect(validationOnly.executeFn).toHaveBeenCalledWith("/test", defaultLogger, { fix: true });
+  });
+
   it("prints compact verbose statuses, accurately distinguishing skips and suppressions", async () => {
     vi.stubEnv("NO_COLOR", "1");
     const stdout = vi.spyOn(console, "log").mockImplementation(() => {});
@@ -74,38 +140,6 @@ describe("runRules", function () {
       "! Warning (warnings)",
     ]);
   });
-
-  it.each([false, true])(
-    "logs ordinary local API-version skips only at debug level (verbose=%s)",
-    async (verbose) => {
-      const original = { ...context };
-      const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
-      const error = vi.spyOn(console, "error").mockImplementation(() => {});
-      const debug = vi.spyOn(console, "debug").mockImplementation(() => {});
-      try {
-        context.checkingAllSpecs = false;
-        delete context.baseCommitish;
-        delete context.headCommitish;
-        const result = await runRules(
-          [new MultipleNewApiVersionsRule(), new StaleApiVersionPinRule()],
-          "/test",
-          [],
-          new ConsoleLogger(verbose),
-        );
-        expect(result.success).toBe(true);
-        expect(result.executed).toEqual(["MultipleNewApiVersions", "StaleApiVersionPin"]);
-        expect(warning).not.toHaveBeenCalled();
-        expect(error).not.toHaveBeenCalled();
-        if (verbose)
-          expect(debug).toHaveBeenCalledWith(expect.stringContaining("No commits to compare"));
-        else expect(debug).not.toHaveBeenCalled();
-      } finally {
-        delete context.baseCommitish;
-        delete context.headCommitish;
-        Object.assign(context, original);
-      }
-    },
-  );
 
   it.each([false, true])(
     "preserves findings and execution semantics with verbose=%s",
@@ -202,7 +236,7 @@ describe("runRules", function () {
       });
       const result = await runRules([rule], "/test", [], logger);
       expect(result.success).toBe(false);
-      expect(rule.executeFn).toHaveBeenCalledWith("/test", logger);
+      expect(rule.executeFn).toHaveBeenCalledWith("/test", logger, {});
       expect(log.mock.calls.flat()).toEqual(["", "1 failed"]);
       expect(log.mock.invocationCallOrder[0]).toBeGreaterThan(error.mock.invocationCallOrder[0]);
       expect(error).toHaveBeenCalledExactlyOnceWith(d`

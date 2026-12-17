@@ -6,6 +6,10 @@ using Azure.ClientGenerator.Core.Legacy;
 using Azure.ResourceManager.Foundations;
 using Microsoft.ManagedNetworkFabric;
 
+// Go
+@@clientName(ControllerType.ciscoAci, "CiscoACI", "go");
+@@clientName(NetworkFabricRefreshDeviceTypes.ToR, "TOR", "go");
+
 @@clientName(AccessControlList, "NetworkFabricAccessControlList", "csharp");
 @@clientName(ExternalNetwork, "NetworkFabricExternalNetwork", "csharp");
 @@clientName(InternalNetwork, "NetworkFabricInternalNetwork", "csharp");
@@ -1894,6 +1898,192 @@ model IpExtendedCommunityAddOperationProperties {
 );
 @@clientName(NetworkFabrics.getTopology, "RetrieveTopology", "csharp");
 @@clientName(GetTopologyResponse, "NetworkFabricTopologyResult", "csharp");
+
+// Keep integer-second wire encoding while exposing upgrade timeouts as TimeSpan in C#.
+@encode(DurationKnownEncoding.seconds, int32)
+scalar NetworkFabricTimeoutDuration extends duration;
+
+// Disambiguate new 2026-01-15-preview resource, model, enum, and property names for C#.
+@@clientName(Fabric, "PhysicalNetworkFabric", "csharp");
+@@clientName(FabricProperties, "PhysicalNetworkFabricProperties", "csharp");
+@@clientName(FabricPatch, "PhysicalNetworkFabricPatch", "csharp");
+@@clientName(
+  FabricPatchableProperties,
+  "PhysicalNetworkFabricPatchProperties",
+  "csharp"
+);
+@@alternateType(FabricProperties.controllerEndpoint, url, "csharp");
+@@alternateType(FabricPatchableProperties.controllerEndpoint, url, "csharp");
+@@clientName(
+  FabricProperties.controllerCredentialRef,
+  "ControllerCredentialId",
+  "csharp"
+);
+@@clientName(
+  FabricPatchableProperties.controllerCredentialRef,
+  "ControllerCredentialId",
+  "csharp"
+);
+@@clientName(
+  FabricProperties.customerVnetId,
+  "CustomerVirtualNetworkId",
+  "csharp"
+);
+@@clientName(
+  ConfigurationRegenerationType,
+  "NetworkFabricConfigurationRegenerationType",
+  "csharp"
+);
+@@clientName(ConnectivityModel, "EdgeConnectorConnectivityModel", "csharp");
+@@clientName(ControllerType, "NetworkFabricControllerType", "csharp");
+@@clientName(
+  GenerateBaseConfiguration,
+  "NetworkFabricBaseConfigurationGenerationState",
+  "csharp"
+);
+@@clientName(ManagementMode, "NetworkFabricManagementMode", "csharp");
+@@clientName(
+  NetworkFabricRefreshDeviceTypes,
+  "NetworkFabricRefreshDeviceType",
+  "csharp"
+);
+@@clientName(NetworkFabricRefreshDeviceTypes.NPB, "Npb", "csharp");
+@@clientName(OperationalState, "NetworkFabricOperationalState", "csharp");
+@@clientName(OperationPolicy, "NetworkFabricOperationPolicy", "csharp");
+@@clientName(
+  PostUpgradeProfileProperties,
+  "NetworkFabricDevicePostUpgradeProfile",
+  "csharp"
+);
+@@clientName(
+  PostUpgradeProfilePatchProperties,
+  "NetworkFabricDevicePostUpgradeProfilePatch",
+  "csharp"
+);
+@@clientName(
+  RefreshConfigurationRequestProperties,
+  "NetworkFabricRefreshConfigurationContent",
+  "csharp"
+);
+@@clientName(
+  RefreshConfigurationRequestProperties.generateBaseConfiguration,
+  "BaseConfigurationGenerationState",
+  "csharp"
+);
+@@clientName(
+  UpgradeProfileProperties,
+  "NetworkFabricDeviceUpgradeProfile",
+  "csharp"
+);
+@@clientName(
+  UpgradeProfilePropertiesPatchProperties,
+  "NetworkFabricDeviceUpgradeProfilePatch",
+  "csharp"
+);
+@@clientName(
+  NetworkFabricProperties.upgradeProfile,
+  "UpgradeProfiles",
+  "csharp"
+);
+@@clientName(
+  NetworkFabricPatchProperties.upgradeProfile,
+  "UpgradeProfiles",
+  "csharp"
+);
+@@clientName(InfraNetwork, "InfrastructureNetwork", "csharp");
+@@clientName(
+  InfraNetworkOptionalIp,
+  "InfrastructureNetworkOptionalIP",
+  "csharp"
+);
+@@clientName(PatchInfraNetwork, "InfrastructureNetworkPatch", "csharp");
+@@clientName(
+  PatchInfrastructureNetworks,
+  "InfrastructureNetworksPatch",
+  "csharp"
+);
+@@clientName(
+  PatchInfrastructureServices,
+  "InfrastructureServicesPatch",
+  "csharp"
+);
+@@clientName(PatchPlatformProxy, "PlatformProxyPatch", "csharp");
+@@clientName(InfrastructureNetworks.storageMgmt, "StorageManagement", "csharp");
+@@clientName(
+  PatchInfrastructureNetworks.storageMgmt,
+  "StorageManagement",
+  "csharp"
+);
+@@clientName(InfraNetwork.ipv4StartAddr, "IPv4StartAddress", "csharp");
+@@clientName(InfraNetwork.ipv4EndAddr, "IPv4EndAddress", "csharp");
+@@clientName(
+  InfraNetworkOptionalIp.ipv4StartAddr,
+  "IPv4StartAddress",
+  "csharp"
+);
+@@clientName(InfraNetworkOptionalIp.ipv4EndAddr, "IPv4EndAddress", "csharp");
+@@clientName(PatchInfraNetwork.ipv4StartAddr, "IPv4StartAddress", "csharp");
+@@clientName(PatchInfraNetwork.ipv4EndAddr, "IPv4EndAddress", "csharp");
+@@alternateType(
+  PreUpgradeProfileProperties.maxEnteringMaintenanceTimeoutInSeconds,
+  NetworkFabricTimeoutDuration,
+  "csharp"
+);
+@@clientName(
+  PreUpgradeProfileProperties.maxEnteringMaintenanceTimeoutInSeconds,
+  "MaxEnteringMaintenanceTimeout",
+  "csharp"
+);
+@@alternateType(
+  PreUpgradeProfilePatchProperties.maxEnteringMaintenanceTimeoutInSeconds,
+  NetworkFabricTimeoutDuration,
+  "csharp"
+);
+@@clientName(
+  PreUpgradeProfilePatchProperties.maxEnteringMaintenanceTimeoutInSeconds,
+  "MaxEnteringMaintenanceTimeout",
+  "csharp"
+);
+@@alternateType(
+  PostUpgradeProfileProperties.maxExitingMaintenanceTimeoutInSeconds,
+  NetworkFabricTimeoutDuration,
+  "csharp"
+);
+@@clientName(
+  PostUpgradeProfileProperties.maxExitingMaintenanceTimeoutInSeconds,
+  "MaxExitingMaintenanceTimeout",
+  "csharp"
+);
+@@alternateType(
+  PostUpgradeProfileProperties.mlagReloadDelayTimeoutInSeconds,
+  NetworkFabricTimeoutDuration,
+  "csharp"
+);
+@@clientName(
+  PostUpgradeProfileProperties.mlagReloadDelayTimeoutInSeconds,
+  "MlagReloadDelayTimeout",
+  "csharp"
+);
+@@alternateType(
+  PostUpgradeProfilePatchProperties.maxExitingMaintenanceTimeoutInSeconds,
+  NetworkFabricTimeoutDuration,
+  "csharp"
+);
+@@clientName(
+  PostUpgradeProfilePatchProperties.maxExitingMaintenanceTimeoutInSeconds,
+  "MaxExitingMaintenanceTimeout",
+  "csharp"
+);
+@@alternateType(
+  PostUpgradeProfilePatchProperties.mlagReloadDelayTimeoutInSeconds,
+  NetworkFabricTimeoutDuration,
+  "csharp"
+);
+@@clientName(
+  PostUpgradeProfilePatchProperties.mlagReloadDelayTimeoutInSeconds,
+  "MlagReloadDelayTimeout",
+  "csharp"
+);
 @@clientName(
   RoutePolicies.updateAdministrativeState,
   "SetAdministrativeState",

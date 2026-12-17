@@ -102,12 +102,14 @@ interface Labs {
   /**
    * Get the details for a specific lab associated with the provided billing account name, billing profile name, and invoice section name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   get is InvoiceSectionLabOps.Read<
     LabDetails,
     Parameters = {
       /**
        * May be used to include budget information.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Labs.get.includeBudget retains the includeBudget query parameter for GET operations; preserve wire compatibility."
       @query("includeBudget")
       includeBudget?: boolean;
     },
@@ -117,6 +119,7 @@ interface Labs {
   /**
    * Create a new lab or update a previously created lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   createOrUpdate is InvoiceSectionLabOps.CreateOrUpdateSync<
     LabDetails,
     ErrorType = DefaultErrorResponse
@@ -125,6 +128,7 @@ interface Labs {
   /**
    * Delete a specific lab associated with the provided billing account name, billing profile name, and invoice section name. Note all students must be removed from the lab in order to delete the lab.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   delete is InvoiceSectionLabOps.DeleteSync<
     LabDetails,
     ErrorType = DeleteErrorResponse
@@ -133,6 +137,7 @@ interface Labs {
   /**
    * Get the details for a specific lab associated with the provided billing account name, billing profile name, and invoice section name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   list is InvoiceSectionLabOps.List<
     LabDetails,
     Parameters = {
@@ -149,6 +154,7 @@ interface Labs {
   /**
    * Get a list of labs associated with the provided billing account name and billing profile name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   listAll is BillingProfileLabOps.List<
     LabDetails,
     Parameters = {
@@ -171,6 +177,7 @@ interface Labs {
   /**
    * Generate invite code for a lab
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseBody for its error response."
   @action("generateInviteCode")
   generateInviteCode is InvoiceSectionLabOps.ActionSync<
     LabDetails,
@@ -180,6 +187,7 @@ interface Labs {
       /**
        * set this flag to true if you want to update student count without generating a new invite code
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing generateInviteCode POST contract uses onlyUpdateStudentCountParameter in the query; preserve wire compatibility."
       @query("onlyUpdateStudentCountParameter")
       onlyUpdateStudentCountParameter?: boolean;
     },

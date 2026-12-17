@@ -53,6 +53,8 @@ model CassandraRoleAssignmentListResult
   is ResourceListResult<CassandraRoleAssignmentResource>;
 
 /** Properties of a Garnet cache cluster. */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model GarnetClusterResourceProperties {
   /** The provisioning state of the resource. */
@@ -132,6 +134,8 @@ union AllocationState {
 }
 
 /** The authentication method used for the Garnet cluster. */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 union GarnetAuthenticationType {
   string,
@@ -149,31 +153,37 @@ union GarnetCacheProvisioningState {
   /**
    * Creating
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Creating: "Creating",
 
   /**
    * Updating
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Updating: "Updating",
 
   /**
    * Deleting
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Deleting: "Deleting",
 
   /**
    * Succeeded
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 
   /**
    * Canceled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Canceled: "Canceled",
 }
 
@@ -230,12 +240,16 @@ model GarnetClusterResourcePatchProperties {
   /**
    * The authentication method used for the Garnet cluster.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   authenticationMethod?: GarnetAuthenticationType;
 
   /**
    * Flag to indicate if persistence is enabled for the Garnet cluster.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   persistence?: boolean;
 }
@@ -318,11 +332,15 @@ model MaterializedViewsProperties {
 }
 
 model FleetListResult is ResourceListResult<FleetResource>;
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model ThroughputPoolsListResult is ResourceListResult<ThroughputPoolResource>;
 model TableRoleDefinitionListResult
   is ResourceListResult<TableRoleDefinitionResource>;
 
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model ThroughputPoolAccountsListResult
   is ResourceListResult<ThroughputPoolAccountResource>;
@@ -330,6 +348,8 @@ model ThroughputPoolAccountsListResult
 model TableRoleAssignmentListResult
   is ResourceListResult<TableRoleAssignmentResource>;
 
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model FleetAnalyticsListResult is ResourceListResult<FleetAnalyticsResource>;
 /**
@@ -482,6 +502,8 @@ union AnalyticalStorageSchemaType {
 /**
  * Configuration for soft delete on the Cosmos DB account.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model SoftDeleteConfiguration {
   /**
@@ -1271,6 +1293,8 @@ union ContinuousTier {
   Continuous30Days: "Continuous30Days",
 
   /** Continuous 35 Days backup tier. */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   Continuous35Days: "Continuous35Days",
 }
@@ -1289,6 +1313,8 @@ union DedicatedGatewayType {
 /**
  * Indicates whether the node is functioning or not.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 union NodeStatus {
   string,
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -1301,6 +1327,8 @@ union NodeStatus {
  * Indicates whether what action to take for the Chaos Fault.
  */
 #suppress "@azure-tools/typespec-azure-core/no-enum" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 enum SupportedActions {
   Enable,
   Disable,
@@ -1371,6 +1399,8 @@ enum RoleDefinitionType {
  */
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model chaosFaultListResponse is Azure.Core.Page<chaosFaultResource>;
 
@@ -1378,6 +1408,8 @@ model chaosFaultListResponse is Azure.Core.Page<chaosFaultResource>;
  * A request object to enable/disable the chaos fault.
  */
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model chaosFaultProperties {
   /**
@@ -1412,6 +1444,8 @@ model chaosFaultProperties {
  * The properties of a Copy Job
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model CopyJobProperties {
   /**
@@ -1521,6 +1555,8 @@ model CloudError {
 /**
  * The List operation response, that contains the Copy Jobs and their properties.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model CopyJobFeedResults is Azure.Core.Page<CopyJobGetResults>;
 
@@ -1703,6 +1739,8 @@ model DatabaseAccountGetProperties {
   /**
    * The Object representing the different Diagnostic log settings for the Cosmos DB Account.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   diagnosticLogSettings?: DiagnosticLogSettings;
 
@@ -1719,20 +1757,33 @@ model DatabaseAccountGetProperties {
   /**
    * Indicates the capacityMode of the Cosmos DB account.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   capacityMode?: CapacityMode;
 
   /**
    * The object that represents the migration state for the CapacityMode of the Cosmos DB account.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   capacityModeChangeTransitionState?: CapacityModeChangeTransitionState;
 
   /**
    * Flag to indicate whether to enable MaterializedViews on the Cosmos DB account
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   enableMaterializedViews?: boolean;
+
+  /**
+   * Flag to indicate whether Integrated Embeddings is enabled on the Cosmos DB account. This property is supported only for API for NoSQL accounts.
+   */
+  @added(Versions.v2026_09_01_preview)
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  enableEmbeddingGenerator?: boolean;
 
   /**
    * The object that represents the metadata for the Account Keys of the Cosmos DB account.
@@ -1784,12 +1835,16 @@ model DatabaseAccountGetProperties {
   /**
    * Flag to indicate if All Versions and Deletes Change feed feature is enabled on the account
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   enableAllVersionsAndDeletesChangeFeed?: boolean;
 
   /**
    * The configuration for soft delete on the Cosmos DB account.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   softDeleteConfiguration?: SoftDeleteConfiguration;
 
@@ -1797,6 +1852,8 @@ model DatabaseAccountGetProperties {
    * Total dedicated throughput (RU/s) for database account. Represents the sum of all manual provisioned throughput and all autoscale max RU/s across all shared throughput databases and dedicated throughput containers in the account for 1 region. READ ONLY.
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   throughputPoolDedicatedRUs?: int64;
 
@@ -1804,6 +1861,8 @@ model DatabaseAccountGetProperties {
    * When this account is part of a fleetspace with throughput pooling enabled, this is the maximum additional throughput (RU/s) that can be consumed from the pool, summed across all shared throughput databases and dedicated throughput containers in the account for 1 region.  READ ONLY.
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   throughputPoolMaxConsumableRUs?: int64;
 
@@ -1811,6 +1870,12 @@ model DatabaseAccountGetProperties {
    * Flag to indicate enabling/disabling of hierarchical partition key ID last level enforcement on the account.
    */
   enforceHierarchicalPartitionKeyIdLastLevel?: boolean;
+
+  /**
+   * Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over individual partitions to available regions during a regional outage. Opt-in; defaults to false.
+   */
+  @added(Versions.v2026_07_15)
+  perPartitionAutomaticFailoverEnabled?: boolean;
 }
 
 /**
@@ -2122,6 +2187,13 @@ model BackupPolicy {
    * The object representing the state of the migration between the backup policies.
    */
   migrationState?: BackupPolicyMigrationState;
+
+  /**
+   * The UTC timestamp until which changes that reduce backup retention are locked.
+   * While active, this timestamp can only be extended.
+   */
+  @added(Versions.v2026_07_15)
+  backupRetentionLockExpirationTimestamp?: utcDateTime;
 }
 
 /**
@@ -2180,6 +2252,8 @@ model CorsPolicy {
 /**
  * Indicates what diagnostic log settings are to be enabled.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 model DiagnosticLogSettings {
   /**
    * Describe the level of detail with which queries are to be logged.
@@ -2285,6 +2359,8 @@ model AccountKeyMetadata {
    * If the value is missing from the object, it means there is no recorded data plane
    * usage for this key.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @visibility(Lifecycle.Read)
   @added(Versions.v2026_04_01_preview)
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.
@@ -2519,6 +2595,8 @@ model DatabaseAccountUpdateProperties {
   /**
    * The Object representing the different Diagnostic log settings for the Cosmos DB Account.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   diagnosticLogSettings?: DiagnosticLogSettings;
 
@@ -2535,14 +2613,25 @@ model DatabaseAccountUpdateProperties {
   /**
    * Indicates the capacityMode of the Cosmos DB account.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   capacityMode?: CapacityMode;
 
   /**
    * Flag to indicate whether to enable MaterializedViews on the Cosmos DB account
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   enableMaterializedViews?: boolean;
+
+  /**
+   * Set to true when creating a Cosmos DB for NoSQL account to enable Integrated Embeddings. Enabling it requires continuous backup and all versions and deletes change feed. This setting cannot be changed after account creation.
+   */
+  @added(Versions.v2026_09_01_preview)
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  enableEmbeddingGenerator?: boolean;
 
   /**
    * This property is ignored during the update operation, as the metadata is read-only. The object represents the metadata for the Account Keys of the Cosmos DB account.
@@ -2588,12 +2677,16 @@ model DatabaseAccountUpdateProperties {
   /**
    * Flag to indicate if All Versions and Deletes Change feed feature is enabled on the account
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   enableAllVersionsAndDeletesChangeFeed?: boolean;
 
   /**
    * The configuration for soft delete on the Cosmos DB account.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   softDeleteConfiguration?: SoftDeleteConfiguration;
 
@@ -2601,6 +2694,12 @@ model DatabaseAccountUpdateProperties {
    * Flag to indicate enabling/disabling of hierarchical partition key ID last level enforcement on the account.
    */
   enforceHierarchicalPartitionKeyIdLastLevel?: boolean;
+
+  /**
+   * Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over individual partitions to available regions during a regional outage. Opt-in; defaults to false.
+   */
+  @added(Versions.v2026_07_15)
+  perPartitionAutomaticFailoverEnabled?: boolean;
 }
 
 /**
@@ -2751,6 +2850,8 @@ model DatabaseAccountCreateUpdateProperties {
   /**
    * The Object representing the different Diagnostic log settings for the Cosmos DB Account.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   diagnosticLogSettings?: DiagnosticLogSettings;
 
@@ -2772,14 +2873,25 @@ model DatabaseAccountCreateUpdateProperties {
   /**
    * Indicates the capacityMode of the Cosmos DB account.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   capacityMode?: CapacityMode;
 
   /**
    * Flag to indicate whether to enable MaterializedViews on the Cosmos DB account
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   enableMaterializedViews?: boolean;
+
+  /**
+   * Set to true when creating a Cosmos DB for NoSQL account to enable Integrated Embeddings. Enabling it requires continuous backup and all versions and deletes change feed. This setting cannot be changed after account creation.
+   */
+  @added(Versions.v2026_09_01_preview)
+  @visibility(Lifecycle.Create, Lifecycle.Read)
+  enableEmbeddingGenerator?: boolean;
 
   /**
    * This property is ignored during the update/create operation, as the metadata is read-only. The object represents the metadata for the Account Keys of the Cosmos DB account.
@@ -2825,12 +2937,16 @@ model DatabaseAccountCreateUpdateProperties {
   /**
    * Flag to indicate if All Versions and Deletes Change feed feature is enabled on the account
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   enableAllVersionsAndDeletesChangeFeed?: boolean;
 
   /**
    * The configuration for soft delete on the Cosmos DB account.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   softDeleteConfiguration?: SoftDeleteConfiguration;
 
@@ -2838,6 +2954,12 @@ model DatabaseAccountCreateUpdateProperties {
    * Flag to indicate enabling/disabling of hierarchical partition key ID last level enforcement on the account.
    */
   enforceHierarchicalPartitionKeyIdLastLevel?: boolean;
+
+  /**
+   * Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over individual partitions to available regions during a regional outage. Opt-in; defaults to false.
+   */
+  @added(Versions.v2026_07_15)
+  perPartitionAutomaticFailoverEnabled?: boolean;
 }
 
 /**
@@ -2970,6 +3092,8 @@ model DatabaseAccountRegenerateKeyParameters {
   /**
    * Optional flag indicating whether to skip account keys last usage check.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   skipAccountKeysLastUsageCheck?: boolean;
 }
@@ -3443,6 +3567,8 @@ model MetricAvailability {
 /**
  * The List operation response, that contains the Graph resource and their properties.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model GraphResourcesListResult {
   /**
@@ -3461,6 +3587,8 @@ model GraphResourcesListResult {
  * The properties of an Azure Cosmos DB SQL database
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model GraphResourceGetProperties {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -3472,12 +3600,16 @@ model GraphResourceGetProperties {
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model GraphResourceGetPropertiesResource extends GraphResource {}
 
 /**
  * Cosmos DB Graph resource object
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model GraphResource {
   /**
@@ -3488,6 +3620,8 @@ model GraphResource {
 #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model GraphResourceGetPropertiesOptions extends OptionsResource {}
 /**
@@ -3517,6 +3651,8 @@ model AutoscaleSettings {
  * Parameters to create and update Cosmos DB Graph resource.
  */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model GraphResourceCreateUpdateParameters extends ARMResourceProperties {
   /**
@@ -3532,6 +3668,8 @@ model GraphResourceCreateUpdateProperties {
   /**
    * The standard JSON format of a Graph resource
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   resource: GraphResource;
 
@@ -4020,18 +4158,24 @@ model SqlContainerResource {
   /**
    * The configuration for defining Materialized Views. This must be specified only for creating a Materialized View container.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   materializedViewDefinition?: MaterializedViewDefinition;
 
   /**
    * Materialized Views defined on the container.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   materializedViews?: MaterializedViewDetails[];
 
   /**
    * Materialized Views Properties defined for source container.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   materializedViewsProperties?: MaterializedViewsProperties;
 
@@ -4053,6 +4197,8 @@ model SqlContainerResource {
   /**
    * The Data Masking policy for the container.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   dataMaskingPolicy?: DataMaskingPolicy;
 }
@@ -4411,6 +4557,129 @@ model VectorEmbedding {
    * The number of dimensions in the vector.
    */
   dimensions: int32;
+
+  /**
+   * The embedding source configuration to automatically generate embeddings at the configured paths.
+   */
+  @added(Versions.v2026_09_01_preview)
+  embeddingSource?: EmbeddingSource;
+}
+
+/** Represents the embedding source configuration for Integrated Embeddings. When specified on a vector embedding, the service will automatically generate embeddings from source document fields. */
+@added(Versions.v2026_09_01_preview)
+model EmbeddingSource {
+  /** The non-empty list of top-level source paths in the document to generate embeddings from. A source path cannot be the same as the destination vector embedding path. */
+  @minItems(1)
+  sourcePaths: string[];
+
+  /**
+   * The endpoint URL of the AI model provider resource.
+   */
+  endpoint: url;
+
+  /**
+   * The model deployment name used for generating embeddings.
+   */
+  deploymentName: string;
+
+  /**
+   * The name of the embedding model.
+   */
+  modelName: string;
+
+  /**
+   * The authentication type Azure Cosmos DB uses when calling the embedding model endpoint.
+   */
+  authType: EmbeddingSourceAuthenticationType;
+}
+
+/**
+ * The type of authentication to use when calling the embedding provider API.
+ */
+@added(Versions.v2026_09_01_preview)
+union EmbeddingSourceAuthenticationType {
+  string,
+
+  /** Microsoft Entra ID based authentication. */
+  Entra: "Entra",
+}
+
+/**
+ * The package used for full text processing.
+ */
+union FullTextPackageType {
+  /**
+   * Legacy package behavior.
+   */
+  Legacy: "legacy",
+
+  /**
+   * Standard package behavior.
+   */
+  Standard: "standard",
+
+  string,
+}
+
+/**
+ * The tokenizer used for full text processing.
+ */
+union FullTextTokenizerType {
+  /**
+   * Word tokenizer.
+   */
+  Word: "word",
+
+  string,
+}
+
+/**
+ * A filter applied during full text analysis.
+ */
+union FullTextFilterType {
+  /**
+   * Lowercase filter.
+   */
+  Lowercase: "lowercase",
+
+  /**
+   * ASCII normalization filter.
+   */
+  Ascii: "ascii",
+
+  /**
+   * Stop word filter.
+   */
+  Stop: "stop",
+
+  /**
+   * Stem filter.
+   */
+  Stem: "stem",
+
+  string,
+}
+
+/**
+ * The stop word list kind used for full text analysis.
+ */
+union StopWordListKindType {
+  /**
+   * No built-in stop word list.
+   */
+  None: "none",
+
+  /**
+   * Extended built-in stop word list.
+   */
+  Extended: "extended",
+
+  /**
+   * Basic built-in stop word list.
+   */
+  Basic: "basic",
+
+  string,
 }
 
 /**
@@ -4421,6 +4690,18 @@ model FullTextPolicy {
    * The default language for a full text paths.
    */
   defaultLanguage?: string;
+
+  /**
+   * The full text package type.
+   */
+  @added(Versions.v2026_09_01_preview)
+  package?: FullTextPackageType;
+
+  /**
+   * The default full text analysis specification inherited by full text paths that omit these settings.
+   */
+  @added(Versions.v2026_09_01_preview)
+  defaultSpec?: FullTextSpec;
 
   /**
    * List of FullText Paths
@@ -4442,6 +4723,72 @@ model FullTextPath {
    * The language of the full text field in the document.
    */
   language?: string;
+
+  /**
+   * The tokenizer method for this path.
+   */
+  @added(Versions.v2026_09_01_preview)
+  tokenizer?: FullTextTokenizerType;
+
+  /**
+   * The filter pipeline applied to this path.
+   */
+  @added(Versions.v2026_09_01_preview)
+  filters?: FullTextFilterType[];
+
+  /**
+   * The stop word list kind for this path.
+   */
+  @added(Versions.v2026_09_01_preview)
+  stopWordListKind?: StopWordListKindType;
+
+  /**
+   * Custom words to add to the stop word list for this path.
+   */
+  @added(Versions.v2026_09_01_preview)
+  addStopWords?: string[];
+
+  /**
+   * Words to remove from the built-in stop word list for this path.
+   */
+  @added(Versions.v2026_09_01_preview)
+  removeStopWords?: string[];
+}
+
+/**
+ * The default full text analysis specification for a full text policy.
+ */
+@added(Versions.v2026_09_01_preview)
+model FullTextSpec {
+  /**
+   * The language of the full text analysis.
+   */
+  language?: string;
+
+  /**
+   * The tokenizer method of the full text analysis.
+   */
+  tokenizer?: FullTextTokenizerType;
+
+  /**
+   * The filter pipeline of the full text analysis.
+   */
+  filters?: FullTextFilterType[];
+
+  /**
+   * The stop word list kind of the full text analysis.
+   */
+  stopWordListKind?: StopWordListKindType;
+
+  /**
+   * Custom words to add to the stop word list.
+   */
+  addStopWords?: string[];
+
+  /**
+   * Words to remove from the built-in stop word list.
+   */
+  removeStopWords?: string[];
 }
 
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -4520,6 +4867,8 @@ model physicalPartitionStorageInfo {
  * Cosmos DB retrieve throughput parameters object
  */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model RetrieveThroughputParameters extends ARMResourceProperties {
   /**
@@ -4531,6 +4880,8 @@ model RetrieveThroughputParameters extends ARMResourceProperties {
 /**
  * Properties to retrieve throughput for Azure Cosmos DB resource.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 model RetrieveThroughputProperties {
   /**
    * The standard JSON format of a resource throughput
@@ -4542,6 +4893,8 @@ model RetrieveThroughputProperties {
 /**
  * Resource to retrieve throughput information for Cosmos DB resource
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 model RetrieveThroughputPropertiesResource {
   /**
    * Array of PhysicalPartitionId objects.
@@ -4553,6 +4906,8 @@ model RetrieveThroughputPropertiesResource {
 /**
  * PhysicalPartitionId object
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 model PhysicalPartitionId {
   /**
    * Id of a physical partition
@@ -4565,6 +4920,8 @@ model PhysicalPartitionId {
  * An Azure Cosmos DB PhysicalPartitionThroughputInfoResult object.
  */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model PhysicalPartitionThroughputInfoResult extends ARMResourceProperties {
   /**
@@ -4576,6 +4933,8 @@ model PhysicalPartitionThroughputInfoResult extends ARMResourceProperties {
 /**
  * The properties of an Azure Cosmos DB PhysicalPartitionThroughputInfoResult object
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 model PhysicalPartitionThroughputInfoResultProperties {
   /**
    * properties of physical partition throughput info
@@ -4589,6 +4948,8 @@ model PhysicalPartitionThroughputInfoResultProperties {
  */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model PhysicalPartitionThroughputInfoResultPropertiesResource
   extends PhysicalPartitionThroughputInfoProperties {}
@@ -4596,6 +4957,8 @@ model PhysicalPartitionThroughputInfoResultPropertiesResource
 /**
  * The properties of an Azure Cosmos DB PhysicalPartitionThroughputInfoProperties object
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 model PhysicalPartitionThroughputInfoProperties {
   /**
    * Array of physical partition throughput info objects
@@ -4611,6 +4974,8 @@ model PhysicalPartitionThroughputInfoResource {
   /**
    * Id of a physical partition
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   id: string;
 
@@ -4630,6 +4995,8 @@ model PhysicalPartitionThroughputInfoResource {
  @added(Versions.v2026_04_01_preview)
  */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model RedistributeThroughputParameters extends ARMResourceProperties {
   /**
@@ -4641,6 +5008,8 @@ model RedistributeThroughputParameters extends ARMResourceProperties {
 /**
  * Properties to redistribute throughput for Azure Cosmos DB resource.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 model RedistributeThroughputProperties {
   /**
    * The standard JSON format of a resource throughput
@@ -4652,6 +5021,8 @@ model RedistributeThroughputProperties {
 /**
  * Resource to redistribute throughput for Azure Cosmos DB resource
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 model RedistributeThroughputPropertiesResource {
   /**
    * ThroughputPolicy to apply for throughput redistribution
@@ -5707,6 +6078,8 @@ model LocationProperties {
 /**
  * The List operation response, that contains the Cassandra views and their properties.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model CassandraViewListResult {
   /**
@@ -5725,6 +6098,8 @@ model CassandraViewListResult {
  * The properties of an Azure Cosmos DB Cassandra view
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model CassandraViewGetProperties {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -5735,6 +6110,8 @@ model CassandraViewGetProperties {
 
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model CassandraViewGetPropertiesResource extends CassandraViewResource {
   ...ExtendedResourceProperties;
@@ -5747,6 +6124,8 @@ model CassandraViewResource {
   /**
    * Name of the Cosmos DB Cassandra view
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   id: string;
 
@@ -5759,12 +6138,16 @@ model CassandraViewResource {
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model CassandraViewGetPropertiesOptions extends OptionsResource {}
 /**
  * Parameters to create and update Cosmos DB Cassandra view.
  */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model CassandraViewCreateUpdateParameters extends ARMResourceProperties {
   /**
@@ -5781,6 +6164,8 @@ model CassandraViewCreateUpdateProperties {
   /**
    * The standard JSON format of a Cassandra view
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   resource: CassandraViewResource;
 
@@ -5794,6 +6179,8 @@ model CassandraViewCreateUpdateProperties {
  * Parameters to create Data Transfer Job
  */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model CreateJobRequest extends ARMProxyResource {
   /**
@@ -5806,11 +6193,14 @@ model CreateJobRequest extends ARMProxyResource {
  * The properties of a DataTransfer Job
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model DataTransferJobProperties {
   /**
    * Job Name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only job name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   jobName?: string;
 
@@ -5888,6 +6278,8 @@ model DataTransferDataSourceSink {
 /**
  * The List operation response, that contains the Data Transfer jobs and their properties.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model DataTransferJobFeedResults is Azure.Core.Page<DataTransferJobGetResults>;
 
@@ -5909,6 +6301,8 @@ model ListClusters {
 /**
  * List of Garnet clusters.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model ListGarnetClusters {
   /**
@@ -6039,6 +6433,8 @@ model ClusterResourceProperties {
   /**
    * Type of the cluster. If set to Production, some operations might not be permitted on cluster.
    */
+  @added(Versions.v2026_09_01_preview)
+  @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   clusterType?: ClusterType;
 
@@ -8364,6 +8760,8 @@ model TableRoleAssignmentResourceProperties {
 /**
  * Properties to update Azure Cosmos DB throughput pool.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model ThroughputPoolProperties {
   /**
@@ -8382,6 +8780,8 @@ model ThroughputPoolProperties {
  * Represents a throughput pool resource for updates.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/patch-envelope" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model ThroughputPoolUpdate {
   /**
@@ -8393,6 +8793,8 @@ model ThroughputPoolUpdate {
 /**
  * An Azure Cosmos DB Global Database Account which is part of a Throughputpool.
  */
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model ThroughputPoolAccountProperties {
   /**
@@ -8628,6 +9030,8 @@ model FleetResourceUpdate {
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2026_09_01_preview)
+@removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model FleetAnalyticsProperties {
   /**

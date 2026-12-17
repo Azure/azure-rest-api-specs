@@ -160,6 +160,7 @@ interface Invoices {
       /**
        * The ID that uniquely identifies an invoice document. This ID may be an identifier for an invoice PDF, a credit note, or a tax receipt.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing downloadByBillingAccount POST contract uses documentName in the query; preserve wire compatibility."
       @query("documentName")
       documentName?: string;
     }
@@ -246,6 +247,7 @@ interface Invoices {
   /**
    * Gets the transaction summary for an invoice. Transactions include purchases, refunds and Azure usage charges.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Transactions.getTransactionSummaryByInvoice; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/billing/")
   @tag("Transaction")
@@ -390,6 +392,7 @@ interface InvoiceByBillingSubscription {
       /**
        * The ID that uniquely identifies an invoice document. This ID may be an identifier for an invoice PDF, a credit note, or a tax receipt.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing downloadByBillingSubscription POST contract uses documentName in the query; preserve wire compatibility."
       @query("documentName")
       documentName?: string;
     }

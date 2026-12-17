@@ -4,10 +4,10 @@ import type { PrContext } from "./context.ts";
 export async function ruleSuppressions(
   context: PrContext,
   path: string,
-  rule: "TypeSpecRequirement",
+  rule: string,
 ): Promise<Suppression[]> {
   const suppressions = await getSuppressionsForTools(
-    ["SpecChangePolicies", "TypeSpecRequirement"],
+    ["SpecChangePolicies", "TypeSpecValidation"],
     path,
     {
       baseCommitish: context.baseCommitish,
@@ -17,8 +17,7 @@ export async function ruleSuppressions(
   );
   return suppressions.filter(
     (suppression) =>
-      suppression.tool === "TypeSpecRequirement" ||
-      ((!suppression.rules?.length || suppression.rules.includes(rule)) &&
-        !suppression.subRules?.length),
+      (!suppression.rules?.length || suppression.rules.includes(rule)) &&
+      !suppression.subRules?.length,
   );
 }

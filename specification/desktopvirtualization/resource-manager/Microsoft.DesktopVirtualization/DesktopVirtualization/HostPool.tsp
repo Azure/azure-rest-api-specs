@@ -155,6 +155,7 @@ interface HostPools {
       /**
        * Force flag to delete sessionHost.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing HostPools.delete.force retains the force query parameter for DELETE operations; preserve wire compatibility."
       @query("force")
       force?: boolean;
     }
@@ -217,6 +218,7 @@ interface HostPools {
   /**
    * Operation to list the RegistrationTokens associated with the HostPool.
    */
+  @list
   listRegistrationTokens is ArmResourceActionSync<
     HostPool,
     void,

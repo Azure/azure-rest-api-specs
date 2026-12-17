@@ -296,16 +296,19 @@ union PriorityName {
   /**
    * High
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   High: "High",
 
   /**
    * Medium
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Medium: "Medium",
 
   /**
    * Low
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Low: "Low",
 }
 
@@ -319,16 +322,19 @@ union RecommendationStatusName {
   /**
    * Approved
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Approved: "Approved",
 
   /**
    * Rejected
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Rejected: "Rejected",
 
   /**
    * Pending
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Pending: "Pending",
 }
 
@@ -578,6 +584,7 @@ model RecommendationProperties {
    * The criticality score assigned to the recommendation.
    */
   @added(Versions.v2026_08_01_preview)
+  @removed(Versions.v2026_10_01)
   @visibility(Lifecycle.Read)
   criticalityScore?: string;
 
@@ -585,6 +592,7 @@ model RecommendationProperties {
    * The criticality assigned to the recommendation.
    */
   @added(Versions.v2026_08_01_preview)
+  @removed(Versions.v2026_10_01)
   @visibility(Lifecycle.Read)
   criticality?: string;
 
@@ -592,6 +600,7 @@ model RecommendationProperties {
    * The time when the recommendation's criticality score last changed.
    */
   @added(Versions.v2026_08_01_preview)
+  @removed(Versions.v2026_10_01)
   @visibility(Lifecycle.Read)
   scoreChangedAt?: string;
 
@@ -599,6 +608,7 @@ model RecommendationProperties {
    * The service group ID associated with the recommendation.
    */
   @added(Versions.v2026_08_01_preview)
+  @removed(Versions.v2026_10_01)
   @visibility(Lifecycle.Read)
   serviceGroupId?: string;
 
@@ -606,6 +616,7 @@ model RecommendationProperties {
    * The estimated savings associated with the recommendation.
    */
   @added(Versions.v2026_08_01_preview)
+  @removed(Versions.v2026_10_01)
   @visibility(Lifecycle.Read)
   savings?: ResourceRecommendationSavings;
 

@@ -1,0 +1,22 @@
+name: Eng Common Sync
+
+on:
+  pull_request:
+    paths:
+      - eng/common/**
+
+permissions: {}
+
+jobs:
+  eng-common-sync:
+    name: Eng Common Sync
+    if: >-
+      github.event.pull_request.user.login != 'azure-sdk-automation[bot]' ||
+      !(startsWith(github.head_ref, 'sync-eng-common') ||
+        (github.event.pull_request.head.repo.full_name == github.repository &&
+         github.head_ref == format('merge-main-to-{0}', github.base_ref)))
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo "::error::eng/common must not be edited directly. Make changes in https://github.com/Azure/azure-sdk-tools/tree/main/eng/common and let the sync PR propagate them."
+          exit 1
