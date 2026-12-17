@@ -19,12 +19,10 @@ model SessionItemBase {
   /** The child agent that made the item, or null for the root agent. A subagent tool call names the child it acts on in child_subagent_id instead. */
   subagent_id: string | null;
 
-  /** Creation time as Unix seconds. */
-  @encode("unixTimestamp", int64)
+  /** Creation time as an ISO 8601 timestamp. */
   created_at: utcDateTime;
 
-  /** Completion time as Unix seconds, or null until the item is final. */
-  @encode("unixTimestamp", int64)
+  /** Completion time as an ISO 8601 timestamp, or null until the item is final. */
   completed_at: utcDateTime | null;
 }
 
@@ -58,6 +56,27 @@ union SessionItem extends SessionItemBase {
   `tool.call`: SessionToolCallItem,
   `approval.request`: SessionApprovalRequestItem,
   `elicitation.request`: SessionElicitationRequestItem,
+  SessionUnknownItem,
+}
+
+/** An item whose kind the client does not yet know. Its envelope is still readable. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "The fallback shares the item envelope with the known variants."
+model SessionUnknownItem extends SessionItemBase {
+  /** A new kind, never a malformed instance of a known kind. */
+  @extension(
+    "not",
+    #{
+      `enum`: #[
+        "user.message",
+        "assistant.message",
+        "assistant.reasoning",
+        "tool.call",
+        "approval.request",
+        "elicitation.request"
+      ],
+    }
+  )
+  kind: string;
 }
 
 /** Common discriminator for typed content blocks. */
@@ -70,6 +89,15 @@ model SessionContentBlockBase {
 @discriminated(#{ envelope: "none", discriminatorPropertyName: "kind" })
 union SessionContentBlock extends SessionContentBlockBase {
   text: SessionTextBlock,
+  SessionUnknownContentBlock,
+}
+
+/** A block or delta that the client does not yet know how to render. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "The fallback shares the block discriminator with the known variants."
+model SessionUnknownContentBlock extends SessionContentBlockBase {
+  /** A block kind other than text. */
+  @extension("not", #{ `const`: "text" })
+  kind: string;
 }
 
 /** A text block. Structured data is sent as JSON text in a text block. */
@@ -195,7 +223,7 @@ model SessionTool {
   /** Where the tool comes from. A hosted tool uses the type of its entry in agent_definition.tools. */
   type: SessionToolType;
 
-  /** What the model called: the function, the MCP tool, the hosted tool's operation, or the builtin tool. */
+  /** The function, MCP tool, hosted operation, or builtin tool called. Builtins include skill, create_subagent, list_subagents, send_subagent_message, and receive_subagent_message. */
   name: string;
 
   /** The label the customer gave the declared tool in agent_definition.tools: its server_label for MCP, its name for OpenAPI or another named hosted tool, otherwise its type. Absent for function and builtin tools. */
@@ -303,7 +331,7 @@ model SessionToolCallItem extends SessionItemBase {
   /** The called tool. */
   tool: SessionTool;
 
-  /** The model's arguments. Keys are the tool's own and are not renamed. */
+  /** The tool's arguments, with their original keys. A skill load includes only the skill name under skill, not the skill body. A call with no arguments uses an empty object. */
   arguments: Record<unknown>;
 
   /** The output as typed blocks, present when the call completed. It can be empty, such as for a background subagent. */
@@ -325,11 +353,33 @@ model SessionRequestSubjectBase {
   kind: string;
 }
 
-/** What an approval or elicitation is about. An item subject points to the item and copies none of its fields; any other subject carries its own fields. */
+/** An approval targets a tool call at launch. An unfamiliar subject is shown using the approval message. */
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "kind" })
+union SessionApprovalSubject extends SessionRequestSubjectBase {
+  `tool.call`: SessionApprovalToolCallSubject,
+  SessionUnknownApprovalSubject,
+}
+
+/** The tool call waiting for the caller's approval. */
+model SessionApprovalToolCallSubject is SessionToolCallSubject;
+
+/** An unfamiliar approval subject. The question is still in the approval message. */
+model SessionUnknownApprovalSubject is SessionUnknownRequestSubject;
+
+/** An elicitation can refer to an item or to a server that requires sign-in before any call. */
 @discriminated(#{ envelope: "none", discriminatorPropertyName: "kind" })
 union SessionRequestSubject extends SessionRequestSubjectBase {
   `tool.call`: SessionToolCallSubject,
   `mcp.server`: SessionMcpServerSubject,
+  SessionUnknownRequestSubject,
+}
+
+/** A subject the client does not yet know. Show the request's message. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "The fallback shares the subject discriminator with the known variants."
+model SessionUnknownRequestSubject extends SessionRequestSubjectBase {
+  /** A subject kind other than a tool call or MCP server. */
+  @extension("not", #{ `enum`: #["tool.call", "mcp.server"] })
+  kind: string;
 }
 
 /** A tool.call item that needs an approval or a sign-in. */
@@ -394,7 +444,7 @@ model SessionApprovalRequestItem extends SessionItemBase {
   message: string;
 
   /** What needs approval. Only tool.call exists at launch. */
-  subject: SessionRequestSubject;
+  subject: SessionApprovalSubject;
 
   /** The caller's answer, present once answered. */
   decision?: SessionApprovalDecision;
@@ -425,7 +475,13 @@ union SessionElicitationAction {
   cancel: "cancel",
 }
 
+// The input event spreads the answer's fields, not its model-level constraints.
+const SessionElicitationContentRules = #{
+  content: #{ properties: #{ action: #{ `const`: "accept" } } },
+};
+
 /** The caller's answer to an elicitation. */
+@extension("dependentSchemas", SessionElicitationContentRules)
 model SessionElicitationAnswer {
   /** The user's answer. */
   action: SessionElicitationAction;
@@ -434,8 +490,24 @@ model SessionElicitationAnswer {
   content?: Record<unknown>;
 }
 
-/** A request that the user does something: sign in at a link, or fill a form (reserved). The turn waits in the same way as for an approval. A client that did not declare the mode at Session creation gets the item as incomplete at once. */
+/** Sign in at a link, or fill a form (reserved). Without elicitation: "url" at Session creation, a sign-in is immediately incomplete. The link is still available for a later turn. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+@extension("if", #{ properties: #{ mode: #{ `const`: "url" } } })
+@extension(
+  "then",
+  #{
+    required: #["subject", "url"],
+    not: #{ required: #["requested_schema"] },
+    properties: #{ response: #{ not: #{ required: #["content"] } } },
+  }
+)
+@extension(
+  "else",
+  #{
+    `if`: #{ properties: #{ mode: #{ `const`: "form" } } },
+    then: #{ required: #["requested_schema"], not: #{ required: #["url"] } },
+  }
+)
 @example(#{
   kind: "elicitation.request",
   id: "item_C",
@@ -476,16 +548,16 @@ model SessionElicitationRequestItem extends SessionItemBase {
   /** How the user answers. */
   mode: SessionElicitationMode;
 
-  /** What the request is about. A later form request can have no subject. */
+  /** The tool call or MCP server that needs sign-in. Required in url mode. A form can have no subject. */
   subject?: SessionRequestSubject;
 
   /** The text to show the user. */
   message: string;
 
-  /** The link for the user to open, in url mode. */
+  /** The link for the user to open. Required only in url mode. */
   url?: url;
 
-  /** The JSON Schema of the form, in form mode. Keys are the server's own. */
+  /** The form's JSON Schema. Required only in form mode. Keys are the server's own. */
   requested_schema?: Record<unknown>;
 
   /** The caller's answer, present once answered. */

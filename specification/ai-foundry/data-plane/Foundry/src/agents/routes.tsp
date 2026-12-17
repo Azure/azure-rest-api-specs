@@ -697,8 +697,10 @@ interface Agents {
   >;
 
   /**
-   * Submits one client event in an events array to a Managed Session and returns one flat admission receipt, not completed work.
-   * Private preview accepts exactly one event per request; multi-event batches are not supported.
+   * Submits a client event or a batch of approval results to a Managed Session.
+   * One receipt acknowledges admission, not completion. A batch returns item_ids in request order.
+   * Answers name waiting items by item_id. A late answer returns 409 without changing the item.
+   * The same turn continues when all waiting items have answers.
    * A message starts a root turn when idle or steers the active root turn.
    * Cancellation targets the root turn active at acceptance; closing an event stream does not cancel it.
    * Uses existing endpoint interact/action authorization and service-side creator isolation for every event.
@@ -720,7 +722,7 @@ interface Agents {
       /** The opaque Session identifier. */
       @path("session_name") session_id: string;
 
-      /** Exactly one client event in an events array: a message, a cancellation, a tool result, an approval result, or an elicitation result. */
+      /** One message, cancellation, tool result, or elicitation result, or one or more approval results. */
       @body body: SessionSubmitEventsContent;
     },
     SessionEventsAccepted
@@ -732,8 +734,8 @@ interface Agents {
    * Message, reasoning summary, and tool output deltas and tool progress are live only. They do not replay,
    * and a client that ignores them still sees the correct final state.
    * Root and child turns share event types. An event's subagent_id names the child agent, or is null for the root agent.
-   * Item history uses the item's own turn_id.
-   * This is not a durable event list, replay API, or dedicated child-history endpoint.
+   * Use the subagent's items endpoint for its saved history. A stopped event closes the stream, not the Session.
+   * Every event carries the same envelope, including shell completion and stream errors.
    * No Last-Event-ID or sequence cursor is accepted. Reconnect by buffering a new stream and
    * reconciling Session, turn, and item snapshots. Live events can be lost on disconnect or takeover.
    * Uses existing endpoint interact/action authorization and service-side creator isolation.
@@ -836,7 +838,8 @@ interface Agents {
   >;
 
   /**
-   * Lists typed Session history. This does not provide an audit log of every runtime event.
+   * Lists typed Session history. Use the subagent's items endpoint for its own history.
+   * This does not provide an audit log of every runtime event.
    * Uses existing endpoint interact/action authorization and service-side creator isolation.
    */
   @summary("List session items")
@@ -853,6 +856,81 @@ interface Agents {
 
       /** The opaque Session identifier. */
       @path("session_name") session_id: string;
+
+      ...OmitProperties<CommonPageQueryParameters, "before">;
+    },
+    SessionPagedResult<SessionItem>
+  >;
+
+  /**
+   * Lists the Session's child agents, including those that have closed.
+   * Uses the same endpoint authorization and creator isolation as the Session.
+   */
+  @summary("List session subagents")
+  @get
+  @route("/agents/{name}/endpoint/sessions/{session_name}/subagents")
+  @tag("Agent Sessions")
+  @list
+  @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
+  listSessionSubagents is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.managed_agents_v1_preview,
+    {
+      /** The owning Agent's project-local name. */
+      @path("name") agent_name: string;
+
+      /** The opaque Session identifier. */
+      @path("session_name") session_id: string;
+
+      ...OmitProperties<CommonPageQueryParameters, "before">;
+    },
+    SessionPagedResult<SessionSubagent>
+  >;
+
+  /**
+   * Retrieves the child agent shown in subagent lifecycle events.
+   * Uses the same endpoint authorization and creator isolation as the Session.
+   */
+  @summary("Get a session subagent")
+  @get
+  @route("/agents/{name}/endpoint/sessions/{session_name}/subagents/{subagent_id}")
+  @tag("Agent Sessions")
+  @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
+  getSessionSubagent is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.managed_agents_v1_preview,
+    {
+      /** The owning Agent's project-local name. */
+      @path("name") agent_name: string;
+
+      /** The opaque Session identifier. */
+      @path("session_name") session_id: string;
+
+      /** The child agent identifier. */
+      @path subagent_id: string;
+    },
+    SessionSubagent
+  >;
+
+  /**
+   * Lists saved items for a child agent. Each item carries the child's subagent_id and its own turn_id.
+   * Uses the same endpoint authorization and creator isolation as the Session.
+   */
+  @summary("List session subagent items")
+  @get
+  @route("/agents/{name}/endpoint/sessions/{session_name}/subagents/{subagent_id}/items")
+  @tag("Agent Sessions")
+  @list
+  @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
+  listSessionSubagentItems is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.managed_agents_v1_preview,
+    {
+      /** The owning Agent's project-local name. */
+      @path("name") agent_name: string;
+
+      /** The opaque Session identifier. */
+      @path("session_name") session_id: string;
+
+      /** The child agent identifier. */
+      @path subagent_id: string;
 
       ...OmitProperties<CommonPageQueryParameters, "before">;
     },

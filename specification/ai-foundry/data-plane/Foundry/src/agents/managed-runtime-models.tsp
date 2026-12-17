@@ -210,8 +210,8 @@ model SessionMessageInputEvent extends SessionClientEventBase {
   /** The variant discriminator. */
   type: "agent.session.input.message";
 
-  /** The message content as typed blocks. */
-  content: SessionContentBlock[];
+  /** The message content. Only text blocks are accepted at launch. */
+  content: SessionTextBlock[];
 }
 
 /** Cancels the root turn active at acceptance. No caller-selected turn_id is accepted. Every item that is not final becomes incomplete. */
@@ -243,7 +243,7 @@ model SessionToolResultInputEvent extends SessionClientEventBase {
 #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "A function result is either a string or an array of content blocks, not variants with a shared model base."
 union SessionToolResultOutput {
   string,
-  SessionContentBlock[],
+  SessionTextBlock[],
 }
 
 /** Answers a waiting approval.request. A denial fails the tool call with denied, and the model gets the reason. An answer to an item that is not waiting returns 409. */
@@ -263,8 +263,9 @@ model SessionApprovalResultInputEvent extends SessionClientEventBase {
   ...SessionApprovalDecision;
 }
 
-/** Answers a waiting elicitation.request. For a sign-in, accept means the user signed in, and Firefly tries the call again once. An answer to an item that is not waiting returns 409. */
+/** Answers a waiting elicitation.request. For a sign-in, accept retries the tool call once in the same turn. A decline, cancellation, timeout, or second sign-in failure fails the call with sign_in_required. An answer to an item that is not waiting returns 409. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
+@extension("dependentSchemas", SessionElicitationContentRules)
 @example(#{
   type: "agent.session.input.elicitation_result",
   item_id: "item_C",
@@ -280,15 +281,51 @@ model SessionElicitationResultInputEvent extends SessionClientEventBase {
   ...SessionElicitationAnswer;
 }
 
-/** An events array containing exactly one client event in private preview. Cancellation and answers use the same creator isolation as messages. Multi-event batching is deferred. */
+/** Send one client event or several approval answers. Each answer names a waiting approval. The turn continues when every waiting item has an answer. */
+@example(#{
+  events: #[
+    #{
+      type: "agent.session.input.approval_result",
+      item_id: "item_B",
+      approved: true,
+    },
+    #{
+      type: "agent.session.input.approval_result",
+      item_id: "item_C",
+      approved: false,
+      reason: "not now",
+    }
+  ],
+})
 model SessionSubmitEventsContent {
-  /** The single event to submit. */
+  /** Only approval results can be submitted together, in any order. */
   @minItems(1)
-  @maxItems(1)
+  @extension("if", #{ minItems: 2 })
+  @extension(
+    "then",
+    #{
+      items: #{
+        properties: #{
+          type: #{ `const`: "agent.session.input.approval_result" },
+        },
+      },
+    }
+  )
   events: SessionClientEvent[];
 }
 
-/** Admission of one client event, not completion of the work or proof that the model consumed it. */
+/** Admission of the request, not completion of the work or proof that the model consumed it. */
+@extension(
+  "if",
+  #{
+    properties: #{ type: #{ `const`: "agent.session.input.approval_result" } },
+  }
+)
+@extension(
+  "then",
+  #{ oneOf: #[#{ required: #["item_id"] }, #{ required: #["item_ids"] }] }
+)
+@extension("else", #{ not: #{ required: #["item_ids"] } })
 @example(#{
   session_id: "ses_example",
   type: "agent.session.input.message",
@@ -303,6 +340,12 @@ model SessionSubmitEventsContent {
 })
 @example(#{
   session_id: "ses_example",
+  type: "agent.session.input.approval_result",
+  turn_id: "turn_1",
+  item_ids: #["item_B", "item_C"],
+})
+@example(#{
+  session_id: "ses_example",
   type: "agent.session.input.cancel",
   turn_id: null,
   turn_status: null,
@@ -314,11 +357,15 @@ model SessionEventReceipt {
   /** The submitted client-event type. */
   type: string;
 
-  /** The affected turn, or null when cancellation finds no turn. */
+  /** The affected turn, or null if there is no single affected turn. */
   turn_id: string | null;
 
-  /** The affected item, omitted for cancellation. A message returns its user.message item; an answer returns the ID of the item it answered. */
+  /** The created user.message or the item answered by one event. Omitted for cancellation and batches. */
   item_id?: string;
+
+  /** The approval items answered by a batch, in request order. Omitted for a single event. */
+  @minItems(2)
+  item_ids?: string[];
 
   /** The turn state returned for cancellation, or null when there is no turn. Other receipts omit this field. */
   turn_status?: SessionTurnStatus | null;
@@ -329,7 +376,7 @@ model SessionEventsAccepted {
   /** Admission returns 202; cancellation can return 200 when no running work needs cancellation. */
   @statusCode statusCode: 200 | 202;
 
-  /** The single flat admission receipt, without a receipts wrapper. */
+  /** One receipt per request. A batch returns item_ids instead of item_id. */
   @body body: SessionEventReceipt;
 }
 
@@ -357,14 +404,24 @@ model SessionEventBase {
   obfuscation?: string | null;
 }
 
-/** A committed Session state change. */
+/** The public state included in a Session event, without the agent configuration or runtime details. */
+@extension("if", #{ properties: #{ status: #{ `const`: "requires_action" } } })
+@extension("then", #{ required: #["required_actions"] })
+model SessionEventSnapshot {
+  /** The same Session identifier as session_id on the event. */
+  id: string;
+
+  ...PickProperties<Session, "status" | "required_actions" | "error">;
+}
+
+/** A Session state change. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
 model SessionStateEvent<Type extends string> extends SessionEventBase {
   /** The lifecycle event type. */
   type: Type;
 
-  /** The current Managed Session. When it is requires_action, required_actions lists the waiting items. */
-  session: Session;
+  /** The Session state, including the waiting items when action is required. */
+  session: SessionEventSnapshot;
 }
 
 /** The Session is idle. */
@@ -374,11 +431,67 @@ model SessionIdleEvent is SessionStateEvent<"agent.session.idle">;
 model SessionInProgressEvent is SessionStateEvent<"agent.session.in_progress">;
 
 /** The Session waits for the caller. required_actions lists the waiting items: customer-function tool calls, approvals, and elicitations. The turn stays in_progress. */
+@example(#{
+  type: "agent.session.requires_action",
+  event_id: "evt_wait_1",
+  session_id: "ses_1",
+  turn_id: "turn_1",
+  subagent_id: null,
+  timestamp: utcDateTime.fromISO("2026-12-16T10:00:11Z"),
+  session: #{
+    id: "ses_1",
+    status: "requires_action",
+    required_actions: #[
+      #{
+        kind: "elicitation.request",
+        id: "item_C",
+        status: "waiting",
+        turn_id: "turn_1",
+        subagent_id: null,
+        created_at: utcDateTime.fromISO("2026-12-16T10:00:11Z"),
+        completed_at: null,
+        mode: "url",
+        subject: #{ kind: "mcp.server", server_label: "github" },
+        message: "Sign in to github to use its tools.",
+        url: "https://login.example/consent?state=example",
+      }
+    ],
+  },
+})
 model SessionRequiresActionEvent
   is SessionStateEvent<"agent.session.requires_action">;
 
 /** The Session failed. */
 model SessionFailedEvent is SessionStateEvent<"agent.session.failed">;
+
+/** Why the current runtime stopped. The Session can still receive input. */
+union SessionStopReason {
+  string,
+
+  /** The runtime reached the idle timeout. */
+  idle_timeout: "idle_timeout",
+}
+
+/** The runtime stopped. The stream closes normally and the Session stays idle. The next input starts another runtime. */
+@example(#{
+  type: "agent.session.stopped",
+  event_id: "evt_stop_1",
+  session_id: "ses_1",
+  turn_id: null,
+  subagent_id: null,
+  timestamp: utcDateTime.fromISO("2026-12-16T10:10:00Z"),
+  session: #{ id: "ses_1", status: "idle" },
+  reason: "idle_timeout",
+})
+model SessionStoppedEvent is SessionStateEvent<"agent.session.stopped"> {
+  /** Why the runtime stopped. */
+  reason: SessionStopReason;
+}
+
+/** The recorded turn state without a provider-specific agent identifier. */
+model SessionTurnSnapshot {
+  ...OmitProperties<SessionTurn, "agent_id">;
+}
 
 /** A committed root or child turn state change. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
@@ -390,7 +503,7 @@ model SessionTurnEvent<Type extends string> extends SessionEventBase {
   turn_id: string;
 
   /** The affected turn and its recorded state, usage, and outcome. */
-  turn: SessionTurn;
+  turn: SessionTurnSnapshot;
 }
 
 /** A Firefly turn was created. */
@@ -415,7 +528,6 @@ model SessionTurnCancellingEvent
   turn: #{
     id: "turn_child",
     session_id: "sess_team",
-    agent_id: "sub_1",
     subagent_id: "sub_1",
     status: "completed",
     created_at: 1795000001,
@@ -528,6 +640,8 @@ model SessionItemDoneEvent is SessionItemEvent<"agent.session.turn.item.done">;
 
 /** Streams reported by shell output. */
 union SessionShellOutputStream {
+  string,
+
   /** Standard output. */
   stdout: "stdout",
 
@@ -714,6 +828,29 @@ model SessionSubagentCreatedEvent
 model SessionSubagentClosedEvent
   is SessionSubagentEvent<"agent.session.subagent.closed">;
 
+/** An asynchronous shell run exited, possibly outside a turn. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "The shell completion shares the Session event envelope."
+@example(#{
+  type: "agent.session.shell.completed",
+  event_id: "evt_shell_done_1",
+  session_id: "ses_1",
+  turn_id: null,
+  subagent_id: null,
+  timestamp: utcDateTime.fromISO("2026-12-16T10:00:08Z"),
+  shell_id: "job",
+  exit_code: 0,
+})
+model SessionShellCompletedEvent extends SessionEventBase {
+  /** The event type. */
+  type: "agent.session.shell.completed";
+
+  /** The completed shell run. */
+  shell_id: string;
+
+  /** The process exit code. */
+  exit_code: int32;
+}
+
 /** A customer-safe stream failure. */
 model SessionStreamErrorDetails {
   /** The machine-readable failure category. */
@@ -726,8 +863,15 @@ model SessionStreamErrorDetails {
   retryable: boolean;
 }
 
-/** The JSON payload of agent.session.stream.error. It has none of the envelope fields, such as type, event_id, or session_id. */
+/** The stream ends with an error. Reconnect and reconcile saved state when retryable. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "The stream error shares the Session event envelope."
 @example(#{
+  type: "agent.session.stream.error",
+  event_id: "evt_error_1",
+  session_id: "ses_1",
+  turn_id: null,
+  subagent_id: null,
+  timestamp: utcDateTime.fromISO("2026-12-16T10:00:12Z"),
   error: #{
     code: "dependency_unavailable",
     message: "Service temporarily unavailable",
@@ -735,7 +879,10 @@ model SessionStreamErrorDetails {
   },
   request_id: "request_1",
 })
-model SessionStreamErrorData {
+model SessionStreamErrorEvent extends SessionEventBase {
+  /** The event type. */
+  type: "agent.session.stream.error";
+
   /** The stream failure. */
   error: SessionStreamErrorDetails;
 
@@ -743,15 +890,47 @@ model SessionStreamErrorData {
   request_id: string;
 }
 
-/** The stream ends with an error. Reconnect and reconcile saved state when retryable. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "union-extends requires inherited variants; @discriminated on the union supplies the discriminator."
-model SessionStreamErrorEvent extends SessionEventBase {
-  /** The SSE event name. It is not repeated in the JSON payload. */
-  type: "agent.session.stream.error";
+// Both the SSE event name and the JSON type must exclude known variants from the fallback.
+const KnownSessionEventTypes = #{
+  `enum`: #[
+    "agent.session.idle",
+    "agent.session.in_progress",
+    "agent.session.requires_action",
+    "agent.session.failed",
+    "agent.session.stopped",
+    "agent.session.turn.created",
+    "agent.session.turn.in_progress",
+    "agent.session.turn.cancelling",
+    "agent.session.turn.completed",
+    "agent.session.turn.failed",
+    "agent.session.turn.cancelled",
+    "agent.session.turn.item.added",
+    "agent.session.turn.item.done",
+    "agent.session.turn.message.delta",
+    "agent.session.turn.reasoning.summary.delta",
+    "agent.session.turn.tool.output.delta",
+    "agent.session.turn.tool.progress",
+    "agent.session.environment.pending",
+    "agent.session.environment.ready",
+    "agent.session.environment.suspended",
+    "agent.session.environment.expired",
+    "agent.session.environment.failed",
+    "agent.session.environment.deleting",
+    "agent.session.environment.not_allocated",
+    "agent.session.environment.reset",
+    "agent.session.subagent.created",
+    "agent.session.subagent.closed",
+    "agent.session.shell.completed",
+    "agent.session.stream.error"
+  ],
+};
 
-  /** The error payload, without the event envelope. */
-  @TypeSpec.Events.data
-  data: SessionStreamErrorData;
+/** An event whose type the client does not yet know. Its envelope is still readable. */
+#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "The fallback shares the Session event envelope."
+model SessionUnknownEvent extends SessionEventBase {
+  /** A type not yet in the event catalog. */
+  @extension("not", KnownSessionEventTypes)
+  type: string;
 }
 
 /**
@@ -776,6 +955,9 @@ union SessionEvent extends SessionEventBase {
 
   @TypeSpec.Events.contentType("application/json")
   `agent.session.failed`: SessionFailedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  `agent.session.stopped`: SessionStoppedEvent,
 
   @TypeSpec.Events.contentType("application/json")
   `agent.session.turn.created`: SessionTurnCreatedEvent,
@@ -844,5 +1026,12 @@ union SessionEvent extends SessionEventBase {
   `agent.session.subagent.closed`: SessionSubagentClosedEvent,
 
   @TypeSpec.Events.contentType("application/json")
+  `agent.session.shell.completed`: SessionShellCompletedEvent,
+
+  @TypeSpec.Events.contentType("application/json")
   `agent.session.stream.error`: SessionStreamErrorEvent,
+
+  @TypeSpec.Events.contentType("application/json")
+  @extension("not", #{ properties: #{ event: KnownSessionEventTypes } })
+  SessionUnknownEvent,
 }

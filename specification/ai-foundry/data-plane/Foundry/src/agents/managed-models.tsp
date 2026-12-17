@@ -203,6 +203,9 @@ model SessionCreateConfig {
   /** Optional initial input. Omission submits no work. Supplied input waits for required identity and Environment readiness. */
   input?: SessionInput;
 
+  /** Set to url to let a sign-in wait for an elicitation_result in the same turn. If omitted, the sign-in item is incomplete and the tool call fails with sign_in_required. The user can sign in and ask again. */
+  elicitation?: "url";
+
   /** Descriptive Session labels, not copied version metadata or permission grants. */
   metadata?: Record<string>;
 }

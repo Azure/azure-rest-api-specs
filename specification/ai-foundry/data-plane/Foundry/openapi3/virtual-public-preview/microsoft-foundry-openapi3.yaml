@@ -9179,8 +9179,10 @@ paths:
       operationId: Agents_createSessionEvents
       summary: Submit session events
       description: |-
-        Submits one client event in an events array to a Managed Session and returns one flat admission receipt, not completed work.
-        Private preview accepts exactly one event per request; multi-event batches are not supported.
+        Submits a client event or a batch of approval results to a Managed Session.
+        One receipt acknowledges admission, not completion. A batch returns item_ids in request order.
+        Answers name waiting items by item_id. A late answer returns 409 without changing the item.
+        The same turn continues when all waiting items have answers.
         A message starts a root turn when idle or steers the active root turn.
         Cancellation targets the root turn active at acceptance; closing an event stream does not cancel it.
         Uses existing endpoint interact/action authorization and service-side creator isolation for every event.
@@ -9251,7 +9253,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/SessionSubmitEventsContent'
-        description: 'Exactly one client event in an events array: a message, a cancellation, a tool result, an approval result, or an elicitation result.'
+        description: One message, cancellation, tool result, or elicitation result, or one or more approval results.
       x-ms-foundry-meta:
         required_previews:
           - ManagedAgents=V1Preview
@@ -9264,8 +9266,8 @@ paths:
         Message, reasoning summary, and tool output deltas and tool progress are live only. They do not replay,
         and a client that ignores them still sees the correct final state.
         Root and child turns share event types. An event's subagent_id names the child agent, or is null for the root agent.
-        Item history uses the item's own turn_id.
-        This is not a durable event list, replay API, or dedicated child-history endpoint.
+        Use the subagent's items endpoint for its saved history. A stopped event closes the stream, not the Session.
+        Every event carries the same envelope, including shell completion and stream errors.
         No Last-Event-ID or sequence cursor is accepted. Reconnect by buffering a new stream and
         reconciling Session, turn, and item snapshots. Live events can be lost on disconnect or takeover.
         Uses existing endpoint interact/action authorization and service-side creator isolation.
@@ -9348,6 +9350,13 @@ paths:
                           $ref: '#/components/schemas/SessionFailedEvent'
                       event:
                         const: agent.session.failed
+                  - properties:
+                      data:
+                        contentMediaType: application/json
+                        contentSchema:
+                          $ref: '#/components/schemas/SessionStoppedEvent'
+                      event:
+                        const: agent.session.stopped
                   - properties:
                       data:
                         contentMediaType: application/json
@@ -9506,9 +9515,54 @@ paths:
                       data:
                         contentMediaType: application/json
                         contentSchema:
-                          $ref: '#/components/schemas/SessionStreamErrorData'
+                          $ref: '#/components/schemas/SessionShellCompletedEvent'
+                      event:
+                        const: agent.session.shell.completed
+                  - properties:
+                      data:
+                        contentMediaType: application/json
+                        contentSchema:
+                          $ref: '#/components/schemas/SessionStreamErrorEvent'
                       event:
                         const: agent.session.stream.error
+                  - properties:
+                      data:
+                        contentMediaType: application/json
+                        contentSchema:
+                          $ref: '#/components/schemas/SessionUnknownEvent'
+                    not:
+                      properties:
+                        event:
+                          enum:
+                            - agent.session.idle
+                            - agent.session.in_progress
+                            - agent.session.requires_action
+                            - agent.session.failed
+                            - agent.session.stopped
+                            - agent.session.turn.created
+                            - agent.session.turn.in_progress
+                            - agent.session.turn.cancelling
+                            - agent.session.turn.completed
+                            - agent.session.turn.failed
+                            - agent.session.turn.cancelled
+                            - agent.session.turn.item.added
+                            - agent.session.turn.item.done
+                            - agent.session.turn.message.delta
+                            - agent.session.turn.reasoning.summary.delta
+                            - agent.session.turn.tool.output.delta
+                            - agent.session.turn.tool.progress
+                            - agent.session.environment.pending
+                            - agent.session.environment.ready
+                            - agent.session.environment.suspended
+                            - agent.session.environment.expired
+                            - agent.session.environment.failed
+                            - agent.session.environment.deleting
+                            - agent.session.environment.not_allocated
+                            - agent.session.environment.reset
+                            - agent.session.subagent.created
+                            - agent.session.subagent.closed
+                            - agent.session.shell.completed
+                            - agent.session.stream.error
         4XX:
           description: Client error
           content:
@@ -9531,7 +9585,8 @@ paths:
       operationId: Agents_listSessionItems
       summary: List session items
       description: |-
-        Lists typed Session history. This does not provide an audit log of every runtime event.
+        Lists typed Session history. Use the subagent's items endpoint for its own history.
+        This does not provide an audit log of every runtime event.
         Uses existing endpoint interact/action authorization and service-side creator isolation.
       parameters:
         - name: Foundry-Features
@@ -9552,6 +9607,317 @@ paths:
           in: path
           required: true
           description: The opaque Session identifier.
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          description: |-
+            A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
+            default is 20.
+          schema:
+            type: integer
+            format: int32
+            default: 20
+          explode: false
+        - name: order
+          in: query
+          required: false
+          description: |-
+            Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
+            for descending order.
+          schema:
+            $ref: '#/components/schemas/PageOrder'
+          explode: false
+        - name: after
+          in: query
+          required: false
+          description: |-
+            A cursor for use in pagination. `after` is an object ID that defines your place in the list.
+            For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
+            subsequent call can include after=obj_foo in order to fetch the next page of the list.
+          schema:
+            type: string
+          explode: false
+        - name: api-version
+          in: query
+          required: true
+          description: The API version to use for this operation.
+          schema:
+            type: string
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - object
+                  - data
+                  - first_id
+                  - last_id
+                  - has_more
+                properties:
+                  object:
+                    type: string
+                    enum:
+                      - list
+                    description: The list object type.
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SessionItem'
+                    description: The requested items.
+                  first_id:
+                    anyOf:
+                      - type: string
+                      - type: 'null'
+                    description: The first item identifier, or null when the page is empty.
+                  last_id:
+                    anyOf:
+                      - type: string
+                      - type: 'null'
+                    description: The last item identifier, or null when the page is empty.
+                  has_more:
+                    type: boolean
+                    description: Whether another page is available.
+                description: A page of Managed Session resources, with null cursors for an empty page.
+        4XX:
+          description: Client error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        5XX:
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+      tags:
+        - Agent Sessions
+      x-ms-foundry-meta:
+        required_previews:
+          - ManagedAgents=V1Preview
+  /agents/{name}/endpoint/sessions/{session_name}/subagents:
+    get:
+      operationId: Agents_listSessionSubagents
+      summary: List session subagents
+      description: |-
+        Lists the Session's child agents, including those that have closed.
+        Uses the same endpoint authorization and creator isolation as the Session.
+      parameters:
+        - name: Foundry-Features
+          in: header
+          required: true
+          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
+          schema:
+            type: string
+            enum:
+              - ManagedAgents=V1Preview
+        - name: name
+          in: path
+          required: true
+          description: The owning Agent's project-local name.
+          schema:
+            type: string
+        - name: session_name
+          in: path
+          required: true
+          description: The opaque Session identifier.
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          description: |-
+            A limit on the number of objects to be returned. Limit can range between 1 and 100, and the
+            default is 20.
+          schema:
+            type: integer
+            format: int32
+            default: 20
+          explode: false
+        - name: order
+          in: query
+          required: false
+          description: |-
+            Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`
+            for descending order.
+          schema:
+            $ref: '#/components/schemas/PageOrder'
+          explode: false
+        - name: after
+          in: query
+          required: false
+          description: |-
+            A cursor for use in pagination. `after` is an object ID that defines your place in the list.
+            For instance, if you make a list request and receive 100 objects, ending with obj_foo, your
+            subsequent call can include after=obj_foo in order to fetch the next page of the list.
+          schema:
+            type: string
+          explode: false
+        - name: api-version
+          in: query
+          required: true
+          description: The API version to use for this operation.
+          schema:
+            type: string
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - object
+                  - data
+                  - first_id
+                  - last_id
+                  - has_more
+                properties:
+                  object:
+                    type: string
+                    enum:
+                      - list
+                    description: The list object type.
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SessionSubagent'
+                    description: The requested items.
+                  first_id:
+                    anyOf:
+                      - type: string
+                      - type: 'null'
+                    description: The first item identifier, or null when the page is empty.
+                  last_id:
+                    anyOf:
+                      - type: string
+                      - type: 'null'
+                    description: The last item identifier, or null when the page is empty.
+                  has_more:
+                    type: boolean
+                    description: Whether another page is available.
+                description: A page of Managed Session resources, with null cursors for an empty page.
+        4XX:
+          description: Client error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        5XX:
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+      tags:
+        - Agent Sessions
+      x-ms-foundry-meta:
+        required_previews:
+          - ManagedAgents=V1Preview
+  /agents/{name}/endpoint/sessions/{session_name}/subagents/{subagent_id}:
+    get:
+      operationId: Agents_getSessionSubagent
+      summary: Get a session subagent
+      description: |-
+        Retrieves the child agent shown in subagent lifecycle events.
+        Uses the same endpoint authorization and creator isolation as the Session.
+      parameters:
+        - name: Foundry-Features
+          in: header
+          required: true
+          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
+          schema:
+            type: string
+            enum:
+              - ManagedAgents=V1Preview
+        - name: name
+          in: path
+          required: true
+          description: The owning Agent's project-local name.
+          schema:
+            type: string
+        - name: session_name
+          in: path
+          required: true
+          description: The opaque Session identifier.
+          schema:
+            type: string
+        - name: subagent_id
+          in: path
+          required: true
+          description: The child agent identifier.
+          schema:
+            type: string
+        - name: api-version
+          in: query
+          required: true
+          description: The API version to use for this operation.
+          schema:
+            type: string
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionSubagent'
+        4XX:
+          description: Client error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        5XX:
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+      tags:
+        - Agent Sessions
+      x-ms-foundry-meta:
+        required_previews:
+          - ManagedAgents=V1Preview
+  /agents/{name}/endpoint/sessions/{session_name}/subagents/{subagent_id}/items:
+    get:
+      operationId: Agents_listSessionSubagentItems
+      summary: List session subagent items
+      description: |-
+        Lists saved items for a child agent. Each item carries the child's subagent_id and its own turn_id.
+        Uses the same endpoint authorization and creator isolation as the Session.
+      parameters:
+        - name: Foundry-Features
+          in: header
+          required: true
+          description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
+          schema:
+            type: string
+            enum:
+              - ManagedAgents=V1Preview
+        - name: name
+          in: path
+          required: true
+          description: The owning Agent's project-local name.
+          schema:
+            type: string
+        - name: session_name
+          in: path
+          required: true
+          description: The opaque Session identifier.
+          schema:
+            type: string
+        - name: subagent_id
+          in: path
+          required: true
+          description: The child agent identifier.
           schema:
             type: string
         - name: limit
@@ -101726,7 +102092,7 @@ components:
           type: string
           description: The question to show with Allow and Deny. A client that does not know the subject kind shows this message.
         subject:
-          $ref: '#/components/schemas/SessionRequestSubject'
+          $ref: '#/components/schemas/SessionApprovalSubject'
           description: What needs approval. Only tool.call exists at launch.
         decision:
           $ref: '#/components/schemas/SessionApprovalDecision'
@@ -101740,8 +102106,8 @@ components:
           status: completed
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415207
-          completed_at: 1797415209
+          created_at: '2026-12-16T10:00:07Z'
+          completed_at: '2026-12-16T10:00:09Z'
           message: Allow microsoft_docs_search on learn?
           subject:
             kind: tool.call
@@ -101754,7 +102120,7 @@ components:
           status: waiting
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415207
+          created_at: '2026-12-16T10:00:07Z'
           completed_at: null
           message: Allow microsoft_docs_search on learn?
           subject:
@@ -101788,6 +102154,34 @@ components:
         - type: agent.session.input.approval_result
           item_id: item_B
           approved: true
+    SessionApprovalSubject:
+      type: object
+      oneOf:
+        - $ref: '#/components/schemas/SessionApprovalToolCallSubject'
+        - $ref: '#/components/schemas/SessionUnknownApprovalSubject'
+      discriminator:
+        propertyName: kind
+        mapping:
+          tool.call: '#/components/schemas/SessionApprovalToolCallSubject'
+        defaultMapping: '#/components/schemas/SessionUnknownApprovalSubject'
+      description: An approval targets a tool call at launch. An unfamiliar subject is shown using the approval message.
+    SessionApprovalToolCallSubject:
+      type: object
+      required:
+        - kind
+        - item_id
+      properties:
+        kind:
+          type: string
+          enum:
+            - tool.call
+          description: The subject kind.
+        item_id:
+          type: string
+          description: The tool.call item.
+      allOf:
+        - $ref: '#/components/schemas/SessionRequestSubjectBase'
+      description: The tool call waiting for the caller's approval.
     SessionAssistantMessageItem:
       type: object
       required:
@@ -101816,8 +102210,8 @@ components:
           status: completed
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415204
-          completed_at: 1797415206
+          created_at: '2026-12-16T10:00:04Z'
+          completed_at: '2026-12-16T10:00:06Z'
           phase: final_answer
           content:
             - kind: text
@@ -101847,8 +102241,8 @@ components:
           status: completed
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415201
-          completed_at: 1797415203
+          created_at: '2026-12-16T10:00:01Z'
+          completed_at: '2026-12-16T10:00:03Z'
           summary:
             - kind: text
               text: Read README.md, then summarize it.
@@ -102315,10 +102709,12 @@ components:
       type: object
       oneOf:
         - $ref: '#/components/schemas/SessionTextBlock'
+        - $ref: '#/components/schemas/SessionUnknownContentBlock'
       discriminator:
         propertyName: kind
         mapping:
           text: '#/components/schemas/SessionTextBlock'
+        defaultMapping: '#/components/schemas/SessionUnknownContentBlock'
       description: One piece of content of one kind. Text is the only block kind at launch. A long text is one block that can stream as many deltas.
     SessionContentBlockBase:
       type: object
@@ -102350,6 +102746,11 @@ components:
         input:
           $ref: '#/components/schemas/SessionInput'
           description: Optional initial input. Omission submits no work. Supplied input waits for required identity and Environment readiness.
+        elicitation:
+          type: string
+          enum:
+            - url
+          description: Set to url to let a sign-in wait for an elicitation_result in the same turn. If omitted, the sign-in item is incomplete and the tool call fails with sign_in_required. The user can sign in and ask again.
         metadata:
           type: object
           additionalProperties:
@@ -102429,6 +102830,11 @@ components:
           additionalProperties: {}
           description: The form values, only for accept in form mode. Keys are the form's own.
       description: The caller's answer to an elicitation.
+      dependentSchemas:
+        content:
+          properties:
+            action:
+              const: accept
     SessionElicitationMode:
       anyOf:
         - type: string
@@ -102454,32 +102860,32 @@ components:
           description: How the user answers.
         subject:
           $ref: '#/components/schemas/SessionRequestSubject'
-          description: What the request is about. A later form request can have no subject.
+          description: The tool call or MCP server that needs sign-in. Required in url mode. A form can have no subject.
         message:
           type: string
           description: The text to show the user.
         url:
           type: string
           format: uri
-          description: The link for the user to open, in url mode.
+          description: The link for the user to open. Required only in url mode.
         requested_schema:
           type: object
           additionalProperties: {}
-          description: The JSON Schema of the form, in form mode. Keys are the server's own.
+          description: The form's JSON Schema. Required only in form mode. Keys are the server's own.
         response:
           $ref: '#/components/schemas/SessionElicitationAnswer'
           description: The caller's answer, present once answered.
       allOf:
         - $ref: '#/components/schemas/SessionItemBase'
-      description: 'A request that the user does something: sign in at a link, or fill a form (reserved). The turn waits in the same way as for an approval. A client that did not declare the mode at Session creation gets the item as incomplete at once.'
+      description: 'Sign in at a link, or fill a form (reserved). Without elicitation: "url" at Session creation, a sign-in is immediately incomplete. The link is still available for a later turn.'
       examples:
         - kind: elicitation.request
           id: item_E
           status: completed
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415212
-          completed_at: 1797415220
+          created_at: '2026-12-16T10:00:12Z'
+          completed_at: '2026-12-16T10:00:20Z'
           mode: form
           subject:
             kind: mcp.server
@@ -102504,7 +102910,7 @@ components:
           status: waiting
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415211
+          created_at: '2026-12-16T10:00:11Z'
           completed_at: null
           mode: url
           subject:
@@ -102512,6 +102918,33 @@ components:
             item_id: item_G
           message: Sign in to github to use its tools.
           url: https://login.example/consent
+      else:
+        if:
+          properties:
+            mode:
+              const: form
+        then:
+          required:
+            - requested_schema
+          not:
+            required:
+              - url
+      then:
+        required:
+          - subject
+          - url
+        not:
+          required:
+            - requested_schema
+        properties:
+          response:
+            not:
+              required:
+                - content
+      if:
+        properties:
+          mode:
+            const: url
     SessionElicitationResultInputEvent:
       type: object
       required:
@@ -102536,11 +102969,16 @@ components:
           description: The form values, only for accept in form mode. Keys are the form's own.
       allOf:
         - $ref: '#/components/schemas/SessionClientEventBase'
-      description: Answers a waiting elicitation.request. For a sign-in, accept means the user signed in, and Firefly tries the call again once. An answer to an item that is not waiting returns 409.
+      description: Answers a waiting elicitation.request. For a sign-in, accept retries the tool call once in the same turn. A decline, cancellation, timeout, or second sign-in failure fails the call with sign_in_required. An answer to an item that is not waiting returns 409.
       examples:
         - type: agent.session.input.elicitation_result
           item_id: item_C
           action: accept
+      dependentSchemas:
+        content:
+          properties:
+            action:
+              const: accept
     SessionEnvironmentDeletingEvent:
       type: object
       required:
@@ -102786,6 +103224,7 @@ components:
         - $ref: '#/components/schemas/SessionInProgressEvent'
         - $ref: '#/components/schemas/SessionRequiresActionEvent'
         - $ref: '#/components/schemas/SessionFailedEvent'
+        - $ref: '#/components/schemas/SessionStoppedEvent'
         - $ref: '#/components/schemas/SessionTurnCreatedEvent'
         - $ref: '#/components/schemas/SessionTurnInProgressEvent'
         - $ref: '#/components/schemas/SessionTurnCancellingEvent'
@@ -102808,7 +103247,9 @@ components:
         - $ref: '#/components/schemas/SessionEnvironmentResetEvent'
         - $ref: '#/components/schemas/SessionSubagentCreatedEvent'
         - $ref: '#/components/schemas/SessionSubagentClosedEvent'
+        - $ref: '#/components/schemas/SessionShellCompletedEvent'
         - $ref: '#/components/schemas/SessionStreamErrorEvent'
+        - $ref: '#/components/schemas/SessionUnknownEvent'
       discriminator:
         propertyName: type
         mapping:
@@ -102816,6 +103257,7 @@ components:
           agent.session.in_progress: '#/components/schemas/SessionInProgressEvent'
           agent.session.requires_action: '#/components/schemas/SessionRequiresActionEvent'
           agent.session.failed: '#/components/schemas/SessionFailedEvent'
+          agent.session.stopped: '#/components/schemas/SessionStoppedEvent'
           agent.session.turn.created: '#/components/schemas/SessionTurnCreatedEvent'
           agent.session.turn.in_progress: '#/components/schemas/SessionTurnInProgressEvent'
           agent.session.turn.cancelling: '#/components/schemas/SessionTurnCancellingEvent'
@@ -102838,7 +103280,9 @@ components:
           agent.session.environment.reset: '#/components/schemas/SessionEnvironmentResetEvent'
           agent.session.subagent.created: '#/components/schemas/SessionSubagentCreatedEvent'
           agent.session.subagent.closed: '#/components/schemas/SessionSubagentClosedEvent'
+          agent.session.shell.completed: '#/components/schemas/SessionShellCompletedEvent'
           agent.session.stream.error: '#/components/schemas/SessionStreamErrorEvent'
+        defaultMapping: '#/components/schemas/SessionUnknownEvent'
       description: |-
         Every Session stream event. Session, turn, item, subagent, and Environment events report state
         that Firefly records. Message, reasoning summary, and tool output deltas and tool progress are
@@ -102904,16 +103348,22 @@ components:
           anyOf:
             - type: string
             - type: 'null'
-          description: The affected turn, or null when cancellation finds no turn.
+          description: The affected turn, or null if there is no single affected turn.
         item_id:
           type: string
-          description: The affected item, omitted for cancellation. A message returns its user.message item; an answer returns the ID of the item it answered.
+          description: The created user.message or the item answered by one event. Omitted for cancellation and batches.
+        item_ids:
+          type: array
+          items:
+            type: string
+          minItems: 2
+          description: The approval items answered by a batch, in request order. Omitted for a single event.
         turn_status:
           anyOf:
             - $ref: '#/components/schemas/SessionTurnStatus'
             - type: 'null'
           description: The turn state returned for cancellation, or null when there is no turn. Other receipts omit this field.
-      description: Admission of one client event, not completion of the work or proof that the model consumed it.
+      description: Admission of the request, not completion of the work or proof that the model consumed it.
       examples:
         - session_id: ses_example
           type: agent.session.input.cancel
@@ -102922,11 +103372,59 @@ components:
         - session_id: ses_example
           type: agent.session.input.approval_result
           turn_id: turn_1
+          item_ids:
+            - item_B
+            - item_C
+        - session_id: ses_example
+          type: agent.session.input.approval_result
+          turn_id: turn_1
           item_id: item_B
         - session_id: ses_example
           type: agent.session.input.message
           turn_id: turn_1
           item_id: item_input
+      else:
+        not:
+          required:
+            - item_ids
+      then:
+        oneOf:
+          - required:
+              - item_id
+          - required:
+              - item_ids
+      if:
+        properties:
+          type:
+            const: agent.session.input.approval_result
+    SessionEventSnapshot:
+      type: object
+      required:
+        - id
+        - status
+      properties:
+        id:
+          type: string
+          description: The same Session identifier as session_id on the event.
+        status:
+          $ref: '#/components/schemas/SessionStatus'
+          description: The current state, independent of Environment allocation state.
+        required_actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SessionItem'
+          description: 'The items that wait for the caller: customer-function tool calls, approvals, and elicitations. They have the same shape as in the items list. Present when the Session is requires_action.'
+        error:
+          $ref: '#/components/schemas/SessionError'
+          description: Failure details when the Session cannot be restored.
+      description: The public state included in a Session event, without the agent configuration or runtime details.
+      then:
+        required:
+          - required_actions
+      if:
+        properties:
+          status:
+            const: requires_action
     SessionFailedEvent:
       type: object
       required:
@@ -102939,8 +103437,8 @@ components:
             - agent.session.failed
           description: The lifecycle event type.
         session:
-          $ref: '#/components/schemas/Session'
-          description: The current Managed Session. When it is requires_action, required_actions lists the waiting items.
+          $ref: '#/components/schemas/SessionEventSnapshot'
+          description: The Session state, including the waiting items when action is required.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
       description: The Session failed.
@@ -104275,8 +104773,8 @@ components:
             - agent.session.idle
           description: The lifecycle event type.
         session:
-          $ref: '#/components/schemas/Session'
-          description: The current Managed Session. When it is requires_action, required_actions lists the waiting items.
+          $ref: '#/components/schemas/SessionEventSnapshot'
+          description: The Session state, including the waiting items when action is required.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
       description: The Session is idle.
@@ -104292,8 +104790,8 @@ components:
             - agent.session.in_progress
           description: The lifecycle event type.
         session:
-          $ref: '#/components/schemas/Session'
-          description: The current Managed Session. When it is requires_action, required_actions lists the waiting items.
+          $ref: '#/components/schemas/SessionEventSnapshot'
+          description: The Session state, including the waiting items when action is required.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
       description: The Session is running work.
@@ -104385,6 +104883,7 @@ components:
         - $ref: '#/components/schemas/SessionToolCallItem'
         - $ref: '#/components/schemas/SessionApprovalRequestItem'
         - $ref: '#/components/schemas/SessionElicitationRequestItem'
+        - $ref: '#/components/schemas/SessionUnknownItem'
       discriminator:
         propertyName: kind
         mapping:
@@ -104394,6 +104893,7 @@ components:
           tool.call: '#/components/schemas/SessionToolCallItem'
           approval.request: '#/components/schemas/SessionApprovalRequestItem'
           elicitation.request: '#/components/schemas/SessionElicitationRequestItem'
+        defaultMapping: '#/components/schemas/SessionUnknownItem'
       description: 'One saved record of a Session: an input, a reply, a reasoning summary, a tool call, or a request to the caller. Clients must accept unknown kinds and fields.'
       x-ms-foundry-meta:
         required_previews:
@@ -104437,7 +104937,7 @@ components:
             status: waiting
             turn_id: turn_1
             subagent_id: null
-            created_at: 1797415203
+            created_at: '2026-12-16T10:00:03Z'
             completed_at: null
             tool:
               type: function
@@ -104473,15 +104973,15 @@ components:
             - type: 'null'
           description: The child agent that made the item, or null for the root agent. A subagent tool call names the child it acts on in child_subagent_id instead.
         created_at:
-          type: integer
-          format: unixtime
-          description: Creation time as Unix seconds.
+          type: string
+          format: date-time
+          description: Creation time as an ISO 8601 timestamp.
         completed_at:
           anyOf:
-            - type: integer
-              format: unixtime
+            - type: string
+              format: date-time
             - type: 'null'
-          description: Completion time as Unix seconds, or null until the item is final.
+          description: Completion time as an ISO 8601 timestamp, or null until the item is final.
       description: The item envelope. Each kind's own fields sit next to these fields, with no data wrapper.
     SessionItemDoneEvent:
       type: object
@@ -104522,8 +105022,8 @@ components:
             status: completed
             turn_id: turn_c1
             subagent_id: sub_1
-            created_at: 1797415211
-            completed_at: 1797415212
+            created_at: '2026-12-16T10:00:11Z'
+            completed_at: '2026-12-16T10:00:12Z'
             tool:
               type: builtin
               name: grep
@@ -104546,8 +105046,8 @@ components:
             status: completed
             turn_id: turn_1
             subagent_id: null
-            created_at: 1797415210
-            completed_at: 1797415210
+            created_at: '2026-12-16T10:00:10Z'
+            completed_at: '2026-12-16T10:00:10Z'
             tool:
               type: builtin
               name: create_subagent
@@ -104738,8 +105238,8 @@ components:
         content:
           type: array
           items:
-            $ref: '#/components/schemas/SessionContentBlock'
-          description: The message content as typed blocks.
+            $ref: '#/components/schemas/SessionTextBlock'
+          description: The message content. Only text blocks are accepted at launch.
       allOf:
         - $ref: '#/components/schemas/SessionClientEventBase'
       description: Starts a root turn when idle or steers the active root turn. Firefly stores it as a user.message item. Admission order does not promise model-consumption order.
@@ -104811,12 +105311,14 @@ components:
       oneOf:
         - $ref: '#/components/schemas/SessionToolCallSubject'
         - $ref: '#/components/schemas/SessionMcpServerSubject'
+        - $ref: '#/components/schemas/SessionUnknownRequestSubject'
       discriminator:
         propertyName: kind
         mapping:
           tool.call: '#/components/schemas/SessionToolCallSubject'
           mcp.server: '#/components/schemas/SessionMcpServerSubject'
-      description: What an approval or elicitation is about. An item subject points to the item and copies none of its fields; any other subject carries its own fields.
+        defaultMapping: '#/components/schemas/SessionUnknownRequestSubject'
+      description: An elicitation can refer to an item or to a server that requires sign-in before any call.
     SessionRequestSubjectBase:
       type: object
       required:
@@ -104838,16 +105340,73 @@ components:
             - agent.session.requires_action
           description: The lifecycle event type.
         session:
-          $ref: '#/components/schemas/Session'
-          description: The current Managed Session. When it is requires_action, required_actions lists the waiting items.
+          $ref: '#/components/schemas/SessionEventSnapshot'
+          description: The Session state, including the waiting items when action is required.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
       description: 'The Session waits for the caller. required_actions lists the waiting items: customer-function tool calls, approvals, and elicitations. The turn stays in_progress.'
+      examples:
+        - type: agent.session.requires_action
+          event_id: evt_wait_1
+          session_id: ses_1
+          turn_id: turn_1
+          subagent_id: null
+          timestamp: '2026-12-16T10:00:11Z'
+          session:
+            id: ses_1
+            status: requires_action
+            required_actions:
+              - kind: elicitation.request
+                id: item_C
+                status: waiting
+                turn_id: turn_1
+                subagent_id: null
+                created_at: '2026-12-16T10:00:11Z'
+                completed_at: null
+                mode: url
+                subject:
+                  kind: mcp.server
+                  server_label: github
+                message: Sign in to github to use its tools.
+                url: https://login.example/consent?state=example
+    SessionShellCompletedEvent:
+      type: object
+      required:
+        - type
+        - shell_id
+        - exit_code
+      properties:
+        type:
+          type: string
+          enum:
+            - agent.session.shell.completed
+          description: The event type.
+        shell_id:
+          type: string
+          description: The completed shell run.
+        exit_code:
+          type: integer
+          format: int32
+          description: The process exit code.
+      allOf:
+        - $ref: '#/components/schemas/SessionEventBase'
+      description: An asynchronous shell run exited, possibly outside a turn.
+      examples:
+        - type: agent.session.shell.completed
+          event_id: evt_shell_done_1
+          session_id: ses_1
+          turn_id: null
+          subagent_id: null
+          timestamp: '2026-12-16T10:00:08Z'
+          shell_id: job
+          exit_code: 0
     SessionShellOutputStream:
-      type: string
-      enum:
-        - stdout
-        - stderr
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - stdout
+            - stderr
       description: Streams reported by shell output.
     SessionStatus:
       anyOf:
@@ -104859,25 +105418,45 @@ components:
             - requires_action
             - failed
       description: Managed Session work states. Deleted Sessions return 404 rather than a deleted state.
-    SessionStreamErrorData:
+    SessionStopReason:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - idle_timeout
+      description: Why the current runtime stopped. The Session can still receive input.
+    SessionStoppedEvent:
       type: object
       required:
-        - error
-        - request_id
+        - type
+        - session
+        - reason
       properties:
-        error:
-          $ref: '#/components/schemas/SessionStreamErrorDetails'
-          description: The stream failure.
-        request_id:
+        type:
           type: string
-          description: The request identifier for diagnostics.
-      description: The JSON payload of agent.session.stream.error. It has none of the envelope fields, such as type, event_id, or session_id.
+          enum:
+            - agent.session.stopped
+          description: The lifecycle event type.
+        session:
+          $ref: '#/components/schemas/SessionEventSnapshot'
+          description: The Session state, including the waiting items when action is required.
+        reason:
+          $ref: '#/components/schemas/SessionStopReason'
+          description: Why the runtime stopped.
+      allOf:
+        - $ref: '#/components/schemas/SessionEventBase'
+      description: The runtime stopped. The stream closes normally and the Session stays idle. The next input starts another runtime.
       examples:
-        - error:
-            code: dependency_unavailable
-            message: Service temporarily unavailable
-            retryable: true
-          request_id: request_1
+        - type: agent.session.stopped
+          event_id: evt_stop_1
+          session_id: ses_1
+          turn_id: null
+          subagent_id: null
+          timestamp: '2026-12-16T10:10:00Z'
+          session:
+            id: ses_1
+            status: idle
+          reason: idle_timeout
     SessionStreamErrorDetails:
       type: object
       required:
@@ -104899,19 +105478,35 @@ components:
       type: object
       required:
         - type
-        - data
+        - error
+        - request_id
       properties:
         type:
           type: string
           enum:
             - agent.session.stream.error
-          description: The SSE event name. It is not repeated in the JSON payload.
-        data:
-          $ref: '#/components/schemas/SessionStreamErrorData'
-          description: The error payload, without the event envelope.
+          description: The event type.
+        error:
+          $ref: '#/components/schemas/SessionStreamErrorDetails'
+          description: The stream failure.
+        request_id:
+          type: string
+          description: The request identifier for diagnostics.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
       description: The stream ends with an error. Reconnect and reconcile saved state when retryable.
+      examples:
+        - type: agent.session.stream.error
+          event_id: evt_error_1
+          session_id: ses_1
+          turn_id: null
+          subagent_id: null
+          timestamp: '2026-12-16T10:00:12Z'
+          error:
+            code: dependency_unavailable
+            message: Service temporarily unavailable
+            retryable: true
+          request_id: request_1
     SessionSubagent:
       type: object
       required:
@@ -104990,9 +105585,24 @@ components:
           items:
             $ref: '#/components/schemas/SessionClientEvent'
           minItems: 1
-          maxItems: 1
-          description: The single event to submit.
-      description: An events array containing exactly one client event in private preview. Cancellation and answers use the same creator isolation as messages. Multi-event batching is deferred.
+          description: Only approval results can be submitted together, in any order.
+          then:
+            items:
+              properties:
+                type:
+                  const: agent.session.input.approval_result
+          if:
+            minItems: 2
+      description: Send one client event or several approval answers. Each answer names a waiting approval. The turn continues when every waiting item has an answer.
+      examples:
+        - events:
+            - type: agent.session.input.approval_result
+              item_id: item_B
+              approved: true
+            - type: agent.session.input.approval_result
+              item_id: item_C
+              approved: false
+              reason: not now
     SessionSummary:
       type: object
       required:
@@ -105102,7 +105712,7 @@ components:
           description: Where the tool comes from. A hosted tool uses the type of its entry in agent_definition.tools.
         name:
           type: string
-          description: "What the model called: the function, the MCP tool, the hosted tool's operation, or the builtin tool."
+          description: The function, MCP tool, hosted operation, or builtin tool called. Builtins include skill, create_subagent, list_subagents, send_subagent_message, and receive_subagent_message.
         server_label:
           type: string
           description: 'The label the customer gave the declared tool in agent_definition.tools: its server_label for MCP, its name for OpenAPI or another named hosted tool, otherwise its type. Absent for function and builtin tools.'
@@ -105129,7 +105739,7 @@ components:
         arguments:
           type: object
           additionalProperties: {}
-          description: The model's arguments. Keys are the tool's own and are not renamed.
+          description: The tool's arguments, with their original keys. A skill load includes only the skill name under skill, not the skill body. A call with no arguments uses an empty object.
         output:
           type: array
           items:
@@ -105154,8 +105764,8 @@ components:
           status: completed
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415210
-          completed_at: 1797415210
+          created_at: '2026-12-16T10:00:10Z'
+          completed_at: '2026-12-16T10:00:10Z'
           tool:
             type: builtin
             name: create_subagent
@@ -105171,8 +105781,8 @@ components:
           status: failed
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415206
-          completed_at: 1797415209
+          created_at: '2026-12-16T10:00:06Z'
+          completed_at: '2026-12-16T10:00:09Z'
           tool:
             type: mcp
             name: microsoft_docs_search
@@ -105187,8 +105797,8 @@ components:
           status: completed
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415204
-          completed_at: 1797415205
+          created_at: '2026-12-16T10:00:04Z'
+          completed_at: '2026-12-16T10:00:05Z'
           tool:
             type: web_search
             name: web_search
@@ -105203,7 +105813,7 @@ components:
           status: waiting
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415203
+          created_at: '2026-12-16T10:00:03Z'
           completed_at: null
           tool:
             type: function
@@ -105215,8 +105825,8 @@ components:
           status: completed
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415201
-          completed_at: 1797415202
+          created_at: '2026-12-16T10:00:01Z'
+          completed_at: '2026-12-16T10:00:02Z'
           tool:
             type: builtin
             name: bash
@@ -105356,7 +105966,7 @@ components:
         - type: string
         - type: array
           items:
-            $ref: '#/components/schemas/SessionContentBlock'
+            $ref: '#/components/schemas/SessionTextBlock'
       description: 'A function result: a string, or typed blocks. Firefly stores a string as one text block.'
     SessionToolType:
       anyOf:
@@ -105459,7 +106069,7 @@ components:
           type: string
           description: The affected Firefly turn, which can be a child turn.
         turn:
-          $ref: '#/components/schemas/SessionTurn'
+          $ref: '#/components/schemas/SessionTurnSnapshot'
           description: The affected turn and its recorded state, usage, and outcome.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
@@ -105480,7 +106090,7 @@ components:
           type: string
           description: The affected Firefly turn, which can be a child turn.
         turn:
-          $ref: '#/components/schemas/SessionTurn'
+          $ref: '#/components/schemas/SessionTurnSnapshot'
           description: The affected turn and its recorded state, usage, and outcome.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
@@ -105501,7 +106111,7 @@ components:
           type: string
           description: The affected Firefly turn, which can be a child turn.
         turn:
-          $ref: '#/components/schemas/SessionTurn'
+          $ref: '#/components/schemas/SessionTurnSnapshot'
           description: The affected turn and its recorded state, usage, and outcome.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
@@ -105516,7 +106126,6 @@ components:
           turn:
             id: turn_child
             session_id: sess_team
-            agent_id: sub_1
             subagent_id: sub_1
             status: completed
             created_at: 1795000001
@@ -105540,7 +106149,7 @@ components:
           type: string
           description: The affected Firefly turn, which can be a child turn.
         turn:
-          $ref: '#/components/schemas/SessionTurn'
+          $ref: '#/components/schemas/SessionTurnSnapshot'
           description: The affected turn and its recorded state, usage, and outcome.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
@@ -105574,7 +106183,7 @@ components:
           type: string
           description: The affected Firefly turn, which can be a child turn.
         turn:
-          $ref: '#/components/schemas/SessionTurn'
+          $ref: '#/components/schemas/SessionTurnSnapshot'
           description: The affected turn and its recorded state, usage, and outcome.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
@@ -105595,11 +106204,65 @@ components:
           type: string
           description: The affected Firefly turn, which can be a child turn.
         turn:
-          $ref: '#/components/schemas/SessionTurn'
+          $ref: '#/components/schemas/SessionTurnSnapshot'
           description: The affected turn and its recorded state, usage, and outcome.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
       description: A Firefly turn is running.
+    SessionTurnSnapshot:
+      type: object
+      required:
+        - id
+        - session_id
+        - subagent_id
+        - status
+        - created_at
+        - started_at
+        - completed_at
+        - usage
+        - error
+      properties:
+        id:
+          type: string
+          description: The turn identifier.
+        session_id:
+          type: string
+          description: The owning Session identifier.
+        subagent_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: The subagent identifier, or null for a root turn. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order.
+        status:
+          $ref: '#/components/schemas/SessionTurnStatus'
+          description: The current turn state.
+        created_at:
+          type: integer
+          format: int64
+          description: Creation time as Unix seconds.
+        started_at:
+          anyOf:
+            - type: integer
+              format: int64
+            - type: 'null'
+          description: Start time as Unix seconds, or null before execution.
+        completed_at:
+          anyOf:
+            - type: integer
+              format: int64
+            - type: 'null'
+          description: Terminal time as Unix seconds, or null before completion.
+        usage:
+          anyOf:
+            - $ref: '#/components/schemas/SessionTokenUsage'
+            - type: 'null'
+          description: Best-effort token usage, or null when unavailable.
+        error:
+          anyOf:
+            - $ref: '#/components/schemas/SessionTurnError'
+            - type: 'null'
+          description: A failure description, or null when there is no failure.
+      description: The recorded turn state without a provider-specific agent identifier.
     SessionTurnStatus:
       anyOf:
         - type: string
@@ -105612,6 +106275,110 @@ components:
             - failed
             - cancelled
       description: The current state of a Managed Session turn. A pending caller function waits on its item, while the turn stays in_progress.
+    SessionUnknownApprovalSubject:
+      type: object
+      required:
+        - kind
+      properties:
+        kind:
+          type: string
+          description: A subject kind other than a tool call or MCP server.
+          not:
+            enum:
+              - tool.call
+              - mcp.server
+      allOf:
+        - $ref: '#/components/schemas/SessionRequestSubjectBase'
+      description: An unfamiliar approval subject. The question is still in the approval message.
+    SessionUnknownContentBlock:
+      type: object
+      required:
+        - kind
+      properties:
+        kind:
+          type: string
+          description: A block kind other than text.
+          not:
+            const: text
+      allOf:
+        - $ref: '#/components/schemas/SessionContentBlockBase'
+      description: A block or delta that the client does not yet know how to render.
+    SessionUnknownEvent:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          description: A type not yet in the event catalog.
+          not:
+            enum:
+              - agent.session.idle
+              - agent.session.in_progress
+              - agent.session.requires_action
+              - agent.session.failed
+              - agent.session.stopped
+              - agent.session.turn.created
+              - agent.session.turn.in_progress
+              - agent.session.turn.cancelling
+              - agent.session.turn.completed
+              - agent.session.turn.failed
+              - agent.session.turn.cancelled
+              - agent.session.turn.item.added
+              - agent.session.turn.item.done
+              - agent.session.turn.message.delta
+              - agent.session.turn.reasoning.summary.delta
+              - agent.session.turn.tool.output.delta
+              - agent.session.turn.tool.progress
+              - agent.session.environment.pending
+              - agent.session.environment.ready
+              - agent.session.environment.suspended
+              - agent.session.environment.expired
+              - agent.session.environment.failed
+              - agent.session.environment.deleting
+              - agent.session.environment.not_allocated
+              - agent.session.environment.reset
+              - agent.session.subagent.created
+              - agent.session.subagent.closed
+              - agent.session.shell.completed
+              - agent.session.stream.error
+      allOf:
+        - $ref: '#/components/schemas/SessionEventBase'
+      description: An event whose type the client does not yet know. Its envelope is still readable.
+    SessionUnknownItem:
+      type: object
+      required:
+        - kind
+      properties:
+        kind:
+          type: string
+          description: A new kind, never a malformed instance of a known kind.
+          not:
+            enum:
+              - user.message
+              - assistant.message
+              - assistant.reasoning
+              - tool.call
+              - approval.request
+              - elicitation.request
+      allOf:
+        - $ref: '#/components/schemas/SessionItemBase'
+      description: An item whose kind the client does not yet know. Its envelope is still readable.
+    SessionUnknownRequestSubject:
+      type: object
+      required:
+        - kind
+      properties:
+        kind:
+          type: string
+          description: A subject kind other than a tool call or MCP server.
+          not:
+            enum:
+              - tool.call
+              - mcp.server
+      allOf:
+        - $ref: '#/components/schemas/SessionRequestSubjectBase'
+      description: A subject the client does not yet know. Show the request's message.
     SessionUpdateConfig:
       type: object
       required:
@@ -105661,8 +106428,8 @@ components:
           status: completed
           turn_id: turn_1
           subagent_id: null
-          created_at: 1797415200
-          completed_at: 1797415200
+          created_at: '2026-12-16T10:00:00Z'
+          completed_at: '2026-12-16T10:00:00Z'
           content:
             - kind: text
               text: Summarize the README
