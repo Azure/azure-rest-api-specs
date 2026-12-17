@@ -9,7 +9,8 @@ For SDK generation configuration and documentation, refer to this file and updat
 For `POST /agents` and `POST /agents/{agent_name}/versions`, set
 `definition.kind` to `prompt` and `definition.harness.type` to `edge_maf`.
 Set `extension_id` **beside** `definition` in the JSON body to the full Azure
-resource ID of the Kubernetes extension on the target Arc-enabled cluster.
+resource ID of the Agents and Tools extension installed on the target
+Arc-enabled cluster, not the model inference extension.
 Supply the same ID for each version, including the first. Changing it returns
 `409 Conflict`. Omit `extension_id` for all other agents.
 
