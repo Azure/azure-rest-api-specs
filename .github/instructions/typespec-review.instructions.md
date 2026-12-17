@@ -225,10 +225,6 @@ See the canonical contract in [`.github/skills/azure-api-review/references/revie
 - Language emitter configurations (Go, Python, JavaScript, C#)
   **SHOULD** be present in `tspconfig.yaml` if SDK generation is
   expected.
-- **DO NOT** hide private or internal-only API surface with
-  language-scoped `@@access` or `@@scope`. The surface must not be in
-  the public spec at all
-  ([API-INTERNAL-IN-PUBLIC](../skills/azure-api-review/references/internal-api-surface.md)).
 
 ---
 
@@ -452,7 +448,6 @@ When reviewing TypeSpec files, verify:
 - ✅ No `@extension(...)` decorators in TypeSpec source — never `@extension("x-ms-identifiers", ...)`, `@extension("x-ms-mutability", ...)`, etc.
 - ✅ Standard ARM base types used (no custom/private resource decorators)
 - ✅ Client customizations only in `client.tsp`
-- ✅ No private or internal-only API surface; language-scoped `@@access`/`@@scope` hiding is not a fix (API-INTERNAL-IN-PUBLIC)
 - ✅ `tspconfig.yaml` references correct linter ruleset
 - ✅ `tspconfig.yaml` `emit` list matches configured emitter options (TSP-CONFIG-EMIT)
 - ✅ `tspconfig.yaml` `service-dir` values point to the correct service directories (TSP-CONFIG-SERVICE-DIR)
