@@ -34,6 +34,7 @@ import "./QuotaUsages.tsp";
 import "./VirtualNetworkSubnetUsage.tsp";
 import "./MaintenanceEvents.tsp";
 import "./MajorVersionUpgradePrecheck.tsp";
+import "./MajorVersionUpgrade.tsp";
 import "./DbAgent.tsp";
 import "./client.tsp";
 
@@ -60,15 +61,10 @@ enum Versions {
   @doc("The 2025-08-01 API version.")
   v2025_08_01: "2025-08-01",
 
-  @doc("The 2026-01-01-preview API version.")
-  v2026_01_01: "2026-01-01-preview",
-
-  @doc("The 2026-04-01-preview API version.")
-  v2026_04_01: "2026-04-01-preview",
-
-  @doc("The 2026-07-01-preview API version.")
-  v2026_07_01: "2026-07-01-preview",
-
   @doc("The 2026-10-01 API version.")
   v2026_10_01: "2026-10-01",
+
+  @doc("The 2027-01-01-preview API version.")
+  @Azure.Core.previewVersion
+  v2027_01_01: "2027-01-01-preview",
 }
