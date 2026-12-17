@@ -34,6 +34,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Get a certificate order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   get is ArmResourceRead<
     AppServiceCertificateOrder,
     Error = DefaultErrorResponse
@@ -42,6 +43,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Create or update a certificate purchase order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     AppServiceCertificateOrder,
     Response =
@@ -56,6 +58,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Create or update a certificate purchase order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     AppServiceCertificateOrder,
@@ -66,6 +69,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Delete an existing certificate order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   delete is ArmResourceDeleteSync<
     AppServiceCertificateOrder,
     Error = DefaultErrorResponse
@@ -74,6 +78,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Get certificate orders in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   listByResourceGroup is ArmResourceListByParent<
     AppServiceCertificateOrder,
     Response = ArmResponse<AppServiceCertificateOrderCollection>,
@@ -83,6 +88,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for List all certificate orders in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   list is ArmListBySubscription<
     AppServiceCertificateOrder,
     Response = ArmResponse<AppServiceCertificateOrderCollection>,
@@ -92,6 +98,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Reissue an existing certificate order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   reissue is ArmResourceActionSync<
     AppServiceCertificateOrder,
     ReissueCertificateOrderRequest,
@@ -102,6 +109,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Renew an existing certificate order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   renew is ArmResourceActionSync<
     AppServiceCertificateOrder,
     RenewCertificateOrderRequest,
@@ -112,6 +120,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Resend certificate email.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   resendEmail is ArmResourceActionSync<
     AppServiceCertificateOrder,
     void,
@@ -122,6 +131,7 @@ interface AppServiceCertificateOrders {
   /**
    * Resend domain verification ownership email containing steps on how to verify a domain for a given certificate order
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   resendRequestEmails is ArmResourceActionSync<
     AppServiceCertificateOrder,
     NameIdentifier,
@@ -132,6 +142,7 @@ interface AppServiceCertificateOrders {
   /**
    * This method is used to obtain the site seal information for an issued certificate. A site seal is a graphic that the certificate purchaser can embed on their web site to show their visitors information about their SSL certificate. If a web site visitor clicks on the site seal image, a pop-up page is displayed that contains detailed information about the SSL certificate. The site seal token is used to link the site seal graphic image to the appropriate certificate details pop-up page display when a user clicks on the site seal. The site seal images are expected to be static images and hosted by the reseller, to minimize delays for customer page load times.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   retrieveSiteSeal is ArmResourceActionSync<
     AppServiceCertificateOrder,
     SiteSealRequest,
@@ -142,6 +153,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Verify domain ownership for this certificate order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   verifyDomainOwnership is ArmResourceActionSync<
     AppServiceCertificateOrder,
     void,
@@ -152,6 +164,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Retrieve the list of certificate actions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.ResourceManager.Legacy.renamePathParameter(
     "certificateOrderName",
@@ -167,6 +180,7 @@ interface AppServiceCertificateOrders {
   /**
    * Description for Retrieve email history.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.ResourceManager.Legacy.renamePathParameter(
     "certificateOrderName",

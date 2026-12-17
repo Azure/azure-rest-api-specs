@@ -50,6 +50,7 @@ interface ProtectedItems {
       /**
        * OData filter options.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProtectedItems.get.$filter retains the $filter query parameter for GET operations; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
     }
@@ -180,6 +181,7 @@ interface ProtectedItemOperationStatuses {
    * or failed. You can refer to the OperationStatus enum for all the possible states of the operation. Some operations
    * create jobs. This method returns the list of jobs associated with the operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   get is ProtectedItemOperationStatusOps.Read<
     ProtectedItemResource,
     Response = ArmResponse<OperationStatus>
