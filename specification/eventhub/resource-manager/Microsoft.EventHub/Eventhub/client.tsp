@@ -604,46 +604,55 @@ namespace Microsoft.EventHub {
     /**
      * Unknown
      */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     Unknown,
 
     /**
      * Active
      */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     Active,
 
     /**
      * Disabled
      */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     Disabled,
 
     /**
      * Restoring
      */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     Restoring,
 
     /**
      * SendDisabled
      */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     SendDisabled,
 
     /**
      * ReceiveDisabled
      */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     ReceiveDisabled,
 
     /**
      * Creating
      */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     Creating,
 
     /**
      * Deleting
      */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     Deleting,
 
     /**
      * Renaming
      */
+    #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
     Renaming,
   }
 
