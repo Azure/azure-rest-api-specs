@@ -333,6 +333,7 @@ using Microsoft.Confluent;
   armResourceIdentifier,
   "csharp"
 );
+@@alternateType(OfferDetail.saasResourceId, armResourceIdentifier, "csharp");
 
 @@clientName(MonitorResource, "ConfluentMonitor", "csharp");
 @@clientName(
