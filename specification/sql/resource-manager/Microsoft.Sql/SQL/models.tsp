@@ -10065,6 +10065,7 @@ model LedgerDigestUploadsProperties {
 /**
  * The location capability.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published collection response model predates standard list response envelope rules."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @Azure.ResourceManager.Legacy.feature(Features.LocationCapabilities)
 model LocationCapabilities {
