@@ -14,14 +14,14 @@ namespace Microsoft.Migrate;
 @added(ApiVersions.v2026_09_01_preview)
 model ImportWavePlanConfigRequest {
   @doc("The assessment ARM ID identifying the wave plan to refresh.")
-  assessmentArmId: string;
+  assessmentArmId: armResourceIdentifier;
 
   @doc("The migration path identifying the wave plan to refresh.")
   migrationPath: string;
 
   @doc("The storage-account SAS URI locating the staged wave-plan configuration document.")
   @secret
-  sasUri: string;
+  sasUri: url;
 }
 
 @doc("Response payload for the importWavePlanConfig action.")
@@ -37,7 +37,7 @@ model ImportWavePlanConfigResponse {
 
   @doc("The assessment ARM ID for the refreshed wave plan.")
   @visibility(Lifecycle.Read)
-  assessmentArmId: string;
+  assessmentArmId: armResourceIdentifier;
 
   @doc("The migration path for the refreshed wave plan.")
   @visibility(Lifecycle.Read)

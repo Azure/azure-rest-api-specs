@@ -4334,6 +4334,7 @@
       "properties": {
         "artifactId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The ARM id of the Artifact Store artifact the run's files are committed under.",
           "readOnly": true
         },
@@ -4344,6 +4345,7 @@
         },
         "wavePlanConfigArtifactId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The Azure resource ID of the artifact containing the wave-plan configuration used for this plan.",
           "readOnly": true
         }
@@ -4499,6 +4501,7 @@
       "properties": {
         "artifactId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The Azure Resource Manager resource ID of the committed workload configuration export artifact.",
           "readOnly": true
         }
@@ -4543,7 +4546,15 @@
         },
         "waveArmId": {
           "type": "string",
-          "description": "The ARM ID of the wave whose workload configuration is being uploaded. Required when uploadType is WorkloadConfiguration."
+          "format": "arm-id",
+          "description": "The ARM ID of the wave whose workload configuration is being uploaded. Required when uploadType is WorkloadConfiguration.",
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.Migrate/migrateProjects/waves"
+              }
+            ]
+          }
         },
         "sasVersionId": {
           "type": "string",
@@ -4679,6 +4690,7 @@
       "properties": {
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID identifying the wave plan to refresh."
         },
         "migrationPath": {
@@ -4714,6 +4726,7 @@
         },
         "assessmentArmId": {
           "type": "string",
+          "format": "arm-id",
           "description": "The assessment ARM ID for the refreshed wave plan.",
           "readOnly": true
         },

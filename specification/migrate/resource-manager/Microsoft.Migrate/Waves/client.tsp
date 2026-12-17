@@ -65,6 +65,10 @@ namespace Microsoft.Migrate {
 }
 
 // C# client naming customizations.
+@@clientName(OperationError, "MigrationError", "csharp");
+@@clientName(OperationError.timestamp, "OccurredOn", "csharp");
+@@clientName(WaveDependency.reasons, "Reason", "csharp");
+@@clientName(WaveInventory, "WaveInventoryContent", "csharp");
 @@clientName(ArtifactUploadUrlRequest, "ArtifactUploadUrlContent", "csharp");
 @@clientName(ArtifactUploadUrlResponse, "ArtifactUploadUrlResult", "csharp");
 @@clientName(ArtifactUploadUrlResponse.uploadUrl, "uploadUri", "csharp");
@@ -126,13 +130,23 @@ namespace Microsoft.Migrate {
 @@alternateType(Tasks.create::parameters.resource, TaskCreate, "javascript");
 
 @@clientName(
+  ArtifactProperties.wavePlanConfigArtifactId,
+  "WavePlanConfigurationArtifactId",
+  "csharp"
+);
+@@clientName(
+  MigrateProjects.importWavePlanConfig,
+  "ImportWavePlanConfiguration",
+  "csharp"
+);
+@@clientName(
   ImportWavePlanConfigRequest,
-  "ImportWavePlanConfigContent",
+  "ImportWavePlanConfigurationContent",
   "csharp"
 );
 @@clientName(
   ImportWavePlanConfigResponse,
-  "ImportWavePlanConfigResult",
+  "ImportWavePlanConfigurationResult",
   "csharp"
 );
 @@clientName(
@@ -147,6 +161,11 @@ namespace Microsoft.Migrate {
 );
 @@clientName(ValidateWavePlanRequest, "ValidateWavePlanContent", "csharp");
 @@clientName(ValidateWavePlanResponse, "ValidateWavePlanResult", "csharp");
+@@clientName(
+  ValidateWavePlanResponse.workloadsImportedCount,
+  "ValidatedWorkloadCount",
+  "csharp"
+);
 @@clientName(
   ExportWorkloadConfigurationResponse,
   "ExportWorkloadConfigurationResult",

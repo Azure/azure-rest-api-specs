@@ -70,8 +70,9 @@ model WavePlanOutdatedStatus {
 @added(ApiVersions.v2026_06_01_preview)
 model ArtifactProperties {
   @doc("The ARM id of the Artifact Store artifact the run's files are committed under.")
+  @typeChangedFrom(ApiVersions.v2026_09_01_preview, string)
   @visibility(Lifecycle.Read)
-  artifactId: string;
+  artifactId: armResourceIdentifier;
 
   @doc("The Artifact Store version id for the run's committed files.")
   @visibility(Lifecycle.Read)
@@ -80,7 +81,7 @@ model ArtifactProperties {
   @doc("The Azure resource ID of the artifact containing the wave-plan configuration used for this plan.")
   @added(ApiVersions.v2026_09_01_preview)
   @visibility(Lifecycle.Read)
-  wavePlanConfigArtifactId?: string;
+  wavePlanConfigArtifactId?: armResourceIdentifier;
 }
 
 @doc("Plan-level summary surfaced on the generateWavePlan and getWavePlans responses.")

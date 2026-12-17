@@ -38,7 +38,11 @@ model FetchSasUriRequest {
 
   @doc("The ARM ID of the wave whose workload configuration is being uploaded. Required when uploadType is WorkloadConfiguration.")
   @added(ApiVersions.v2026_09_01_preview)
-  waveArmId?: string;
+  waveArmId?: armResourceIdentifier<[
+    {
+      type: "Microsoft.Migrate/migrateProjects/waves";
+    }
+  ]>;
 
   @doc("An optional caller-supplied SAS version ID folded into the deterministic staging blob name so concurrent upload sessions stage to distinct blobs.")
   sasVersionId?: string;

@@ -12,7 +12,7 @@ model ValidationErrorFile {
   @doc("The read-only SAS URI of the error CSV describing the validation findings.")
   @secret
   @visibility(Lifecycle.Read)
-  sasUri: string;
+  sasUri: url;
 
   @doc("The UTC expiration timestamp of the error CSV SAS URI.")
   @visibility(Lifecycle.Read)

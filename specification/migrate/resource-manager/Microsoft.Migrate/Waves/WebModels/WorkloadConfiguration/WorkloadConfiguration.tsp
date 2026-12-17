@@ -15,7 +15,7 @@ namespace Microsoft.Migrate;
 model ExportWorkloadConfigurationResponse {
   @doc("The Azure Resource Manager resource ID of the committed workload configuration export artifact.")
   @visibility(Lifecycle.Read)
-  artifactId?: string;
+  artifactId?: armResourceIdentifier;
 }
 
 @doc("Response payload for the validateWorkloadConfiguration action.")
