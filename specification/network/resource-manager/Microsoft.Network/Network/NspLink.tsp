@@ -37,18 +37,21 @@ interface NspLinks {
   /**
    * Gets the specified NSP link resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterLinks")
   get is ArmResourceRead<NspLink, Error = CloudError>;
 
   /**
    * Creates or updates NSP link resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterLinks")
   createOrUpdate is ArmResourceCreateOrReplaceSync<NspLink, Error = CloudError>;
 
   /**
    * Deletes an NSP Link resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkSecurityPerimeterLinks")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -63,6 +66,7 @@ interface NspLinks {
   /**
    * Lists the NSP Link resources in the specified network security perimeter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterLinks")
   list is ArmResourceListByParent<
     NspLink,

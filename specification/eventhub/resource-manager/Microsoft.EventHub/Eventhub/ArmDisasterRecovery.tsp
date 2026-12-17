@@ -37,11 +37,13 @@ interface ArmDisasterRecoveries {
   /**
    * Retrieves Alias(Disaster Recovery configuration) for primary or secondary namespace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<ArmDisasterRecovery, Error = ErrorResponse>;
 
   /**
    * Creates or updates a new Alias(Disaster Recovery configuration)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ArmDisasterRecovery,
     Error = ErrorResponse
@@ -50,16 +52,19 @@ interface ArmDisasterRecoveries {
   /**
    * Deletes an Alias(Disaster Recovery configuration)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<ArmDisasterRecovery, Error = ErrorResponse>;
 
   /**
    * Gets all Alias(Disaster Recovery configurations)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<ArmDisasterRecovery, Error = ErrorResponse>;
 
   /**
    * This operation disables the Disaster Recovery and stops replicating changes from primary to secondary namespaces
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DisasterRecoveryConfigs_BreakPairing POST response is HTTP 200 without a body."
   breakPairing is ArmResourceActionSync<
     ArmDisasterRecovery,
@@ -71,6 +76,7 @@ interface ArmDisasterRecoveries {
   /**
    * Invokes GEO DR failover and reconfigure the alias to point to the secondary namespace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DisasterRecoveryConfigs_FailOver POST response is HTTP 200 without a body."
   @action("failover")
   failOver is ArmResourceActionSync<

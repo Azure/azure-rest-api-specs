@@ -15,6 +15,7 @@ namespace Microsoft.ProfessionalService;
  */
 model ExpandCustomerDataQueryParameter {
   /** When `true`, the response includes customer-data (PII) fields such as `purchaserEmail`. Defaults to `false`. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing professional service GET requests use $expandCustomerData to include customer-supplied response fields."
   @query("$expandCustomerData")
   expandCustomerData?: boolean = false;
 }

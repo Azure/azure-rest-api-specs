@@ -30,6 +30,7 @@ union UpdateType {
 
 @doc("Query parameters for updating Version")
 model VersionUpdateQueryParameters {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: The 2025-01-01-preview workflow template version PUT and PATCH contracts used updateType; these declarations are removed from current versions."
   @doc("The type of update")
   @query
   updateType: UpdateType;
