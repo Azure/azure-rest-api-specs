@@ -66,6 +66,7 @@ interface EventHubConsumerGroupInfos {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "This create operation returns only 200 in the published API; response codes are retained to preserve backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @summary("Add a consumer group to an Event Hub-compatible endpoint in an IoT hub")
   @tag("PUT")
   createEventHubConsumerGroup is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
