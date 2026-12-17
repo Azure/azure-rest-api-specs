@@ -4981,11 +4981,11 @@ model PendingUploadCredentialDto {
 model ComponentContainerResourceArmPaginatedResult
   is Azure.Core.Page<ComponentContainer>;
 
-#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 /**
  * Component container definition.
  * <see href="https://docs.microsoft.com/en-us/azure/machine-learning/reference-yaml-component-command" />
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "Existing API uses inheritance pattern"
 model ComponentContainerProperties extends AssetContainer {
   /**
@@ -5006,11 +5006,11 @@ model ComponentVersionResourceArmPaginatedResult
  */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "Existing API uses inheritance pattern"
 model ComponentVersionProperties extends AssetBase {
-  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   /**
    * Defines Component definition details.
    * <see href="https://docs.microsoft.com/en-us/azure/machine-learning/reference-yaml-component-command" />
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Existing API contract allows null values"
   @visibility(Lifecycle.Read, Lifecycle.Create)
   componentSpec?: unknown | null;
@@ -5178,19 +5178,19 @@ model EnvironmentVersionProperties extends AssetBase {
   @visibility(Lifecycle.Read, Lifecycle.Create)
   condaFile?: string;
 
-  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   /**
    * Environment type is either user managed or curated by the Azure ML service
    * <see href="https://docs.microsoft.com/en-us/azure/machine-learning/resource-curated-environments" />
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @visibility(Lifecycle.Read)
   environmentType?: EnvironmentType;
 
-  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   /**
    * Name of the image that will be used for the environment.
    * <seealso href="https://docs.microsoft.com/en-us/azure/machine-learning/how-to-deploy-custom-docker-image#use-a-custom-base-image" />
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @visibility(Lifecycle.Read, Lifecycle.Create)
   image?: string;
 
@@ -14092,12 +14092,12 @@ model ImageClassificationBase extends ImageVertical {
   searchSpace?: ImageModelDistributionSettingsClassification[] | null;
 }
 
-#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 /**
  * Settings used for training the model.
  * For more information on the available settings please visit the official documentation:
  * https://docs.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "Existing API uses inheritance pattern"
 model ImageModelSettingsClassification extends ImageModelSettings {
   /**
@@ -14126,12 +14126,12 @@ model ImageModelSettingsClassification extends ImageModelSettings {
   weightedLoss?: int32 | null;
 }
 
-#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 /**
  * Settings used for training the model.
  * For more information on the available settings please visit the official documentation:
  * https://docs.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 model ImageModelSettings {
   /**
    * Settings for advanced scenarios.
@@ -14227,13 +14227,13 @@ model ImageModelSettings {
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Existing API contract allows null values"
   gradientAccumulationStep?: int32 | null;
 
-  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   /**
    * Number of layers to freeze for the model. Must be a positive integer.
    * For instance, passing 2 as value for 'seresnext' means
    * freezing layer0 and layer1. For a full list of models supported and details on layer freeze, please
    * see: https://docs.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Existing API contract allows null values"
   layersToFreeze?: int32 | null;
 
@@ -14248,12 +14248,12 @@ model ImageModelSettings {
    */
   learningRateScheduler?: LearningRateScheduler = LearningRateScheduler.None;
 
-  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   /**
    * Name of the model to use for training.
    * For more information on the available models please visit the official documentation:
    * https://docs.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Existing API contract allows null values"
   modelName?: string | null;
 
@@ -14349,7 +14349,6 @@ model MLFlowModelJobInput extends JobInput {
   jobInputType: "mlflow_model";
 }
 
-#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 /**
  * Distribution expressions to sweep over values of model settings.
  * <example>
@@ -14364,6 +14363,7 @@ model MLFlowModelJobInput extends JobInput {
  * For more information on the available settings please visit the official documentation:
  * https://docs.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "Existing API uses inheritance pattern"
 model ImageModelDistributionSettingsClassification
   extends ImageModelDistributionSettings {
@@ -14393,7 +14393,6 @@ model ImageModelDistributionSettingsClassification
   weightedLoss?: string | null;
 }
 
-#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 /**
  * Distribution expressions to sweep over values of model settings.
  * <example>
@@ -14410,6 +14409,7 @@ model ImageModelDistributionSettingsClassification
  * For more information on the available settings please visit the official documentation:
  * https://docs.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 model ImageModelDistributionSettings {
   /**
    * Enable AMSGrad when optimizer is 'adam' or 'adamw'.
@@ -14481,13 +14481,13 @@ model ImageModelDistributionSettings {
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Existing API contract allows null values"
   gradientAccumulationStep?: string | null;
 
-  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   /**
    * Number of layers to freeze for the model. Must be a positive integer.
    * For instance, passing 2 as value for 'seresnext' means
    * freezing layer0 and layer1. For a full list of models supported and details on layer freeze, please
    * see: https://docs.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Existing API contract allows null values"
   layersToFreeze?: string | null;
 
@@ -14503,12 +14503,12 @@ model ImageModelDistributionSettings {
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Existing API contract allows null values"
   learningRateScheduler?: string | null;
 
-  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   /**
    * Name of the model to use for training.
    * For more information on the available models please visit the official documentation:
    * https://docs.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Existing API contract allows null values"
   modelName?: string | null;
 
@@ -14714,12 +14714,12 @@ model ImageObjectDetectionBase extends ImageVertical {
   searchSpace?: ImageModelDistributionSettingsObjectDetection[] | null;
 }
 
-#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 /**
  * Settings used for training the model.
  * For more information on the available settings please visit the official documentation:
  * https://docs.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "Existing API uses inheritance pattern"
 model ImageModelSettingsObjectDetection extends ImageModelSettings {
   /**
@@ -14814,7 +14814,6 @@ model ImageModelSettingsObjectDetection extends ImageModelSettings {
   validationMetricType?: ValidationMetricType = ValidationMetricType.None;
 }
 
-#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 /**
  * Distribution expressions to sweep over values of model settings.
  * <example>
@@ -14829,6 +14828,7 @@ model ImageModelSettingsObjectDetection extends ImageModelSettings {
  * For more information on the available settings please visit the official documentation:
  * https://docs.microsoft.com/en-us/azure/machine-learning/how-to-auto-train-image-models.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "Existing API uses inheritance pattern"
 model ImageModelDistributionSettingsObjectDetection
   extends ImageModelDistributionSettings {

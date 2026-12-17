@@ -705,11 +705,11 @@ model QnaRecord {
   @minLength(1)
   answer?: string;
 
-  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   /**
    * Source from which QnA was indexed e.g.
    * https://docs.microsoft.com/en-us/azure/cognitive-services/QnAMaker/FAQs .
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @maxLength(300)
   source?: string;
 

@@ -150,11 +150,11 @@ model OperationDefinition {
   @Azure.ClientGenerator.Core.Legacy.flattenProperty
   properties?: OperationPropertiesDefinition;
 
-  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   /**
    * This property indicates if the operation is an action or a data action
    * ref: https://docs.microsoft.com/en-us/azure/role-based-access-control/role-definitions#management-and-data-operations
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   isDataAction?: boolean;
 }
 

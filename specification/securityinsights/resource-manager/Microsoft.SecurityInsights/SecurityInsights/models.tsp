@@ -10961,19 +10961,19 @@ model ConnectorDefinitionsResourceProvider {
    */
   scope: ProviderPermissionsScope;
 
-  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   /**
    * Required permissions for the connector resource provider that define in ResourceProviders.
    * For more information about the permissions see <see href="https://docs.microsoft.com/en-us/azure/role-based-access-control/role-definitions#actions-format">here</see>.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   requiredPermissions: ResourceProviderRequiredPermissions;
 }
 
-#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 /**
  * Required permissions for the connector resource provider that define in ResourceProviders.
  * For more information about the permissions see <see href="https://docs.microsoft.com/en-us/azure/role-based-access-control/role-definitions#actions-format">here</see>.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 model ResourceProviderRequiredPermissions {
   /**
    * Gets or sets a value indicating whether the permission is read action (GET).
