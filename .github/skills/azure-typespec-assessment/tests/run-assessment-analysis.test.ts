@@ -1213,6 +1213,72 @@ void test("context-only scoped decorators retain compared declaration coverage",
   );
 });
 
+void test("preview version decorators retain compared Versions declaration coverage", () => {
+  const input = buildModelInputFromFixture({
+    manifest: {
+      comparison: {
+        mergeBaseCommit: "base",
+        headCommit: "head",
+        baseRef: "origin/main",
+        workingTree: {},
+      },
+      projects: [{ id: "p", path: "specification/widget" }],
+      blockers: [],
+    },
+    sourceIndex: {
+      sourceChanges: [
+        {
+          id: "source-1",
+          path: "versions.tsp",
+          hunks: [
+            {
+              id: "hunk-1",
+              lines: [
+                " enum Versions {",
+                '+  @doc("The 2026-01-01-preview API version.")',
+                "+  @Azure.Core.previewVersion",
+                "+  @useDependency(LiftrBase.Versions.v3_preview)",
+                '+  v2026_01_01_Preview: "2026-01-01-preview",',
+                " }",
+              ],
+            },
+          ],
+          declarations: [
+            {
+              id: "declaration-1",
+              hunkIds: ["hunk-1"],
+              kind: "enum",
+              qualifiedName: "Versions",
+            },
+          ],
+        },
+      ],
+    },
+    semantic: {
+      status: "ready",
+      facts: {},
+      reviewUnits: [
+        {
+          id: "semantic-1",
+          sourceChangeIds: ["source-1"],
+          hunkIds: ["hunk-1"],
+          declarationIds: ["declaration-1"],
+          declarationNames: ["Versions"],
+          operations: [],
+        },
+      ],
+      blockers: [],
+    },
+    rest: { status: "ready", facts: {}, candidates: [], blockers: [] },
+    downstream: { status: "ready", facts: {}, candidates: [], blockers: [] },
+  });
+
+  const coverage = deterministicCoverage(input.semanticReviewUnits[0]);
+  assert.equal(coverage.classifications[0].status, "no-impact");
+  assert.equal(coverage.classifications[0].reason, "declaration-mapped-and-contracts-compared");
+  assert.equal(input.inferenceRequests.length, 0);
+});
+
 void test("parentheses in context decorator strings retain compared declaration coverage", () => {
   const input = buildModelInputFromFixture({
     manifest: {
