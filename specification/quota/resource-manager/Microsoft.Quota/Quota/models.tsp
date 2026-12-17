@@ -944,7 +944,7 @@ model QuotaProperties {
   properties?: unknown;
 
   /**
-   * Optional reason for the quota request. Returned in the quota update response and the quota request details, but not when reading current quota limits. Don't include personal or confidential information.
+   * Optional reason for the quota request. Echoed in a synchronous (200) quota update response and returned in the quota request details. Not returned when reading current quota limits, so it's absent from the final result of a quota update that completes asynchronously. Don't include personal or confidential information.
    */
   @added(Versions.v2026_12_01_preview)
   comment?: string;
@@ -1048,6 +1048,7 @@ model SubRequest {
    * Reason submitted with the quota request. Don't include personal or confidential information.
    */
   @added(Versions.v2026_12_01_preview)
+  @visibility(Lifecycle.Read)
   comment?: string;
 }
 
