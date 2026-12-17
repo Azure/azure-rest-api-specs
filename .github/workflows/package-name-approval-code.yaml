@@ -9,8 +9,6 @@ on:
       - edited
     branches:
       - main
-    paths:
-      - "specification/**/tspconfig.yaml"
 
 permissions:
   contents: read
@@ -24,8 +22,28 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
+          sparse-checkout: .github
+
+      - name: Check for package name configuration changes
+        id: prepare
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { default: prepareAnalysis } =
+              await import('${{ github.workspace }}/.github/workflows/src/package-name-approval/prepare-analysis.ts');
+            await prepareAnalysis({ github, context, core });
+
+      - name: Checkout TypeSpec sources
+        if: steps.prepare.outputs.requires_analysis == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: ""
 
       - name: Checkout base branch for comparison
+        if: steps.prepare.outputs.requires_analysis == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -33,9 +51,11 @@ jobs:
           path: base-ref
 
       - name: Setup Node and install dependencies
+        if: steps.prepare.outputs.requires_analysis == 'true'
         uses: ./.github/actions/setup-node-install-deps
 
       - name: Install dependencies in base checkout
+        if: steps.prepare.outputs.requires_analysis == 'true'
         # The base checkout is a pnpm workspace, so it must be installed with pnpm:
         # npm cannot resolve the "catalog:"/"workspace:" protocols in package.json.
         # pnpm is already on PATH from the setup step above, and the root install has
@@ -45,6 +65,7 @@ jobs:
 
       - name: Detect package name changes
         id: detect
+        if: steps.prepare.outputs.requires_analysis == 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           BASE_REF_DIR: ${{ github.workspace }}/base-ref
@@ -55,11 +76,11 @@ jobs:
             await detectNamespaces({ github, context, core });
 
       - name: Upload package name results
-        if: always() && steps.detect.outputs.results
+        if: always() && (steps.prepare.outputs.results || steps.detect.outputs.results)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           # Single-file artifact so Summarize Checks can read it without unzipping.
           name: package-name-results.json
-          path: ${{ steps.detect.outputs.results_path }}
+          path: ${{ steps.prepare.outputs.results_path || steps.detect.outputs.results_path }}
           archive: false
           if-no-files-found: ignore

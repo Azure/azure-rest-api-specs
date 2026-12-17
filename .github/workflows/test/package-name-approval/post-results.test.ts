@@ -72,7 +72,7 @@ describe("post-results", () => {
     };
     const setArtifact = (projects: ProjectNamespaceResult[]) =>
       setArtifactText(JSON.stringify({ projects, prNumber: 42 }));
-    const reconcile = () =>
+    const reconcile = (workflowRuns: WorkflowRuns = [run]) =>
       reconcilePackageNameAnalysis({
         github,
         core,
@@ -81,7 +81,7 @@ describe("post-results", () => {
         issueNumber: 42,
         baseRef: "main",
         currentLabels: labels,
-        workflowRuns: [run],
+        workflowRuns,
         commentsCache: createIssueCommentsCache(github, "owner", "repo", 42),
         listRunArtifacts,
       });
@@ -114,6 +114,7 @@ describe("post-results", () => {
         run_attempt: 1,
         run_started_at: "2025-01-01T00:00:00Z",
         updated_at: "2025-01-01T00:05:00Z",
+        pull_requests: [{ number: 42 }],
       } as WorkflowRuns[number];
       vi.mocked(loadApproversConfig).mockResolvedValue({
         "data-plane": { dotnet: ["reviewer"], python: ["reviewer"] },
@@ -277,6 +278,125 @@ describe("post-results", () => {
     });
 
     it.each([
+      { status: "completed", conclusion: "success" },
+      { status: "in_progress", conclusion: null },
+      { status: "completed", conclusion: "failure" },
+    ])(
+      "skips a newer foreign-PR run before inspecting its state or artifacts (%j)",
+      async (state) => {
+        const foreign = {
+          ...run,
+          ...state,
+          id: 124,
+          updated_at: "2025-01-01T00:06:00Z",
+          pull_requests: [{ number: 99 }],
+        } as WorkflowRuns[number];
+
+        await expect(reconcile([run, foreign])).resolves.toEqual({
+          analysis: "complete",
+          changed: true,
+        });
+
+        expect(listRunArtifacts).toHaveBeenCalledExactlyOnceWith(run.id);
+        expect(publishedBody()).toContain("<!-- package-name-analysis-run:123:1 -->");
+      },
+    );
+
+    it("does not fetch comments or artifacts when every run belongs to another PR", async () => {
+      run = { ...run, pull_requests: [{ number: 99 }] } as WorkflowRuns[number];
+
+      await expect(reconcile()).resolves.toEqual({ analysis: "unavailable", changed: false });
+
+      expect(listRunArtifacts).not.toHaveBeenCalled();
+      expect(github.rest.issues.listComments).not.toHaveBeenCalled();
+      expectNoReviewMutations();
+    });
+
+    it.each([
+      [{ status: "in_progress", conclusion: null }, "unavailable"],
+      [{ status: "completed", conclusion: "failure" }, "failed"],
+    ])("does not bypass this PR's newer incomplete or failed run (%j)", async (state, analysis) => {
+      const latest = {
+        ...run,
+        ...state,
+        id: 124,
+        updated_at: "2025-01-01T00:06:00Z",
+      } as WorkflowRuns[number];
+
+      await expect(reconcile([run, latest])).resolves.toEqual({ analysis, changed: false });
+
+      expect(listRunArtifacts).not.toHaveBeenCalled();
+      expectNoReviewMutations();
+    });
+
+    it("does not bypass an unfinished run whose PR association is missing", async () => {
+      const latest = {
+        ...run,
+        id: 124,
+        updated_at: "2025-01-01T00:06:00Z",
+        pull_requests: [],
+        status: "in_progress",
+        conclusion: null,
+      };
+
+      await expect(reconcile([run, latest])).resolves.toEqual({
+        analysis: "unavailable",
+        changed: false,
+      });
+
+      expect(listRunArtifacts).not.toHaveBeenCalled();
+      expectNoReviewMutations();
+    });
+
+    it.each([10, 11])(
+      "bounds artifact-based lookup for %i runs without PR associations",
+      async (count) => {
+        // Real fork analyzer runs can have pull_requests: [] (for example, run 50129717909).
+        const runs = Array.from({ length: count }, (_, index) => ({
+          ...run,
+          id: 200 + index,
+          pull_requests: [],
+          updated_at: new Date(Date.UTC(2025, 0, 1, 0, count - index)).toISOString(),
+        }));
+        listRunArtifacts.mockImplementation((id: number) =>
+          Promise.resolve([
+            {
+              id,
+              name: "package-name-results.json",
+              expired: false,
+              size_in_bytes: 100,
+              created_at: "2025-01-01T00:04:00Z",
+            },
+          ]),
+        );
+        github.rest.actions.downloadArtifact.mockImplementation(
+          ({ artifact_id }: { artifact_id: number }) =>
+            Promise.resolve({
+              data: new TextEncoder().encode(
+                JSON.stringify({
+                  projects: [first],
+                  prNumber: artifact_id === runs.at(-1)?.id ? 42 : 99,
+                }),
+              ),
+            }),
+        );
+
+        if (count === 10) {
+          await expect(reconcile(runs)).resolves.toEqual({ analysis: "complete", changed: true });
+          expect(publishedBody()).toContain("<!-- package-name-analysis-run:209:1 -->");
+        } else {
+          await expect(reconcile(runs)).rejects.toThrow(
+            "Package-name analysis lookup exceeded 10 artifacts",
+          );
+          expectNoReviewMutations();
+        }
+        expect(listRunArtifacts).toHaveBeenCalledTimes(10);
+        expect(github.rest.actions.downloadArtifact).toHaveBeenCalledTimes(10);
+        expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
+      },
+    );
+
+    it.each([
       {},
       { typespecPath: firstPath, typespecPaths: [firstPath] },
       { typespecPath: null, typespecPaths: [firstPath, secondPath] },
@@ -326,13 +446,18 @@ describe("post-results", () => {
     });
 
     it.each([[], [first]])(
-      "ignores another PR's results, including no changes (%j)",
+      "does not fall back when the run's PR association contradicts its results (%j)",
       async (...projects) => {
         labels = ["package-name-review-required", "package-name-dotnet-pending"];
         setArtifactText(JSON.stringify({ projects, prNumber: 99 }));
+        const older = { ...run, id: 122, updated_at: "2025-01-01T00:04:00Z" };
 
-        await expect(reconcile()).resolves.toEqual({ analysis: "unavailable", changed: false });
+        await expect(reconcile([run, older])).resolves.toEqual({
+          analysis: "unavailable",
+          changed: false,
+        });
 
+        expect(listRunArtifacts).toHaveBeenCalledExactlyOnceWith(run.id);
         expectNoReviewMutations();
         expect(github.rest.issues.deleteComment).not.toHaveBeenCalled();
       },

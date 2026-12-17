@@ -1,11 +1,11 @@
 import { existsSync } from "node:fs";
-import { writeFile } from "node:fs/promises";
 import { dirname, join, posix } from "node:path";
 import { getChangedFilesStatuses, tspconfig } from "../../../shared/src/changed-files.ts";
 import { generateTypeSpecMetadata } from "../../../shared/src/typespec-metadata.ts";
 import type { Core, GitHubScriptArgs, WebhookEvent } from "@azure-tools/github-core/github";
 import { loadFormatRules, validateAllNamespaces } from "./validate-format.ts";
 import { PackageNameResultsSchema, type ProjectNamespaceResult } from "./project-reviews.ts";
+import { writePackageNameResults } from "./prepare-analysis.ts";
 
 // ---------------------------------------------------------------------------
 // Metadata emitter language key mapping
@@ -260,12 +260,5 @@ export default async function detectNamespaces({ context, core }: GitHubScriptAr
     prNumber: payload.pull_request.number,
   });
 
-  const runnerTemp = process.env.RUNNER_TEMP;
-  if (!runnerTemp) {
-    throw new Error("RUNNER_TEMP environment variable is required");
-  }
-  const resultsPath = join(runnerTemp, "package-name-results.json");
-  await writeFile(resultsPath, JSON.stringify(results, null, 2));
-  core.setOutput("results", "true");
-  core.setOutput("results_path", resultsPath);
+  await writePackageNameResults(core, results);
 }

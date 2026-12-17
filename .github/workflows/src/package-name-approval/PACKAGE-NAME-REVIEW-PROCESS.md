@@ -21,7 +21,9 @@ This process is automated via GitHub Actions on this repository.
 
 ### Detection
 
-When a PR modifies any `tspconfig.yaml` file, the analyze-code workflow:
+For PR updates targeting `main`, the analyze-code workflow first checks for `tspconfig.yaml` changes in a sparse checkout. If none remain, including after a full revert, it uploads an explicit empty result for that PR without installing dependencies.
+
+When configuration changes remain, it:
 
 1. Identifies which languages have package name configuration
 2. Runs `tsp compile --emit @azure-tools/typespec-metadata` to extract package names and namespaces
@@ -42,6 +44,8 @@ Languages with configuration in `tspconfig.yaml` show their proposed package nam
 ### Status + Approval
 
 When the analyze-code workflow completes, Summarize Checks reads its results, posts the package name review comment (showing both package name and namespace per language), applies `package-name-<lang>-pending` labels for all Tier 1 languages, and validates architect approval labels. An analysis marker on the review comment prevents later runs from resetting the same approvals again.
+
+Summarize Checks selects analysis for the current PR and head commit, skipping runs associated only with other PRs. When GitHub omits a run's PR association, as it can for forks, the artifact's PR number identifies ownership. Artifact lookups are bounded; rerun analysis for the current PR if that limit is reached. An unfinished, failed or unreadable candidate whose ownership is unknown keeps review blocked rather than reviving older approvals.
 
 - **Data plane:** Each language architect approves their language by applying `package-name-<lang>-approved`
 - **Management plane:** ArthurMa1978 or m-nash can apply `package-name-approved-all` to approve all languages at once

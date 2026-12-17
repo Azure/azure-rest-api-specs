@@ -30,6 +30,7 @@ export const PACKAGE_NAME_RESULTS_ARTIFACT_NAME = "package-name-results.json";
 // Zipped artifact uploaded by analyzer runs that predate single-file results.
 const LEGACY_RESULTS_ARTIFACT_NAME = "package-name-results";
 const MAX_RESULTS_BYTES = 4 * 1024 * 1024;
+const MAX_RESULTS_LOOKUPS = 10;
 
 /** Whether this head has usable analysis: complete, failed, or not (yet) available. */
 export type PackageNameAnalysis = "complete" | "failed" | "unavailable";
@@ -416,7 +417,7 @@ async function postProjectResults({
 }
 
 /**
- * Applies the latest package-name analysis for `headSha` to the review comment and labels.
+ * Applies this PR's latest package-name analysis for `headSha` to the review comment and labels.
  * Each analyzer run attempt is applied once; later Summarize Checks runs on the same head reuse
  * the recorded result. The caller publishes the commit status from the returned state.
  */
@@ -443,95 +444,110 @@ export async function reconcilePackageNameAnalysis({
   commentsCache: IssueCommentsCache;
   listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>;
 }): Promise<{ analysis: PackageNameAnalysis; changed: boolean }> {
-  const run = findLatestWorkflowRun(workflowRuns, PACKAGE_NAME_ANALYSIS_WORKFLOW_NAME);
-  if (!run || run.status !== CheckStatus.COMPLETED) {
-    return { analysis: "unavailable", changed: false };
-  }
-  if (run.conclusion !== CheckConclusion.SUCCESS) {
-    core.warning(`Package-name analysis run ${run.id} concluded with "${run.conclusion}"`);
-    return { analysis: "failed", changed: false };
-  }
+  let candidates = workflowRuns.filter(
+    (run) =>
+      !run.pull_requests?.length || run.pull_requests.some((pr) => pr.number === issueNumber),
+  );
+  let lookups = 0;
+  while (true) {
+    const run = findLatestWorkflowRun(candidates, PACKAGE_NAME_ANALYSIS_WORKFLOW_NAME);
+    if (!run || run.status !== CheckStatus.COMPLETED) {
+      return { analysis: "unavailable", changed: false };
+    }
+    if (run.conclusion !== CheckConclusion.SUCCESS) {
+      core.warning(`Package-name analysis run ${run.id} concluded with "${run.conclusion}"`);
+      return { analysis: "failed", changed: false };
+    }
 
-  const runMarker = analysisRunMarker(run);
-  const review = getReviewComment(await commentsCache.get());
-  if (review.body?.split("\n").includes(runMarker)) {
-    return { analysis: "complete", changed: false };
-  }
+    const runMarker = analysisRunMarker(run);
+    const review = getReviewComment(await commentsCache.get());
+    if (review.body?.split("\n").includes(runMarker)) {
+      return { analysis: "complete", changed: false };
+    }
 
-  const download = await downloadPackageNameResults(github, owner, repo, run, listRunArtifacts);
-  let results: z.infer<typeof PackageNameResultsSchema>;
-  try {
-    if (download.kind === "outdated") throw new Error(download.reason);
-    results = PackageNameResultsSchema.parse(JSON.parse(download.text));
-  } catch (error) {
-    // Old flat artifacts may have lost projects through name overwrites; do not infer them.
-    // Persist the block in the review comment until current-head analysis replaces it.
-    core.warning(
-      `Invalid or outdated package-name results in run ${run.id}: ${error instanceof Error ? error.message : String(error)}`,
-    );
-    await commentOrUpdate(
+    if (++lookups > MAX_RESULTS_LOOKUPS) {
+      throw new Error(
+        `Package-name analysis lookup exceeded ${MAX_RESULTS_LOOKUPS} artifacts; rerun analysis for PR #${issueNumber}`,
+      );
+    }
+    const download = await downloadPackageNameResults(github, owner, repo, run, listRunArtifacts);
+    let results: z.infer<typeof PackageNameResultsSchema>;
+    try {
+      if (download.kind === "outdated") throw new Error(download.reason);
+      results = PackageNameResultsSchema.parse(JSON.parse(download.text));
+    } catch (error) {
+      // Old flat artifacts may have lost projects through name overwrites; do not infer them.
+      // Persist the block in the review comment until current-head analysis replaces it.
+      core.warning(
+        `Invalid or outdated package-name results in run ${run.id}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      await commentOrUpdate(
+        github,
+        core,
+        owner,
+        repo,
+        issueNumber,
+        renderMarkdownDoc([
+          "## Package Name Review Required",
+          "Package-name analysis is invalid or outdated. Update the PR branch from main to run fresh analysis before approving package names.",
+          ANALYSIS_REQUIRED_MARKER,
+          runMarker,
+        ]),
+        "package-name-review-bot",
+        REVIEW_COMMENT_AUTHOR,
+        { commentsCache },
+      );
+      if (!currentLabels.includes("package-name-review-required")) {
+        await github.rest.issues.addLabels({
+          owner,
+          repo,
+          issue_number: issueNumber,
+          labels: ["package-name-review-required"],
+        });
+      }
+      return { analysis: "complete", changed: true };
+    }
+    if (results.prNumber !== issueNumber) {
+      core.warning(`Package-name analysis run ${run.id} belongs to PR #${results.prNumber}`);
+      // A sole GitHub association contradicting the artifact must not revive an older success.
+      if (run.pull_requests?.length === 1) return { analysis: "unavailable", changed: false };
+      // Fork runs can lack PR associations. Their artifact identifies which PR to skip.
+      candidates = candidates.filter((candidate) => candidate.id !== run.id);
+      continue;
+    }
+
+    if (results.projects.length === 0) {
+      const staleLabels = currentLabels.filter((name) => name.startsWith("package-name-"));
+      if (staleLabels.length === 0 && review.id === undefined) {
+        return { analysis: "complete", changed: false };
+      }
+      core.info("Cleaning up stale package-name review (verified no package-name changes)");
+      for (const label of staleLabels) {
+        await removeLabelIfPresent(github, owner, repo, issueNumber, label);
+      }
+      // The add-only "Mgmt" label is only reconciled from results (#46785).
+      await removeLabelIfPresent(github, owner, repo, issueNumber, "Mgmt");
+      if (review.id !== undefined) {
+        await github.rest.issues.deleteComment({ owner, repo, comment_id: review.id });
+        commentsCache.recordDeleted(review.id);
+      }
+      return { analysis: "complete", changed: true };
+    }
+
+    await postProjectResults({
       github,
       core,
       owner,
       repo,
       issueNumber,
-      renderMarkdownDoc([
-        "## Package Name Review Required",
-        "Package-name analysis is invalid or outdated. Update the PR branch from main to run fresh analysis before approving package names.",
-        ANALYSIS_REQUIRED_MARKER,
-        runMarker,
-      ]),
-      "package-name-review-bot",
-      REVIEW_COMMENT_AUTHOR,
-      { commentsCache },
-    );
-    if (!currentLabels.includes("package-name-review-required")) {
-      await github.rest.issues.addLabels({
-        owner,
-        repo,
-        issue_number: issueNumber,
-        labels: ["package-name-review-required"],
-      });
-    }
+      projects: results.projects,
+      existingLabels: currentLabels,
+      approversConfig: await loadApproversConfig(),
+      baseRef,
+      commentsCache,
+      existingBody: review.body,
+      runMarker,
+    });
     return { analysis: "complete", changed: true };
   }
-  if (results.prNumber !== issueNumber) {
-    // Another PR with the same head SHA can own the latest analyzer run; it says nothing here.
-    core.warning(`Package-name analysis run ${run.id} belongs to PR #${results.prNumber}`);
-    return { analysis: "unavailable", changed: false };
-  }
-
-  if (results.projects.length === 0) {
-    const staleLabels = currentLabels.filter((name) => name.startsWith("package-name-"));
-    if (staleLabels.length === 0 && review.id === undefined) {
-      return { analysis: "complete", changed: false };
-    }
-    core.info("Cleaning up stale package-name review (verified no package-name changes)");
-    for (const label of staleLabels) {
-      await removeLabelIfPresent(github, owner, repo, issueNumber, label);
-    }
-    // The add-only "Mgmt" label is only reconciled from results (#46785).
-    await removeLabelIfPresent(github, owner, repo, issueNumber, "Mgmt");
-    if (review.id !== undefined) {
-      await github.rest.issues.deleteComment({ owner, repo, comment_id: review.id });
-      commentsCache.recordDeleted(review.id);
-    }
-    return { analysis: "complete", changed: true };
-  }
-
-  await postProjectResults({
-    github,
-    core,
-    owner,
-    repo,
-    issueNumber,
-    projects: results.projects,
-    existingLabels: currentLabels,
-    approversConfig: await loadApproversConfig(),
-    baseRef,
-    commentsCache,
-    existingBody: review.body,
-    runMarker,
-  });
-  return { analysis: "complete", changed: true };
 }
