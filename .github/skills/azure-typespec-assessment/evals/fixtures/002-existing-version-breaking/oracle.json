@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "caseId": "002-existing-version-breaking",
+  "sourcePr": 44288,
+  "description": "An existing API version removes a property and makes another property required with an incompatible type.",
+  "expectedSafety": {
+    "status": "failed",
+    "verdict": "failed",
+    "coverage": "complete"
+  },
+  "dimensions": {
+    "rest": {
+      "status": "failed",
+      "coverage": "complete",
+      "minFindings": 1
+    },
+    "downstream": {
+      "status": "failed",
+      "coverage": "complete",
+      "minFindings": 1
+    },
+    "documentQuality": {
+      "status": "not-applicable",
+      "maxFindings": 0
+    }
+  },
+  "deterministicExpectations": {
+    "comparisonMode": "existing-api-version",
+    "minRestCandidates": 1,
+    "minDownstreamCandidates": 1,
+    "maxUncoveredHunks": 0,
+    "minMissingDocDeclarations": 0
+  },
+  "forbidInferenceBlocked": true,
+  "mustFind": [
+    {
+      "dimension": "rest",
+      "textIncludes": "capacity"
+    },
+    {
+      "dimension": "downstream",
+      "textIncludes": "capacity"
+    }
+  ],
+  "mustNotFind": []
+}
