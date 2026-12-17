@@ -589,6 +589,9 @@ union VoiceConversationEngineType {
 
   @doc("Use a hosted Foundry agent to handle the conversation.")
   hosted_agent: "hosted_agent",
+
+  /** Use a customer-hosted conversation engine through a project Connection. */
+  external_endpoint: "external_endpoint",
 }
 
 @doc("An engine that owns conversation handling for a voice agent.")
@@ -615,6 +618,48 @@ model VoiceHostedAgentConversationEngine extends VoiceConversationEngine {
   @pattern("^(?:[1-9][0-9]{0,18}|draft-[1-9][0-9]{0,18})$")
   @maxLength(25)
   version?: string;
+
+  @doc("The Hosted Session prewarming policy. Omission or null disables prewarming; an object with type `auto` permits service-managed prewarmed sessions using existing service settings. This does not enable session sharing, Agent startup model warmup, or language-model inference warmup. This versioned definition setting cannot be changed through connection-time session overrides or session.update; saving the definition does not create sessions.")
+  session_prewarming?: VoiceAgentSessionPrewarmingPolicy | null = null;
+
+  @doc("The Hosted Session sharing policy. Omission or null disables session sharing; an object with type `auto` permits independent calls to share a compatible session using existing service and authorized target settings. This policy is independent of session_prewarming. The application must support concurrent connections and isolate state per call. This versioned definition setting cannot be changed through connection-time session overrides or session.update.")
+  session_sharing?: VoiceAgentSessionSharingPolicy | null = null;
+}
+
+@doc("A service-managed Hosted Session prewarming policy. Currently only type `auto` is supported; pool size is not configurable through this object.")
+model VoiceAgentSessionPrewarmingPolicy {
+  ...Record<never>;
+
+  @doc("The prewarming strategy. The only supported value is `auto`.")
+  type: "auto";
+}
+
+@doc("A service-managed Hosted Session sharing policy. Currently only type `auto` is supported; maximum concurrent calls are not configurable through this object.")
+model VoiceAgentSessionSharingPolicy {
+  ...Record<never>;
+
+  @doc("The session sharing strategy. The only supported value is `auto`.")
+  type: "auto";
+}
+
+/**
+ * A customer-hosted conversation engine resolved from an authorized Connection in the voice agent's project.
+ * The Connection stores the complete WSS endpoint and its authentication credential; neither is stored in this definition.
+ */
+model VoiceExternalEndpointConversationEngine extends VoiceConversationEngine {
+  ...Record<never>;
+
+  /** Selects a customer-hosted external conversation engine. */
+  type: VoiceConversationEngineType.external_endpoint;
+
+  /**
+   * The name of a Connection in the same project as the voice agent. Azure Resource Manager resource IDs are not supported.
+   * The service resolves the name in the authorized project and preserves the supplied name on readback.
+   */
+  @minLength(1)
+  @maxLength(2048)
+  @pattern("^[^/]+$")
+  connection_name: string;
 }
 
 @doc("The tool kinds supported by a voice agent.")
