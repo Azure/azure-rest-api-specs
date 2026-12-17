@@ -240,6 +240,7 @@ interface Agents {
   /**
    * Returns a paged collection of agent resources.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgents response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.listAgents; renaming it would change the client API."
   @summary("List agents")
   @route("/agents")
@@ -362,6 +363,7 @@ interface Agents {
   /**
    * Returns a paged collection of versions for the specified agent.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentVersions response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.listAgentVersions; renaming it would change the client API."
   @summary("List agent versions")
   @get
@@ -621,6 +623,7 @@ interface Agents {
   /**
    * Returns a paged collection of sessions associated with the specified agent endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listSessions response contract for backward compatibility."
   @summary("List sessions for an agent")
   @get
   @route("/agents/{agent_name}/endpoint/sessions")

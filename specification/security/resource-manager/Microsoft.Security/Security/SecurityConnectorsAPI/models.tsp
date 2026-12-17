@@ -29,41 +29,49 @@ union CloudName {
   /**
    * Azure
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Azure: "Azure",
 
   /**
    * AWS
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AWS: "AWS",
 
   /**
    * GCP
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GCP: "GCP",
 
   /**
    * Github
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Github: "Github",
 
   /**
    * AzureDevOps
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AzureDevOps: "AzureDevOps",
 
   /**
    * GitLab
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GitLab: "GitLab",
 
   /**
    * DockerHub
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DockerHub: "DockerHub",
 
   /**
    * JFrog
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   JFrog: "JFrog",
 }
 
@@ -76,96 +84,115 @@ union OfferingType {
   /**
    * CspmMonitorAws
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CspmMonitorAws: "CspmMonitorAws",
 
   /**
    * DefenderForContainersAws
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderForContainersAws: "DefenderForContainersAws",
 
   /**
    * DefenderForServersAws
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderForServersAws: "DefenderForServersAws",
 
   /**
    * DefenderForDatabasesAws
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderForDatabasesAws: "DefenderForDatabasesAws",
 
   /**
    * CspmMonitorGcp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CspmMonitorGcp: "CspmMonitorGcp",
 
   /**
    * CspmMonitorGithub
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CspmMonitorGithub: "CspmMonitorGithub",
 
   /**
    * CspmMonitorAzureDevOps
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CspmMonitorAzureDevOps: "CspmMonitorAzureDevOps",
 
   /**
    * DefenderForServersGcp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderForServersGcp: "DefenderForServersGcp",
 
   /**
    * DefenderForContainersGcp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderForContainersGcp: "DefenderForContainersGcp",
 
   /**
    * DefenderForDatabasesGcp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderForDatabasesGcp: "DefenderForDatabasesGcp",
 
   /**
    * DefenderCspmAws
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderCspmAws: "DefenderCspmAws",
 
   /**
    * DefenderCspmGcp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderCspmGcp: "DefenderCspmGcp",
 
   /**
    * CspmMonitorGitLab
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CspmMonitorGitLab: "CspmMonitorGitLab",
 
   /**
    * CspmMonitorDockerHub
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CspmMonitorDockerHub: "CspmMonitorDockerHub",
 
   /**
    * DefenderForContainersDockerHub
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderForContainersDockerHub: "DefenderForContainersDockerHub",
 
   /**
    * DefenderCspmDockerHub
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderCspmDockerHub: "DefenderCspmDockerHub",
 
   /**
    * CspmMonitorJFrog
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CspmMonitorJFrog: "CspmMonitorJFrog",
 
   /**
    * DefenderForContainersJFrog
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderForContainersJFrog: "DefenderForContainersJFrog",
 
   /**
    * DefenderCspmJFrog
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DefenderCspmJFrog: "DefenderCspmJFrog",
 }
 
@@ -178,36 +205,43 @@ union EnvironmentType {
   /**
    * AwsAccount
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AwsAccount: "AwsAccount",
 
   /**
    * GcpProject
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GcpProject: "GcpProject",
 
   /**
    * GithubScope
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GithubScope: "GithubScope",
 
   /**
    * AzureDevOpsScope
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AzureDevOpsScope: "AzureDevOpsScope",
 
   /**
    * GitlabScope
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   GitlabScope: "GitlabScope",
 
   /**
    * DockerHubOrganization
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DockerHubOrganization: "DockerHubOrganization",
 
   /**
    * JFrogArtifactory
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   JFrogArtifactory: "JFrogArtifactory",
 }
 
@@ -220,11 +254,13 @@ union OrganizationMembershipType {
   /**
    * Member
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Member: "Member",
 
   /**
    * Organization
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Organization: "Organization",
 }
 
@@ -237,6 +273,7 @@ union AuthenticationType {
   /**
    * AccessToken
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AccessToken: "AccessToken",
 }
 
@@ -249,6 +286,7 @@ union ScanningMode {
   /**
    * Default
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Default: "Default",
 }
 
@@ -261,11 +299,13 @@ union Type {
   /**
    * Qualys
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Qualys: "Qualys",
 
   /**
    * TVM
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   TVM: "TVM",
 }
 
@@ -278,11 +318,13 @@ union SubPlan {
   /**
    * P1
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   P1: "P1",
 
   /**
    * P2
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   P2: "P2",
 }
 
