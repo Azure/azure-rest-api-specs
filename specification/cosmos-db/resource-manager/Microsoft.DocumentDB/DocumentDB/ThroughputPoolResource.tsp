@@ -15,6 +15,7 @@ namespace Microsoft.DocumentDB;
 /**
  * An Azure Cosmos DB Throughputpool.
  */
+@added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 model ThroughputPoolResource
@@ -27,6 +28,7 @@ model ThroughputPoolResource
   >;
 }
 
+@added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
 @armResourceOperations(#{ omitTags: true })
@@ -34,16 +36,19 @@ interface ThroughputPoolResources {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB Throughput Pool
    */
+  @tag("ThroughputPoolResources")
   get is ArmResourceRead<ThroughputPoolResource>;
 
   /**
    * Creates or updates an Azure Cosmos DB ThroughputPool account. The "Update" method is preferred when performing updates on an account.
    */
+  @tag("ThroughputPoolResources")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<ThroughputPoolResource>;
 
   /**
    * Updates the properties of an existing Azure Cosmos DB Throughput Pool.
    */
+  @tag("ThroughputPoolResources")
   @patch(#{ implicitOptionality: false })
   @Azure.Core.useFinalStateVia("azure-async-operation")
   update is Azure.ResourceManager.Legacy.CustomPatchAsync<
@@ -57,6 +62,7 @@ interface ThroughputPoolResources {
   /**
    * Deletes an existing Azure Cosmos DB Throughput Pool.
    */
+  @tag("ThroughputPoolResources")
   delete is ArmResourceDeleteWithoutOkAsync<
     ThroughputPoolResource,
     Response =
@@ -76,6 +82,7 @@ interface ThroughputPoolResources {
   /**
    * Lists all the Azure Cosmos DB Throughput Pools available under the subscription.
    */
+  @tag("ThroughputPoolResources")
   list is ArmListBySubscription<
     ThroughputPoolResource,
     Response = ArmResponse<ThroughputPoolsListResult>

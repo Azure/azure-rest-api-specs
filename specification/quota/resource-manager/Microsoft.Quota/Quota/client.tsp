@@ -70,6 +70,11 @@ using Microsoft.Quota;
 @@clientName(GroupQuotasEntityBase, "GroupQuotaEntityBase", "csharp");
 @@clientName(GroupQuotaLimitLists.list, "get", "csharp");
 @@clientName(SubscriptionQuotaAllocationsLists.list, "get", "csharp");
+@@clientName(
+  IncomingQuotaTransfers.listBySubscription,
+  "getIncomingQuotaTransfers",
+  "csharp"
+);
 
 // Avoids .NET analyzer AZC0030, which rejects model names ending in "Request".
 @@clientName(
@@ -88,6 +93,22 @@ using Microsoft.Quota;
   "csharp"
 );
 
+@@clientName(
+  QuotaTransferProperties.autoApprove,
+  "IsAutoApproveEnabled",
+  "csharp"
+);
+@@clientName(ApprovalRecord, "QuotaTransferApprovalRecord", "csharp");
+@@clientName(CancellationRecord, "QuotaTransferCancellationRecord", "csharp");
+@@clientName(RejectionRecord, "QuotaTransferRejectionRecord", "csharp");
+@@alternateType(QuotaTransfer.etag, Azure.Core.eTag, "csharp");
+@@alternateType(IncomingQuotaTransfer.etag, Azure.Core.eTag, "csharp");
+@@alternateType(
+  IncomingQuotaTransferProperties.sourceEtag,
+  Azure.Core.eTag,
+  "csharp"
+);
+
 @@usage(QuotaAllocationRequestStatus, Usage.input, "csharp");
 @@usage(QuotaAllocationRequestBase, Usage.input, "csharp");
 @@usage(GroupQuotaSubscriptionRequestStatusProperties, Usage.input, "csharp");
@@ -103,6 +124,7 @@ using Microsoft.Quota;
 // Java-specific fixes for breaking changes
 @@clientName(ResponseETagHeader.eTag, "etag", "java");
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
@@ -132,6 +154,7 @@ op currentQuotaLimitBasesCreateOrUpdate(
   "java,python,go,javascript"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
@@ -158,6 +181,7 @@ op currentQuotaLimitBasesGet(
   "java,python,go,javascript"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
@@ -187,6 +211,7 @@ op currentQuotaLimitBasesUpdate(
   "java,python,go,javascript"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
@@ -213,6 +238,7 @@ op quotaRequestStatusGet(
   "java,python,go,javascript"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"

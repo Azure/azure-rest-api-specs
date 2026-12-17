@@ -2,6 +2,7 @@ import "../common/models.tsp";
 import "../agents/models.tsp";
 import "./models.tsp";
 import "./protocol.tsp";
+import "./campaign-routes.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
@@ -21,7 +22,6 @@ const VoiceAgentConversationRequiredPreviews = #{
   credentials. For Foundry-managed storage, `blob_uri` is absent and the bytes are streamed through the item's
   `/audio/generated/content` route.
   """)
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceGeneratedAudioItem {
   ...OmitProperties<VoiceAudioItem, "blob_uri">;
 
@@ -39,9 +39,10 @@ model VoiceGeneratedAudioItem {
 interface VoiceAgentWebSocket {
   /**
    * Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`
-   * headers. The optional `realtime` subprotocol is the only accepted subprotocol value. Supply the
-   * `VoiceAgents=V1Preview` opt-in through either the `Foundry-Features` header or the `foundry_features`
-   * query parameter.
+   * headers. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`
+   * opt-in is required only when the agent's definition uses a preview feature, such as Handoff (inline subagents),
+   * SIP transfer destinations, or post-call delivery. Supply it through either the `Foundry-Features` header or the
+   * `foundry_features` query parameter.
    *
    * Handshake failures are evaluated in the following order, independent of the requested `transport`:
    *
@@ -61,6 +62,7 @@ interface VoiceAgentWebSocket {
   @get
   @sharedRoute
   @route("/agents/{agent_name}/endpoint/protocols/voice")
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   connectVoiceAgent is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -70,7 +72,7 @@ interface VoiceAgentWebSocket {
       /**
        * A query alternative to the `Foundry-Features` header for clients that cannot set headers during a
        * WebSocket handshake. Set this to `VoiceAgents=V1Preview`. Either this query parameter or the header is
-       * required.
+       * required when the agent uses a preview feature.
        */
       @query("foundry_features")
       foundry_features_query?: AgentDefinitionOptInKeys.voice_agents_v1_preview;
@@ -78,8 +80,8 @@ interface VoiceAgentWebSocket {
       /**
        * Selects the connection transport. Omit or send `websocket` for the default, where signaling and audio are
        * exchanged as JSON events over this WebSocket. Send `webrtc` to negotiate a WebRTC connection: the WebSocket
-       * then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and the data
-       * channel are peer-to-peer.
+       * then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and JSON event
+       * messages are exchanged peer-to-peer over the WebRTC data channel.
        */
       @query transport?: VoiceAgentTransport;
 
@@ -99,13 +101,61 @@ interface VoiceAgentWebSocket {
       @query structured_inputs?: string;
 
       /** Selects a specific version of the voice agent for this session. */
-      @query("x-agent-version-override") agent_version_override?: string;
+      @query agent_version_override?: string;
 
       /** The requested WebSocket subprotocol. Omit this header or request exactly `realtime`. */
       @header("Sec-WebSocket-Protocol")
       websocket_subprotocol?: VoiceAgentWebSocketSubprotocol;
     },
     VoiceAgentWebSocketUpgradeResponse
+  >;
+}
+
+/** A successful Live WebSocket upgrade. */
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveWebSocketUpgradeResult {
+  @statusCode
+  status_code: 101;
+}
+
+/** WebSocket sessions for Live voice agents. */
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "A WebSocket protocol upgrade does not match a standard resource operation template."
+@tag("Voice Agent Live WebSocket")
+interface VoiceAgentLiveWebSocket {
+  /**
+   * Opens a Live session. Foundry sends session.start; clients wait for session.started.
+   * Do not negotiate the realtime WebSocket subprotocol on this route.
+   * session.update changes backend settings, not the Foundry delegation target.
+   * Foundry translates validated [thinking]/[commentary] sections into session.thinking.append/
+   * session.commentary.append; permitted backend events use response.event.
+   * Credentials and private reasoning are not forwarded.
+   * response.item.create and response.create are Responses-delegation-only commands.
+   */
+  #suppress "@azure-tools/typespec-azure-core/no-response-body" "The successful WebSocket 101 upgrade has no HTTP entity body."
+  @summary("Connect to a GPT Live voice agent")
+  @get
+  @sharedRoute
+  @route("/agents/{agent_name}/endpoint/protocols/voice/live/sessions")
+  connectLiveVoiceAgent is FoundryDataPlanePreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** Live voice agent name in this project. */
+      @path agent_name: string;
+
+      /** Query alternative to the Foundry-Features opt-in header. */
+      @query("foundry_features")
+      foundry_features_query?: AgentDefinitionOptInKeys.voice_agents_v1_preview;
+
+      /** Selects a specific version of the voice agent for this session. */
+      @query agent_version_override?: string;
+
+      /** URL-encoded JSON values for instruction and greeting templates. */
+      @query structured_inputs?: string;
+
+      /** Overrides Foundry conversation and audio persistence for this session. */
+      @query store?: boolean;
+    },
+    VoiceAgentLiveWebSocketUpgradeResult
   >;
 }
 
@@ -126,13 +176,13 @@ interface AgentEndpointConversations {
    * Conversations are present when the session's effective `store` setting is `true`, whether inherited from the
    * agent definition or enabled by the WebSocket session override.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversations response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversations; renaming it would change the client API."
   @summary("List voice agent conversations")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations")
   @list
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  listAgentConversations is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  listAgentConversations is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -146,12 +196,11 @@ interface AgentEndpointConversations {
    * Retrieves a single conversation recorded for the specified voice agent endpoint by its id.
    * Returns `404` when the conversation was not persisted (`store = false`) or does not exist.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversation; renaming it would change the client API."
   @summary("Get a voice agent conversation")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getAgentConversation is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getAgentConversation is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -166,12 +215,11 @@ interface AgentEndpointConversations {
    * Deletes a conversation and all of its stored data — responses, items, and any audio (cascade). This is
    * the customer's explicit data-deletion control for voice conversations.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.deleteAgentConversation; renaming it would change the client API."
   @summary("Delete a voice agent conversation")
   @delete
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  deleteAgentConversation is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  deleteAgentConversation is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -187,13 +235,13 @@ interface AgentEndpointConversations {
    * conversation. The per-response `output` projection may be omitted here; use the response-items route
    * for the canonical paged output. Returns `404` when the conversation was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversationResponses response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversationResponses; renaming it would change the client API."
   @summary("List responses in a voice agent conversation")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/responses")
   @list
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  listAgentConversationResponses is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  listAgentConversationResponses is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -210,12 +258,11 @@ interface AgentEndpointConversations {
    * Retrieves a single response from the specified conversation by its id, including its `output` items,
    * `usage`, and status. Returns `404` when the conversation or response was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationResponse; renaming it would change the client API."
   @summary("Get a voice agent conversation response")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/responses/{response_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getAgentConversationResponse is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getAgentConversationResponse is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -235,13 +282,13 @@ interface AgentEndpointConversations {
    * tool outputs — use the conversation items route instead. Returns `404` when the conversation or
    * response was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversationResponseItems response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversationResponseItems; renaming it would change the client API."
   @summary("List items produced by a voice agent conversation response")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/responses/{response_id}/items")
   @list
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  listAgentConversationResponseItems is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  listAgentConversationResponseItems is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -262,13 +309,13 @@ interface AgentEndpointConversations {
    * assistant output, and client-created tool outputs (transcripts + tool events). Returns `404` when the
    * conversation was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversationItems response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversationItems; renaming it would change the client API."
   @summary("List items in a voice agent conversation")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items")
   @list
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  listAgentConversationItems is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  listAgentConversationItems is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -288,12 +335,11 @@ interface AgentEndpointConversations {
    * `/items/{item_id}/audio/content`. Returns `404` when the conversation or item was not persisted
    * (`store = false`).
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationItem; renaming it would change the client API."
   @summary("Get a voice agent conversation item")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items/{item_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getAgentConversationItem is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getAgentConversationItem is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -315,12 +361,11 @@ interface AgentEndpointConversations {
    * Requires the conversation to have persisted audio (`store = true`); returns `404` when the conversation,
    * item, or its audio was not persisted.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationAudioItem; renaming it would change the client API."
   @summary("Get a voice agent conversation item's audio metadata")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items/{item_id}/audio")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getAgentConversationAudioItem is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getAgentConversationAudioItem is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -341,12 +386,11 @@ interface AgentEndpointConversations {
    * returned by the item's `/audio` metadata route — so this route returns `409 Conflict` for BYOS recordings.
    * Returns `404` when the conversation, item, or its audio was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationAudioItemContent; renaming it would change the client API."
   @summary("Stream a voice agent conversation item's audio")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items/{item_id}/audio/content")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getAgentConversationAudioItemContent is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getAgentConversationAudioItemContent is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -366,12 +410,11 @@ interface AgentEndpointConversations {
    * than the listener heard, including when the response ends as cancelled. Returns `404` when the conversation or
    * item was not persisted, or when no generated audio exists beyond the heard segment.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationGeneratedAudioItem; renaming it would change the client API."
   @summary("Get a voice agent conversation item's generated audio metadata")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items/{item_id}/audio/generated")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getAgentConversationGeneratedAudioItem is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getAgentConversationGeneratedAudioItem is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -393,12 +436,11 @@ interface AgentEndpointConversations {
    * Returns `404` when the conversation or item was not persisted, or when no generated audio exists beyond the
    * heard segment.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationGeneratedAudioItemContent; renaming it would change the client API."
   @summary("Stream a voice agent conversation item's generated audio")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items/{item_id}/audio/generated/content")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getAgentConversationGeneratedAudioItemContent is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getAgentConversationGeneratedAudioItemContent is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -424,12 +466,11 @@ interface AgentEndpointConversations {
    * For a `completed` conversation, metadata is available subject to the existing BYOS behavior. Requires the
    * conversation to have persisted audio (`store = true`); otherwise returns `404`.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationAudio; renaming it would change the client API."
   @summary("Get a voice agent conversation's merged recording metadata")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/audio")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getAgentConversationAudio is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getAgentConversationAudio is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
@@ -451,17 +492,189 @@ interface AgentEndpointConversations {
    * For a `completed` conversation, content is available subject to the existing BYOS behavior. A conversation
    * without persisted audio (`store = false`) returns `404`.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationAudioContent; renaming it would change the client API."
   @summary("Stream a voice agent conversation's merged recording")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/audio/content")
-  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
-  getAgentConversationAudioContent is FoundryDataPlaneRequiredPreviewOperation<
-    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  getAgentConversationAudioContent is FoundryDataPlaneOperation<
     {
       /** The name of the agent. */
       @path agent_name: string;
 
       /** The id of the conversation whose merged recording is streamed. */
+      @path conversation_id: string;
+    },
+    VoiceAudioStream
+  >;
+}
+
+/** Read or delete stored Live conversations and captured audio; no item writes or native turn resources. */
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "The Live endpoint-scoped read-only conversation, item, and audio projection does not match a standard resource operation template."
+@tag("Agent Live Conversations")
+@extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
+interface AgentEndpointLiveConversations {
+  /** Lists stored Live conversations for this agent, including sessions stored via an override. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listLiveAgentConversations response contract for backward compatibility."
+  @summary("List Live voice agent conversations")
+  @get
+  @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations")
+  @list
+  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
+  listLiveAgentConversations is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the Live voice agent. */
+      @path agent_name: string;
+
+      ...CommonPageQueryParameters;
+    },
+    AgentsPagedResult<VoiceAgentLiveConversation>
+  >;
+
+  /** Gets a stored Live conversation; fetch items separately. Returns 404 if absent or not stored. */
+  @summary("Get a Live voice agent conversation")
+  @get
+  @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}")
+  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
+  getLiveAgentConversation is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the Live voice agent. */
+      @path agent_name: string;
+
+      /** The Foundry conversation ID returned in session.started.conversation_id. */
+      @path conversation_id: string;
+    },
+    VoiceAgentLiveConversation
+  >;
+
+  /** Deletes the stored conversation and its items/audio, without closing the Live session. */
+  @summary("Delete a Live voice agent conversation")
+  @delete
+  @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}")
+  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
+  deleteLiveAgentConversation is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the Live voice agent. */
+      @path agent_name: string;
+
+      /** The Foundry conversation ID returned in session.started.conversation_id. */
+      @path conversation_id: string;
+    },
+    NoContentResponse
+  >;
+
+  /** Lists stored speech and delegation items in order; cursors use item IDs. Returns 404 if the conversation is absent or not stored. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listLiveAgentConversationItems response contract for backward compatibility."
+  @summary("List items in a Live voice agent conversation")
+  @get
+  @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items")
+  @list
+  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
+  listLiveAgentConversationItems is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the Live voice agent. */
+      @path agent_name: string;
+
+      /** The Foundry conversation ID returned in session.started.conversation_id. */
+      @path conversation_id: string;
+
+      ...CommonPageQueryParameters;
+    },
+    AgentsPagedResult<VoiceAgentLiveConversationItem>
+  >;
+
+  /** Gets a stored item by ID. Returns 404 if the item or conversation is absent. */
+  @summary("Get a Live voice agent conversation item")
+  @get
+  @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}")
+  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
+  getLiveAgentConversationItem is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the Live voice agent. */
+      @path agent_name: string;
+
+      /** The Foundry conversation ID returned in session.started.conversation_id. */
+      @path conversation_id: string;
+
+      /** The id returned on the persisted item. */
+      @path item_id: string;
+    },
+    VoiceAgentLiveConversationItem
+  >;
+
+  /** Gets captured speech-audio metadata. BYOS uses unsigned blob_uri. Returns 404 for missing audio, conversations not stored, or delegation items. */
+  @summary("Get a Live conversation item's audio metadata")
+  @get
+  @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}/audio")
+  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
+  getLiveAgentConversationAudioItem is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the Live voice agent. */
+      @path agent_name: string;
+
+      /** The Foundry conversation ID returned in session.started.conversation_id. */
+      @path conversation_id: string;
+
+      /** The id returned on the persisted item. */
+      @path item_id: string;
+    },
+    VoiceAudioItem
+  >;
+
+  /** Streams captured speech as WAV. BYOS returns 409; use blob_uri. Returns 404 for missing audio, conversations not stored, or delegation items. */
+  @summary("Stream a Live conversation item's audio")
+  @get
+  @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}/audio/content")
+  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
+  getLiveAgentConversationAudioItemContent is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the Live voice agent. */
+      @path agent_name: string;
+
+      /** The Foundry conversation ID returned in session.started.conversation_id. */
+      @path conversation_id: string;
+
+      /** The id returned on the persisted item. */
+      @path item_id: string;
+    },
+    VoiceAudioStream
+  >;
+
+  /** Gets merged stereo recording metadata (user left, assistant right). BYOS uses unsigned blob_uri. Returns 404 for no audio, or 409 recording_not_ready/recording_unavailable for pending/failed finalization; pending responses may include Retry-After. */
+  @summary("Get a Live conversation's merged recording metadata")
+  @get
+  @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/audio")
+  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
+  getLiveAgentConversationAudio is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the Live voice agent. */
+      @path agent_name: string;
+
+      /** The Foundry conversation ID returned in session.started.conversation_id. */
+      @path conversation_id: string;
+    },
+    VoiceRecording
+  >;
+
+  /** Streams the merged stereo WAV. BYOS returns 409; use blob_uri. Returns 404 for no audio, or 409 recording_not_ready/recording_unavailable for pending/failed finalization. */
+  @summary("Stream a Live conversation's merged recording")
+  @get
+  @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/audio/content")
+  @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
+  getLiveAgentConversationAudioContent is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the Live voice agent. */
+      @path agent_name: string;
+
+      /** The Foundry conversation ID returned in session.started.conversation_id. */
       @path conversation_id: string;
     },
     VoiceAudioStream
@@ -480,11 +693,13 @@ alias TelephonyCallListTimeQueryParameters = {
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "This interface combines agent-contained binding and call resources, call actions, and a singleton transfer-target collection, so it does not map to one standard resource operation template."
 @tag("Agent Telephony")
 interface AgentTelephony {
-  /** Creates a telephony binding for the voice agent named in the path. */
+  /** Creates a telephony binding for the voice agent named in the path. Creating a SIP binding requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.createTelephonyBinding; renaming it would change the client API."
   @summary("Create an agent telephony binding")
+  @parameterVisibility(Lifecycle.Create)
   @post
   @route("/agents/{agent_name}/telephony/bindings")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   createTelephonyBinding is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -494,17 +709,18 @@ interface AgentTelephony {
       ...Azure.Core.RepeatabilityRequestHeaders;
 
       /** The provider-specific binding to create. */
-      @body telephony_binding: CreateTelephonyBindingRequest;
+      @body binding: TelephonyBinding;
     },
     TelephonyBindingCreatedResponse
   >;
 
   /** Returns the telephony bindings owned by the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listTelephonyBindings response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.listTelephonyBindings; renaming it would change the client API."
   @summary("List agent telephony bindings")
   @get
   @list
   @route("/agents/{agent_name}/telephony/bindings")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   listTelephonyBindings is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -514,19 +730,16 @@ interface AgentTelephony {
       /** Filters bindings by provider. */
       @query provider?: TelephonyProvider;
 
-      /** Filters bindings by lifecycle status. */
-      @query status?: TelephonyBindingStatus;
-
       ...CommonPageQueryParameters;
     },
     AgentsPagedResult<TelephonyBindingListItem>
   >;
 
   /** Retrieves a telephony binding owned by the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.getTelephonyBinding; renaming it would change the client API."
   @summary("Get an agent telephony binding")
   @get
   @route("/agents/{agent_name}/telephony/bindings/{binding_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   getTelephonyBinding is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -539,11 +752,12 @@ interface AgentTelephony {
     TelephonyBindingResponse
   >;
 
-  /** Updates a telephony binding owned by the voice agent named in the path. */
+  /** Updates a telephony binding owned by the voice agent named in the path. Updating a SIP binding requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.updateTelephonyBinding; renaming it would change the client API."
   @summary("Update an agent telephony binding")
   @patch
   @route("/agents/{agent_name}/telephony/bindings/{binding_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   updateTelephonyBinding is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -564,11 +778,12 @@ interface AgentTelephony {
     TelephonyBindingResponse
   >;
 
-  /** Deletes a telephony binding owned by the voice agent named in the path. */
+  /** Deletes a telephony binding owned by the voice agent named in the path. Deleting a SIP binding requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.deleteTelephonyBinding; renaming it would change the client API."
   @summary("Delete an agent telephony binding")
   @delete
   @route("/agents/{agent_name}/telephony/bindings/{binding_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   deleteTelephonyBinding is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -584,11 +799,12 @@ interface AgentTelephony {
   >;
 
   /** Returns the durable inbound call history for the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listTelephonyCalls response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.listTelephonyCalls; renaming it would change the client API."
   @summary("List agent telephony calls")
   @get
   @list
   @route("/agents/{agent_name}/telephony/calls")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   listTelephonyCalls is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -608,10 +824,10 @@ interface AgentTelephony {
   >;
 
   /** Retrieves a durable inbound call record owned by the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.getTelephonyCall; renaming it would change the client API."
   @summary("Get an agent telephony call")
   @get
   @route("/agents/{agent_name}/telephony/calls/{call_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   getTelephonyCall is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -624,11 +840,12 @@ interface AgentTelephony {
     TelephonyCallRecord
   >;
 
-  /** Transfers an active inbound call to a configured target for the voice agent named in the path. */
+  /** Transfers an active inbound call to a configured target for the voice agent named in the path. Transferring a SIP call requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.transferTelephonyCall; renaming it would change the client API."
   @summary("Transfer an active agent telephony call")
   @post
   @route("/agents/{agent_name}/telephony/calls/{call_id}:transfer")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   transferTelephonyCall is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -643,11 +860,12 @@ interface AgentTelephony {
     TelephonyCallRecord
   >;
 
-  /** Ends an active inbound call owned by the voice agent named in the path. */
+  /** Ends an active inbound call owned by the voice agent named in the path. Ending a SIP call requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.endTelephonyCall; renaming it would change the client API."
   @summary("End an active agent telephony call")
   @post
   @route("/agents/{agent_name}/telephony/calls/{call_id}:end")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   endTelephonyCall is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -661,10 +879,10 @@ interface AgentTelephony {
   >;
 
   /** Returns all transfer targets configured for the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.getTelephonyTransferTargets; renaming it would change the client API."
   @summary("Get agent telephony transfer targets")
   @get
   @route("/agents/{agent_name}/telephony/transfer_targets")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   getTelephonyTransferTargets is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -674,11 +892,12 @@ interface AgentTelephony {
     TelephonyTransferTargetsResponse
   >;
 
-  /** Replaces all transfer targets configured for the voice agent named in the path. */
+  /** Replaces all transfer targets configured for the voice agent named in the path. Configuring a SIP destination requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.replaceTelephonyTransferTargets; renaming it would change the client API."
   @summary("Replace agent telephony transfer targets")
   @put
   @route("/agents/{agent_name}/telephony/transfer_targets")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   replaceTelephonyTransferTargets is FoundryDataPlanePreviewOperation<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
@@ -691,53 +910,117 @@ interface AgentTelephony {
     TelephonyTransferTargetsResponse
   >;
 
-  /** Creates one durable direct outbound call job. The latest agent definition is resolved when each attempt executes. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.createTelephonyCallJob; renaming it would change the client API."
+  @doc("Creates one durable outbound CallJob. Each attempt pins the Agent endpoint's execution version for validation and its voice session. A call job over a `SipOutbound` connection requires the `VoiceAgents=V1Preview` opt-in.")
   @summary("Create an outbound telephony call job")
+  @parameterVisibility(Lifecycle.Create)
   @post
-  @route("/agents/{agent_name}/telephony/call_jobs")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
-  createTelephonyCallJob is FoundryDataPlanePreviewOperation<
+  @route("/agents/{agent_name}/telephony_call_jobs")
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
+  createTelephonyCallJob is postJobPreview<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    TelephonyCallJob,
     {
       /** The name of the voice agent that executes the call. */
       @path agent_name: string;
 
-      /** A customer-generated idempotency key. Reusing it with an equivalent request returns the same call job. */
+      @doc("Customer retry key. Equivalent requests return the same job; retained keys for deleted jobs return 409 call_job_deleted, never redial.")
       @header("Idempotency-Key")
       @minLength(1)
       @maxLength(256)
       idempotency_key: string;
 
       /** The direct outbound call to create. */
-      @body body: CreateTelephonyCallJobRequest;
+      @body job: TelephonyCallJobCreate;
     },
     TelephonyCallJobAcceptedResponse
   >;
 
-  /** Retrieves a durable direct or campaign-created outbound call job. */
-  @summary("Get an outbound telephony call job")
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listTelephonyCallJobs response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.listTelephonyCallJobs; renaming it would change the client API."
+  @doc("Lists current direct/Campaign jobs, excluding deleted or superseded rounds. Pages are live. Campaign cursors survive boundary deletion/cancel, not replacement/name reuse (400 invalid_cursor).")
+  @summary("List outbound telephony call jobs")
   @get
-  @route("/agents/{agent_name}/telephony/call_jobs/{call_job_id}")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
-  getTelephonyCallJob is FoundryDataPlanePreviewOperation<
+  @list
+  @route("/agents/{agent_name}/telephony_call_jobs")
+  listTelephonyCallJobs is FoundryDataPlaneOperation<
+    {
+      @doc("The owning voice agent. Authorization is applied before pagination.")
+      @path
+      agent_name: string;
+
+      ...CommonPageQueryParameters;
+
+      @doc("Optional lifecycle filter.")
+      @query
+      status?: TelephonyCallJobStatus;
+
+      @doc("Current Campaign round: 404 if absent, empty while deleting. Omit for direct and Campaign jobs. Replacement/name reuse invalidates cursors.")
+      @query
+      campaign_name?: TelephonyCampaignName;
+    },
+    AgentsPagedResult<TelephonyCallJob>
+  >;
+
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.deleteTelephonyCallJob; renaming it would change the client API."
+  @doc("Deletes a terminal, reconciled job (otherwise 409), without cancelling calls or removing Campaign outcomes/call history. Later GET returns 404; repeated DELETE returns 204. Deleting a SIP call job requires the `VoiceAgents=V1Preview` opt-in.")
+  @summary("Delete an outbound telephony call job")
+  @delete
+  @route("/agents/{agent_name}/telephony_call_jobs/{call_job_id}")
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
+  deleteTelephonyCallJob is deleteJobPreview<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
-      @path agent_name: string;
-      @path call_job_id: TelephonyCallJobId;
+      @doc("The owning voice agent.")
+      @path
+      agent_name: string;
+
+      @doc("The call-job identifier.")
+      @path
+      call_job_id: TelephonyCallJobId;
+    },
+    NoContentResponse,
+    WithConditionalFoundryPreviewHeader<AgentDefinitionOptInKeys.voice_agents_v1_preview>
+  >;
+
+  /** Retrieves a durable direct or campaign-created outbound call job. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.getTelephonyCallJob; renaming it would change the client API."
+  @summary("Get an outbound telephony call job")
+  @get
+  @route("/agents/{agent_name}/telephony_call_jobs/{call_job_id}")
+  getTelephonyCallJob is queryJobStatusPreview<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    TelephonyCallJob,
+    {
+      @doc("The name of the voice agent that owns the call job.")
+      @path
+      agent_name: string;
+
+      @doc("The service-generated identifier of the call job to retrieve.")
+      @path
+      call_job_id: TelephonyCallJobId;
     },
     TelephonyCallJobResponse
   >;
 
-  /** Requests cancellation of a durable outbound call job. A connected call is allowed to finish. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.cancelTelephonyCallJob; renaming it would change the client API."
+  @doc("Cancels future attempts using If-Match; completion may be asynchronous. New cancellation after connection returns 409 and lets the active call finish. Cancelling a SIP call job requires the `VoiceAgents=V1Preview` opt-in.")
   @summary("Cancel an outbound telephony call job")
   @post
-  @route("/agents/{agent_name}/telephony/call_jobs/{call_job_id}:cancel")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
-  cancelTelephonyCallJob is FoundryDataPlanePreviewOperation<
+  @route("/agents/{agent_name}/telephony_call_jobs/{call_job_id}:cancel")
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
+  cancelTelephonyCallJob is cancelJobPreview<
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    TelephonyCallJob,
     {
-      @path agent_name: string;
-      @path call_job_id: TelephonyCallJobId;
+      @doc("The name of the voice agent that owns the call job.")
+      @path
+      agent_name: string;
+
+      @doc("The service-generated identifier of the call job to cancel.")
+      @path
+      call_job_id: TelephonyCallJobId;
+
       ...TelephonyIfMatchHeader;
     },
     TelephonyCallJobResponse | TelephonyCallJobAcceptedResponse

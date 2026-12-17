@@ -1,0 +1,51 @@
+{
+  "parameters": {
+    "api-version": "2026-11-01-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg1",
+    "serviceConnectorName": "connector1",
+    "resource": {
+      "location": "eastus2",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {}
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Windows365/serviceConnectors/connector1",
+        "name": "connector1",
+        "type": "Microsoft.Windows365/serviceConnectors",
+        "location": "eastus2",
+        "identity": {
+          "type": "SystemAssigned",
+          "principalId": "11111111-1111-1111-1111-111111111111",
+          "tenantId": "22222222-2222-2222-2222-222222222222"
+        },
+        "properties": {
+          "provisioningState": "Succeeded"
+        }
+      }
+    },
+    "201": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Windows365/serviceConnectors/connector1",
+        "name": "connector1",
+        "type": "Microsoft.Windows365/serviceConnectors",
+        "location": "eastus2",
+        "identity": {
+          "type": "SystemAssigned",
+          "principalId": "11111111-1111-1111-1111-111111111111",
+          "tenantId": "22222222-2222-2222-2222-222222222222"
+        },
+        "properties": {
+          "provisioningState": "Succeeded"
+        }
+      }
+    }
+  },
+  "operationId": "ServiceConnector_CreateOrUpdate",
+  "title": "Create a service connector with a system-assigned identity"
+}

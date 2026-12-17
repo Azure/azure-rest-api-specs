@@ -104,6 +104,7 @@ interface Machines {
       /**
        * The expand expression to apply on the operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Machines.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: InstanceViewTypes;
     }
@@ -120,6 +121,7 @@ interface Machines {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Machines.createOrUpdate.$expand retains the $expand query parameter for PUT operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },

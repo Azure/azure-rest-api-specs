@@ -28,6 +28,10 @@ union ResourceInclusionDisabledReason {
   @doc("The resource uses active-active protection.")
   ResourceActiveActiveProtection: "ResourceActiveActiveProtection",
 
+  @added(Versions.v2026_12_30_preview)
+  @doc("The resource is not recoverable in any of the recovery plan's target locations.")
+  NotRecoverableInTargetLocations: "NotRecoverableInTargetLocations",
+
   string,
 }
 
@@ -130,6 +134,10 @@ union RecoveryResourceInclusionEligibility {
   @added(Versions.v2026_11_30_preview)
   @doc("The recovery resource cannot be included.")
   CannotBeIncluded: "CannotBeIncluded",
+
+  @added(Versions.v2026_12_31_preview)
+  @doc("The recovery resource is not supported for inclusion.")
+  Unsupported: "Unsupported",
 
   string,
 }

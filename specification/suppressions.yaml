@@ -10,11 +10,26 @@
 
 - tool: TypeSpecValidation
   rules: [DisallowedFileTypes]
-  reason: Cleanup needed by service team, those files shouldn't exists
+  reason: Existing scripts, pending relocation outside the service folder
   paths:
-    - cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/test/adapter-source-model-id.test.mjs
-    - cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/test/cost-control-contract.test.mjs
-    - cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/test/workbench-contract.test.mjs
+    - ai-foundry/data-plane/Foundry/compile_all.cmd
+    - ai-foundry/data-plane/Foundry/compile_all.ps1
+    - azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI/.github/eng/convert-doc-to-jsdoc.ps1
+    - iotoperations/resource-manager/Microsoft.IoTOperations/IoTOperations/eng/openapi-script.sh
+    - portal/resource-manager/Microsoft.Portal/Portal/Scripts/*.ps1
+    - quantum/data-plane/Quantum/eng/**
+
+- tool: TypeSpecValidation
+  rules: [DisallowedFileTypes]
+  reason: Existing non-JSON examples, documentation assets, Terraform samples, and spelling dictionaries
+  paths:
+    - frontdoor/resource-manager/Microsoft.Network/FrontDoor/*/*/assets/frontdoor.svg
+    - impact/resource-manager/Microsoft.Impact/Impact/custom-words.txt
+    - keyvault/data-plane/**/ReleasePolicy-example
+    - kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/legacy/*/*/examples/CreateFluxConfigurationWithAzureBlob
+    - signalr/resource-manager/Microsoft.SignalRService/SignalRService/preview/2024-08-01-preview/terraform/**/main.tf
+    - splitio/resource-manager/custom-words.txt
+    - webpubsub/resource-manager/Microsoft.SignalRService/SignalRService/preview/2024-08-01-preview/terraform/**/main.tf
 
 - tool: TypeSpecValidation
   rules: [FolderStructure]

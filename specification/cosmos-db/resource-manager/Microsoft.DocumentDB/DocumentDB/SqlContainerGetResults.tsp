@@ -42,7 +42,7 @@ model SqlContainerGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface SqlContainerGetResultsOperationGroup {
   /**
    * Gets the SQL container under an existing Azure Cosmos DB database account.
@@ -53,6 +53,7 @@ interface SqlContainerGetResultsOperationGroup {
    * Create or update an Azure Cosmos DB SQL container
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createUpdateSqlContainer is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     SqlContainerGetResults,
     Request = SqlContainerCreateUpdateParameters,
@@ -83,6 +84,8 @@ interface SqlContainerGetResultsOperationGroup {
   /**
    * Merges the partitions of a SQL Container
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
   @action("partitionMerge")
@@ -99,6 +102,7 @@ interface SqlContainerGetResultsOperationGroup {
   /**
    * Retrieves continuous backup information for a container resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   retrieveContinuousBackupInformation is ArmResourceActionAsync<
     SqlContainerGetResults,
     ContinuousBackupRestoreLocation,

@@ -4,15 +4,16 @@ parameters:
 emit:
   - "@typespec/openapi3"
 options:
-  "@typespec/http-client-csharp":
-    emitter-output-dir: "{output-dir}/{service-dir}/{package-name}"
-    package-name: Azure.AI.AgentServer.Responses
-    api-version: "virtual-public-preview"
+  # "@typespec/http-client-csharp":
+  #   emitter-output-dir: "{output-dir}/{service-dir}/{package-name}"
+  #   package-name: Azure.AI.AgentServer.Responses
+  #   api-version: "virtual-public-preview"
   "@typespec/openapi3":
     emitter-output-dir: "{output-dir}"
   "@azure-tools/typespec-client-generator-cli":
     additionalDirectories:
       - specification/ai-foundry/data-plane/Foundry/src/agents
+      - specification/ai-foundry/data-plane/Foundry/src/agents-egress-credential-rules
       - specification/ai-foundry/data-plane/Foundry/src/common
       - specification/ai-foundry/data-plane/Foundry/src/memory-stores
       - specification/ai-foundry/data-plane/Foundry/src/openai
