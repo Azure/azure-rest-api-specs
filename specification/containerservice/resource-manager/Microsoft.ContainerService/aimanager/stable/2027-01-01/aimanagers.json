@@ -2297,10 +2297,6 @@
         "training": {
           "$ref": "#/definitions/TrainingConfig",
           "description": "Configures the AI training stack. If omitted when creating the AI Manager, no training stack is installed."
-        },
-        "agentRuntime": {
-          "$ref": "#/definitions/AgentRuntimeConfig",
-          "description": "Configures the AI agent runtime and sandbox stack. If omitted when creating the AI Manager, no agent runtime stack is installed."
         }
       }
     },
@@ -2428,19 +2424,6 @@
           }
         ]
       }
-    },
-    "AgentRuntimeConfig": {
-      "type": "object",
-      "description": "Configuration of the AI agent runtime and sandbox stack. The stack implementation and its versions are managed by AI Manager.",
-      "properties": {
-        "enabled": {
-          "type": "boolean",
-          "description": "Whether the OpenSandbox-based agent runtime stack is enabled. Set to true to install and configure the stack, or false to disable it."
-        }
-      },
-      "required": [
-        "enabled"
-      ]
     },
     "AutoscaleProfile": {
       "type": "object",

@@ -57,9 +57,6 @@ model AIManagerProperties {
 
   @doc("Configures the AI training stack. If omitted when creating the AI Manager, no training stack is installed.")
   training?: TrainingConfig;
-
-  @doc("Configures the AI agent runtime and sandbox stack. If omitted when creating the AI Manager, no agent runtime stack is installed.")
-  agentRuntime?: AgentRuntimeConfig;
 }
 
 @doc("Configuration of the AI inference stack. The stack implementation and its versions are managed by AI Manager.")
@@ -71,12 +68,6 @@ model InferenceConfig {
 @doc("Configuration of the AI training stack. The stack implementation and its versions are managed by AI Manager.")
 model TrainingConfig {
   @doc("Whether the KubeRay-based training stack is enabled. Set to true to install and configure the stack, or false to disable it.")
-  enabled: boolean;
-}
-
-@doc("Configuration of the AI agent runtime and sandbox stack. The stack implementation and its versions are managed by AI Manager.")
-model AgentRuntimeConfig {
-  @doc("Whether the OpenSandbox-based agent runtime stack is enabled. Set to true to install and configure the stack, or false to disable it.")
   enabled: boolean;
 }
 
