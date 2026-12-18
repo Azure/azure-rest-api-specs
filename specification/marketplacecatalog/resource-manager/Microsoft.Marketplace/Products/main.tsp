@@ -261,7 +261,7 @@ interface ProductGet {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   @autoRoute
   @get
-  @armResourceRead(ProductSingle)
+  @armResourceRead(ProductSingle, "ProductSingleSubscription")
   getBySubscription(
     ...ApiVersionParameter,
     ...SubscriptionIdParameter,
@@ -308,7 +308,7 @@ interface ProductGet {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   @autoRoute
   @get
-  @armResourceRead(ProductSingle)
+  @armResourceRead(ProductSingle, "ProductSingleBillingAccount")
   getByBillingAccount(
     ...ApiVersionParameter,
     ...BillingAccountIdParameter,
@@ -350,7 +350,7 @@ interface ProductGet {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   @autoRoute
   @get
-  @armResourceRead(ProductSingle)
+  @armResourceRead(ProductSingle, "ProductSingleBillingProfile")
   getByBillingProfile(
     ...ApiVersionParameter,
     ...BillingAccountIdParameter,
