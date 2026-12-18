@@ -34,6 +34,16 @@ namespace Azure.ResourceManager.Models {
 
 @@clientName(HostEndpointSettings, "ProxyAgentHostEndpointSettings", "csharp");
 @@clientName(
+  HostEndpointSettings.inVMAccessControlProfileReferenceId,
+  "InVmAccessControlProfileReferenceId",
+  "csharp"
+);
+@@alternateType(
+  HostEndpointSettings.inVMAccessControlProfileReferenceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@clientName(
   SfmcOperationStatus,
   "ServiceFabricManagedClusterOperationStatus",
   "csharp"
@@ -741,6 +751,7 @@ namespace Azure.ResourceManager.Models {
   "ShouldAddProxyAgentExtension",
   "csharp"
 );
+@@clientName(ProxyAgentSettings.enabled, "IsEnabled", "csharp");
 @@clientName(
   ManagedMaintenanceWindowStatus.get,
   "GetManagedMaintenanceWindowStatus",
