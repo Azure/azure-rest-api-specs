@@ -1,0 +1,97 @@
+{
+  "operationId": "BuilderAppPreviewConfigs_CreateOrUpdate",
+  "title": "CreateOrUpdateBuilderAppPreviewConfig",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "testrg",
+    "api-version": "2026-12-01-preview",
+    "name": "contoso-storefront",
+    "previewConfigName": "default",
+    "If-Match": "\"revision-1\"",
+    "resource": {
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/identities/providers/Microsoft.ManagedIdentity/userAssignedIdentities/storefront": {}
+        }
+      },
+      "properties": {
+        "settings": {
+          "autoCreatePreviews": true,
+          "lifetimeHours": 72
+        },
+        "versionConfiguration": {
+          "variables": [
+            {
+              "name": "LOG_LEVEL",
+              "value": "debug",
+              "targets": [
+                "build",
+                "runtime"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "headers": {
+        "ETag": "\"revision-2\"",
+        "Cache-Control": "private, no-store"
+      },
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testrg/providers/Microsoft.Web/builderApps/contoso-storefront/previewConfigs/default",
+        "name": "default",
+        "type": "Microsoft.Web/builderApps/previewConfigs",
+        "etag": "revision-2",
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/identities/providers/Microsoft.ManagedIdentity/userAssignedIdentities/storefront": {
+              "principalId": "11111111-1111-1111-1111-111111111111",
+              "clientId": "22222222-2222-2222-2222-222222222222"
+            }
+          }
+        },
+        "properties": {
+          "provisioningState": "Succeeded",
+          "identityUpdate": {
+            "id": "op_preview_identity",
+            "createdAt": "2026-12-10T17:32:04.123Z",
+            "phase": "saved",
+            "requestedIdentity": {
+              "type": "UserAssigned",
+              "userAssignedIdentities": {
+                "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/identities/providers/Microsoft.ManagedIdentity/userAssignedIdentities/storefront": {}
+              }
+            }
+          },
+          "settings": {
+            "autoCreatePreviews": true,
+            "lifetimeHours": 72
+          },
+          "versionConfiguration": {
+            "variables": [
+              {
+                "name": "LOG_LEVEL",
+                "targets": [
+                  "build",
+                  "runtime"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "202": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testrg/providers/Microsoft.Web/builderApps/contoso-storefront/previewConfigs/default/identityOperationStatuses/op_preview_identity?api-version=2026-12-01-preview",
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testrg/providers/Microsoft.Web/builderApps/contoso-storefront/previewConfigs/default/identityOperationResults/op_preview_identity?api-version=2026-12-01-preview",
+        "Retry-After": "10"
+      }
+    }
+  }
+}
