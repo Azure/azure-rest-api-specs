@@ -405,11 +405,6 @@ namespace Customizations {
     "DefaultConversationId",
     "csharp"
   );
-  @@clientName(
-    WebPubSubChat.ChatUserRoom.defaultConversation,
-    "DefaultConversationId",
-    "csharp"
-  );
   @@clientName(WebPubSubChat.ChatConversation.etag, "ETag", "csharp");
   @@clientName(WebPubSubChat.ChatMessage.etag, "ETag", "csharp");
   @@clientName(WebPubSubChat.ChatRole.etag, "ETag", "csharp");
@@ -417,7 +412,6 @@ namespace Customizations {
   @@clientName(WebPubSubChat.ChatTopic.etag, "ETag", "csharp");
   @@clientName(WebPubSubChat.ChatRoomMember.etag, "ETag", "csharp");
   @@clientName(WebPubSubChat.ChatUser.etag, "ETag", "csharp");
-  @@clientName(WebPubSubChat.ChatUserRoom.etag, "ETag", "csharp");
   @@clientName(
     Azure.Core.MaxPageSizeQueryParameter.maxpagesize,
     "maxPageSize",
