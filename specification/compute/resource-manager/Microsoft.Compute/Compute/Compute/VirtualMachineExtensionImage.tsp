@@ -66,6 +66,7 @@ interface VirtualMachineExtensionImages {
   /**
    * Gets a virtual machine extension image.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/publishers/{publisherName}/artifacttypes/vmextension/types/{type}/versions/{version}")
   get is VirtualMachineExtensionImageOps.Read<VirtualMachineExtensionImage>;

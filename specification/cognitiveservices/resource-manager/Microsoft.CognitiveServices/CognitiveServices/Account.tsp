@@ -367,12 +367,14 @@ interface DeletedAccounts {
   /**
    * Returns a Cognitive Services account specified by the parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @tag("CognitiveServicesAccounts")
   get is DeletedAccountOps.Read<Account>;
 
   /**
    * Deletes a Cognitive Services account from the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Delete response codes for 'get' match existing service endpoint behavior"
   @tag("CognitiveServicesAccounts")
   purge is DeletedAccountOps.DeleteWithoutOkAsync<

@@ -21,6 +21,7 @@ interface DeploymentStackCommonOps<
   ResourceName extends valueof string = ""
 > {
   /** Gets the Deployment stack with the given name. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   get is Extension.Read<
     Scope,
     DeploymentStack,
@@ -51,6 +52,7 @@ interface DeploymentStackCommonOps<
   >;
 
   /** Creates or updates a Deployment stack at the specified scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   createOrUpdate is Extension.CreateOrReplaceAsync<
     Scope,
     DeploymentStack,
@@ -58,6 +60,7 @@ interface DeploymentStackCommonOps<
   >;
 
   /** Deletes a Deployment stack by name at the specified scope. When operation completes, status code 200 returned without content. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Back compat. Synchronous deletes are possible."
   delete is Extension.DeleteWithoutOkAsync<
     Scope,
