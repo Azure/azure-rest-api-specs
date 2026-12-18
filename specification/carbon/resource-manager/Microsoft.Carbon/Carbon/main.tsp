@@ -29,8 +29,13 @@ enum Versions {
   /**
    * The 2026-05-01-preview API version.
    */
-  @Azure.Core.previewVersion
   v2026_05_01_preview: "2026-05-01-preview",
+
+  /**
+   * The 2026-10-01-preview API version.
+   */
+  @Azure.Core.previewVersion
+  v2026_10_01_preview: "2026-10-01-preview",
 }
 
 interface Operations extends Azure.ResourceManager.Operations {}
@@ -74,6 +79,18 @@ union EmissionScopeEnum {
 
   @doc("Scope3 carbon emission")
   Scope3: "Scope3",
+
+  string,
+}
+
+@doc("Supported methodologies for calculating Scope2 carbon emissions, as defined by the GHG Protocol. Used with QueryParameter to select how Scope2 emissions are computed.")
+@added(Versions.v2026_10_01_preview)
+union Scope2MethodologyEnum {
+  @doc("Market-based methodology for Scope2 carbon emissions calculation.")
+  Market: "market",
+
+  @doc("Location-based methodology for Scope2 carbon emissions calculation.")
+  Location: "location",
 
   string,
 }
@@ -132,6 +149,10 @@ model QueryFilter {
 
   @doc("List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes.")
   carbonScopeList: EmissionScopeEnum[];
+
+  @doc("Methodology used to calculate Scope2 carbon emissions. Optional. See supported values in Scope2MethodologyEnum (e.g., market, location).")
+  @added(Versions.v2026_10_01_preview)
+  scope2Methodology?: Scope2MethodologyEnum;
 }
 
 @doc("Query filter parameter to configure OverallSummaryReport queries.")
@@ -289,6 +310,10 @@ model BillingAccountQueryFilter {
 
   @doc("List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes.")
   carbonScopeList: EmissionScopeEnum[];
+
+  @doc("Methodology used to calculate Scope2 carbon emissions. Optional. See supported values in Scope2MethodologyEnum (e.g., market, location).")
+  @added(Versions.v2026_10_01_preview)
+  scope2Methodology?: Scope2MethodologyEnum;
 }
 
 @doc("Query filter parameter to configure OverallSummaryReport queries scoped to a billing account.")
@@ -432,6 +457,18 @@ model CarbonEmissionData {
 
   @doc("The change in carbon emissions between the current and previous period, calculated as: latestMonthEmissions - previousMonthEmissions.")
   monthlyEmissionsChangeValue?: float64;
+
+  @doc("Scope1 carbon emissions for the specified query parameters, measured in kgCO2E. Returned only when Scope1 is included in carbonScopeList.")
+  @added(Versions.v2026_10_01_preview)
+  scope1Emissions?: float64;
+
+  @doc("Scope2 carbon emissions for the specified query parameters, measured in kgCO2E. Returned only when Scope2 is included in carbonScopeList.")
+  @added(Versions.v2026_10_01_preview)
+  scope2Emissions?: float64;
+
+  @doc("Scope3 carbon emissions for the specified query parameters, measured in kgCO2E. Returned only when Scope3 is included in carbonScopeList.")
+  @added(Versions.v2026_10_01_preview)
+  scope3Emissions?: float64;
 }
 
 @doc("Response for Overall Carbon Emissions Summary")
