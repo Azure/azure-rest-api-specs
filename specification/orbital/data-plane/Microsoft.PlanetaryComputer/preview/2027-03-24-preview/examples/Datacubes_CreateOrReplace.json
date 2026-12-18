@@ -1,0 +1,69 @@
+{
+  "title": "Create or replace a datacube definition without building it",
+  "operationId": "Datacubes_CreateOrReplace",
+  "parameters": {
+    "collectionId": "weather",
+    "cubeId": "temperature",
+    "api-version": "2027-03-24-preview",
+    "body": {
+      "title": "Surface temperature",
+      "source": {
+        "assetKeys": [
+          "temperature"
+        ]
+      },
+      "concatDimension": "time",
+      "concatDimensionSource": "stac",
+      "format": "icechunk"
+    }
+  },
+  "responses": {
+    "200": {
+      "headers": {
+        "ETag": "\"0x8EB123456789ABD\""
+      },
+      "body": {
+        "id": "temperature",
+        "definition": {
+          "title": "Surface temperature",
+          "source": {
+            "collectionId": "weather",
+            "assetKeys": [
+              "temperature"
+            ]
+          },
+          "concatDimension": "time",
+          "concatDimensionSource": "stac",
+          "format": "icechunk"
+        },
+        "revision": "c170e98c-bdee-4595-ad0a-c3fab5483498",
+        "assetExists": false,
+        "requiresReconciliation": false
+      }
+    },
+    "201": {
+      "headers": {
+        "ETag": "\"0x8EB123456789ABC\"",
+        "location": "https://example.geocatalog.spatio.azure.com/stac/collections/weather/datacubes/temperature?api-version=2027-03-24-preview"
+      },
+      "body": {
+        "id": "temperature",
+        "definition": {
+          "title": "Surface temperature",
+          "source": {
+            "collectionId": "weather",
+            "assetKeys": [
+              "temperature"
+            ]
+          },
+          "concatDimension": "time",
+          "concatDimensionSource": "stac",
+          "format": "icechunk"
+        },
+        "revision": "b73d24ce-4219-4c44-965c-8a22a5e159a4",
+        "assetExists": false,
+        "requiresReconciliation": false
+      }
+    }
+  }
+}

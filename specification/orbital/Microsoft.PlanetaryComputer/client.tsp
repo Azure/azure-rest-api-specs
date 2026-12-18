@@ -901,6 +901,45 @@ interface SharedAccessSignature {
   revokeToken is Sas.revokeToken;
 }
 
+// === Datacubes ===
+// C# exposes the wildcard as ETag.All via MatchConditions.IfNoneMatch.
+@@alternateType(
+  Datacubes.createOrReplace::parameters.ifNoneMatch,
+  eTag,
+  "csharp"
+);
+
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Aliases preserve the Datacubes service operations."
+@added(Versions.v2027_03_24_preview)
+@operationGroup
+@clientName("DatacubesClient", "csharp")
+@route(Microsoft.PlanetaryComputer.datacubeCollectionRoute)
+interface Datacubes {
+  @added(Versions.v2027_03_24_preview)
+  list is Microsoft.PlanetaryComputer.Datacubes.list;
+
+  @added(Versions.v2027_03_24_preview)
+  get is Microsoft.PlanetaryComputer.Datacubes.get;
+
+  @added(Versions.v2027_03_24_preview)
+  createOrReplace is Microsoft.PlanetaryComputer.Datacubes.createOrReplace;
+
+  @added(Versions.v2027_03_24_preview)
+  update is Microsoft.PlanetaryComputer.Datacubes.update;
+
+  @added(Versions.v2027_03_24_preview)
+  delete is Microsoft.PlanetaryComputer.Datacubes.delete;
+
+  @added(Versions.v2027_03_24_preview)
+  create is Microsoft.PlanetaryComputer.Datacubes.create;
+
+  @added(Versions.v2027_03_24_preview)
+  updateItems is Microsoft.PlanetaryComputer.Datacubes.updateItems;
+
+  @added(Versions.v2027_03_24_preview)
+  reconcile is Microsoft.PlanetaryComputer.Datacubes.reconcile;
+}
+
 // === ColorMapNames enum: fix digit-to-alpha word boundary splits ===
 @@clientName(ColorMapNames.`ai4g-lulc`, "AI4G_LULC", "python");
 @@clientName(ColorMapNames.`modis-10A1`, "MODIS_10A1", "python");

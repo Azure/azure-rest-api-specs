@@ -1,0 +1,33 @@
+{
+  "title": "Reconcile a flat datacube against the complete saved selection",
+  "operationId": "Datacubes_Reconcile",
+  "parameters": {
+    "collectionId": "weather",
+    "cubeId": "temperature",
+    "api-version": "2027-03-24-preview",
+    "operation-id": "72f77a83-fe8a-4817-b8a0-45c154a2c9f8"
+  },
+  "responses": {
+    "202": {
+      "headers": {
+        "location": "https://example.geocatalog.spatio.azure.com/operations/72f77a83-fe8a-4817-b8a0-45c154a2c9f8?api-version=2027-03-24-preview",
+        "operation-location": "https://example.geocatalog.spatio.azure.com/operations/72f77a83-fe8a-4817-b8a0-45c154a2c9f8?api-version=2027-03-24-preview",
+        "operation-id": "72f77a83-fe8a-4817-b8a0-45c154a2c9f8",
+        "retry-after": "5"
+      },
+      "body": {
+        "id": "72f77a83-fe8a-4817-b8a0-45c154a2c9f8",
+        "status": "Pending",
+        "type": "BuildDatacube",
+        "collectionId": "weather",
+        "creationTime": "2027-03-24T12:00:00Z",
+        "statusHistory": [
+          {
+            "status": "Pending",
+            "timestamp": "2027-03-24T12:00:00Z"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -52,6 +52,9 @@
   },
   "tags": [
     {
+      "name": "Datacubes"
+    },
+    {
       "name": "SpatioTemporal Asset Catalog (STAC) API"
     },
     {
@@ -19429,6 +19432,53 @@
         }
       }
     },
+    "/operations/{operationId}": {
+      "get": {
+        "operationId": "GetDatacubeOperationStatus",
+        "tags": [
+          "Datacubes"
+        ],
+        "description": "Get the status of an operation started by a Datacube action. Use the URL\nin Operation-Location unchanged. An unknown operation returns an empty 404\nwithout an x-ms-error-code.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "description": "Identifier of the accepted operation.",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/Operation"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Poll the status of an accepted datacube build": {
+            "$ref": "./examples/GetDatacubeOperationStatus.json"
+          }
+        }
+      }
+    },
     "/sas/sign": {
       "get": {
         "operationId": "Sas_GetSign",
@@ -20966,6 +21016,588 @@
             "$ref": "./examples/StacCollectionTileSettings_Replace.json"
           }
         }
+      }
+    },
+    "/stac/collections/{collectionId}/datacubes": {
+      "get": {
+        "operationId": "Datacubes_List",
+        "tags": [
+          "Datacubes"
+        ],
+        "description": "List saved definitions and their observed asset state. Requires catalog\nreader permission. A page may be empty even when nextLink is present.\nInvalid paging parameters return 400 (x-ms-error-code: ValidationError).\nA missing collection returns 404 with \"Collection not found\" and no\nx-ms-error-code.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/CollectionParameters.collectionId"
+          },
+          {
+            "name": "top",
+            "in": "query",
+            "description": "Maximum storage page size. Dollar-prefixed paging parameters are not supported.",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 100
+          },
+          {
+            "name": "skipToken",
+            "in": "query",
+            "description": "Opaque continuation token from nextLink. Follow nextLink unchanged.",
+            "required": false,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/DatacubePagedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "List saved datacube definitions": {
+            "$ref": "./examples/Datacubes_List.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/stac/collections/{collectionId}/datacubes/{cubeId}": {
+      "get": {
+        "operationId": "Datacubes_Get",
+        "tags": [
+          "Datacubes"
+        ],
+        "description": "Get a saved definition and its observed asset state. Requires catalog reader\npermission. An invalid definition ID returns 400 (x-ms-error-code:\nValidationError). A missing collection returns 404 with \"Collection not\nfound\"; a missing definition returns an empty 404. Neither sets x-ms-error-code.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/CollectionParameters.collectionId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeParameters.cubeId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The current saved definition and its ETag.",
+            "schema": {
+              "$ref": "#/definitions/Datacube"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string",
+                "description": "Current definition ETag."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get a saved datacube definition and its ETag": {
+            "$ref": "./examples/Datacubes_Get.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "Datacubes_CreateOrReplace",
+        "tags": [
+          "Datacubes"
+        ],
+        "description": "Save a definition without building it. Requires catalog contributor\npermission. Invalid input returns 400 (x-ms-error-code: ValidationError).\nA missing route collection returns 404 with \"Collection not found\"; a\nmissing source collection returns an empty 404. Neither sets x-ms-error-code.\nAn active operation or a change to a published layout returns 409 (x-ms-error-code:\nDatacubeConflict); a collection being deleted returns 409\n(x-ms-error-code: CollectionBeingDeleted). A failed If-Match or\nIf-None-Match condition returns 412 (x-ms-error-code: DatacubePreconditionFailed).",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/CollectionParameters.collectionId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeParameters.cubeId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeConditionalParameters"
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "description": "Use \"*\" to require that no definition exists. Do not combine with If-Match.",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "*"
+            ],
+            "x-ms-enum": {
+              "modelAsString": false
+            },
+            "x-ms-client-name": "ifNoneMatch"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Definition to save.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DatacubeDefinitionContent"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The current saved definition and its ETag.",
+            "schema": {
+              "$ref": "#/definitions/Datacube"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string",
+                "description": "Current definition ETag."
+              }
+            }
+          },
+          "201": {
+            "description": "The newly saved definition and where to retrieve it.",
+            "schema": {
+              "$ref": "#/definitions/Datacube"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string",
+                "description": "New definition ETag."
+              },
+              "location": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL of the saved definition."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Create or replace a datacube definition without building it": {
+            "$ref": "./examples/Datacubes_CreateOrReplace.json"
+          },
+          "Create or replace a materialized Zarr v3 datacube definition": {
+            "$ref": "./examples/Datacubes_CreateOrReplace_Zarr.json"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "Datacubes_Update",
+        "tags": [
+          "Datacubes"
+        ],
+        "description": "Apply a JSON Merge Patch to an existing definition. Requires catalog\ncontributor permission. The service validates the result and rejects unknown fields.\nInvalid input returns 400 (x-ms-error-code: ValidationError). A missing\nroute collection returns 404 with \"Collection not found\"; a missing source\ncollection or definition returns an empty 404. Neither sets x-ms-error-code.\nAn active operation or change to a\npublished layout returns 409 (x-ms-error-code: DatacubeConflict); a\ncollection being deleted returns 409 (x-ms-error-code: CollectionBeingDeleted).\nA failed If-Match returns 412 (x-ms-error-code: DatacubePreconditionFailed).",
+        "consumes": [
+          "application/merge-patch+json"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/CollectionParameters.collectionId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeParameters.cubeId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeConditionalParameters"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Changes to apply.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DatacubeDefinitionPatch"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The current saved definition and its ETag.",
+            "schema": {
+              "$ref": "#/definitions/Datacube"
+            },
+            "headers": {
+              "ETag": {
+                "type": "string",
+                "description": "Current definition ETag."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Apply a merge patch to the definition": {
+            "$ref": "./examples/Datacubes_Update.json"
+          },
+          "Remove named chunk and variable encoding overrides": {
+            "$ref": "./examples/Datacubes_Update_Zarr.json"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "Datacubes_Delete",
+        "tags": [
+          "Datacubes"
+        ],
+        "description": "Delete only the saved definition, not the published collection asset.\nRequires catalog contributor permission. Without If-Match, a missing\ndefinition is also a success.\nAn invalid definition ID returns 400 (x-ms-error-code: ValidationError).\nA missing collection returns 404 with \"Collection not found\" and no\nx-ms-error-code. An active operation returns 409\n(x-ms-error-code: DatacubeConflict); a collection being deleted returns\n409 (x-ms-error-code: CollectionBeingDeleted). A failed If-Match returns\n412 (x-ms-error-code: DatacubePreconditionFailed).",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/CollectionParameters.collectionId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeParameters.cubeId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeConditionalParameters"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "There is no content to send for this request, but the headers may be useful."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Delete the saved definition without deleting the output asset": {
+            "$ref": "./examples/Datacubes_Delete.json"
+          }
+        }
+      }
+    },
+    "/stac/collections/{collectionId}/datacubes/{cubeId}:create": {
+      "post": {
+        "operationId": "Datacubes_Create",
+        "tags": [
+          "Datacubes"
+        ],
+        "description": "Build the saved selection as a new collection asset with the same ID.\nRequires catalog contributor permission. An existing asset or active\noperation conflicts. The service pins the admitted definition revision.\nBoth icechunk and zarr_v3 definitions can be created. If the admitted\nselection resolves to no source assets, the build fails asynchronously;\nthe operation monitor reports Failed.\n\nInvalid input returns 400 (x-ms-error-code: ValidationError). A missing\ncollection returns 404 with \"Collection not found\"; a missing definition\nreturns an empty 404. Neither sets x-ms-error-code. A conflicting asset, operation, or\noperation ID returns 409 (x-ms-error-code: DatacubeConflict); a collection\nbeing deleted returns 409 (x-ms-error-code: CollectionBeingDeleted).\nA failed If-Match returns 412 (x-ms-error-code: DatacubePreconditionFailed).\nRepeatability headers return an empty 501 without an x-ms-error-code;\nuse operation-id for retries.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/CollectionParameters.collectionId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeParameters.cubeId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeConditionalParameters"
+          },
+          {
+            "$ref": "#/parameters/DatacubeActionParameters.operationId"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Empty or omitted. Build options come from the saved definition.",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/DatacubeCreateContent"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "An accepted maintenance request and its existing INMA operation monitor.",
+            "schema": {
+              "$ref": "#/definitions/Operation"
+            },
+            "headers": {
+              "location": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL of the operation monitor."
+              },
+              "operation-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Identifier of the accepted operation."
+              },
+              "operation-location": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL to poll for operation status. Follow it unchanged, including api-version."
+              },
+              "retry-after": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Number of seconds to wait before polling again."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Start a build of a saved Zarr v3 datacube definition": {
+            "$ref": "./examples/Datacubes_Create_Zarr.json"
+          },
+          "Start a build of the saved datacube definition": {
+            "$ref": "./examples/Datacubes_Create.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "operation-location"
+        },
+        "x-ms-long-running-operation": true
+      }
+    },
+    "/stac/collections/{collectionId}/datacubes/{cubeId}:update": {
+      "post": {
+        "operationId": "Datacubes_UpdateItems",
+        "tags": [
+          "Datacubes"
+        ],
+        "description": "Re-evaluate the named items in an existing Icechunk asset. Requires catalog\ncontributor permission. Use reconcile instead when membership changes are\nunknown or the source policy changed. Requires a definition-managed\nIcechunk asset with the saved layout; zarr_v3 cubes support create only,\nso this action returns 409 for them.\n\nInvalid input returns 400 (x-ms-error-code: ValidationError). A missing\ncollection returns 404 with \"Collection not found\"; a missing definition\nor required asset returns an empty 404. Neither sets x-ms-error-code. An incompatible\nasset, active operation, or conflicting operation ID returns 409\n(x-ms-error-code: DatacubeConflict); a collection being deleted returns\n409 (x-ms-error-code: CollectionBeingDeleted). A failed If-Match returns\n412 (x-ms-error-code: DatacubePreconditionFailed). Repeatability headers\nreturn an empty 501 without an x-ms-error-code; use operation-id for retries.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/CollectionParameters.collectionId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeParameters.cubeId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeConditionalParameters"
+          },
+          {
+            "$ref": "#/parameters/DatacubeActionParameters.operationId"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Item identities and, for grouped outputs, an existing group.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DatacubeUpdateContent"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "An accepted maintenance request and its existing INMA operation monitor.",
+            "schema": {
+              "$ref": "#/definitions/Operation"
+            },
+            "headers": {
+              "location": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL of the operation monitor."
+              },
+              "operation-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Identifier of the accepted operation."
+              },
+              "operation-location": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL to poll for operation status. Follow it unchanged, including api-version."
+              },
+              "retry-after": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Number of seconds to wait before polling again."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Re-evaluate a changed item in an existing flat datacube": {
+            "$ref": "./examples/Datacubes_UpdateItems.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "operation-location"
+        },
+        "x-ms-long-running-operation": true
+      }
+    },
+    "/stac/collections/{collectionId}/datacubes/{cubeId}:reconcile": {
+      "post": {
+        "operationId": "Datacubes_Reconcile",
+        "tags": [
+          "Datacubes"
+        ],
+        "description": "Reconcile against the complete saved selection, including unknown\ndeletions. Requires catalog contributor permission. For a grouped\ndatacube, reconcile one group at a time; a new group must match groupBy.\nRequires a definition-managed Icechunk asset with the saved layout;\nzarr_v3 cubes support create only, so this action returns 409 for them.\n\nInvalid input returns 400 (x-ms-error-code: ValidationError). A missing\ncollection returns 404 with \"Collection not found\"; a missing definition\nor required asset returns an empty 404. Neither sets x-ms-error-code. An incompatible\nasset, active operation, or conflicting operation ID returns 409\n(x-ms-error-code: DatacubeConflict); a collection being deleted returns\n409 (x-ms-error-code: CollectionBeingDeleted). A failed If-Match returns\n412 (x-ms-error-code: DatacubePreconditionFailed). Repeatability headers\nreturn an empty 501 without an x-ms-error-code; use operation-id for retries.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/CollectionParameters.collectionId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeParameters.cubeId"
+          },
+          {
+            "$ref": "#/parameters/DatacubeConditionalParameters"
+          },
+          {
+            "$ref": "#/parameters/DatacubeActionParameters.operationId"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Output group to reconcile. Omit the body for a flat cube.",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/DatacubeReconcileContent"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "An accepted maintenance request and its existing INMA operation monitor.",
+            "schema": {
+              "$ref": "#/definitions/Operation"
+            },
+            "headers": {
+              "location": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL of the operation monitor."
+              },
+              "operation-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Identifier of the accepted operation."
+              },
+              "operation-location": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL to poll for operation status. Follow it unchanged, including api-version."
+              },
+              "retry-after": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Number of seconds to wait before polling again."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Reconcile a flat datacube against the complete saved selection": {
+            "$ref": "./examples/Datacubes_Reconcile.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "operation-location"
+        },
+        "x-ms-long-running-operation": true
       }
     },
     "/stac/collections/{collectionId}/items": {
@@ -23967,6 +24599,760 @@
             "name": "turbo_r",
             "value": "turbo_r",
             "description": "Reversed turbo colormap"
+          }
+        ]
+      }
+    },
+    "Datacube": {
+      "type": "object",
+      "description": "A saved definition and the current state of its independently published asset.",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/DatacubeAssetId",
+          "description": "Identifier of the definition and its published collection asset."
+        },
+        "definition": {
+          "$ref": "#/definitions/DatacubeDefinition",
+          "description": "Saved source selection and layout."
+        },
+        "revision": {
+          "$ref": "#/definitions/Azure.Core.uuid",
+          "description": "Revision of the saved selection and layout. Not the HTTP ETag."
+        },
+        "assetExists": {
+          "type": "boolean",
+          "description": "Whether the output asset exists."
+        },
+        "requiresReconciliation": {
+          "type": "boolean",
+          "description": "Whether the saved selection must be reconciled before an incremental update."
+        },
+        "activeOperationId": {
+          "$ref": "#/definitions/Azure.Core.uuid",
+          "description": "Active maintenance operation, if any."
+        }
+      },
+      "required": [
+        "id",
+        "definition",
+        "revision",
+        "assetExists",
+        "requiresReconciliation"
+      ]
+    },
+    "DatacubeAcceptedResult": {
+      "type": "object",
+      "description": "An accepted maintenance request and its existing INMA operation monitor.",
+      "properties": {
+        "body": {
+          "$ref": "#/definitions/Operation",
+          "description": "The accepted BuildDatacube operation."
+        }
+      },
+      "required": [
+        "body"
+      ]
+    },
+    "DatacubeAssetId": {
+      "type": "string",
+      "description": "Collection asset identifier.",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "DatacubeChunkLength": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Chunk length along one dimension. A chunk spans at least one element.",
+      "minimum": 1
+    },
+    "DatacubeCodec": {
+      "type": "object",
+      "description": "One codec in a materialized Zarr v3 compression pipeline.",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/DatacubeCodecName",
+          "description": "Codec name. Supported values are zstd, gzip, blosc and crc32c."
+        },
+        "configuration": {
+          "type": "object",
+          "description": "Codec configuration, passed to the Zarr v3 codec.",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "DatacubeCodecContent": {
+      "type": "object",
+      "description": "One codec to write in a materialized Zarr v3 compression pipeline.",
+      "properties": {
+        "configuration": {
+          "type": "object",
+          "description": "Codec configuration, passed to the Zarr v3 codec.",
+          "additionalProperties": {}
+        },
+        "name": {
+          "$ref": "#/definitions/DatacubeWriteCodecName",
+          "description": "Codec name. Supported values are zstd, gzip, blosc and crc32c."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "DatacubeCodecName": {
+      "$ref": "#/definitions/DatacubeWriteCodecName",
+      "x-nullable": false
+    },
+    "DatacubeConcatDimensionSource": {
+      "type": "string",
+      "description": "Coordinate source for the concatenation axis. The service currently accepts\nonly asset and stac; SDKs can represent future values.",
+      "enum": [
+        "asset",
+        "stac"
+      ],
+      "x-ms-enum": {
+        "name": "DatacubeConcatDimensionSource",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Asset",
+            "value": "asset",
+            "description": "Use the source file's coordinate."
+          },
+          {
+            "name": "Stac",
+            "value": "stac",
+            "description": "Use the STAC item timestamp."
+          }
+        ]
+      }
+    },
+    "DatacubeCreateContent": {
+      "type": "object",
+      "description": "Start a build using the saved definition without overrides.",
+      "additionalProperties": false
+    },
+    "DatacubeCreatedResult": {
+      "type": "object",
+      "description": "The newly saved definition and where to retrieve it.",
+      "properties": {
+        "body": {
+          "$ref": "#/definitions/Datacube",
+          "description": "New definition and observed asset state."
+        }
+      },
+      "required": [
+        "body"
+      ]
+    },
+    "DatacubeDefinition": {
+      "type": "object",
+      "description": "Saved source selection and layout for a datacube.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Display title.",
+          "maxLength": 1024,
+          "x-nullable": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description.",
+          "maxLength": 8192,
+          "x-nullable": true
+        },
+        "source": {
+          "$ref": "#/definitions/DatacubeSource",
+          "description": "Omit to select all item assets in the route's collection.",
+          "x-nullable": true
+        },
+        "concatDimension": {
+          "$ref": "#/definitions/DatacubeSourceName",
+          "description": "Explicit dimension along which to concatenate the source data."
+        },
+        "concatDimensionSource": {
+          "type": "string",
+          "description": "\"asset\" uses the source coordinate. \"stac\" creates a new axis from each\nitem's timezone-aware properties.datetime, converted to UTC. The build\nfails if a timestamp is missing or invalid, or the axis already exists.",
+          "default": "asset",
+          "enum": [
+            "asset",
+            "stac"
+          ],
+          "x-ms-enum": {
+            "name": "DatacubeConcatDimensionSource",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "Asset",
+                "value": "asset",
+                "description": "Use the source file's coordinate."
+              },
+              {
+                "name": "Stac",
+                "value": "stac",
+                "description": "Use the STAC item timestamp."
+              }
+            ]
+          }
+        },
+        "variables": {
+          "type": "array",
+          "description": "Source variables to include. Omit to include every variable.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "format": {
+          "type": "string",
+          "description": "Output store format. icechunk references the source bytes in place and\nsupports create, update and reconcile. zarr_v3 materializes a standalone\nstore and supports create only.",
+          "default": "icechunk",
+          "enum": [
+            "icechunk",
+            "zarr_v3"
+          ],
+          "x-ms-enum": {
+            "name": "DatacubeFormat",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "Icechunk",
+                "value": "icechunk",
+                "description": "Virtual Icechunk store that references the source bytes in place."
+              },
+              {
+                "name": "ZarrV3",
+                "value": "zarr_v3",
+                "description": "Materialized Zarr v3 store that decodes the source bytes into a store\nthat stands on its own. Supports create only; update and reconcile\nreturn 409."
+              }
+            ]
+          }
+        },
+        "groupBy": {
+          "type": "array",
+          "description": "Ordered, unique STAC property names for independent output groups. Omit\nfor a flat cube. Grouped cubes support only icechunk; the service rejects\ngroupBy for zarr_v3 with 400.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/DatacubeSourceName"
+          }
+        },
+        "encoding": {
+          "$ref": "#/definitions/DatacubeEncoding",
+          "description": "Output encoding applied to every variable. Only valid when format is zarr_v3."
+        },
+        "variableEncoding": {
+          "type": "object",
+          "description": "Per-variable encoding overrides, keyed by variable name. Only valid when format is zarr_v3.",
+          "additionalProperties": {
+            "$ref": "#/definitions/DatacubeEncoding"
+          }
+        }
+      },
+      "required": [
+        "concatDimension"
+      ],
+      "additionalProperties": false
+    },
+    "DatacubeDefinitionContent": {
+      "type": "object",
+      "description": "Definition to save without building a datacube.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Display title.",
+          "maxLength": 1024,
+          "x-nullable": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description.",
+          "maxLength": 8192,
+          "x-nullable": true
+        },
+        "source": {
+          "$ref": "#/definitions/DatacubeSource",
+          "description": "Omit to select all item assets in the route's collection.",
+          "x-nullable": true
+        },
+        "concatDimension": {
+          "$ref": "#/definitions/DatacubeSourceName",
+          "description": "Explicit dimension along which to concatenate the source data."
+        },
+        "concatDimensionSource": {
+          "type": "string",
+          "description": "\"asset\" uses the source coordinate. \"stac\" creates a new axis from each\nitem's timezone-aware properties.datetime, converted to UTC. The build\nfails if a timestamp is missing or invalid, or the axis already exists.",
+          "default": "asset",
+          "enum": [
+            "asset",
+            "stac"
+          ],
+          "x-ms-enum": {
+            "name": "DatacubeConcatDimensionSource",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "Asset",
+                "value": "asset",
+                "description": "Use the source file's coordinate."
+              },
+              {
+                "name": "Stac",
+                "value": "stac",
+                "description": "Use the STAC item timestamp."
+              }
+            ]
+          }
+        },
+        "variables": {
+          "type": "array",
+          "description": "Source variables to include. Omit to include every variable.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "groupBy": {
+          "type": "array",
+          "description": "Ordered, unique STAC property names for independent output groups. Omit\nfor a flat cube. Grouped cubes support only icechunk; the service rejects\ngroupBy for zarr_v3 with 400.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/DatacubeSourceName"
+          }
+        },
+        "format": {
+          "type": "string",
+          "description": "Output store format. Defaults to icechunk.",
+          "default": "icechunk",
+          "enum": [
+            "icechunk",
+            "zarr_v3"
+          ],
+          "x-ms-enum": {
+            "name": "DatacubeWriteFormat",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "Icechunk",
+                "value": "icechunk",
+                "description": "Virtual Icechunk store that references the source bytes in place."
+              },
+              {
+                "name": "ZarrV3",
+                "value": "zarr_v3",
+                "description": "Materialized Zarr v3 store that decodes the source bytes into a store\nthat stands on its own. Supports create only; update and reconcile\nreturn 409."
+              }
+            ]
+          }
+        },
+        "encoding": {
+          "$ref": "#/definitions/DatacubeEncodingContent",
+          "description": "Output encoding applied to every variable. Only valid when format is zarr_v3."
+        },
+        "variableEncoding": {
+          "type": "object",
+          "description": "Per-variable encoding overrides, keyed by variable name. Only valid when format is zarr_v3.",
+          "additionalProperties": {
+            "$ref": "#/definitions/DatacubeEncodingContent"
+          }
+        }
+      },
+      "required": [
+        "concatDimension"
+      ],
+      "additionalProperties": false
+    },
+    "DatacubeDefinitionPatch": {
+      "type": "object",
+      "description": "Changes to apply to an existing datacube definition. Null removes a property before validation.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Display title.",
+          "maxLength": 1024,
+          "x-nullable": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description.",
+          "maxLength": 8192,
+          "x-nullable": true
+        },
+        "concatDimension": {
+          "$ref": "#/definitions/DatacubeSourceName",
+          "description": "Explicit dimension along which to concatenate the source data."
+        },
+        "source": {
+          "$ref": "#/definitions/DatacubeSourcePatch",
+          "description": "Update or remove the source selection.",
+          "x-nullable": true
+        },
+        "concatDimensionSource": {
+          "$ref": "#/definitions/DatacubeConcatDimensionSource",
+          "description": "Change the coordinate source or restore the default.",
+          "x-nullable": true
+        },
+        "variables": {
+          "type": "array",
+          "description": "Replace the selected source variables.",
+          "x-nullable": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "format": {
+          "$ref": "#/definitions/DatacubeWriteFormat",
+          "description": "Change the output store format or restore the default icechunk.",
+          "x-nullable": true
+        },
+        "groupBy": {
+          "type": "array",
+          "description": "Replace the ordered STAC properties that define the output groups.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "x-nullable": true,
+          "items": {
+            "$ref": "#/definitions/DatacubeSourceName"
+          }
+        },
+        "encoding": {
+          "$ref": "#/definitions/DatacubeEncodingPatch",
+          "description": "Update or remove the output encoding. Only valid when the resulting format is zarr_v3.",
+          "x-nullable": true
+        },
+        "variableEncoding": {
+          "type": "object",
+          "description": "Update or remove the per-variable encoding overrides. Set a named entry\nto null to remove that variable's override; omitted entries are unchanged.\nOnly valid when the resulting format is zarr_v3.",
+          "x-nullable": true,
+          "additionalProperties": {
+            "$ref": "#/definitions/DatacubeEncodingPatch",
+            "x-nullable": true
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DatacubeEncoding": {
+      "type": "object",
+      "description": "Storage layout of a materialized cube. Only valid when format is zarr_v3;\nan Icechunk store references its sources' own chunks and codecs, so the\nservice rejects encoding for icechunk with 400.",
+      "properties": {
+        "chunks": {
+          "type": "object",
+          "description": "Chunk length per dimension name. Dimensions left out keep the length the sources suggest.",
+          "additionalProperties": {
+            "$ref": "#/definitions/DatacubeChunkLength"
+          }
+        },
+        "codecs": {
+          "type": "array",
+          "description": "Compression pipeline. Omit to keep the sources' encoding; send an empty list to store uncompressed.",
+          "items": {
+            "$ref": "#/definitions/DatacubeCodec"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DatacubeEncodingContent": {
+      "type": "object",
+      "description": "Storage layout for a materialized Zarr v3 cube.",
+      "properties": {
+        "chunks": {
+          "type": "object",
+          "description": "Chunk length per dimension name. Dimensions left out keep the length the sources suggest.",
+          "additionalProperties": {
+            "$ref": "#/definitions/DatacubeChunkLength"
+          }
+        },
+        "codecs": {
+          "type": "array",
+          "description": "Compression pipeline. Omit to keep the sources' encoding; send an empty list to store uncompressed.",
+          "items": {
+            "$ref": "#/definitions/DatacubeCodecContent"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DatacubeEncodingPatch": {
+      "type": "object",
+      "description": "Changes to apply to a materialized Zarr v3 encoding. Null removes a property.",
+      "properties": {
+        "chunks": {
+          "type": "object",
+          "description": "Update or remove chunk lengths per dimension name. Set a named entry to\nnull to remove its override; omitted entries are unchanged.",
+          "x-nullable": true,
+          "additionalProperties": {
+            "$ref": "#/definitions/DatacubeChunkLength",
+            "x-nullable": true
+          }
+        },
+        "codecs": {
+          "type": "array",
+          "description": "Replace or remove the compression pipeline.",
+          "x-nullable": true,
+          "items": {
+            "$ref": "#/definitions/DatacubeCodecContent"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DatacubeFormat": {
+      "$ref": "#/definitions/DatacubeWriteFormat",
+      "x-nullable": false
+    },
+    "DatacubeGroupPath": {
+      "type": "string",
+      "description": "Exact relative group path, preserving Unicode, spaces, and case.",
+      "minLength": 1,
+      "pattern": "^(?!(?:[^/]+/)*(?:\\.|\\.\\.|_array_wizard)(?:/|$))[^/\\\\]+(?:/[^/\\\\]+)*$"
+    },
+    "DatacubeItem": {
+      "type": "object",
+      "description": "An exact STAC item identity, including an item that has been deleted.",
+      "properties": {
+        "collectionId": {
+          "$ref": "#/definitions/DatacubeSourceName",
+          "description": "Defaults to the definition's source collection, not the route's collection."
+        },
+        "itemId": {
+          "$ref": "#/definitions/DatacubeItemId",
+          "description": "Item identifier in the source collection."
+        }
+      },
+      "required": [
+        "itemId"
+      ],
+      "additionalProperties": false
+    },
+    "DatacubeItemId": {
+      "type": "string",
+      "description": "Source item identifier. The service limits it to 1024 UTF-16 code units.",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+    },
+    "DatacubePagedResponse": {
+      "type": "object",
+      "description": "Generic paged response model",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The items on the page",
+          "items": {
+            "$ref": "#/definitions/Datacube"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "Link to the next page of results"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "DatacubeReconcileContent": {
+      "type": "object",
+      "description": "Reconcile the complete saved selection for a flat cube or a single grouped output.",
+      "properties": {
+        "group": {
+          "$ref": "#/definitions/DatacubeGroupPath",
+          "description": "Required for a grouped cube; omit for a flat cube. Can name a new group matching groupBy."
+        }
+      },
+      "additionalProperties": false
+    },
+    "DatacubeResult": {
+      "type": "object",
+      "description": "The current saved definition and its ETag.",
+      "properties": {
+        "body": {
+          "$ref": "#/definitions/Datacube",
+          "description": "Saved definition and observed asset state."
+        }
+      },
+      "required": [
+        "body"
+      ]
+    },
+    "DatacubeSource": {
+      "type": "object",
+      "description": "The selection of item assets to include in a datacube.",
+      "properties": {
+        "collectionId": {
+          "$ref": "#/definitions/DatacubeSourceName",
+          "description": "Source collection in this catalog. Defaults to the route's collection."
+        },
+        "group": {
+          "$ref": "#/definitions/DatacubeGroupPath",
+          "description": "Exact native dataset group. Immutable once the asset is published."
+        },
+        "assetKeys": {
+          "type": "array",
+          "description": "Asset keys to read from each item. Empty selects all item assets.",
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/DatacubeSourceName"
+          }
+        },
+        "filter": {
+          "type": "object",
+          "description": "CQL2 JSON filter. A definition can be saved even if the selection matches no source assets.",
+          "additionalProperties": {}
+        },
+        "sortBy": {
+          "type": "array",
+          "description": "Item properties to sort by, ascending. Empty orders by item ID.",
+          "default": [],
+          "items": {
+            "$ref": "#/definitions/DatacubeSourceName"
+          }
+        },
+        "skipMissingAssets": {
+          "type": "boolean",
+          "description": "Skip missing selected asset keys, not authentication, transport, or parsing failures.",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "DatacubeSourceName": {
+      "type": "string",
+      "description": "Source identifier or property name containing at least one non-whitespace character.",
+      "minLength": 1,
+      "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+    },
+    "DatacubeSourcePatch": {
+      "type": "object",
+      "description": "Changes to apply to an existing source selection. Null removes a property.",
+      "properties": {
+        "collectionId": {
+          "$ref": "#/definitions/DatacubeSourceName",
+          "description": "Change the source collection.",
+          "x-nullable": true
+        },
+        "group": {
+          "$ref": "#/definitions/DatacubeGroupPath",
+          "description": "Change the selected native dataset group.",
+          "x-nullable": true
+        },
+        "assetKeys": {
+          "type": "array",
+          "description": "Replace the selected asset keys.",
+          "x-nullable": true,
+          "items": {
+            "$ref": "#/definitions/DatacubeSourceName"
+          }
+        },
+        "filter": {
+          "type": "object",
+          "description": "Update the CQL2 JSON filter.",
+          "x-nullable": true,
+          "additionalProperties": {}
+        },
+        "sortBy": {
+          "type": "array",
+          "description": "Replace the sort properties.",
+          "x-nullable": true,
+          "items": {
+            "$ref": "#/definitions/DatacubeSourceName"
+          }
+        },
+        "skipMissingAssets": {
+          "type": "boolean",
+          "description": "Change whether to skip missing selected asset keys.",
+          "x-nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "DatacubeUpdateContent": {
+      "type": "object",
+      "description": "Re-evaluate only the named items against the saved definition.",
+      "properties": {
+        "group": {
+          "$ref": "#/definitions/DatacubeGroupPath",
+          "description": "Required for a grouped cube; omit for a flat cube. Only this output group is affected."
+        },
+        "items": {
+          "type": "array",
+          "description": "Unique items in the definition's source collection. Contributions outside this list are preserved.",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/DatacubeItem"
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "DatacubeWriteCodecName": {
+      "type": "string",
+      "description": "Zarr v3 codec for definition writes. The service currently accepts only\nzstd, gzip, blosc and crc32c; SDKs can represent future values.",
+      "enum": [
+        "zstd",
+        "gzip",
+        "blosc",
+        "crc32c"
+      ],
+      "x-ms-enum": {
+        "name": "DatacubeWriteCodecName",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Zstd",
+            "value": "zstd",
+            "description": "Zstandard compression."
+          },
+          {
+            "name": "Gzip",
+            "value": "gzip",
+            "description": "Gzip compression."
+          },
+          {
+            "name": "Blosc",
+            "value": "blosc",
+            "description": "Blosc compression."
+          },
+          {
+            "name": "Crc32c",
+            "value": "crc32c",
+            "description": "CRC32C checksum."
+          }
+        ]
+      }
+    },
+    "DatacubeWriteFormat": {
+      "type": "string",
+      "description": "Storage format for definition writes. The service currently accepts only\nicechunk and zarr_v3; SDKs can represent future values.",
+      "enum": [
+        "icechunk",
+        "zarr_v3"
+      ],
+      "x-ms-enum": {
+        "name": "DatacubeWriteFormat",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Icechunk",
+            "value": "icechunk",
+            "description": "Virtual Icechunk store that references the source bytes in place."
+          },
+          {
+            "name": "ZarrV3",
+            "value": "zarr_v3",
+            "description": "Materialized Zarr v3 store that decodes the source bytes into a store\nthat stands on its own. Supports create only; update and reconcile\nreturn 409."
           }
         ]
       }
@@ -29343,6 +30729,36 @@
       "type": "string",
       "x-ms-parameter-location": "method",
       "x-ms-client-name": "subdatasetName"
+    },
+    "DatacubeActionParameters.operationId": {
+      "name": "operation-id",
+      "in": "header",
+      "description": "Identical retries return the same operation. Using the same ID for another request returns 409.",
+      "required": false,
+      "type": "string",
+      "format": "uuid",
+      "x-ms-parameter-location": "method",
+      "x-ms-client-name": "operationId"
+    },
+    "DatacubeConditionalParameters": {
+      "name": "If-Match",
+      "in": "header",
+      "description": "Require a matching ETag, or use \"*\" to require that the definition exists.",
+      "required": false,
+      "type": "string",
+      "x-ms-parameter-location": "method",
+      "x-ms-client-name": "ifMatch"
+    },
+    "DatacubeParameters.cubeId": {
+      "name": "cubeId",
+      "in": "path",
+      "description": "Identifier of the definition and its published collection asset.",
+      "required": true,
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "x-ms-parameter-location": "method"
     },
     "DimensionsQueryParameters.height": {
       "name": "height",

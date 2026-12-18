@@ -23,6 +23,7 @@ import "./sas.tsp";
 
 // InMa
 import "./inma.tsp";
+import "./routes.datacubes.tsp";
 import "./client.tsp";
 
 using TypeSpec.Http;
