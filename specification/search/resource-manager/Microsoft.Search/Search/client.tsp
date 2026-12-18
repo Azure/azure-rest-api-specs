@@ -251,8 +251,10 @@ op searchUpdateCustomization(
   /**
    * The definition of the search service to update.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: SearchServiceUpdate,
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "Documented on the request-options model."
   params?: `search-management-request-options`,
 ): ArmResponse<SearchService> | CloudError;

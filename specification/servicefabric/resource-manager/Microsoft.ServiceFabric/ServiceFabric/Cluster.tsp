@@ -660,6 +660,7 @@ model CertificateDescription {
   /**
    * Thumbprint of the primary certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   thumbprint: string;
 
   /**
@@ -801,6 +802,7 @@ model ClusterPropertiesUpdateParameters {
   /**
    * The upgrade mode of the cluster when new Service Fabric runtime version is available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   upgradeMode?: UpgradeMode = UpgradeMode.Automatic;
 
   /**
@@ -978,16 +980,19 @@ model ClusterUpgradePolicy {
   /**
    * If true, then processes are forcefully restarted during upgrade even when the code version has not changed (the upgrade only changes configuration or data).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   forceRestart?: boolean = false;
 
   /**
    * The maximum amount of time to block processing of an upgrade domain and prevent loss of availability when there are unexpected issues. When this timeout expires, processing of the upgrade domain will proceed regardless of availability loss issues. The timeout is reset at the start of each upgrade domain. The timeout can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   upgradeReplicaSetCheckTimeout: string;
 
   /**
    * The length of time to wait after completing an upgrade domain before performing health checks. The duration can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/known-encoding" "Backwards compatibility with non-standard duration encoding in c#"
   @encode("duration-constant")
   healthCheckWaitDuration: duration;
@@ -995,6 +1000,7 @@ model ClusterUpgradePolicy {
   /**
    * The amount of time that the application or cluster must remain healthy before the upgrade proceeds to the next upgrade domain. The duration can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/known-encoding" "Backwards compatibility with non-standard duration encoding in c#"
   @encode("duration-constant")
   healthCheckStableDuration: duration;
@@ -1002,6 +1008,7 @@ model ClusterUpgradePolicy {
   /**
    * The amount of time to retry health evaluation when the application or cluster is unhealthy before the upgrade rolls back. The timeout can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/known-encoding" "Backwards compatibility with non-standard duration encoding in c#"
   @encode("duration-constant")
   healthCheckRetryTimeout: duration;
@@ -1009,6 +1016,7 @@ model ClusterUpgradePolicy {
   /**
    * The amount of time the overall upgrade has to complete before the upgrade rolls back. The timeout can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/known-encoding" "Backwards compatibility with non-standard duration encoding in c#"
   @encode("duration-constant")
   upgradeTimeout: duration;
@@ -1016,6 +1024,7 @@ model ClusterUpgradePolicy {
   /**
    * The amount of time each upgrade domain has to complete before the upgrade rolls back. The timeout can be in either hh:mm:ss or in d.hh:mm:ss.ms format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/known-encoding" "Backwards compatibility with non-standard duration encoding in c#"
   @encode("duration-constant")
   upgradeDomainTimeout: duration;
@@ -1023,6 +1032,7 @@ model ClusterUpgradePolicy {
   /**
    * The cluster health policy used when upgrading the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   healthPolicy: ClusterHealthPolicy;
 
   /**
@@ -1047,6 +1057,7 @@ model ClusterHealthPolicy {
    * In large clusters, some nodes will always be down or out for repairs, so this percentage should be configured to tolerate that.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   @maxValue(100)
   maxPercentUnhealthyNodes?: int32 = 0;
@@ -1060,6 +1071,7 @@ model ClusterHealthPolicy {
    * The computation rounds up to tolerate one failure on small numbers of applications. Default percentage is zero.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   @maxValue(100)
   maxPercentUnhealthyApplications?: int32 = 0;
@@ -1112,6 +1124,7 @@ model ClusterUpgradeDeltaHealthPolicy {
    * The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is within tolerated limits.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   @maxValue(100)
   maxPercentDeltaUnhealthyNodes: int32 = 0;
@@ -1122,6 +1135,7 @@ model ClusterUpgradeDeltaHealthPolicy {
    * The check is performed after every upgrade domain upgrade completion for all completed upgrade domains to make sure the state of the upgrade domains is within tolerated limits.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   @maxValue(100)
   maxPercentUpgradeDomainDeltaUnhealthyNodes: int32 = 0;
@@ -1132,6 +1146,7 @@ model ClusterUpgradeDeltaHealthPolicy {
    * The check is performed after every upgrade domain upgrade completion to make sure the global state of the cluster is within tolerated limits. System services are not included in this.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   @maxValue(100)
   maxPercentDeltaUnhealthyApplications: int32 = 0;
@@ -1182,6 +1197,7 @@ model ApplicationTypeVersionsCleanupPolicy {
   /**
    * Number of unused versions per application type to keep.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   maxUnusedVersionsToKeep: int64;
 }

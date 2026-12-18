@@ -4317,16 +4317,19 @@ model ScaleSettings {
   /**
    * Max number of nodes to use
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   maxNodeCount: int32;
 
   /**
    * Min number of nodes to use
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   minNodeCount?: int32 = 0;
 
   /**
    * Node Idle Time before scaling down amlCompute. This string needs to be in the RFC Format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   nodeIdleTimeBeforeScaleDown?: duration;
 }
 
@@ -5746,6 +5749,7 @@ model PartialManagedServiceIdentity {
   /**
    * The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Existing API uses additionalProperties pattern"
   userAssignedIdentities?: Record<unknown>;
 }
@@ -8607,6 +8611,7 @@ model ManagedNetworkSettings {
   /**
    * A flag to indicate if monitoring needs to be enabled for the managed network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableNetworkMonitor?: boolean = false;
 
   /**
@@ -8893,6 +8898,7 @@ model WorkspaceUpdateParameters {
   /**
    * Optional. This field is required to be implemented by the RP because AML is supporting more than one tier
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sku?: Azure.ResourceManager.CommonTypes.Sku;
 
   /**
@@ -9054,12 +9060,14 @@ model WorkspacePropertiesUpdateParameters {
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Existing API contract - suppression reason updated"
 model EncryptionUpdateProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "Existing API contract - suppression reason updated"
   keyVaultProperties: EncryptionKeyVaultUpdateProperties;
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Existing API contract - suppression reason updated"
 model EncryptionKeyVaultUpdateProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "Existing API contract - suppression reason updated"
   @minLength(1)
   @pattern("[a-zA-Z0-9_]")
@@ -9077,6 +9085,7 @@ model WorkspaceConnectionPropertiesV2 {
   /**
    * Authentication type of the connection target
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   authType: ConnectionAuthType;
 
   /**

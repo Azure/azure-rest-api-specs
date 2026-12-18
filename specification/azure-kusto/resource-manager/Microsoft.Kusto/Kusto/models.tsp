@@ -1709,6 +1709,7 @@ model AzureSku {
   /**
    * SKU name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: AzureSkuName;
 
   /**
@@ -1719,6 +1720,7 @@ model AzureSku {
   /**
    * SKU tier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   tier: AzureSkuTier;
 }
 
@@ -1813,11 +1815,13 @@ model ClusterProperties {
   /**
    * A boolean value that indicates if the cluster's disks are encrypted.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableDiskEncryption?: boolean = false;
 
   /**
    * A boolean value that indicates if the streaming ingest is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableStreamingIngest?: boolean = false;
 
   /**
@@ -1833,6 +1837,7 @@ model ClusterProperties {
   /**
    * A boolean value that indicates if the purge operations are enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enablePurge?: boolean = false;
 
   /**
@@ -1843,11 +1848,13 @@ model ClusterProperties {
   /**
    * A boolean value that indicates if double encryption is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableDoubleEncryption?: boolean = false;
 
   /**
    * Public network access to the cluster is enabled by default. When disabled, only private endpoint connection to the cluster is allowed
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
@@ -1858,6 +1865,7 @@ model ClusterProperties {
   /**
    * The engine type
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   engineType?: EngineType = EngineType.V3;
 
   /**
@@ -1869,11 +1877,13 @@ model ClusterProperties {
   /**
    * A boolean value that indicates if the cluster could be automatically stopped (due to lack of data or no activity for many days).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableAutoStop?: boolean = true;
 
   /**
    * Whether or not to restrict outbound network access.  Value is optional but if passed in, must be 'Enabled' or 'Disabled'
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   restrictOutboundNetworkAccess?: ClusterNetworkAccessFlag = ClusterNetworkAccessFlag.Disabled;
 
   /**
@@ -1890,6 +1900,7 @@ model ClusterProperties {
   /**
    * Indicates what public IP type to create - IPv4 (default), or DualStack (both IPv4 and IPv6)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   publicIPType?: PublicIPType = PublicIPType.IPv4;
 
@@ -1936,21 +1947,25 @@ model OptimizedAutoscale {
   /**
    * The version of the template defined, for instance 1.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   version: int32;
 
   /**
    * A boolean value that indicate if the optimized autoscale feature is enabled or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isEnabled: boolean;
 
   /**
    * Minimum allowed instances count.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   minimum: int32;
 
   /**
    * Maximum allowed instances count.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   maximum: int32;
 }
 
@@ -1979,6 +1994,7 @@ model VirtualNetworkConfiguration {
   /**
    * When enabled, the cluster is deployed into the configured subnet, when disabled it will be removed from the subnet.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   state?: VnetState = VnetState.Enabled;
 }
 
@@ -2191,6 +2207,7 @@ model ClusterUpdate extends Azure.ResourceManager.CommonTypes.Resource {
   /**
    * Resource location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -2962,6 +2979,7 @@ model ScriptProperties {
   /**
    * Flag that indicates whether to continue if one of the command fails.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   continueOnErrors?: boolean = false;
 
   /**
@@ -2993,6 +3011,7 @@ model SandboxCustomImageProperties {
   /**
    * The language name, for example Python.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   language: Language;
 
   /**
@@ -3056,6 +3075,7 @@ model ManagedPrivateEndpointProperties {
   /**
    * The ARM resource ID of the resource for which the managed private endpoint is created.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   privateLinkResourceId: string;
 
   /**
@@ -3066,6 +3086,7 @@ model ManagedPrivateEndpointProperties {
   /**
    * The groupId in which the managed private endpoint is created.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   groupId: string;
 
   /**

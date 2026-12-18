@@ -139,6 +139,7 @@ model CapacitySku {
   /**
    * Name of the SKU level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 
   /**
@@ -459,6 +460,7 @@ model AutoScaleVCoreSku {
   /**
    * Name of the SKU level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 
   /**

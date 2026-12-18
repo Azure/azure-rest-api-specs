@@ -35,6 +35,7 @@ model ManagedHsm is Azure.ResourceManager.ProxyResource<ManagedHsmProperties> {
   identity?: CommonTypes.ManagedServiceIdentity;
 
   /** The geo-location where the resource lives */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   location?: azureLocation;
 
