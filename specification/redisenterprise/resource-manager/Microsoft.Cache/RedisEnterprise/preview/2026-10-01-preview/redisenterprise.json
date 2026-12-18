@@ -3192,6 +3192,12 @@
           "$ref": "#/definitions/EvictionPolicy",
           "description": "Redis eviction policy - default is VolatileLRU"
         },
+        "ttl": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Default lifetime, in seconds, for newly written cache keys that do not specify an expiration. When omitted, no default expiration is applied.",
+          "minimum": 1
+        },
         "persistence": {
           "$ref": "#/definitions/Persistence",
           "description": "Persistence settings"
