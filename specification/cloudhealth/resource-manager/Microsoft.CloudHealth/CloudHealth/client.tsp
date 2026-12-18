@@ -195,18 +195,6 @@ using Microsoft.CloudHealth;
 );
 @@clientName(LookBackWindow, "DynamicThresholdLookBackWindow", "csharp");
 @@clientName(PublicNetworkAccess, "HealthModelPublicNetworkAccess", "csharp");
-@@clientName(GenevaMetricDimension.operator, "filterOperator", "csharp");
-@@clientName(GenevaMetricsEnvironment.Int, "Integration", "csharp");
-@@clientName(GenevaMetricsEnvironment.UsSec, "USSec", "csharp");
-@@clientName(GenevaMetricsEnvironment.UsNat, "USNat", "csharp");
-@@clientName(GenevaMetricsEnvironment.PPE, "Ppe", "csharp");
-@@clientName(GenevaMetricsSamplingType.Min, "Minimum", "csharp");
-@@clientName(GenevaMetricsSamplingType.Max, "Maximum", "csharp");
-@@clientName(
-  GenevaMetricsSignalDefinitionProperties.`namespace`,
-  "metricNamespace",
-  "csharp"
-);
 
 #suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the public platform signal container as signals are added."
 #suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Preserve the public platform signal container as signals are added."

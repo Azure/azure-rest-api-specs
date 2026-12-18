@@ -170,10 +170,6 @@ union SignalKind {
   AzureResourceMetric: "AzureResourceMetric",
   LogAnalyticsQuery: "LogAnalyticsQuery",
   PrometheusMetricsQuery: "PrometheusMetricsQuery",
-
-  @added(Versions.v2026_12_01_preview)
-  GenevaMetricsQuery: "GenevaMetricsQuery",
-
   ExternalSignal: "External",
 }
 
@@ -375,149 +371,6 @@ model PrometheusMetricsSignalDefinitionProperties
   @minLength(1)
   @maxLength(100)
   timeGrain?: string;
-}
-
-@added(Versions.v2026_12_01_preview)
-@doc("Geneva Metrics environment.")
-union GenevaMetricsEnvironment {
-  string,
-
-  @doc("Production environment.")
-  Production: "Production",
-
-  @doc("Int environment.")
-  Int: "Int",
-
-  @doc("UsSec environment.")
-  UsSec: "UsSec",
-
-  @doc("UsNat environment.")
-  UsNat: "UsNat",
-
-  @doc("PPE environment.")
-  PPE: "PPE",
-
-  @doc("InternalTest environment.")
-  InternalTest: "InternalTest",
-
-  @doc("Bleu environment.")
-  Bleu: "Bleu",
-
-  @doc("Delos environment.")
-  Delos: "Delos",
-
-  @doc("Fairfax environment.")
-  Fairfax: "Fairfax",
-
-  @doc("Mooncake environment.")
-  Mooncake: "Mooncake",
-
-  @doc("GovSG environment.")
-  GovSG: "GovSG",
-}
-
-@added(Versions.v2026_12_01_preview)
-@doc("Filter behavior for a Geneva metric dimension.")
-union GenevaMetricDimensionFilterOperator {
-  string,
-
-  @doc("Include matching dimension values. Omitting values retains all values for the dimension.")
-  Include: "Include",
-
-  @doc("Exclude matching dimension values.")
-  Exclude: "Exclude",
-}
-
-@added(Versions.v2026_12_01_preview)
-@doc("Geneva Metrics sampling type.")
-union GenevaMetricsSamplingType {
-  string,
-
-  @doc("Count sampling type.")
-  Count: "Count",
-
-  @doc("Sum sampling type.")
-  Sum: "Sum",
-
-  @doc("Minimum sampling type.")
-  Min: "Min",
-
-  @doc("Maximum sampling type.")
-  Max: "Max",
-
-  @doc("Average sampling type.")
-  Average: "Average",
-
-  @doc("Nullable average sampling type.")
-  NullableAverage: "NullableAverage",
-
-  @doc("Rate sampling type.")
-  Rate: "Rate",
-
-  @doc("50th percentile sampling type.")
-  Percentile50th: "Percentile50th",
-
-  @doc("75th percentile sampling type.")
-  Percentile75th: "Percentile75th",
-
-  @doc("90th percentile sampling type.")
-  Percentile90th: "Percentile90th",
-
-  @doc("95th percentile sampling type.")
-  Percentile95th: "Percentile95th",
-
-  @doc("99th percentile sampling type.")
-  Percentile99th: "Percentile99th",
-
-  @doc("99.9th percentile sampling type.")
-  Percentile999th: "Percentile999th",
-
-  @doc("99.99th percentile sampling type.")
-  Percentile9999th: "Percentile9999th",
-}
-
-@added(Versions.v2026_12_01_preview)
-@doc("A dimension retained or filtered in a Geneva Metrics query.")
-model GenevaMetricDimension {
-  @doc("The Geneva metric dimension name.")
-  @minLength(1)
-  @maxLength(256)
-  name: string;
-
-  @doc("The dimension filter behavior. Defaults to Include.")
-  operator?: GenevaMetricDimensionFilterOperator = GenevaMetricDimensionFilterOperator.Include;
-
-  @doc("Dimension values to include or exclude. Omit for Include wildcard/fan-out behavior.")
-  @minItems(1)
-  values?: string4096[];
-}
-
-@added(Versions.v2026_12_01_preview)
-@doc("Microsoft Internal only: Geneva Metrics signal definition properties.")
-model GenevaMetricsSignalDefinitionProperties
-  extends SignalDefinitionProperties {
-  @doc("Kind of the signal definition.")
-  signalKind: SignalKind.GenevaMetricsQuery;
-
-  @doc("The Geneva Metrics namespace.")
-  @minLength(1)
-  @maxLength(256)
-  `namespace`: string;
-
-  @doc("Name of the Geneva metric.")
-  @minLength(1)
-  @maxLength(256)
-  metricName: string;
-
-  @doc("Geneva sampling type used to aggregate observations.")
-  samplingType: GenevaMetricsSamplingType;
-
-  @doc("Time range of the signal in ISO 8601 duration format, such as PT5M.")
-  timeGrain: duration;
-
-  @doc("Dimensions to filter and retain in the returned series.")
-  @identifiers(#["name"])
-  dimensions?: GenevaMetricDimension[];
 }
 
 @doc("Signal operator")
@@ -798,10 +651,6 @@ model SignalGroups {
   @doc("Azure Monitor Workspace Signal Group")
   azureMonitorWorkspace?: AzureMonitorWorkspaceSignals;
 
-  @added(Versions.v2026_12_01_preview)
-  @doc("Microsoft Internal only: Geneva Metrics Signal Group")
-  genevaMetrics?: GenevaMetricsSignals;
-
   @doc("Settings for dependency signals to control how the health state of child entities influences the health state of the parent entity.")
   dependencies?: DependenciesSignalGroupV2;
 
@@ -981,18 +830,6 @@ model PrometheusMetricsSignal extends SignalInstanceProperties {
   >>;
 }
 
-@added(Versions.v2026_12_01_preview)
-@doc("A Geneva Metrics signal instance assigned to an entity.")
-model GenevaMetricsSignal extends SignalInstanceProperties {
-  @doc("Kind of the signal instance.")
-  signalKind: SignalKind.GenevaMetricsQuery;
-
-  ...OptionalProperties<OmitProperties<
-    GenevaMetricsSignalDefinitionProperties,
-    "provisioningState" | "tags" | "signalKind"
-  >>;
-}
-
 @added(Versions.v2026_05_01_preview)
 @doc("Status of an Azure Resource Health signal, including availability information reported by Azure Resource Health.")
 model AzureResourceHealthSignalStatus is SignalStatus {
@@ -1113,26 +950,6 @@ model AzureMonitorWorkspaceSignals {
   @maxItems(50)
   @identifiers(#["name"])
   signals?: PrometheusMetricsSignal[];
-}
-
-@added(Versions.v2026_12_01_preview)
-@doc("A grouping of Geneva Metrics signals.")
-model GenevaMetricsSignals {
-  @doc("Reference to the authentication setting used to query Geneva Metrics.")
-  authenticationSetting: authenticationSettingName;
-
-  @doc("The Geneva Metrics environment.")
-  environment: GenevaMetricsEnvironment;
-
-  @doc("The Geneva Metrics account name.")
-  @minLength(1)
-  @maxLength(256)
-  account: string;
-
-  @doc("Signals assigned to this signal group.")
-  @maxItems(50)
-  @identifiers(#["name"])
-  signals?: GenevaMetricsSignal[];
 }
 
 @doc("A grouping of externally submitted signals.")
