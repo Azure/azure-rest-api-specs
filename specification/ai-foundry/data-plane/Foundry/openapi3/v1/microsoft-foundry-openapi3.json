@@ -2487,7 +2487,8 @@
             "DigitalWorker=V1Preview",
             "GitHubCopilot=V1Preview",
             "Skills=V1Preview",
-            "MicrosoftCopilot=V1Preview"
+            "MicrosoftCopilot=V1Preview",
+            "ExternalAgentsRemoteEndpoint=V1Preview"
           ]
         },
         "tags": [
@@ -2787,7 +2788,8 @@
         "x-ms-summary-override": "Update an agent",
         "x-ms-foundry-meta": {
           "conditional_previews": [
-            "A2AAgents=V1Preview"
+            "A2AAgents=V1Preview",
+            "ExternalAgentsRemoteEndpoint=V1Preview"
           ]
         },
         "tags": [
@@ -10558,7 +10560,8 @@
             "DigitalWorker=V1Preview",
             "GitHubCopilot=V1Preview",
             "Skills=V1Preview",
-            "MicrosoftCopilot=V1Preview"
+            "MicrosoftCopilot=V1Preview",
+            "ExternalAgentsRemoteEndpoint=V1Preview"
           ]
         },
         "tags": [
@@ -35388,6 +35391,37 @@
         ],
         "description": "Supported A2A protocol versions."
       },
+      "A2ARemoteEndpoint": {
+        "type": "object",
+        "required": [
+          "protocol",
+          "connection_name"
+        ],
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "a2a"
+            ],
+            "description": "The protocol, always `a2a`."
+          },
+          "connection_name": {
+            "type": "string",
+            "description": "The name of a `RemoteA2A` connection in the same project. Its target is the A2A interface URL advertised\nin the agent's Agent Card, and it holds the authentication settings. A connection can be shared by\nmultiple external agents."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RemoteEndpoint"
+          }
+        ],
+        "description": "An Agent2Agent (A2A) remote endpoint for an external agent. The A2A protocol version and binding are read\nfrom the agent's Agent Card at invocation time.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "ExternalAgentsRemoteEndpoint=V1Preview"
+          ]
+        }
+      },
       "A2ATool": {
         "type": "object",
         "required": [
@@ -35940,6 +35974,7 @@
           "A2AAgents=V1Preview",
           "WorkflowAgents=V1Preview",
           "ExternalAgents=V1Preview",
+          "ExternalAgentsRemoteEndpoint=V1Preview",
           "DraftAgents=V1Preview",
           "VoiceAgents=V1Preview",
           "DigitalWorker=V1Preview",
@@ -42462,7 +42497,8 @@
                 "DigitalWorker=V1Preview",
                 "GitHubCopilot=V1Preview",
                 "Skills=V1Preview",
-                "MicrosoftCopilot=V1Preview"
+                "MicrosoftCopilot=V1Preview",
+                "ExternalAgentsRemoteEndpoint=V1Preview"
               ]
             }
           },
@@ -42507,7 +42543,8 @@
             "DigitalWorker=V1Preview",
             "GitHubCopilot=V1Preview",
             "Skills=V1Preview",
-            "MicrosoftCopilot=V1Preview"
+            "MicrosoftCopilot=V1Preview",
+            "ExternalAgentsRemoteEndpoint=V1Preview"
           ]
         }
       },
@@ -42636,7 +42673,8 @@
                 "DigitalWorker=V1Preview",
                 "GitHubCopilot=V1Preview",
                 "Skills=V1Preview",
-                "MicrosoftCopilot=V1Preview"
+                "MicrosoftCopilot=V1Preview",
+                "ExternalAgentsRemoteEndpoint=V1Preview"
               ]
             }
           },
@@ -47197,6 +47235,15 @@
           "otel_agent_id": {
             "type": "string",
             "description": "The OpenTelemetry agent identifier used to attribute customer-emitted spans to this Foundry agent.\nSpans must include the attribute `gen_ai.agent.id = <otel_agent_id>` to appear under this registration.\nDefaults to the top-level agent name when omitted. Provide an explicit value only for migration scenarios\nwhere the running external agent already emits a stable id that differs from the Foundry agent name.\nThe resolved value is always echoed on read."
+          },
+          "remote_endpoint": {
+            "$ref": "#/components/schemas/RemoteEndpoint",
+            "description": "Optional remote endpoint that Foundry can call to invoke the external agent, for example as an evaluation\ntarget. When omitted, the agent is registered for trace-based experiences only and Foundry never calls it.\nEvaluating an agent through its remote endpoint also requires the agent to export OpenTelemetry spans with\n`gen_ai.agent.id = <otel_agent_id>` to the project's Application Insights connection.\n(Preview) Setting `remote_endpoint` requires `Foundry-Features: ExternalAgentsRemoteEndpoint=V1Preview`\nwhen creating or updating the agent definition.",
+            "x-ms-foundry-meta": {
+              "conditional_previews": [
+                "ExternalAgentsRemoteEndpoint=V1Preview"
+              ]
+            }
           }
         },
         "allOf": [
@@ -47204,7 +47251,12 @@
             "$ref": "#/components/schemas/AgentDefinition"
           }
         ],
-        "description": "The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).\nRegistration is metadata-only: Foundry records the agent definition to light up observability experiences (traces, evaluations)\nover customer-emitted OpenTelemetry data."
+        "description": "The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).\nFoundry records the agent definition to light up observability experiences (traces, evaluations)\nover customer-emitted OpenTelemetry data. When `remote_endpoint` is provided, Foundry evaluations can also\ncall the agent through the referenced project connection, for example to run dataset evaluations with the\nexisting agent target. Foundry never hosts the external runtime.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "ExternalAgents=V1Preview"
+          ]
+        }
       },
       "FabricDataAgentToolCall": {
         "type": "object",
@@ -104035,6 +104087,49 @@
           ]
         }
       },
+      "RemoteEndpoint": {
+        "type": "object",
+        "required": [
+          "protocol"
+        ],
+        "properties": {
+          "protocol": {
+            "$ref": "#/components/schemas/RemoteEndpointProtocol",
+            "description": "The protocol used to invoke the external agent."
+          }
+        },
+        "discriminator": {
+          "propertyName": "protocol",
+          "mapping": {
+            "a2a": "#/components/schemas/A2ARemoteEndpoint"
+          }
+        },
+        "description": "A remote endpoint for an external agent, keyed by `protocol`. Endpoint URLs and credentials live in\nproject connections; credentials are never part of the agent definition.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "ExternalAgentsRemoteEndpoint=V1Preview"
+          ]
+        }
+      },
+      "RemoteEndpointProtocol": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "a2a"
+            ]
+          }
+        ],
+        "description": "The protocol used to invoke an external agent's remote endpoint.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "ExternalAgentsRemoteEndpoint=V1Preview"
+          ]
+        }
+      },
       "ResponseRetrievalItemGenerationParams": {
         "type": "object",
         "required": [
@@ -111714,7 +111809,8 @@
                 "DigitalWorker=V1Preview",
                 "GitHubCopilot=V1Preview",
                 "Skills=V1Preview",
-                "MicrosoftCopilot=V1Preview"
+                "MicrosoftCopilot=V1Preview",
+                "ExternalAgentsRemoteEndpoint=V1Preview"
               ]
             }
           },
@@ -111732,7 +111828,8 @@
             "DigitalWorker=V1Preview",
             "GitHubCopilot=V1Preview",
             "Skills=V1Preview",
-            "MicrosoftCopilot=V1Preview"
+            "MicrosoftCopilot=V1Preview",
+            "ExternalAgentsRemoteEndpoint=V1Preview"
           ]
         }
       },
