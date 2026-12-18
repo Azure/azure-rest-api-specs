@@ -2,12 +2,14 @@ import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
 import "@typespec/openapi";
 import "@typespec/rest";
+import "@typespec/versioning";
 import "./models.tsp";
 
 using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Dynatrace.Observability;
 /**
@@ -86,9 +88,20 @@ interface MonitorResources {
   >;
 
   /**
+   * Gets the user account credentials for a Monitor
+   */
+  @removed(Versions.v2022_10_01_preview)
+  getAccountCredentials is ArmResourceActionSync<
+    MonitorResource,
+    void,
+    ArmResponse<AccountInfoSecure>
+  >;
+
+  /**
    * Returns the payload that needs to be passed in the request body for installing Dynatrace agent on a VM.
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2022_10_01_preview)
   getVMHostPayload is ArmResourceActionSync<
     MonitorResource,
     void,
@@ -98,6 +111,7 @@ interface MonitorResources {
   /**
    * Performs Dynatrace agent install/uninstall action through the Azure Dynatrace resource on the provided list of resources.
    */
+  @added(Versions.v2024_04_24)
   manageAgentInstallation is ArmResourceActionSync<
     MonitorResource,
     ManageAgentInstallationRequest,
@@ -105,8 +119,31 @@ interface MonitorResources {
   >;
 
   /**
+   * Lists the compute resources monitored by current monitor.
+   */
+  @added(Dynatrace.Observability.Versions.v2025_11_03_preview)
+  @list
+  listMonitoredComputeResources is ArmResourceActionSync<
+    MonitorResource,
+    MonitoredComputeResourcesRequest,
+    ArmResponse<MonitoredComputeResourceListResponse>,
+    OptionalRequestBody = true
+  >;
+
+  /**
+   * Manages Dynatrace MCP connectors to add/remove through the Azure Dynatrace resource on the provided list of resources.
+   */
+  @added(Dynatrace.Observability.Versions.v2025_11_03_preview)
+  manageSreAgentConnectors is ArmResourceActionSync<
+    MonitorResource,
+    SreAgentConnectorRequest,
+    ArmResponse<SreAgentConfigurationListResponse>
+  >;
+
+  /**
    * List the VM/VMSS resources currently being monitored by the Dynatrace resource.
    */
+  @added(Versions.v2022_10_01_preview)
   @list
   listHosts is ArmResourceActionSync<
     MonitorResource,
@@ -117,6 +154,7 @@ interface MonitorResources {
   /**
    * Get metric status
    */
+  @added(Versions.v2023_04_20_preview)
   getMetricStatus is ArmResourceActionSync<
     MonitorResource,
     MetricStatusRequest,
@@ -127,6 +165,7 @@ interface MonitorResources {
   /**
    * Gets list of App Services with Dynatrace PaaS OneAgent enabled
    */
+  @added(Versions.v2022_10_01_preview)
   @list
   listAppServices is ArmResourceActionSync<
     MonitorResource,
@@ -137,6 +176,7 @@ interface MonitorResources {
   /**
    * Upgrades the billing Plan for Dynatrace monitor resource.
    */
+  @added(Versions.v2023_09_12_preview)
   upgradePlan is ArmResourceActionAsyncBase<
     MonitorResource,
     UpgradePlanRequest,
@@ -148,6 +188,7 @@ interface MonitorResources {
    * Gets the SSO configuration details from the partner.
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2022_10_01_preview)
   getSSODetails is ArmResourceActionSync<
     MonitorResource,
     SSODetailsRequest,
@@ -158,11 +199,22 @@ interface MonitorResources {
   /**
    * Gets all the Dynatrace environments that a user can link a azure resource to
    */
+  @added(Versions.v2022_10_01_preview)
   @list
   listLinkableEnvironments is ArmResourceActionSync<
     MonitorResource,
     LinkableEnvironmentRequest,
     ArmResponse<LinkableEnvironmentListResponse>
+  >;
+
+  /**
+   * Get the latest SaaS linked to the dynatrace account of the underlying monitor.
+   */
+  @added(Dynatrace.Observability.Versions.v2026_01_07_preview)
+  latestLinkedSaaS is ArmResourceActionSync<
+    MonitorResource,
+    void,
+    ArmResponse<LatestLinkedSaaSResponse>
   >;
 }
 
@@ -180,6 +232,10 @@ interface MonitorResources {
   "List of resources and action"
 );
 @@doc(
+  MonitorResources.listMonitoredComputeResources::parameters.body,
+  "Request body to filter compute resources by resource type."
+);
+@@doc(
   MonitorResources.getMetricStatus::parameters.body,
   "The details of the metric status request."
 );
@@ -194,4 +250,28 @@ interface MonitorResources {
 @@doc(
   MonitorResources.listLinkableEnvironments::parameters.body,
   "The details of the linkable environment request."
+);
+@@added(
+  MonitorResources.listMonitoredResources::parameters.body,
+  Versions.v2023_08_22_preview
+);
+@@added(
+  MonitorResources.getMetricStatus::parameters.body,
+  Versions.v2023_08_22_preview
+);
+
+@@returnTypeChangedFrom(
+  MonitorResources.delete,
+  Versions.v2024_04_24_preview,
+
+    | ArmDeletedResponse
+    | ArmDeleteAcceptedLroResponse<ArmCombinedLroHeaders &
+        Azure.Core.Foundations.RetryAfterHeader>
+    | ArmDeletedNoContentResponse
+    | ErrorResponse
+);
+@@returnTypeChangedFrom(
+  MonitorResources.getSSODetails,
+  Versions.v2024_04_24_preview,
+  ArmResponse<SSODetailsResponse> | UnauthorizedNoBody | ErrorResponse
 );
