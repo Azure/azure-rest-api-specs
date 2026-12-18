@@ -101,6 +101,29 @@ updateable status comment on the PR with a link to the Actions run. This is the
 authoritative progress signal for comment-triggered runs, which execute against
 the default branch and may not appear in the PR Checks tab.
 
+### Semantic review completion
+
+The automated workflow publishes a completed `ARM Semantic Review` result only
+after the final independent Critic verification succeeds. Finding or graph
+failures, incomplete reconciliation, coverage expansion/discussion requests,
+and missing or failed dispatches keep the result **Review incomplete** and
+withhold auto-signoff. An earlier success cannot clear a later failure; a
+successful retry within the three-dispatch budget can complete the review.
+
+The publisher checks the declared final verdict against Copilot's structured
+task dispatch, subagent identity, and response in GitHub-hosted agent job logs
+for the same run attempt, PR, and pinned head SHA. A reviewer-authored field,
+quoted marker, or model-writable artifact alone is not proof of verification.
+The Critic's verdict body must agree with its marker. CLI recording must be a
+single literal `safeoutputs record_arm_semantic_review` command matching the
+recorded result; its successful completion must follow the final Critic response.
+For harness retries, evidence is retained only across the same resumed session.
+Unavailable logs also leave the result incomplete. This establishes runtime
+provenance, not proof that the Critic's semantic judgment is correct; it trusts
+GitHub Actions and the configured Copilot runtime, not a compromised runner.
+The shared interactive protocol still treats coverage as advisory for posting;
+automated semantic completion requires coverage approval.
+
 ### Labels
 
 | Label                 | Effect                                                                                                                                                                   |
