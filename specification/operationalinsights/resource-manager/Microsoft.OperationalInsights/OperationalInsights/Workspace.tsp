@@ -156,6 +156,7 @@ alias IntelligencePackOps = Azure.ResourceManager.Legacy.RoutedOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Workspace tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface Workspaces {
   /**

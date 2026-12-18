@@ -31,6 +31,7 @@ model LogicalNetwork
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published LogicalNetwork tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 @tag("ReplicationLogicalNetworks")
 interface LogicalNetworks {

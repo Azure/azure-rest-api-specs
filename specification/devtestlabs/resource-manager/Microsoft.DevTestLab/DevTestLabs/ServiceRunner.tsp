@@ -37,6 +37,7 @@ model ServiceRunner is Azure.ResourceManager.ProxyResource<never, false> {
   identity?: IdentityProperties;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ServiceRunner tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ServiceRunners {
   /**

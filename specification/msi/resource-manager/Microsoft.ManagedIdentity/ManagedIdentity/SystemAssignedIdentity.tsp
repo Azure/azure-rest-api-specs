@@ -32,6 +32,7 @@ model SystemAssignedIdentity
 }
 @@visibility(SystemAssignedIdentity.properties, Lifecycle.Read);
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SystemAssignedIdentity tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface SystemAssignedIdentities {
   /**

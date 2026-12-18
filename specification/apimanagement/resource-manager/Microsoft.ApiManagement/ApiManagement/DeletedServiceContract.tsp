@@ -32,6 +32,7 @@ model DeletedServiceContract
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeletedServiceContract tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface DeletedServiceContracts {
   /**

@@ -72,6 +72,7 @@ interface WorkflowEnvelopeOps
       ResourceName = "SiteSlotWorkflow"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published WorkflowEnvelope tracked resource does not expose a PATCH/PUT operation."
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
 interface WorkflowEnvelopes {
@@ -125,6 +126,7 @@ interface WorkflowEnvelopeOperationGroupOps
       ResourceName = "SiteWorkflow"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published WorkflowEnvelope tracked resource does not expose a PATCH/PUT operation."
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
 interface WorkflowEnvelopeOperationGroup {

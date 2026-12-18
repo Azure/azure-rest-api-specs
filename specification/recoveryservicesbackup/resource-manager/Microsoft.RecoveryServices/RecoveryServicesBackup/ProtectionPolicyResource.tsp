@@ -34,6 +34,7 @@ model ProtectionPolicyResource is ProxyResource<ProtectionPolicy> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectionPolicyResource tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ProtectionPolicies {
   /**
@@ -123,6 +124,7 @@ interface ProtectionPolicyOperationResultOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectionPolicyResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ProtectionPolicyOperationResults {
   /**

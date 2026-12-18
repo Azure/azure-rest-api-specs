@@ -61,6 +61,7 @@ alias JobDetectorPropertyOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ResourceName = "ContainerAppJobDetectorProperty"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Job tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface Jobs {
   /**

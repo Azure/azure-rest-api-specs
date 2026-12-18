@@ -36,6 +36,7 @@ model Cluster is Azure.ResourceManager.TrackedResource<ClusterGetProperties> {
   identity?: ClusterIdentity;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Cluster tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface Clusters {
   /**

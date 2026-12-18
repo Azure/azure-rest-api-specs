@@ -27,6 +27,7 @@ model RollingUpgradeStatusInfo
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RollingUpgradeStatusInfo tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 @tag("VirtualMachineScaleSetRollingUpgrades")
 interface RollingUpgradeStatusInfos {

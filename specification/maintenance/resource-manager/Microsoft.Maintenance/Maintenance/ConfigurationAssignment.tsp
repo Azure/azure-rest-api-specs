@@ -82,6 +82,7 @@ interface ConfigurationAssignmentOps
       "MaintenanceConfigurationAssignment"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ConfigurationAssignment tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ConfigurationAssignments {
   /**
@@ -168,6 +169,7 @@ interface ConfigurationAssignmentOperationGroupOps
       "MaintenanceGroupConfigurationAssignment"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ConfigurationAssignment tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ConfigurationAssignmentOperationGroup {
   /**

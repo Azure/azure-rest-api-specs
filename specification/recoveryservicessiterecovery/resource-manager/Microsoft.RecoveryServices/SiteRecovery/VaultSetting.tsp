@@ -47,6 +47,7 @@ alias VaultOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ErrorType = never
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published VaultSetting tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 @tag("ReplicationVaultSetting")

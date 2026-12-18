@@ -44,6 +44,7 @@ model DatabaseAccountGetResults
   kind?: DatabaseAccountKind = DatabaseAccountKind.GlobalDocumentDB;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DatabaseAccountGetResults tracked resource does not expose a PUT operation."
 @armResourceOperations
 interface DatabaseAccounts {
   /**
