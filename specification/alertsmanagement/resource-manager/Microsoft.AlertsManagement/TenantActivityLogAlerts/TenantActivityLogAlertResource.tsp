@@ -49,11 +49,13 @@ interface TenantActivityLogAlertResources {
   /**
    * Get Tenant Activity Log Alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   get is Extension.Read<ManagementGroup, TenantActivityLogAlertResource>;
 
   /**
    * Create a new Tenant Activity Log Alert rule or update an existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   createOrUpdate is Extension.CreateOrReplaceSync<
     ManagementGroup,
     TenantActivityLogAlertResource
@@ -62,6 +64,7 @@ interface TenantActivityLogAlertResources {
   /**
    * Updates 'tags' and 'enabled' fields in an existing Tenant Alert rule. This method is used to update the Alert rule tags, and to enable or disable the Alert rule. To update other fields use CreateOrUpdate operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @patch(#{ implicitOptionality: false })
   update is Extension.CustomPatchSync<
     ManagementGroup,
@@ -72,6 +75,7 @@ interface TenantActivityLogAlertResources {
   /**
    * Delete a Tenant Activity Log Alert rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   delete is Extension.DeleteSync<
     ManagementGroup,
     TenantActivityLogAlertResource
