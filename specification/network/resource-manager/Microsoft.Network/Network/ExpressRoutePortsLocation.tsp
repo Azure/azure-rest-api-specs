@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * Definition of the ExpressRoutePorts peering location resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.expressRoute)
 @subscriptionResource
 @summary("ExpressRoutePorts Peering Location")
