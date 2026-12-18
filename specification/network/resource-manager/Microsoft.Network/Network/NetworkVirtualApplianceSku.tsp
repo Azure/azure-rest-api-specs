@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * Definition of the NetworkVirtualApplianceSkus resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 @subscriptionResource
 @summary("Available NetworkVirtualApplianceSkus")
@@ -38,6 +39,8 @@ interface NetworkVirtualApplianceSkus {
   /**
    * Retrieves a single available sku for network virtual appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualApplianceSkus")
   get is ArmResourceRead<
     NetworkVirtualApplianceSku,
@@ -48,6 +51,7 @@ interface NetworkVirtualApplianceSkus {
   /**
    * List all SKUs available for a virtual appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualApplianceSkus")
   list is ArmResourceListByParent<
     NetworkVirtualApplianceSku,

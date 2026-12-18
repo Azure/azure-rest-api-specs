@@ -104,6 +104,7 @@ interface FabricMirroringSettings {
       | ArmAcceptedLroResponse
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @doc("List Fabric Mirroring settings by server.")
   listByServer is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<FabricMirroringSetting>;
 }

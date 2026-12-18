@@ -6,6 +6,11 @@ using Azure.ClientGenerator.Core;
 using Azure.ClientGenerator.Core.Legacy;
 using Microsoft.Confluent;
 
+// Go SaaS acronym casing
+@@clientName(ActivateSaaSParameterRequest.saasGuid, "SaaSGUID", "go");
+@@clientName(SaaSResourceDetailsResponse.saasId, "SaaSID", "go");
+@@clientName(OfferDetail.saasResourceId, "SaaSResourceID", "go");
+
 @@clientName(
   Microsoft.Confluent,
   "ConfluentManagementClient",
@@ -351,6 +356,7 @@ using Microsoft.Confluent;
 @@clientName(LogRules, "ConfluentLogRules", "csharp");
 @@clientName(MonitoringStatus, "ConfluentMonitorStatus", "csharp");
 @@clientName(MonitorProperties, "ConfluentMonitorProperties", "csharp");
+@@clientName(MonitorProperties.dictionary, "KeyValuePairs", "csharp");
 @@clientName(LogRules.sendAadLogs, "IsAadLogSendingEnabled", "csharp");
 @@clientName(
   LogRules.sendSubscriptionLogs,

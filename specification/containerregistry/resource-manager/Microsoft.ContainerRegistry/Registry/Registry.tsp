@@ -108,6 +108,7 @@ interface Registries {
   /**
    * Gets the quota usages for the specified container registry.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   listUsages is ArmResourceActionSync<
     Registry,

@@ -78,6 +78,7 @@ model AssetEndpointProfileProperties {
 @doc("Definition of the client authentication mechanism to the server.")
 @renamedFrom(Versions.v2024_09_01_preview, "UserAuthentication")
 model Authentication {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Defines the method to authenticate the user of the client at the server.")
   @renamedFrom(Versions.v2024_09_01_preview, "mode")
   // Default mode is Certificate

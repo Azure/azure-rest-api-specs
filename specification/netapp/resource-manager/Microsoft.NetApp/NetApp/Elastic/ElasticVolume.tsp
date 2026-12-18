@@ -528,18 +528,22 @@ model ElasticExportPolicyRule {
   ruleIndex?: int32;
 
   /** Specifies the Unix file access level for the volume. It encompasses both read-only and read-write permissions. Additionally, NoAccess can be set to block all access to the volume */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   unixAccessRule?: ElasticUnixAccessRule = ElasticUnixAccessRule.NoAccess;
 
   /** Allows clients to access the volume with the NFSv3 protocol. Enable only for NFSv3 type volumes */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   nfsv3?: ElasticNfsv3Access = ElasticNfsv3Access.Disabled;
 
   /** Allows clients to access the volume with at least NFSv4.1 protocol. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   nfsv4?: ElasticNfsv4Access = ElasticNfsv4Access.Disabled;
 
   /** Client ingress specification for the export policy as list of IPv4 CIDRs, IPv4 host addresses and host names. */
   allowedClients?: string[];
 
   /** Indicates whether root access to the volume is granted to clients affected by this rule */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   rootAccess?: ElasticRootAccess = ElasticRootAccess.Disabled;
 }
 

@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * Contains all specific policy signatures overrides for the IDPS
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.firewallPolicy)
 @singleton("default")
 @parentResource(FirewallPolicy)
@@ -61,11 +62,13 @@ interface FirewallPolicyIdpsSignaturesOverrides {
   /**
    * Returns all signatures overrides for a specific policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<SignaturesOverrides, Error = CloudError>;
 
   /**
    * Will override/create a new signature overrides for the policy's IDPS
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   put is ArmResourceCreateOrReplaceSync<
     SignaturesOverrides,
@@ -76,6 +79,7 @@ interface FirewallPolicyIdpsSignaturesOverrides {
   /**
    * Will update the status of policy's signature overrides for IDPS
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   patch is ArmCustomPatchSync<
     SignaturesOverrides,
@@ -86,6 +90,8 @@ interface FirewallPolicyIdpsSignaturesOverrides {
   /**
    * Returns all signatures overrides objects for a specific policy as a list containing a single value.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/firewallPolicies/{firewallPolicyName}/signatureOverrides")
   @get
   list is FirewallPolicyIdpsSignaturesOverridesListOps.ActionSync<

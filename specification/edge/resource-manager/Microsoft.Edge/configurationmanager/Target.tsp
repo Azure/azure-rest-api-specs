@@ -238,6 +238,7 @@ model TargetUpdate {
 
 @doc("Param that indicates if the delete should be forced")
 model ForceDeleteParameter {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing target DELETE requests use forceDelete to control forced deletion."
   @doc("Force delete")
   @query
   forceDelete?: boolean = false;

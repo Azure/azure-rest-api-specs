@@ -114,6 +114,14 @@ that repository rather than editing the synchronized copies here.
 `.github/CODEOWNERS` and non-synchronized `.github/skills/` files are exempt from
 this check. Their normal code-owner review requirements still apply.
 
+## `Eng Common Sync`
+
+The check allows automated sync PRs and skips same-repository
+`merge-main-to-<target>` PRs opened by `azure-sdk-automation[bot]` against that
+target, since those merges can carry changes already synced to `main`. Make
+direct changes in [Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools/tree/main/eng/common)
+and let the sync process propagate them.
+
 ## `SDK Validation *` checks, like `SDK Validation - Go`
 
 > [!IMPORTANT]

@@ -17,6 +17,7 @@ interface AppliancesOperationGroup {
   /**
    * Gets the telemetry config.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @summary("Gets the telemetry config.")
   @autoRoute
   @get

@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * NVA Inbound Security Rule resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 @parentResource(NetworkVirtualAppliance)
 model InboundSecurityRule
@@ -42,11 +43,13 @@ interface InboundSecurityRuleOperationGroup {
   /**
    * Retrieves the available specified Network Virtual Appliance Inbound Security Rules Collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<InboundSecurityRule, Error = CloudError>;
 
   /**
    * Creates or updates the specified Network Virtual Appliance Inbound Security Rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     InboundSecurityRule,
     Error = CloudError
