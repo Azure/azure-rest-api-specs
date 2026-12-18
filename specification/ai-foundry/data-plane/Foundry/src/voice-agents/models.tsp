@@ -1180,6 +1180,12 @@ namespace Azure.AI.Projects {
     @doc("The service could not complete the call admission check.")
     admission_check_failed: "admission_check_failed",
 
+    @doc("The customer rejected the call through the `:reject` action under an inbound call policy.")
+    inbound_call_declined: "inbound_call_declined",
+
+    @doc("The inbound call policy could not produce a decision because the event could not be published or no decision arrived before the deadline; the call was rejected.")
+    inbound_call_policy_failed: "inbound_call_policy_failed",
+
     @doc("The webhook route did not match the resolved voice agent.")
     route_agent_mismatch: "route_agent_mismatch",
 
@@ -1336,6 +1342,13 @@ namespace Azure.AI.Projects {
   model TelephonyCallTransferRequest {
     @doc("The name of a transfer target configured for the voice agent.")
     target: TelephonyTransferTargetName;
+  }
+
+  @doc("Options for accepting a pending inbound call.")
+  @clientName("TelephonyCallAcceptContent", "csharp")
+  model TelephonyCallAcceptRequest {
+    @doc("Values for the structured inputs declared by the voice agent, applied to this call. They override values supplied by the telephony provider for the same keys.")
+    structured_inputs?: Record<unknown>;
   }
 
   @doc("The telephony transfer targets configured for one voice agent.")

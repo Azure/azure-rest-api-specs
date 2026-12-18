@@ -878,6 +878,42 @@ interface AgentTelephony {
     TelephonyCallRecord
   >;
 
+  /** Accepts a pending inbound call for a voice agent whose inbound call policy is in `decide` mode. */
+  @summary("Accept a pending agent telephony call")
+  @post
+  @route("/agents/{agent_name}/telephony/calls/{call_id}:accept")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  acceptTelephonyCall is FoundryDataPlanePreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the voice agent that owns the pending call. */
+      @path agent_name: string;
+
+      /** The service-generated call identifier. */
+      @path call_id: TelephonyCallId;
+
+      ...TelephonyCallAcceptRequest;
+    },
+    TelephonyCallRecord
+  >;
+
+  /** Rejects a pending inbound call for a voice agent whose inbound call policy is in `decide` mode. */
+  @summary("Reject a pending agent telephony call")
+  @post
+  @route("/agents/{agent_name}/telephony/calls/{call_id}:reject")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  rejectTelephonyCall is FoundryDataPlanePreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the voice agent that owns the pending call. */
+      @path agent_name: string;
+
+      /** The service-generated call identifier. */
+      @path call_id: TelephonyCallId;
+    },
+    TelephonyCallRecord
+  >;
+
   /** Returns all transfer targets configured for the voice agent named in the path. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.getTelephonyTransferTargets; renaming it would change the client API."
   @summary("Get agent telephony transfer targets")

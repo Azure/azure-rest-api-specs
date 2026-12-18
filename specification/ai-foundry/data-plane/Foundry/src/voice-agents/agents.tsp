@@ -125,6 +125,64 @@ model VoiceAgentBaseDefinition extends AgentDefinition {
 
   @doc("Persists conversation content and audio in Foundry, not native Live recordings. Defaults to false.")
   store?: boolean = false;
+
+  @doc("Optional telephony settings applied to calls answered by this agent. When omitted, the existing telephony behavior is unchanged. Telephony settings are in preview and require `VoiceAgents=V1Preview`.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  telephony?: VoiceAgentTelephonyConfig;
+}
+
+@doc("Telephony settings for a voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentTelephonyConfig {
+  @doc("Optional policy applied to each inbound call before it is answered. When omitted, inbound calls are answered as before.")
+  inbound_call_policy?: VoiceAgentInboundCallPolicy;
+}
+
+@doc("The type of an inbound call policy. Additional types may be added over time.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentInboundCallPolicyType {
+  string,
+
+  @doc("Publishes an incoming-call event through an Event Grid connection.")
+  event_grid: "event_grid",
+}
+
+@doc("How an inbound call policy affects answering.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentInboundCallPolicyMode {
+  string,
+
+  @doc("Waits up to 5 seconds for the customer to accept or reject the call; otherwise the call is rejected.")
+  decide: "decide",
+
+  @doc("Publishes the event without waiting and answers the call as usual.")
+  notify: "notify",
+}
+
+@doc("A policy applied to each inbound call before it is answered.")
+@discriminator("type")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentInboundCallPolicy {
+  @doc("The inbound call policy type.")
+  type: VoiceAgentInboundCallPolicyType;
+}
+
+@doc("""
+  An inbound call policy that publishes an incoming-call event through an Event Grid connection. In `decide` mode, the
+  customer accepts or rejects the call with the `:accept` or `:reject` telephony call action.
+  """)
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentEventGridInboundCallPolicy extends VoiceAgentInboundCallPolicy {
+  @doc("The inbound call policy type. Always `event_grid`.")
+  type: VoiceAgentInboundCallPolicyType.event_grid;
+
+  @doc("The name of an Event Grid connection in the same project.")
+  @minLength(1)
+  @example("call-events")
+  connection_name: string;
+
+  @doc("Whether to wait for a decision. Defaults to `decide`.")
+  mode?: VoiceAgentInboundCallPolicyMode = VoiceAgentInboundCallPolicyMode.decide;
 }
 
 @doc("Voice protocol; realtime includes cascaded models.")
