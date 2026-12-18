@@ -54,6 +54,7 @@ interface ReservationResponses {
   /**
    * Get specific `Reservation` details.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Get `Reservation` details.")
   @tag("Reservation")
@@ -74,6 +75,7 @@ interface ReservationResponses {
   /**
    * Updates the applied scopes of the `Reservation`.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Updates a `Reservation`.")
   @tag("Reservation")
