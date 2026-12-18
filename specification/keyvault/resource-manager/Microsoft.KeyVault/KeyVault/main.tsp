@@ -61,13 +61,27 @@ enum Versions {
   v2026_05_15: "2026-05-15",
 
   /**
-   * The 2026-10-01-preview API version.
+   * The 2026-12-01 API version.
    */
-  v2026_10_01_preview: "2026-10-01-preview",
+  v2026_12_01: "2026-12-01",
+
+  /**
+   * The 2027-01-01-preview API version.
+   */
+  @Azure.Core.previewVersion
+  v2027_01_01_preview: "2027-01-01-preview",
 }
 
-interface Operations
-  extends Azure.ResourceManager.Legacy.Operations<
-      ArmResponse<OperationListResult>,
-      CloudError
-    > {}
+alias OperationsTemplate = Azure.ResourceManager.Legacy.Operations<
+  ArmResponse<OperationListResult>,
+  CloudError
+>;
+
+interface Operations {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Published ARM operations list uses the legacy CloudError payload."
+  @Versioning.returnTypeChangedFrom(
+    KeyVault.Versions.v2026_12_01,
+    ArmResponse<LegacyOperationListResult> | CloudError
+  )
+  list is OperationsTemplate.list;
+}

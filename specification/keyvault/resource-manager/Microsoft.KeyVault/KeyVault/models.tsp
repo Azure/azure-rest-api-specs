@@ -494,7 +494,7 @@ union ManagedHsmSkuFamily {
 /**
  * This specifies whether token binding is disabled, enabled or enforced.
  */
-@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+@Versioning.added(KeyVault.Versions.v2027_01_01_preview)
 union TokenBindingMode {
   string,
 
@@ -508,7 +508,7 @@ union TokenBindingMode {
 /**
  * Must be one of the following values "NoValidation", "Unattested", "AttestedTrustedLaunch", "AttestedConfidential". Strength of the token binding increases with each value in that order.
  */
-@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+@Versioning.added(KeyVault.Versions.v2027_01_01_preview)
 union TokenBindingStrength {
   string,
 
@@ -1037,7 +1037,7 @@ model ManagedHsmKeyReleasePolicy {
  */
 model VaultCreateOrUpdateParameters {
   /** Managed service identity assigned to the vault. */
-  @Versioning.added(Versions.v2026_10_01_preview)
+  @Versioning.added(Versions.v2027_01_01_preview)
   identity?: CommonTypes.ManagedServiceIdentity;
 
   /**
@@ -1160,19 +1160,19 @@ model VaultProperties {
   /**
    * Property to specify whether the vault will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. This will override the set firewall rules, meaning that even if the firewall rules are present we will not honor the rules.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "TODO: Check if this is a secret and add @secret or update reason"
+  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "False positive: publicNetworkAccess is a public network-access policy setting, not a secret or credential."
   publicNetworkAccess?: string = "enabled";
 
   /**
    * Configuration for Token Binding for Entra tokens
    */
-  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+  @Versioning.added(KeyVault.Versions.v2027_01_01_preview)
   tokenBindingParameters?: TokenBindingParameters;
 
   /**
    * Whether cross-tenant access protection is enabled for this vault. When enabled, the vault tenant ID can only be set or changed to the subscription's home tenant ID. Once enabled, this protection cannot be disabled. If omitted when creating a vault, protection is disabled. If omitted when updating a vault, the existing value is preserved.
    */
-  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+  @Versioning.added(KeyVault.Versions.v2026_12_01)
   enableCrossTenantAccessProtection?: boolean;
 
   /**
@@ -1187,7 +1187,7 @@ model VaultProperties {
    * Disabling or deleting that key version, or revoking the service's access, can make the vault unavailable.
    * Omitting this property preserves the existing configuration.
    */
-  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+  @Versioning.added(KeyVault.Versions.v2027_01_01_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
   protectionKeysWrappingKey?: WrappingKeyConfiguration;
 }
@@ -1201,7 +1201,7 @@ model VaultProperties {
  * Other protection key wrapping failures result in HTTP 503 with InternalError.
  * Errors use the existing CloudError response.
  */
-@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+@Versioning.added(KeyVault.Versions.v2027_01_01_preview)
 model WrappingKeyConfiguration {
   /** Identifies the external wrapping key. */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
@@ -1213,7 +1213,7 @@ model WrappingKeyConfiguration {
 }
 
 /** Reference to an external Managed HSM wrapping key. */
-@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+@Versioning.added(KeyVault.Versions.v2027_01_01_preview)
 model WrappingKeyValue {
   /**
    * Absolute HTTPS URL of a key on a supported Managed HSM endpoint.
@@ -1230,7 +1230,7 @@ model WrappingKeyValue {
 }
 
 /** Authentication mechanism for accessing the external wrapping key. */
-@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+@Versioning.added(KeyVault.Versions.v2027_01_01_preview)
 model WrappingKeyAuthenticationData {
   /**
    * Authentication mechanism. Only ServiceIdentity is supported.
@@ -1310,7 +1310,7 @@ model Permissions {
 /**
  * Configuration for Token Binding for Entra tokens
  */
-@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+@Versioning.added(KeyVault.Versions.v2027_01_01_preview)
 model TokenBindingParameters {
   /**
    * This specifies whether token binding is disabled, enabled or enforced.
@@ -1482,7 +1482,7 @@ model CloudErrorBody {
  */
 model VaultPatchParameters {
   /** Managed service identity assigned to the vault. */
-  @Versioning.added(Versions.v2026_10_01_preview)
+  @Versioning.added(Versions.v2027_01_01_preview)
   identity?: CommonTypes.ManagedServiceIdentity;
 
   /**
@@ -1570,13 +1570,13 @@ model VaultPatchProperties {
   /**
    * Configuration for Token Binding for Entra tokens
    */
-  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+  @Versioning.added(KeyVault.Versions.v2027_01_01_preview)
   tokenBindingParameters?: TokenBindingParameters;
 
   /**
    * Whether cross-tenant access protection is enabled for this vault. When enabled, changes to the vault tenant ID must use the subscription's home tenant ID. Once enabled, this protection cannot be disabled. If omitted, the existing value is preserved.
    */
-  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+  @Versioning.added(KeyVault.Versions.v2026_12_01)
   enableCrossTenantAccessProtection?: boolean;
 
   /**
@@ -1591,7 +1591,7 @@ model VaultPatchProperties {
    * Disabling or deleting that key version, or revoking the service's access, can make the vault unavailable.
    * Omitting this property preserves the existing configuration.
    */
-  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+  @Versioning.added(KeyVault.Versions.v2027_01_01_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
   protectionKeysWrappingKey?: WrappingKeyConfiguration;
 }
@@ -1890,6 +1890,12 @@ model MhsmNetworkRuleSet {
   defaultAction?: NetworkRuleAction;
 
   /**
+   * The public network IP address type for the managed HSM pool. If omitted when creating a pool, the default is IPv4. If omitted when updating/patching a pool, the existing value is preserved.
+   */
+  @Versioning.added(KeyVault.Versions.v2026_12_01)
+  publicNetworkIpAddressType?: MhsmPublicNetworkIpAddressType;
+
+  /**
    * The list of IP address rules.
    */
   @identifiers(#["value"])
@@ -1905,6 +1911,24 @@ model MhsmNetworkRuleSet {
    * The list of virtual network rules.
    */
   virtualNetworkRules?: MhsmVirtualNetworkRule[];
+}
+
+/**
+ * The public network IP address type for a managed HSM pool.
+ */
+@Versioning.added(KeyVault.Versions.v2026_12_01)
+union MhsmPublicNetworkIpAddressType {
+  string,
+
+  /**
+   * Only IPv4 addresses are supported.
+   */
+  IPv4: "IPv4",
+
+  /**
+   * Both IPv4 and IPv6 addresses are supported.
+   */
+  DualStack: "DualStack",
 }
 
 /**
@@ -2214,8 +2238,17 @@ model CheckMhsmNameAvailabilityParameters {
   /**
    * The managed hsm name.
    */
-  name: string;
+  @Versioning.typeChangedFrom(KeyVault.Versions.v2026_12_01, string)
+  name: ManagedHsmCheckName;
 }
+
+/**
+ * The managed hsm name to check for availability.
+ */
+@Versioning.added(KeyVault.Versions.v2026_12_01)
+@maxLength(24)
+@pattern("^[A-Za-z]([A-Za-z0-9]|\\-[A-Za-z0-9])+$")
+scalar ManagedHsmCheckName extends string;
 
 /**
  * The CheckMhsmNameAvailability operation response.
@@ -2385,6 +2418,13 @@ model SecretCreateOrUpdateParameters {
 }
 
 /**
+ * The value of a secret.
+ */
+@Versioning.added(KeyVault.Versions.v2026_12_01)
+@secret
+scalar SecretValue extends string;
+
+/**
  * Properties of the secret
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -2392,7 +2432,8 @@ model SecretProperties {
   /**
    * The value of the secret. NOTE: 'value' will never be returned from the service, as APIs using this model are is intended for internal use in ARM deployments. Users should use the data-plane REST service for interaction with vault secrets.
    */
-  value?: string;
+  @Versioning.typeChangedFrom(KeyVault.Versions.v2026_12_01, string)
+  value?: SecretValue;
 
   /**
    * The content type of the secret.
@@ -2488,7 +2529,8 @@ model SecretPatchProperties {
   /**
    * The value of the secret.
    */
-  value?: string;
+  @Versioning.typeChangedFrom(KeyVault.Versions.v2026_12_01, string)
+  value?: SecretValue;
 
   /**
    * The content type of the secret.
@@ -2588,9 +2630,29 @@ model Operation {
 /**
  * Result of the request to list Storage operations. It contains a list of operations and a URL link to get the next set of results.
  */
-model OperationListResult {
+#suppress "@azure-tools/typespec-azure-core/friendly-name" "Back compat: Preserves the published OperationListResult definition name and descriptions for API versions before 2026-12-01."
+@friendlyName("OperationListResult")
+model LegacyOperationListResult {
   /**
    * List of Storage operations supported by the Storage resource provider.
+   */
+  @pageItems
+  @identifiers(#[])
+  value: Operation[];
+
+  /**
+   * The URL to get the next set of operations.
+   */
+  @nextLink
+  nextLink?: string;
+}
+
+/**
+ * Result of the request to list Key Vault operations. It contains a list of operations and a URL link to get the next set of results.
+ */
+model OperationListResult {
+  /**
+   * List of Key Vault operations supported by the Key Vault resource provider.
    */
   @pageItems
   @identifiers(#[])
