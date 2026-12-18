@@ -129,7 +129,8 @@ interface VirtualMachineScaleSetVMDiagnosticRunCommandOps
           KeyName = "runCommandName",
           NamePattern = ""
         >,
-      }>
+      }>,
+      ResourceName = "VirtualMachineScaleSetVMDiagnosticRunCommand"
     > {}
 
 @armResourceOperations
