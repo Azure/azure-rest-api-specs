@@ -76,7 +76,7 @@ model ServiceDeploymentConfig {
   /** The container image reference to use for the service, such as registry/repository:tag or registry/repository\@sha256:digest. */
   imageUri?: string;
 
-  /** List of Ray Serve applications to run. At least one application must be specified. Each application must include an 'importPath'. See https://docs.ray.io/en/latest/serve/production-guide/config.html for the Ray Serve config format. */
+  /** List of Ray Serve applications to run. At least one application must be specified. Each application must include an 'import_path'. Application fields use the Ray Serve config format as-is, in snake_case (for example import_path, route_prefix, runtime_env). See https://docs.ray.io/en/latest/serve/production-guide/config.html for the Ray Serve config format. */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "Ray serve config format"
   @identifiers(#[])
   applications?: {}[];
