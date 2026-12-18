@@ -163,12 +163,14 @@ model ApplicationProperties {
   /**
    * Name of the application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @TypeSpec.Versioning.madeRequired(Versions.v2025_03_30_preview)
   name: string;
 
   /**
    * Description of the application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @TypeSpec.Versioning.madeRequired(Versions.v2025_03_30_preview)
   applicationDescription: string;
 
@@ -181,24 +183,28 @@ model ApplicationProperties {
   /**
    * The category of the application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @TypeSpec.Versioning.added(Versions.v2025_03_30_preview)
   category: Category;
 
   /**
    * Commercial name of the application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @TypeSpec.Versioning.added(Versions.v2025_03_30_preview)
   commercialName: string;
 
   /**
    * Privacy rights request email address.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @TypeSpec.Versioning.added(Versions.v2025_03_30_preview)
   privacyRightsRequestEmailAddress: string;
 
   /**
    * URL for the organization's privacy policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   @TypeSpec.Versioning.added(Versions.v2025_03_30_preview)
   privacyPolicyUrl: url;

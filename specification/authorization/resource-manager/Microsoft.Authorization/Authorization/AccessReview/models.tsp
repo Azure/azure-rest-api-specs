@@ -1194,11 +1194,13 @@ model AccessReviewDecisionProperties {
   /**
    * The decision on the approval step. This value is initially set to NotReviewed. Approvers can take action of Approve/Deny
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   decision?: AccessReviewResult;
 
   /**
    * Justification provided by approvers for their action
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   justification?: string;
 
   /**
@@ -1240,6 +1242,7 @@ model AccessReviewDecisionProperties {
   /**
    * This is the collection of insights for this decision item.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   insights?: AccessReviewDecisionInsight[];
 
   /**

@@ -215,6 +215,7 @@ interface Machines {
   /**
    * The operation to get network information of hybrid machine
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("MachineNetworkProfile")
   @get
   @action("networkProfile")

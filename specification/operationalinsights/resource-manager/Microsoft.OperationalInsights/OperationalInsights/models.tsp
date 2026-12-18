@@ -1848,6 +1848,7 @@ model LogAnalyticsQueryPackQueryProperties {
   /**
    * Unique display name for your query within the Query Pack.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   displayName: string;
 
   /**
@@ -1878,6 +1879,7 @@ model LogAnalyticsQueryPackQueryProperties {
   /**
    * Body of the query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   body: string;
 
   /**
@@ -2026,6 +2028,7 @@ model SavedSearchProperties {
   /**
    * The optional function parameters if query serves as a function. Value should be in the following format: 'param-name1:type1 = default_value1, param-name2:type2 = default_value2'. For more examples and proper syntax please refer to https://docs.microsoft.com/en-us/azure/kusto/query/functions/user-defined-functions.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   functionParameters?: string;
 
   /**
@@ -2058,6 +2061,7 @@ model Tag {
 /**
  * The saved search list operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SavedSearchesListResult {
   /**
    * The array of result values.
@@ -2338,6 +2342,7 @@ model StorageInsightStatus {
 /**
  * The list storage insights operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model StorageInsightListResult {
   /**
    * A list of storage insight items.
@@ -2886,11 +2891,13 @@ model WorkspaceProperties {
   /**
    * The network access type for accessing Log Analytics ingestion.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccessForIngestion?: PublicNetworkAccessType = PublicNetworkAccessType.Enabled;
 
   /**
    * The network access type for accessing Log Analytics query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccessForQuery?: PublicNetworkAccessType = PublicNetworkAccessType.Enabled;
 
   /**
@@ -2933,6 +2940,7 @@ model WorkspaceSku {
   /**
    * The name of the SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: WorkspaceSkuNameEnum;
 
   /**

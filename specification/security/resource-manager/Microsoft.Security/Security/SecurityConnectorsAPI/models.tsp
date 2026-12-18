@@ -410,6 +410,7 @@ model EnvironmentData {
   /**
    * The type of the environment data.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   environmentType: EnvironmentType;
 }
 

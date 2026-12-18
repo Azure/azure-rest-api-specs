@@ -13,6 +13,7 @@ namespace Microsoft.Automation;
 /**
  * The response model for the list dsc nodes operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DscNodeListResult {
   /**
    * Gets or sets a list of dsc nodes.
@@ -34,6 +35,7 @@ model DscNodeListResult {
 /**
  * The response model for the list configuration operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DscConfigurationListResult {
   /**
    * Gets or sets a list of configurations.
@@ -56,6 +58,7 @@ model DscConfigurationListResult {
 /**
  * The response model for the list job operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DscNodeConfigurationListResult {
   /**
    * Gets or sets a list of Dsc node configurations.
@@ -1852,6 +1855,7 @@ model taskProperties {
 /**
  * result of listing all software update configuration
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model softwareUpdateConfigurationListResult {
   /**
@@ -1941,6 +1945,7 @@ model softwareUpdateConfigurationCollectionItemProperties {
 /**
  * The response model for the list deleted automation account.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DeletedAutomationAccountListResult {
   /**
    * Gets or sets the list of deleted automation accounts.
@@ -2052,6 +2057,7 @@ model PrivateLinkResourceProperties {
 /**
  * Definition of the agent registration information type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AgentRegistration {
   /**
    * Gets or sets the dsc meta configuration.
@@ -2191,6 +2197,7 @@ model DscNodeUpdateParameters {
   /**
    * Gets or sets the id of the dsc node.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   nodeId?: string;
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -2473,11 +2480,13 @@ model AutomationAccountUpdateParameters {
   /**
    * Gets or sets the name of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**
    * Gets or sets the location of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -2524,6 +2533,7 @@ model Sku {
   /**
    * Gets or sets the SKU name of the account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuNameEnum;
 
   /**
@@ -3118,6 +3128,7 @@ model CertificateUpdateParameters {
   /**
    * Gets or sets the name of the certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**
@@ -3226,6 +3237,7 @@ model ConnectionUpdateParameters {
   /**
    * Gets or sets the name of the connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**
@@ -3246,6 +3258,7 @@ model ConnectionUpdateProperties {
   /**
    * Gets or sets the field definition values of the connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   fieldDefinitionValues?: Record<string>;
 }
@@ -3410,6 +3423,7 @@ model CredentialUpdateParameters {
   /**
    * Gets or sets the name of the credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**
@@ -3425,11 +3439,13 @@ model CredentialUpdateProperties {
   /**
    * Gets or sets the user name of the credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   userName?: string;
 
   /**
    * Gets or sets the password of the credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   password?: string;
 
   /**
@@ -3554,11 +3570,13 @@ model ContentHash {
   /**
    * Gets or sets the content hash algorithm used to hash the content.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   algorithm: string;
 
   /**
    * Gets or sets expected hash value of the content.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   value: string;
 }
 
@@ -3600,11 +3618,13 @@ model DscConfigurationCreateOrUpdateProperties {
   /**
    * Gets or sets progress log option.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   logProgress?: boolean;
 
   /**
    * Gets or sets the source.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   source: ContentSource;
 
   /**
@@ -3631,6 +3651,7 @@ model DscConfigurationUpdateParameters {
   /**
    * Gets or sets name of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**
@@ -3843,6 +3864,7 @@ model HybridRunbookWorkerGroupCreateOrUpdateParameters {
   /**
    * Gets or sets the name of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 }
 
@@ -4234,6 +4256,7 @@ model JobScheduleCreateProperties {
 /**
  * Definition of the linked workspace.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model LinkedWorkspace {
   /**
    * Gets the id of the linked workspace.
@@ -4886,6 +4909,7 @@ model PackageUpdateParameters {
   /**
    * The resource model definition for an Azure Resource Manager tracked top level resource which has 'tags' and a 'location'
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   allOf?: Azure.ResourceManager.CommonTypes.TrackedResource;
 }
 
@@ -4951,6 +4975,7 @@ model PythonPackageUpdateParameters {
   tags?: Record<string>;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model RunbookDraft {
   /**
@@ -5194,11 +5219,13 @@ model RunbookUpdateParameters {
   /**
    * Gets or sets the name of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**
    * Gets or sets the location of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -5339,6 +5366,7 @@ model RuntimeEnvironmentUpdateParameters {
   /**
    * Metadata pertaining to creation and last modification of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   systemData?: SystemData;
 }
 
@@ -5542,6 +5570,7 @@ model ScheduleUpdateParameters {
   /**
    * Gets or sets the name of the Schedule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**
@@ -5946,18 +5975,21 @@ model SourceControlSecurityTokenProperties {
   /**
    * The access token.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(1024)
   accessToken?: string;
 
   /**
    * The refresh token.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(1024)
   refreshToken?: string;
 
   /**
    * The token type. Must be either PersonalAccessToken or Oauth.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   tokenType?: TokenType;
 }
 
@@ -6396,6 +6428,7 @@ model VariableUpdateParameters {
   /**
    * Gets or sets the name of the variable.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**
@@ -6488,6 +6521,7 @@ model WatcherUpdateParameters {
   /**
    * Gets or sets the name of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 }
 
@@ -6627,6 +6661,7 @@ model WebhookUpdateParameters {
   /**
    * Gets or sets the name of the webhook.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**

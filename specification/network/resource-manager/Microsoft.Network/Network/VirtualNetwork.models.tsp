@@ -13,6 +13,7 @@ namespace Microsoft.Network;
 /**
  * Virtual Network resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 model VirtualNetwork is ResourceInstance<VirtualNetworkPropertiesFormat> {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-name-pattern" "The generic resource marker exposes this legacy resource name without a pattern."

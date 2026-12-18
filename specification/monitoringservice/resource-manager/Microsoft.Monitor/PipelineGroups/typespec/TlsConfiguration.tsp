@@ -28,6 +28,7 @@ model TlsConfiguration {
   @pattern("^(?!-)[a-zA-Z0-9-]{3,32}[^-]$")
   name: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The TLS security mode for receivers using this configuration. Default is 'mutualTls'.")
   mode?: TlsMode = TlsMode.MutualTls;
 

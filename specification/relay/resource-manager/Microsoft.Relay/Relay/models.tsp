@@ -321,6 +321,7 @@ model Sku {
   /**
    * Name of this SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 
   /**
@@ -397,6 +398,7 @@ model RelayNamespaceProperties {
   /**
    * This determines if traffic is allowed over public network. By default it is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = "Enabled";
 
   /**

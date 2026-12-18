@@ -337,6 +337,7 @@ model AutoscaleSetting {
   /**
    * the collection of automatic scaling profiles that specify different scaling parameters for different time periods. A maximum of 20 profiles can be specified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#[])
   @maxItems(20)
   profiles: AutoscaleProfile[];
@@ -350,6 +351,7 @@ model AutoscaleSetting {
   /**
    * the enabled flag. Specifies whether automatic scaling is enabled for the resource. The default value is 'false'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enabled?: boolean = false;
 
   /**
@@ -546,6 +548,7 @@ model ScaleAction {
   /**
    * the number of instances that are involved in the scaling action. This value must be 1 or greater. The default value is 1.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   value?: string = "1";
 
   /**
@@ -644,11 +647,13 @@ model EmailNotification {
   /**
    * a value indicating whether to send email to subscription administrator.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sendToSubscriptionAdministrator?: boolean = false;
 
   /**
    * a value indicating whether to send email to subscription co-administrators.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sendToSubscriptionCoAdministrators?: boolean = false;
 
   /**
@@ -680,6 +685,7 @@ model PredictiveAutoscalePolicy {
   /**
    * the predictive autoscale mode
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   scaleMode: PredictiveAutoscalePolicyScaleMode;
 
   /**
@@ -797,6 +803,7 @@ model AutoscaleSettingResourcePatch {
 /**
  * The response to a metrics query.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PredictiveResponse {
   /**
    * The timespan for which the data was retrieved. Its value consists of two datetimes concatenated, separated by '/'.  This may be adjusted in the future and returned back from what was originally requested.
