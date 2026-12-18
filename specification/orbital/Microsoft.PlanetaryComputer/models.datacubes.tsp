@@ -54,10 +54,14 @@ model DatacubeSource {
   skipMissingAssets?: boolean = false;
 }
 
-/** Coordinate source for the concatenation axis. */
-#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "INMA validates this closed set of coordinate sources."
+/**
+ * Coordinate source for the concatenation axis. The service currently accepts
+ * only asset and stac; SDKs can represent future values.
+ */
 @added(Versions.v2027_03_24_preview)
 union DatacubeConcatDimensionSource {
+  string,
+
   /** Use the source file's coordinate. */
   Asset: "asset",
 
@@ -71,14 +75,17 @@ union DatacubeConcatDimensionSource {
  */
 @added(Versions.v2027_03_24_preview)
 union DatacubeFormat {
-  string,
   DatacubeWriteFormat,
 }
 
-/** Datacube storage formats accepted in definition writes. */
-#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "INMA validates this closed set of storage formats on writes."
+/**
+ * Storage format for definition writes. The service currently accepts only
+ * icechunk and zarr_v3; SDKs can represent future values.
+ */
 @added(Versions.v2027_03_24_preview)
 union DatacubeWriteFormat {
+  string,
+
   /** Virtual Icechunk store that references the source bytes in place. */
   Icechunk: "icechunk",
 
@@ -93,14 +100,17 @@ union DatacubeWriteFormat {
 /** Zarr v3 codec name. */
 @added(Versions.v2027_03_24_preview)
 union DatacubeCodecName {
-  string,
   DatacubeWriteCodecName,
 }
 
-/** Zarr v3 codec names accepted in definition writes. */
-#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "INMA validates this closed set of codec names on writes."
+/**
+ * Zarr v3 codec for definition writes. The service currently accepts only
+ * zstd, gzip, blosc and crc32c; SDKs can represent future values.
+ */
 @added(Versions.v2027_03_24_preview)
 union DatacubeWriteCodecName {
+  string,
+
   /** Zstandard compression. */
   Zstd: "zstd",
 
@@ -281,14 +291,12 @@ model DatacubeDefinitionPatch {
   source?: DatacubeSourcePatch | null;
 
   /** Change the coordinate source or restore the default. */
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Only the runtime's coordinate sources and merge-patch null are valid."
   concatDimensionSource?: DatacubeConcatDimensionSource | null;
 
   /** Replace the selected source variables. */
   variables?: DatacubeDefinition.variables | null;
 
   /** Change the output store format or restore the default icechunk. */
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Only supported write formats and merge-patch null are valid."
   format?: DatacubeWriteFormat | null;
 
   /** Replace the ordered STAC properties that define the output groups. */

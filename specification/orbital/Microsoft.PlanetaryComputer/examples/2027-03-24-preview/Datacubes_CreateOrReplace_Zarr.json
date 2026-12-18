@@ -1,11 +1,10 @@
 {
-  "title": "Create a materialized Zarr v3 datacube definition",
+  "title": "Create or replace a materialized Zarr v3 datacube definition",
   "operationId": "Datacubes_CreateOrReplace",
   "parameters": {
     "collectionId": "weather",
     "cubeId": "temperature-zarr",
     "api-version": "2027-03-24-preview",
-    "If-None-Match": "*",
     "body": {
       "title": "Surface temperature (Zarr)",
       "source": {
@@ -39,6 +38,49 @@
     }
   },
   "responses": {
+    "200": {
+      "headers": {
+        "ETag": "\"0x8EB123456789DE0\""
+      },
+      "body": {
+        "id": "temperature-zarr",
+        "definition": {
+          "title": "Surface temperature (Zarr)",
+          "source": {
+            "collectionId": "weather",
+            "assetKeys": [
+              "temperature"
+            ]
+          },
+          "concatDimension": "time",
+          "concatDimensionSource": "stac",
+          "format": "zarr_v3",
+          "encoding": {
+            "chunks": {
+              "time": 24,
+              "y": 512,
+              "x": 512
+            },
+            "codecs": [
+              {
+                "name": "zstd",
+                "configuration": {
+                  "level": 3
+                }
+              }
+            ]
+          },
+          "variableEncoding": {
+            "temperature": {
+              "codecs": []
+            }
+          }
+        },
+        "revision": "63d8d27b-5ed1-4fa8-83a8-d471fae453fd",
+        "assetExists": false,
+        "requiresReconciliation": false
+      }
+    },
     "201": {
       "headers": {
         "ETag": "\"0x8EB123456789DEF\"",

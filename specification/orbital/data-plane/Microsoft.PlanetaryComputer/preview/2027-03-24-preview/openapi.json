@@ -19438,7 +19438,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Get the status of an operation started by a Datacube action. Use the URL in Operation-Location unchanged.",
+        "description": "Get the status of an operation started by a Datacube action. Use the URL\nin Operation-Location unchanged. An unknown operation returns an empty 404\nwithout an x-ms-error-code.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -19458,9 +19458,6 @@
             "schema": {
               "$ref": "#/definitions/Operation"
             }
-          },
-          "404": {
-            "description": "The server cannot find the requested resource."
           },
           "default": {
             "description": "An unexpected error response.",
@@ -21027,7 +21024,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "List saved definitions and their observed asset state. Requires catalog\nreader permission. A page may be empty even when nextLink is present.",
+        "description": "List saved definitions and their observed asset state. Requires catalog\nreader permission. A page may be empty even when nextLink is present.\nInvalid paging parameters return 400 (x-ms-error-code: ValidationError).\nA missing collection returns 404 with \"Collection not found\" and no\nx-ms-error-code.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -21063,10 +21060,6 @@
               "$ref": "#/definitions/DatacubePagedResponse"
             }
           },
-          "404": {
-            "description": "The collection, definition, or required asset was not found. A missing\ncollection may return the string \"Collection not found\"; a missing\ndefinition or asset returns an empty response.",
-            "x-ms-error-response": true
-          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -21096,7 +21089,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Get a saved definition and its observed asset state. Requires catalog reader permission.",
+        "description": "Get a saved definition and its observed asset state. Requires catalog reader\npermission. An invalid definition ID returns 400 (x-ms-error-code:\nValidationError). A missing collection returns 404 with \"Collection not\nfound\"; a missing definition returns an empty 404. Neither sets x-ms-error-code.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -21120,10 +21113,6 @@
                 "description": "Current definition ETag."
               }
             }
-          },
-          "404": {
-            "description": "The collection, definition, or required asset was not found. A missing\ncollection may return the string \"Collection not found\"; a missing\ndefinition or asset returns an empty response.",
-            "x-ms-error-response": true
           },
           "default": {
             "description": "An unexpected error response.",
@@ -21149,7 +21138,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Save a definition without building it. Requires catalog contributor\npermission. An active operation or a change to a published layout conflicts.",
+        "description": "Save a definition without building it. Requires catalog contributor\npermission. Invalid input returns 400 (x-ms-error-code: ValidationError).\nA missing route collection returns 404 with \"Collection not found\"; a\nmissing source collection returns an empty 404. Neither sets x-ms-error-code.\nAn active operation or a change to a published layout returns 409 (x-ms-error-code:\nDatacubeConflict); a collection being deleted returns 409\n(x-ms-error-code: CollectionBeingDeleted). A failed If-Match or\nIf-None-Match condition returns 412 (x-ms-error-code: DatacubePreconditionFailed).",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -21217,36 +21206,6 @@
               }
             }
           },
-          "404": {
-            "description": "The collection, definition, or required asset was not found. A missing\ncollection may return the string \"Collection not found\"; a missing\ndefinition or asset returns an empty response.",
-            "x-ms-error-response": true
-          },
-          "409": {
-            "description": "The request conflicts with the saved definition, published layout, or another operation.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
-          "412": {
-            "description": "The supplied If-Match or If-None-Match condition did not hold.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -21261,10 +21220,10 @@
           }
         },
         "x-ms-examples": {
-          "Create a datacube definition without building it": {
+          "Create or replace a datacube definition without building it": {
             "$ref": "./examples/Datacubes_CreateOrReplace.json"
           },
-          "Create a materialized Zarr v3 datacube definition": {
+          "Create or replace a materialized Zarr v3 datacube definition": {
             "$ref": "./examples/Datacubes_CreateOrReplace_Zarr.json"
           }
         }
@@ -21274,7 +21233,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Apply a JSON Merge Patch to an existing definition. Requires catalog\ncontributor permission. The service validates the result and rejects unknown fields.",
+        "description": "Apply a JSON Merge Patch to an existing definition. Requires catalog\ncontributor permission. The service validates the result and rejects unknown fields.\nInvalid input returns 400 (x-ms-error-code: ValidationError). A missing\nroute collection returns 404 with \"Collection not found\"; a missing source\ncollection or definition returns an empty 404. Neither sets x-ms-error-code.\nAn active operation or change to a\npublished layout returns 409 (x-ms-error-code: DatacubeConflict); a\ncollection being deleted returns 409 (x-ms-error-code: CollectionBeingDeleted).\nA failed If-Match returns 412 (x-ms-error-code: DatacubePreconditionFailed).",
         "consumes": [
           "application/merge-patch+json"
         ],
@@ -21314,36 +21273,6 @@
               }
             }
           },
-          "404": {
-            "description": "The collection, definition, or required asset was not found. A missing\ncollection may return the string \"Collection not found\"; a missing\ndefinition or asset returns an empty response.",
-            "x-ms-error-response": true
-          },
-          "409": {
-            "description": "The request conflicts with the saved definition, published layout, or another operation.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
-          "412": {
-            "description": "The supplied If-Match or If-None-Match condition did not hold.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -21361,9 +21290,6 @@
           "Apply a merge patch to the definition": {
             "$ref": "./examples/Datacubes_Update.json"
           },
-          "Reject a merge patch with a stale ETag": {
-            "$ref": "./examples/Datacubes_Update_StaleETag.json"
-          },
           "Remove named chunk and variable encoding overrides": {
             "$ref": "./examples/Datacubes_Update_Zarr.json"
           }
@@ -21374,7 +21300,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Delete only the saved definition, not the published collection asset.\nRequires catalog contributor permission. Without If-Match, a missing\ndefinition is also a success.",
+        "description": "Delete only the saved definition, not the published collection asset.\nRequires catalog contributor permission. Without If-Match, a missing\ndefinition is also a success.\nAn invalid definition ID returns 400 (x-ms-error-code: ValidationError).\nA missing collection returns 404 with \"Collection not found\" and no\nx-ms-error-code. An active operation returns 409\n(x-ms-error-code: DatacubeConflict); a collection being deleted returns\n409 (x-ms-error-code: CollectionBeingDeleted). A failed If-Match returns\n412 (x-ms-error-code: DatacubePreconditionFailed).",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -21392,36 +21318,6 @@
         "responses": {
           "204": {
             "description": "There is no content to send for this request, but the headers may be useful."
-          },
-          "404": {
-            "description": "The collection, definition, or required asset was not found. A missing\ncollection may return the string \"Collection not found\"; a missing\ndefinition or asset returns an empty response.",
-            "x-ms-error-response": true
-          },
-          "409": {
-            "description": "The request conflicts with the saved definition, published layout, or another operation.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
-          "412": {
-            "description": "The supplied If-Match or If-None-Match condition did not hold.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
           },
           "default": {
             "description": "An unexpected error response.",
@@ -21449,7 +21345,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Build the saved selection as a new collection asset with the same ID.\nRequires catalog contributor permission. An existing asset or active\noperation conflicts. The service pins the admitted definition revision.\nBoth icechunk and zarr_v3 definitions can be created. If the admitted\nselection resolves to no source assets, the build fails asynchronously;\nthe operation monitor reports Failed.",
+        "description": "Build the saved selection as a new collection asset with the same ID.\nRequires catalog contributor permission. An existing asset or active\noperation conflicts. The service pins the admitted definition revision.\nBoth icechunk and zarr_v3 definitions can be created. If the admitted\nselection resolves to no source assets, the build fails asynchronously;\nthe operation monitor reports Failed.\n\nInvalid input returns 400 (x-ms-error-code: ValidationError). A missing\ncollection returns 404 with \"Collection not found\"; a missing definition\nreturns an empty 404. Neither sets x-ms-error-code. A conflicting asset, operation, or\noperation ID returns 409 (x-ms-error-code: DatacubeConflict); a collection\nbeing deleted returns 409 (x-ms-error-code: CollectionBeingDeleted).\nA failed If-Match returns 412 (x-ms-error-code: DatacubePreconditionFailed).\nRepeatability headers return an empty 501 without an x-ms-error-code;\nuse operation-id for retries.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -21505,40 +21401,6 @@
               }
             }
           },
-          "404": {
-            "description": "The collection, definition, or required asset was not found. A missing\ncollection may return the string \"Collection not found\"; a missing\ndefinition or asset returns an empty response.",
-            "x-ms-error-response": true
-          },
-          "409": {
-            "description": "The request conflicts with the saved definition, published layout, or another operation.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
-          "412": {
-            "description": "The supplied If-Match or If-None-Match condition did not hold.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
-          "501": {
-            "description": "Repeatability headers are not supported. Use operation-id for action retries.",
-            "x-ms-error-response": true
-          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -21572,7 +21434,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Re-evaluate the named items in an existing Icechunk asset. Requires catalog\ncontributor permission. Use reconcile instead when membership changes are\nunknown or the source policy changed. Requires a definition-managed\nIcechunk asset with the saved layout; zarr_v3 cubes support create only,\nso this action returns 409 for them.",
+        "description": "Re-evaluate the named items in an existing Icechunk asset. Requires catalog\ncontributor permission. Use reconcile instead when membership changes are\nunknown or the source policy changed. Requires a definition-managed\nIcechunk asset with the saved layout; zarr_v3 cubes support create only,\nso this action returns 409 for them.\n\nInvalid input returns 400 (x-ms-error-code: ValidationError). A missing\ncollection returns 404 with \"Collection not found\"; a missing definition\nor required asset returns an empty 404. Neither sets x-ms-error-code. An incompatible\nasset, active operation, or conflicting operation ID returns 409\n(x-ms-error-code: DatacubeConflict); a collection being deleted returns\n409 (x-ms-error-code: CollectionBeingDeleted). A failed If-Match returns\n412 (x-ms-error-code: DatacubePreconditionFailed). Repeatability headers\nreturn an empty 501 without an x-ms-error-code; use operation-id for retries.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -21628,40 +21490,6 @@
               }
             }
           },
-          "404": {
-            "description": "The collection, definition, or required asset was not found. A missing\ncollection may return the string \"Collection not found\"; a missing\ndefinition or asset returns an empty response.",
-            "x-ms-error-response": true
-          },
-          "409": {
-            "description": "The request conflicts with the saved definition, published layout, or another operation.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
-          "412": {
-            "description": "The supplied If-Match or If-None-Match condition did not hold.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
-          "501": {
-            "description": "Repeatability headers are not supported. Use operation-id for action retries.",
-            "x-ms-error-response": true
-          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -21678,9 +21506,6 @@
         "x-ms-examples": {
           "Re-evaluate a changed item in an existing flat datacube": {
             "$ref": "./examples/Datacubes_UpdateItems.json"
-          },
-          "Reject item maintenance on a Zarr v3 datacube": {
-            "$ref": "./examples/Datacubes_UpdateItems_ZarrConflict.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -21695,7 +21520,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Reconcile against the complete saved selection, including unknown\ndeletions. Requires catalog contributor permission. For a grouped\ndatacube, reconcile one group at a time; a new group must match groupBy.\nRequires a definition-managed Icechunk asset with the saved layout;\nzarr_v3 cubes support create only, so this action returns 409 for them.",
+        "description": "Reconcile against the complete saved selection, including unknown\ndeletions. Requires catalog contributor permission. For a grouped\ndatacube, reconcile one group at a time; a new group must match groupBy.\nRequires a definition-managed Icechunk asset with the saved layout;\nzarr_v3 cubes support create only, so this action returns 409 for them.\n\nInvalid input returns 400 (x-ms-error-code: ValidationError). A missing\ncollection returns 404 with \"Collection not found\"; a missing definition\nor required asset returns an empty 404. Neither sets x-ms-error-code. An incompatible\nasset, active operation, or conflicting operation ID returns 409\n(x-ms-error-code: DatacubeConflict); a collection being deleted returns\n409 (x-ms-error-code: CollectionBeingDeleted). A failed If-Match returns\n412 (x-ms-error-code: DatacubePreconditionFailed). Repeatability headers\nreturn an empty 501 without an x-ms-error-code; use operation-id for retries.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -21750,40 +21575,6 @@
                 "description": "Number of seconds to wait before polling again."
               }
             }
-          },
-          "404": {
-            "description": "The collection, definition, or required asset was not found. A missing\ncollection may return the string \"Collection not found\"; a missing\ndefinition or asset returns an empty response.",
-            "x-ms-error-response": true
-          },
-          "409": {
-            "description": "The request conflicts with the saved definition, published layout, or another operation.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
-          "412": {
-            "description": "The supplied If-Match or If-None-Match condition did not hold.",
-            "schema": {
-              "$ref": "#/definitions/DatacubeError"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "Stable error code."
-              }
-            },
-            "x-ms-error-response": true
-          },
-          "501": {
-            "description": "Repeatability headers are not supported. Use operation-id for action retries.",
-            "x-ms-error-response": true
           },
           "default": {
             "description": "An unexpected error response.",
@@ -24914,51 +24705,19 @@
       "additionalProperties": false
     },
     "DatacubeCodecName": {
-      "type": "string",
-      "description": "Zarr v3 codec name.",
-      "enum": [
-        "zstd",
-        "gzip",
-        "blosc",
-        "crc32c"
-      ],
-      "x-ms-enum": {
-        "name": "DatacubeCodecName",
-        "modelAsString": true,
-        "values": [
-          {
-            "name": "Zstd",
-            "value": "zstd",
-            "description": "Zstandard compression."
-          },
-          {
-            "name": "Gzip",
-            "value": "gzip",
-            "description": "Gzip compression."
-          },
-          {
-            "name": "Blosc",
-            "value": "blosc",
-            "description": "Blosc compression."
-          },
-          {
-            "name": "Crc32c",
-            "value": "crc32c",
-            "description": "CRC32C checksum."
-          }
-        ]
-      }
+      "$ref": "#/definitions/DatacubeWriteCodecName",
+      "x-nullable": false
     },
     "DatacubeConcatDimensionSource": {
       "type": "string",
-      "description": "Coordinate source for the concatenation axis.",
+      "description": "Coordinate source for the concatenation axis. The service currently accepts\nonly asset and stac; SDKs can represent future values.",
       "enum": [
         "asset",
         "stac"
       ],
       "x-ms-enum": {
         "name": "DatacubeConcatDimensionSource",
-        "modelAsString": false,
+        "modelAsString": true,
         "values": [
           {
             "name": "Asset",
@@ -24972,19 +24731,6 @@
           }
         ]
       }
-    },
-    "DatacubeConflict": {
-      "type": "object",
-      "description": "The request conflicts with the saved definition, published layout, or another operation.",
-      "properties": {
-        "body": {
-          "$ref": "#/definitions/DatacubeError",
-          "description": "Error details."
-        }
-      },
-      "required": [
-        "body"
-      ]
     },
     "DatacubeCreateContent": {
       "type": "object",
@@ -25039,7 +24785,7 @@
           ],
           "x-ms-enum": {
             "name": "DatacubeConcatDimensionSource",
-            "modelAsString": false,
+            "modelAsString": true,
             "values": [
               {
                 "name": "Asset",
@@ -25147,7 +24893,7 @@
           ],
           "x-ms-enum": {
             "name": "DatacubeConcatDimensionSource",
-            "modelAsString": false,
+            "modelAsString": true,
             "values": [
               {
                 "name": "Asset",
@@ -25188,7 +24934,7 @@
           ],
           "x-ms-enum": {
             "name": "DatacubeWriteFormat",
-            "modelAsString": false,
+            "modelAsString": true,
             "values": [
               {
                 "name": "Icechunk",
@@ -25356,42 +25102,9 @@
       },
       "additionalProperties": false
     },
-    "DatacubeError": {
-      "type": "object",
-      "description": "An INMA error envelope for a Datacube request.",
-      "properties": {
-        "error": {
-          "$ref": "#/definitions/Azure.Core.Foundations.Error",
-          "description": "Error details"
-        }
-      },
-      "required": [
-        "error"
-      ]
-    },
     "DatacubeFormat": {
-      "type": "string",
-      "description": "Datacube storage format. icechunk supports create, update and reconcile.\nzarr_v3 supports create only; update and reconcile return 409.",
-      "enum": [
-        "icechunk",
-        "zarr_v3"
-      ],
-      "x-ms-enum": {
-        "name": "DatacubeFormat",
-        "modelAsString": true,
-        "values": [
-          {
-            "name": "Icechunk",
-            "value": "icechunk",
-            "description": "Virtual Icechunk store that references the source bytes in place."
-          },
-          {
-            "name": "ZarrV3",
-            "value": "zarr_v3",
-            "description": "Materialized Zarr v3 store that decodes the source bytes into a store\nthat stands on its own. Supports create only; update and reconcile\nreturn 409."
-          }
-        ]
-      }
+      "$ref": "#/definitions/DatacubeWriteFormat",
+      "x-nullable": false
     },
     "DatacubeGroupPath": {
       "type": "string",
@@ -25424,10 +25137,6 @@
       "maxLength": 1024,
       "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
     },
-    "DatacubeNotFound": {
-      "type": "object",
-      "description": "The collection, definition, or required asset was not found. A missing\ncollection may return the string \"Collection not found\"; a missing\ndefinition or asset returns an empty response."
-    },
     "DatacubePagedResponse": {
       "type": "object",
       "description": "Generic paged response model",
@@ -25449,19 +25158,6 @@
         "value"
       ]
     },
-    "DatacubePreconditionFailed": {
-      "type": "object",
-      "description": "The supplied If-Match or If-None-Match condition did not hold.",
-      "properties": {
-        "body": {
-          "$ref": "#/definitions/DatacubeError",
-          "description": "Error details."
-        }
-      },
-      "required": [
-        "body"
-      ]
-    },
     "DatacubeReconcileContent": {
       "type": "object",
       "description": "Reconcile the complete saved selection for a flat cube or a single grouped output.",
@@ -25472,10 +25168,6 @@
         }
       },
       "additionalProperties": false
-    },
-    "DatacubeRepeatabilityNotSupported": {
-      "type": "object",
-      "description": "Repeatability headers are not supported. Use operation-id for action retries."
     },
     "DatacubeResult": {
       "type": "object",
@@ -25607,7 +25299,7 @@
     },
     "DatacubeWriteCodecName": {
       "type": "string",
-      "description": "Zarr v3 codec names accepted in definition writes.",
+      "description": "Zarr v3 codec for definition writes. The service currently accepts only\nzstd, gzip, blosc and crc32c; SDKs can represent future values.",
       "enum": [
         "zstd",
         "gzip",
@@ -25616,7 +25308,7 @@
       ],
       "x-ms-enum": {
         "name": "DatacubeWriteCodecName",
-        "modelAsString": false,
+        "modelAsString": true,
         "values": [
           {
             "name": "Zstd",
@@ -25643,14 +25335,14 @@
     },
     "DatacubeWriteFormat": {
       "type": "string",
-      "description": "Datacube storage formats accepted in definition writes.",
+      "description": "Storage format for definition writes. The service currently accepts only\nicechunk and zarr_v3; SDKs can represent future values.",
       "enum": [
         "icechunk",
         "zarr_v3"
       ],
       "x-ms-enum": {
         "name": "DatacubeWriteFormat",
-        "modelAsString": false,
+        "modelAsString": true,
         "values": [
           {
             "name": "Icechunk",
