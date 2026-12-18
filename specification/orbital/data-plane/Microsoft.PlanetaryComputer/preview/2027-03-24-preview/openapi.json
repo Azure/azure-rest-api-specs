@@ -24928,7 +24928,7 @@
           ],
           "x-ms-enum": {
             "name": "DatacubeFormat",
-            "modelAsString": false,
+            "modelAsString": true,
             "values": [
               {
                 "name": "Icechunk",
@@ -25024,13 +25024,21 @@
     },
     "DatacubeFormat": {
       "type": "string",
+      "description": "Datacube storage format. Only icechunk is supported in this version.",
       "enum": [
         "icechunk"
       ],
       "x-ms-enum": {
-        "modelAsString": false
-      },
-      "x-nullable": false
+        "name": "DatacubeFormat",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Icechunk",
+            "value": "icechunk",
+            "description": "Reference the source bytes in place."
+          }
+        ]
+      }
     },
     "DatacubeGroupPath": {
       "type": "string",

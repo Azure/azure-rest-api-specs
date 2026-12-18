@@ -59,10 +59,11 @@ union DatacubeConcatDimensionSource {
   Stac: "stac",
 }
 
-/** Storage format supported by this preview. */
-#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "This public preview supports only Icechunk."
+/** Datacube storage format. Only icechunk is supported in this version. */
 @added(Versions.v2027_03_24_preview)
 union DatacubeFormat {
+  string,
+
   /** Reference the source bytes in place. */
   Icechunk: "icechunk",
 }
