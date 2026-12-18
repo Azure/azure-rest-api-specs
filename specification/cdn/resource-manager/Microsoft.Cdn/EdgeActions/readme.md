@@ -48,8 +48,9 @@ it requires compatibility review for consumers of `2026-10-01`.
 Use `Azure-AsyncOperation` to poll operation status. PUT operations retain
 `final-state-via: azure-async-operation` and the resource as their logical result.
 For operations with combined headers, `Location` identifies the final result.
-The 202 examples use `edgeActionOperations` URLs for operation status and `operationresults`
-URLs for the final result. Completion endpoints return an empty 202 response while the operation
+The 202 examples use `edgeActionOperations` URLs for operation status and subscription-scoped
+`edgeActionOperationResults` URLs for the final result. As with operation status, clients reach the
+result endpoint only through the returned header, so it has no standalone path. Completion endpoints return an empty 202 response while the operation
 is running and the operation's final response only after completion.
 
 Both preview versions retain their existing contracts. The internal
