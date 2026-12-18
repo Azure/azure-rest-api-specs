@@ -8,9 +8,34 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function verdictBodyMatches(content: string, marker: string): boolean {
   const expected = parseCriticVerdict(marker);
-  const section = /^### Verdict[ \t]*\r?\n([\s\S]*?)(?=^#{1,3} |\s*(?![\s\S]))/im.exec(
-    content,
-  )?.[1];
+  const unfencedLines: string[] = [];
+  let fence: string | undefined;
+  for (const line of content.split(/\r?\n/)) {
+    const delimiter = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (fence) {
+      if (
+        delimiter &&
+        delimiter[1][0] === fence[0] &&
+        delimiter[1].length >= fence.length &&
+        delimiter[2].trim() === ""
+      ) {
+        fence = undefined;
+      }
+    } else if (delimiter) {
+      fence = delimiter[1];
+    } else {
+      unfencedLines.push(line);
+    }
+  }
+  if (fence) return false;
+
+  const sections = [
+    ...unfencedLines
+      .join("\n")
+      .matchAll(/^### Verdict[ \t]*\r?\n([\s\S]*?)(?=^#{1,3} |\s*(?![\s\S]))/gim),
+  ];
+  if (sections.length !== 1) return false;
+  const section = sections[0][1];
   if (!section) return false;
 
   const values = new Map<string, string>();

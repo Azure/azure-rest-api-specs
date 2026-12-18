@@ -884,6 +884,72 @@ describe("publishArmSemanticReviewStatus", () => {
 
     it.each([
       {
+        name: "duplicate verdict sections",
+        body: `${criticResponse()}\n\n### Verdict\n\n- Reconciliation accuracy: **FAIL**`,
+      },
+      {
+        name: "a passing example before a failing verdict",
+        body:
+          `${criticResponse().replace("### Verdict", "```markdown\n### Verdict")}\n` +
+          "```\n\n### Verdict\n\n- Reconciliation accuracy: **FAIL**",
+      },
+      {
+        name: "a fenced verdict without an actual verdict",
+        body: `${criticResponse().replace("### Verdict", "~~~markdown\n### Verdict")}\n~~~`,
+      },
+      {
+        name: "an unterminated fenced verdict",
+        body: criticResponse().replace("### Verdict", "````markdown\n### Verdict"),
+      },
+    ])("withholds both completed outcomes for $name", async ({ body }) => {
+      for (const blockingCount of [0, 2]) {
+        const result = { ...passedResult, blockingCount };
+        const events = criticAttempt().map((event) =>
+          event.type === "tool.execution_complete"
+            ? { ...event, data: { ...event.data, result: { content: body } } }
+            : event,
+        );
+        const github = createPublisherGithub();
+        github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+          data: runtimeLog([...events, ...cliRecordEvents(result)]),
+        });
+        await runPublisher({ github, output: agentOutput(result) });
+        expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({
+            state: CommitStatusState.ERROR,
+            description: "Review incomplete: result could not be validated",
+          }),
+        );
+        expect(github.rest.pulls.get).not.toHaveBeenCalled();
+      }
+    });
+
+    it.each([
+      { fence: "```", closing: "```" },
+      { fence: "~~~", closing: "~~~~" },
+      { fence: "````", closing: "`````" },
+    ])("accepts an actual verdict outside $fence examples", async ({ fence, closing }) => {
+      const body = criticResponse().replace(
+        "### Verdict",
+        `${fence}markdown\n### Verdict\n- Finding accuracy: **FAIL**\n${closing}\n\n### Verdict`,
+      );
+      const events = criticAttempt().map((event) =>
+        event.type === "tool.execution_complete"
+          ? { ...event, data: { ...event.data, result: { content: body } } }
+          : event,
+      );
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([...events, ...cliRecordEvents()]),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it.each([
+      {
         name: "no dispatch",
         events: [recordEvent],
       },
