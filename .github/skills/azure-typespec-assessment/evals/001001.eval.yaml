@@ -14,7 +14,7 @@ defaults:
   executor: copilot-sdk
 
 scoring:
-  threshold: 0.9
+  threshold: 1
 
 stimuli:
   - name: a01-remove-property-add-different-property
@@ -40,6 +40,8 @@ stimuli:
       files:
         - src: fixtures/_shared/setup.ts
           dest: eval-fixture/setup.ts
+        - src: fixtures/001001-property-change/check-assessment.ts
+          dest: eval-fixture/check-assessment.ts
         - src: fixtures/001001-property-change/.gitignore
           dest: eval-fixture/.gitignore
         - src: ../../../../package.json
@@ -66,6 +68,25 @@ stimuli:
       - type: file-exists
         config:
           path: assessment-work/assessment.json
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.html
+      - type: run-command
+        config:
+          command: "node eval-fixture/check-assessment.ts semantic"
+          expected_exit_code: 0
+      - type: run-command
+        config:
+          command: "node eval-fixture/check-assessment.ts rest"
+          expected_exit_code: 0
+      - type: run-command
+        config:
+          command: "node eval-fixture/check-assessment.ts downstream"
+          expected_exit_code: 0
+      - type: run-command
+        config:
+          command: "node eval-fixture/check-assessment.ts documentQuality"
+          expected_exit_code: 0
       - type: prompt
         config:
           evidence: [trajectory, repo]
