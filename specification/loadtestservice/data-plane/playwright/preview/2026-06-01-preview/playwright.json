@@ -36,10 +36,10 @@
   "security": [
     {
       "OAuth2Auth": [
-        "https://playwright.microsoft.com/.default"
+        "https://management.core.windows.net/.default"
       ],
       "OAuth2Auth_": [
-        "https://playwright.microsoft.com/.default"
+        "https://management.core.windows.net/.default"
       ]
     }
   ],
@@ -49,7 +49,7 @@
       "flow": "implicit",
       "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
       "scopes": {
-        "https://playwright.microsoft.com/.default": ""
+        "https://management.core.windows.net/.default": ""
       }
     },
     "OAuth2Auth_": {
@@ -57,7 +57,7 @@
       "flow": "accessCode",
       "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
       "scopes": {
-        "https://playwright.microsoft.com/.default": ""
+        "https://management.core.windows.net/.default": ""
       },
       "tokenUrl": "https://login.microsoftonline.com/common/v2.0/oauth2/token"
     }
@@ -430,7 +430,7 @@
     "/playwrightworkspaces/{workspaceId}/browser-sessions": {
       "get": {
         "operationId": "BrowserSessions_List",
-        "description": "Lists browser sessions for the specified workspace ID. Supports OData query parameters such as $filter and $top. Default page size is 10. Use nextLink in response to fetch additional results. Requires Bearer JWT access token provided by Entra ID.",
+        "description": "Lists browser sessions for the specified workspace ID. Supports filter and skip query parameters. Default page size is 20. Use nextLink in response to fetch additional results. Requires Bearer JWT access token provided by Entra ID.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -1240,7 +1240,7 @@
           "description": "The websocket endpoint that can be used to connect to the browser session.",
           "readOnly": true
         },
-        "liveViewUri": {
+        "liveViewUrl": {
           "type": "string",
           "description": "The URL to view the live browser session.",
           "readOnly": true
@@ -1609,7 +1609,7 @@
           "description": "The websocket endpoint that can be used to connect to the browser session.",
           "readOnly": true
         },
-        "liveViewUri": {
+        "liveViewUrl": {
           "type": "string",
           "description": "The URL to view the live browser session.",
           "readOnly": true

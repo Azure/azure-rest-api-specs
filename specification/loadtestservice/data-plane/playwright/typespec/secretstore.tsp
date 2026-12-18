@@ -13,6 +13,7 @@ namespace Playwright;
 @doc("A store of Key Vault secret references grouped by domain.")
 @added(Versions.v2026_12_01_preview)
 @resource("secret-stores")
+@parentResource(Workspace)
 model SecretStore {
   @doc("The secret store ID in GUID format.")
   @key("secretStoreId")
@@ -52,7 +53,7 @@ model SecretConfiguration {
   secrets: Record<url>;
 }
 
-@doc("Operations for managing secret stores at the service endpoint.")
+@doc("Operations for managing secret stores in a Playwright workspace.")
 @added(Versions.v2026_12_01_preview)
 interface SecretStores {
   @doc("Creates or updates a secret store with the specified ID. Omitted properties remain unchanged on update.")
@@ -62,7 +63,10 @@ interface SecretStores {
   get is Operations.ResourceRead<SecretStore>;
 
   @doc("Lists secret stores, using nextLink to retrieve additional pages.")
-  list is Operations.ResourceList<SecretStore>;
+  list is Operations.ResourceList<
+    SecretStore,
+    Azure.Core.Traits.ListQueryParametersTrait<FilterSkipListParameters>
+  >;
 
   @doc("Deletes the secret store with the specified ID.")
   delete is Operations.ResourceDelete<SecretStore>;

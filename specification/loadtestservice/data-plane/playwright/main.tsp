@@ -10,10 +10,12 @@ import "./typespec/browsersessions.tsp";
 import "./typespec/proxyconfigs.tsp";
 import "./typespec/secretstore.tsp";
 import "./typespec/browserprofiles.tsp";
+import "./client.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.Versioning;
 
+#suppress "@azure-tools/typespec-autorest/unsupported-http-auth-scheme" "OpenAPI v2 cannot describe Bearer auth; client SDKs support workspace access tokens."
 @server(
   "{endpoint}",
   "Playwright Service API Endpoint",
@@ -25,26 +27,30 @@ using TypeSpec.Versioning;
     endpoint: url,
   }
 )
+// Callers authenticate with either a Microsoft Entra ID token or a Playwright workspace access token
+// (sent as "Authorization: Bearer <token>"; requires local authentication enabled on the workspace).
 @useAuth(
-  [
-    OAuth2Auth<[
-      {
-        type: OAuth2FlowType.implicit,
-        description: "OAuth2 Implicit flow for client-side applications. Suitable for single-page applications and scenarios where client secrets cannot be securely stored.",
-        authorizationUrl: "https://login.microsoftonline.com/common/oauth2/authorize",
-        scopes: ["https://playwright.microsoft.com/.default"],
-      }
-    ]>,
-    OAuth2Auth<[
-      {
-        type: OAuth2FlowType.authorizationCode,
-        description: "OAuth2 Authorization Code flow for server-side applications. Recommended for applications that can securely store client secrets.",
-        authorizationUrl: "https://login.microsoftonline.com/common/oauth2/authorize",
-        tokenUrl: "https://login.microsoftonline.com/common/v2.0/oauth2/token",
-        scopes: ["https://playwright.microsoft.com/.default"],
-      }
-    ]>
-  ]
+
+    | [
+        OAuth2Auth<[
+          {
+            type: OAuth2FlowType.implicit,
+            description: "OAuth2 Implicit flow for client-side applications. Suitable for single-page applications and scenarios where client secrets cannot be securely stored.",
+            authorizationUrl: "https://login.microsoftonline.com/common/oauth2/authorize",
+            scopes: ["https://management.core.windows.net/.default"],
+          }
+        ]>,
+        OAuth2Auth<[
+          {
+            type: OAuth2FlowType.authorizationCode,
+            description: "OAuth2 Authorization Code flow for server-side applications. Recommended for applications that can securely store client secrets.",
+            authorizationUrl: "https://login.microsoftonline.com/common/oauth2/authorize",
+            tokenUrl: "https://login.microsoftonline.com/common/v2.0/oauth2/token",
+            scopes: ["https://management.core.windows.net/.default"],
+          }
+        ]>
+      ]
+    | BearerAuth
 )
 @service(#{ title: "Playwright Service API" })
 @versioned(Playwright.Versions)

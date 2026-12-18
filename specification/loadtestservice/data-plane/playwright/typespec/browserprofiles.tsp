@@ -12,6 +12,7 @@ namespace Playwright;
 @doc("A reusable browser profile containing saved browser state.")
 @added(Versions.v2026_12_01_preview)
 @resource("browser-profiles")
+@parentResource(Workspace)
 model BrowserProfile {
   @doc("The browser profile ID in GUID format.")
   @key("browserProfileId")
@@ -59,7 +60,7 @@ model BrowserProfile {
   systemData: SystemData;
 }
 
-@doc("Operations for managing browser profiles at the service endpoint.")
+@doc("Operations for managing browser profiles in a Playwright workspace.")
 @added(Versions.v2026_12_01_preview)
 interface BrowserProfiles {
   @doc("Creates or updates a browser profile with the specified ID. Omitted properties remain unchanged on update.")
@@ -69,7 +70,10 @@ interface BrowserProfiles {
   get is Operations.ResourceRead<BrowserProfile>;
 
   @doc("Lists browser profiles. Follow the nextLink URL in the response to retrieve the next page.")
-  list is Operations.ResourceList<BrowserProfile>;
+  list is Operations.ResourceList<
+    BrowserProfile,
+    Azure.Core.Traits.ListQueryParametersTrait<SkipListParameters>
+  >;
 
   @doc("Deletes the browser profile with the specified ID.")
   delete is Operations.ResourceDelete<BrowserProfile>;
