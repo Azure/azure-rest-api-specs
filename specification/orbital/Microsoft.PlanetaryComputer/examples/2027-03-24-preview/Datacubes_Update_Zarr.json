@@ -1,0 +1,60 @@
+{
+  "title": "Remove named chunk and variable encoding overrides",
+  "operationId": "Datacubes_Update",
+  "parameters": {
+    "collectionId": "weather",
+    "cubeId": "temperature-zarr",
+    "api-version": "2027-03-24-preview",
+    "If-Match": "\"0x8EB123456789DEF\"",
+    "body": {
+      "encoding": {
+        "chunks": {
+          "time": null
+        }
+      },
+      "variableEncoding": {
+        "temperature": null
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "headers": {
+        "ETag": "\"0x8EB123456789DF0\""
+      },
+      "body": {
+        "id": "temperature-zarr",
+        "definition": {
+          "title": "Surface temperature (Zarr)",
+          "source": {
+            "collectionId": "weather",
+            "assetKeys": [
+              "temperature"
+            ]
+          },
+          "concatDimension": "time",
+          "concatDimensionSource": "stac",
+          "format": "zarr_v3",
+          "encoding": {
+            "chunks": {
+              "y": 512,
+              "x": 512
+            },
+            "codecs": [
+              {
+                "name": "zstd",
+                "configuration": {
+                  "level": 3
+                }
+              }
+            ]
+          },
+          "variableEncoding": {}
+        },
+        "revision": "02cfacf9-76b3-43ed-8a35-8975799a066d",
+        "assetExists": false,
+        "requiresReconciliation": false
+      }
+    }
+  }
+}

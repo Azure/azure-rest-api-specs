@@ -86,7 +86,11 @@ model DatacubeAcceptedResult {
   @body body: Operation;
 }
 
-/** The target collection, definition, or required asset was not found. */
+/**
+ * The collection, definition, or required asset was not found. A missing
+ * collection may return the string "Collection not found"; a missing
+ * definition or asset returns an empty response.
+ */
 @added(Versions.v2027_03_24_preview)
 @error
 model DatacubeNotFound {
@@ -135,9 +139,24 @@ model DatacubeRepeatabilityNotSupported {
   @statusCode statusCode: 501;
 }
 
+/** Get the status of an operation started by a Datacube action. Use the URL in Operation-Location unchanged. */
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Reuses the existing INMA operation monitor response."
+@tag("Datacubes")
+@added(Versions.v2027_03_24_preview)
+@route("/operations/{operationId}")
+@get
+op getDatacubeOperationStatus(
+  ...ApiVersionParameter,
+
+  /** Identifier of the accepted operation. */
+  @path operationId: uuid,
+): Operation | NotFoundResponse | ErrorResponse;
+
+const datacubeCollectionRoute = "/stac/collections/{collectionId}/datacubes";
+
 /** Manage collection datacube definitions and build or maintain their output assets. */
 @tag("Datacubes")
-@route("/stac/collections/{collectionId}/datacubes")
+@route(datacubeCollectionRoute)
 @added(Versions.v2027_03_24_preview)
 interface Datacubes {
   /**
@@ -187,7 +206,7 @@ interface Datacubes {
     @header("If-None-Match") ifNoneMatch?: "*",
 
     /** Definition to save. */
-    @body body: DatacubeDefinition,
+    @body body: DatacubeDefinitionContent,
   ):
     | DatacubeResult
     | DatacubeCreatedResult
@@ -240,13 +259,15 @@ interface Datacubes {
    * Build the saved selection as a new collection asset with the same ID.
    * Requires catalog contributor permission. An existing asset or active
    * operation conflicts. The service pins the admitted definition revision.
-   * Both icechunk and zarr_v3 definitions can be created.
+   * Both icechunk and zarr_v3 definitions can be created. If the admitted
+   * selection resolves to no source assets, the build fails asynchronously;
+   * the operation monitor reports Failed.
    */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Reuses the existing INMA operation monitor and action headers."
   @added(Versions.v2027_03_24_preview)
   @post
   @route("{cubeId}:create")
-  @pollingOperation(IngestionOperations.get)
+  @pollingOperation(getDatacubeOperationStatus)
   @useFinalStateVia("operation-location")
   create(
     ...DatacubeActionParameters,
@@ -272,7 +293,7 @@ interface Datacubes {
   @added(Versions.v2027_03_24_preview)
   @post
   @route("{cubeId}:update")
-  @pollingOperation(IngestionOperations.get)
+  @pollingOperation(getDatacubeOperationStatus)
   @useFinalStateVia("operation-location")
   updateItems(
     ...DatacubeActionParameters,
@@ -298,7 +319,7 @@ interface Datacubes {
   @added(Versions.v2027_03_24_preview)
   @post
   @route("{cubeId}:reconcile")
-  @pollingOperation(IngestionOperations.get)
+  @pollingOperation(getDatacubeOperationStatus)
   @useFinalStateVia("operation-location")
   reconcile(
     ...DatacubeActionParameters,

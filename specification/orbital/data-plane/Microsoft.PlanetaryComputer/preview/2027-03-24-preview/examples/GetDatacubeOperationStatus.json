@@ -1,0 +1,35 @@
+{
+  "title": "Poll the status of an accepted datacube build",
+  "operationId": "GetDatacubeOperationStatus",
+  "parameters": {
+    "operationId": "09f99c64-dcf5-44fd-8957-8cb153e02611",
+    "api-version": "2027-03-24-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "09f99c64-dcf5-44fd-8957-8cb153e02611",
+        "status": "Succeeded",
+        "type": "BuildDatacube",
+        "collectionId": "weather",
+        "creationTime": "2027-03-24T12:00:00Z",
+        "startTime": "2027-03-24T12:00:05Z",
+        "finishTime": "2027-03-24T12:01:00Z",
+        "statusHistory": [
+          {
+            "status": "Pending",
+            "timestamp": "2027-03-24T12:00:00Z"
+          },
+          {
+            "status": "Running",
+            "timestamp": "2027-03-24T12:00:05Z"
+          },
+          {
+            "status": "Succeeded",
+            "timestamp": "2027-03-24T12:01:00Z"
+          }
+        ]
+      }
+    }
+  }
+}

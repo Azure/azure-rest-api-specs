@@ -19,9 +19,10 @@ scalar DatacubeAssetId extends string;
 @pattern("^(?!(?:[^/]+/)*(?:\\.|\\.\\.|_array_wizard)(?:/|$))[^/\\\\]+(?:/[^/\\\\]+)*$")
 scalar DatacubeGroupPath extends string;
 
-/** Nonempty source identifier or property name. */
+/** Source identifier or property name containing at least one non-whitespace character. */
 @added(Versions.v2027_03_24_preview)
 @minLength(1)
+@pattern("[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]")
 scalar DatacubeSourceName extends string;
 
 /** The selection of item assets to include in a datacube. */
@@ -37,7 +38,7 @@ model DatacubeSource {
   /** Asset keys to read from each item. Empty selects all item assets. */
   assetKeys?: DatacubeSourceName[] = #[];
 
-  /** CQL2 JSON filter. A selection that matches no items is valid. */
+  /** CQL2 JSON filter. A definition can be saved even if the selection matches no source assets. */
   #suppress "@azure-tools/typespec-azure-core/bad-record-type" "CQL2 JSON contains nested expressions and values of different types."
   filter?: Record<unknown>;
 
@@ -66,7 +67,13 @@ union DatacubeConcatDimensionSource {
 @added(Versions.v2027_03_24_preview)
 union DatacubeFormat {
   string,
+  DatacubeWriteFormat,
+}
 
+/** Datacube storage formats accepted in definition writes. */
+#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "INMA validates this closed set of storage formats on writes."
+@added(Versions.v2027_03_24_preview)
+union DatacubeWriteFormat {
   /** Virtual Icechunk store that references the source bytes in place. */
   Icechunk: "icechunk",
 
@@ -82,7 +89,13 @@ union DatacubeFormat {
 @added(Versions.v2027_03_24_preview)
 union DatacubeCodecName {
   string,
+  DatacubeWriteCodecName,
+}
 
+/** Zarr v3 codec names accepted in definition writes. */
+#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "INMA validates this closed set of codec names on writes."
+@added(Versions.v2027_03_24_preview)
+union DatacubeWriteCodecName {
   /** Zstandard compression. */
   Zstd: "zstd",
 
@@ -180,6 +193,45 @@ model DatacubeDefinition {
   variableEncoding?: Record<DatacubeEncoding>;
 }
 
+/** Definition to save without building a datacube. */
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeDefinitionContent {
+  ...OmitProperties<
+    DatacubeDefinition,
+    "format" | "encoding" | "variableEncoding"
+  >;
+
+  /** Output store format. Defaults to icechunk. */
+  format?: DatacubeWriteFormat = "icechunk";
+
+  /** Output encoding applied to every variable. Only valid when format is zarr_v3. */
+  encoding?: DatacubeEncodingContent;
+
+  /** Per-variable encoding overrides, keyed by variable name. Only valid when format is zarr_v3. */
+  variableEncoding?: Record<DatacubeEncodingContent>;
+}
+
+/** Storage layout for a materialized Zarr v3 cube. */
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeEncodingContent {
+  ...OmitProperties<DatacubeEncoding, "codecs">;
+
+  /** Compression pipeline. Omit to keep the sources' encoding; send an empty list to store uncompressed. */
+  codecs?: DatacubeCodecContent[];
+}
+
+/** One codec to write in a materialized Zarr v3 compression pipeline. */
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeCodecContent {
+  ...OmitProperties<DatacubeCodec, "name">;
+
+  /** Codec name. Supported values are zstd, gzip, blosc and crc32c. */
+  name: DatacubeWriteCodecName;
+}
+
 /** Changes to apply to an existing source selection. Null removes a property. */
 #suppress "@azure-tools/typespec-azure-core/no-nullable" "JSON Merge Patch distinguishes null (remove) from omission (unchanged)."
 @added(Versions.v2027_03_24_preview)
@@ -231,7 +283,8 @@ model DatacubeDefinitionPatch {
   variables?: DatacubeDefinition.variables | null;
 
   /** Change the output store format or restore the default icechunk. */
-  format?: DatacubeFormat | null;
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Only supported write formats and merge-patch null are valid."
+  format?: DatacubeWriteFormat | null;
 
   /** Replace the ordered STAC properties that define the output groups. */
   @minItems(1)
@@ -241,8 +294,12 @@ model DatacubeDefinitionPatch {
   /** Update or remove the output encoding. Only valid when the resulting format is zarr_v3. */
   encoding?: DatacubeEncodingPatch | null;
 
-  /** Update or remove the per-variable encoding overrides. Only valid when the resulting format is zarr_v3. */
-  variableEncoding?: Record<DatacubeEncodingPatch> | null;
+  /**
+   * Update or remove the per-variable encoding overrides. Set a named entry
+   * to null to remove that variable's override; omitted entries are unchanged.
+   * Only valid when the resulting format is zarr_v3.
+   */
+  variableEncoding?: Record<DatacubeEncodingPatch | null> | null;
 }
 
 /** Changes to apply to a materialized Zarr v3 encoding. Null removes a property. */
@@ -250,11 +307,14 @@ model DatacubeDefinitionPatch {
 @added(Versions.v2027_03_24_preview)
 @extension("additionalProperties", false)
 model DatacubeEncodingPatch {
-  /** Update or remove chunk lengths per dimension name. */
-  chunks?: DatacubeEncoding.chunks | null;
+  /**
+   * Update or remove chunk lengths per dimension name. Set a named entry to
+   * null to remove its override; omitted entries are unchanged.
+   */
+  chunks?: Record<DatacubeChunkLength | null> | null;
 
   /** Replace or remove the compression pipeline. */
-  codecs?: DatacubeEncoding.codecs | null;
+  codecs?: DatacubeEncodingContent.codecs | null;
 }
 
 /** A saved definition and the current state of its independently published asset. */
