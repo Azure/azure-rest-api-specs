@@ -1,0 +1,25 @@
+{
+  "operationId": "DeletedResourceGroups_Undelete",
+  "title": "Undelete Deleted Resource Group",
+  "parameters": {
+    "api-version": "2026-10-01-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "deletedResourceGroupId": "22222222-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {
+      "description": "Resource group recovery completed successfully.",
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/my-recovered-resource-group",
+        "status": "Succeeded"
+      }
+    },
+    "202": {
+      "description": "Accepted",
+      "headers": {
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/operationresults/00000000-0000-0000-0000-000000000111?api-version=2026-10-01-preview",
+        "Retry-After": "15"
+      }
+    }
+  }
+}
