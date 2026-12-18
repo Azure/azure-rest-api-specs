@@ -162,6 +162,7 @@ interface DatabaseAccounts {
   /**
    * Lists the read-only access keys for the specified Azure Cosmos DB database account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("readonlykeys")
   getReadOnlyKeys is ArmResourceActionSync<

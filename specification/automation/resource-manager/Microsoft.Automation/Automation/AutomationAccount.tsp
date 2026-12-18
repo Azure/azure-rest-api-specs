@@ -72,6 +72,7 @@ interface AutomationAccounts {
    * Create or update automation account.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @tag("AutomationAccount")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/automationaccountoperations")
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
@@ -118,6 +119,7 @@ interface AutomationAccounts {
    * Retrieve counts for Dsc Nodes.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("NodeCountInformation")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/nodecounts")
   @get
@@ -138,6 +140,7 @@ interface AutomationAccounts {
   /**
    * Get all software update configurations for the account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Software Update Configuration")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/softwareupdateconfigurationoperations")
@@ -165,6 +168,7 @@ interface AutomationAccounts {
   /**
    * Gets the private link resources that need to be created for Automation account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/private-link-resource-schema" "Back compat: Published Automation privateLinkResources response schema omits standard private link properties."
   @tag("PrivateLinkResources")
   @list
   @get
@@ -178,6 +182,7 @@ interface AutomationAccounts {
   /**
    * Retrieve the automation agent registration information.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("AgentRegistrationInformation")
   @get
@@ -292,6 +297,7 @@ interface AutomationAccounts {
   /**
    * Retrieve the linked workspace for the account id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("LinkedWorkspace")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/linkedworkspaceoperations")
@@ -342,6 +348,7 @@ interface AutomationAccounts {
    * Get a single software update configuration machine run by Id.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("Software Update Configuration Machine Run")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/softwareupdateconfigurationoperations")
   @get
@@ -361,6 +368,7 @@ interface AutomationAccounts {
   /**
    * Return list of software update configuration machine runs
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Software Update Configuration Machine Run")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/softwareupdateconfigurationoperations")
@@ -401,6 +409,7 @@ interface AutomationAccounts {
    * Get a single software update configuration Run by Id.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("Software Update Configuration Run")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/softwareupdateconfigurationrunoperations")
   @get
@@ -420,6 +429,7 @@ interface AutomationAccounts {
   /**
    * Return list of software update configuration runs
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Software Update Configuration Run")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/softwareupdateconfigurationoperations")

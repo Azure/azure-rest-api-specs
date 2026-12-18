@@ -66,6 +66,7 @@ interface VnetRoutes {
   /**
    * Description for Get a Virtual Network route in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get a Virtual Network route in an App Service plan.")
   getRouteForVnet is ArmResourceRead<
@@ -120,6 +121,7 @@ interface VnetRoutes {
   /**
    * Description for Get all routes that are associated with a Virtual Network in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all routes that are associated with a Virtual Network in an App Service plan.")
   listRoutesForVnet is VnetRoutesOps.ListSinglePage<

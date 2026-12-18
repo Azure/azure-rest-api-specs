@@ -67,6 +67,7 @@ interface Fabrics {
   /**
    * Gets the details of an Azure Site Recovery fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the details of an ASR fabric.")
   get is ArmResourceRead<
@@ -85,8 +86,10 @@ interface Fabrics {
   /**
    * The operation to create an Azure Site Recovery fabric (for e.g. Hyper-V site).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @summary("Creates an Azure Site Recovery fabric.")
   create is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     Fabric,
@@ -101,6 +104,7 @@ interface Fabrics {
   /**
    * The operation to purge(force delete) an Azure Site Recovery fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Purges the site.")
@@ -109,6 +113,7 @@ interface Fabrics {
   /**
    * Gets a list of the Azure Site Recovery fabrics in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of ASR fabrics.")
   list is ArmResourceListByParent<
@@ -120,6 +125,7 @@ interface Fabrics {
   /**
    * The operation to perform a consistency check on the fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Checks the consistency of the ASR fabric.")
@@ -134,6 +140,7 @@ interface Fabrics {
   /**
    * The operation to migrate an Azure Site Recovery fabric to AAD.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("migratetoaad")
@@ -149,6 +156,7 @@ interface Fabrics {
   /**
    * The operation to move replications from a process server to another process server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Perform failover of the process server.")
@@ -163,6 +171,7 @@ interface Fabrics {
   /**
    * The operation to delete or remove an Azure Site Recovery fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("remove")
@@ -178,6 +187,7 @@ interface Fabrics {
   /**
    * Renews the connection certificate for the ASR replication fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Renews certificate for the fabric.")

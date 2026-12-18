@@ -37,6 +37,7 @@ interface RecoveryPoints {
   /**
    * Get the details of specified recovery point.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets a recovery point.")
   get is ArmResourceRead<RecoveryPoint, Error = never>;
@@ -44,6 +45,7 @@ interface RecoveryPoints {
   /**
    * Lists the available recovery points for a replication protected item.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of recovery points for a replication protected item.")
   listByReplicationProtectedItems is ArmResourceListByParent<

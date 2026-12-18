@@ -25,6 +25,7 @@ model ConfigurationAssignment
   /**
    * Location of the resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   location?: string;
 }
@@ -231,6 +232,7 @@ interface ConfigurationAssignmentsForSubscriptions {
   /**
    * Get configuration assignment for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   get is ConfigurationAssignmentsForSubscriptionOps.Read<
     ConfigurationAssignment,
@@ -240,6 +242,7 @@ interface ConfigurationAssignmentsForSubscriptions {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   createOrUpdate is ConfigurationAssignmentsForSubscriptionOps.CreateOrUpdateSync<
     ConfigurationAssignment,
@@ -249,6 +252,7 @@ interface ConfigurationAssignmentsForSubscriptions {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ConfigurationAssignmentsForSubscriptionOps.CustomPatchSync<
@@ -260,6 +264,7 @@ interface ConfigurationAssignmentsForSubscriptions {
   /**
    * Unregister configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is ConfigurationAssignmentsForSubscriptionOps.DeleteSync<

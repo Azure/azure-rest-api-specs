@@ -51,6 +51,7 @@ interface Reservations {
   /**
    * Get specific Reservation details in the billing account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Reservations.getByReservationOrder; renaming it would change the client API."
   @summary("Get Reservation details in the billing account.")
   @tag("Reservation")
@@ -70,6 +71,7 @@ interface Reservations {
   /**
    * Update reservation by billing account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @tag("Reservation")
   @patch(#{ implicitOptionality: false })
   updateByBillingAccount is ArmCustomPatchAsync<

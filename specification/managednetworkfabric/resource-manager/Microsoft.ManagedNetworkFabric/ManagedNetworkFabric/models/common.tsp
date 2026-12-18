@@ -345,6 +345,7 @@ model CommonMatchConditions {
 
 @doc("Defines the common match conditions of the ACL and Network Tap Rule.")
 model CommonMatchConditionsPatch {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of the protocols that need to be matched.")
   @minItems(1)
   @removed(Versions.v2025_07_15)
@@ -379,6 +380,7 @@ model VlanMatchCondition {
 
 @doc("The vlan match conditions that need to be matched.")
 model VlanMatchConditionPatch {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of vlans that need to be matched. Inputs can be single vlan or the range of vlans.")
   @minItems(1)
   @removed(Versions.v2025_07_15)
@@ -389,6 +391,7 @@ model VlanMatchConditionPatch {
   @added(Versions.v2025_07_15)
   vlans?: string[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of inner vlans that need to be matched.Inputs can be single vlan or the range of vlans.")
   @minItems(1)
   @removed(Versions.v2025_07_15)
@@ -399,6 +402,7 @@ model VlanMatchConditionPatch {
   @added(Versions.v2025_07_15)
   innerVlans?: string[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of vlan group names that need to be matched.")
   @minItems(1)
   @removed(Versions.v2025_07_15)
@@ -435,6 +439,7 @@ model IpMatchConditionPatch {
   @doc("IP Prefix Type that needs to be matched.")
   prefixType?: PrefixType;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
   @doc("The list of IP Prefixes that need to be matched.")
   @minItems(1)
@@ -446,6 +451,7 @@ model IpMatchConditionPatch {
   @added(Versions.v2025_07_15)
   ipPrefixValues?: string[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
   @doc("The List of IP Group Names that need to be matched.")
   @minItems(1)
@@ -1127,6 +1133,7 @@ model NativeIpv4PrefixLimitProperties {
 @doc("External Network native IPv4 prefix limits patch properties")
 @added(Versions.v2024_06_15_preview)
 model NativeIpv4PrefixLimitPatchProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Prefix limits")
   @Azure.ResourceManager.identifiers(#[])
   @minItems(1)
@@ -1152,6 +1159,7 @@ model NativeIpv6PrefixLimitProperties {
 @doc("External Network native IPv6 prefix limits patch properties")
 @added(Versions.v2024_06_15_preview)
 model NativeIpv6PrefixLimitPatchProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Prefix limits")
   @Azure.ResourceManager.identifiers(#[])
   @minItems(1)

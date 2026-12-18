@@ -48,6 +48,7 @@ interface RecoveryServicesProviders {
   /**
    * Gets the details of registered recovery services provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the details of a recovery services provider.")
   get is ArmResourceRead<RecoveryServicesProvider, Error = never>;
@@ -55,8 +56,10 @@ interface RecoveryServicesProviders {
   /**
    * The operation to add a recovery services provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @summary("Adds a recovery services provider.")
   create is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     RecoveryServicesProvider,
@@ -71,6 +74,7 @@ interface RecoveryServicesProviders {
   /**
    * The operation to purge(force delete) a recovery services provider from the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Purges recovery service provider from fabric.")
@@ -82,6 +86,7 @@ interface RecoveryServicesProviders {
   /**
    * Lists the registered recovery services providers for the specified fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of registered recovery services providers for the fabric.")
   listByReplicationFabrics is ArmResourceListByParent<
@@ -93,6 +98,7 @@ interface RecoveryServicesProviders {
   /**
    * The operation to refresh the information from the recovery services provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Refresh details from the recovery services provider.")
@@ -108,6 +114,7 @@ interface RecoveryServicesProviders {
   /**
    * The operation to removes/delete(unregister) a recovery services provider from the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("remove")

@@ -19,6 +19,7 @@ interface LocationsOperationGroup {
   /**
    * Gets the capabilities for the specified location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
@@ -32,6 +33,7 @@ interface LocationsOperationGroup {
   /**
    * Lists the usages for the specified location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
@@ -45,6 +47,7 @@ interface LocationsOperationGroup {
   /**
    * Lists the billingSpecs for the specified subscription and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
@@ -142,6 +145,8 @@ interface Configurations {
   /**
    * The configuration object for the specified cluster. This API is not recommended and might be removed in the future. Please consider using List configurations API instead.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing get response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<
     Cluster,
@@ -300,6 +305,7 @@ interface Extensions {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   create is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     Cluster,
     Request = Extension,
@@ -319,6 +325,7 @@ interface Extensions {
   /**
    * Gets the extension properties for the specified HDInsight cluster extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<
     Cluster,
@@ -361,6 +368,7 @@ interface Extensions {
   /**
    * Gets the async operation status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAzureAsyncOperationStatus is ArmResourceRead<
     Cluster,
@@ -446,6 +454,7 @@ interface ScriptActions {
   /**
    * Gets the script execution detail for the given script execution ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("ScriptExecutionHistory")
   getExecutionDetail is ArmResourceRead<

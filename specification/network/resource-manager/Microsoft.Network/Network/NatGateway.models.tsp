@@ -12,6 +12,7 @@ namespace Microsoft.Network;
 /**
  * Nat Gateway resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 model NatGateway is ResourceInstance<NatGatewayPropertiesFormat> {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-name-pattern" "The generic resource marker exposes this legacy resource name without a pattern."

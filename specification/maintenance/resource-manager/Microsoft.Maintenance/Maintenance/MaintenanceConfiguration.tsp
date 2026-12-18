@@ -25,6 +25,7 @@ model MaintenanceConfiguration
   /**
    * Gets or sets location of the resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   location?: string;
 
@@ -65,6 +66,7 @@ interface MaintenanceConfigurations {
   /**
    * Get Public Maintenance Configuration record
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   get is MaintenanceConfigurationOps.Read<
     MaintenanceConfiguration,

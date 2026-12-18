@@ -16,6 +16,7 @@ namespace Microsoft.Network;
 /**
  * Address prefix set child resource of an application security group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @added(Versions.v2025_09_01)
 @featureFile(Features.virtualNetwork)
 @parentResource(ApplicationSecurityGroup)

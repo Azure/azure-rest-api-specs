@@ -214,6 +214,7 @@ model ArchiveRuleset {
   /**
    * Optional. Default is 0. The minimum archive file size (in bytes) required to trigger expansion during replication. Any archive file size below the configured threshold will skip the rest of the configured rulesets for archives.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   minimumSizeForExpansion?: int64 = 0;
 
@@ -250,6 +251,7 @@ model DataSizeRuleset {
   /**
    * Optional. Default is 0. Specifies the minimum required size (in bytes) for a file to be eligible for replication. Any file size less than minimum will be denied replication.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   minimum?: int64 = 0;
 }
@@ -369,12 +371,14 @@ model TextMatch {
   /**
    * Specifies the text matching condition for text comparison. For more detail please refer to the MatchType model.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2025_05_30_preview)
   matchType: MatchType = MatchType.Partial;
 
   /**
    * Specifies the text matching conditions based on casing. For more detail please refer to the Casing model.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2025_05_30_preview)
   caseSensitivity: Casing = Casing.Insensitive;
 }

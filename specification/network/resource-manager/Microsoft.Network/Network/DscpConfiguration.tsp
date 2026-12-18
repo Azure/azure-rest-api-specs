@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * Differentiated Services Code Point configuration for any given network interface
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 model DscpConfiguration is ResourceInstance<DscpConfigurationPropertiesFormat> {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-name-pattern" "The generic resource marker exposes this legacy resource name without a pattern."

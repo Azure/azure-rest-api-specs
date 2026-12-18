@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * Defines web application firewall policy.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.applicationGateway)
 model WebApplicationFirewallPolicy
   is ResourceInstance<WebApplicationFirewallPolicyPropertiesFormat> {
