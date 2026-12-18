@@ -30,6 +30,15 @@ openapi-subtype: providerHub
 tag: package-2026-04-15
 ```
 
+### Tag: package-2027-03-24-preview
+
+These settings apply only when `--tag=package-2027-03-24-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-2027-03-24-preview'
+input-file:
+  - Microsoft.PlanetaryComputer/preview/2027-03-24-preview/openapi.json
+```
+
 ### Tag: package-2026-04-15
 
 These settings apply only when `--tag=package-2026-04-15` is specified on the command line.
