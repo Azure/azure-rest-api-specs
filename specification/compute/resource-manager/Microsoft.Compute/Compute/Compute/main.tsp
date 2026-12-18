@@ -31,6 +31,7 @@ import "./RestorePoint.tsp";
 import "./CapacityReservationGroup.tsp";
 import "./CapacityReservation.tsp";
 import "./InterconnectBlock.tsp";
+import "./PlacementProfile.tsp";
 import "./VirtualMachineRunCommand.tsp";
 import "./VirtualMachineDiagnosticRunCommand.tsp";
 import "./routes.tsp";
@@ -84,6 +85,12 @@ enum Versions {
    */
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v3)
   v2026_04_01: "2026-04-01",
+
+  /**
+   * The 2027-02-01-preview API version.
+   */
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v3)
+  v2027_02_01_preview: "2027-02-01-preview",
 }
 
 // Fix https://github.com/Azure/typespec-azure/issues/4518 to use template

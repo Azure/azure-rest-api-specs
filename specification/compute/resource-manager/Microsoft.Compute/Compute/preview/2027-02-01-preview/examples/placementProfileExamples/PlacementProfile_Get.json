@@ -1,0 +1,48 @@
+{
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000001",
+    "resourceGroupName": "myResourceGroup",
+    "placementProfileName": "myPlacementProfile",
+    "api-version": "2027-02-01-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/myResourceGroup/providers/Microsoft.Compute/placementProfiles/myPlacementProfile",
+        "name": "myPlacementProfile",
+        "type": "Microsoft.Compute/placementProfiles",
+        "location": "eastus2",
+        "zones": ["1"],
+        "placementProfileId": "00000000-0000-0000-0000-000000000002",
+        "properties": {
+          "placementStrategy": "spread",
+          "spreadConfiguration": {
+            "type": "faultDomains",
+            "faultDomainCount": 2
+          },
+          "memberCount": 2,
+          "virtualMachines": [
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/myResourceGroup/providers/Microsoft.Compute/virtualMachines/myVM"
+            },
+            {
+              "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/myResourceGroup/providers/Microsoft.Compute/virtualMachines/myOtherVM"
+            }
+          ],
+          "faultDomainDistribution": [
+            {
+              "faultDomain": 0,
+              "activeVmCount": 1
+            },
+            {
+              "faultDomain": 1,
+              "activeVmCount": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "operationId": "PlacementProfiles_Get",
+  "title": "Get a Placement Profile and its fault-domain distribution"
+}
