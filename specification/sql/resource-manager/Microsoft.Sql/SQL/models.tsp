@@ -6679,6 +6679,7 @@ model DatabaseProperties {
    *
    * When source subscription belongs to a different tenant than target subscription, “x-ms-authorization-auxiliary” header must contain authentication token for the source tenant. For more details about “x-ms-authorization-auxiliary” header see https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/authenticate-multi-tenant
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Published documentation string contains a localized Microsoft docs URL."
   @visibility(Lifecycle.Create)
   sourceResourceId?: Azure.Core.armResourceIdentifier;
 

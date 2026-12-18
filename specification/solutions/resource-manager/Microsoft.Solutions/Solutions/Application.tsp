@@ -56,6 +56,7 @@ interface Applications {
   /**
    * Gets the managed application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
   get is ArmResourceRead<
     Application,
     Response = ArmResponse<Application> | NotFoundResponse
