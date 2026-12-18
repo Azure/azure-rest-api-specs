@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Full view of networking configuration for an ASE.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AseV3NetworkingConfiguration resource does not expose the standard ARM LIST operation."
 @singleton("networking")
 @parentResource(AppServiceEnvironmentResource)
 model AseV3NetworkingConfiguration

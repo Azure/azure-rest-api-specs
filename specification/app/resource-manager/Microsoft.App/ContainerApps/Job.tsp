@@ -15,6 +15,7 @@ namespace Microsoft.App;
 /**
  * Container App Job
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Job resource does not expose the standard ARM LIST operation."
 model Job is Azure.ResourceManager.TrackedResource<JobProperties> {
   ...ResourceNameParameter<
     Resource = Job,

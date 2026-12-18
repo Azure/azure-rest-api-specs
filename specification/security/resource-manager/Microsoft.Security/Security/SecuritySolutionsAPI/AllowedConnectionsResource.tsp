@@ -16,6 +16,7 @@ namespace SecuritySolutionsAPI;
 /**
  * The resource whose properties describes the allowed traffic between Azure resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AllowedConnectionsResource resource does not expose the standard ARM LIST operation."
 @parentResource(ArmLocationResource)
 model AllowedConnectionsResource
   is Azure.ResourceManager.ProxyResource<AllowedConnectionsResourceProperties> {

@@ -13,6 +13,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Resource information, as returned by the resource provider.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Vault resource does not expose the standard ARM LIST operation."
 model Vault is Azure.ResourceManager.TrackedResource<VaultProperties, true> {
   ...ResourceNameParameter<
     Resource = Vault,

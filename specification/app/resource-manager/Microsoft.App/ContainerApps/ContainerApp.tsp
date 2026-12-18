@@ -14,6 +14,7 @@ namespace Microsoft.App;
  * Container App.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ContainerApp resource does not expose the standard ARM LIST operation."
 model ContainerApp
   is Azure.ResourceManager.TrackedResource<ContainerAppProperties> {
   ...ResourceNameParameter<

@@ -13,6 +13,7 @@ namespace Microsoft.BillingBenefits;
 /**
  * Reservation order alias
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ReservationOrderAliasResponse resource does not expose the standard ARM LIST operation."
 @tenantResource
 model ReservationOrderAliasResponse
   is Azure.ResourceManager.ProxyResource<ReservationOrderAliasResponseProperties> {

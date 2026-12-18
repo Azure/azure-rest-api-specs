@@ -14,6 +14,7 @@ namespace Microsoft.DataBoxEdge;
 /**
  * The diagnostic proactive log collection settings of a device.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DiagnosticProactiveLogCollectionSettings resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(DataBoxEdgeDevice)
 model DiagnosticProactiveLogCollectionSettings is Azure.ResourceManager.ProxyResource<

@@ -12,6 +12,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Base class for container with backup items. Containers with specific workloads are derived from this class.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ProtectionContainerResource resource does not expose the standard ARM LIST operation."
 @parentResource(BackupFabricResource)
 model ProtectionContainerResource is ProxyResource<ProtectionContainer> {
   ...ResourceNameParameter<

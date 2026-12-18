@@ -14,6 +14,7 @@ namespace Microsoft.ApiManagement;
 /**
  * Sign-Up settings for a developer portal.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PortalSignupSettings resource does not expose the standard ARM LIST operation."
 @singleton("signup")
 @parentResource(ApiManagementServiceResource)
 model PortalSignupSettings

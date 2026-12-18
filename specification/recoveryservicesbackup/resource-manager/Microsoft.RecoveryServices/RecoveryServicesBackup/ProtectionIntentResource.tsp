@@ -11,6 +11,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Base class for backup ProtectionIntent.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ProtectionIntentResource resource does not expose the standard ARM LIST operation."
 @parentResource(BackupFabricResource)
 model ProtectionIntentResource is ProxyResource<ProtectionIntent> {
   ...ResourceNameParameter<

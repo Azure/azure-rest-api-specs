@@ -10,6 +10,7 @@ using TypeSpec.Http;
 
 namespace Microsoft.RecoveryServices;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published BackupResourceEncryptionConfigExtendedResource resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Empty documentation for back compatibility"
 @singleton("backupResourceEncryptionConfig")
 @parentResource(VaultResource)
