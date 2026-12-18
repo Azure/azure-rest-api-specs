@@ -36,6 +36,7 @@ interface VirtualMachineSizesOperationGroup {
   /**
    * Returns supported VM Sizes in a location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @autoRoute
   @get
   @action("vmSizes")

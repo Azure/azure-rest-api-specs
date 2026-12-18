@@ -973,6 +973,7 @@ model Cluster {
   /**
    * Number of nodes assigned to the elastic cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   clusterSize?: int32 = 0;
 
   /**
@@ -1080,6 +1081,7 @@ model ServerPropertiesForPatch {
   /**
    * Availability zone of a server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   availabilityZone?: string = "";
 
   /**
@@ -1091,6 +1093,7 @@ model ServerPropertiesForPatch {
   /**
    * Identifier of the server to be used as the source of the new server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2026_04_01)
   @visibility(Lifecycle.Update)
   sourceServerResourceId?: armResourceIdentifier<[
@@ -1173,6 +1176,7 @@ model HighAvailabilityForPatch {
   /**
    * Availability zone associated to the standby server created when high availability is set to SameZone or ZoneRedundant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   standbyAvailabilityZone?: string = "";
 }
 

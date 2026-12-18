@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Configuration settings for the Azure App Service Authentication / Authorization V2 feature.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @singleton("authsettingsV2")
 @parentResource(Site)
 model SiteAuthSettingsV2
@@ -84,6 +85,7 @@ interface SiteAuthSettingsV2s {
   /**
    * Description for Gets site's Authentication / Authorization settings for apps via the V2 format
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets site's Authentication / Authorization settings for apps via the V2 format")
   @get
@@ -156,6 +158,7 @@ interface SiteAuthSettingsV2OperationGroup {
   /**
    * Description for Gets site's Authentication / Authorization settings for apps via the V2 format
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets site's Authentication / Authorization settings for apps via the V2 format")
   @get

@@ -244,6 +244,7 @@ model Extension {
 /**
  * List of pricing configurations response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PricingList {
   /**
    * List of pricing configurations

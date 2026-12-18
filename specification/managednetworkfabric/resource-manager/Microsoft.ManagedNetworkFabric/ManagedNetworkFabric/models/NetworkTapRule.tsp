@@ -217,6 +217,7 @@ model NetworkTapRulePatchableProperties {
   @minItems(1)
   matchConfigurations?: NetworkTapRuleMatchConfigurationPatch[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of dynamic match configurations.")
   @Azure.ResourceManager.identifiers(#[])
   @minItems(1)

@@ -2191,6 +2191,7 @@ model MachineExtensionInstanceViewStatus {
 /**
  * Describes the network information on this machine.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model NetworkProfile {
   /**
    * The list of network interfaces.
@@ -2350,6 +2351,7 @@ model MachineUpdateProperties {
   /**
    * Metadata pertaining to the geographic location of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   locationData?: CommonTypes.LocationData;
 
   /**

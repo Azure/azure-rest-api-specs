@@ -1488,6 +1488,7 @@ model eventImpactedResourceListResult {
 /**
  * Lists the operations response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model operationListResult {
   /**

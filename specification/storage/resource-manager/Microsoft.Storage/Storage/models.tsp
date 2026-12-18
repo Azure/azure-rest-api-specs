@@ -1466,6 +1466,7 @@ model Sku {
   /**
    * The SKU name. Required for account creation; optional for update. Note that in older versions, SKU name was called accountType.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 
   /**
@@ -1953,6 +1954,7 @@ model CloudErrorBody {
   details?: CloudErrorBody[];
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model FileServiceItems {
   /**
@@ -2594,6 +2596,7 @@ model LeaseShareResponse {
   leaseTimeSeconds?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model ListQueueServices {
   /**
@@ -3284,11 +3287,13 @@ model SasPolicy {
   /**
    * The SAS expiration period, DD.HH:MM:SS.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sasExpirationPeriod: string;
 
   /**
    * The SAS Expiration Action defines the action to be performed when sasPolicy.sasExpirationPeriod is violated. The 'Log' action can be used for audit purposes and the 'Block' action can be used to block and deny the usage of SAS tokens that do not adhere to the sas policy expiration period.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   expirationAction: ExpirationAction = ExpirationAction.Log;
 
   /**
@@ -3311,6 +3316,7 @@ model KeyPolicy {
   /**
    * The key expiration period in days.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keyExpirationPeriodInDays: int32;
 }
 
@@ -3321,6 +3327,7 @@ model CustomDomain {
   /**
    * Gets or sets the custom domain name assigned to the storage account. Name is the CNAME source.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 
   /**
@@ -3341,6 +3348,7 @@ model Encryption {
   /**
    * The encryption keySource (provider). Possible values (case-insensitive):  Microsoft.Storage, Microsoft.Keyvault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keySource?: KeySource = KeySource.`Microsoft.Storage`;
 
   /**
@@ -3469,6 +3477,7 @@ model NetworkRuleSet {
   /**
    * Specifies whether traffic is bypassed for Logging/Metrics/AzureServices. Possible values are any combination of Logging|Metrics|AzureServices (For example, "Logging, Metrics"), or None to bypass none of those traffics.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   bypass?: Bypass = Bypass.AzureServices;
 
   /**
@@ -3497,6 +3506,7 @@ model NetworkRuleSet {
   /**
    * Specifies the default action of allow or deny when no other rules match.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   defaultAction: DefaultAction = DefaultAction.Allow;
 }
 
@@ -3557,6 +3567,7 @@ model AzureFilesIdentityBasedAuthentication {
   /**
    * Indicates the directory service used. Note that this enum may be extended in the future.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   directoryServiceOptions: DirectoryServiceOptions;
 
   /**
@@ -4412,6 +4423,7 @@ model StorageAccountUpdateParameters {
   /**
    * Gets or sets the SKU name. Note that the SKU name cannot be updated to Standard_ZRS, Premium_LRS or Premium_ZRS, nor can accounts of those SKU names be updated to any other value.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sku?: Sku;
 
   /**
@@ -4434,6 +4446,7 @@ model StorageAccountUpdateParameters {
   /**
    * Optional. Indicates the type of storage account. Currently only StorageV2 value supported by server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kind?: Kind;
 
   /**
@@ -4454,26 +4467,31 @@ model StorageAccountPropertiesUpdateParameters {
   /**
    * Custom domain assigned to the storage account by the user. Name is the CNAME source. Only one custom domain is supported per storage account at this time. To clear the existing custom domain, use an empty string for the custom domain name property.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   customDomain?: CustomDomain;
 
   /**
    * Not applicable. Azure Storage encryption at rest is enabled by default for all storage accounts and cannot be disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   encryption?: Encryption;
 
   /**
    * SasPolicy assigned to the storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sasPolicy?: SasPolicy;
 
   /**
    * KeyPolicy assigned to the storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keyPolicy?: KeyPolicy;
 
   /**
    * Required for storage accounts where kind = BlobStorage. The access tier is used for billing. The 'Premium' access tier is the default value for premium block blobs storage account type and it cannot be changed for the premium block blobs storage account type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   accessTier?: AccessTier;
 
   /**
@@ -4510,6 +4528,7 @@ model StorageAccountPropertiesUpdateParameters {
   /**
    * Network rule set
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   networkAcls?: NetworkRuleSet;
 
   /**
@@ -5430,6 +5449,7 @@ model PrivateEndpointConnectionListResult {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourceListResult {
   /**
    * Array of private link resources
@@ -5809,6 +5829,7 @@ model EncryptionScopeKeyVaultProperties {
   lastKeyRotationTimestamp?: utcDateTime;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model ListTableServices {
   /**
@@ -6506,6 +6527,7 @@ model StorageConnectorPropertiesUpdate {
    * State - Active or Inactive. Whether or not the Storage Connector should start as active (default: Active)
    * (While set to false on the Storage Connector, all data plane requests using this Storage Connector fail, and this Storage Connector is not billed if it would be otherwise.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   state?: StorageConnectorState = StorageConnectorState.Active;
 
   /**
@@ -6517,6 +6539,7 @@ model StorageConnectorPropertiesUpdate {
   /**
    * Test connection to backing data source before creating the storage connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @visibility(Lifecycle.Create, Lifecycle.Update)
   testConnection?: boolean = false;
 
@@ -6531,6 +6554,7 @@ model StorageConnectorPropertiesUpdate {
 @discriminator("type")
 model StorageConnectorSourceUpdate {
   /** Type of the Storage Connector. Not mutable once the Storage Connector is created." */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type: StorageConnectorSourceType;
 }
 
