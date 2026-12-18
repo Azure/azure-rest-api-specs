@@ -15,6 +15,7 @@ namespace Microsoft.Network;
  * P2SVpnGateway Resource.
  */
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualWAN)
 model P2SVpnGateway
   is TrackedResourceWithSettableIdOptionalLocationInstance<P2SVpnGatewayProperties> {
