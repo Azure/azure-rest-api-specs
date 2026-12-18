@@ -1,6 +1,5 @@
 import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
-import "@typespec/openapi";
 import "@typespec/rest";
 import "@typespec/versioning";
 import "./models.tsp";
@@ -8,10 +7,10 @@ import "./models.tsp";
 using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
-using TypeSpec.OpenAPI;
 using TypeSpec.Versioning;
 
 namespace Microsoft.Management;
+
 /**
  * The serviceGroup details.
  */
@@ -22,7 +21,7 @@ model ServiceGroup
     Resource = ServiceGroup,
     KeyName = "serviceGroupName",
     SegmentName = "serviceGroups",
-    NamePattern = "^[a-zA-Z0-9\\-_().]{1,90}$"
+    NamePattern = "^.+$"
   >;
 
   /**
@@ -126,11 +125,69 @@ interface ServiceGroups {
    * Get the details of the serviceGroup's ancestors
    */
   @removed(Versions.v2026_08_01)
+  @renamedFrom(Versions.v2026_08_01, "listAncestors")
+  @sharedRoute
+  listAncestorsV1 is ArmResourceActionSync<
+    ServiceGroup,
+    void,
+    ArmResponse<ServiceGroupCollectionResponse>,
+    BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters
+  >;
+
+  /**
+   * Get the details of the serviceGroup's ancestors.
+   *
+   * When nextLink is present, POST to that URL unchanged to fetch the next page.
+   * When nextLink is absent, the current page is the last page.
+   */
+  @added(Versions.v2026_09_01_preview)
+  @sharedRoute
   listAncestors is ArmResourceActionSync<
     ServiceGroup,
     void,
     ArmResponse<ServiceGroupCollectionResponse>,
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters
+  >;
+
+  /**
+   * List the descendant serviceGroups of the serviceGroup, ordered by hierarchy.
+   *
+   * This is a paginated POST action. When the response contains a skipToken,
+   * more results are available; callers must re-POST to the same listDescendants
+   * URL with that skipToken value in the request body to fetch the next page.
+   * When skipToken is absent, the current page is the last page. SDKs do not
+   * natively support POST-based pagination, so callers must loop manually. An
+   * invalid, expired, modified, or incorrectly scoped token may return the
+   * InvalidSkipToken error code.
+   */
+  @added(Versions.v2026_09_01_preview)
+  listDescendants is ArmResourceActionSync<
+    ServiceGroup,
+    ListDescendantsRequest,
+    ArmResponse<ListDescendantsResponse>,
+    BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters
+  >;
+
+  /**
+   * Lists all members associated with the service group, including members
+   * discovered through its service group hierarchy at any depth. The response
+   * includes direct resource members, subscription and resource-group container
+   * members, and resources found by expanding those containers. Service groups
+   * in the hierarchy are not returned.
+   *
+   * This is a paginated POST action. When the response contains a skipToken,
+   * more results are available; callers must re-POST to the same listMembers
+   * URL with that skipToken value in the request body to fetch the next page.
+   * When skipToken is absent, the current page is the last page. SDKs do not
+   * natively support POST-based pagination, so callers must loop manually.
+   */
+  @added(Versions.v2026_09_01_preview)
+  listMembers is ArmResourceActionSync<
+    ServiceGroup,
+    ListMembersRequest,
+    ArmResponse<ListMembersResponse>,
+    BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,
+    OptionalRequestBody = true
   >;
 }
 
