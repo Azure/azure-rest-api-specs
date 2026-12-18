@@ -15,7 +15,7 @@ using Microsoft.Migrate;
 // provide write-specific models that omit those fields so SDK users see a clean API.
 // Pattern: https://github.com/Azure/azure-rest-api-specs/pull/42784
 
-@clientName(Microsoft.Migrate, "MigrateMgmtClient", "python");
+@@clientName(Microsoft.Migrate, "MigrateMgmtClient", "python");
 
 #suppress "@azure-tools/typespec-azure-resource-manager/missing-operations-endpoint" "Operations API is defined in a separate spec for Microsoft.Migrate namespace"
 namespace Microsoft.Migrate {
