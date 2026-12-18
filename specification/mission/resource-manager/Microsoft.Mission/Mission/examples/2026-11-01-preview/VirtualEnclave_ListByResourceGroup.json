@@ -31,7 +31,7 @@
                   }
                 ]
               },
-              "communityResourceId": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/communities/TestMyCommunity",
+              "communityResourceId": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/communities/TestMyCommunity",
               "enclaveDefaultSettings": {
                 "keyVaultResourceId": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.KeyVault/vaults/TestMyKeyVault1",
                 "storageAccountResourceId": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Storage/storageAccounts/TestMyStorageAccount",
@@ -133,10 +133,10 @@
               "subnetConfigurations": [
                 {
                   "subnetName": "test",
-                  "subnetResourceId": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.KeyVault/vaults/TestMyKeyVault1",
+                  "subnetResourceId": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Network/virtualNetworks/my-enclave-vnet/subnets/test",
                   "networkPrefixSize": 26,
                   "addressPrefix": "10.0.0.0/26",
-                  "networkSecurityGroupResourceId": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.KeyVault/vaults/TestMyKeyVault1"
+                  "networkSecurityGroupResourceId": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Network/networkSecurityGroups/enclaveNsg"
                 }
               ],
               "allowSubnetCommunication": true,
@@ -170,7 +170,7 @@
             "location": "westcentralus",
             "id": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave",
             "name": "TestMyEnclave",
-            "type": "microsoft.mission/virtualenclaves",
+            "type": "Microsoft.Mission/virtualEnclaves",
             "systemData": {
               "createdBy": "myAlias",
               "createdByType": "User",
@@ -180,8 +180,7 @@
               "lastModifiedAt": "2023-03-17T20:43:17.760Z"
             }
           }
-        ],
-        "nextLink": "https://microsoft.com/a"
+        ]
       }
     }
   }
