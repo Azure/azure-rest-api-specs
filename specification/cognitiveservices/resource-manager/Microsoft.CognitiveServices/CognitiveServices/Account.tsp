@@ -303,7 +303,8 @@ interface Accounts {
       @path
       @segment("testRaiExternalSafetyProvider")
       safetyProviderName: string;
-    }
+    },
+    OverrideResourceName = "TestRaiExternalSafetyProvider"
   >;
 
   /**
