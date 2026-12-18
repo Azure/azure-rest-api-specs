@@ -48,6 +48,7 @@ import "./ManagedComputeUsages.tsp";
 import "./Compute.tsp";
 import "./Workbench.tsp";
 import "./ManagedComputeCapacity.tsp";
+import "./ManagedComputeCapacityReservation.tsp";
 import "./CostControl.tsp";
 import "./routes.tsp";
 import "./client.tsp";
@@ -130,8 +131,13 @@ enum Versions {
   /**
    * The 2026-11-15-preview API version.
    */
-  @Azure.Core.previewVersion
   v2026_11_15_preview: "2026-11-15-preview",
+
+  /**
+   * The 2027-02-15-preview API version.
+   */
+  @Azure.Core.previewVersion
+  v2027_02_15_preview: "2027-02-15-preview",
 }
 
 interface Operations extends Azure.ResourceManager.Operations {}

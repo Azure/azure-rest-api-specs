@@ -1,0 +1,44 @@
+{
+  "operationId": "ManagedComputeCapacityReservations_Get",
+  "title": "Get a managed compute capacity reservation whose request expired",
+  "parameters": {
+    "api-version": "2027-02-15-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myRG",
+    "reservationName": "h100-eu-pending"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-eu-pending",
+        "name": "h100-eu-pending",
+        "type": "Microsoft.CognitiveServices/managedComputeCapacityReservations",
+        "location": "westeurope",
+        "sku": {
+          "name": "DataZoneManagedCompute",
+          "capacity": 16
+        },
+        "properties": {
+          "scopeId": "EU",
+          "requestExpiresAt": "2026-12-10T16:00:00Z",
+          "usedCapacity": 0,
+          "availableCapacity": 0,
+          "provisioningState": "Failed",
+          "provisioningDetails": {
+            "code": "ReservationRequestExpired",
+            "message": "Matching accelerator capacity was not assigned before requestExpiresAt. Create a new request if capacity is still needed.",
+            "lastOperationTimestamp": "2026-12-10T16:00:00Z"
+          },
+          "deploymentTypeProperties": {
+            "acceleratorType": "H100_80GB",
+            "capacityAllocation": "Contiguous",
+            "attachedDeployments": {
+              "count": 0,
+              "value": []
+            }
+          }
+        }
+      }
+    }
+  }
+}
