@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Hybrid Connection contract. This is used to configure a Hybrid Connection.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @parentResource(AppServicePlan)
 model HybridConnection
   is Azure.ResourceManager.ProxyResource<HybridConnectionProperties> {

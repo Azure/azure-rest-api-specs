@@ -13,6 +13,7 @@ namespace Microsoft.ContainerService;
 /**
  * The list of available versions for an agent pool.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AgentPoolAvailableVersions {
   /**
    * The ID of the agent pool version list.
@@ -605,6 +606,7 @@ interface ManagedClusters {
   /**
    * See [supported Kubernetes versions](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions) for more details about the version lifecycle.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentPools.getAvailableAgentPoolVersions; renaming it would change the client API."
   @tag("AgentPools")
   @get

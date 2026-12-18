@@ -129,6 +129,7 @@ interface ContainerAppsDiagnostics {
   /**
    * Get the properties of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get the properties of a Container App.")
@@ -239,6 +240,7 @@ interface ManagedEnvironmentsDiagnostics {
   /**
    * Get the properties of a Managed Environment used to host container apps.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the properties of a Managed Environment.")
   getRoot is ContainerAppManagedEnvironmentDetectorResourcePropertyOps.Read<
@@ -249,6 +251,7 @@ interface ManagedEnvironmentsDiagnostics {
   /**
    * Get the list of diagnostics for a Managed Environment used to host container apps.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the list of diagnostics for a given Managed Environment.")
   listDetectors is ManagedEnvironmentDetectorOps.ListSinglePage<

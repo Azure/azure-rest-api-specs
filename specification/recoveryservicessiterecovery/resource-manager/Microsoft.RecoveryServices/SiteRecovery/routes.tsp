@@ -449,6 +449,7 @@ interface SupportedOperatingSystemsOperationGroup {
    * Gets the data of supported operating systems by SRS.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the data of supported operating systems by SRS.")
   @autoRoute
@@ -482,6 +483,7 @@ interface ReplicationVaultHealthOperationGroup {
    * Gets the health details of the vault.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the health summary for the vault.")
   @autoRoute

@@ -73,6 +73,7 @@ interface VnetInfoResources {
   /**
    * Description for Get all Virtual Networks associated with an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all Virtual Networks associated with an App Service plan.")
   listVnets is VnetInfoResourceOps.ListSinglePage<
@@ -165,6 +166,7 @@ interface VnetInfoResourceOperationGroup {
   /**
    * Description for Gets the virtual networks the app (or deployment slot) is connected to.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the virtual networks the app (or deployment slot) is connected to.")
   listVnetConnectionsSlot is VnetInfoResourceOperationGroupOps.ListSinglePage<
@@ -251,6 +253,7 @@ interface VnetConnectionOperationGroup {
   /**
    * Description for Gets the virtual networks the app (or deployment slot) is connected to.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the virtual networks the app (or deployment slot) is connected to.")
   @segment("virtualNetworkConnections")

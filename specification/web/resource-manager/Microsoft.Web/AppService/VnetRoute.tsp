@@ -125,6 +125,7 @@ interface VnetRoutes {
   /**
    * Description for Get all routes that are associated with a Virtual Network in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all routes that are associated with a Virtual Network in an App Service plan.")
   listRoutesForVnet is VnetRoutesOps.ListSinglePage<

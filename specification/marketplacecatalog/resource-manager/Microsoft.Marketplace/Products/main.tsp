@@ -38,6 +38,7 @@ interface Operations extends Azure.ResourceManager.Operations {}
 @armResourceOperations(Products)
 interface ProductList {
   /** Lists products for tenant. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   @route("/providers/Microsoft.Marketplace/products")
   @get
@@ -82,6 +83,7 @@ interface ProductList {
     | DiscoveryErrorPayload;
 
   /** Lists products for subscription. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   listBySubscription is ArmListBySubscriptionCustom<
     Products,
@@ -118,6 +120,7 @@ interface ProductList {
   >;
 
   /** Lists products for billing account. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   listByBillingAccount is ArmListByBillingAccount<
     Products,
@@ -158,6 +161,7 @@ interface ProductList {
   >;
 
   /** Lists products for billing profile. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   listByBillingProfile is ArmListByBillingProfile<
     Products,

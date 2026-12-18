@@ -229,6 +229,7 @@ interface ExportConfigurationsOperationGroup {
    * Gets a list of Continuous Export configuration of an Application Insights component.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published Continuous Export operation does not define an error response."
   @autoRoute
   @get
@@ -365,6 +366,7 @@ interface ComponentCurrentBillingFeaturesOperationGroup {
    * Returns current billing features for an Application Insights component.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published billing features operation does not define an error response."
   @autoRoute
   @get
@@ -414,6 +416,7 @@ interface ComponentQuotaStatusOperationGroup {
    * Returns daily data volume cap (quota) status for an Application Insights component.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published quota status operation does not define an error response."
   @autoRoute
   @get
@@ -439,6 +442,7 @@ interface ComponentFeatureCapabilitiesOperationGroup {
    * Returns feature capabilities of the application insights component.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published feature capabilities operation does not define an error response."
   @autoRoute
   @get
@@ -464,6 +468,7 @@ interface ComponentAvailableFeaturesOperationGroup {
    * Returns all available features of the application insights component.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published available features operation does not define an error response."
   @autoRoute
   @get
@@ -489,6 +494,7 @@ interface ProactiveDetectionConfigurationsOperationGroup {
    * Gets a list of ProactiveDetection configurations of an Application Insights component.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published Proactive Detection operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/ProactiveDetectionConfigs")
   @get
@@ -622,6 +628,7 @@ interface WorkItemConfigurationsOperationGroup {
    * Gets default work item configurations that exist for the application
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published work item configurations operation does not define an error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/DefaultWorkItemConfig")
   @get

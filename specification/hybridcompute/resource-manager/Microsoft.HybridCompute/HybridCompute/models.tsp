@@ -2191,6 +2191,7 @@ model MachineExtensionInstanceViewStatus {
 /**
  * Describes the network information on this machine.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model NetworkProfile {
   /**
    * The list of network interfaces.

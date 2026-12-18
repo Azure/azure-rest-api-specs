@@ -229,6 +229,7 @@ interface ExpressRouteCircuitPeerings {
   /**
    * Gets all stats from an express route circuit in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuitStats")
   @get

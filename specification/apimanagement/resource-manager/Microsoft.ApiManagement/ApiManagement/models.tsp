@@ -2065,6 +2065,7 @@ model AllPoliciesContractProperties {
 /**
  * Paged API list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApiCollection {
   /**
    * Page values.
@@ -2479,6 +2480,7 @@ model ApiContractUpdateProperties extends ApiEntityBaseContract {
 /**
  * Paged API Revision list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApiRevisionCollection {
   /**
    * Page values.
@@ -2563,6 +2565,7 @@ model ApiRevisionContract {
 /**
  * Paged ApiRelease list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApiReleaseCollection {
   /**
    * Page values.
@@ -2618,6 +2621,7 @@ model ApiReleaseContractProperties {
 /**
  * Paged Operation list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model OperationCollection {
   /**
    * Page values.
@@ -2910,6 +2914,7 @@ model OperationUpdateContractProperties extends OperationEntityBaseContract {
 /**
  * The response of the list policy operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PolicyCollection {
   /**
    * Policy Contract value.
@@ -2948,6 +2953,7 @@ model PolicyContractProperties {
 /**
  * Paged Tag list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagCollection {
   /**
    * Page values.
@@ -2984,6 +2990,7 @@ model TagContractProperties {
 /**
  * Paged Resolver list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ResolverCollection {
   /**
    * Page values.
@@ -3069,6 +3076,7 @@ model ResolverUpdateContractProperties {
 /**
  * Paged Products list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ProductCollection {
   /**
    * Page values.
@@ -3185,6 +3193,7 @@ model ProductApplicationContractEntra {
 /**
  * The response of the list schema operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SchemaCollection {
   /**
    * API Schema Contract value.
@@ -3253,6 +3262,7 @@ model SchemaDocumentProperties {
 /**
  * Paged Diagnostic list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DiagnosticCollection {
   /**
    * Page values.
@@ -3468,6 +3478,7 @@ model LLMMessageDiagnosticSettings {
 /**
  * Paged Issue list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model IssueCollection {
   /**
    * Issue values.
@@ -3567,6 +3578,7 @@ model IssueUpdateContractProperties extends IssueContractBaseProperties {
 /**
  * Paged Issue Comment list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model IssueCommentCollection {
   /**
    * Issue Comment values.
@@ -3613,6 +3625,7 @@ model IssueCommentContractProperties {
 /**
  * Paged Issue Attachment list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model IssueAttachmentCollection {
   /**
    * Issue Attachment values.
@@ -3658,6 +3671,7 @@ model IssueAttachmentContractProperties {
 /**
  * Paged TagDescription list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagDescriptionCollection {
   /**
    * Page values.
@@ -3731,6 +3745,7 @@ model TagDescriptionCreateParameters {
 /**
  * Paged Tag list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagResourceCollection {
   /**
    * Page values.
@@ -4032,6 +4047,7 @@ model ApiExportResultValue {
 /**
  * Paged API Version Set list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApiVersionSetCollection {
   /**
    * Page values.
@@ -4296,6 +4312,7 @@ model AuthorizationProviderKeyVaultCreateProperties {
 /**
  * Paged Authorization list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AuthorizationCollection {
   /**
    * Page values.
@@ -4396,6 +4413,7 @@ model AuthorizationConfirmConsentCodeRequestContract {
 /**
  * Paged Authorization Access Policy list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AuthorizationAccessPolicyCollection {
   /**
    * Page values.
@@ -4439,6 +4457,7 @@ model AuthorizationAccessPolicyContractProperties {
 /**
  * Paged OAuth2 Authorization Servers list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AuthorizationServerCollection {
   /**
    * Page values.
@@ -4679,6 +4698,7 @@ model AuthorizationServerSecretsContract {
 /**
  * Paged Backend list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model BackendCollection {
   /**
    * Backend values.
@@ -5200,6 +5220,7 @@ model BackendReconnectProperties {
 /**
  * Paged Caches list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CacheCollection {
   /**
    * Page values.
@@ -5291,6 +5312,7 @@ model CacheUpdateProperties {
 /**
  * Paged Certificates list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CertificateCollection {
   /**
    * Page values.
@@ -6677,6 +6699,7 @@ model DocumentationUpdateContract {
 /**
  * Paged email template list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model EmailTemplateCollection {
   /**
    * Page values.
@@ -6931,6 +6954,7 @@ model GatewayHostnameBindingCertificate {
 /**
  * Paged Gateway list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model GatewayCollection {
   /**
    * Page values.
@@ -7209,6 +7233,7 @@ model GatewayListTraceContract {
 /**
  * Paged Group list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model GroupCollection {
   /**
    * Page values.
@@ -7341,6 +7366,7 @@ model GroupUpdateParametersProperties {
 /**
  * Paged Users list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model UserCollection {
   /**
    * Page values.
@@ -7435,6 +7461,7 @@ model UserIdentityContract {
 /**
  * List of all the Identity Providers configured on the service instance.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model IdentityProviderList {
   /**
    * Identity Provider configuration values.
@@ -7635,6 +7662,7 @@ model ClientSecretContract {
 /**
  * Paged Logger list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model LoggerCollection {
   /**
    * Logger values.
@@ -7727,6 +7755,7 @@ model LoggerUpdateParameters {
 /**
  * Paged NamedValue list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model NamedValueCollection {
   /**
    * Page values.
@@ -7898,6 +7927,7 @@ model NetworkStatusContractByLocation {
 /**
  * Network Status details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model NetworkStatusContract {
   /**
    * Gets the list of DNS servers IPV4 addresses.
@@ -7959,6 +7989,7 @@ model ConnectivityStatusContract {
 /**
  * Paged Notification list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model NotificationCollection {
   /**
    * Page values.
@@ -8019,6 +8050,7 @@ model RecipientsContractProperties {
 /**
  * Paged Recipient User list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RecipientUserCollection {
   /**
    * Page values.
@@ -8061,6 +8093,7 @@ model RecipientUsersContractProperties {
 /**
  * Paged Recipient User list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RecipientEmailCollection {
   /**
    * Page values.
@@ -8103,6 +8136,7 @@ model RecipientEmailContractProperties {
 /**
  * Paged OpenIdProviders list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model OpenIdConnectProviderCollection {
   /**
    * Page values.
@@ -8284,6 +8318,7 @@ model EndpointDetail {
 /**
  * Descriptions of API Management policies.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PolicyDescriptionCollection {
   /**
    * Descriptions of API Management policies.
@@ -8328,6 +8363,7 @@ model PolicyDescriptionContractProperties {
 /**
  * The response of the get policy fragments operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PolicyFragmentCollection {
   /**
    * Policy fragment contract value.
@@ -8891,6 +8927,7 @@ model PortalRevisionContractProperties {
 /**
  * Descriptions of API Management policies.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PortalSettingsCollection {
   /**
    * Descriptions of API Management policies.
@@ -9107,6 +9144,7 @@ model ProductUpdateProperties extends ProductEntityBaseParameters {
 /**
  * Paged Subscriptions list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SubscriptionCollection {
   /**
    * Page values.
@@ -9219,6 +9257,7 @@ model SubscriptionContractProperties {
 /**
  * Paged Product-API link list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ProductApiLinkCollection {
   /**
    * Page values.
@@ -9252,6 +9291,7 @@ model ProductApiLinkContractProperties {
 /**
  * Paged Product-group link list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ProductGroupLinkCollection {
   /**
    * Page values.
@@ -9371,6 +9411,7 @@ model QuotaCounterValueUpdateContract {
 /**
  * Lists Regions operation response details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RegionListResult {
   /**
    * Lists of Regions.
@@ -9415,6 +9456,7 @@ model RegionContract {
 /**
  * Paged Report records list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReportCollection {
   /**
    * Page values.
@@ -9577,6 +9619,7 @@ model ReportRecordContract {
 /**
  * Paged Report records list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RequestReportCollection {
   /**
    * Page values.
@@ -9698,6 +9741,7 @@ model RequestReportRecordContract {
 /**
  * The response of the list schema operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model GlobalSchemaCollection {
   /**
    * Global Schema Contract value.
@@ -10199,6 +10243,7 @@ model TagCreateUpdateParameters {
 /**
  * Paged Tag-API link list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagApiLinkCollection {
   /**
    * Page values.
@@ -10232,6 +10277,7 @@ model TagApiLinkContractProperties {
 /**
  * Paged Tag-operation link list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagOperationLinkCollection {
   /**
    * Page values.
@@ -10265,6 +10311,7 @@ model TagOperationLinkContractProperties {
 /**
  * Paged Tag-product link list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagProductLinkCollection {
   /**
    * Page values.
@@ -10298,6 +10345,7 @@ model TagProductLinkContractProperties {
 /**
  * Paged AccessInformation list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AccessInformationCollection {
   /**
    * Page values.
@@ -10483,6 +10531,7 @@ model SaveConfigurationParameterProperties {
 /**
  * Result of Tenant Configuration Sync State.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model TenantConfigurationSyncStateContract
   extends Azure.ResourceManager.CommonTypes.ProxyResource {
@@ -10649,6 +10698,7 @@ model GenerateSsoUrlResult {
 /**
  * List of Users Identity list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model UserIdentityCollection {
   /**
    * User Identity values.
@@ -10813,6 +10863,7 @@ model WorkspaceLinksGateway {
 /**
  * Paged workspace list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model WorkspaceCollection {
   /**
    * Page values.

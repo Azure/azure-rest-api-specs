@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Premier add-on.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @parentResource(Site)
 model PremierAddOn
   is Azure.ResourceManager.TrackedResource<PremierAddOnProperties> {

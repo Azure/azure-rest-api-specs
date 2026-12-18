@@ -3018,6 +3018,7 @@ model DatabaseAccountListKeysResult
 /**
  * The read-only access keys for the given database account.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DatabaseAccountListReadOnlyKeysResult {
   /**
    * Base 64 encoded value of the primary read-only key.
@@ -6952,6 +6953,7 @@ model AuthenticationMethodLdapProperties {
 /**
  * Properties of a managed Cassandra cluster public status.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CassandraClusterPublicStatus {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   eTag?: string;

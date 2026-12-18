@@ -157,6 +157,7 @@ interface Profiles {
   /**
    * Get log report for AFD profile
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getLogAnalyticsMetrics; renaming it would change the client API."
   @get
   getLogAnalyticsMetrics is ArmResourceActionSync<
@@ -211,6 +212,7 @@ interface Profiles {
   /**
    * Get log analytics ranking report for AFD profile
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getLogAnalyticsRankings; renaming it would change the client API."
   @get
   getLogAnalyticsRankings is ArmResourceActionSync<
@@ -250,6 +252,7 @@ interface Profiles {
   /**
    * Get all available location names for AFD log analytics report.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getLogAnalyticsLocations; renaming it would change the client API."
   @get
   getLogAnalyticsLocations is ArmResourceActionSync<
@@ -261,6 +264,7 @@ interface Profiles {
   /**
    * Get all endpoints and custom domains available for AFD log report
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getLogAnalyticsResources; renaming it would change the client API."
   @get
   getLogAnalyticsResources is ArmResourceActionSync<
@@ -272,6 +276,7 @@ interface Profiles {
   /**
    * Get Waf related log analytics report for AFD profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getWafLogAnalyticsMetrics; renaming it would change the client API."
   @get
   getWafLogAnalyticsMetrics is ArmResourceActionSync<
@@ -316,6 +321,7 @@ interface Profiles {
   /**
    * Get WAF log analytics charts for AFD profile
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LogAnalytics.getWafLogAnalyticsRankings; renaming it would change the client API."
   @get
   getWafLogAnalyticsRankings is ArmResourceActionSync<

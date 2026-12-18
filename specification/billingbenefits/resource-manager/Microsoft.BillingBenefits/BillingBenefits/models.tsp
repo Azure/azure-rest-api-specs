@@ -87,6 +87,7 @@ model BenefitBillingScopeProperties {
 /**
  * Represents the result of listing savings plan models
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SavingsPlanModelListResult {
   /**
    * The list of savings plans.

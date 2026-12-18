@@ -197,6 +197,7 @@ enum Status {
 /**
  * Describes the result of the request to list management groups.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ManagementGroupListResult {
   /**
    * The list of management groups.
@@ -712,6 +713,7 @@ model ListSubscriptionUnderManagementGroup
 /**
  * Lists all hierarchy settings.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model HierarchySettingsList {
   /**
    * The list of hierarchy settings.
@@ -1088,6 +1090,7 @@ model EntityHierarchyItemProperties {
 /**
  * Describes the result of the request to view entities.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model EntityListResult {
   ...Azure.Core.Page<EntityInfo>;
 

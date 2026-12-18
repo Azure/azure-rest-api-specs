@@ -150,6 +150,7 @@ interface IntegrationRuntimeResources {
   /**
    * Gets the list of outbound network dependencies for a given Azure-SSIS integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   @get

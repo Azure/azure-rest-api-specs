@@ -205,6 +205,7 @@ interface AppServicePlans {
   /**
    * Description for List all capabilities of an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List all capabilities of an App Service plan.")
   @get
@@ -317,6 +318,7 @@ interface AppServicePlans {
   /**
    * Description for Gets all selectable SKUs for a given App Service Plan
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets all selectable SKUs for a given App Service Plan")
   @get

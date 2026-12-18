@@ -803,6 +803,7 @@ model AutoscaleSettingResourcePatch {
 /**
  * The response to a metrics query.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PredictiveResponse {
   /**
    * The timespan for which the data was retrieved. Its value consists of two datetimes concatenated, separated by '/'.  This may be adjusted in the future and returned back from what was originally requested.

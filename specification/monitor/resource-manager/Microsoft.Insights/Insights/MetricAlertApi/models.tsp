@@ -487,6 +487,7 @@ model MetricAlertPropertiesPatch {
 /**
  * Represents a collection of alert rule resources.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model MetricAlertStatusCollection {
   /**
    * The values for the alert rule resources.

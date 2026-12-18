@@ -1750,6 +1750,7 @@ model ListApplicationPackagesResult is Azure.Core.Page<ApplicationPackage>;
 /**
  * Quotas associated with a Batch region for a particular subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model BatchLocationQuota {
   /**
    * The number of Batch accounts that may be created under the subscription in the specified region.

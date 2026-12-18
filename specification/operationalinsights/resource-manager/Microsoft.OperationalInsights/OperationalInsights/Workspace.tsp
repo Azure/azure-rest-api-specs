@@ -236,6 +236,7 @@ interface Workspaces {
   /**
    * Gets the available service tiers for the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("AvailableServiceTiers")
   @get
   @action("availableServiceTiers")
@@ -288,6 +289,7 @@ interface Workspaces {
   /**
    * Lists all the intelligence packs possible and whether they are enabled or disabled for a given workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("Workspaces")
   @tag("IntelligencePacks")
   @get

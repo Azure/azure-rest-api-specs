@@ -13,6 +13,7 @@ namespace Microsoft.Purview;
 /**
  * Paged list of operation resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model OperationList {
   /** Total item count. */
   count?: int64;
@@ -1248,6 +1249,7 @@ model AccessKeys {
 /**
  * Payload to get and set the default account in the given scope
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DefaultAccountPayload {
   /**
    * The name of the account that is set as the default.
