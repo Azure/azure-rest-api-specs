@@ -1,0 +1,72 @@
+{
+  "parameters": {
+    "api-version": "2026-11-01-preview",
+    "monitorName": "myMonitor",
+    "requestBody": {
+      "name": "myMonitor",
+      "kind": "elastic-hosted-deployment",
+      "location": "West US 2",
+      "properties": {
+        "hostingType": "Hosted",
+        "saaSData": {
+          "saaSResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaS"
+        },
+        "userInfo": {
+          "companyName": "Microsoft",
+          "emailAddress": "alice@microsoft.com",
+          "firstName": "Alice",
+          "lastName": "Bob"
+        }
+      },
+      "tags": {
+        "Environment": "Dev"
+      }
+    },
+    "resourceGroupName": "myResourceGroup",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "name": "myMonitor",
+        "type": "Microsoft.Elastic/monitors",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Elastic/monitors/myMonitor",
+        "kind": "elastic-hosted-deployment",
+        "location": "West US 2",
+        "properties": {
+          "hostingType": "Hosted",
+          "monitoringStatus": "Enabled",
+          "provisioningState": "Succeeded",
+          "saaSData": {
+            "saaSResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaS"
+          }
+        },
+        "tags": {
+          "Environment": "Dev"
+        }
+      }
+    },
+    "201": {
+      "body": {
+        "name": "myMonitor",
+        "type": "Microsoft.Elastic/monitors",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Elastic/monitors/myMonitor",
+        "kind": "elastic-hosted-deployment",
+        "location": "West US 2",
+        "properties": {
+          "hostingType": "Hosted",
+          "monitoringStatus": "Enabled",
+          "provisioningState": "Accepted",
+          "saaSData": {
+            "saaSResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaS"
+          }
+        },
+        "tags": {
+          "Environment": "Dev"
+        }
+      }
+    }
+  },
+  "operationId": "Monitors_Create",
+  "title": "Monitors_CreateWithExistingSaaS"
+}
