@@ -25,6 +25,9 @@ model BuilderAppVariableValue {
   /** Sensitive current desired value. */
   @secret
   value: string;
+
+  /** Phases that receive the variable. */
+  targets?: BuilderAppVariableTarget[];
 }
 
 /** Request to begin or replay a bounded source archive upload. */

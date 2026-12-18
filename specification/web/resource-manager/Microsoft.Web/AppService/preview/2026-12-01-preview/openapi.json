@@ -117,6 +117,9 @@
       "name": "BuilderAppPreviewAuthConfigs"
     },
     {
+      "name": "BuilderAppPreviewConfigs"
+    },
+    {
       "name": "BuilderAppsAsyncOperations"
     }
   ],
@@ -3302,6 +3305,390 @@
         }
       }
     },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/builderApps/{name}/previewConfigs": {
+      "get": {
+        "operationId": "BuilderAppPreviewConfigs_ListByBuilderApp",
+        "tags": [
+          "BuilderAppPreviewConfigs"
+        ],
+        "description": "List the always-present default preview configuration.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "The name of the BuilderApp",
+            "required": true,
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{1,58}[A-Za-z0-9]$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview configuration singleton collection with cache protection.",
+            "schema": {
+              "$ref": "#/definitions/BuilderAppPreviewConfigListResult"
+            },
+            "headers": {
+              "Cache-Control": {
+                "type": "string",
+                "description": "Authentication responses must not be stored.",
+                "enum": [
+                  "private, no-store"
+                ],
+                "x-ms-enum": {
+                  "modelAsString": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "ListBuilderAppPreviewConfigs": {
+            "$ref": "./examples/BuilderAppPreviewConfigs_ListByBuilderApp.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/builderApps/{name}/previewConfigs/default": {
+      "get": {
+        "operationId": "BuilderAppPreviewConfigs_Get",
+        "tags": [
+          "BuilderAppPreviewConfigs"
+        ],
+        "description": "Get a BuilderAppPreviewConfig",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "The name of the BuilderApp",
+            "required": true,
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{1,58}[A-Za-z0-9]$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview configuration response with cache protection and ETag.",
+            "schema": {
+              "$ref": "#/definitions/BuilderAppPreviewConfig"
+            },
+            "headers": {
+              "Cache-Control": {
+                "type": "string",
+                "description": "Authentication responses must not be stored.",
+                "enum": [
+                  "private, no-store"
+                ],
+                "x-ms-enum": {
+                  "modelAsString": false
+                }
+              },
+              "ETag": {
+                "type": "string",
+                "description": "Current entity tag."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "GetBuilderAppPreviewConfig": {
+            "$ref": "./examples/BuilderAppPreviewConfigs_Get.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "BuilderAppPreviewConfigs_CreateOrUpdate",
+        "tags": [
+          "BuilderAppPreviewConfigs"
+        ],
+        "description": "Replace the shared preview configuration. Omitted settings, variables, and identities are reset. Identity changes return 202 while they are saved.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "The name of the BuilderApp",
+            "required": true,
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{1,58}[A-Za-z0-9]$"
+          },
+          {
+            "$ref": "#/parameters/BuilderAppAuthConditions.ifMatch"
+          },
+          {
+            "$ref": "#/parameters/BuilderAppAuthConditions.ifNoneMatch"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "Resource create parameters.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BuilderAppPreviewConfig"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview configuration response with cache protection and ETag.",
+            "schema": {
+              "$ref": "#/definitions/BuilderAppPreviewConfig"
+            },
+            "headers": {
+              "Cache-Control": {
+                "type": "string",
+                "description": "Authentication responses must not be stored.",
+                "enum": [
+                  "private, no-store"
+                ],
+                "x-ms-enum": {
+                  "modelAsString": false
+                }
+              },
+              "ETag": {
+                "type": "string",
+                "description": "Current entity tag."
+              }
+            }
+          },
+          "202": {
+            "description": "Pending preview identity update with operation polling links.",
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "format": "uri",
+                "description": "A link to the status monitor"
+              },
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "CreateOrUpdateBuilderAppPreviewConfig": {
+            "$ref": "./examples/BuilderAppPreviewConfigs_CreateOrUpdate.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location",
+          "final-state-schema": "#/definitions/BuilderAppPreviewConfig"
+        },
+        "x-ms-long-running-operation": true
+      },
+      "patch": {
+        "operationId": "BuilderAppPreviewConfigs_Update",
+        "tags": [
+          "BuilderAppPreviewConfigs"
+        ],
+        "description": "Update the shared preview configuration. Omitted members are preserved. Identity changes return 202 while they are saved.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "The name of the BuilderApp",
+            "required": true,
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{1,58}[A-Za-z0-9]$"
+          },
+          {
+            "$ref": "#/parameters/BuilderAppAuthConditions.ifMatch"
+          },
+          {
+            "$ref": "#/parameters/BuilderAppAuthConditions.ifNoneMatch"
+          },
+          {
+            "name": "properties",
+            "in": "body",
+            "description": "The resource properties to be updated.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BuilderAppPreviewConfigPatch"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview configuration response with cache protection and ETag.",
+            "schema": {
+              "$ref": "#/definitions/BuilderAppPreviewConfig"
+            },
+            "headers": {
+              "Cache-Control": {
+                "type": "string",
+                "description": "Authentication responses must not be stored.",
+                "enum": [
+                  "private, no-store"
+                ],
+                "x-ms-enum": {
+                  "modelAsString": false
+                }
+              },
+              "ETag": {
+                "type": "string",
+                "description": "Current entity tag."
+              }
+            }
+          },
+          "202": {
+            "description": "Pending preview identity update with operation polling links.",
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "format": "uri",
+                "description": "A link to the status monitor"
+              },
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "UpdateBuilderAppPreviewConfigIdentity": {
+            "$ref": "./examples/BuilderAppPreviewConfigs_Update.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location",
+          "final-state-schema": "#/definitions/BuilderAppPreviewConfig"
+        },
+        "x-ms-long-running-operation": true
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/builderApps/{name}/previewConfigs/default/listVariables": {
+      "post": {
+        "operationId": "BuilderAppPreviewConfigs_ListVariables",
+        "tags": [
+          "BuilderAppPreviewConfigs"
+        ],
+        "description": "Get sensitive current shared preview variable values. The response is private and must not be cached.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "The name of the BuilderApp",
+            "required": true,
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{1,58}[A-Za-z0-9]$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/BuilderAppVariableValues"
+            },
+            "headers": {
+              "Cache-Control": {
+                "type": "string",
+                "description": "Prevent storage of sensitive variable values.",
+                "enum": [
+                  "private, no-store"
+                ],
+                "x-ms-enum": {
+                  "modelAsString": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "ListBuilderAppPreviewConfigVariables": {
+            "$ref": "./examples/BuilderAppPreviewConfigs_ListVariables.json"
+          }
+        }
+      }
+    },
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/builderApps/{name}/previews": {
       "get": {
         "operationId": "BuilderAppPreviews_ListByBuilderApp",
@@ -3471,6 +3858,71 @@
         "x-ms-examples": {
           "CreateBuilderAppPreview": {
             "$ref": "./examples/BuilderAppPreviews_CreateOrUpdate.json"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "BuilderAppPreviews_Update",
+        "tags": [
+          "BuilderAppPreviews"
+        ],
+        "description": "Update the preview's variable overrides or CORS policy.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "The name of the BuilderApp",
+            "required": true,
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{1,58}[A-Za-z0-9]$"
+          },
+          {
+            "name": "previewName",
+            "in": "path",
+            "description": "The name of the BuilderAppPreview",
+            "required": true,
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,63}$"
+          },
+          {
+            "$ref": "#/parameters/BuilderAppPreviewUpdateConditions"
+          },
+          {
+            "name": "properties",
+            "in": "body",
+            "description": "The resource properties to be updated.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BuilderAppPreviewPatch"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/BuilderAppPreview"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "UpdateBuilderAppPreview": {
+            "$ref": "./examples/BuilderAppPreviews_Update.json"
           }
         }
       },
@@ -3857,6 +4309,73 @@
           "final-state-via": "location"
         },
         "x-ms-long-running-operation": true
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/builderApps/{name}/previews/{previewName}/listVariables": {
+      "post": {
+        "operationId": "BuilderAppPreviews_ListVariables",
+        "tags": [
+          "BuilderAppPreviews"
+        ],
+        "description": "Get sensitive current variable values of the preview. The response is private and must not be cached.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "description": "The name of the BuilderApp",
+            "required": true,
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{1,58}[A-Za-z0-9]$"
+          },
+          {
+            "name": "previewName",
+            "in": "path",
+            "description": "The name of the BuilderAppPreview",
+            "required": true,
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,63}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/BuilderAppVariableValues"
+            },
+            "headers": {
+              "Cache-Control": {
+                "type": "string",
+                "description": "Prevent storage of sensitive variable values.",
+                "enum": [
+                  "private, no-store"
+                ],
+                "x-ms-enum": {
+                  "modelAsString": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "ListBuilderAppPreviewVariables": {
+            "$ref": "./examples/BuilderAppPreviews_ListVariables.json"
+          }
+        }
       }
     },
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/builderApps/{name}/redeploy": {
@@ -45803,6 +46322,51 @@
         "environmentVariable"
       ]
     },
+    "BuilderAppCors": {
+      "type": "object",
+      "description": "Browser cross-origin resource sharing (CORS) policy.",
+      "properties": {
+        "allowedOrigins": {
+          "type": "array",
+          "description": "Allowed origins. Each entry is * or an origin in the form scheme://host[:port]. [] turns CORS off.",
+          "maxItems": 100,
+          "items": {
+            "type": "string"
+          }
+        },
+        "credentials": {
+          "$ref": "#/definitions/BuilderAppCorsCredentials",
+          "description": "Whether browsers may send credentials with cross-origin requests. Defaults to Disabled. Enabled cannot be combined with the * origin."
+        }
+      },
+      "required": [
+        "allowedOrigins"
+      ]
+    },
+    "BuilderAppCorsCredentials": {
+      "type": "string",
+      "description": "Cross-origin credentials policy.",
+      "enum": [
+        "Enabled",
+        "Disabled"
+      ],
+      "x-ms-enum": {
+        "name": "BuilderAppCorsCredentials",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Enabled",
+            "value": "Enabled",
+            "description": "Browsers may send credentials."
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "Browsers do not send credentials."
+          }
+        ]
+      }
+    },
     "BuilderAppDeletionOperationStatus": {
       "type": "string",
       "description": "Deletion operation status.",
@@ -46510,10 +47074,6 @@
       "type": "object",
       "description": "Mutable builder app properties accepted by PATCH.",
       "properties": {
-        "previews": {
-          "$ref": "#/definitions/BuilderAppPreviewsConfiguration",
-          "description": "Preview settings and shared variable overrides to update. Omitted members preserve their current values; a supplied member replaces that member."
-        },
         "source": {
           "$ref": "#/definitions/BuilderAppSourcePatch",
           "description": "Attach or update the same repository connection. Changing an attached repository identity is unsupported."
@@ -46568,11 +47128,21 @@
     },
     "BuilderAppPreview": {
       "type": "object",
-      "description": "An ephemeral environment that deploys a branch of the parent builder app's repository. Previews cannot be updated; delete and recreate a preview to change it.",
+      "description": "An ephemeral environment that deploys a branch of the parent builder app's repository. Only its variables and CORS policy can be updated; delete and recreate a preview to change its branch.",
       "properties": {
         "properties": {
           "$ref": "#/definitions/BuilderAppPreviewProperties",
           "description": "The resource-specific properties for this resource."
+        },
+        "etag": {
+          "type": "string",
+          "description": "Resource Etag.",
+          "readOnly": true
+        },
+        "identity": {
+          "$ref": "../../../../../../common-types/resource-management/v5/managedidentity.json#/definitions/ManagedServiceIdentity",
+          "description": "User-assigned identities inherited from the app's preview configuration. Assign identities through previewConfigs/default.",
+          "readOnly": true
         }
       },
       "allOf": [
@@ -46622,6 +47192,103 @@
         "value"
       ]
     },
+    "BuilderAppPreviewConfig": {
+      "type": "object",
+      "description": "Fixed default configuration shared by all previews of a builder app: preview settings, shared variable overrides, and user-assigned identities. Only UserAssigned and None identities are supported; omitting identity on PUT clears it and on PATCH preserves it. Previews receive identity changes on their next deployment. DELETE is not supported.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/BuilderAppPreviewConfigProperties",
+          "description": "The resource-specific properties for this resource."
+        },
+        "etag": {
+          "type": "string",
+          "description": "Resource Etag.",
+          "readOnly": true
+        },
+        "identity": {
+          "$ref": "../../../../../../common-types/resource-management/v5/managedidentity.json#/definitions/ManagedServiceIdentity",
+          "description": "The managed service identities assigned to this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "BuilderAppPreviewConfigListResult": {
+      "type": "object",
+      "description": "The response of a BuilderAppPreviewConfig list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The BuilderAppPreviewConfig items on this page",
+          "items": {
+            "$ref": "#/definitions/BuilderAppPreviewConfig"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "BuilderAppPreviewConfigPatch": {
+      "type": "object",
+      "description": "PATCH input for the shared preview configuration. Only supplied members change.",
+      "properties": {
+        "identity": {
+          "$ref": "../../../../../../common-types/resource-management/v5/managedidentity.json#/definitions/ManagedServiceIdentity",
+          "description": "User-assigned identity changes. Only UserAssigned and None are supported. Null dictionary entries remove assignments."
+        },
+        "properties": {
+          "$ref": "#/definitions/BuilderAppPreviewConfigPatchProperties",
+          "description": "Supported configuration changes."
+        }
+      }
+    },
+    "BuilderAppPreviewConfigPatchProperties": {
+      "type": "object",
+      "description": "Mutable shared preview properties accepted by PATCH.",
+      "properties": {
+        "settings": {
+          "$ref": "#/definitions/BuilderAppPreviewSettings",
+          "description": "Replaces the preview creation and lifetime policy."
+        },
+        "versionConfiguration": {
+          "$ref": "#/definitions/BuilderAppPreviewVersionConfiguration",
+          "description": "Replaces the shared variable overrides."
+        }
+      }
+    },
+    "BuilderAppPreviewConfigProperties": {
+      "type": "object",
+      "description": "Shared preview configuration.",
+      "properties": {
+        "provisioningState": {
+          "$ref": "#/definitions/BuilderAppProvisioningState",
+          "description": "Resource operation state.",
+          "readOnly": true
+        },
+        "identityUpdate": {
+          "$ref": "#/definitions/BuilderAppIdentityUpdate",
+          "description": "Progress of the latest preview identity save.",
+          "readOnly": true
+        },
+        "settings": {
+          "$ref": "#/definitions/BuilderAppPreviewSettings",
+          "description": "Preview creation and lifetime policy. Omission on PUT resets it to defaults; omission on PATCH preserves it."
+        },
+        "versionConfiguration": {
+          "$ref": "#/definitions/BuilderAppPreviewVersionConfiguration",
+          "description": "Variable overrides applied over the app's variables when a preview is created. Omission on PUT clears them; omission on PATCH preserves them."
+        }
+      }
+    },
     "BuilderAppPreviewDeployRequest": {
       "type": "object",
       "description": "Request to deploy the head of the preview's branch or a retained version. Commits and uploaded source are not accepted.",
@@ -46661,6 +47328,30 @@
         "value"
       ]
     },
+    "BuilderAppPreviewPatch": {
+      "type": "object",
+      "description": "PATCH input for a preview. At least one of versionConfiguration or cors is required. Identities cannot be assigned to an individual preview.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/BuilderAppPreviewPatchProperties",
+          "description": "Supported preview changes."
+        }
+      }
+    },
+    "BuilderAppPreviewPatchProperties": {
+      "type": "object",
+      "description": "Mutable preview properties accepted by PATCH.",
+      "properties": {
+        "versionConfiguration": {
+          "$ref": "#/definitions/BuilderAppPreviewVersionConfiguration",
+          "description": "Preview-specific variable overrides. Connections and ignored components are not accepted."
+        },
+        "cors": {
+          "$ref": "#/definitions/BuilderAppCors",
+          "description": "Replaces the preview's CORS policy."
+        }
+      }
+    },
     "BuilderAppPreviewProperties": {
       "type": "object",
       "description": "Preview configuration and read-only serving state. The preview is created in the parent app's region, and configuration other than the branch is inherited from the parent app.",
@@ -46672,6 +47363,16 @@
             "read",
             "create"
           ]
+        },
+        "cors": {
+          "$ref": "#/definitions/BuilderAppCors",
+          "description": "Browser CORS policy of the preview. Update it with PATCH.",
+          "readOnly": true
+        },
+        "identityUpdate": {
+          "$ref": "#/definitions/BuilderAppIdentityUpdate",
+          "description": "Progress of the latest preview identity save, inherited from the app's preview configuration.",
+          "readOnly": true
         },
         "pullRequestNumber": {
           "type": "integer",
@@ -46754,11 +47455,11 @@
     },
     "BuilderAppPreviewVersionConfiguration": {
       "type": "object",
-      "description": "Shared variable overrides applied to previews.",
+      "description": "Preview variable overrides.",
       "properties": {
         "variables": {
           "type": "array",
-          "description": "Replaces the overrides; [] clears them. Required when previews.versionConfiguration is supplied. An entry without a value preserves the existing override with that name, not the app's value. Values are write-only.",
+          "description": "Replaces the overrides; [] clears them. Required whenever versionConfiguration is supplied. An entry without a value preserves the existing override with that name, not the inherited value. Values are write-only.",
           "maxItems": 100,
           "items": {
             "$ref": "#/definitions/BuilderAppVariable"
@@ -46767,30 +47468,15 @@
             "name"
           ]
         }
-      }
-    },
-    "BuilderAppPreviewsConfiguration": {
-      "type": "object",
-      "description": "Preview environment configuration inherited by previews created from this app.",
-      "properties": {
-        "settings": {
-          "$ref": "#/definitions/BuilderAppPreviewSettings",
-          "description": "Preview creation and lifetime policy."
-        },
-        "versionConfiguration": {
-          "$ref": "#/definitions/BuilderAppPreviewVersionConfiguration",
-          "description": "Variable overrides applied over the app's variables when a preview is created."
-        }
-      }
+      },
+      "required": [
+        "variables"
+      ]
     },
     "BuilderAppProperties": {
       "type": "object",
       "description": "Desired configuration and read-only serving state of a builder app.",
       "properties": {
-        "previews": {
-          "$ref": "#/definitions/BuilderAppPreviewsConfiguration",
-          "description": "Preview environment settings and shared preview variable overrides. Omission on PUT resets them to defaults; omission on PATCH preserves them."
-        },
         "source": {
           "$ref": "#/definitions/BuilderAppSource",
           "description": "Optional repository connection. Once attached, the provider and repository ID cannot change."
@@ -47346,11 +48032,43 @@
             "create"
           ],
           "x-ms-secret": true
+        },
+        "targets": {
+          "type": "array",
+          "description": "Phases that receive the variable. Entries must be unique. Omission on write defaults to build and runtime.",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/BuilderAppVariableTarget"
+          }
         }
       },
       "required": [
         "name"
       ]
+    },
+    "BuilderAppVariableTarget": {
+      "type": "string",
+      "description": "Application phase that receives a variable.",
+      "enum": [
+        "build",
+        "runtime"
+      ],
+      "x-ms-enum": {
+        "name": "BuilderAppVariableTarget",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Build",
+            "value": "build",
+            "description": "Available while the application is built."
+          },
+          {
+            "name": "Runtime",
+            "value": "runtime",
+            "description": "Available to the running application."
+          }
+        ]
+      }
     },
     "BuilderAppVariableValue": {
       "type": "object",
@@ -47365,6 +48083,13 @@
           "format": "password",
           "description": "Sensitive current desired value.",
           "x-ms-secret": true
+        },
+        "targets": {
+          "type": "array",
+          "description": "Phases that receive the variable.",
+          "items": {
+            "$ref": "#/definitions/BuilderAppVariableTarget"
+          }
         }
       },
       "required": [
@@ -65672,6 +66397,15 @@
       "type": "string",
       "x-ms-parameter-location": "method",
       "x-ms-client-name": "clientRequestId"
+    },
+    "BuilderAppPreviewUpdateConditions": {
+      "name": "If-Match",
+      "in": "header",
+      "description": "Update only when the current ETag matches.",
+      "required": false,
+      "type": "string",
+      "x-ms-parameter-location": "method",
+      "x-ms-client-name": "ifMatch"
     },
     "ManagedTrafficConfigExpandParameter": {
       "name": "$expand",

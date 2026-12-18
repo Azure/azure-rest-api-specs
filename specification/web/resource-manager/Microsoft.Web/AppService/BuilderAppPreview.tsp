@@ -12,7 +12,7 @@ using TypeSpec.Versioning;
 
 namespace Microsoft.Web;
 
-/** An ephemeral environment that deploys a branch of the parent builder app's repository. Previews cannot be updated; delete and recreate a preview to change it. */
+/** An ephemeral environment that deploys a branch of the parent builder app's repository. Only its variables and CORS policy can be updated; delete and recreate a preview to change its branch. */
 @added(Versions.v2026_12_01_preview)
 @parentResource(BuilderApp)
 model BuilderAppPreview is ProxyResource<BuilderAppPreviewProperties> {
@@ -22,6 +22,12 @@ model BuilderAppPreview is ProxyResource<BuilderAppPreviewProperties> {
     SegmentName = "previews",
     NamePattern = "^[A-Za-z0-9_-]{1,63}$"
   >;
+  ...PickProperties<CommonTypes.AzureEntityResource, "etag">;
+
+  /** User-assigned identities inherited from the app's preview configuration. Assign identities through previewConfigs/default. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "Preview identity is read-only and inherited from previewConfigs/default."
+  @visibility(Lifecycle.Read)
+  identity?: CommonTypes.ManagedServiceIdentity;
 }
 
 /** Preview configuration and read-only serving state. The preview is created in the parent app's region, and configuration other than the branch is inherited from the parent app. */
@@ -30,6 +36,14 @@ model BuilderAppPreviewProperties {
   /** Repository branch deployed by the preview. */
   @visibility(Lifecycle.Read, Lifecycle.Create)
   branch: string;
+
+  /** Browser CORS policy of the preview. Update it with PATCH. */
+  @visibility(Lifecycle.Read)
+  cors?: BuilderAppCors;
+
+  /** Progress of the latest preview identity save, inherited from the app's preview configuration. */
+  @visibility(Lifecycle.Read)
+  identityUpdate?: BuilderAppIdentityUpdate;
 
   /** Pull request that created the preview, when created automatically. */
   @visibility(Lifecycle.Read)
@@ -89,6 +103,32 @@ model BuilderAppPreviewDeployRequest {
   buildMode?: BuilderAppBuildMode;
 }
 
+/** PATCH input for a preview. At least one of versionConfiguration or cors is required. Identities cannot be assigned to an individual preview. */
+#suppress "@azure-tools/typespec-azure-resource-manager/patch-envelope" "Preview identity is read-only; assign identities through previewConfigs/default."
+@added(Versions.v2026_12_01_preview)
+model BuilderAppPreviewPatch {
+  /** Supported preview changes. */
+  properties?: BuilderAppPreviewPatchProperties;
+}
+
+/** Mutable preview properties accepted by PATCH. */
+@added(Versions.v2026_12_01_preview)
+model BuilderAppPreviewPatchProperties {
+  /** Preview-specific variable overrides. Connections and ignored components are not accepted. */
+  versionConfiguration?: BuilderAppPreviewVersionConfiguration;
+
+  /** Replaces the preview's CORS policy. */
+  cors?: BuilderAppCors;
+}
+
+/** Preview update preconditions. */
+@added(Versions.v2026_12_01_preview)
+model BuilderAppPreviewUpdateConditions {
+  /** Update only when the current ETag matches. */
+  @header("If-Match")
+  ifMatch?: string;
+}
+
 /** Builder app preview operations. */
 @added(Versions.v2026_12_01_preview)
 @armResourceOperations
@@ -98,8 +138,26 @@ interface BuilderAppPreviews {
   /** Create a preview of a branch. Existing previews cannot be replaced; delete and recreate the preview to change its branch. */
   createOrUpdate is ArmResourceCreateOrReplaceSync<BuilderAppPreview>;
 
+  /** Update the preview's variable overrides or CORS policy. */
+  update is ArmCustomPatchSync<
+    BuilderAppPreview,
+    BuilderAppPreviewPatch,
+    Parameters = BuilderAppPreviewUpdateConditions
+  >;
+
   delete is ArmResourceDeleteSync<BuilderAppPreview>;
   listByBuilderApp is ArmResourceListByParent<BuilderAppPreview>;
+
+  /** Get sensitive current variable values of the preview. The response is private and must not be cached. */
+  listVariables is ArmResourceActionSync<
+    BuilderAppPreview,
+    void,
+    ArmResponse<BuilderAppVariableValues> & {
+      /** Prevent storage of sensitive variable values. */
+      @header("Cache-Control")
+      cacheControl: "private, no-store";
+    }
+  >;
 
   /** Deploy the head of the preview's branch or a retained version. The operation has no final result body. */
   deploy is ArmResourceActionNoResponseContentAsync<

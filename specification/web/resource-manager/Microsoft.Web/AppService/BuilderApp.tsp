@@ -29,9 +29,6 @@ model BuilderApp is TrackedResource<BuilderAppProperties> {
 /** Desired configuration and read-only serving state of a builder app. */
 @added(Versions.v2026_12_01_preview)
 model BuilderAppProperties {
-  /** Preview environment settings and shared preview variable overrides. Omission on PUT resets them to defaults; omission on PATCH preserves them. */
-  previews?: BuilderAppPreviewsConfiguration;
-
   /** Optional repository connection. Once attached, the provider and repository ID cannot change. */
   source?: BuilderAppSource;
 
@@ -68,16 +65,6 @@ model BuilderAppProperties {
   azureClientIdIdentityResourceId?: Azure.Core.armResourceIdentifier;
 }
 
-/** Preview environment configuration inherited by previews created from this app. */
-@added(Versions.v2026_12_01_preview)
-model BuilderAppPreviewsConfiguration {
-  /** Preview creation and lifetime policy. */
-  settings?: BuilderAppPreviewSettings;
-
-  /** Variable overrides applied over the app's variables when a preview is created. */
-  versionConfiguration?: BuilderAppPreviewVersionConfiguration;
-}
-
 /** Preview creation and lifetime policy. */
 @added(Versions.v2026_12_01_preview)
 model BuilderAppPreviewSettings {
@@ -90,13 +77,36 @@ model BuilderAppPreviewSettings {
   lifetimeHours?: int32;
 }
 
-/** Shared variable overrides applied to previews. */
+/** Preview variable overrides. */
 @added(Versions.v2026_12_01_preview)
 model BuilderAppPreviewVersionConfiguration {
-  /** Replaces the overrides; [] clears them. Required when previews.versionConfiguration is supplied. An entry without a value preserves the existing override with that name, not the app's value. Values are write-only. */
+  /** Replaces the overrides; [] clears them. Required whenever versionConfiguration is supplied. An entry without a value preserves the existing override with that name, not the inherited value. Values are write-only. */
   @maxItems(100)
   @identifiers(#["name"])
-  variables?: BuilderAppVariable[];
+  variables: BuilderAppVariable[];
+}
+
+/** Browser cross-origin resource sharing (CORS) policy. */
+@added(Versions.v2026_12_01_preview)
+model BuilderAppCors {
+  /** Allowed origins. Each entry is * or an origin in the form scheme://host[:port]. [] turns CORS off. */
+  @maxItems(100)
+  allowedOrigins: string[];
+
+  /** Whether browsers may send credentials with cross-origin requests. Defaults to Disabled. Enabled cannot be combined with the * origin. */
+  credentials?: BuilderAppCorsCredentials;
+}
+
+/** Cross-origin credentials policy. */
+@added(Versions.v2026_12_01_preview)
+union BuilderAppCorsCredentials {
+  /** Browsers may send credentials. */
+  Enabled: "Enabled",
+
+  /** Browsers do not send credentials. */
+  Disabled: "Disabled",
+
+  string,
 }
 
 /** Customer-safe deletion status. */
@@ -402,6 +412,22 @@ model BuilderAppVariable {
   @secret
   @visibility(Lifecycle.Create, Lifecycle.Update)
   value?: string;
+
+  /** Phases that receive the variable. Entries must be unique. Omission on write defaults to build and runtime. */
+  @minItems(1)
+  targets?: BuilderAppVariableTarget[];
+}
+
+/** Application phase that receives a variable. */
+@added(Versions.v2026_12_01_preview)
+union BuilderAppVariableTarget {
+  /** Available while the application is built. */
+  Build: "build",
+
+  /** Available to the running application. */
+  Runtime: "runtime",
+
+  string,
 }
 
 /** Progress of an identity save. Saving identity settings does not deploy them to the application runtime. */
@@ -584,9 +610,6 @@ model BuilderAppPatch {
 /** Mutable builder app properties accepted by PATCH. */
 @added(Versions.v2026_12_01_preview)
 model BuilderAppPatchProperties {
-  /** Preview settings and shared variable overrides to update. Omitted members preserve their current values; a supplied member replaces that member. */
-  previews?: BuilderAppPreviewsConfiguration;
-
   /** Attach or update the same repository connection. Changing an attached repository identity is unsupported. */
   source?: BuilderAppSourcePatch;
 
