@@ -50,7 +50,7 @@ alias RemediationManagementGroupOps = Azure.ResourceManager.Legacy.ExtensionOper
     @key
     remediationName: string;
   },
-  ResourceName = "PolicyRemediation"
+  ResourceName = "PolicyRemediationManagementGroup"
 >;
 
 alias RemediationSubscriptionOps = Azure.ResourceManager.Legacy.ExtensionOperations<
@@ -72,7 +72,7 @@ alias RemediationSubscriptionOps = Azure.ResourceManager.Legacy.ExtensionOperati
     @key
     remediationName: string;
   },
-  ResourceName = "PolicyRemediation"
+  ResourceName = "PolicyRemediationSubscription"
 >;
 
 alias RemediationResourceGroupOps = Azure.ResourceManager.Legacy.LegacyOperations<
@@ -89,7 +89,7 @@ alias RemediationResourceGroupOps = Azure.ResourceManager.Legacy.LegacyOperation
     @key
     remediationName: string;
   },
-  ResourceName = "PolicyRemediation"
+  ResourceName = "PolicyRemediationResourceGroup"
 >;
 
 alias RemediationAtResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
