@@ -147,6 +147,11 @@ using TypeSpec.Versioning;
   "IsAttentionRequired",
   "csharp"
 );
+@@clientName(
+  RecoveryConfigProfileProperties.needsAttention,
+  "IsAttentionRequired",
+  "csharp"
+);
 @@clientName(DrillRunAddNotesRequest.timestamp, "RecordedOn", "csharp");
 @@alternateType(
   RecoveryResourceProperties.resourceLocation,
@@ -163,6 +168,14 @@ using TypeSpec.Versioning;
   azureLocation[],
   "csharp"
 );
+@@alternateType(ProtectedItemDetails.location, azureLocation, "csharp");
+@@alternateType(
+  ProtectedItemDetails.recoveryLocations,
+  azureLocation[],
+  "csharp"
+);
+@@alternateType(TargetEnvironment.targetLocations, azureLocation[], "csharp");
+@@alternateType(TargetScope.location, azureLocation, "csharp");
 @@clientName(
   ForceInclusionAndUpdate,
   "DrillResourceForceInclusionState",
@@ -270,8 +283,21 @@ using TypeSpec.Versioning;
   "csharp"
 );
 @@clientName(
+  GoalAssignmentProperties.requireRegionalResiliency,
+  "IsRegionalResiliencyRequired",
+  "csharp"
+);
+@@clientName(
   UnifiedResilienceItemGoalRequirement.required,
   "IsZonalResiliencyRequired",
+  "csharp"
+);
+
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "The SDK preserves its flattened compatibility getters over these distinct objects."
+@@clientOption(
+  UnifiedResilienceItemGoalRequirement,
+  "disable-safe-flatten",
+  true,
   "csharp"
 );
 
@@ -370,3 +396,28 @@ model RecoveryConfigProfileUpdate {
   RecoveryConfigProfileUpdate,
   "javascript"
 );
+
+@@alternateType(
+  Microsoft.AzureResilienceManagement.RecoveryConfigProfiles.update::parameters.properties,
+  RecoveryConfigProfileUpdate,
+  "csharp"
+);
+
+// Include multi-level discriminated database workload configs for C# generation.
+@@usage(DatabaseRecoveryConfig, Usage.input | Usage.output, "csharp");
+@@usage(
+  SqlDatabaseInAzureVmRecoveryConfig,
+  Usage.input | Usage.output,
+  "csharp"
+);
+@@usage(SapHanaInAzureVmRecoveryConfig, Usage.input | Usage.output, "csharp");
+@@usage(SapAseInAzureVmRecoveryConfig, Usage.input | Usage.output, "csharp");
+@@usage(OracleInAzureVmRecoveryConfig, Usage.input | Usage.output, "csharp");
+
+// C#-scoped naming adjustments for 2026-11-30-preview recovery config profile types.
+@@clientName(RecoveryType.CreateNewVM, "CreateNewVm", "csharp");
+@@clientName(CopyOptions, "FileShareCopyOption", "csharp");
+@@clientName(FileShareRecoveryConfig.copyOptions, "CopyOption", "csharp");
+@@clientName(OverwriteOptions, "DatabaseOverwriteOption", "csharp");
+@@clientName(RecoveryPointPolicy.backupType, "backupTypes", "csharp");
+@@clientName(TargetResourceSpec, "TargetResourceSpecification", "csharp");
