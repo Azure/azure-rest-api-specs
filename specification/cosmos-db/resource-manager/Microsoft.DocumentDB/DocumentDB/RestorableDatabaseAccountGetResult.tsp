@@ -37,6 +37,7 @@ interface RestorableDatabaseAccountGetResults {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB restorable database account.  This call requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/read/*' permission.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getByLocation is ArmResourceRead<
     RestorableDatabaseAccountGetResult,

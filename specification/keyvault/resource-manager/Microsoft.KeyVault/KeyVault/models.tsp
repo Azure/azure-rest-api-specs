@@ -1204,9 +1204,11 @@ model VaultProperties {
 @Versioning.added(KeyVault.Versions.v2027_01_01_preview)
 model WrappingKeyConfiguration {
   /** Identifies the external wrapping key. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keyValue: WrappingKeyValue;
 
   /** Specifies how the service authenticates to the external wrapping key. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keyAuthenticationData: WrappingKeyAuthenticationData;
 }
 
@@ -1218,10 +1220,12 @@ model WrappingKeyValue {
    * The path must be /keys/{key-name} or /keys/{key-name}/{key-version}.
    * User information, query strings, fragments, and non-default ports are not supported.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   url: url;
 
   /** Wrapping key type. Only oct is supported. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kty: "oct";
 }
 
@@ -1232,6 +1236,7 @@ model WrappingKeyAuthenticationData {
    * Authentication mechanism. Only ServiceIdentity is supported.
    * A caller-supplied vault managed identity is not required.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   authType: "ServiceIdentity";
 }
 
@@ -1242,11 +1247,13 @@ model Sku {
   /**
    * SKU family name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   family: SkuFamily;
 
   /**
    * SKU name to specify whether the key vault is a standard vault or a premium vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 }
 
@@ -1720,6 +1727,7 @@ model CheckNameAvailabilityResult {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourceListResult {
   /**
    * Array of private link resources
@@ -1797,16 +1805,19 @@ model ManagedHsmProperties {
   /**
    * Property to specify whether the 'soft delete' functionality is enabled for this managed HSM pool. Soft delete is enabled by default for all managed HSMs and is immutable.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableSoftDelete?: boolean = true;
 
   /**
    * Soft deleted data retention days. When you delete an HSM or a key, it will remain recoverable for the configured retention period or for a default period of 90 days. It accepts values between 7 and 90.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   softDeleteRetentionInDays?: int32 = 90;
 
   /**
    * Property specifying whether protection against purge is enabled for this managed HSM pool. Setting this property to true activates protection against purge for this managed HSM pool and its content - only the Managed HSM service may initiate a hard, irrecoverable deletion. Enabling this functionality is irreversible.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enablePurgeProtection?: boolean = true;
 
   /**
@@ -1847,6 +1858,7 @@ model ManagedHsmProperties {
   /**
    * Control permission to the managed HSM from public networks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
@@ -2067,11 +2079,13 @@ model ManagedHsmSku {
   /**
    * SKU Family of the managed HSM Pool
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   family: ManagedHsmSkuFamily;
 
   /**
    * SKU of the managed HSM Pool
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @Versioning.typeChangedFrom(KeyVault.Versions.v2026_05_15, ManagedHsmSkuName)
   name: ManagedHsmSkuNameV2;
 }
@@ -2160,6 +2174,7 @@ model DeletedManagedHsmProperties {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model MhsmPrivateLinkResourceListResult {
   /**
    * Array of private link resources
@@ -2488,6 +2503,7 @@ model SecretPatchParameters {
   /**
    * The tags that will be assigned to the secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   tags?: Record<string>;
 

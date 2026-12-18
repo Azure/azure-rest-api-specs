@@ -767,6 +767,7 @@ model AddressProperties {
   /**
    * Type of address based on its usage context.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   addressClassification?: AddressClassification;
 
   /**
@@ -799,51 +800,61 @@ model ShippingAddress {
   /**
    * Street Address line 1.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   streetAddress1?: string;
 
   /**
    * Street Address line 2.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   streetAddress2?: string;
 
   /**
    * Street Address line 3.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   streetAddress3?: string;
 
   /**
    * Name of the City.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   city?: string;
 
   /**
    * Name of the State or Province.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   stateOrProvince?: string;
 
   /**
    * Name of the Country.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   country: string;
 
   /**
    * Postal code.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   postalCode?: string;
 
   /**
    * Extended Zip Code.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   zipExtendedCode?: string;
 
   /**
    * Name of the company.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   companyName?: string;
 
   /**
    * Type of address.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   addressType?: AddressType;
 }
 
@@ -854,26 +865,31 @@ model ContactDetails {
   /**
    * Contact name of the person.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   contactName?: string;
 
   /**
    * Phone number of the contact person.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   phone?: string;
 
   /**
    * Phone extension number of the contact person.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   phoneExtension?: string;
 
   /**
    * Mobile number of the contact person.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   mobile?: string;
 
   /**
    * List of Email-ids to be notified about job progress.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   emailList?: string[];
 }
 
@@ -1965,6 +1981,7 @@ model ProvisioningDetails {
   /**
    * Quantity of the devices.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   quantity?: int32 = 0;
 
@@ -2124,6 +2141,7 @@ model SiteDetails {
   /**
    * Unique Id, Identifying A Site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   siteId: string;
 }
 
@@ -2164,6 +2182,7 @@ model Preferences {
   /**
    * Notification preferences.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#[])
   notificationPreferences?: NotificationPreference[];
 
@@ -2210,6 +2229,7 @@ model TransportPreferences {
   /**
    * Indicates Shipment Logistics type that the customer preferred.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   preferredShipmentType: TransportShipmentTypes;
 }
 
@@ -2220,6 +2240,7 @@ model EncryptionPreferences {
   /**
    * Double encryption status as entered by the customer. It is compulsory to give this parameter if the 'Deny' or 'Disabled' policy is configured.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   doubleEncryptionStatus?: DoubleEncryptionStatus;
 }
 
@@ -2230,6 +2251,7 @@ model ManagementResourcePreferences {
   /**
    * Customer preferred Management resource ARM ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   preferredManagementResourceId?: string;
 }
 
@@ -2240,11 +2262,13 @@ model TermCommitmentPreferences {
   /**
    * Term Commitment Type
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   preferredTermCommitmentType: TermCommitmentType;
 
   /**
    * Customer preferred Term Duration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   preferredTermCommitmentDuration?: duration;
 }
 
@@ -2482,6 +2506,7 @@ model OrderItemUpdateProperties {
   /**
    * Additional notification email list.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   notificationEmailList?: string[];
 
   /**

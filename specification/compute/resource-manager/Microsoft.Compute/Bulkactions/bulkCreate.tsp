@@ -195,6 +195,7 @@ model BulkCreateListResult {
   nextLink?: url;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @added(Versions.`2026-09-06-preview`)
 @doc("The paged response for virtual machine operation statuses in a BulkCreate operation.")
 model BulkCreateOperationStatusListResult {

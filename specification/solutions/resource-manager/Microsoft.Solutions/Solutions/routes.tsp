@@ -29,6 +29,7 @@ interface ApplicationsOperationGroup {
   /**
    * Gets the managed application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
   @route("/{+applicationId}")
   @get
   @tag("Applications")

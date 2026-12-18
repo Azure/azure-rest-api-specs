@@ -2328,6 +2328,7 @@ model TagsResource {
 /**
  * Identity registry statistics.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RegistryStatistics {
   /**
    * The total count of devices in the identity registry.
@@ -2946,6 +2947,7 @@ model ImportDevicesRequest {
 /**
  * The JSON-serialized array of Certificate objects.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CertificateListDescription {
   /**
    * The array of Certificate objects.
@@ -3144,6 +3146,7 @@ model FailoverInput {
 /**
  * The available private link resources for an IotHub
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResources {
   /**
    * The list of available private link resources for an IotHub

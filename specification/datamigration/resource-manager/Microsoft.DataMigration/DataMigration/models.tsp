@@ -3990,6 +3990,7 @@ model ProjectTaskProperties {
   /**
    * Task type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   taskType: TaskType;
 
   /**
@@ -4118,6 +4119,7 @@ model ProjectProperties {
   /**
    * Source platform for the project
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sourcePlatform: ProjectSourcePlatform;
 
   /**
@@ -4128,6 +4130,7 @@ model ProjectProperties {
   /**
    * Target platform for the project
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   targetPlatform: ProjectTargetPlatform;
 
   /**
@@ -4194,6 +4197,7 @@ model ConnectionInfo {
   /**
    * Type of connection info
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   type: string;
 

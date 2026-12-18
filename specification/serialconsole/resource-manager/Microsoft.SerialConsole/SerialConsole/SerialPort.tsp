@@ -85,6 +85,7 @@ interface SerialPorts {
   /**
    * Lists all of the configured serial ports for a parent resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published serial port operations use the resourcegroups path segment."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
@@ -97,6 +98,7 @@ interface SerialPorts {
   /**
    * Handles requests to list all SerialPort resources in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscriptions is Azure.ResourceManager.Legacy.ArmListSinglePageBySubscription<
     SerialPort,

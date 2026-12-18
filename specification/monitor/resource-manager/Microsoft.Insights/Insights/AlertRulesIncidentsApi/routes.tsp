@@ -49,6 +49,7 @@ interface AlertRuleIncidentsOperationGroup {
   /**
    * Gets a list of incidents associated to an alert rule
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @autoRoute
   @get

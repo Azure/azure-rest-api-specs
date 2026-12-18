@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Hybrid Connection for an App Service app.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @parentResource(Site)
 model RelayServiceConnectionEntity
   is Azure.ResourceManager.ProxyResource<RelayServiceConnectionEntityProperties> {
