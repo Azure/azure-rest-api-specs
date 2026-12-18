@@ -157,8 +157,8 @@ union PutKeyValueRequestContentTypeGo {
 @@clientName(deleteLock, "deleteReadOnlyLock", "rust");
 @@clientName(updateSnapshot, "updateSnapshotStatus", "rust");
 
-@doc("Supported content types for writing a configuration setting.")
 #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Matches the existing service contract."
+@doc("Supported content types for writing a configuration setting.")
 union PutKeyValueRequestContentTypeRust {
   @doc("An App Configuration key-value.")
   applicationVndMicrosoftAppconfigKvJson: "application/vnd.microsoft.appconfig.kv+json",
