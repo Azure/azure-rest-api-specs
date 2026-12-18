@@ -544,6 +544,7 @@ model LanguageParameter {
 
 @doc("Parameter for market selection")
 model MarketParameter {
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @query
   @doc("Product sold market, Possible values - https://docs.microsoft.com/en-us/azure/marketplace/marketplace-geo-availability-currencies or 'All' for all markets. Such as 'US'")
   market: string;
@@ -684,6 +685,7 @@ model TopParameter {
 
 @doc("Parameters for VM Architecture Types filter")
 model VmArchitectureTypesParameter {
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @query
   @doc("Array of Virtual Machine image architecture types to search by, If no value provided, this filter is ignored. see https://docs.microsoft.com/en-us/azure/virtual-machines/generation-2: \n - `X64Gen1`: X64 Generation 1.\n - `X64Gen2`: X64 Generation 2.\n - `Arm64`: Arm64 image architecture.")
   vmArchitectureTypes?: VmArchitectureType[];
