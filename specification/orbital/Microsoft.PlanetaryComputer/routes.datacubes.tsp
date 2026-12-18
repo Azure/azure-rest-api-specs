@@ -90,7 +90,7 @@ model DatacubeAcceptedResult {
 @added(Versions.v2027_03_24_preview)
 @error
 model DatacubeNotFound {
-  /** The resource was not found or the feature is not enabled. */
+  /** The resource was not found. */
   @statusCode statusCode: 404;
 }
 
