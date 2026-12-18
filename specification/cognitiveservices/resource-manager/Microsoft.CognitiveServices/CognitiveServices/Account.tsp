@@ -227,6 +227,7 @@ interface Accounts {
   /**
    * List available SKUs for the requested Cognitive Services account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("CognitiveServicesAccounts")
   @get
   @action("skus")
@@ -239,6 +240,7 @@ interface Accounts {
   /**
    * Get usages for the requested Cognitive Services account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("CognitiveServicesAccounts")
   @get
   @action("usages")
@@ -271,6 +273,7 @@ interface Accounts {
   /**
    * Gets the private link resources that need to be created for a Cognitive Services account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("PrivateLinkResources")
   @get
   @action("privateLinkResources")

@@ -1276,6 +1276,7 @@ model TriggerChangeDetectionParameters {
 /**
  * Cloud endpoint AFS file share metadata signing certificate public keys.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CloudEndpointAfsShareMetadataCertificatePublicKeys {
   /**
    * The first public key.

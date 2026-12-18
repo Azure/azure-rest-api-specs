@@ -1894,6 +1894,7 @@ model GalleryApplicationVersionUpdate extends UpdateResourceDefinition {
 /**
  * The List Galleries operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model GalleryList is Azure.Core.Page<Gallery> {
   /**
    * The security profile of a gallery image version

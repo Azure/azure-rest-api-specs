@@ -53,6 +53,7 @@ interface Operations {
   /**
    * Returns list of operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @route("/providers/Microsoft.DevHub/operations")
   @summary("Gets a list of operations.")
   @tag("Operations")

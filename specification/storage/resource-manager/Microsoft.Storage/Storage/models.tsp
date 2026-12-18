@@ -1954,6 +1954,7 @@ model CloudErrorBody {
   details?: CloudErrorBody[];
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model FileServiceItems {
   /**
@@ -2595,6 +2596,7 @@ model LeaseShareResponse {
   leaseTimeSeconds?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model ListQueueServices {
   /**
@@ -5447,6 +5449,7 @@ model PrivateEndpointConnectionListResult {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourceListResult {
   /**
    * Array of private link resources
@@ -5826,6 +5829,7 @@ model EncryptionScopeKeyVaultProperties {
   lastKeyRotationTimestamp?: utcDateTime;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model ListTableServices {
   /**

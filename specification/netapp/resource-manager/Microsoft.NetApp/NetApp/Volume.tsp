@@ -1770,6 +1770,7 @@ model ReestablishReplicationRequest {
 /**
  * Replication status
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReplicationStatus {
   /**
    * Replication health check
@@ -2875,6 +2876,7 @@ interface Volumes {
   /**
    * Get the status of the replication
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   replicationStatus is ArmResourceActionSync<
     Volume,

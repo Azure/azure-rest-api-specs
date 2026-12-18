@@ -13,6 +13,7 @@ namespace Microsoft.Attestation;
 /**
  * Attestation service response message.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AttestationProvider
   is Azure.ResourceManager.TrackedResource<StatusResult> {
   ...ResourceNameParameter<
@@ -96,6 +97,7 @@ interface AttestationProviders {
   /**
    * Returns attestation providers list in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   listByResourceGroup is AttestationProvidersResourceGroupOps.ListSinglePage<
     AttestationProvider,
@@ -106,6 +108,7 @@ interface AttestationProviders {
   /**
    * Returns a list of attestation providers in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   list is AttestationProvidersOps.ListSinglePage<
     AttestationProvider,
@@ -116,6 +119,7 @@ interface AttestationProviders {
   /**
    * Gets the private link resources supported for the attestation provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published CloudError response."
   @get
   @action("privateLinkResources")

@@ -3897,6 +3897,7 @@ model UsageName {
 /**
  * The List Virtual Machine size operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineSizeListResult {
   /**
    * The list of virtual machine sizes supported by AmlCompute.
@@ -4572,6 +4573,7 @@ model JupyterKernelConfig {
 /**
  * Result of AmlCompute Nodes
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AmlComputeNodesInformation {
   /**
    * The collection of returned AmlCompute nodes details.
@@ -9836,6 +9838,7 @@ model ListStorageAccountKeysResult {
   userStorageKey?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Existing API contract - suppression reason updated"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "Existing API contract uses this naming convention"
 model ExternalFQDNResponse {

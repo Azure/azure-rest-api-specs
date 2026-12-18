@@ -2133,6 +2133,7 @@ model CostManagementProxyResource {
 /**
  * Result of listing exports. It contains a list of available exports in the scope provided.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ExportListResult {
   /**
    * The list of exports.
@@ -2392,6 +2393,7 @@ model FilterItems {
 /**
  * Result of listing the run history of an export.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ExportExecutionListResult {
   /**
    * A list of export runs.
@@ -4460,6 +4462,7 @@ model ErrorDetailsWithNestedDetails extends ErrorDetails {
 /**
  * Setting list result. It contains a list of settings.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SettingsListResult {
   /**
    * The list of settings.

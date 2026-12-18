@@ -74,6 +74,7 @@ interface VirtualMachineExtensionImages {
   /**
    * Gets a list of virtual machine extension image types.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/publishers/{publisherName}/artifacttypes/vmextension/types")
   listTypes is VirtualMachineExtensionImageTypeOps.ListSinglePage<
@@ -84,6 +85,7 @@ interface VirtualMachineExtensionImages {
   /**
    * Gets a list of virtual machine extension image versions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/publishers/{publisherName}/artifacttypes/vmextension/types/{type}/versions")
   listVersions is VirtualMachineExtensionImageOps.ListSinglePage<

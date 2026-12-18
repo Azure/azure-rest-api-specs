@@ -81,6 +81,7 @@ enum SerialPortConnectionState {
 /**
  * Serial Console operations
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @summary("Serial Console operations")
 model SerialConsoleOperations {
   /**
@@ -235,6 +236,7 @@ model EnableSerialConsoleResultProperties {
 /**
  * The list serial ports operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @summary("Serial port list result")
 model SerialPortListResult {
   /**

@@ -2130,6 +2130,7 @@ model UsageName {
 /**
  * The logs.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model Logs {
   /**
    * The content of the log.

@@ -1528,6 +1528,7 @@ model ConnectionSettingResponseList is Azure.Core.Page<ConnectionSetting>;
 /**
  * The response body returned for a request to Bot Service Management to check per subscription hostSettings
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model HostSettingsResponse {
   /**
    * For in-conversation bot user authentication
@@ -1632,6 +1633,7 @@ model PrivateEndpointConnectionListResult {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourceListResult {
   /**
    * Array of private link resources

@@ -7314,6 +7314,7 @@ model SentinelOnboardingStateProperties {
 /**
  * List of the Sentinel onboarding states
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SentinelOnboardingStatesList {
   /**
    * Array of Sentinel onboarding states
@@ -8322,6 +8323,7 @@ model ThreatIntelligenceSortingCriteria {
 /**
  * List of all the threat intelligence metric fields (type/threat type/source).
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ThreatIntelligenceMetricsList {
   /**
    * Array of threat intelligence metric fields (type/threat type/source).

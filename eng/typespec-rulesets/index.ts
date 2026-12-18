@@ -39,6 +39,7 @@ export const $linter = defineLinter({
         "@azure-tools/typespec-azure-resource-manager/no-resource-duplicates": true,
         "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing": true,
         "@azure-tools/typespec-azure-resource-manager/use-model-request-body": true,
+        "@azure-tools/typespec-azure-resource-manager/list-response-envelope": true,
         "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op": true,
         "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties": true,
         "@azure-tools/typespec-azure-resource-manager/no-query-in-post": true,

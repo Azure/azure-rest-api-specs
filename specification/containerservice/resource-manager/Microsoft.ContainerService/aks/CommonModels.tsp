@@ -1632,6 +1632,7 @@ model OperationValueDisplay {
 /**
  * Hold values properties, which is array of KubernetesVersion
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model KubernetesVersionListResult {
   /**
    * Array of AKS supported Kubernetes versions.

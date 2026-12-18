@@ -4586,6 +4586,7 @@ model PrivateLinkConnectionState {
 /**
  * Wrapper for a collection of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourcesWrapper {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   value: PrivateLinkResource[];
@@ -7920,6 +7921,7 @@ model IdentifierProperties {
  * List of available locations (regions or App Service Environments) for
  * deployment of App Service resources.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DeploymentLocations {
   /**
    * Available regions.
@@ -8190,6 +8192,7 @@ model PremierAddOnOfferProperties {
 /**
  * Collection of SKU information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SkuInfos {
   /**
    * Resource type that this SKU applies to.
@@ -9890,6 +9893,7 @@ model SitePatchResourceProperties {
 /**
  * Custom domain analysis.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model CustomHostnameAnalysisResult extends ProxyOnlyResource {
   /**
@@ -11949,6 +11953,7 @@ model MSDeployCore {
 /**
  * MSDeploy log
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model MSDeployLog extends ProxyOnlyResource {
@@ -13322,6 +13327,7 @@ model PerfMonSample {
 /**
  * Used for getting PHP error logging flag.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model SitePhpErrorLogFlag extends ProxyOnlyResource {
   /**
@@ -14848,7 +14854,9 @@ model RetryHistory {
 /**
  * The expression traces.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ExpressionTraces {
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-unknown" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   value?: unknown;
@@ -16845,6 +16853,7 @@ model ServerFarmSiloProperties {
 /**
  * Nonpaged virtual network inspection response for an App Service plan silo.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @added(Versions.v2026_08_01)
 model ServerFarmSiloVnetIntegrationsResult {
   /**

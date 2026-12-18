@@ -2061,6 +2061,7 @@ model Tag {
 /**
  * The saved search list operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SavedSearchesListResult {
   /**
    * The array of result values.
@@ -2341,6 +2342,7 @@ model StorageInsightStatus {
 /**
  * The list storage insights operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model StorageInsightListResult {
   /**
    * A list of storage insight items.

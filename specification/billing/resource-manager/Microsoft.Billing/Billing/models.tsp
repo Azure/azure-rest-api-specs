@@ -5621,6 +5621,7 @@ model SavingsPlanOrderModelList is Azure.Core.Page<SavingsPlanOrderModel>;
 /**
  * List of savings plans
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model SavingsPlanModelListResult extends SavingsPlanModelList {
   /**
@@ -9006,6 +9007,7 @@ model RefundTransactionDetailsAmountRefunded extends Amount {}
 /**
  * A transaction summary.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TransactionSummary {
   /**
    * The total amount of any Azure credits applied.
@@ -9542,6 +9544,7 @@ model PaymentMethodsListResult is Azure.Core.Page<PaymentMethod>;
 /**
  * The list of reservations and summary of roll out count of reservations in each state.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReservationsListResult {
   /** The link (url) to the next page of results. */
   @nextLink
@@ -9560,6 +9563,7 @@ model ReservationsListResult {
 /**
  * A container for a list of resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model BillingSubscriptionListResult {
   /** The link (url) to the next page of results. */
   @visibility(Lifecycle.Read)

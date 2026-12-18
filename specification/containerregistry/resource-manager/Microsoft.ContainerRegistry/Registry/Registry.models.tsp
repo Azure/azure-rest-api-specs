@@ -908,6 +908,7 @@ model RegistryUsage {
 /**
  * The result of a request to get container registry quota usages.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RegistryUsageListResult {
   /**
    * The list of container registry quota usages.
