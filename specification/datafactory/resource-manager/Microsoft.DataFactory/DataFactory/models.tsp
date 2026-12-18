@@ -10725,6 +10725,7 @@ model IntegrationRuntimeComputeProperties {
   /**
    * The location for managed integration runtime. The supported regions could be found on https://docs.microsoft.com/en-us/azure/data-factory/data-factory-data-movement-activities
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   location?: string;
 
   /**
@@ -18490,6 +18491,7 @@ model HDInsightOnDemandLinkedServiceTypeProperties {
   /**
    * Custom script actions to run on HDI ondemand cluster once it's up. Please refer to https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-hadoop-customize-cluster-linux?toc=%2Fen-us%2Fazure%2Fhdinsight%2Fr-server%2FTOC.json&bc=%2Fen-us%2Fazure%2Fbread%2Ftoc.json#understanding-script-actions.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @identifiers(#["name"])
   scriptActions?: ScriptAction[];
 

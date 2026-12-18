@@ -46,6 +46,7 @@ interface ProductList {
   listByTenant(
     ...ApiVersionParameter,
 
+    #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
     @doc(MarketParameterDescription)
     @query
     market?: string,
@@ -213,6 +214,7 @@ interface ProductGet {
     ...ApiVersionParameter,
     ...ProductIdParameter,
 
+    #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByTenant.market retains the market query parameter for GET operations; preserve wire compatibility."
     @doc(MarketSingleParameterDescription)
     @query
