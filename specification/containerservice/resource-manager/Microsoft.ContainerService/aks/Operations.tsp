@@ -17,6 +17,7 @@ interface Operations {
   /**
    * Gets a list of operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
   @tag("ManagedClusters")
   @autoRoute
   @segment("operations")
