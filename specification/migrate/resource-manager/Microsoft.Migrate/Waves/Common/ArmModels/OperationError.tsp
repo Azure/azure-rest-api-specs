@@ -1,4 +1,4 @@
-import "./MessageParameter.tsp";
+import "./OperationErrorMessageParameter.tsp";
 
 using TypeSpec.Versioning;
 using Azure.ResourceManager;
@@ -37,5 +37,5 @@ model OperationError {
 
   @doc("Parameters used to format the error message.")
   @identifiers(#["name"])
-  messageParameters?: MessageParameter[];
+  messageParameters?: OperationErrorMessageParameter[];
 }

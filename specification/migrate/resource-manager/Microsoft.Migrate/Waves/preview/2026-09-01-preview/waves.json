@@ -4828,24 +4828,6 @@
         "artifactProperties"
       ]
     },
-    "MessageParameter": {
-      "type": "object",
-      "description": "Name-value pair used to format an error message.",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Parameter name."
-        },
-        "value": {
-          "type": "string",
-          "description": "Parameter value."
-        }
-      },
-      "required": [
-        "name",
-        "value"
-      ]
-    },
     "MigrationEntity": {
       "type": "object",
       "description": "Migration Entity resource.",
@@ -5365,7 +5347,7 @@
           "type": "array",
           "description": "Parameters used to format the error message.",
           "items": {
-            "$ref": "#/definitions/MessageParameter"
+            "$ref": "#/definitions/OperationErrorMessageParameter"
           },
           "x-ms-identifiers": [
             "name"
@@ -5378,6 +5360,24 @@
         "severity",
         "message",
         "timestamp"
+      ]
+    },
+    "OperationErrorMessageParameter": {
+      "type": "object",
+      "description": "Name-value pair used to format an error message.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Parameter name."
+        },
+        "value": {
+          "type": "string",
+          "description": "Parameter value."
+        }
+      },
+      "required": [
+        "name",
+        "value"
       ]
     },
     "PlanSource": {

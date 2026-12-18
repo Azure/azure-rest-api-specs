@@ -66,6 +66,11 @@ namespace Microsoft.Migrate {
 
 // C# client naming customizations.
 @@clientName(OperationError, "MigrationError", "csharp");
+@@clientName(
+  OperationErrorMessageParameter,
+  "MigrationErrorMessageArgument",
+  "csharp"
+);
 @@clientName(OperationError.timestamp, "OccurredOn", "csharp");
 @@clientName(WaveDependency.reasons, "Reason", "csharp");
 @@clientName(WaveInventory, "WaveInventoryContent", "csharp");
