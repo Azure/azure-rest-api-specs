@@ -104,14 +104,8 @@ model AioApplicationIntegration {
 union AioApplicationAccessMode {
   string,
 
-  /** No access is granted beyond the application's implicit access. */
-  NotAllowed: "NotAllowed",
-
   /** Access is granted to all resources. */
   All: "All",
-
-  /** Access is granted only to the resources listed in the configuration. */
-  Specific: "Specific",
 }
 
 /** Configurable access to customer-defined MQTT topics. */
@@ -122,31 +116,11 @@ model AioApplicationMqttBrokerAccess {
   accessMode: AioApplicationAccessMode;
 }
 
-/** Configuration that grants no access to additional MQTT topics. */
-@added(Versions.`2026-12-01-preview`)
-model AioApplicationMqttBrokerNotAllowedAccess
-  extends AioApplicationMqttBrokerAccess {
-  /** The level of access granted to customer-defined MQTT topics. */
-  accessMode: "NotAllowed";
-}
-
 /** Configuration that grants access to all MQTT topics. */
 @added(Versions.`2026-12-01-preview`)
 model AioApplicationMqttBrokerAllAccess extends AioApplicationMqttBrokerAccess {
   /** The level of access granted to customer-defined MQTT topics. */
   accessMode: "All";
-}
-
-/** Configuration that grants access to specific MQTT topics. */
-@added(Versions.`2026-12-01-preview`)
-model AioApplicationMqttBrokerSpecificAccess
-  extends AioApplicationMqttBrokerAccess {
-  /** The level of access granted to customer-defined MQTT topics. */
-  accessMode: "Specific";
-
-  /** The MQTT topic filters that the application can access. */
-  @minItems(1)
-  allowedTopics: NonEmptyString[];
 }
 
 /** Configurable access to customer-defined State Store keys. */
@@ -157,31 +131,11 @@ model AioApplicationStateStoreAccess {
   accessMode: AioApplicationAccessMode;
 }
 
-/** Configuration that grants no access to additional State Store keys. */
-@added(Versions.`2026-12-01-preview`)
-model AioApplicationStateStoreNotAllowedAccess
-  extends AioApplicationStateStoreAccess {
-  /** The level of access granted to customer-defined State Store keys. */
-  accessMode: "NotAllowed";
-}
-
 /** Configuration that grants access to all State Store keys. */
 @added(Versions.`2026-12-01-preview`)
 model AioApplicationStateStoreAllAccess extends AioApplicationStateStoreAccess {
   /** The level of access granted to customer-defined State Store keys. */
   accessMode: "All";
-}
-
-/** Configuration that grants access to specific State Store keys. */
-@added(Versions.`2026-12-01-preview`)
-model AioApplicationStateStoreSpecificAccess
-  extends AioApplicationStateStoreAccess {
-  /** The level of access granted to customer-defined State Store keys. */
-  accessMode: "Specific";
-
-  /** The State Store key names or patterns that the application can access. */
-  @minItems(1)
-  allowedKeys: NonEmptyString[];
 }
 
 /** Runtime configuration for the application. */
