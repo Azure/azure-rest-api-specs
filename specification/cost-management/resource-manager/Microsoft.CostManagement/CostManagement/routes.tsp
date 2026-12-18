@@ -1221,6 +1221,7 @@ interface GenerateCostDetailsReport {
   #suppress "@azure-tools/typespec-client-generator-core/mark-as-lro-ineffective" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-client-generator-core/no-get-lro" "Back compat: The published GET operation is marked as long-running with Legacy.markAsLro."
   @Azure.ClientGenerator.Core.Legacy.markAsLro
   getOperationResults(
     ...ApiVersionParameter,

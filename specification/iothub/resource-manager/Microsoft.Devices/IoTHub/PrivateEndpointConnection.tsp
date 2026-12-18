@@ -99,6 +99,7 @@ interface PrivateEndpointConnections {
    * List private endpoint connection properties
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/private-link-resource-schema" "Back compat: Published IoTHub privateEndpointConnections list returns a bare array instead of a value-wrapped envelope."
   @summary("List private endpoint connections")
   @tag("GET")
   list is PrivateEndpointConnectionOps.ListSinglePage<
