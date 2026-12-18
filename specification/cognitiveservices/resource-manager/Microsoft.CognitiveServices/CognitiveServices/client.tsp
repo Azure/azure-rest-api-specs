@@ -387,6 +387,14 @@ op regenerateKeyCustom(
   "CognitiveServicesConnection",
   "csharp"
 );
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Name constraints for provisioning"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Name constraints for provisioning"
+@@clientOption(
+  ConnectionPropertiesV2BasicResource,
+  "resource-name-constraint",
+  #{ pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{2,32}$" },
+  "csharp"
+);
 // Keep public SDK types while credential visibility excludes ordinary reads.
 @@alternateType(AccountWrite, Account);
 @@alternateType(AccountPropertiesRead, AccountProperties);
