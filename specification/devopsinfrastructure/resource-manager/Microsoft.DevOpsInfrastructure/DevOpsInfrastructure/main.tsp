@@ -39,6 +39,11 @@ enum Versions {
   /** 2026-07-03-preview version */
   @armCommonTypesVersion(CommonTypes.Versions.v6)
   v2026_07_03_preview: "2026-07-03-preview",
+
+  /** 2026-11-12-preview version */
+  @Azure.Core.previewVersion
+  @armCommonTypesVersion(CommonTypes.Versions.v6)
+  v2026_11_12_preview: "2026-11-12-preview",
 }
 
 model Pool is TrackedResource<PoolProperties> {
@@ -575,6 +580,14 @@ interface Pools {
     DeleteResourcesDetails,
     ArmDeletedResponse | ErrorResponse
   >;
+
+  @doc("Releases eligible agents from the pool. Pass each agent's `id` from `ResourceDetails_ListByPool`; do not construct resource IDs from agent names. A valid pool resource ID that does not match an agent currently present is ignored. Agents that are leased, pending return, or returned are also ignored. The service marks matching agents for return, then deletes their virtual machines asynchronously. The pool's scaling settings determine whether replacements are created.")
+  @added(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12_preview)
+  purge is ArmResourceActionSync<
+    Pool,
+    PurgeAgentsDetails,
+    ArmNoContentResponse<"Eligible agents have been marked for return.">
+  >;
 }
 
 @parentResource(Pool)
@@ -650,6 +663,18 @@ interface ResourceDetails {
 model DeleteResourcesDetails {
   @doc("List of resource IDs to delete.")
   resourceIds: string[];
+}
+
+@doc("Request body for purging agents from a pool.")
+@added(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12_preview)
+model PurgeAgentsDetails {
+  @doc("Resource IDs of agents to purge. Use each agent's `id` from ResourceDetails_ListByPool; do not build resource IDs from agent names.")
+  @minItems(1)
+  resourceIds: armResourceIdentifier<[
+    {
+      type: "Microsoft.DevOpsInfrastructure/pools/resources";
+    }
+  ]>[];
 }
 
 /** Represents how SKU capacity scales. */
