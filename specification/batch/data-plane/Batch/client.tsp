@@ -401,7 +401,7 @@ interface BatchClient {
 @@clientName(Azure.Batch.BatchTaskExecutionInfo.startTime, "startedAt", "java");
 @@clientName(
   Azure.Batch.BatchTaskStatistics.lastUpdateTime,
-  "lastModifiedAt",
+  "lastUpdatedAt",
   "java"
 );
 @@clientName(Azure.Batch.BatchTaskStatistics.startTime, "startedAt", "java");
