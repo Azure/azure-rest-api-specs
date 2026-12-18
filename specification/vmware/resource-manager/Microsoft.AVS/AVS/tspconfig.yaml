@@ -3,7 +3,7 @@ parameters:
     default: "sdk/avs"
   "service-directory-name":
     default: "vmware"
-emit: ["@azure-tools/typespec-autorest"]
+emit: [ "@azure-tools/typespec-autorest" ]
 linter:
   extends:
     - "@azure-tools/typespec-azure-rulesets/resource-manager"
@@ -17,21 +17,6 @@ options:
     omit-unreachable-types: true
     use-read-only-status-schema: true
 
-  "@azure-typespec/http-client-csharp-mgmt":
-    namespace: "Azure.ResourceManager.Avs"
-    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
-
-  "@azure-tools/typespec-go":
-    service-dir: "sdk/resourcemanager/avs"
-    emitter-output-dir: "{output-dir}/{service-dir}/armavs"
-    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armavs"
-    fix-const-stuttering: true
-    flavor: "azure"
-    generate-samples: true
-    generate-fakes: true
-    head-as-boolean: true
-    inject-spans: true
-
   "@azure-tools/typespec-java":
     emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-avs"
     namespace: "com.azure.resourcemanager.avs"
@@ -39,20 +24,3 @@ options:
     flavor: azure
     use-object-for-unknown: true
     client-side-validations: true
-
-  "@azure-tools/typespec-python":
-    service-dir: "sdk/compute"
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-avs"
-    namespace: "azure.mgmt.avs"
-    flavor: "azure"
-    generate-test: true
-    generate-sample: true
-
-  "@azure-tools/typespec-ts":
-    typespec-title-map:
-      AzureVMwareSolutionAPIClient: AzureVMwareSolutionAPI
-    experimental-extensible-enums: true
-    emitter-output-dir: "{output-dir}/{service-dir}/arm-avs"
-    flavor: "azure"
-    package-details:
-      name: "@azure/arm-avs"

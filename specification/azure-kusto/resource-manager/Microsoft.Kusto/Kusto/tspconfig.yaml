@@ -12,13 +12,6 @@ options:
     emit-lro-options: "all"
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
     examples-dir: "{project-root}/examples"
-  "@azure-tools/typespec-python":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-kusto"
-    service-dir: "sdk/kusto"
-    namespace: "azure.mgmt.kusto"
-    generate-test: true
-    generate-sample: true
-    flavor: "azure"
   "@azure-tools/typespec-java":
     emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-kusto"
     namespace: "com.azure.resourcemanager.kusto"
@@ -27,30 +20,6 @@ options:
     flavor: azure
     use-object-for-unknown: true
     float32-as-double: false
-  "@azure-tools/typespec-ts":
-    emitter-output-dir: "{output-dir}/{service-dir}/arm-kusto"
-    compatibility-lro: true
-    flavor: "azure"
-    experimental-extensible-enums: true
-    package-details:
-      name: "@azure/arm-kusto"
-  "@azure-tools/typespec-go":
-    service-dir: "sdk/resourcemanager/kusto"
-    emitter-output-dir: "{output-dir}/{service-dir}/armkusto"
-    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armkusto"
-    fix-const-stuttering: true
-    flavor: "azure"
-    generate-samples: true
-    generate-fakes: true
-    head-as-boolean: true
-    inject-spans: true
-  "@azure-typespec/http-client-csharp-mgmt":
-    enable-wire-path-attribute: true
-    namespace: "Azure.ResourceManager.Kusto"
-    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
-  "@azure-typespec/http-client-csharp-provisioning":
-    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
-    namespace: "Azure.Provisioning.Kusto"
 linter:
   extends:
     - "@azure-tools/typespec-azure-rulesets/resource-manager"

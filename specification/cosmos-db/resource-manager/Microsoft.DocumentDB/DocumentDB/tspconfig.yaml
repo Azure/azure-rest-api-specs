@@ -14,22 +14,6 @@ options:
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
     emit-lro-options: "all"
     examples-dir: "{project-root}/examples"
-  "@azure-tools/typespec-python":
-    service-dir: "sdk/cosmos"
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-cosmosdb"
-    namespace: "azure.mgmt.cosmosdb"
-    generate-test: true
-    generate-sample: true
-    flavor: azure
-    api-version: "2026-09-01-preview"
-  "@azure-tools/typespec-ts":
-    emitter-output-dir: "{output-dir}/{service-dir}/arm-cosmosdb"
-    compatibility-lro: true
-    package-details:
-      name: "@azure/arm-cosmosdb"
-    flavor: azure
-    experimental-extensible-enums: true
-    api-version: "2026-09-01-preview"
   "@azure-tools/typespec-java":
     service-dir: "sdk/cosmos"
     emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-cosmos"
@@ -44,25 +28,6 @@ options:
     rename-model:
       DatabaseAccountGetPropertiesDatabaseAccountOfferType: DatabaseAccountOfferType
     api-version: "2026-09-01-preview"
-  "@azure-tools/typespec-go":
-    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armcosmos"
-    service-dir: "sdk/resourcemanager/cosmos"
-    emitter-output-dir: "{output-dir}/{service-dir}/armcosmos"
-    generate-fakes: true
-    inject-spans: true
-    single-client: false
-    flavor: azure
-    generate-samples: true
-    head-as-boolean: true
-    api-version: "2026-09-01-preview"
-  "@azure-typespec/http-client-csharp-mgmt":
-    enable-wire-path-attribute: true
-    namespace: "Azure.ResourceManager.CosmosDB"
-    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
-    api-version: "2026-09-01-preview"
-  "@azure-typespec/http-client-csharp-provisioning":
-    namespace: "Azure.Provisioning.CosmosDB"
-    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
 linter:
   extends:
     - "@azure-tools/typespec-azure-rulesets/resource-manager"

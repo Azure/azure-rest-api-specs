@@ -13,19 +13,6 @@ options:
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
     examples-dir: "{project-root}/examples"
     emit-lro-options: "all"
-  "@azure-typespec/http-client-csharp-mgmt":
-    namespace: "Azure.ResourceManager.KeyVault"
-    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
-    enable-wire-path-attribute: true
-  "@azure-typespec/http-client-csharp-provisioning":
-    namespace: "Azure.Provisioning.KeyVault"
-    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
-  "@azure-tools/typespec-python":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-keyvault"
-    namespace: "azure.mgmt.keyvault"
-    generate-test: true
-    generate-sample: true
-    flavor: "azure"
   "@azure-tools/typespec-java":
     emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-keyvault"
     namespace: "com.azure.resourcemanager.keyvault"
@@ -39,28 +26,6 @@ options:
       TrackedResource: Resource
     client-side-validations: true
     generate-tests: false
-  "@azure-tools/typespec-ts":
-    emitter-output-dir: "{output-dir}/{service-dir}/arm-keyvault"
-    flavor: azure
-    compatibility-lro: true
-    experimental-extensible-enums: true
-    package-details:
-      name: "@azure/arm-keyvault"
-  "@azure-tools/typespec-go":
-    service-dir: "sdk/resourcemanager/keyvault"
-    emitter-output-dir: "{output-dir}/{service-dir}/armkeyvault"
-    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armkeyvault"
-    fix-const-stuttering: true
-    flavor: "azure"
-    generate-samples: true
-    generate-fakes: true
-    head-as-boolean: true
-    inject-spans: true
-  "@azure-tools/typespec-rust":
-    crate-name: "azure_resourcemanager_keyvault"
-    crate-version: "0.0.1"
-    emitter-output-dir: "{output-dir}/{service-dir}/{crate-name}"
-    generate-fakes: true
 linter:
   extends:
     - "@azure-tools/typespec-azure-rulesets/resource-manager"

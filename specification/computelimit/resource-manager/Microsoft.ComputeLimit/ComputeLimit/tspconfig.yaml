@@ -15,33 +15,6 @@ options:
     emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-computelimit"
     package-dir: "azure-resourcemanager-computelimit"
     namespace: "com.azure.resourcemanager.computelimit"
-  "@azure-tools/typespec-ts":
-    flavor: azure
-    experimental-extensible-enums: true
-    emitter-output-dir: "{output-dir}/{service-dir}/arm-computelimit"
-    package-dir: "arm-computelimit"
-    package-details:
-      name: "@azure/arm-computelimit"
-  "@azure-tools/typespec-go":
-    service-dir: "sdk/resourcemanager/computelimit"
-    emitter-output-dir: "{output-dir}/{service-dir}/armcomputelimit"
-    package-dir: "armcomputelimit"
-    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/{package-dir}"
-    generate-samples: true
-    generate-fakes: true
-    head-as-boolean: true
-    inject-spans: true
-  "@azure-tools/typespec-python":
-    flavor: azure
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-computelimit"
-    package-dir: "azure-mgmt-computelimit"
-    namespace: "azure.mgmt.computelimit"
-    generate-sample: true
-    generate-test: true
-  "@azure-typespec/http-client-csharp-mgmt":
-    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
-    package-name: "Azure.ResourceManager.ComputeLimit"
-    namespace: "{package-name}"
 linter:
   extends:
     - "@azure-tools/typespec-azure-rulesets/resource-manager"
