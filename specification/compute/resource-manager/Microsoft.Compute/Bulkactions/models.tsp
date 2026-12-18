@@ -261,6 +261,7 @@ model PriorityProfile {
   @doc("The action applied to a Spot virtual machine when Azure evicts it.")
   evictionPolicy?: EvictionPolicy;
 
+  @removed(Microsoft.Compute.Versions.`2026-10-06-preview`)
   @doc("The strategy used to select a virtual machine size.")
   allocationStrategy?: AllocationStrategy;
 }
@@ -415,6 +416,11 @@ model ExecutionParameters {
   @added(Microsoft.Compute.Versions.`2026-08-06-preview`)
   @doc("Capacity recommendation parameters for the request. When provided on an executeStart request, the service computes placement recommendations only if the VM fails to start due to an allocation failure; the recommendations for the desired sizes and locations are then surfaced in the operation's capacityRecommendation response.")
   capacityRecommendationParameters?: CapacityRecommendationParameters;
+
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Free-form JSON object to allow loosely-typed create configuration passthrough"
+  @added(Microsoft.Compute.Versions.`2026-10-06-preview`)
+  @doc("Additional configuration for Create.")
+  additionalCreateParameters?: Record<unknown>;
 }
 
 @added(Microsoft.Compute.Versions.`2026-08-06-preview`)
@@ -748,13 +754,19 @@ model ExecuteDeallocateRequest {
 
   @doc("The target virtual machines.")
   @madeOptional(Microsoft.Compute.Versions.`2026-07-06-preview`)
-  resources?: Resources;
+  @removed(Microsoft.Compute.Versions.`2026-10-16`)
+  @renamedFrom(Microsoft.Compute.Versions.`2026-10-16`, "resources")
+  resourcesLegacy?: Resources;
+
+  @doc("The target virtual machines.")
+  @added(Microsoft.Compute.Versions.`2026-10-16`)
+  resources: Resources;
 
   @added(Microsoft.Compute.Versions.`2026-07-06-preview`)
+  @removed(Microsoft.Compute.Versions.`2026-10-16`)
   @doc("The resources for the request with resource context information. Cannot be provided together with `resources` - exactly one must be specified.")
   resourcesWithContext?: ResourcesWithContext;
 }
-
 @doc("The virtual machines and execution settings for a bulk hibernate action.")
 model ExecuteHibernateRequest {
   @doc("The execution settings for the bulk action.")
@@ -762,9 +774,16 @@ model ExecuteHibernateRequest {
 
   @doc("The target virtual machines.")
   @madeOptional(Microsoft.Compute.Versions.`2026-07-06-preview`)
-  resources?: Resources;
+  @removed(Microsoft.Compute.Versions.`2026-10-16`)
+  @renamedFrom(Microsoft.Compute.Versions.`2026-10-16`, "resources")
+  resourcesLegacy?: Resources;
+
+  @doc("The target virtual machines.")
+  @added(Microsoft.Compute.Versions.`2026-10-16`)
+  resources: Resources;
 
   @added(Microsoft.Compute.Versions.`2026-07-06-preview`)
+  @removed(Microsoft.Compute.Versions.`2026-10-16`)
   @doc("The resources for the request with resource context information. Cannot be provided together with `resources` - exactly one must be specified.")
   resourcesWithContext?: ResourcesWithContext;
 }
@@ -776,9 +795,16 @@ model ExecuteStartRequest {
 
   @doc("The target virtual machines.")
   @madeOptional(Microsoft.Compute.Versions.`2026-07-06-preview`)
-  resources?: Resources;
+  @removed(Microsoft.Compute.Versions.`2026-10-16`)
+  @renamedFrom(Microsoft.Compute.Versions.`2026-10-16`, "resources")
+  resourcesLegacy?: Resources;
+
+  @doc("The target virtual machines.")
+  @added(Microsoft.Compute.Versions.`2026-10-16`)
+  resources: Resources;
 
   @added(Microsoft.Compute.Versions.`2026-07-06-preview`)
+  @removed(Microsoft.Compute.Versions.`2026-10-16`)
   @doc("The resources for the request with resource context information. Cannot be provided together with `resources` - exactly one must be specified.")
   resourcesWithContext?: ResourcesWithContext;
 }
@@ -831,9 +857,16 @@ model ExecuteReimageRequest {
 
   @doc("The target virtual machines.")
   @madeOptional(Microsoft.Compute.Versions.`2026-07-06-preview`)
-  resources?: Resources;
+  @removed(Microsoft.Compute.Versions.`2026-10-16`)
+  @renamedFrom(Microsoft.Compute.Versions.`2026-10-16`, "resources")
+  resourcesLegacy?: Resources;
+
+  @doc("The target virtual machines.")
+  @added(Microsoft.Compute.Versions.`2026-10-16`)
+  resources: Resources;
 
   @added(Microsoft.Compute.Versions.`2026-07-06-preview`)
+  @removed(Microsoft.Compute.Versions.`2026-10-16`)
   @doc("The resources for the request with resource context information. Cannot be provided together with `resources` - exactly one must be specified.")
   resourcesWithContext?: ResourcesWithContext;
 
@@ -899,9 +932,16 @@ model ExecuteDeleteRequest {
 
   @doc("The target virtual machines.")
   @madeOptional(Microsoft.Compute.Versions.`2026-07-06-preview`)
-  resources?: Resources;
+  @removed(Microsoft.Compute.Versions.`2026-10-16`)
+  @renamedFrom(Microsoft.Compute.Versions.`2026-10-16`, "resources")
+  resourcesLegacy?: Resources;
+
+  @doc("The target virtual machines.")
+  @added(Microsoft.Compute.Versions.`2026-10-16`)
+  resources: Resources;
 
   @added(Microsoft.Compute.Versions.`2026-07-06-preview`)
+  @removed(Microsoft.Compute.Versions.`2026-10-16`)
   @doc("The resources for the request with resource context information. Cannot be provided together with `resources` - exactly one must be specified.")
   resourcesWithContext?: ResourcesWithContext;
 
@@ -923,6 +963,7 @@ model GetOperationStatusResponse {
   results: Array<ResourceOperation>;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @added(Microsoft.Compute.Versions.`2026-08-06-preview`)
 @doc("The paged response for virtual machine operation statuses in a BulkCreateCustom operation.")
 model BulkCreateCustomOperationStatusListResult {

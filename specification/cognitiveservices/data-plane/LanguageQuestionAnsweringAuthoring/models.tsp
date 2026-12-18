@@ -242,6 +242,7 @@ union AssestKind {
   /**
    * Synonyms.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   synonyms: "synonyms",
 }
 
@@ -298,6 +299,7 @@ union sourceContentStructureKind {
   /**
    * Unstructured.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   unstructured: "unstructured",
 }
 
@@ -707,6 +709,7 @@ model QnaRecord {
    * Source from which QnA was indexed e.g.
    * https://docs.microsoft.com/en-us/azure/cognitive-services/QnAMaker/FAQs .
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @maxLength(300)
   source?: string;
 

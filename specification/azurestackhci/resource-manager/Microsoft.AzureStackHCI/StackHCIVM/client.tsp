@@ -161,7 +161,7 @@ using Microsoft.AzureStackHCI;
 @@clientName(AttestHWPlatformEnum.SEVSNP, "Sevsnp", "csharp");
 @@clientName(AttestSecureBootPropertyEnum, "AttestSecureBootStatus", "csharp");
 @@clientName(DiskFileFormat, "HciVmDiskFileFormat", "csharp");
-@@clientName(CreationData, "HciVmCreationContent", "csharp");
+@@clientName(CreationData, "HciVmDiskCreationSource", "csharp");
 @@clientName(ExtendedLocation, "HciVmExtendedLocation", "csharp");
 @@clientName(ExtendedLocationTypes, "HciVmExtendedLocationType", "csharp");
 @@clientName(GalleryImageIdentifier, "HciVmGalleryImageIdentifier", "csharp");
@@ -186,6 +186,11 @@ using Microsoft.AzureStackHCI;
   "csharp"
 );
 @@clientName(HardwareProfileUpdate.memoryMB, "MemoryInMB", "csharp");
+@@clientName(
+  HardwareProfileUpdate.dynamicMemoryConfig,
+  "DynamicMemoryConfiguration",
+  "csharp"
+);
 @@clientName(HttpProxyConfiguration, "HciVmHttpProxyConfiguration", "csharp");
 @@clientName(HyperVGeneration, "HciVmHyperVGeneration", "csharp");
 @@clientName(InstanceViewStatus, "HciVmInstanceViewStatus", "csharp");
@@ -326,6 +331,11 @@ using Microsoft.AzureStackHCI;
   "csharp"
 );
 @@clientName(
+  VirtualMachineInstancePropertiesHardwareProfile.dynamicMemoryConfig,
+  "DynamicMemoryConfiguration",
+  "csharp"
+);
+@@clientName(
   VirtualMachineInstancePropertiesHardwareProfileDynamicMemoryConfig,
   "HciVmInstanceHardwareProfileDynamicMemoryConfiguration",
   "csharp"
@@ -338,6 +348,11 @@ using Microsoft.AzureStackHCI;
 @@clientName(
   VirtualMachineInstancePropertiesHardwareProfileDynamicMemoryConfig.minimumMemoryMB,
   "MinimumMemoryInMB",
+  "csharp"
+);
+@@clientName(
+  VirtualMachineInstancePropertiesHardwareProfileDynamicMemoryConfig.enabled,
+  "IsEnabled",
   "csharp"
 );
 @@clientName(
@@ -607,7 +622,7 @@ using Microsoft.AzureStackHCI;
   "HciVmInboundNatRuleProperties",
   "csharp"
 );
-@@clientName(InboundNATRuleProtocol, "HciVmInboundNatRuleProtocol", "csharp");
+@@clientName(InboundNATRuleProtocol, "HciVmInboundRuleProtocol", "csharp");
 @@clientName(InboundNATRuleProtocol.TCP, "Tcp", "csharp");
 @@clientName(InboundNATRuleProtocol.UDP, "Udp", "csharp");
 @@clientName(
@@ -749,6 +764,34 @@ using Microsoft.AzureStackHCI;
   "HciVmGalleryImageDownloadStatus",
   "csharp"
 );
+@@clientName(DiskCreateOption, "HciVmDiskCreateOption", "csharp");
+@@clientName(Snapshot, "HciVmSnapshot", "csharp");
+@@clientName(SnapshotProperties, "HciVmSnapshotProperties", "csharp");
+@@clientName(SnapshotProperties.timeCreated, "CreatedOn", "csharp");
+@@clientName(SnapshotProperties.diskSizeBytes, "DiskSizeInBytes", "csharp");
+@@clientName(SnapshotStatus, "HciVmSnapshotStatus", "csharp");
+@@clientName(
+  SnapshotStatusProvisioningStatus,
+  "HciVmSnapshotProvisioningStatus",
+  "csharp"
+);
+@@clientName(InboundRule, "HciVmInboundRule", "csharp");
+@@clientName(InboundRuleProperties, "HciVmInboundRuleProperties", "csharp");
+@@clientName(InboundRuleStatus, "HciVmInboundRuleStatus", "csharp");
+@@clientName(
+  InboundRuleStatusProvisioningStatus,
+  "HciVmInboundRuleProvisioningStatus",
+  "csharp"
+);
+@@clientName(OperationStepResult, "HciVmInstanceOperationStepResult", "csharp");
+@@clientName(PowerOffVirtualMachineOptions, "HciVmPowerOffContent", "csharp");
+@@clientName(
+  PowerOffVirtualMachineOptions.skipShutdown,
+  "ShouldSkipShutdown",
+  "csharp"
+);
 
 // Java
 @@clientName(Update, "HciUpdate", "java");
+
+@@clientName(NatGateways, "NATGateways", "go");

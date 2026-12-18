@@ -103,6 +103,7 @@ enum EncryptionAlgorithmTypeCustom {
   None: "None",
 
   /** AES256 */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AES256: "AES256",
 }
 
@@ -224,3 +225,43 @@ enum ListBlobsShowOnlyGo {
   "PathClientDeleteResponseInternal",
   "go"
 );
+
+// C++ customizations
+@@access(Service.listFileSystems, Access.internal, "cpp");
+@@access(FileSystem.create, Access.internal, "cpp");
+@@access(FileSystem.setProperties, Access.internal, "cpp");
+@@access(FileSystem.getProperties, Access.internal, "cpp");
+@@access(FileSystem.delete, Access.internal, "cpp");
+@@access(FileSystem.listBlobHierarchySegment, Access.internal, "cpp");
+@@access(Path.update, Access.internal, "cpp");
+@@access(Path.lease, Access.internal, "cpp");
+@@access(Path.read, Access.internal, "cpp");
+@@access(Path.setExpiry, Access.internal, "cpp");
+
+@@alternateType(ContentMD5ResponseHeader.contentMD5, string, "cpp");
+@@alternateType(ContentMD5ResponseHeaderBytes.contentMD5, string, "cpp");
+@@alternateType(ContentCrc64ResponseHeader.contentCrc64, string, "cpp");
+@@alternateType(EtagResponseHeader.eTag, Azure.Core.eTag | null, "cpp");
+@@alternateType(
+  LastModifiedResponseHeader.lastModified,
+  utcDateTime | null,
+  "cpp"
+);
+@@alternateType(
+  CreationTimeResponseHeader.creationTime,
+  utcDateTime | null,
+  "cpp"
+);
+@@alternateType(ExpiryTimeResponseHeader.expiresOn, utcDateTime | null, "cpp");
+
+/** A path returned to the C++ protocol client. */
+@clientName("PathItem", "cpp")
+model PathItemCpp {
+  ...OmitProperties<PathItem, "eTag">;
+
+  /** The entity tag, when returned by the service. */
+  @encodedName("application/json", "etag")
+  eTag?: Azure.Core.eTag;
+}
+
+@@alternateType(PathItem, PathItemCpp, "cpp");

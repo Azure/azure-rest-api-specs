@@ -1,8 +1,13 @@
 import { simpleGit } from "simple-git";
-import { getChangedFiles, resourceManager, swagger } from "../../../shared/src/changed-files.ts";
-import { CoreLogger } from "../core-logger.ts";
-import type { Core } from "../github.ts";
-import { LabelAction } from "../label.ts";
+import {
+  clientCustomization,
+  getChangedFiles,
+  resourceManager,
+  swagger,
+} from "../../../shared/src/changed-files.ts";
+import { CoreLogger } from "@azure-tools/github-core/core-logger";
+import type { Core } from "@azure-tools/github-core/github";
+import { LabelAction } from "@azure-tools/github-core/label";
 import { ArmLeaseValidationLabel } from "./arm-lease-validation-labels.ts";
 import { checkLease } from "./detect-arm-leases.ts";
 import { detectNewResourceTypes } from "./detect-new-resource-types.ts";
@@ -140,7 +145,10 @@ export default async function armModelingReview({
   core.info("Detecting New Resource Providers");
 
   const changedFiles = await getChangedFiles(options);
-  const rmFiles = changedFiles.filter(resourceManager);
+  // SDK client customizations cannot introduce resource providers or types.
+  const rmFiles = changedFiles.filter(
+    (file) => resourceManager(file) && !clientCustomization(file),
+  );
 
   const changedResourceProviders = extractResourceProviders(rmFiles);
 

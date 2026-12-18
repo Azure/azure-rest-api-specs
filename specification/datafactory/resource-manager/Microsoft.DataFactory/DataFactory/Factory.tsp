@@ -68,6 +68,7 @@ interface Factories {
   /**
    * Gets a factory.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("factories")
   get is ArmResourceRead<
     Factory,
@@ -86,7 +87,9 @@ interface Factories {
   /**
    * Creates or updates a factory.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing createOrUpdate retains its request-body shape; preserve wire compatibility."
   @tag("factories")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Factory,
@@ -105,6 +108,7 @@ interface Factories {
   /**
    * Updates a factory.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("factories")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
@@ -116,12 +120,14 @@ interface Factories {
   /**
    * Deletes a factory.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("factories")
   delete is ArmResourceDeleteSync<Factory, Error = CloudError>;
 
   /**
    * Lists factories.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("factories")
   listByResourceGroup is ArmResourceListByParent<
     Factory,
@@ -132,6 +138,7 @@ interface Factories {
   /**
    * Lists factories under the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("factories")
   list is ArmListBySubscription<
     Factory,
@@ -142,6 +149,7 @@ interface Factories {
   /**
    * Get GitHub Access Token.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("factories")
   getGitHubAccessToken is ArmResourceActionSync<
     Factory,
@@ -153,6 +161,7 @@ interface Factories {
   /**
    * Get Data Plane access.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("factories")
   getDataPlaneAccess is ArmResourceActionSync<
     Factory,
@@ -164,6 +173,7 @@ interface Factories {
   /**
    * Get exposure control feature for specific factory.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("exposureControl")
   @action("getFeatureValue")
   getFeatureValueByFactory is ArmResourceActionSync<
@@ -176,6 +186,7 @@ interface Factories {
   /**
    * Get list of exposure control features for specific factory.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("exposureControl")
   @action("queryFeaturesValue")
   queryFeatureValuesByFactory is ArmResourceActionSync<
@@ -188,6 +199,7 @@ interface Factories {
   /**
    * Query pipeline runs in the factory based on input filter conditions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("pipelineruns")
   @action("queryPipelineRuns")
   queryByFactory is ArmResourceActionSync<
@@ -200,6 +212,7 @@ interface Factories {
   /**
    * Get a pipeline run by its run ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("pipelineruns")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelineruns/{runId}")
@@ -220,6 +233,7 @@ interface Factories {
   /**
    * Cancel a pipeline run by its run ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("pipelineruns")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelineruns/{runId}/cancel")
   cancel is PipelineRunsOps.ActionSync<
@@ -236,6 +250,7 @@ interface Factories {
       /**
        * If true, cancel all the Child pipelines that are triggered by the current pipeline.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing cancel POST contract uses isRecursive in the query; preserve wire compatibility."
       @query("isRecursive")
       isRecursive?: boolean;
     },
@@ -245,6 +260,7 @@ interface Factories {
   /**
    * Query activity runs based on input filter conditions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("activityruns")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelineruns/{runId}/queryActivityruns")
   queryByPipelineRun is PipelineRunsOps.ActionSync<
@@ -264,6 +280,7 @@ interface Factories {
   /**
    * Query triggers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("triggers")
   @action("querytriggers")
   triggersQueryByFactory is ArmResourceActionSync<
@@ -276,6 +293,7 @@ interface Factories {
   /**
    * Query trigger runs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("triggerruns")
   @action("queryTriggerRuns")
   triggerRunsQueryByFactory is ArmResourceActionSync<
@@ -288,6 +306,7 @@ interface Factories {
   /**
    * Creates a data flow debug session.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("dataFlowDebugSession")
   @action("createDataFlowDebugSession")
   create is ArmResourceActionAsync<
@@ -300,6 +319,7 @@ interface Factories {
   /**
    * Query all active data flow debug sessions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("dataFlowDebugSession")
   @list
   @action("queryDataFlowDebugSessions")
@@ -313,6 +333,8 @@ interface Factories {
   /**
    * Add a data flow into debug session.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing addDataFlow retains its request-body shape; preserve wire compatibility."
   @tag("dataFlowDebugSession")
   @action("addDataFlowToDebugSession")
   addDataFlow is ArmResourceActionSync<
@@ -325,6 +347,8 @@ interface Factories {
   /**
    * Deletes a data flow debug session.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published DataFlowDebugSession_Delete POST response is HTTP 200 without a body."
   @tag("dataFlowDebugSession")
   @action("deleteDataFlowDebugSession")
   dataFlowDebugSessionDelete is ArmResourceActionSync<
@@ -337,6 +361,7 @@ interface Factories {
   /**
    * Execute a data flow debug command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("dataFlowDebugSession")
   @action("executeDataFlowDebugCommand")
   executeCommand is ArmResourceActionAsync<
@@ -349,6 +374,8 @@ interface Factories {
   /**
    * Gets the private link resources
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("privateLinkResources_Get")
   @tag("privateLinkResources")

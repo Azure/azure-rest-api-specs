@@ -13,6 +13,15 @@ using Versioning;
 
 namespace Microsoft.Batch;
 
+/** Response ETag header. */
+model EtagResponseHeaders {
+  /**
+   * The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between requests. In particular, you can pass the ETag to one of the If-Match or If-None-Match headers.
+   */
+  @header("ETag")
+  etag?: string;
+}
+
 /**
  * The container technology to be used.
  */
@@ -264,6 +273,7 @@ enum AuthenticationMode {
   /**
    * The authentication mode using task authentication tokens.
    */
+  @removed(Versions.v2026_10_01)
   TaskAuthenticationToken,
 }
 
@@ -650,6 +660,28 @@ enum ComputeNodeDeallocationOption {
 }
 
 /**
+ * Determines what to do with a node and its running task(s) after it has been selected for deallocation. This is the set of values that can be requested; `RetainedData` is no longer accepted as of the 2026-10-01 API version.
+ */
+#suppress "@azure-tools/typespec-azure-core/no-enum" "Retain the closed enum to preserve the generated SDK contract; an open union changes modelAsString and SDK types."
+@added(Versions.v2026_10_01)
+enum RequestedComputeNodeDeallocationOption {
+  /**
+   * Terminate running task processes and requeue the tasks. The tasks will run again when a node is available. Remove nodes as soon as tasks have been terminated.
+   */
+  Requeue,
+
+  /**
+   * Terminate running tasks. The tasks will be completed with failureInfo indicating that they were terminated, and will not run again. Remove nodes as soon as tasks have been terminated.
+   */
+  Terminate,
+
+  /**
+   * Allow currently running tasks to complete. Schedule no new tasks while waiting. Remove nodes when all tasks have completed.
+   */
+  TaskCompletion,
+}
+
+/**
  * This imposes restrictions on which nodes can be assigned to the pool. Enabling this value can reduce the chance of the requested number of nodes to be allocated in the pool. If not specified, this value defaults to 'Disabled'.
  */
 #suppress "@azure-tools/typespec-azure-core/no-enum" "legacy design"
@@ -1027,6 +1059,7 @@ model AutoStorageBaseProperties {
   /**
    * The resource ID of the storage account to be used for auto-storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   storageAccountId: Azure.Core.armResourceIdentifier<[
     {
       type: "Microsoft.Storage/storageAccounts";
@@ -1036,6 +1069,7 @@ model AutoStorageBaseProperties {
   /**
    * The authentication mode which the Batch service will use to manage the auto-storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   authenticationMode?: AutoStorageAuthenticationMode = AutoStorageAuthenticationMode.StorageKeys;
 
   /**
@@ -1096,6 +1130,7 @@ model EndpointAccessProfile {
   /**
    * Default action for endpoint access. It is only applicable when publicNetworkAccess is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The default action when there is no IPRule matched.")
   defaultAction: EndpointAccessDefaultAction;
 
@@ -1301,6 +1336,17 @@ model BatchAccountProperties {
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "Legacy casing"
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "legacy design, needed for compatibility"
+  @removed(Versions.v2026_10_01)
+  @renamedFrom(Versions.v2026_10_01, "dedicatedCoreQuotaPerVMFamily")
+  @visibility(Lifecycle.Read)
+  dedicatedCoreQuotaPerVMFamilyLegacy?: VirtualMachineFamilyCoreQuota[] | null;
+
+  /**
+   * A list of the dedicated core quota per Virtual Machine family for the Batch account. For accounts with PoolAllocationMode set to UserSubscription, quota is managed on the subscription so this value is not returned.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Legacy casing"
+  #suppress "@azure-tools/typespec-azure-core/no-nullable" "legacy design, needed for compatibility"
+  @added(Versions.v2026_10_01)
   @visibility(Lifecycle.Read)
   dedicatedCoreQuotaPerVMFamily?: VirtualMachineFamilyCoreQuota[] | null;
 
@@ -1385,6 +1431,7 @@ model PrivateLinkServiceConnectionState {
   /**
    * The status of the Batch private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The status of the Batch private endpoint connection")
   status: PrivateLinkServiceConnectionStatus;
 
@@ -1539,23 +1586,27 @@ model BatchAccountUpdateProperties {
   /**
    * The properties related to the auto-storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   autoStorage?: AutoStorageBaseProperties;
 
   /**
    * Configures how customer data is encrypted inside the Batch account. By default, accounts are encrypted using a Microsoft managed key. For additional control, a customer-managed key can be used instead.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The encryption configuration for the Batch account.")
   encryption?: EncryptionProperties;
 
   /**
    * List of allowed authentication modes for the Batch account that can be used to authenticate with the data plane. This does not affect authentication with the control plane.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "legacy design, needed for compatibility"
   allowedAuthenticationModes?: AuthenticationMode[] | null;
 
   /**
    * The network access type for operating on the resources in the Batch account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The network access type for accessing Azure Batch account.")
   publicNetworkAccess?: PublicNetworkAccessType = PublicNetworkAccessType.Enabled;
 
@@ -1630,12 +1681,31 @@ model ApplicationPackageProperties {
    * The URL for the application package in Azure Storage.
    */
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
+  @removed(Versions.v2026_10_01)
+  @renamedFrom(Versions.v2026_10_01, "storageUrl")
+  @visibility(Lifecycle.Read)
+  storageUrlLegacy?: string;
+
+  /**
+   * The URL for the application package in Azure Storage. This property is only returned for the PUT application package (create or update) operation. For the GET application package and POST activate application package operations, this property is not populated.
+   */
+  #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
+  @added(Versions.v2026_10_01)
   @visibility(Lifecycle.Read)
   storageUrl?: string;
 
   /**
    * The UTC time at which the Azure Storage URL will expire.
    */
+  @removed(Versions.v2026_10_01)
+  @renamedFrom(Versions.v2026_10_01, "storageUrlExpiry")
+  @visibility(Lifecycle.Read)
+  storageUrlExpiryLegacy?: utcDateTime;
+
+  /**
+   * The UTC time at which the Azure Storage URL will expire. This property is only returned for the PUT application package (create or update) operation. For the GET application package and POST activate application package operations, this property is not populated.
+   */
+  @added(Versions.v2026_10_01)
   @visibility(Lifecycle.Read)
   storageUrlExpiry?: utcDateTime;
 
@@ -1680,6 +1750,7 @@ model ListApplicationPackagesResult is Azure.Core.Page<ApplicationPackage>;
 /**
  * Quotas associated with a Batch region for a particular subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model BatchLocationQuota {
   /**
    * The number of Batch accounts that may be created under the subscription in the specified region.
@@ -1981,6 +2052,7 @@ model CertificateCreateOrUpdateProperties extends CertificateBaseProperties {
   /**
    * The maximum size is 10KB.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @visibility(Lifecycle.Read, Lifecycle.Update)
   @summary("The base64-encoded contents of the certificate.")
   data: string;
@@ -1988,6 +2060,7 @@ model CertificateCreateOrUpdateProperties extends CertificateBaseProperties {
   /**
    * This must not be specified if the certificate format is Cer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The password to access the certificate's private key.")
   @secret
   password?: string;
@@ -2104,6 +2177,12 @@ model PoolProperties {
    */
   @summary("The size of virtual machines in the pool. All VMs in a pool are the same size.")
   vmSize?: string;
+
+  /**
+   * Specifies the profile of VM sizes and the allocation strategy used to allocate compute nodes for an Instance Mix pool. When specified, vmSize must be "Mix". This property can only be changed while the pool has no compute nodes.
+   */
+  @added(Versions.v2026_10_01)
+  vmSkuProfile?: VirtualMachineSkuProfile;
 
   /**
    * Deployment configuration properties.
@@ -2270,12 +2349,14 @@ model VirtualMachineConfiguration {
   /**
    * A reference to an Azure Virtual Machines Marketplace image or the Azure Image resource of a custom Virtual Machine. To get the list of all imageReferences verified by Azure Batch, see the 'List supported node agent SKUs' operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("A reference to the Azure Virtual Machines Marketplace Image or the custom Virtual Machine Image to use.")
   imageReference: ImageReference;
 
   /**
    * The Batch node agent is a program that runs on each node in the pool, and provides the command-and-control interface between the node and the Batch service. There are different implementations of the node agent, known as SKUs, for different operating systems. You must specify a node agent SKU which matches the selected image reference. To get the list of supported node agent SKUs along with their list of verified image references, see the 'List supported node agent SKUs' operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The SKU of the Batch node agent to be provisioned on compute nodes in the pool.")
   nodeAgentSkuId: string;
 
@@ -2344,6 +2425,281 @@ model VirtualMachineConfiguration {
    */
   @summary("Specifies the service artifact reference id used to set same image version for all virtual machines in the scale set when using 'latest' image version.")
   serviceArtifactReference?: ServiceArtifactReference;
+
+  /**
+   * Specifies the hardware settings for the compute nodes.
+   */
+  @added(Versions.v2026_10_01)
+  hardwareProfile?: HardwareProfile;
+
+  /**
+   * The availability zone placement policy for compute nodes in the pool. Set zonePlacementPolicy to Auto to delegate availability zone selection and balancing to the virtual machine scale set.
+   * On pool creation, if placement is omitted, Batch uses nodePlacementConfiguration when it is specified; otherwise, the pool uses Regional placement, which provides no availability zone distribution guarantee. This property cannot be combined with nodePlacementConfiguration.
+   * On PATCH, omitting placement preserves the existing placement policy, including when virtualMachineConfiguration is supplied.
+   * On PUT, the supplied virtual machine configuration replaces the existing policies; omitting placement clears the placement policy.
+   */
+  @added(Versions.v2026_10_01)
+  @summary("The availability zone placement policy for compute nodes in the pool.")
+  placement?: Placement;
+
+  /**
+   * The resiliency policy for compute nodes in the pool. This property requires placement.zonePlacementPolicy to be Auto.
+   * On PATCH, omitting resiliencyPolicy preserves the existing resiliency policy independently of whether placement is supplied.
+   * On PUT, the supplied virtual machine configuration replaces the existing policies; omitting resiliencyPolicy clears the resiliency policy.
+   */
+  @added(Versions.v2026_10_01)
+  @summary("The resiliency policy for compute nodes in the pool.")
+  resiliencyPolicy?: ResiliencyPolicy;
+}
+
+/**
+ * The placement policy for compute nodes in a pool.
+ */
+@added(Versions.v2026_10_01)
+model Placement {
+  /**
+   * Auto delegates zone selection and balancing to the virtual machine scale set.
+   */
+  zonePlacementPolicy: ZonePlacementPolicyType;
+}
+
+/**
+ * The resiliency policy for compute nodes in a pool.
+ */
+@added(Versions.v2026_10_01)
+model ResiliencyPolicy {
+  /**
+   * The policy that controls allocation across availability zones.
+   */
+  zoneAllocationPolicy: ZoneAllocationPolicy;
+}
+
+/**
+ * The policy that controls allocation across availability zones.
+ */
+@added(Versions.v2026_10_01)
+model ZoneAllocationPolicy {
+  /**
+   * The maximum number of availability zones that may be used. The value cannot exceed the number of zones supported by the region.
+   */
+  @minValue(1)
+  maxZoneCount?: int32;
+
+  /**
+   * The policy that limits the percentage of pool instances that may be allocated in a single availability zone.
+   */
+  maxInstancePercentPerZonePolicy?: MaxInstancePercentPerZonePolicy;
+}
+
+/**
+ * The policy that limits the percentage of pool instances that may be allocated in a single availability zone.
+ */
+@added(Versions.v2026_10_01)
+model MaxInstancePercentPerZonePolicy {
+  /**
+   * Whether the maximum instance percentage policy is enabled.
+   */
+  enabled?: boolean;
+
+  /**
+   * The maximum percentage of pool instances that may be allocated in a single availability zone.
+   */
+  @minValue(1)
+  @maxValue(100)
+  value: int32;
+}
+
+/**
+ * The zone placement policy for compute nodes in a pool.
+ */
+@added(Versions.v2026_10_01)
+union ZonePlacementPolicyType {
+  string,
+
+  /**
+   * The Virtual Machine Scale Set automatically selects availability zones and balances instances across them.
+   */
+  Auto: "Auto",
+}
+
+/** Properties supplied when updating a pool. */
+model PoolPatch {
+  ...OmitProperties<Pool, "name" | "type" | "properties">;
+
+  /** The pool properties to update. */
+  @typeChangedFrom(Versions.v2026_10_01, PoolProperties)
+  properties?: PoolPatchProperties;
+}
+
+/** Pool settings with partial updates for the new zone policies. */
+@added(Versions.v2026_10_01)
+model PoolPatchProperties {
+  ...OmitProperties<
+    PoolProperties,
+    | "deploymentConfiguration"
+    | "certificates"
+    | "applicationLicenses"
+    | "targetNodeCommunicationMode"
+    | "currentNodeCommunicationMode"
+    | "resourceTags"
+    | "taskSlotsPerNode"
+  >;
+
+  /** Deployment configuration properties. */
+  @summary("This property describes the virtual machines that the pool nodes will be deployed on.")
+  deploymentConfiguration?: DeploymentConfigurationPatch;
+
+  /**
+   * When omitted, the existing value is preserved. The maximum value is the smaller of 4 times the number of cores of the vmSize of the pool or 256.
+   */
+  @summary("The number of task slots that can be used to run concurrent tasks on a single compute node in the pool.")
+  taskSlotsPerNode?: int32;
+}
+
+/** Deployment settings with partial updates for the new zone policies. */
+@added(Versions.v2026_10_01)
+model DeploymentConfigurationPatch {
+  ...OmitProperties<DeploymentConfiguration, "virtualMachineConfiguration">;
+
+  /** The configuration for compute nodes in a pool based on the Azure Virtual Machines infrastructure. */
+  @summary("The virtual machine configuration for the pool.")
+  virtualMachineConfiguration?: VirtualMachineConfigurationPatch;
+}
+
+/** Virtual machine settings retaining legacy requirements when updating zone policies. */
+@added(Versions.v2026_10_01)
+model VirtualMachineConfigurationPatch {
+  ...OmitProperties<
+    VirtualMachineConfiguration,
+    "placement" | "resiliencyPolicy"
+  >;
+
+  /** The availability zone placement policy to update. Omitted fields retain their existing values. */
+  placement?: PlacementPatch;
+
+  /** The resiliency policy to update. Omitted fields retain their existing values. */
+  resiliencyPolicy?: ResiliencyPolicyPatch;
+}
+
+/** Availability zone placement fields to update, leaving omitted fields unchanged. */
+@added(Versions.v2026_10_01)
+@withOptionalProperties
+model PlacementPatch is Placement;
+
+/** Resiliency policy fields to update, leaving omitted fields unchanged. */
+@added(Versions.v2026_10_01)
+model ResiliencyPolicyPatch {
+  ...OmitProperties<ResiliencyPolicy, "zoneAllocationPolicy">;
+
+  /** The zone allocation policy fields to update. */
+  zoneAllocationPolicy?: ZoneAllocationPolicyPatch;
+}
+
+/** Zone allocation policy fields to update, leaving omitted fields unchanged. */
+@added(Versions.v2026_10_01)
+model ZoneAllocationPolicyPatch {
+  ...OmitProperties<ZoneAllocationPolicy, "maxInstancePercentPerZonePolicy">;
+
+  /** The per-zone instance percentage policy fields to update. */
+  maxInstancePercentPerZonePolicy?: MaxInstancePercentPerZonePolicyPatch;
+}
+
+/** Per-zone instance percentage fields to update, leaving omitted fields unchanged. */
+@added(Versions.v2026_10_01)
+@withOptionalProperties
+model MaxInstancePercentPerZonePolicyPatch is MaxInstancePercentPerZonePolicy;
+
+@@typeChangedFrom(
+  Pools.update::parameters.properties,
+  Versions.v2026_10_01,
+  Pool
+);
+
+/**
+ * Specifies the set of VM sizes and the allocation strategy used to allocate compute nodes for an Instance Mix pool.
+ */
+@added(Versions.v2026_10_01)
+model VirtualMachineSkuProfile {
+  /**
+   * The list of VM sizes (up to 5) that may be allocated for the Pool. VM sizes may span the supported A, B, D, E, and F VM families, but must have the same vCPU count and CPU architecture and compatible VM capabilities. This must be specified when the vmSkuProfile is provided during Pool creation.
+   */
+  @minItems(1)
+  @maxItems(5)
+  @identifiers(#["name"])
+  vmSizes?: VirtualMachineSkuProfileVmSize[];
+
+  /**
+   * The allocation strategy used to select VM sizes from vmSizes. Defaults to LowestPrice when not specified.
+   */
+  allocationStrategy?: VirtualMachineSkuAllocationStrategy;
+}
+
+/**
+ * Specifies a single VM size that may be allocated for an Instance Mix pool.
+ */
+@added(Versions.v2026_10_01)
+model VirtualMachineSkuProfileVmSize {
+  /**
+   * The name of the VM size (for example, "Standard_D8s_v5").
+   */
+  name: string;
+
+  /**
+   * The 0-based rank (a.k.a. priority) associated with this VM size. Lower values indicate higher priority. Rank is required only when the allocation strategy is 'Prioritized' and must be omitted otherwise.
+   */
+  rank?: int32;
+}
+
+/**
+ * Specifies the allocation strategy that the Fungible Compute Platform uses to select VM sizes from the vmSkuProfile when allocating nodes for an Instance Mix pool.
+ */
+@added(Versions.v2026_10_01)
+union VirtualMachineSkuAllocationStrategy {
+  string,
+
+  /**
+   * Select the cheapest available SKU in the region. This is the default strategy.
+   */
+  LowestPrice: "LowestPrice",
+
+  /**
+   * Select the SKU with the most regional physical capacity.
+   */
+  CapacityOptimized: "CapacityOptimized",
+
+  /**
+   * Follow the customer-defined ranking via the 0-based rank, falling back to the next rank when a preferred SKU is unavailable.
+   */
+  Prioritized: "Prioritized",
+}
+
+/**
+ * Specifies the hardware settings for the compute nodes.
+ */
+@added(Versions.v2026_10_01)
+model HardwareProfile {
+  /**
+   * Specifies the properties for customizing the size of the virtual machine.
+   */
+  vmSizeProperties?: VmSizeProperties;
+}
+
+/**
+ * Specifies the properties for customizing the size of the virtual machine.
+ */
+@added(Versions.v2026_10_01)
+model VmSizeProperties {
+  /**
+   * Specifies the number of vCPUs available for the VM. When this property is not specified in the request body the default behavior is to set it to the value of vCPUs available for that VM size.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "vCPUsAvailable matches the Azure Compute VM size property naming."
+  vCPUsAvailable?: int32;
+
+  /**
+   * Specifies the vCPU to physical core ratio. When this property is not specified in the request body the default behavior is set to the value of vCPUsPerCore for the VM Size. **Setting this property to 1 also means that hyper-threading is disabled.**
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "vCPUsPerCore matches the Azure Compute VM size property naming."
+  vCPUsPerCore?: int32;
 }
 
 /**
@@ -2461,6 +2817,7 @@ model ContainerConfiguration {
   /**
    * The container technology to be used.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The container technology to be used.")
   type: ContainerType;
 
@@ -2713,6 +3070,7 @@ model DiskEncryptionSetParameters {
   /**
    * The ARM resource id of the disk encryption set. The resource should be in the same subscription as the Batch account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The resource id of the disk encryption set.")
   id: Azure.Core.armResourceIdentifier;
 }
@@ -2823,6 +3181,7 @@ model ServiceArtifactReference {
   /**
    * The service artifact reference id in the form of /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/galleries/{galleryName}/serviceArtifacts/{serviceArtifactName}/vmArtifactsProfiles/{vmArtifactsProfilesName}
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The service artifact reference id of ServiceArtifactReference")
   id: string;
 }
@@ -2853,6 +3212,7 @@ model FixedScaleSettings {
   /**
    * The default value is 15 minutes. Timeout values use ISO 8601 format. For example, use PT10M for 10 minutes. The minimum value is 5 minutes. If you specify a value less than 5 minutes, the Batch service rejects the request with an error; if you are calling the REST API directly, the HTTP status code is 400 (Bad Request).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The timeout for allocation of compute nodes to the pool.")
   resizeTimeout?: duration = duration.fromISO("PT15M");
 
@@ -2873,7 +3233,8 @@ model FixedScaleSettings {
    */
   @summary("Determines what to do with a node and its running task(s) after it has been selected for deallocation.")
   @visibility(Lifecycle.Create, Lifecycle.Update)
-  nodeDeallocationOption?: ComputeNodeDeallocationOption;
+  @typeChangedFrom(Versions.v2026_10_01, ComputeNodeDeallocationOption)
+  nodeDeallocationOption?: RequestedComputeNodeDeallocationOption;
 }
 
 /**
@@ -2885,6 +3246,7 @@ model AutoScaleSettings {
    * A formula for the desired number of compute nodes in the pool.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Legacy design that typespec didn't have a direct translation for"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("A formula for the desired number of compute nodes in the pool.")
   @OpenAPI.externalDocs(
     "https://learn.microsoft.com/azure/batch/batch-automatic-scaling",
@@ -2964,6 +3326,7 @@ model NetworkConfiguration {
   /**
    * The scope of dynamic vnet assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The scope of dynamic vnet assignment.")
   dynamicVnetAssignmentScope?: DynamicVNetAssignmentScope = DynamicVNetAssignmentScope.none;
 
@@ -3000,6 +3363,7 @@ model PoolEndpointConfiguration {
   /**
    * The maximum number of inbound NAT pools per Batch pool is 5. If the maximum number of inbound NAT pools is exceeded the request fails with HTTP status code 400. This cannot be specified if the IPAddressProvisioningType is NoPublicIPAddresses.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("A list of inbound NAT pools that can be used to address specific ports on an individual compute node externally.")
   @identifiers(#["name"])
   inboundNatPools: InboundNatPool[];
@@ -3145,6 +3509,7 @@ model TaskSchedulingPolicy {
   /**
    * How tasks should be distributed across compute nodes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("How tasks should be distributed across compute nodes.")
   nodeFillType: ComputeNodeFillType = ComputeNodeFillType.Spread;
 }
@@ -3257,6 +3622,7 @@ model StartTask {
    */
   @summary("A list of files that the Batch service will download to the compute node before running the command line.")
   @identifiers(#["httpUrl"])
+  @typeChangedFrom(Versions.v2026_10_01, Historical.ResourceFile[])
   resourceFiles?: ResourceFile[];
 
   /**
@@ -3275,6 +3641,7 @@ model StartTask {
   /**
    * The Batch service retries a task if its exit code is nonzero. Note that this value specifically controls the number of retries. The Batch service will try the task once, and may then retry up to this limit. For example, if the maximum retry count is 3, Batch tries the task up to 4 times (one initial try and 3 retries). If the maximum retry count is 0, the Batch service does not retry the task. If the maximum retry count is -1, the Batch service retries the task without limit. Default is 0
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The maximum number of times the task may be retried.")
   maxTaskRetryCount?: int32 = 0;
 
@@ -3303,14 +3670,14 @@ model ResourceFile {
   autoStorageContainerName?: string;
 
   /**
-   * The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. This URL must be readable and listable from compute nodes. There are three ways to get such a URL for a container in Azure storage: include a Shared Access Signature (SAS) granting read and list permissions on the container, use a managed identity with read and list permissions, or set the ACL for the container to allow public access.
+   * The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. This URL must be readable and listable from compute nodes. Do not embed credentials in the URL. For Azure Blob Storage, use a managed identity with read and list permissions on the container and specify it using identityReference.
    */
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   @summary("The URL of the blob container within Azure Blob Storage.")
   storageContainerUrl?: string;
 
   /**
-   * The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. If the URL points to Azure Blob Storage, it must be readable from compute nodes. There are three ways to get such a URL for a blob in Azure storage: include a Shared Access Signature (SAS) granting read permissions on the blob, use a managed identity with read permission, or set the ACL for the blob or its container to allow public access.
+   * The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. If the URL points to Azure Blob Storage, it must be readable from compute nodes. Do not embed credentials in the URL. For Azure Blob Storage, use a managed identity with read permission on the blob and specify it using identityReference.
    */
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   @summary("The URL of the file to download.")
@@ -3339,6 +3706,19 @@ model ResourceFile {
    */
   @summary("The reference to the user assigned identity to use to access Azure Blob Storage specified by storageContainerUrl or httpUrl")
   identityReference?: ComputeNodeIdentityReference;
+}
+
+namespace Historical {
+  model ResourceFile is Microsoft.Batch.ResourceFile;
+
+  @@doc(
+    ResourceFile.storageContainerUrl,
+    "The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. This URL must be readable and listable from compute nodes. There are three ways to get such a URL for a container in Azure storage: include a Shared Access Signature (SAS) granting read and list permissions on the container, use a managed identity with read and list permissions, or set the ACL for the container to allow public access."
+  );
+  @@doc(
+    ResourceFile.httpUrl,
+    "The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them must be specified. If the URL points to Azure Blob Storage, it must be readable from compute nodes. There are three ways to get such a URL for a blob in Azure storage: include a Shared Access Signature (SAS) granting read permissions on the blob, use a managed identity with read permission, or set the ACL for the blob or its container to allow public access."
+  );
 }
 
 /**
@@ -3409,6 +3789,7 @@ model TaskContainerSettings {
   /**
    * This is the full image reference, as would be specified to "docker pull". If no tag is provided as part of the image name, the tag ":latest" is used as a default.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The image to use to create the container in which the task will run.")
   imageName: string;
 
@@ -3752,6 +4133,7 @@ model UpgradePolicy {
   /**
    * Specifies the mode of an upgrade to virtual machines in the scale set.<br /><br /> Possible values are:<br /><br /> **Manual** - You  control the application of updates to virtual machines in the scale set. You do this by using the manualUpgrade action.<br /><br /> **Automatic** - All virtual machines in the scale set are automatically updated at the same time.<br /><br /> **Rolling** - Scale set performs updates in batches with an optional pause time in between.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("Specifies the mode of an upgrade to virtual machines in the scale set.<br /><br /> Possible values are:<br /><br /> **Manual** - You  control the application of updates to virtual machines in the scale set. You do this by using the manualUpgrade action.<br /><br /> **Automatic** - All virtual machines in the scale set are automatically updated at the same time.<br /><br /> **Rolling** - Scale set performs updates in batches with an optional pause time in between.")
   mode: UpgradeMode;
 
@@ -3803,6 +4185,14 @@ model RollingUpgradePolicy {
   /**
    * Allow VMSS to ignore AZ boundaries when constructing upgrade batches. Take into consideration the Update Domain and maxBatchInstancePercent to determine the batch size. If this field is not set, Azure Azure Batch will not set its default value. The value of enableCrossZoneUpgrade on the created VirtualMachineScaleSet will be decided by the default configurations on VirtualMachineScaleSet. This field is able to be set to true or false only when using NodePlacementConfiguration as Zonal.
    */
+  @removed(Versions.v2026_10_01)
+  @renamedFrom(Versions.v2026_10_01, "enableCrossZoneUpgrade")
+  enableCrossZoneUpgradeLegacy?: boolean;
+
+  /**
+   * Allow VMSS to ignore AZ boundaries when constructing upgrade batches. Take into consideration the Update Domain and maxBatchInstancePercent to determine the batch size. If this field is not set, Azure Azure Batch will not set its default value. The value of enableCrossZoneUpgrade on the created VirtualMachineScaleSet will be decided by the default configurations on VirtualMachineScaleSet. This field can be set to true or false only when nodePlacementConfiguration.policy is Zonal or placement.zonePlacementPolicy is Auto.
+   */
+  @added(Versions.v2026_10_01)
   enableCrossZoneUpgrade?: boolean;
 
   /**

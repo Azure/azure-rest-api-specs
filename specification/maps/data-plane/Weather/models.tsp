@@ -39,10 +39,12 @@ union WeatherDataUnit {
  * imagery, see [Weather services in Azure
  * Maps](/azure/azure-maps/weather-services-concepts#weather-icons).
  */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
 union IconCode {
   integer,
 
   /** Sunny */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Sunny: 1,
 
   /** Mostly Sunny */
@@ -61,15 +63,18 @@ union IconCode {
   MostlyCloudy: 6,
 
   /** Cloudy */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Cloudy: 7,
 
   /** Dreary (Overcast) */
   Dreary: 8,
 
   /** Fog */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Fog: 11,
 
   /** Showers */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Showers: 12,
 
   /** Mostly Cloudy with Showers */
@@ -79,6 +84,7 @@ union IconCode {
   PartlySunnyWithShowers: 14,
 
   /** Thunderstorms */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Thunderstorms: 15,
 
   /** Mostly Cloudy with Thunderstorms */
@@ -88,9 +94,11 @@ union IconCode {
   PartlySunnyWithThunderstorms: 17,
 
   /** Rain */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Rain: 18,
 
   /** Flurries */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Flurries: 19,
 
   /** Mostly Cloudy with Flurries */
@@ -100,15 +108,18 @@ union IconCode {
   PartlySunnyWithFlurries: 21,
 
   /** Snow */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Snow: 22,
 
   /** Mostly Cloudy with Snow */
   MostlyCloudyWithSnow: 23,
 
   /** Ice */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Ice: 24,
 
   /** Sleet */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Sleet: 25,
 
   /** Freezing Rain */
@@ -118,21 +129,27 @@ union IconCode {
   RainAndSnow: 29,
 
   /** Hot */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Hot: 30,
 
   /** Cold */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Cold: 31,
 
   /** Windy */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Windy: 32,
 
   /** Clear */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Clear: 33,
 
   /** Mostly Clear */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Mostly Clear`: 34,
 
   /** Partly Cloudy */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Partly Cloudy`: 35,
 
   /** Intermittent Clouds */
@@ -151,6 +168,7 @@ union IconCode {
   MostlyCloudyWithShowersNight: 40,
 
   /** Partly Cloudy with Thunderstorms */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `Partly Cloudy with Thunderstorms`: 41,
 
   /** Mostly Cloudy with Thunderstorms */
@@ -169,127 +187,152 @@ union IconCode {
  * translation. For more information, see [Weather services in
  * Azure Maps](/azure/azure-maps/weather-services-concepts#unit-types).
  */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
 union UnitType {
   integer,
 
   /**
    * feet
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Feet: 0,
 
   /**
    * inches
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Inches: 1,
 
   /**
    * miles
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Miles: 2,
 
   /**
    * millimeter
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Millimeter: 3,
 
   /**
    * centimeter
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Centimeter: 4,
 
   /**
    * meter
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Meter: 5,
 
   /**
    * kilometer
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Kilometer: 6,
 
   /**
    * kilometersPerHour
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   KilometersPerHour: 7,
 
   /**
    * knots
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Knots: 8,
 
   /**
    * milesPerHour
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MilesPerHour: 9,
 
   /**
    * metersPerSecond
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MetersPerSecond: 10,
 
   /**
    * hectoPascals
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HectoPascals: 11,
 
   /**
    * inchesOfMercury
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InchesOfMercury: 12,
 
   /**
    * kiloPascals
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   KiloPascals: 13,
 
   /**
    * millibars
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Millibars: 14,
 
   /**
    * millimetersOfMercury
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MillimetersOfMercury: 15,
 
   /**
    * poundsPerSquareInch
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PoundsPerSquareInch: 16,
 
   /**
    * Celsius
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Celsius: 17,
 
   /**
    * Fahrenheit
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Fahrenheit: 18,
 
   /**
    * kelvin
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Kelvin: 19,
 
   /**
    * percent
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Percent: 20,
 
   /**
    * float
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Float: 21,
 
   /**
    * integer
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Integer: 22,
 
   /**
    * MicrogramsPerCubicMeterOfAir
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MicrogramsPerCubicMeterOfAir: 31,
 }
 
@@ -301,15 +344,19 @@ union PrecipitationType {
   string,
 
   /** Ice */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Ice: "Ice",
 
   /** Mix */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Mix: "Mix",
 
   /** Rain */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Rain: "Rain",
 
   /** Snow */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Snow: "Snow",
 }
 
@@ -321,6 +368,7 @@ union PrecipitationType {
  * - 2: Evening (7pm - 1am)
  * - 3: Overnight (1am - 7am)
  */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
 union DayQuarter {
   integer,
 
@@ -347,6 +395,7 @@ union DayQuarter {
  * - **3**: Take action
  * - **4**: Life-threatening, emergency
  */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
 union HazardIndex {
   integer,
 
@@ -363,6 +412,7 @@ union HazardIndex {
   TakeAction: 3,
 
   /** Emergency */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Emergency: 4,
 }
 
@@ -578,6 +628,7 @@ union PollutantType {
  * Defines the duration for the air quality forecast, with options ranging from
  * 1 to 7 days. The default duration is 1 day.
  */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
 union DailyDuration {
   integer,
 
@@ -604,6 +655,7 @@ union DailyDuration {
 }
 
 /** Duration in hours for which the forecast is requested. */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
 union HourlyDuration {
   integer,
 

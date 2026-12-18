@@ -5,6 +5,65 @@ using Azure.ClientGenerator.Core;
 using Azure.Core;
 using Microsoft.DataProtection;
 
+// Go
+@@clientName(DppCrossTenantVaultMappings, "DPPCrossTenantVaultMappings", "go");
+@@clientName(
+  DppCrossTenantVaultMappingStatus,
+  "DPPCrossTenantVaultMappingStatus",
+  "go"
+);
+@@clientName(
+  BackupInstancesFromDppCrossTenantVault,
+  "BackupInstancesFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  BackupInstanceFromDppCrossTenantVault,
+  "BackupInstanceFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  RestoresFromDppCrossTenantVault,
+  "RestoresFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  ValidateRestoreFromDppCrossTenantVault,
+  "ValidateRestoreFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  RestorableTimeRangesFromDppCrossTenantVault,
+  "RestorableTimeRangesFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  RecoveryPointsFromDppCrossTenantVault,
+  "RecoveryPointsFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  RecoveryPointFromDppCrossTenantVault,
+  "RecoveryPointFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  BackupJobsFromDppCrossTenantVault,
+  "BackupJobsFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(JobFromDppCrossTenantVault, "JobFromDPPCrossTenantVault", "go");
+@@clientName(
+  BackupInstanceOperationStatusFromDppCrossTenantVault,
+  "BackupInstanceOperationStatusFromDPPCrossTenantVault",
+  "go"
+);
+@@clientName(
+  BackupInstanceOperationResultFromDppCrossTenantVault,
+  "BackupInstanceOperationResultFromDPPCrossTenantVault",
+  "go"
+);
+
 // Fix property name changes (ID -> Id)
 @@clientName(DatasourceSet.resourceID, "resourceId", "java");
 @@clientName(Datasource.resourceID, "resourceId", "java");
@@ -102,6 +161,8 @@ using Microsoft.DataProtection;
 @@scope(BackupVaultResources.operationStatusBackupVaultContextGet, "!csharp");
 @@scope(OperationStatusOperationGroup.get, "!csharp");
 @@scope(OperationResultOperationGroup.get, "!csharp");
+@@scope(BackupInstanceOperationResultFromDppCrossTenantVault.get, "!csharp");
+@@scope(BackupInstanceOperationStatusFromDppCrossTenantVault.get, "!csharp");
 
 @@clientName(
   AbsoluteDeleteOption,
@@ -669,6 +730,18 @@ using Microsoft.DataProtection;
 );
 @@clientName(SecretStoreResource, "SecretStoreResourceInfo", "csharp");
 @@alternateType(SecretStoreResource.uri, url, "csharp");
+// Cross-tenant read-projection variants (parity with the shared models above).
+@@clientName(
+  CrossTenantSecretStoreResource,
+  "CrossTenantSecretStore",
+  "csharp"
+);
+@@alternateType(CrossTenantSecretStoreResource.uri, url, "csharp");
+@@clientName(
+  CrossTenantBackupInstance.datasourceAuthCredentials,
+  "DataSourceAuthCredentials",
+  "csharp"
+);
 @@clientName(SecureScoreLevel, "BackupVaultSecureScoreLevel", "csharp");
 @@clientName(SecuritySettings, "BackupVaultSecuritySettings", "csharp");
 @@clientName(SoftDeleteSettings, "BackupVaultSoftDeleteSettings", "csharp");
@@ -824,7 +897,7 @@ using Microsoft.DataProtection;
   "csharp"
 );
 @@clientName(
-  BackupInstanceResources.resumeProtection::parameters.body,
+  BackupInstanceResources.resumeProtectionPreview::parameters.body,
   "content",
   "csharp"
 );
@@ -1017,3 +1090,137 @@ model BackupFindRestorableTimeRangesResponse
 @@usage(JobExtendedInfo, Usage.input, "csharp");
 @@usage(JobSubTask, Usage.input, "csharp");
 @@usage(RestoreJobRecoveryPointDetails, Usage.input, "csharp");
+
+// CSharp SDK: cross-tenant restore response models — satisfy csharp-model-suffix (Response -> Result)
+@@clientName(
+  CrossTenantVaultMappingStatusResponse,
+  "CrossTenantVaultMappingStatusResult",
+  "csharp"
+);
+@@clientName(
+  CrossTenantOperationResultAcceptedResponse,
+  "CrossTenantOperationResultAcceptedResult",
+  "csharp"
+);
+
+// CSharp SDK: cross-tenant restore request models — satisfy csharp-model-suffix (Request -> Content)
+@@clientName(
+  CrossTenantVaultMappingRemoveRequest,
+  "CrossTenantVaultMappingRemoveContent",
+  "csharp"
+);
+
+// Preserve the GA resource names when their models are reused on cross-tenant routes.
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# resources that share response models with cross-tenant proxies while preserving GA names."
+@@clientOption(
+  AzureBackupJobResources.get,
+  "resource-name",
+  "DataProtectionBackupJob",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# resources that share response models with cross-tenant proxies while preserving GA names."
+@@clientOption(
+  AzureBackupRecoveryPointResources.get,
+  "resource-name",
+  "DataProtectionBackupRecoveryPoint",
+  "csharp"
+);
+
+// Give safe-flattening a descriptive C# wrapper name; the wire envelope is unchanged.
+@@clientName(
+  CrossTenantVaultMappingRemoveRequest.properties,
+  "ResourceGuardOperations",
+  "csharp"
+);
+@@alternateType(
+  CrossTenantVaultMappingProperties.sourceTenantId,
+  uuid,
+  "csharp"
+);
+
+@@clientName(
+  DppCrossTenantVaultMappingStatus.check,
+  "CheckCrossTenantVaultMappingStatus",
+  "csharp"
+);
+@@clientName(
+  RestorableTimeRangesFromDppCrossTenantVault.find,
+  "FindRestorableTimeRanges",
+  "csharp"
+);
+@@clientName(
+  RestoresFromDppCrossTenantVault.trigger,
+  "TriggerRestore",
+  "csharp"
+);
+@@clientName(
+  ValidateRestoreFromDppCrossTenantVault.trigger,
+  "ValidateRestore",
+  "csharp"
+);
+
+// Name each proxy route independently of its shared source-vault response model.
+@@clientName(
+  CrossTenantBackupInstanceResource,
+  "CrossTenantBackupInstanceData",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# proxy resources that share source-vault response models."
+@@clientOption(
+  BackupInstanceFromDppCrossTenantVault.get,
+  "resource-name",
+  "CrossTenantBackupInstance",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# proxy resources that share source-vault response models."
+@@clientOption(
+  JobFromDppCrossTenantVault.get,
+  "resource-name",
+  "CrossTenantBackupJob",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Temporarily disambiguate C# proxy resources that share source-vault response models."
+@@clientOption(
+  RecoveryPointFromDppCrossTenantVault.get,
+  "resource-name",
+  "CrossTenantBackupRecoveryPoint",
+  "csharp"
+);
+
+// Replace TypeSpec-authoring notes with customer-facing SDK documentation for cross-tenant read models.
+@@clientDoc(
+  CrossTenantSecretStoreResource,
+  "Secret store resource details for a cross-tenant backup instance.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  CrossTenantAuthCredentials,
+  "Base class for authentication credentials associated with a cross-tenant backup instance.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  CrossTenantSecretStoreBasedAuthCredentials,
+  "Secret store based authentication credentials for a cross-tenant backup instance.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  CrossTenantSecretStoreBasedAuthCredentials.secretStoreResource,
+  "Secret store resource details.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  CrossTenantBackupInstance,
+  "Properties of a backup instance accessed through a cross-tenant vault mapping.",
+  DocumentationMode.replace,
+  "csharp"
+);
+@@clientDoc(
+  CrossTenantBackupInstanceResource,
+  "Backup instance resource accessed through a cross-tenant vault mapping.",
+  DocumentationMode.replace,
+  "csharp"
+);

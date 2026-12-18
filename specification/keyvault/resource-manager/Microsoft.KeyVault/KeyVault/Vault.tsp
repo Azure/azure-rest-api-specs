@@ -32,7 +32,12 @@ model Vault is Azure.ResourceManager.ProxyResource<VaultProperties, false> {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   tags?: Record<string>;
+
+  ...ManagedServiceIdentityProperty;
 }
+
+@@Versioning.added(Vault.identity, Versions.v2026_10_01_preview);
+
 alias VaultsParentParameter = {
   ...ApiVersionParameter;
   ...SubscriptionIdParameter;
@@ -69,11 +74,14 @@ interface Vaults {
   /**
    * Gets the specified Azure key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Vault, Error = CloudError>;
 
   /**
    * Create or update a key vault in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     Vault,
     Request = VaultCreateOrUpdateParameters,
@@ -90,6 +98,7 @@ interface Vaults {
   /**
    * Update a key vault in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     Vault,
@@ -101,11 +110,13 @@ interface Vaults {
   /**
    * Deletes the specified Azure key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<Vault, Error = CloudError>;
 
   /**
    * The List operation gets information about the vaults associated with the subscription and within the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     Vault,
     Parameters = {
@@ -121,6 +132,7 @@ interface Vaults {
   /**
    * The List operation gets information about the vaults associated with the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ArmListBySubscription<
     Vault,
     Parameters = {
@@ -136,6 +148,8 @@ interface Vaults {
   /**
    * Update access policies in a key vault in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.KeyVault/vaults/{vaultName}/accessPolicies/{operationKind}")
   updateAccessPolicy is VaultsOps.ActionSync<
@@ -150,6 +164,8 @@ interface Vaults {
   /**
    * Gets the private link resources supported for the key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @action("privateLinkResources")
   listByVault is ArmResourceActionSync<

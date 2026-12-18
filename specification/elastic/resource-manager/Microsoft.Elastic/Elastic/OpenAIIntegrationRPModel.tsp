@@ -26,36 +26,13 @@ model OpenAIIntegrationRPModel
   >;
 }
 
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-interface OpenAiCreateOrUpdateResourceOps
-  extends Azure.ResourceManager.Legacy.LegacyOperations<
-      {
-        ...ApiVersionParameter,
-        ...SubscriptionIdParameter,
-        ...ResourceGroupParameter,
-        ...Azure.ResourceManager.Legacy.Provider,
-      },
-      {
-        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-        @path
-        @segment("monitors")
-        @pattern("^.*$")
-        monitorName: string,
-
-        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-        @path
-        @segment("openAIIntegrations")
-        @pattern("^[a-z][a-z0-9]*$")
-        integrationName: string,
-      },
-      ErrorType = ResourceProviderDefaultErrorResponse
-    > {}
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface OpenAIIntegrationRPModels {
   /**
    * Get detailed information about OpenAI integration rules for a given Elastic monitor resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   get is ArmResourceRead<
     OpenAIIntegrationRPModel,
     Error = ResourceProviderDefaultErrorResponse
@@ -64,17 +41,20 @@ interface OpenAIIntegrationRPModels {
   /**
    * Create or update an OpenAI integration rule for a given Elastic monitor resource, enabling advanced AI-driven observability and monitoring.
    */
-  createOrUpdate is OpenAiCreateOrUpdateResourceOps.CreateOrUpdateAsync<
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
+  createOrUpdate is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     OpenAIIntegrationRPModel,
     Response =
       | ArmResourceUpdatedResponse<OpenAIIntegrationRPModel>
       | ArmResourceCreatedResponse<OpenAIIntegrationRPModel, LroHeaders = {}>,
+    Error = ResourceProviderDefaultErrorResponse,
     OptionalRequestBody = true
   >;
 
   /**
    * Delete an OpenAI integration rule for a given Elastic monitor resource, removing AI-driven observability and monitoring capabilities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   delete is ArmResourceDeleteSync<
     OpenAIIntegrationRPModel,
     Error = ResourceProviderDefaultErrorResponse
@@ -83,6 +63,7 @@ interface OpenAIIntegrationRPModels {
   /**
    * List all OpenAI integration rules for a given Elastic monitor resource, helping you manage AI-driven observability and monitoring.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   list is ArmResourceListByParent<
     OpenAIIntegrationRPModel,
     Response = ArmResponse<OpenAIIntegrationRPModelListResponse>,
@@ -92,6 +73,7 @@ interface OpenAIIntegrationRPModels {
   /**
    * Get the status of OpenAI integration for a given Elastic monitor resource, ensuring optimal observability and performance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   getStatus is ArmResourceActionSync<
     OpenAIIntegrationRPModel,
     void,

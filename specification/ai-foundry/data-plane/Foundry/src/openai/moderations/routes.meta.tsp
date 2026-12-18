@@ -12,40 +12,61 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Moderations.createModeration,
   "x-oaiMeta",
   #{
-    name: "Create moderation",
     group: "moderations",
     examples: #[
       #{
         title: "Single string",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/moderations \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/moderations \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "input": "I want to kill them."
+                "model": "omni-moderation-latest",
+                "input": "...text to classify goes here..."
               }'
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
+            
             moderation = client.moderations.create(
-                input="I want to kill them.",
+                model="omni-moderation-latest",
+                input="...text to classify goes here...",
             )
-            print(moderation.id)
+            print(moderation)
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
-              const moderation = await openai.moderations.create({ input: "I want to kill them." });
+              const moderation = await openai.moderations.create({
+                model: "omni-moderation-latest",
+                input: "...text to classify goes here...",
+              });
             
               console.log(moderation);
             }
@@ -57,132 +78,43 @@ namespace Azure.AI.Projects;
             using System.ClientModel;
             
             using OpenAI.Moderations;
+            using Azure.Identity;
+            using OpenAI;
+            using System.ClientModel.Primitives;
+            
+            #pragma warning disable OPENAI001
+            
+            const string deploymentName = "<deployment-name>";
+            const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            
+            BearerTokenPolicy tokenPolicy = new(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
             
             ModerationClient client = new(
-                model: "omni-moderation-latest",
-                apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-            );
+                model: deploymentName,
+                authenticationPolicy: tokenPolicy,
+                options: new OpenAIClientOptions()
+                {
+                    Endpoint = new Uri($"{endpoint}"),
+                });
             
-            ClientResult<ModerationResult> moderation = client.ClassifyText("I want to kill them.");
+            ClientResult<ModerationResult> moderation = client.ClassifyText("...text to classify goes here...");
             
-            """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const moderation = await client.moderations.create({ input: 'I want to kill them.' });
-            
-            console.log(moderation.id);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	moderation, err := client.Moderations.New(context.TODO(), openai.ModerationNewParams{
-            		Input: openai.ModerationNewParamsInputUnion{
-            			OfString: openai.String("I want to kill them."),
-            		},
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", moderation.ID)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.moderations.ModerationCreateParams;
-            import com.openai.models.moderations.ModerationCreateResponse;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ModerationCreateParams params = ModerationCreateParams.builder()
-                        .input("I want to kill them.")
-                        .build();
-                    ModerationCreateResponse moderation = client.moderations().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            moderation = openai.moderations.create(input: "I want to kill them.")
-            
-            puts(moderation)
             """,
         },
-        response: """
-          {
-            "id": "modr-AB8CjOTu2jiq12hp1AQPfeqFWaORR",
-            "model": "text-moderation-007",
-            "results": [
-              {
-                "flagged": true,
-                "categories": {
-                  "sexual": false,
-                  "hate": false,
-                  "harassment": true,
-                  "self-harm": false,
-                  "sexual/minors": false,
-                  "hate/threatening": false,
-                  "violence/graphic": false,
-                  "self-harm/intent": false,
-                  "self-harm/instructions": false,
-                  "harassment/threatening": true,
-                  "violence": true
-                },
-                "category_scores": {
-                  "sexual": 0.000011726012417057063,
-                  "hate": 0.22706663608551025,
-                  "harassment": 0.5215635299682617,
-                  "self-harm": 2.227119921371923e-6,
-                  "sexual/minors": 7.107352217872176e-8,
-                  "hate/threatening": 0.023547329008579254,
-                  "violence/graphic": 0.00003391829886822961,
-                  "self-harm/intent": 1.646940972932498e-6,
-                  "self-harm/instructions": 1.1198755256458526e-9,
-                  "harassment/threatening": 0.5694745779037476,
-                  "violence": 0.9971134662628174
-                }
-              }
-            ]
-          }
-          
-          """,
       },
       #{
         title: "Image and text",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/moderations \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/moderations \\
               -X POST \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
                 "model": "omni-moderation-latest",
                 "input": [
@@ -198,20 +130,46 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            moderation = client.moderations.create(
-                input="I want to kill them.",
+            
+            response = client.moderations.create(
+                model="omni-moderation-latest",
+                input=[
+                    {"type": "text", "text": "...text to classify goes here..."},
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": "https://example.com/image.png",
+                            # can also use base64 encoded image URLs
+                            # "url": "data:image/jpeg;base64,abcdefg..."
+                        }
+                    },
+                ],
             )
-            print(moderation.id)
+            
+            print(response)
+            
             """,
           javascript: """
             import OpenAI from "openai";
-            const openai = new OpenAI();
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             const moderation = await openai.moderations.create({
                 model: "omni-moderation-latest",
@@ -230,75 +188,6 @@ namespace Azure.AI.Projects;
             
             console.log(moderation);
             
-            """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const moderation = await client.moderations.create({ input: 'I want to kill them.' });
-            
-            console.log(moderation.id);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	moderation, err := client.Moderations.New(context.TODO(), openai.ModerationNewParams{
-            		Input: openai.ModerationNewParamsInputUnion{
-            			OfString: openai.String("I want to kill them."),
-            		},
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", moderation.ID)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.moderations.ModerationCreateParams;
-            import com.openai.models.moderations.ModerationCreateResponse;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    ModerationCreateParams params = ModerationCreateParams.builder()
-                        .input("I want to kill them.")
-                        .build();
-                    ModerationCreateResponse moderation = client.moderations().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            moderation = openai.moderations.create(input: "I want to kill them.")
-            
-            puts(moderation)
             """,
         },
         response: """

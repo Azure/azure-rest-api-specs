@@ -19,6 +19,7 @@ namespace Microsoft.Compute;
  * Contains metadata of the SkuMixPlacement scoring resource
  */
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 @singleton("recommendations")
 @parentResource(SubscriptionLocationResource)
 model SkuMixPlacementBase
@@ -32,6 +33,7 @@ model SkuMixPlacementBase
 }
 
 @added(Versions.v2026_05_05_preview)
+@removed(Versions.v2026_12_05)
 @armResourceOperations
 interface SkuMixPlacementScores {
   /**

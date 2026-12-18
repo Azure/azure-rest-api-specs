@@ -82,6 +82,7 @@ interface VirtualMachineScaleSets {
   /**
    * Display information about a virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   get is ComputeResourceRead<
     VirtualMachineScaleSet,
@@ -89,6 +90,7 @@ interface VirtualMachineScaleSets {
       /**
        * The expand expression to apply on the operation. 'UserData' retrieves the UserData property of the VM scale set that was provided by the user during the VM scale set Create/Update operation
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VirtualMachineScaleSets.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: ExpandTypesForGetVMScaleSets;
     }
@@ -97,6 +99,7 @@ interface VirtualMachineScaleSets {
   /**
    * Create or update a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
     VirtualMachineScaleSet,
@@ -120,6 +123,7 @@ interface VirtualMachineScaleSets {
   /**
    * Update a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
@@ -146,6 +150,7 @@ interface VirtualMachineScaleSets {
   /**
    * Deletes a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
@@ -156,6 +161,7 @@ interface VirtualMachineScaleSets {
       /**
        * Optional parameter to force delete a VM scale set. (Feature in Preview)
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VirtualMachineScaleSets.delete.forceDeletion retains the forceDeletion query parameter for DELETE operations; preserve wire compatibility."
       @query("forceDeletion")
       forceDeletion?: boolean;
     }
@@ -164,6 +170,7 @@ interface VirtualMachineScaleSets {
   /**
    * Gets a list of all VM scale sets under a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   list is ComputeResourceListByParent<
     VirtualMachineScaleSet,
@@ -173,6 +180,7 @@ interface VirtualMachineScaleSets {
   /**
    * Gets a list of all VM Scale Sets in the subscription, regardless of the associated resource group. Use nextLink property in the response to get the next page of VM Scale Sets. Do this till nextLink is null to fetch all the VM Scale Sets.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   listAll is ComputeListBySubscription<
     VirtualMachineScaleSet,
@@ -182,6 +190,7 @@ interface VirtualMachineScaleSets {
   /**
    * Approve upgrade on deferred rolling upgrades for OS disks in the virtual machines in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   approveRollingUpgrade is ComputeResourceActionNoResponseContentAsync<
     VirtualMachineScaleSet,
@@ -193,6 +202,8 @@ interface VirtualMachineScaleSets {
   /**
    * Converts SinglePlacementGroup property to false for a existing virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published VirtualMachineScaleSets_ConvertToSinglePlacementGroup POST response is HTTP 200 without a body."
   @tag("VirtualMachineScaleSets")
   convertToSinglePlacementGroup is ComputeResourceActionSync<
     VirtualMachineScaleSet,
@@ -203,6 +214,7 @@ interface VirtualMachineScaleSets {
   /**
    * Deallocates specific virtual machines in a VM scale set. Shuts down the virtual machines and releases the compute resources. You are not billed for the compute resources that this virtual machine scale set deallocates.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   deallocate is ComputeResourceActionAsync<
     VirtualMachineScaleSet,
@@ -212,6 +224,7 @@ interface VirtualMachineScaleSets {
       /**
        * Optional parameter to hibernate a virtual machine from the VM scale set. (This feature is available for VMSS with Flexible OrchestrationMode only)
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing deallocate POST contract uses hibernate in the query; preserve wire compatibility."
       @query("hibernate")
       hibernate?: boolean;
     },
@@ -223,6 +236,7 @@ interface VirtualMachineScaleSets {
   /**
    * Deletes virtual machines in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   @action("delete")
   deleteInstances is ComputeResourceActionAsync<
@@ -233,6 +247,7 @@ interface VirtualMachineScaleSets {
       /**
        * Optional parameter to force delete virtual machines from the VM scale set. (Feature in Preview)
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing deleteInstances POST contract uses forceDeletion in the query; preserve wire compatibility."
       @query("forceDeletion")
       forceDeletion?: boolean;
     },
@@ -242,6 +257,7 @@ interface VirtualMachineScaleSets {
   /**
    * Manual platform update domain walk to update virtual machines in a service fabric virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   forceRecoveryServiceFabricPlatformUpdateDomainWalk is ComputeResourceActionSync<
     VirtualMachineScaleSet,
@@ -251,18 +267,21 @@ interface VirtualMachineScaleSets {
       /**
        * The platform update domain for which a manual recovery walk is requested
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing forceRecoveryServiceFabricPlatformUpdateDomainWalk POST contract uses platformUpdateDomain in the query; preserve wire compatibility."
       @query("platformUpdateDomain")
       platformUpdateDomain: int32;
 
       /**
        * The zone in which the manual recovery walk is requested for cross zone virtual machine scale set
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing forceRecoveryServiceFabricPlatformUpdateDomainWalk POST contract uses zone in the query; preserve wire compatibility."
       @query("zone")
       zone?: string;
 
       /**
        * The placement group id for which the manual recovery walk is requested.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing forceRecoveryServiceFabricPlatformUpdateDomainWalk POST contract uses placementGroupId in the query; preserve wire compatibility."
       @query("placementGroupId")
       placementGroupId?: string;
     }
@@ -271,6 +290,8 @@ interface VirtualMachineScaleSets {
   /**
    * Gets the status of a VM scale set instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @tag("VirtualMachineScaleSets")
   @get
@@ -284,6 +305,7 @@ interface VirtualMachineScaleSets {
   /**
    * Upgrades one or more virtual machines to the latest SKU set in the VM scale set model.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   @action("manualupgrade")
   updateInstances is ComputeResourceActionAsync<
@@ -296,6 +318,7 @@ interface VirtualMachineScaleSets {
   /**
    * Gets list of OS upgrades on a VM scale set instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @tag("VirtualMachineScaleSets")
@@ -312,6 +335,7 @@ interface VirtualMachineScaleSets {
   /**
    * Perform maintenance on one or more virtual machines in a VM scale set. Operation on instances which are not eligible for perform maintenance will be failed. Please refer to best practices for more details: https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-maintenance-notifications
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   performMaintenance is ComputeResourceActionAsync<
     VirtualMachineScaleSet,
@@ -325,6 +349,7 @@ interface VirtualMachineScaleSets {
   /**
    * Power off (stop) one or more virtual machines in a VM scale set. Note that resources are still attached and you are getting charged for the resources. Instead, use deallocate to release resources and avoid charges.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   @action("poweroff")
   powerOff is ComputeResourceActionAsync<
@@ -335,6 +360,7 @@ interface VirtualMachineScaleSets {
       /**
        * The parameter to request non-graceful VM shutdown. True value for this flag indicates non-graceful shutdown whereas false indicates otherwise. Default value for this flag is false if not specified
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing powerOff POST contract uses skipShutdown in the query; preserve wire compatibility."
       @query("skipShutdown")
       skipShutdown?: boolean;
     },
@@ -346,6 +372,7 @@ interface VirtualMachineScaleSets {
   /**
    * Reapplies the Virtual Machine Scale Set Virtual Machine Profile to the Virtual Machine Instances
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   reapply is ComputeResourceActionAsync<
     VirtualMachineScaleSet,
@@ -357,6 +384,7 @@ interface VirtualMachineScaleSets {
   /**
    * Shuts down all the virtual machines in the virtual machine scale set, moves them to a new node, and powers them back on.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   redeploy is ComputeResourceActionAsync<
     VirtualMachineScaleSet,
@@ -370,6 +398,7 @@ interface VirtualMachineScaleSets {
   /**
    * Reimages (upgrade the operating system) one or more virtual machines in a VM scale set which don't have a ephemeral OS disk, for virtual machines who have a ephemeral OS disk the virtual machine is reset to initial state.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   reimage is ComputeResourceActionAsync<
     VirtualMachineScaleSet,
@@ -383,6 +412,7 @@ interface VirtualMachineScaleSets {
   /**
    * Reimages all the disks ( including data disks ) in the virtual machines in a VM scale set. This operation is only supported for managed disks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   @action("reimageall")
   reimageAll is ComputeResourceActionAsync<
@@ -397,6 +427,7 @@ interface VirtualMachineScaleSets {
   /**
    * Restarts one or more virtual machines in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   restart is ComputeResourceActionAsync<
     VirtualMachineScaleSet,
@@ -410,6 +441,7 @@ interface VirtualMachineScaleSets {
   /**
    * Changes ServiceState property for a given service
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   setOrchestrationServiceState is ComputeResourceActionAsync<
     VirtualMachineScaleSet,
@@ -421,6 +453,7 @@ interface VirtualMachineScaleSets {
   /**
    * Gets a list of SKUs available for your VM scale set, including the minimum and maximum VM instances allowed for each SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @tag("VirtualMachineScaleSets")
   @get
@@ -435,6 +468,7 @@ interface VirtualMachineScaleSets {
   /**
    * Starts one or more virtual machines in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   start is ComputeResourceActionAsync<
     VirtualMachineScaleSet,
@@ -448,6 +482,7 @@ interface VirtualMachineScaleSets {
   /**
    * Starts a rolling upgrade to move all extensions for all virtual machine scale set instances to the latest available extension version. Instances which are already running the latest extension versions are not affected.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("VirtualMachineScaleSetRollingUpgrades")
   @action("extensionRollingUpgrade")
@@ -462,6 +497,7 @@ interface VirtualMachineScaleSets {
   /**
    * Starts a rolling upgrade to move all virtual machine scale set instances to the latest available Platform Image OS version. Instances which are already running the latest available OS version are not affected.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("VirtualMachineScaleSetRollingUpgrades")
   @action("osRollingUpgrade")
@@ -476,6 +512,7 @@ interface VirtualMachineScaleSets {
   /**
    * Cancels the current virtual machine scale set rolling upgrade.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("VirtualMachineScaleSetRollingUpgrades")
   @action("rollingUpgrades/cancel")
@@ -490,6 +527,7 @@ interface VirtualMachineScaleSets {
   /**
    * Scales out one or more virtual machines in a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualMachineScaleSets")
   @added(Versions.v2025_04_01)
   @action("scaleOut")
@@ -503,6 +541,7 @@ interface VirtualMachineScaleSets {
   /**
    * Migrates one or more virtual machines in a VM scale set to an availability zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "migrateVMAvailabilityZone is a no-body LRO POST; 202+204 is the accurate contract per LintDiff PostResponseCodes requirements"
   @tag("VirtualMachineScaleSets")
   @added(Versions.v2026_04_01)

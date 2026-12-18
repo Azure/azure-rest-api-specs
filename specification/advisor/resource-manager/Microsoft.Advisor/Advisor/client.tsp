@@ -22,6 +22,9 @@ using Microsoft.Advisor;
   ResourceRecommendationBases.patch::parameters.properties,
   "trackedProperties"
 );
+@@clientName(ServiceGroupRecommendations.get, "getByServiceGroup");
+@@clientName(ServiceGroupRecommendations.list, "listByServiceGroup");
+@@clientName(ServiceGroupRecommendations.update, "updateByServiceGroup");
 @@clientName(
   SuppressionContracts.create::parameters.resource,
   "suppressionContract"
@@ -58,7 +61,6 @@ using Microsoft.Advisor;
 @@clientName(Microsoft.Advisor.CpuThreshold.`15`, "FIFTEEN", "python");
 @@clientName(Microsoft.Advisor.CpuThreshold.`20`, "TWENTY", "python");
 
-@@scope(ResourceRecommendationBases.list, "!csharp");
 @@scope(Operations.list, "!csharp");
 @@clientName(PredictionResponse, "AdvisorPredictionResult", "csharp");
 @@clientName(
@@ -171,6 +173,11 @@ using Microsoft.Advisor;
 @@clientName(SuppressionContract, "AdvisorSuppressionContract", "csharp");
 @@clientName(SuppressionProperties, "AdvisorSuppressionProperties", "csharp");
 @@clientName(SuppressionProperties.expirationTimeStamp, "ExpireOn", "csharp");
+@@clientName(
+  SuppressionProperties.expirationTimeStamp,
+  "expirationTimestamp",
+  "java"
+);
 @@clientName(TriageRecommendation, "AdvisorTriageRecommendation", "csharp");
 @@clientName(
   TriageRecommendationProperties,
@@ -184,7 +191,7 @@ using Microsoft.Advisor;
   "csharp"
 );
 @@clientName(
-  TrackedRecommendationPropertiesPayload,
+  RecommendationPatchPayload,
   "AdvisorRecommendationPatch",
   "csharp"
 );
@@ -251,5 +258,62 @@ using Microsoft.Advisor;
 @@clientName(
   SuppressionsOperationGroup.list,
   "GetAdvisorSuppressionContracts",
+  "csharp"
+);
+@@clientName(
+  RecommendationProperties.scoreChangedAt,
+  "ScoreChangedOn",
+  "csharp"
+);
+@@alternateType(RecommendationProperties.scoreChangedAt, utcDateTime, "csharp");
+@@clientName(
+  RecommendationProperties.lastRefreshed,
+  "LastRefreshedOn",
+  "csharp"
+);
+@@clientName(
+  RecommendationProperties.postponedUntilDateTime,
+  "PostponementEndsOn",
+  "csharp"
+);
+@@clientName(
+  RecommendationStatePropertiesPayload.postponedUntilDateTime,
+  "PostponementEndsOn",
+  "csharp"
+);
+@@alternateType(
+  RecommendationProperties.serviceGroupId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Flatten patch properties for C# SDK usability"
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  RecommendationPatchPayload.properties,
+  "csharp"
+);
+@@clientName(
+  ResourceRecommendationBases.update,
+  "UpdateAdvisorRecommendation",
+  "csharp"
+);
+@@clientName(
+  ResourceRecommendationBases.listWithMode,
+  "GetAdvisorRecommendations",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve AdvisorRecommendation resource name"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Preserve AdvisorRecommendation resource name"
+@@clientOption(
+  ResourceRecommendationBases.get,
+  "resource-name",
+  "AdvisorRecommendation",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Use AdvisorServiceGroupRecommendation resource name"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Use AdvisorServiceGroupRecommendation resource name"
+@@clientOption(
+  ServiceGroupRecommendations.get,
+  "resource-name",
+  "AdvisorServiceGroupRecommendation",
   "csharp"
 );

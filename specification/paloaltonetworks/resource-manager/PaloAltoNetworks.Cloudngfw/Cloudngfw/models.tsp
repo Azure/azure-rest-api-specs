@@ -331,6 +331,25 @@ union TcpReset {
 }
 
 /**
+ * The firewall mode a Marketplace plan provisions. The value is derived by the service from the
+ * Marketplace plan the firewall is purchased under and is never supplied by the caller.
+ */
+@added(Versions.v2026_09_25_preview)
+union FirewallMode {
+  string,
+
+  /**
+   * Cloud Next-Generation Firewall.
+   */
+  CNGFW: "CNGFW",
+
+  /**
+   * Managed AI Runtime Security.
+   */
+  AIRSM: "AIRSM",
+}
+
+/**
  * Hash algorithm used to distribute inbound traffic
  */
 @added(Versions.v2026_08_27_preview)
@@ -573,6 +592,7 @@ model GlobalRulestackResourceUpdate {
   /**
    * Global Location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -583,6 +603,7 @@ model GlobalRulestackResourceUpdate {
   /**
    * The updatable properties of the GlobalRulestackResource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: GlobalRulestackResourceUpdateProperties;
 }
 
@@ -876,6 +897,7 @@ model RuleEntry {
    */
   ruleName: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only priority; the rule also checks response-only properties."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @visibility(Lifecycle.Read)
   priority?: int32;
@@ -1134,36 +1156,43 @@ model AppSeenInfo {
   /**
    * title
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   title: string;
 
   /**
    * category
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   category: string;
 
   /**
    * subCategory
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   subCategory: string;
 
   /**
    * risk
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   risk: string;
 
   /**
    * tag
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   tag: string;
 
   /**
    * technology
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   technology: string;
 
   /**
    * standardPorts
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   standardPorts: string;
 }
 
@@ -1317,6 +1346,22 @@ model FirewallDeploymentProperties {
   strataCloudManagerConfig?: StrataCloudManagerConfig;
 
   /**
+   * The firewall mode this resource provisions, derived by the service from the Marketplace plan.
+   * This property is read-only: any caller-supplied value is discarded and replaced with the mode
+   * derived from the plan. It is absent on firewalls stored before this property was introduced,
+   * and a reader must treat an absent value as CNGFW.
+   */
+  @added(Versions.v2026_09_25_preview)
+  @visibility(Lifecycle.Read)
+  firewallMode?: FirewallMode;
+
+  /**
+   * AI Gateway configuration. Required when firewallMode is AIRSM; must be absent for CNGFW firewalls.
+   */
+  @added(Versions.v2026_11_27_preview)
+  aigwConfig?: AiGatewayConfig;
+
+  /**
    * Associated Rulestack
    */
   associatedRulestack?: RulestackDetails;
@@ -1366,17 +1411,20 @@ model NetworkProfile {
   /**
    * vnet or vwan, cannot be updated
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   networkType: NetworkType;
 
   /**
    * List of IPs associated with the Firewall
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#[])
   publicIps: IPAddress[];
 
   /**
    * Enable egress NAT, enabled by default
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableEgressNat: EgressNat;
 
   /**
@@ -1417,16 +1465,19 @@ model VnetConfiguration {
   /**
    * Azure Virtual Network
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   vnet: IPAddressSpace;
 
   /**
    * Trust Subnet
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   trustSubnet: IPAddressSpace;
 
   /**
    * Untrust Subnet
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   unTrustSubnet: IPAddressSpace;
 
   /**
@@ -1478,6 +1529,7 @@ model VwanConfiguration {
   /**
    * vHub Address
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   vHub: IPAddressSpace;
 
   /**
@@ -1503,6 +1555,7 @@ model PanoramaConfig {
   /**
    * Base64 encoded string representing Panorama parameters to be used by Firewall to connect to Panorama. This string is generated via azure plugin in Panorama
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   configString: string;
 
   /**
@@ -1556,7 +1609,15 @@ model StrataCloudManagerConfig {
   /**
    * Strata Cloud Manager name which is intended to manage the policy for this firewall.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   cloudManagerName: string;
+
+  /**
+   * The Strata Cloud Manager link code supplied by the customer and validated through the
+   * resolveStrataCloudManager provider action.
+   */
+  @added(Versions.v2026_09_25_preview)
+  scmLinkCode?: string;
 }
 
 /**
@@ -1673,11 +1734,13 @@ model PlanData {
   /**
    * different billing cycles like MONTHLY/WEEKLY
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   billingCycle: BillingCycle;
 
   /**
    * plan id as published by Liftr.PAN
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(50)
   planId: string;
 
@@ -1702,11 +1765,13 @@ model MarketplaceDetails {
   /**
    * Offer Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   offerId: string;
 
   /**
    * Publisher Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publisherId: string;
 
   /**
@@ -1842,6 +1907,7 @@ model FirewallResourceUpdate {
   /**
    * The updatable properties of the FirewallResource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: FirewallResourceUpdateProperties;
 }
 
@@ -1904,6 +1970,12 @@ model FirewallResourceUpdateProperties {
    * Marketplace details
    */
   marketplaceDetails?: MarketplaceDetails;
+
+  /**
+   * AI Gateway configuration updates for an AIRSM firewall.
+   */
+  @added(Versions.v2026_11_27_preview)
+  aigwConfig?: AiGatewayConfigUpdate;
 }
 
 /**
@@ -2356,6 +2428,7 @@ model LocalRulestackResourceUpdate {
   /**
    * The updatable properties of the LocalRulestackResource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: LocalRulestackResourceUpdateProperties;
 }
 
@@ -2512,4 +2585,213 @@ model CustomCaptureConfigurationsProperties {
   @doc("Human-readable status message for display in client UIs (Portal blade, CLI output, etc.). English only. Read-only.")
   @visibility(Lifecycle.Read)
   message?: string;
+}
+
+/**
+ * A single Marketplace plan, enriched with the firewall mode it provisions.
+ */
+@added(Versions.v2026_09_25_preview)
+model MarketplacePlanInfo {
+  /**
+   * The Marketplace plan identifier.
+   */
+  planId: string;
+
+  /**
+   * The plan display name shown to the customer. The property is omitted when the Marketplace
+   * catalogue does not publish a display name for the plan.
+   */
+  displayName?: string;
+
+  /**
+   * The plan description.
+   */
+  description?: string;
+
+  /**
+   * The firewall mode this plan provisions. The property is omitted when the plan cannot be
+   * classified into exactly one mode, in which case the mode is left out rather than guessed.
+   */
+  firewallMode?: FirewallMode;
+}
+
+/**
+ * A single Marketplace offer and the plans it exposes to the caller. The entry carries the standard
+ * Azure Resource Manager proxy-resource identity.
+ */
+@subscriptionResource
+@added(Versions.v2026_09_25_preview)
+model OfferPlanGroup
+  is Azure.ResourceManager.ProxyResource<OfferPlanGroupProperties> {
+  /**
+   * The Marketplace offer identifier.
+   */
+  ...ResourceNameParameter<
+    Resource = OfferPlanGroup,
+    KeyName = "offerName",
+    SegmentName = "marketplaceOffers",
+    NamePattern = "^[A-Za-z0-9_-]{1,50}$"
+  >;
+}
+
+@@doc(OfferPlanGroup.name, "The Marketplace offer identifier.");
+
+/**
+ * The plans belonging to a single Marketplace offer.
+ */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "marketplaceOffers is a read-only pure proxy resource with no provisioning lifecycle."
+@added(Versions.v2026_09_25_preview)
+model OfferPlanGroupProperties {
+  /**
+   * The Marketplace publisher identifier.
+   */
+  publisherId: string;
+
+  /**
+   * The Marketplace offer identifier.
+   */
+  offerId: string;
+
+  /**
+   * The plans visible to the caller for this offer. The list may be empty.
+   */
+  @identifiers(#[])
+  plans: MarketplacePlanInfo[];
+}
+
+/**
+ * The Marketplace offers available to the subscription, each carrying the plans visible to the caller.
+ */
+@added(Versions.v2026_09_25_preview)
+model MarketplaceOffersResult {
+  /**
+   * The offer groups. An empty catalogue is returned as an empty list.
+   */
+  @identifiers(#[])
+  @TypeSpec.pageItems
+  value: OfferPlanGroup[];
+
+  /**
+   * The link to the next page of offer groups. The catalogue is returned in a single page today,
+   * so this is not populated; it is declared so that pagination can be introduced later without a
+   * breaking change. Clients must follow it when present and stop when it is absent.
+   */
+  @TypeSpec.nextLink
+  nextLink?: url;
+}
+
+/**
+ * The Strata Cloud Manager link code to resolve.
+ */
+@added(Versions.v2026_09_25_preview)
+model ScmLinkCodeRequest {
+  /**
+   * The Strata Cloud Manager link code supplied by the customer.
+   */
+  scmLinkCode: string;
+}
+
+/**
+ * The Strata Cloud Manager instance a link code is bound to.
+ */
+@added(Versions.v2026_09_25_preview)
+model StrataCloudManagerInstance {
+  /**
+   * The resolved Strata Cloud Manager instance name. This value feeds
+   * properties.strataCloudManagerConfig.cloudManagerName on the firewall create payload.
+   */
+  cloudManagerTenantName: string;
+}
+
+/**
+ * AI Gateway configuration for an AIRSM firewall. If the port is omitted
+ * from a create or replace request, the service uses its default.
+ */
+@added(Versions.v2026_11_27_preview)
+model AiGatewayConfig {
+  /**
+   * AI Gateway name.
+   */
+  @minLength(2)
+  @maxLength(64)
+  @pattern("^(?![-_])(?!.*[-_]{2})(?!.*[-_]$)[a-zA-Z0-9][a-zA-Z0-9-]{1,63}$")
+  name: string;
+
+  /**
+   * Prefix of the AI Gateway fully qualified domain name.
+   */
+  @minLength(2)
+  @maxLength(64)
+  @pattern("^(?![-_])(?!.*[-_]{2})(?!.*[-_]$)[a-zA-Z0-9][a-zA-Z0-9-]{1,63}$")
+  fqdnPrefix: string;
+
+  /**
+   * Public IP address the AI Gateway is exposed on.
+   */
+  publicIp: IPAddress;
+
+  /**
+   * Port the AI Gateway listens on.
+   */
+  @minValue(1)
+  @maxValue(65534)
+  port?: int32;
+}
+
+/**
+ * AI Gateway configuration properties to update.
+ */
+@added(Versions.v2026_11_27_preview)
+model AiGatewayConfigUpdate {
+  ...OptionalProperties<AiGatewayConfig>;
+}
+
+/**
+ * Destination type for AI Gateway logs.
+ */
+@added(Versions.v2026_11_27_preview)
+union AiGatewayLogTargetType {
+  string,
+
+  /**
+   * Logs are written to an Azure Storage account blob container.
+   */
+  StorageAccount: "STORAGE_ACCOUNT",
+}
+
+/**
+ * Storage account destination for AI Gateway logs.
+ */
+@added(Versions.v2026_11_27_preview)
+model AiGatewayLogStorageAccount {
+  /**
+   * Resource ID of the storage account.
+   */
+  armId: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.Storage/storageAccounts";
+    }
+  ]>;
+
+  /**
+   * Name of the blob container the logs are written to.
+   */
+  containerName: string;
+}
+
+/**
+ * AI Gateway log settings for an AIRSM firewall.
+ */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Synchronous proxy resource: operation outcomes are returned directly; the resource has no ongoing provisioning lifecycle."
+@added(Versions.v2026_11_27_preview)
+model AiGatewayLogSettingsProperties {
+  /**
+   * Log destination type.
+   */
+  targetType: AiGatewayLogTargetType;
+
+  /**
+   * Storage account destination for the logs.
+   */
+  storageAccount: AiGatewayLogStorageAccount;
 }

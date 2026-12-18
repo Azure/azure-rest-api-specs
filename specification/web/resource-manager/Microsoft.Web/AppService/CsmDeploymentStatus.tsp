@@ -62,9 +62,11 @@ interface CsmDeploymentStatuses {
   /**
    * Gets the deployment status for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-client-generator-core/no-get-lro" "Back compat: The published GET operation is marked as long-running with Legacy.markAsLro."
   @summary("Gets the deployment status for an app (or deployment slot, if specified).")
   @Azure.ClientGenerator.Core.Legacy.markAsLro
   getProductionSiteDeploymentStatus is CsmDeploymentStatusOps.Read<
@@ -81,6 +83,7 @@ interface CsmDeploymentStatuses {
   /**
    * List deployment statuses for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List deployment statuses for an app (or deployment slot, if specified).")
   listProductionSiteDeploymentStatuses is CsmDeploymentStatusOps.List<
     CsmDeploymentStatus,
@@ -125,9 +128,11 @@ interface CsmDeploymentStatusOperationGroup {
   /**
    * Gets the deployment status for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-client-generator-core/no-get-lro" "Back compat: The published GET operation is marked as long-running with Legacy.markAsLro."
   @summary("Gets the deployment status for an app (or deployment slot, if specified).")
   @Azure.ClientGenerator.Core.Legacy.markAsLro
   getSlotSiteDeploymentStatusSlot is CsmDeploymentStatusOperationGroupOps.Read<
@@ -144,6 +149,7 @@ interface CsmDeploymentStatusOperationGroup {
   /**
    * List deployment statuses for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List deployment statuses for an app (or deployment slot, if specified).")
   listSlotSiteDeploymentStatusesSlot is CsmDeploymentStatusOperationGroupOps.List<
     CsmDeploymentStatus,

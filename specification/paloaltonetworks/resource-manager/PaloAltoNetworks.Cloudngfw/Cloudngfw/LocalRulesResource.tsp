@@ -56,6 +56,7 @@ interface LocalRulesResources {
   /**
    * List LocalRulesResource resources by LocalRulestacks
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LocalRules.listByLocalRulestacks; renaming it would change the client API."
   listByLocalRulestacks is ArmResourceListByParent<LocalRulesResource>;
 
   /**
@@ -69,6 +70,7 @@ interface LocalRulesResources {
     ArmResponse<RuleCounter>,
     Parameters = {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing getCounters POST contract uses firewallName in the query; preserve wire compatibility."
       @query("firewallName")
       firewallName?: string;
     }
@@ -85,6 +87,7 @@ interface LocalRulesResources {
     NoContentResponse,
     Parameters = {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing refreshCounters POST contract uses firewallName in the query; preserve wire compatibility."
       @query("firewallName")
       firewallName?: string;
     }
@@ -101,6 +104,7 @@ interface LocalRulesResources {
     ArmResponse<RuleCounterReset>,
     Parameters = {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing resetCounters POST contract uses firewallName in the query; preserve wire compatibility."
       @query("firewallName")
       firewallName?: string;
     }

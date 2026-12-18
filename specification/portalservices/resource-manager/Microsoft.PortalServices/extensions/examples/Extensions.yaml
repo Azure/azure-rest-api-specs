@@ -1,0 +1,105 @@
+$namespace: Microsoft.PortalServices
+
+Operations.list:
+  - title: List the operations for the Microsoft.PortalServices provider.
+    since: "2024-04-01-preview"
+    id: Operations_List
+    request: {}
+    responses:
+      200:
+        body:
+          value:
+            - name: Microsoft.PortalServices/extensions/read
+              display:
+                provider: Azure Portal
+                resource: Extensions
+                operation: Read extensions
+                description: Read extensions
+            - name: Microsoft.PortalServices/extensions/write
+              display:
+                provider: Azure Portal
+                resource: Extensions
+                operation: Update extensions
+                description: Update extensions
+            - name: Microsoft.PortalServices/extensions/delete
+              display:
+                provider: Azure Portal
+                resource: Extensions
+                operation: Delete extensions
+                description: Delete extensions
+            - name: Microsoft.PortalServices/dashboards/read
+              isDataAction: false
+              display:
+                provider: Azure Portal
+                resource: Dashboards
+                operation: Get Dashboard
+                description: Reads the dashboards for the subscription.
+            - name: Microsoft.PortalServices/dashboards/write
+              isDataAction: false
+              display:
+                provider: Azure Portal
+                resource: Dashboards
+                operation: Set Dashboard
+                description: Add or modify dashboard to a subscription.
+            - name: Microsoft.PortalServices/dashboards/delete
+              isDataAction: false
+              display:
+                provider: Azure Portal
+                resource: Dashboards
+                operation: Delete Dashboard
+                description: Removes the dashboard from the subscription.
+PortalTenant.compilefile:
+  - title: Compiles a file using inline content.
+    since: "2024-04-01-preview"
+    id: PortalTenant_Compilefile
+    request:
+      query:
+        portalExtensionName: testPortalTenant
+        resource:
+          location: eastus
+      body:
+        contents:
+          $schema: ../../Definitions/dx.schema.json#
+          stringSource: Resources/MyStrings.resjson
+          view:
+            kind: Markdown
+            export: true
+            properties:
+              content:
+                property: markdownContent
+        stringSource:
+          markdownContent: "# This is an example of a markdown view!"
+        files:
+          myFile.json:
+            contentField: true
+    responses:
+      200:
+        body:
+          location: eastus
+  - title: Compiles a file using inline content.
+    since: "2025-11-01"
+    id: PortalTenant_Compilefile
+    request:
+      body:
+        contents:
+          $schema: ../../Definitions/dx.schema.json#
+          stringSource: Resources/MyStrings.resjson
+          view:
+            kind: Markdown
+            export: true
+            properties:
+              content:
+                property: markdownContent
+        stringSource:
+          markdownContent: "# This is an example of a markdown view!"
+        files:
+          myFile.json:
+            contentField: true
+    responses:
+      200:
+        body:
+          view:
+            kind: Markdown
+            export: true
+            properties:
+              content: "# This is an example of a markdown view!"

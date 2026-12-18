@@ -1,15 +1,20 @@
+import type { GitHubScriptArgs } from "@azure-tools/github-core/github";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { sdkLabels } from "../../shared/src/sdk-types.ts";
 import { createMockSpecGenSdkArtifactInfo } from "../../shared/test/sdk-types.ts";
-import { LabelAction } from "../src/label.ts";
+import { LabelAction } from "@azure-tools/github-core/label";
 import {
   getLabelAndActionImpl,
   getLabelAndAction as getLabelAndActionSrc,
 } from "../src/sdk-breaking-change-labels.ts";
-import { createMockContext, createMockCore, createMockGithub } from "./mocks.ts";
+import {
+  createMockContext,
+  createMockCore,
+  createMockGithub,
+} from "@azure-tools/github-core/test/mocks";
 
 // Mock dependencies
-vi.mock("../src/context.ts", () => ({
+vi.mock("@azure-tools/github-core/context", () => ({
   extractInputs: vi.fn(),
 }));
 
@@ -22,12 +27,8 @@ const mockGithub = createMockGithub();
 const mockContext = createMockContext();
 const mockCore = createMockCore();
 
-function getLabelAndAction(
-  asyncFunctionArgs: Partial<import("@actions/github-script").AsyncFunctionArguments>,
-) {
-  return getLabelAndActionSrc(
-    asyncFunctionArgs as import("@actions/github-script").AsyncFunctionArguments,
-  );
+function getLabelAndAction(asyncFunctionArgs: Partial<GitHubScriptArgs>) {
+  return getLabelAndActionSrc(asyncFunctionArgs as GitHubScriptArgs);
 }
 
 describe("sdk-breaking-change-labels", () => {
@@ -48,7 +49,7 @@ describe("sdk-breaking-change-labels", () => {
       };
 
       // Setup mock implementation for extractInputs
-      const { extractInputs } = await import("../src/context.ts");
+      const { extractInputs } = await import("@azure-tools/github-core/context");
       (extractInputs as import("vitest").Mock).mockResolvedValue(mockInputs);
 
       // Mock fetch responses
@@ -107,13 +108,36 @@ describe("sdk-breaking-change-labels", () => {
         pull_number: 123,
       });
     });
-    it.each(["main", "RPSaaSMaster"])(
-      "should retain the label action for the %s target branch",
-      async (targetBranch) => {
+    it.each([
+      {
+        targetBranch: "main",
+        language: "azure-sdk-for-js",
+        label: "BreakingChange-JavaScript-Sdk",
+      },
+      { targetBranch: "main", language: "azure-sdk-for-java", label: "BreakingChange-Java-Sdk" },
+      { targetBranch: "main", language: "azure-sdk-for-net", label: "BreakingChange-Net-Sdk" },
+      {
+        targetBranch: "RPSaaSMaster",
+        language: "azure-sdk-for-js",
+        label: "BreakingChange-JavaScript-Sdk",
+      },
+      {
+        targetBranch: "RPSaaSMaster",
+        language: "azure-sdk-for-java",
+        label: "BreakingChange-Java-Sdk",
+      },
+      {
+        targetBranch: "RPSaaSMaster",
+        language: "azure-sdk-for-net",
+        label: "BreakingChange-Net-Sdk",
+      },
+    ] as const)(
+      "should retain the $language label action for the $targetBranch target branch",
+      async ({ targetBranch, language, label }) => {
         const mockInputs = {
           details_url: "https://dev.azure.com/project/_build/results?buildId=12345",
         };
-        const { extractInputs } = await import("../src/context.ts");
+        const { extractInputs } = await import("@azure-tools/github-core/context");
         (extractInputs as import("vitest").Mock).mockResolvedValue(mockInputs);
         mockGithub.rest.pulls.get.mockResolvedValue({
           data: { base: { ref: targetBranch } },
@@ -131,7 +155,7 @@ describe("sdk-breaking-change-labels", () => {
               JSON.stringify(
                 createMockSpecGenSdkArtifactInfo({
                   labelAction: true,
-                  language: "azure-sdk-for-js",
+                  language,
                   prNumber: "123",
                 }),
               ),
@@ -145,13 +169,14 @@ describe("sdk-breaking-change-labels", () => {
         });
 
         expect(result.labelAction).toBe(LabelAction.Add);
+        expect(result.labelName).toBe(label);
       },
     );
     it("should suppress the label action for other target branches", async () => {
       const mockInputs = {
         details_url: "https://dev.azure.com/project/_build/results?buildId=12345",
       };
-      const { extractInputs } = await import("../src/context.ts");
+      const { extractInputs } = await import("@azure-tools/github-core/context");
       (extractInputs as import("vitest").Mock).mockResolvedValue(mockInputs);
       mockGithub.rest.pulls.get.mockResolvedValue({
         data: { base: { ref: "release-feature" } },
@@ -184,64 +209,70 @@ describe("sdk-breaking-change-labels", () => {
 
       expect(result.labelAction).toBe(LabelAction.None);
     });
-    it("should retain labelAction Remove without checking the target branch", async () => {
-      // Setup inputs
-      const inputs = {
-        details_url: "https://dev.azure.com/project/_build/results?buildId=12345",
-        head_sha: "abc123",
-      };
+    it.each([
+      { language: "azure-sdk-for-js", label: "BreakingChange-JavaScript-Sdk" },
+      { language: "azure-sdk-for-java", label: "BreakingChange-Java-Sdk" },
+      { language: "azure-sdk-for-net", label: "BreakingChange-Net-Sdk" },
+    ] as const)(
+      "should retain $language label removal without checking the target branch",
+      async ({ language, label }) => {
+        // Setup inputs
+        const inputs = {
+          details_url: "https://dev.azure.com/project/_build/results?buildId=12345",
+          head_sha: "abc123",
+        };
 
-      // Setup mock for extractInputs
-      const { extractInputs } = await import("../src/context.ts");
-      (extractInputs as import("vitest").Mock)(inputs);
+        // Setup mock for extractInputs
+        const { extractInputs } = await import("@azure-tools/github-core/context");
+        (extractInputs as import("vitest").Mock)(inputs);
 
-      // Mock artifact responses with 'remove' action
-      const mockArtifactResponse = {
-        ok: true,
-        json: vi.fn().mockResolvedValue({
-          resource: {
-            downloadUrl: "https://dev.azure.com/download?format=zip",
-          },
-        }),
-      };
+        // Mock artifact responses with 'remove' action
+        const mockArtifactResponse = {
+          ok: true,
+          json: vi.fn().mockResolvedValue({
+            resource: {
+              downloadUrl: "https://dev.azure.com/download?format=zip",
+            },
+          }),
+        };
 
-      const language = "azure-sdk-for-js";
-      const mockContentResponse = {
-        ok: true,
-        text: vi
-          .fn()
-          .mockResolvedValue(
-            JSON.stringify(
-              createMockSpecGenSdkArtifactInfo({ labelAction: false, language, prNumber: "123" }),
+        const mockContentResponse = {
+          ok: true,
+          text: vi
+            .fn()
+            .mockResolvedValue(
+              JSON.stringify(
+                createMockSpecGenSdkArtifactInfo({ labelAction: false, language, prNumber: "123" }),
+              ),
             ),
-          ),
-      };
+        };
 
-      // Setup fetch to return different responses for each call
-      mockFetch.mockImplementation((url) => {
-        if (url.includes("artifacts?artifactName=")) {
-          return Promise.resolve(mockArtifactResponse);
-        } else {
-          return Promise.resolve(mockContentResponse);
-        }
-      });
+        // Setup fetch to return different responses for each call
+        mockFetch.mockImplementation((url) => {
+          if (url.includes("artifacts?artifactName=")) {
+            return Promise.resolve(mockArtifactResponse);
+          } else {
+            return Promise.resolve(mockContentResponse);
+          }
+        });
 
-      // Call function
-      const result = await getLabelAndAction({
-        github: mockGithub,
-        context: mockContext,
-        core: mockCore,
-      });
+        // Call function
+        const result = await getLabelAndAction({
+          github: mockGithub,
+          context: mockContext,
+          core: mockCore,
+        });
 
-      // Verify result has Remove action
-      expect(result).toEqual({
-        headSha: "abc123",
-        labelName: sdkLabels[language].breakingChange,
-        labelAction: LabelAction.Remove,
-        issueNumber: 123,
-      });
-      expect(mockGithub.rest.pulls.get).not.toHaveBeenCalled();
-    });
+        // Verify result has Remove action
+        expect(result).toEqual({
+          headSha: "abc123",
+          labelName: label,
+          labelAction: LabelAction.Remove,
+          issueNumber: 123,
+        });
+        expect(mockGithub.rest.pulls.get).not.toHaveBeenCalled();
+      },
+    );
     it("should correctly set labelAction to none when label name is empty", async () => {
       // Setup inputs
       const inputs = {
@@ -250,7 +281,7 @@ describe("sdk-breaking-change-labels", () => {
       };
 
       // Setup mock for extractInputs
-      const { extractInputs } = await import("../src/context.ts");
+      const { extractInputs } = await import("@azure-tools/github-core/context");
       (extractInputs as import("vitest").Mock)(inputs);
 
       // Mock artifact responses with 'remove' action
@@ -263,7 +294,7 @@ describe("sdk-breaking-change-labels", () => {
         }),
       };
 
-      const language = "azure-sdk-for-java";
+      const language = "azure-sdk-for-rust";
       const mockContentResponse = {
         ok: true,
         text: vi.fn().mockResolvedValue(
@@ -309,7 +340,7 @@ describe("sdk-breaking-change-labels", () => {
       };
 
       // Setup mock for extractInputs
-      const { extractInputs } = await import("../src/context.ts");
+      const { extractInputs } = await import("@azure-tools/github-core/context");
       (extractInputs as import("vitest").Mock).mockResolvedValue(inputs);
 
       // Call function and expect it to throw

@@ -1,5 +1,11 @@
-import { exit } from "process";
-import { getSuppressions, getSuppressionsForTools, type Suppression } from "./suppressions.ts";
+import { exit } from "node:process";
+import {
+  getSuppressions,
+  getSuppressionsForTools,
+  isWholeToolSuppression,
+  type Suppression,
+  type SuppressionOptions,
+} from "./suppressions.ts";
 
 function getUsage(): string {
   return (
@@ -29,4 +35,10 @@ export async function main() {
   }
 }
 
-export { getSuppressions, getSuppressionsForTools, type Suppression };
+export {
+  getSuppressions,
+  getSuppressionsForTools,
+  isWholeToolSuppression,
+  type Suppression,
+  type SuppressionOptions,
+};

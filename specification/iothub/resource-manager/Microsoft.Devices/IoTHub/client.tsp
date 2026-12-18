@@ -47,6 +47,11 @@ using Http;
 @@alternateType(RoutingTwinProperties.desired, unknown, "java");
 @@alternateType(RoutingTwinProperties.reported, unknown, "java");
 
+// Preserve backward-compatible Java surface for the fallback route source.
+// Prior Java releases exposed `FallbackRouteProperties.source` as `RoutingSource`;
+// keep `RoutingSource` for Java only, while other languages keep `FallbackRouteSource`.
+@@alternateType(FallbackRouteProperties.source, RoutingSource, "java");
+
 @@scope(GroupIdInformations.get, "!csharp");
 @@scope(GroupIdInformations.list, "!csharp");
 @@usage(GroupIdInformation, Usage.output, "csharp");
@@ -344,11 +349,16 @@ using Http;
   "csharp"
 );
 @@clientName(TestResultStatus, "IotHubTestResultStatus", "csharp");
+@@clientName(ConnectionProfile, "IotHubConnectionProfile", "csharp");
+@@clientName(MessagePayloadFormat, "IotHubMessagePayloadFormat", "csharp");
+@@clientName(ErrorDetails, "DeviceRegistryLinkingErrorDetails", "csharp");
+@@clientName(TopicGroup, "MqttV5TopicGroup", "csharp");
 @@clientLocation(IotHubDescriptions.manualFailover, "IotHubResource", "csharp");
 
 /**
  * override for IotHubDescriptions.manualFailover
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
@@ -378,6 +388,7 @@ op replaceManualFailover(
 /**
  * override for IotHubDescriptions.testAllRoutes
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
@@ -402,6 +413,7 @@ op replaceTestAllRoutes(
 /**
  * override for IotHubDescriptions.testRoute
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"

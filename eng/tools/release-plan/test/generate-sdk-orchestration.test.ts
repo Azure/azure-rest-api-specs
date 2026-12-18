@@ -150,6 +150,141 @@ describe("runGenerateSdk orchestration", () => {
     expect(calls.some((c) => c[0] === "release-plan" && c[1] === "update")).toBe(false);
   });
 
+  it.each([
+    { languages: [".NET"], expectedProvisioningLanguages: [".NET"] },
+    { languages: ["JavaScript"], expectedProvisioningLanguages: ["JavaScript"] },
+    {
+      languages: [".NET", "JavaScript"],
+      expectedProvisioningLanguages: [".NET", "JavaScript"],
+    },
+  ])(
+    "generates only configured .NET and JavaScript provisioning SDKs: $languages",
+    async ({ languages, expectedProvisioningLanguages }) => {
+      const { deps, calls } = createHarness({
+        getResponses: [
+          buildPlan({
+            SDKInfo: [
+              ...LANGUAGES.map((Language) => ({ Language })),
+              ...languages.map((Language) => ({
+                Language,
+                IsProvisioning: true,
+                PackageName: `provisioning-${Language}`,
+              })),
+            ],
+          }),
+        ],
+      });
+
+      await runGenerateSdk(cliArgs, deps);
+
+      const generationCalls = calls.filter((args) => args[0] === "spec-workflow");
+      expect(generationCalls).toHaveLength(5 + expectedProvisioningLanguages.length);
+      expect(generationCalls.filter((args) => args.includes("--is-provisioning"))).toEqual(
+        expectedProvisioningLanguages.map((language) => [
+          "spec-workflow",
+          "generate-sdk",
+          "--typespec-project",
+          path.resolve(WORKSPACE, SPEC_PATH),
+          "--release-type",
+          "beta",
+          "--language",
+          language,
+          "--workitem-id",
+          "9001",
+          "--is-provisioning",
+        ]),
+      );
+      expect(
+        generationCalls.filter(
+          (args) => args.includes("JavaScript") && !args.includes("--is-provisioning"),
+        ),
+      ).toHaveLength(1);
+    },
+  );
+
+  it.each(["created", "existing_by_path"])(
+    "skips missing or blank provisioning package names for %s plans",
+    async (outcome) => {
+      const { deps, calls } = createHarness({
+        artifact: JSON.stringify({ ...JSON.parse(buildArtifact()), outcome }),
+        getResponses: [
+          buildPlan({
+            SDKInfo: [
+              { Language: ".NET", IsProvisioning: true, PackageName: " \t " },
+              { Language: "JavaScript", IsProvisioning: true },
+              { Language: "Java", IsProvisioning: true, PackageName: "unsupported-provisioning" },
+            ],
+          }),
+        ],
+      });
+
+      await runGenerateSdk(cliArgs, deps);
+
+      expect(calls.filter((args) => args[0] === "spec-workflow")).toHaveLength(5);
+      expect(calls.some((args) => args.includes("--is-provisioning"))).toBe(false);
+    },
+  );
+
+  it("uses provisioning and regular SDK statuses independently regardless of entry order", async () => {
+    const { deps, calls } = createHarness({
+      getResponses: [
+        buildPlan({
+          SDKInfo: [
+            { Language: ".NET", IsProvisioning: true, PackageName: "Azure.Provisioning.Test" },
+            { Language: ".NET", ReleaseStatus: "Released" },
+            {
+              Language: "JavaScript",
+              IsProvisioning: true,
+              PackageName: "@azure/provisioning-test",
+            },
+            { Language: "JavaScript", IsProvisioning: false },
+          ],
+        }),
+      ],
+    });
+
+    await runGenerateSdk(cliArgs, deps);
+
+    expect(calls.filter((args) => args.includes(".NET"))).toEqual([
+      expect.arrayContaining(["--language", ".NET", "--is-provisioning"]),
+    ]);
+    const jsCalls = calls.filter((args) => args.includes("JavaScript"));
+    expect(jsCalls).toHaveLength(2);
+    expect(jsCalls.filter((args) => args.includes("--is-provisioning"))).toHaveLength(1);
+    expect(jsCalls.filter((args) => !args.includes("--is-provisioning"))).toHaveLength(1);
+  });
+
+  it("reports provisioning failures separately and continues generating other SDKs", async () => {
+    const { deps, calls } = createHarness({
+      runnerImpl: (args) => {
+        if (args[0] === "release-plan") {
+          return ok(
+            buildPlan({
+              SDKInfo: [".NET", "JavaScript"].map((Language) => ({
+                Language,
+                IsProvisioning: true,
+                PackageName: `provisioning-${Language}`,
+              })),
+            }),
+          );
+        }
+        return args.includes("Java") ||
+          (args.includes(".NET") && args.includes("--is-provisioning")) ||
+          (args.includes("JavaScript") && args.includes("--is-provisioning"))
+          ? fail()
+          : ok();
+      },
+    });
+
+    await expect(runGenerateSdk(cliArgs, deps)).rejects.toThrow(
+      "SDK generation failed for language(s): Java, .NET provisioning, JavaScript provisioning",
+    );
+    expect(calls.filter((args) => args[0] === "spec-workflow")).toHaveLength(7);
+    expect(calls).toContainEqual(
+      expect.arrayContaining(["--language", ".NET", "--is-provisioning"]),
+    );
+  });
+
   it("does nothing and never calls azsdk when the release plan id is absent", async () => {
     const { deps, runner } = createHarness({
       artifact: JSON.stringify({ outcome: "not_found", releasePlan: null }),
@@ -226,4 +361,29 @@ describe("runGenerateSdk orchestration", () => {
     await expect(runGenerateSdk(cliArgs, deps)).resolves.toBeUndefined();
     expect(calls.some((c) => c[0] === "release-plan" && c[1] === "update")).toBe(false);
   });
+
+  it.each(["", "a".repeat(40)])(
+    "allows an existing-ID plan with an empty API version and SHA '%s'",
+    async (sha) => {
+      const target = { SpecAPIVersion: "", SpecCommitSHA: sha };
+      const { deps, calls } = createHarness({
+        artifact: JSON.stringify({
+          outcome: "existing_by_id",
+          releasePlan: {
+            release_plan_details: {
+              ReleasePlanId: "12345",
+              WorkItemId: "9001",
+              APISpecProjectPath: SPEC_PATH,
+              ...target,
+            },
+          },
+          details: { releasePlanId: "12345" },
+        }),
+        getResponses: [buildPlan(target)],
+      });
+      await runGenerateSdk(cliArgs, deps);
+      expect(calls.filter((args) => args[0] === "spec-workflow")).toHaveLength(5);
+      expect(calls.some((args) => args.includes("--api-version"))).toBe(false);
+    },
+  );
 });

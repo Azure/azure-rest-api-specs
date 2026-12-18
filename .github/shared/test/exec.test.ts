@@ -1,20 +1,19 @@
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { findPackageJSON } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join } from "path";
+import { dirname, join } from "node:path";
 import semver from "semver";
-import { fileURLToPath } from "url";
+import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   execFile,
   execNodeBin,
   execNpm,
-  execNpmExec,
   execPnpm,
   execPnpmExec,
   isExecError,
 } from "../src/exec.ts";
-import { debugLogger } from "../src/logger.ts";
+import { ConsoleLogger, debugLogger } from "../src/logger.ts";
 
 vi.mock("node:module", async (importOriginal) => {
   const original = await importOriginal<typeof import("node:module")>();
@@ -29,6 +28,174 @@ describe("execFile", () => {
   const file = "node";
   const args = ["-e", `console.log("test")`];
   const expected = "test\n";
+
+  it.each([undefined, false])(
+    "captures output without forwarding (forwardOutput: %s)",
+    async (forwardOutput) => {
+      const write = vi.spyOn(process.stdout, "write").mockReturnValue(true);
+      const writeError = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+      try {
+        const result = await execFile(
+          process.execPath,
+          ["-e", "process.stdout.write('child-output'); process.stderr.write('child-diagnostic')"],
+          { forwardOutput },
+        );
+
+        expect(result).toEqual({ stdout: "child-output", stderr: "child-diagnostic" });
+        expect(write).not.toHaveBeenCalled();
+        expect(writeError).not.toHaveBeenCalled();
+        expect(process.stdout.writableEnded).toBe(false);
+        expect(process.stderr.writableEnded).toBe(false);
+      } finally {
+        write.mockRestore();
+        writeError.mockRestore();
+      }
+    },
+  );
+
+  it("forwards both streams before and after the parent's exit signal", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "exec-live-output-"));
+    const exitSignal = join(directory, "exit");
+    const initialStdout = '{"result":';
+    const finalStdout = '"succeeded"}';
+    const initialStderr = "child-start\n";
+    const finalStderr = "child-finish\n";
+    const stdout = initialStdout + finalStdout;
+    const stderr = initialStderr + finalStderr;
+    const stdoutChunks: string[] = [];
+    const stderrChunks: string[] = [];
+    const write = vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
+      stdoutChunks.push(String(chunk));
+      return true;
+    });
+    const writeError = vi.spyOn(process.stderr, "write").mockImplementation((chunk) => {
+      stderrChunks.push(String(chunk));
+      return true;
+    });
+    const execution = execFile(
+      process.execPath,
+      [
+        "-e",
+        `
+          const { existsSync } = require("node:fs");
+          const interval = setInterval(() => {
+            if (existsSync(process.argv[1])) {
+              clearInterval(interval);
+              process.stdout.write(${JSON.stringify(finalStdout)});
+              process.stderr.write(${JSON.stringify(finalStderr)});
+            }
+          }, 10);
+          process.stdout.write(${JSON.stringify(initialStdout)});
+          process.stderr.write(${JSON.stringify(initialStderr)});
+        `,
+        exitSignal,
+      ],
+      { forwardOutput: true, timeout: 5000 },
+    ).then(
+      (result) => ({ result }),
+      (error: unknown) => ({ error }),
+    );
+    try {
+      await vi.waitFor(
+        () => {
+          expect(stdoutChunks.join("")).toBe(initialStdout);
+          expect(stderrChunks.join("")).toBe(initialStderr);
+        },
+        { timeout: 2000 },
+      );
+
+      await writeFile(exitSignal, "");
+      expect(await execution).toEqual({ result: { stdout, stderr } });
+      expect(stdoutChunks.join("")).toBe(stdout);
+      expect(stderrChunks.join("")).toBe(stderr);
+      expect(process.stdout.writableEnded).toBe(false);
+      expect(process.stderr.writableEnded).toBe(false);
+    } finally {
+      try {
+        await writeFile(exitSignal, "");
+        await execution;
+      } finally {
+        write.mockRestore();
+        writeError.mockRestore();
+        await rm(directory, { recursive: true, force: true });
+      }
+    }
+  });
+
+  it.each([undefined, false, true])(
+    "preserves failure details and forwards output only when enabled (forwardOutput: %s)",
+    async (forwardOutput) => {
+      const stdout = "child-output";
+      const stderr = "child-diagnostic";
+      const stdoutChunks: string[] = [];
+      const stderrChunks: string[] = [];
+      const write = vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
+        stdoutChunks.push(String(chunk));
+        return true;
+      });
+      const writeError = vi.spyOn(process.stderr, "write").mockImplementation((chunk) => {
+        stderrChunks.push(String(chunk));
+        return true;
+      });
+      try {
+        await expect(
+          execFile(
+            process.execPath,
+            [
+              "-e",
+              `process.stdout.write(${JSON.stringify(stdout)}); process.stderr.write(${JSON.stringify(stderr)}); process.exitCode = 7;`,
+            ],
+            forwardOutput === undefined ? undefined : { forwardOutput },
+          ),
+        ).rejects.toMatchObject({ code: 7, stdout, stderr });
+
+        if (forwardOutput) {
+          expect(stdoutChunks.join("")).toBe(stdout);
+          expect(stderrChunks.join("")).toBe(stderr);
+        } else {
+          expect(write).not.toHaveBeenCalled();
+          expect(writeError).not.toHaveBeenCalled();
+        }
+        expect(process.stdout.writableEnded).toBe(false);
+        expect(process.stderr.writableEnded).toBe(false);
+      } finally {
+        write.mockRestore();
+        writeError.mockRestore();
+      }
+    },
+  );
+
+  it("forwards command-specific environment without mutating the parent", async () => {
+    const original = process.env.TSV_EXEC_TEST;
+    const result = await execFile(
+      process.execPath,
+      ["-e", "process.stdout.write(process.env.TSV_EXEC_TEST)"],
+      {
+        env: { ...process.env, TSV_EXEC_TEST: "child-only" },
+      },
+    );
+    expect(result.stdout).toBe("child-only");
+    expect(process.env.TSV_EXEC_TEST).toBe(original);
+  });
+
+  it.each([false, true])("uses debug level for command traces (verbose=%s)", async (verbose) => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    const debug = vi.spyOn(console, "debug").mockImplementation(() => {});
+    try {
+      const result = await execFile(file, args, { logger: new ConsoleLogger(verbose) });
+      expect(result.stdout).toBe(expected);
+      expect(log).not.toHaveBeenCalled();
+      if (verbose) {
+        expect(debug).toHaveBeenCalledWith(`execFile("${file}", ${JSON.stringify(args)})`);
+        expect(debug).toHaveBeenCalledWith(`stdout: '${expected}'`);
+      } else {
+        expect(debug).not.toHaveBeenCalled();
+      }
+    } finally {
+      log.mockRestore();
+      debug.mockRestore();
+    }
+  });
 
   it.each([{}, options])("exec succeeds with default buffer (options: %o)", async (options) => {
     await expect(execFile(file, args, options)).resolves.toEqual({
@@ -168,6 +335,13 @@ describe("execNodeBin", () => {
       execNodeBin("@test/cli", ["cli"], { cwd: root, maxBuffer: 1 }),
     ).rejects.toMatchObject({ code: "ERR_CHILD_PROCESS_STDIO_MAXBUFFER" });
   });
+
+  it("terminates the binary when the caller's timeout expires", async () => {
+    await installCli(root, "cli.cjs", "setInterval(() => {}, 1000)");
+    await expect(
+      execNodeBin("@test/cli", ["cli"], { cwd: root, timeout: 100 }),
+    ).rejects.toMatchObject({ killed: true });
+  });
 });
 
 describe("execNpm", () => {
@@ -196,19 +370,16 @@ describe("execNpm", () => {
   });
 });
 
-describe("execNpmExec", () => {
-  // A command run in the context of "npm exec ___" needs to call
-  // something installed in the workspace. In this case, oxfmt is present
-  // so it is used.
-  it("runs oxfmt", { timeout: 15_000 }, async () => {
-    // npm may emit warnings to stderr (e.g. unknown env config) depending on the
-    // environment, so only assert on stdout here.
-    const result = await execNpmExec(["oxfmt", "--version"], options);
-    expect(result.stdout.trim()).toMatch(/^Version: \d+\.\d+\.\d+$/);
-  });
-});
-
 describe("execPnpm", () => {
+  it("logs command invocations at debug rather than info level", async () => {
+    const logger = new ConsoleLogger();
+    const debug = vi.spyOn(logger, "debug");
+    const info = vi.spyOn(logger, "info");
+    await execPnpm(["--version"], { logger });
+    expect(debug).toHaveBeenCalledWith('execPnpm(["--version"])');
+    expect(info).not.toHaveBeenCalled();
+  });
+
   it("succeeds with --version", async () => {
     await expect(execPnpm(["--version"], options)).resolves.toMatchObject({
       stdout: expect.toSatisfy((v) => semver.valid(String(v)) !== null) as unknown,
@@ -236,6 +407,24 @@ describe("execPnpm", () => {
   it("fails when stdout exceeds maxBuffer", async () => {
     await expect(execPnpm(["--version"], { ...options, maxBuffer: 1 })).rejects.toMatchObject({
       code: "ERR_CHILD_PROCESS_STDIO_MAXBUFFER",
+    });
+  });
+
+  it.each([
+    { stderr: "", messageEnding: "exited with code 7" },
+    { stderr: "command diagnostic", messageEnding: "exited with code 7\ncommand diagnostic" },
+  ])("preserves failure details with stderr $stderr", async ({ stderr, messageEnding }) => {
+    const args = [
+      "exec",
+      "node",
+      "-e",
+      `process.stdout.write('command output'); process.stderr.write(${JSON.stringify(stderr)}); process.exitCode = 7;`,
+    ];
+    await expect(execPnpm(args, options)).rejects.toMatchObject({
+      code: 7,
+      stdout: "command output",
+      stderr,
+      message: `pnpm ${args.join(" ")} ${messageEnding}`,
     });
   });
 

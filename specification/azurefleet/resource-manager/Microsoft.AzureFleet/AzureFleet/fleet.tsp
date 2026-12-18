@@ -80,6 +80,7 @@ model FleetProperties {
   @doc("Configuration Options for Regular instances in Compute Fleet.")
   regularPriorityProfile?: RegularPriorityProfile;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#[])
   @doc("List of VM sizes supported for Compute Fleet")
   vmSizesProfile: Array<VmSizeProfile>;
@@ -92,6 +93,7 @@ model FleetProperties {
   @doc("Represents the configuration for additional locations where Fleet resources may be deployed.")
   additionalLocationsProfile?: AdditionalLocationsProfile;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Compute Profile to use for running user's workloads.")
   computeProfile: ComputeProfile;
 
@@ -122,11 +124,13 @@ model FleetProperties {
 
   /** Zone Allocation Policy for Fleet. */
   @added(Versions.v2026_04_01_preview)
+  @removed(Versions.v2026_08_01)
   zoneAllocationPolicy?: ZoneAllocationPolicy;
 }
 
 @doc("Compute Profile to use for running user's workloads.")
 model ComputeProfile {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("""
     Base Virtual Machine Profile Properties to be specified according to "specification/compute/resource-manager/Microsoft.Compute/ComputeRP/stable/{computeApiVersion}/virtualMachineScaleSet.json#/definitions/VirtualMachineScaleSetVMProfile"
     """)
@@ -426,9 +430,11 @@ union AcceleratorType {
 @added(Versions.v2024_11_01)
 @doc("VMAttributes that will be used to filter VMSizes which will be used to build Fleet.")
 model VMAttributes {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The range of vCpuCount specified from Min to Max. Must be specified if VMAttributes are specified, either Min or Max is required if specified.")
   vCpuCount: VMAttributeMinMaxInteger;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The range of memory specified from Min to Max. Must be specified if VMAttributes are specified, either Min or Max is required if specified.")
   memoryInGiB: VMAttributeMinMaxDouble;
 
@@ -533,6 +539,7 @@ model LocationProfile {
 @added(Versions.v2024_11_01)
 @doc("Represents the configuration for additional locations where Fleet resources may be deployed.")
 model AdditionalLocationsProfile {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#[])
   @doc("The list of location profiles.")
   locationProfiles: Array<LocationProfile>;
@@ -543,10 +550,10 @@ model AdditionalLocationsProfile {
 union FleetMode {
   string,
 
-  /** Default. Managed is the default mode for Compute Fleet where VMs are provisioned via virtual machine scale sets. */
+  /** Default. Managed mode where Compute Fleet provisions the VMs, manages them and their lifecycle. */
   managed: "Managed",
 
-  /** Launch mode for Compute Fleet will directly launch VM instances to be managed by the customer. */
+  /** Launch mode where Compute Fleet launches the VMs and the customer manages them and their lifecycle. */
   launch: "Launch",
 }
 
@@ -567,8 +574,10 @@ union CapacityType {
 
 /** ZoneAllocationPolicy for Compute Fleet. */
 @added(Versions.v2026_04_01_preview)
+@removed(Versions.v2026_08_01)
 model ZoneAllocationPolicy {
   /** Distribution strategy used for zone allocation policy. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   distributionStrategy: ZoneDistributionStrategy;
 
   /** Zone preferences, required when zone distribution strategy is Prioritized. */

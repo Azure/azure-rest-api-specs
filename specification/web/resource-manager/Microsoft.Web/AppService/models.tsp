@@ -1632,6 +1632,7 @@ model AppServiceEnvironment {
   /**
    * Description of the Virtual Network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   virtualNetwork: VirtualNetworkProfile;
 
   /**
@@ -1698,6 +1699,7 @@ model AppServiceEnvironment {
   /**
    * Upgrade Preference
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   upgradePreference?: UpgradePreference = UpgradePreference.None;
 
   /**
@@ -1734,6 +1736,7 @@ model VirtualNetworkProfile {
   /**
    * Resource id of the Virtual Network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   id: string;
 
   /**
@@ -2557,6 +2560,7 @@ model SiteConfig {
   /**
    * .NET Framework version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   netFrameworkVersion?: string = "v4.6";
 
   /**
@@ -2804,6 +2808,7 @@ model SiteConfig {
   /**
    * <code>true</code> to enable local MySQL; otherwise, <code>false</code>.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   localMySqlEnabled?: boolean = false;
 
   /**
@@ -2851,11 +2856,13 @@ model SiteConfig {
   /**
    * Http20Enabled: configures a web site to allow clients to connect over http2.0
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   http20Enabled?: boolean = true;
 
   /**
    * Http20ProxyFlag: Configures a website to allow http2.0 to pass be proxied all the way to the app. 0 = disabled, 1 = pass through all http2 traffic, 2 = pass through gRPC only.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   http20ProxyFlag?: int32 = 0;
 
   /**
@@ -3352,6 +3359,7 @@ model PushSettingsProperties {
   /**
    * Gets or sets a flag indicating whether the Push endpoint is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isPushEnabled: boolean;
 
   /**
@@ -4578,6 +4586,7 @@ model PrivateLinkConnectionState {
 /**
  * Wrapper for a collection of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourcesWrapper {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   value: PrivateLinkResource[];
@@ -4952,6 +4961,7 @@ model AppServicePlanPatchResourceProperties {
    * If <code>true</code>, apps assigned to this App Service plan can be scaled independently.
    * If <code>false</code>, apps assigned to this App Service plan will scale to all instances of the plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   perSiteScaling?: boolean = false;
 
   /**
@@ -5036,6 +5046,7 @@ model AppServicePlanPatchResourceProperties {
    * If <code>true</code>, this App Service Plan will perform availability zone balancing.
    * If <code>false</code>, this App Service Plan will not perform availability zone balancing.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   zoneRedundant?: boolean = false;
 }
 
@@ -5053,6 +5064,7 @@ model HybridConnectionProperties {
   /**
    * The name of the Service Bus relay.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published hybrid connection PUT accepts relayName in both the path and the request body."
   @visibility(Lifecycle.Read, Lifecycle.Create)
   relayName?: string;
 
@@ -5231,12 +5243,14 @@ model VnetGatewayProperties {
   /**
    * The Virtual Network name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published virtual network gateway PUT accepts vnetName in both the path and the request body."
   @visibility(Lifecycle.Read, Lifecycle.Create)
   vnetName?: string;
 
   /**
    * The URI where the VPN package can be downloaded.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @visibility(Lifecycle.Create, Lifecycle.Update)
   vpnPackageUri: string;
 }
@@ -7907,6 +7921,7 @@ model IdentifierProperties {
  * List of available locations (regions or App Service Environments) for
  * deployment of App Service resources.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DeploymentLocations {
   /**
    * Available regions.
@@ -8177,6 +8192,7 @@ model PremierAddOnOfferProperties {
 /**
  * Collection of SKU information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SkuInfos {
   /**
    * Resource type that this SKU applies to.
@@ -9636,6 +9652,7 @@ model SitePatchResourceProperties {
   /**
    * <code>true</code> if site scoped certificates are enabled; otherwise, <code>false</code>.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2026_03_15)
   siteScopedCertificatesEnabled?: boolean = false;
 
@@ -9713,6 +9730,7 @@ model SitePatchResourceProperties {
   /**
    * <code>true</code> to stop SCM (KUDU) site when the app is stopped; otherwise, <code>false</code>. The default is <code>false</code>.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   scmSiteAlsoStopped?: boolean = false;
 
   /**
@@ -9875,6 +9893,7 @@ model SitePatchResourceProperties {
 /**
  * Custom domain analysis.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model CustomHostnameAnalysisResult extends ProxyOnlyResource {
   /**
@@ -11934,6 +11953,7 @@ model MSDeployCore {
 /**
  * MSDeploy log
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model MSDeployLog extends ProxyOnlyResource {
@@ -12195,6 +12215,7 @@ model HostNameBindingProperties {
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model RelayServiceConnectionEntityProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published relay connection PUT accepts entityName in both the path and the request body."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   entityName?: string;
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -13306,6 +13327,7 @@ model PerfMonSample {
 /**
  * Used for getting PHP error logging flag.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model SitePhpErrorLogFlag extends ProxyOnlyResource {
   /**
@@ -13864,6 +13886,7 @@ model SiteExtensionInfoProperties {
    * Provisioning state.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @visibility(Lifecycle.Read)
   provisioningState?: string;
 
   /**
@@ -14831,7 +14854,9 @@ model RetryHistory {
 /**
  * The expression traces.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ExpressionTraces {
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-unknown" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   value?: unknown;
@@ -16517,3 +16542,488 @@ model StaticSitesOperationStatus {
    */
   properties?: StaticSitesOperationStatusProperties;
 }
+
+/**
+ * Defines provisioning states for silo resources.
+ */
+@added(Versions.v2026_08_01)
+union SiloProvisioningState {
+  string,
+
+  /**
+   * Provisioning is in progress.
+   */
+  InProgress: "InProgress",
+
+  /**
+   * Provisioning succeeded.
+   */
+  Succeeded: "Succeeded",
+
+  /**
+   * Provisioning failed.
+   */
+  Failed: "Failed",
+
+  /**
+   * Provisioning was canceled.
+   */
+  Canceled: "Canceled",
+
+  /**
+   * Resource is being deleted asynchronously.
+   */
+  Deleting: "Deleting",
+
+  /**
+   * Silo is routable and serving its previous revision, but the last background sync failed to converge. Distinct from Failed, which means there is no usable silo.
+   */
+  Degraded: "Degraded",
+}
+
+/**
+ * Traffic routing mode for silo failover.
+ */
+@added(Versions.v2026_08_01)
+union SiloFailOverMode {
+  string,
+
+  /**
+   * Silo is in active mode.
+   */
+  Active: "Active",
+
+  /**
+   * Silo is in passive mode.
+   */
+  Passive: "Passive",
+
+  /**
+   * Silo failover mode is unknown.
+   */
+  Unknown: "Unknown",
+}
+
+/**
+ * Networking override configuration for a site silo.
+ */
+@added(Versions.v2026_08_01)
+model SiloNetworkingOverride {
+  /**
+   * Virtual network subnet resource ID override for the silo.
+   */
+  vnetIntegrationOverride?: string;
+}
+
+/**
+ * Represents traffic configuration for a single endpoint (region).
+ */
+@added(Versions.v2026_08_01)
+model EndpointTrafficConfig {
+  /**
+   * Normalized Azure region name (for example, eastus, westus).
+   */
+  region: string;
+
+  /**
+   * Priority of the endpoint (1-1000). Lower values receive traffic first in priority routing.
+   */
+  @minValue(1)
+  @maxValue(1000)
+  priority?: int32;
+
+  /**
+   * Weight of the endpoint (1-1000). Higher values receive proportionally more traffic in weighted routing.
+   */
+  @minValue(1)
+  @maxValue(1000)
+  weight?: int32;
+
+  /**
+   * Whether the weight was auto-computed from the silo's worker count.
+   */
+  isWeightAutoComputed?: boolean;
+}
+
+/**
+ * Site silo resource specific properties.
+ */
+@added(Versions.v2026_08_01)
+model SiteSiloProperties {
+  /**
+   * Azure region of the site silo, retained for compatibility. When supplied, it must identify the same region as the required root location.
+   */
+  siloLocation?: string;
+
+  /**
+   * Name of the primary site.
+   */
+  primarySiteName?: string;
+
+  /**
+   * Region of the primary site.
+   */
+  primaryLocation: string;
+
+  /**
+   * Status of the silo traffic endpoint.
+   */
+  endpointStatus?: string;
+
+  /**
+   * Traffic mode for the site silo's Traffic Manager profile.
+   */
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  trafficMode?: SiloFailOverMode;
+
+  /**
+   * Networking overrides for the silo.
+   */
+  networkingOverride?: SiloNetworkingOverride;
+
+  /**
+   * Provisioning state of the silo.
+   */
+  @visibility(Lifecycle.Read)
+  provisioningState?: SiloProvisioningState;
+
+  /**
+   * Customer-facing, translated detail describing why the silo is Failed or Degraded. Null when the silo is healthy.
+   */
+  @visibility(Lifecycle.Read)
+  provisioningDetails?: string;
+
+  /**
+   * Stable machine-readable error code paired with provisioningDetails. Null when the silo is healthy.
+   */
+  @visibility(Lifecycle.Read)
+  errorCode?: string;
+
+  /**
+   * Whether the silo should follow the last known good revision.
+   */
+  followLastKnownGood?: boolean;
+
+  /**
+   * Monotonic revision number currently applied to this silo.
+   */
+  @visibility(Lifecycle.Read)
+  revisionNumber?: int64;
+
+  /**
+   * Default host name of the silo site.
+   */
+  @visibility(Lifecycle.Read)
+  defaultHostName?: string;
+
+  /**
+   * Global host name for the site group.
+   */
+  @visibility(Lifecycle.Read)
+  globalHostName?: string;
+
+  /**
+   * Health monitoring status of the silo endpoint.
+   */
+  @visibility(Lifecycle.Read)
+  monitorStatus?: string;
+
+  /**
+   * Time when the silo was created.
+   */
+  @visibility(Lifecycle.Read)
+  createdTime?: utcDateTime;
+
+  /**
+   * Time when the silo was last modified.
+   */
+  @visibility(Lifecycle.Read)
+  lastModifiedTime?: utcDateTime;
+
+  /**
+   * Inbound IPv4 address used by the silo.
+   */
+  @visibility(Lifecycle.Read)
+  inboundIpAddress?: string;
+
+  /**
+   * All possible inbound IPv4 addresses for the silo.
+   */
+  @visibility(Lifecycle.Read)
+  possibleInboundIpAddresses?: string;
+
+  /**
+   * Inbound IPv6 address used by the silo.
+   */
+  @visibility(Lifecycle.Read)
+  inboundIpv6Address?: string;
+
+  /**
+   * All possible inbound IPv6 addresses for the silo.
+   */
+  @visibility(Lifecycle.Read)
+  possibleInboundIpv6Addresses?: string;
+
+  /**
+   * Outbound IPv4 addresses used by the silo.
+   */
+  @visibility(Lifecycle.Read)
+  outboundIpAddresses?: string;
+
+  /**
+   * All possible outbound IPv4 addresses for the silo stamp.
+   */
+  @visibility(Lifecycle.Read)
+  possibleOutboundIpAddresses?: string;
+
+  /**
+   * Outbound IPv6 addresses used by the silo.
+   */
+  @visibility(Lifecycle.Read)
+  outboundIpv6Addresses?: string;
+
+  /**
+   * All possible outbound IPv6 addresses for the silo stamp.
+   */
+  @visibility(Lifecycle.Read)
+  possibleOutboundIpv6Addresses?: string;
+}
+
+/**
+ * App Service plan silo resource specific properties.
+ */
+@added(Versions.v2026_08_01)
+model ServerFarmSiloProperties {
+  /**
+   * Azure region of the App Service plan silo, retained for compatibility. When supplied, it must identify the same region as the required root location.
+   */
+  siloLocation?: string;
+
+  /**
+   * Name of the primary App Service plan.
+   */
+  primaryServerFarmName?: string;
+
+  /**
+   * Region of the primary App Service plan.
+   */
+  primaryLocation: string;
+
+  /**
+   * Instance number override for the silo.
+   */
+  instanceNumberOverride?: int32;
+
+  /**
+   * Zone redundancy override for the silo.
+   */
+  zoneRedundantOverride?: boolean;
+
+  /**
+   * Provisioning state of the silo.
+   */
+  @visibility(Lifecycle.Read)
+  provisioningState?: SiloProvisioningState;
+
+  /**
+   * Customer-facing, translated detail describing why the silo is Failed or Degraded. Null when the silo is healthy.
+   */
+  @visibility(Lifecycle.Read)
+  provisioningDetails?: string;
+
+  /**
+   * Stable machine-readable error code paired with provisioningDetails. Null when the silo is healthy.
+   */
+  @visibility(Lifecycle.Read)
+  errorCode?: string;
+
+  /**
+   * Time when the silo was created.
+   */
+  @visibility(Lifecycle.Read)
+  createdTime?: utcDateTime;
+
+  /**
+   * Time when the silo was last modified.
+   */
+  @visibility(Lifecycle.Read)
+  lastModifiedTime?: utcDateTime;
+}
+
+/**
+ * Nonpaged virtual network inspection response for an App Service plan silo.
+ */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+@added(Versions.v2026_08_01)
+model ServerFarmSiloVnetIntegrationsResult {
+  /**
+   * Identifier returned by the service for the backing plan's virtual network integrations, not the customer-facing silo.
+   */
+  @visibility(Lifecycle.Read)
+  id?: string;
+
+  /**
+   * Name of the inspection response, when one is available.
+   */
+  @visibility(Lifecycle.Read)
+  name?: string;
+
+  /**
+   * Resource type returned by the service for the backing plan's virtual network integrations.
+   */
+  @visibility(Lifecycle.Read)
+  type?: string;
+
+  /**
+   * Azure region returned by the service for the backing plan.
+   */
+  @visibility(Lifecycle.Read)
+  location?: string;
+
+  /**
+   * Subnet integrations and their allocation metadata. An empty array indicates no integrations.
+   */
+  @visibility(Lifecycle.Read)
+  @identifiers(#["subnetResourceId"])
+  properties?: ServerFarmSiloVnetIntegration[];
+}
+
+/**
+ * Subnet integration and allocation information for an App Service plan silo.
+ */
+@added(Versions.v2026_08_01)
+model ServerFarmSiloVnetIntegration {
+  /**
+   * Resource ID of the integration subnet.
+   */
+  @visibility(Lifecycle.Read)
+  subnetResourceId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.Network/virtualNetworks/subnets";
+    }
+  ]>;
+
+  /**
+   * IP address allocation counts for the subnet.
+   */
+  @visibility(Lifecycle.Read)
+  subnetIpAllocation?: ServerFarmSiloSubnetIpAllocation;
+
+  /**
+   * Resources connected to the subnet.
+   */
+  @visibility(Lifecycle.Read)
+  resourceAllocation?: ServerFarmSiloResourceAllocation;
+}
+
+/**
+ * IP address allocation counts for an integration subnet.
+ */
+@added(Versions.v2026_08_01)
+model ServerFarmSiloSubnetIpAllocation {
+  /**
+   * Number of subnet IP addresses available.
+   */
+  @visibility(Lifecycle.Read)
+  subnetIpAddressesAvailable?: int32;
+
+  /**
+   * Number of subnet IP addresses in use.
+   */
+  @visibility(Lifecycle.Read)
+  subnetIpAddressesUsed?: int32;
+}
+
+/**
+ * Resource IDs reported by the service for resources connected to an integration subnet.
+ */
+@added(Versions.v2026_08_01)
+model ServerFarmSiloResourceAllocation {
+  /**
+   * Resource IDs of the connected App Service plans, including backing replica plans.
+   */
+  @visibility(Lifecycle.Read)
+  connectedServerFarmsId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.Web/serverfarms";
+    }
+  ]>[];
+
+  /**
+   * Resource IDs of the connected apps, including backing replica apps.
+   */
+  @visibility(Lifecycle.Read)
+  connectedSitesId?: Azure.Core.armResourceIdentifier<[
+    {
+      type: "Microsoft.Web/sites";
+    }
+  ]>[];
+}
+
+/**
+ * Managed traffic configuration resource specific properties.
+ */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "ManagedTrafficConfig is a synchronous singleton configuration resource updated via a non-LRO PUT; the service does not surface a provisioning state for it."
+@added(Versions.v2026_08_01)
+model ManagedTrafficConfigProperties {
+  /**
+   * Traffic routing mode: Active (weighted) or Passive (priority-based failover).
+   */
+  trafficMode?: SiloFailOverMode;
+
+  /**
+   * Per-region endpoint configurations controlling weight and priority.
+   */
+  @identifiers(#["region"])
+  endpoints?: EndpointTrafficConfig[];
+}
+
+/**
+ * Last known good resource specific properties.
+ */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "LastKnownGood is a read-only marker resource read synchronously; the service does not surface a provisioning state for it."
+@added(Versions.v2026_08_01)
+model LastKnownGoodProperties {
+  /**
+   * Name of the primary site.
+   */
+  @visibility(Lifecycle.Read)
+  siteName?: string;
+
+  /**
+   * Time when the last known good revision was created.
+   */
+  @visibility(Lifecycle.Read)
+  createdTime?: utcDateTime;
+
+  /**
+   * Monotonic revision number that was marked as last known good.
+   */
+  @visibility(Lifecycle.Read)
+  revisionNumber?: int64;
+}
+
+/**
+ * Collection of site silos.
+ */
+@added(Versions.v2026_08_01)
+model SiteSiloCollection is Azure.Core.Page<SiteSilo>;
+
+/**
+ * Collection of App Service plan silos.
+ */
+@added(Versions.v2026_08_01)
+model ServerFarmSiloCollection is Azure.Core.Page<ServerFarmSilo>;
+
+/**
+ * Collection of managed traffic configurations.
+ */
+@added(Versions.v2026_08_01)
+model ManagedTrafficConfigCollection
+  is Azure.Core.Page<ManagedTrafficConfigResource>;
+
+/**
+ * Collection of last known good resources.
+ */
+@added(Versions.v2026_08_01)
+model LastKnownGoodCollection is Azure.Core.Page<LastKnownGoodResource>;

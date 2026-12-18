@@ -69,6 +69,7 @@ interface SubscriptionOperationGroup {
   /**
    * Accept subscription ownership status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @autoRoute
   @get
   acceptOwnershipStatus is ArmProviderActionSync<

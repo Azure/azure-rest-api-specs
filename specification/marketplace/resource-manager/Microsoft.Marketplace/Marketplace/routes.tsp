@@ -19,6 +19,7 @@ interface PrivateStoreCollectionOperationGroup {
   /**
    * Delete Private store collection. This is a workaround.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-private-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.ResourceManager.Private.legacyResourceOperation(Collection, "action")
   @route("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}")
@@ -39,6 +40,7 @@ interface PrivateStoreCollectionOperationGroup {
     collectionId: string,
 
     #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing post.payload retains its request-body shape; preserve wire compatibility."
     @bodyRoot
     payload?: Operation,
   ): OkResponse | ErrorResponse;
@@ -49,6 +51,7 @@ interface PrivateStoreCollectionOfferOperationGroup {
   /**
    * Delete Private store offer. This is a workaround.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-private-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.ResourceManager.Private.legacyResourceOperation(Offer, "action")
   @route("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/offers/{offerId}")
@@ -75,6 +78,7 @@ interface PrivateStoreCollectionOfferOperationGroup {
     offerId: string,
 
     #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+    #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing post.payload retains its request-body shape; preserve wire compatibility."
     @bodyRoot
     payload?: Operation,
   ): OkResponse | ErrorResponse;

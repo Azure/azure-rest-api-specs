@@ -43,6 +43,7 @@ interface GlobalRulestackResources {
   /**
    * Get a GlobalRulestackResource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   get is ArmResourceRead<
     GlobalRulestackResource,
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters
@@ -51,6 +52,7 @@ interface GlobalRulestackResources {
   /**
    * Create a GlobalRulestackResource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     GlobalRulestackResource,
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters
@@ -59,6 +61,7 @@ interface GlobalRulestackResources {
   /**
    * Update a GlobalRulestackResource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     GlobalRulestackResource,
@@ -69,6 +72,7 @@ interface GlobalRulestackResources {
   /**
    * Delete a GlobalRulestackResource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -125,14 +129,17 @@ interface GlobalRulestackResources {
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,
     Parameters = {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listAdvancedSecurityObjects POST contract uses skip in the query; preserve wire compatibility."
       @query("skip")
       skip?: string;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listAdvancedSecurityObjects POST contract uses top in the query; preserve wire compatibility."
       @query("top")
       top?: int32;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listAdvancedSecurityObjects POST contract uses type in the query; preserve wire compatibility."
       @query("type")
       type: AdvSecurityObjectTypeEnum;
     }
@@ -150,18 +157,22 @@ interface GlobalRulestackResources {
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,
     Parameters = {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listAppIds POST contract uses appIdVersion in the query; preserve wire compatibility."
       @query("appIdVersion")
       appIdVersion?: string;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listAppIds POST contract uses appPrefix in the query; preserve wire compatibility."
       @query("appPrefix")
       appPrefix?: string;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listAppIds POST contract uses skip in the query; preserve wire compatibility."
       @query("skip")
       skip?: string;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listAppIds POST contract uses top in the query; preserve wire compatibility."
       @query("top")
       top?: int32;
     }
@@ -179,10 +190,12 @@ interface GlobalRulestackResources {
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,
     Parameters = {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listCountries POST contract uses skip in the query; preserve wire compatibility."
       @query("skip")
       skip?: string;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listCountries POST contract uses top in the query; preserve wire compatibility."
       @query("top")
       top?: int32;
     }
@@ -212,10 +225,12 @@ interface GlobalRulestackResources {
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,
     Parameters = {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listPredefinedUrlCategories POST contract uses skip in the query; preserve wire compatibility."
       @query("skip")
       skip?: string;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listPredefinedUrlCategories POST contract uses top in the query; preserve wire compatibility."
       @query("top")
       top?: int32;
     }
@@ -233,14 +248,17 @@ interface GlobalRulestackResources {
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,
     Parameters = {
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listSecurityServices POST contract uses skip in the query; preserve wire compatibility."
       @query("skip")
       skip?: string;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listSecurityServices POST contract uses top in the query; preserve wire compatibility."
       @query("top")
       top?: int32;
 
       #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listSecurityServices POST contract uses type in the query; preserve wire compatibility."
       @query("type")
       type: SecurityServicesTypeEnum;
     }

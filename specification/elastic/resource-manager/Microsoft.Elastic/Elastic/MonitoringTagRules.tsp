@@ -24,36 +24,12 @@ model MonitoringTagRules
     NamePattern = "^.*$"
   >;
 }
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-interface TagRulesCreateOrUpdateResourceOps
-  extends Azure.ResourceManager.Legacy.LegacyOperations<
-      {
-        ...ApiVersionParameter,
-        ...SubscriptionIdParameter,
-        ...ResourceGroupParameter,
-        ...Azure.ResourceManager.Legacy.Provider,
-      },
-      {
-        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-        @path
-        @segment("monitors")
-        @pattern("^.*$")
-        monitorName: string,
-
-        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-        @path
-        @segment("tagRules")
-        @pattern("^.*$")
-        ruleSetName: string,
-      },
-      ErrorType = ResourceProviderDefaultErrorResponse
-    > {}
-
 @armResourceOperations
 interface TagRules {
   /**
    * Get detailed information about a tag rule set for a given Elastic monitor resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   get is ArmResourceRead<
     MonitoringTagRules,
     Error = ResourceProviderDefaultErrorResponse
@@ -62,16 +38,19 @@ interface TagRules {
   /**
    * Create or update a tag rule set for a given Elastic monitor resource, enabling fine-grained control over observability based on resource tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  createOrUpdate is TagRulesCreateOrUpdateResourceOps.CreateOrUpdateAsync<
+  createOrUpdate is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     MonitoringTagRules,
     Response = ArmResourceUpdatedResponse<MonitoringTagRules>,
+    Error = ResourceProviderDefaultErrorResponse,
     OptionalRequestBody = true
   >;
 
   /**
    * Delete a tag rule set for a given Elastic monitor resource, removing fine-grained control over observability based on resource tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     MonitoringTagRules,
@@ -85,6 +64,7 @@ interface TagRules {
   /**
    * List all tag rules for a given Elastic monitor resource, helping you manage fine-grained control over observability based on resource tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   list is ArmResourceListByParent<
     MonitoringTagRules,
     Response = ArmResponse<MonitoringTagRulesListResponse>,

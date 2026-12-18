@@ -32,6 +32,9 @@ model AcsIncomingCallEventData {
   /** The communication identifier on behalf of whom the call is made. */
   onBehalfOf?: CommunicationIdentifierModel;
 
+  /** Display metadata associated with the incoming call arrival. */
+  callArrivalDisplayInfo?: AcsIncomingCallCallArrivalDisplayInfo;
+
   /** CorrelationId (CallId). */
   correlationId?: string;
 }
@@ -1313,14 +1316,97 @@ model AcsIncomingCallCustomContext {
   /** Voip Headers for incoming call */
   @visibility(Lifecycle.Read)
   voipHeaders: Record<string>;
+
+  /** Teams phone call details associated with the incoming call. */
+  teamsPhoneCallDetails?: AcsIncomingCallTeamsPhoneCallDetails;
+}
+
+/** Display metadata associated with an incoming call arrival. */
+model AcsIncomingCallCallArrivalDisplayInfo {
+  /** The destination resource account's Microsoft Teams tenant ID. */
+  teamsTenantId?: string;
+
+  /** The E.164 number dialed for the incoming call. */
+  destinationPhoneNumber?: string;
+}
+
+/** Teams phone call details associated with an incoming call. */
+model AcsIncomingCallTeamsPhoneCallDetails {
+  /** Details about the original caller. */
+  teamsPhoneCallerDetails?: AcsIncomingCallTeamsPhoneCallerDetails;
+
+  /** Details about the entity that created the call details. */
+  teamsPhoneSourceDetails?: AcsIncomingCallTeamsPhoneSourceDetails;
+
+  /** The identifier for the call session. */
+  sessionId?: string;
+
+  /** The intent of the call. */
+  intent?: string;
+
+  /** A short description of the reason for the call. */
+  callTopic?: string;
+
+  /** A summary of the call. */
+  callContext?: string;
+
+  /** The URL for fetching the call transcript. */
+  transcriptUrl?: string;
+
+  /** The sentiment of the call. */
+  callSentiment?: string;
+
+  /** Recommended actions for resolving the caller's issue. */
+  suggestedActions?: string;
+}
+
+/** Details about the original Teams phone caller. */
+model AcsIncomingCallTeamsPhoneCallerDetails {
+  /** The caller's communication identifier. */
+  caller?: CommunicationIdentifierModel;
+
+  /** The caller's name. */
+  name?: string;
+
+  /** The caller's phone number. */
+  phoneNumber?: string;
+
+  /** The caller's record identifier. */
+  recordId?: string;
+
+  /** The URL to display information about the caller. */
+  screenPopUrl?: string;
+
+  /** Whether the caller was authenticated. */
+  isAuthenticated?: boolean;
+
+  /** Additional caller information keyed by field name. */
+  additionalCallerInformation?: Record<string>;
+}
+
+/** Details about the entity that supplied the Teams phone call details. */
+model AcsIncomingCallTeamsPhoneSourceDetails {
+  /** The communication identifier of the source entity. */
+  source?: CommunicationIdentifierModel;
+
+  /** The ISO 639 language of the source entity. */
+  language?: string;
+
+  /** The status of the source entity. */
+  status?: string;
+
+  /** The intended targets keyed by target name. */
+  intendedTargets?: Record<CommunicationIdentifierModel>;
 }
 
 /** The type of engagement user have with email. */
 union AcsUserEngagement {
   /** View */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "view",
 
   /** Click */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "click",
 
   string,
@@ -1350,6 +1436,7 @@ model CommunicationIdentifierModel {
 /** Communication model identifier kind */
 union CommunicationIdentifierModelKind {
   /** Unknown */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "unknown",
 
   /** Communication User */
@@ -1621,9 +1708,11 @@ union AcsInteractiveReplyKind {
 /** Chat Retention Policy kind */
 union AcsChatRetentionPolicyKind {
   /** None */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "none",
 
   /** ThreadCreationDate */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "threadCreationDate",
 
   string,
@@ -1632,9 +1721,11 @@ union AcsChatRetentionPolicyKind {
 /** Chat Thread Deletion Reason Type */
 union AcsChatThreadDeletedReasonType {
   /** DeletedByUser */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "deletedByUser",
 
   /** DeletedByPolicy */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "deletedByPolicy",
 
   string,
@@ -1651,21 +1742,27 @@ union AcsMessageChannelKind {
 /** Message delivery status */
 union AcsMessageDeliveryStatus {
   /** Read */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "read",
 
   /** Delivered */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "delivered",
 
   /** Failed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "failed",
 
   /** Sent */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "sent",
 
   /** Warning */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "warning",
 
   /** Unknown */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "unknown",
 
   string,
@@ -1674,21 +1771,27 @@ union AcsMessageDeliveryStatus {
 /** Worker properties that can be updated */
 union AcsRouterUpdatedWorkerProperty {
   /** AvailableForOffers */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "AvailableForOffers",
 
   /** TotalCapacity */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "TotalCapacity",
 
   /** QueueAssignments */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "QueueAssignments",
 
   /** Labels */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Labels",
 
   /** Tags */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Tags",
 
   /** ChannelConfigurations */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "ChannelConfigurations",
 
   string,
@@ -1697,9 +1800,11 @@ union AcsRouterUpdatedWorkerProperty {
 /** Call ended participant kind. */
 union AcsCallEndedByKind {
   /** Participant */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Participant",
 
   /** MicrosoftInternal */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "MicrosoftInternal",
 
   string,
@@ -1708,18 +1813,23 @@ union AcsCallEndedByKind {
 /** Call participant kind. */
 union AcsCallParticipantKind {
   /** Attendee */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Attendee",
 
   /** Presenter */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Presenter",
 
   /** Organizer */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Organizer",
 
   /** Consumer */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Consumer",
 
   /** Collaborator */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Collaborator",
 
   string,
@@ -1728,12 +1838,15 @@ union AcsCallParticipantKind {
 /** Communication cloud environment model. */
 union CommunicationCloudEnvironmentModel {
   /** Public */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "public",
 
   /** Dod */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "dod",
 
   /** Gcch */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "gcch",
 
   string,

@@ -1,3 +1,5 @@
+using TypeSpec.Versioning;
+
 namespace Microsoft.ContainerRegistry;
 
 /**
@@ -133,12 +135,14 @@ model WebhookPropertiesUpdateParameters {
   /**
    * The service URI for the webhook to post notifications.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @secret
   serviceUri?: string;
 
   /**
    * Custom headers that will be added to the webhook notifications.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @secret
   customHeaders?: Record<string>;
@@ -418,12 +422,23 @@ model CallbackConfig {
   /**
    * The service URI for the webhook to post notifications.
    */
-  serviceUri: string;
+  @typeChangedFrom(Versions.vLatestPreview, string)
+  serviceUri: SecretString;
+
+  /**
+   * Custom headers that will be added to the webhook notifications.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "HTTP header names are customer-defined; a fixed property schema cannot enumerate them. This legacy projection preserves the published customHeaders dictionary."
+  @removed(Versions.vLatestPreview)
+  @renamedFrom(Versions.vLatestPreview, "customHeaders")
+  customHeadersLegacy?: Record<string>;
 
   /**
    * Custom headers that will be added to the webhook notifications.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.vLatestPreview)
+  @secret
   customHeaders?: Record<string>;
 }
 

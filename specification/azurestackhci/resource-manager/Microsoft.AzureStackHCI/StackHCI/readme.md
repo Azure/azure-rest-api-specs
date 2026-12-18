@@ -29,7 +29,7 @@ title: AzureStackHCIClient
 description: Azure Stack HCI management service
 openapi-type: arm
 openapi-subtype: rpaas
-tag: package-preview-2026-10-15-preview
+tag: package-preview-2027-01-15-preview
 
 directive:
   - from: edgeDevices.json
@@ -336,6 +336,24 @@ suppressions:
       - $.definitions.DownloadOsProfile.properties.gpgPubKey
 ```
 
+### Tag: package-2027-01-01
+
+These settings apply only when `--tag=package-2027-01-01` is specified on the command line.
+
+```yaml $(tag) == 'package-2027-01-01'
+input-file:
+  - stable/2027-01-01/hci.json
+```
+
+### Tag: package-preview-2027-01-15-preview
+
+These settings apply only when `--tag=package-preview-2027-01-15-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-preview-2027-01-15-preview'
+input-file:
+  - preview/2027-01-15-preview/hci.json
+```
+
 ### Tag: package-2026-10-01
 
 These settings apply only when `--tag=package-2026-10-01` is specified on the command line.
@@ -343,6 +361,15 @@ These settings apply only when `--tag=package-2026-10-01` is specified on the co
 ```yaml $(tag) == 'package-2026-10-01'
 input-file:
   - stable/2026-10-01/hci.json
+```
+
+### Tag: package-preview-2026-11-01-preview
+
+These settings apply only when `--tag=package-preview-2026-11-01-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-preview-2026-11-01-preview'
+input-file:
+  - preview/2026-11-01-preview/hci.json
 ```
 
 ### Tag: package-preview-2026-10-15-preview
@@ -921,4 +948,3 @@ See configuration in [readme.csharp.md](./readme.csharp.md)
 ## AzureResourceSchema
 
 See configuration in [readme.azureresourceschema.md](./readme.azureresourceschema.md)
-

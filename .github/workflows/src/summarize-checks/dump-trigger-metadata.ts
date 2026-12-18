@@ -1,9 +1,9 @@
-import type { WebhookEvent } from "../github.ts";
+import type { GitHubScriptArgs, WebhookEvent } from "@azure-tools/github-core/github";
 
 export default function dumpTriggerMetadata({
   context,
   core,
-}: Pick<import("@actions/github-script").AsyncFunctionArguments, "context" | "core">) {
+}: Pick<GitHubScriptArgs, "context" | "core">) {
   core.info(`Event name: ${context.eventName}`);
   core.info(`Action: ${context.payload.action}`);
 
@@ -38,15 +38,5 @@ export default function dumpTriggerMetadata({
           core.info(`🔗 Associated PR: ${prUrl}`);
         });
     }
-  } else if (context.eventName === "pull_request_target" && context.payload.pull_request) {
-    const payload = context.payload as WebhookEvent<"pull-request">;
-
-    const pr = payload.pull_request;
-    core.info(`PR number: ${pr.number}`);
-    core.info(`PR title: ${pr.title}`);
-    core.info(`PR state: ${pr.state}`);
-    core.info(`PR head SHA: ${pr.head.sha}`);
-    core.info(`PR base branch: ${pr.base.ref}`);
-    core.info(`🔗 PR URL: ${pr.html_url}`);
   }
 }
