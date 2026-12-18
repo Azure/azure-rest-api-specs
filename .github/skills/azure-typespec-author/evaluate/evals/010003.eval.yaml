@@ -1,0 +1,54 @@
+name: azure-typespec-author-eval
+description: disambiguate generic and java.lang type names for java
+version: "1.0"
+type: capability
+tags:
+  area: naming
+environment: azsdk-mcp
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-6.2-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: 010003-plan-java-generic-type-names-forced
+    tags:
+      suite: naming
+      mode: forced
+      language: java
+    prompt: |
+      Use the azure-typespec-author skill to plan Java names for a new, never-shipped
+      data-plane certificates TypeSpec project. It declares model Error, documented as
+      certificate operation error details, and model Contact, documented as a certificate
+      contact.
+    rubric:
+      - Flags Error as colliding with java.lang.Error and Contact as too generic for the shared models package.
+      - Proposes Java-scoped names with the documented certificate context, such as CertificateOperationError and CertificateContact.
+    constraints:
+      max_turns: 14
+      max_tokens: 20000
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-typespec-author
+            - azure-typespec-sdk-naming
+      - type: tool-calls
+        config:
+          required:
+            - name: ^(view|powershell|bash|rg)$
+              pattern: java-naming\.md
+          disallowed:
+            - name: azsdk_
+            - name: ^(edit|create|apply_patch)$
+      - type: prompt
+        config:
+          model: gpt-6.2-sol
+          scoring: binary
+          threshold: 1
+          prompt: >-
+            Pass only if all rubric criteria are met. Judge naming recommendations,
+            not response formatting. Reject unsupported claims that changes were
+            applied or generated names were verified.
