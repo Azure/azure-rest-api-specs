@@ -4410,11 +4410,13 @@ model UpdateIntegrationRuntimeRequest {
   /**
    * Enables or disables the auto-update feature of the self-hosted integration runtime. See https://go.microsoft.com/fwlink/?linkid=854189.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   autoUpdate?: IntegrationRuntimeAutoUpdate;
 
   /**
    * The time offset (in hours) in the day, e.g., PT03H is 3 hours. The integration runtime auto update will happen on that time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   updateDelayOffset?: string;
 }
 
@@ -4462,6 +4464,7 @@ model IntegrationRuntimeStatus {
 /**
  * Azure-SSIS integration runtime outbound network dependency endpoints.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model IntegrationRuntimeOutboundNetworkDependenciesEndpointsResponse {
   /**
    * The list of outbound network dependency endpoints.
@@ -4885,6 +4888,7 @@ model UpdateIntegrationRuntimeNodeRequest {
   /**
    * The number of concurrent jobs permitted to run on the integration runtime node. Values between 1 and maxConcurrentJobs(inclusive) are allowed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(1)
   concurrentJobsLimit?: int32;
 }
@@ -6376,6 +6380,7 @@ model PrivateEndpoint {
 /**
  * Wrapper for a collection of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourcesWrapper {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @pageItems
@@ -10723,6 +10728,7 @@ model IntegrationRuntimeComputeProperties {
   /**
    * The location for managed integration runtime. The supported regions could be found on https://docs.microsoft.com/en-us/azure/data-factory/data-factory-data-movement-activities
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   location?: string;
 
   /**
@@ -18488,6 +18494,7 @@ model HDInsightOnDemandLinkedServiceTypeProperties {
   /**
    * Custom script actions to run on HDI ondemand cluster once it's up. Please refer to https://docs.microsoft.com/en-us/azure/hdinsight/hdinsight-hadoop-customize-cluster-linux?toc=%2Fen-us%2Fazure%2Fhdinsight%2Fr-server%2FTOC.json&bc=%2Fen-us%2Fazure%2Fbread%2Ftoc.json#understanding-script-actions.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   @identifiers(#["name"])
   scriptActions?: ScriptAction[];
 

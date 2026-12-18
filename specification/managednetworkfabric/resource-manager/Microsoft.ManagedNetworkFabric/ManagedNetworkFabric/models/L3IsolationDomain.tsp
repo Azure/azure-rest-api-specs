@@ -79,11 +79,13 @@ model L3IsolationDomainProperties {
 
 @doc("List of IPv4 and IPv6 aggregate routes.")
 model AggregateRouteConfiguration {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of IPv4 Route prefixes.")
   @Azure.ResourceManager.identifiers(#["prefix"])
   @minItems(1)
   ipv4Routes?: AggregateRoute[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of Ipv6Routes prefixes.")
   @Azure.ResourceManager.identifiers(#["prefix"])
   @minItems(1)
@@ -92,6 +94,7 @@ model AggregateRouteConfiguration {
 
 @doc("List of IPv4 and IPv6 aggregate routes.")
 model AggregateRoutePatchConfiguration {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of IPv4 Route prefixes.")
   @Azure.ResourceManager.identifiers(#["prefix"])
   @minItems(1)
@@ -104,6 +107,7 @@ model AggregateRoutePatchConfiguration {
   @added(Versions.v2025_07_15)
   ipv4Routes?: AggregateRoute[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of Ipv6Routes prefixes.")
   @Azure.ResourceManager.identifiers(#["prefix"])
   @minItems(1)

@@ -75,6 +75,7 @@ interface GitHubOAuthResponses {
   /**
    * Callback URL to hit once authenticated with GitHub App to have the service store the OAuth token.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Callback URL to hit once authenticated with GitHub App to have the service store the OAuth token.")

@@ -848,12 +848,14 @@ model UserDefinedResourcesProperties {
   /**
    * Azure Resource Graph query which represents the security solution's user defined resources. Required to start with "where type != "Microsoft.Devices/IotHubs""
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   query: string | null;
 
   /**
    * List of Azure subscription ids on which the user defined resources query should be executed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   querySubscriptions: UserDefinedResourcesPropertiesConstrainedString[] | null;
 }
@@ -876,6 +878,7 @@ model RecommendationConfigurationProperties {
   /**
    * Recommendation status. When the recommendation status is disabled recommendations are not generated.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status: RecommendationConfigStatus = RecommendationConfigStatus.Enabled;
 }
 

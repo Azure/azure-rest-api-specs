@@ -227,6 +227,7 @@ interface Accounts {
   /**
    * List available SKUs for the requested Cognitive Services account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("CognitiveServicesAccounts")
   @get
   @action("skus")
@@ -239,6 +240,7 @@ interface Accounts {
   /**
    * Get usages for the requested Cognitive Services account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("CognitiveServicesAccounts")
   @get
   @action("usages")
@@ -271,6 +273,7 @@ interface Accounts {
   /**
    * Gets the private link resources that need to be created for a Cognitive Services account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("PrivateLinkResources")
   @get
   @action("privateLinkResources")
@@ -364,12 +367,14 @@ interface DeletedAccounts {
   /**
    * Returns a Cognitive Services account specified by the parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @tag("CognitiveServicesAccounts")
   get is DeletedAccountOps.Read<Account>;
 
   /**
    * Deletes a Cognitive Services account from the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Delete response codes for 'get' match existing service endpoint behavior"
   @tag("CognitiveServicesAccounts")
   purge is DeletedAccountOps.DeleteWithoutOkAsync<

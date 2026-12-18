@@ -876,6 +876,7 @@ model ResourceGroupPatchable {
   /**
    * The name of the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: string;
 
   /**
@@ -1040,6 +1041,7 @@ model TagsPatchResource {
   /**
    * The operation type for the patch API.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   operation?: TagsPatchOperation;
 
   /**

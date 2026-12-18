@@ -4071,6 +4071,7 @@ model AddressDetails {
   /**
    * Address line 1.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   addressLine1: string;
 
@@ -4097,6 +4098,7 @@ model AddressDetails {
   /**
    * Country code uses ISO 3166-1 Alpha-2 format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   country: string;
 
@@ -5619,6 +5621,7 @@ model SavingsPlanOrderModelList is Azure.Core.Page<SavingsPlanOrderModel>;
 /**
  * List of savings plans
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model SavingsPlanModelListResult extends SavingsPlanModelList {
   /**
@@ -5835,6 +5838,7 @@ model PurchaseRequestProperties {
   /**
    * Setting this to true will automatically purchase a new benefit on the expiration date time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   renew?: boolean = false;
 
   /**
@@ -5974,6 +5978,7 @@ model SavingsPlanUpdateRequestProperties {
   /**
    * Setting this to true will automatically purchase a new benefit on the expiration date time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   renew?: boolean = false;
 
   /**
@@ -8360,6 +8365,7 @@ model ReservationPurchaseRequestProperties {
   /**
    * Setting this to true will automatically purchase a new benefit on the expiration date time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   renew?: boolean = false;
 
   /**
@@ -8474,6 +8480,7 @@ model PatchProperties {
   /**
    * Type of the Applied Scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   appliedScopeType?: AppliedScopeType;
 
   /**
@@ -8489,11 +8496,13 @@ model PatchProperties {
   /**
    * Display name of the reservation
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   displayName?: string;
 
   /**
    * Setting this to true will automatically purchase a new benefit on the expiration date time.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   renew?: boolean = false;
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -8998,6 +9007,7 @@ model RefundTransactionDetailsAmountRefunded extends Amount {}
 /**
  * A transaction summary.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TransactionSummary {
   /**
    * The total amount of any Azure credits applied.
@@ -9534,6 +9544,7 @@ model PaymentMethodsListResult is Azure.Core.Page<PaymentMethod>;
 /**
  * The list of reservations and summary of roll out count of reservations in each state.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReservationsListResult {
   /** The link (url) to the next page of results. */
   @nextLink
@@ -9552,6 +9563,7 @@ model ReservationsListResult {
 /**
  * A container for a list of resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model BillingSubscriptionListResult {
   /** The link (url) to the next page of results. */
   @visibility(Lifecycle.Read)
