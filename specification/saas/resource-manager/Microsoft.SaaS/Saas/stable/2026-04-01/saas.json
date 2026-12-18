@@ -47,9 +47,656 @@
     },
     {
       "name": "SaasTenantLevel"
+    },
+    {
+      "name": "SaasBillingAccountLevel"
     }
   ],
   "paths": {
+    "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName}/providers/Microsoft.SaaS/saasresources/{resourceName}": {
+      "get": {
+        "operationId": "SaasBillingAccountLevel_Get",
+        "tags": [
+          "SaasBillingAccountLevel"
+        ],
+        "description": "Gets a billing-scoped SaaS resource by its caller-chosen name.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountName",
+            "in": "path",
+            "description": "The Microsoft Customer Agreement billing account name in accountId:organizationId format.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+:[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "billingProfileName",
+            "in": "path",
+            "description": "The billing profile name within the billing account.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "invoiceSectionName",
+            "in": "path",
+            "description": "The invoice section name within the billing profile.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "resourceName",
+            "in": "path",
+            "description": "The name of the SaasBillingResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,50}$"
+          },
+          {
+            "$ref": "#/parameters/ExpandCustomerDataQueryParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SaasBillingResource"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get a SaaS purchase at an MCA invoice section": {
+            "$ref": "./examples/SaasBillingGet.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "SaasBillingAccountLevel_CreateOrUpdate",
+        "tags": [
+          "SaasBillingAccountLevel"
+        ],
+        "description": "Creates or replaces a billing-scoped SaaS resource asynchronously. A valid entitlement productCode is required for a purchase; custom-meter offers are not supported. Repeating an identical request does not create another purchase. Poll the Azure-AsyncOperation URL, then get this resource to retrieve properties.assetId.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountName",
+            "in": "path",
+            "description": "The Microsoft Customer Agreement billing account name in accountId:organizationId format.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+:[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "billingProfileName",
+            "in": "path",
+            "description": "The billing profile name within the billing account.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "invoiceSectionName",
+            "in": "path",
+            "description": "The invoice section name within the billing profile.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "resourceName",
+            "in": "path",
+            "description": "The name of the SaasBillingResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,50}$"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "Resource create parameters.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SaasBillingResource"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'SaasBillingResource' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/SaasBillingResource"
+            }
+          },
+          "201": {
+            "description": "Resource 'SaasBillingResource' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/SaasBillingResource"
+            },
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "description": "A link to the status monitor"
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Create a billing-scoped SaaS purchase with a default renewal term": {
+            "$ref": "./examples/SaasBillingPutMinimal.json"
+          },
+          "Create or replace a SaaS purchase at an MCA invoice section": {
+            "$ref": "./examples/SaasBillingPut.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "azure-async-operation"
+        },
+        "x-ms-long-running-operation": true
+      },
+      "patch": {
+        "operationId": "SaasBillingAccountLevel_Update",
+        "tags": [
+          "SaasBillingAccountLevel"
+        ],
+        "description": "Updates mutable properties on an existing billing-scoped SaaS resource asynchronously.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountName",
+            "in": "path",
+            "description": "The Microsoft Customer Agreement billing account name in accountId:organizationId format.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+:[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "billingProfileName",
+            "in": "path",
+            "description": "The billing profile name within the billing account.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "invoiceSectionName",
+            "in": "path",
+            "description": "The invoice section name within the billing profile.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "resourceName",
+            "in": "path",
+            "description": "The name of the SaasBillingResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,50}$"
+          },
+          {
+            "name": "properties",
+            "in": "body",
+            "description": "The resource properties to be updated.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SaasBillingResourceUpdate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SaasBillingResource"
+            }
+          },
+          "202": {
+            "description": "Resource update request accepted.",
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "format": "uri",
+                "description": "A link to the status monitor"
+              },
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Update a billing-scoped SaaS purchase asynchronously": {
+            "$ref": "./examples/SaasBillingPatch.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location"
+        },
+        "x-ms-long-running-operation": true
+      },
+      "delete": {
+        "operationId": "SaasBillingAccountLevel_Delete",
+        "tags": [
+          "SaasBillingAccountLevel"
+        ],
+        "description": "Deletes a billing-scoped SaaS resource asynchronously. Repeating deletion of an absent resource succeeds.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountName",
+            "in": "path",
+            "description": "The Microsoft Customer Agreement billing account name in accountId:organizationId format.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+:[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "billingProfileName",
+            "in": "path",
+            "description": "The billing profile name within the billing account.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "invoiceSectionName",
+            "in": "path",
+            "description": "The invoice section name within the billing profile.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "resourceName",
+            "in": "path",
+            "description": "The name of the SaasBillingResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,50}$"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Resource deletion accepted.",
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "format": "uri",
+                "description": "A link to the status monitor"
+              },
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Delete a billing-scoped SaaS resource": {
+            "$ref": "./examples/SaasBillingDelete.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location"
+        },
+        "x-ms-long-running-operation": true
+      }
+    },
+    "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName}/providers/Microsoft.SaaS/saasresources/{resourceName}/listAccessToken": {
+      "post": {
+        "operationId": "SaasBillingAccountLevel_ListAccessToken",
+        "tags": [
+          "SaasBillingAccountLevel"
+        ],
+        "description": "Generates a short-lived publisher fulfillment token for an existing billing-scoped SaaS resource. Requires authorization to generate a token for the purchase's billing scope.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountName",
+            "in": "path",
+            "description": "The Microsoft Customer Agreement billing account name in accountId:organizationId format.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+:[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "billingProfileName",
+            "in": "path",
+            "description": "The billing profile name within the billing account.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "invoiceSectionName",
+            "in": "path",
+            "description": "The invoice section name within the billing profile.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "resourceName",
+            "in": "path",
+            "description": "The name of the SaasBillingResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,50}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/AccessTokenResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Generate a publisher fulfillment token for a billing-scoped SaaS purchase": {
+            "$ref": "./examples/SaasBillingListAccessToken.json"
+          }
+        }
+      }
+    },
+    "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName}/providers/Microsoft.SaaS/saasresources/{resourceName}/unsubscribe": {
+      "post": {
+        "operationId": "SaasBillingAccountLevel_Unsubscribe",
+        "tags": [
+          "SaasBillingAccountLevel"
+        ],
+        "description": "Unsubscribes from a billing-scoped SaaS subscription asynchronously, optionally providing a reason and feedback. The resource remains in Azure but the subscription is cancelled.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountName",
+            "in": "path",
+            "description": "The Microsoft Customer Agreement billing account name in accountId:organizationId format.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+:[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "billingProfileName",
+            "in": "path",
+            "description": "The billing profile name within the billing account.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "invoiceSectionName",
+            "in": "path",
+            "description": "The invoice section name within the billing profile.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "resourceName",
+            "in": "path",
+            "description": "The name of the SaasBillingResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,50}$"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "The content of the action request",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UnsubscribeOptions"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SaasBillingResource"
+            }
+          },
+          "202": {
+            "description": "Resource operation accepted.",
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "format": "uri",
+                "description": "A link to the status monitor"
+              },
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Unsubscribe from a billing-scoped SaaS purchase while retaining its resource": {
+            "$ref": "./examples/SaasBillingUnsubscribe.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location"
+        },
+        "x-ms-long-running-operation": true
+      }
+    },
+    "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName}/providers/Microsoft.SaaS/saasresources/{resourceName}/validate": {
+      "post": {
+        "operationId": "SaasBillingAccountLevel_ValidateUpdate",
+        "tags": [
+          "SaasBillingAccountLevel"
+        ],
+        "description": "Validates a proposed update to an existing billing-scoped SaaS resource without modifying the resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountName",
+            "in": "path",
+            "description": "The Microsoft Customer Agreement billing account name in accountId:organizationId format.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+:[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "billingProfileName",
+            "in": "path",
+            "description": "The billing profile name within the billing account.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "invoiceSectionName",
+            "in": "path",
+            "description": "The invoice section name within the billing profile.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "resourceName",
+            "in": "path",
+            "description": "The name of the SaasBillingResource",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,50}$"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "The content of the action request",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SaasBillingValidationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ResourceValidationResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Validate a proposed update to a billing-scoped SaaS purchase": {
+            "$ref": "./examples/SaasBillingValidateUpdate.json"
+          }
+        }
+      }
+    },
+    "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName}/providers/Microsoft.SaaS/validate": {
+      "post": {
+        "operationId": "SaasBillingAccountLevel_ValidatePurchase",
+        "tags": [
+          "SaasBillingAccountLevel"
+        ],
+        "description": "Validates a proposed SaaS purchase at invoice-section scope without creating a resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "billingAccountName",
+            "in": "path",
+            "description": "The Microsoft Customer Agreement billing account name in accountId:organizationId format.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+:[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "billingProfileName",
+            "in": "path",
+            "description": "The billing profile name within the billing account.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "invoiceSectionName",
+            "in": "path",
+            "description": "The invoice section name within the billing profile.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]+$"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "The proposed purchase request to validate.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SaasBillingPurchaseValidationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ResourceValidationResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Validate a proposed SaaS purchase before creating a billing-scoped resource": {
+            "$ref": "./examples/SaasBillingValidatePurchase.json"
+          }
+        }
+      }
+    },
     "/providers/Microsoft.SaaS/operationStatuses/{operationId}": {
       "get": {
         "operationId": "SaasOperationStatuses_GetTenantOperationStatus",
@@ -79,6 +726,12 @@
         "x-ms-examples": {
           "Get SaaS operation status at tenant scope": {
             "$ref": "./examples/SaasGetTenantOperationStatus.json"
+          },
+          "Poll a failed billing-scoped SaaS purchase": {
+            "$ref": "./examples/SaasGetTenantOperationStatusFailed.json"
+          },
+          "Poll an in-progress billing-scoped SaaS purchase": {
+            "$ref": "./examples/SaasGetTenantOperationStatusInProgress.json"
           }
         }
       }
@@ -1167,6 +1820,265 @@
         "details"
       ]
     },
+    "SaasBillingPurchaseValidationProperties": {
+      "type": "object",
+      "description": "Proposed billing-scoped SaaS purchase properties, including the caller-chosen resource name.",
+      "properties": {
+        "provisioningState": {
+          "$ref": "#/definitions/SaasProvisioningState",
+          "description": "The status of the last provisioning operation performed on the resource.",
+          "readOnly": true
+        },
+        "assetId": {
+          "type": "string",
+          "description": "The SaaS asset identifier. Server-assigned unique identifier for the marketplace subscription.",
+          "readOnly": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional description. Used as subscription display name by Teams, Admin Center, and other consumers."
+        },
+        "status": {
+          "$ref": "#/definitions/SaasResourceStatus",
+          "description": "The SaaS subscription status. Server-assigned.",
+          "readOnly": true
+        },
+        "statusReason": {
+          "$ref": "#/definitions/SubscriptionStatusReason",
+          "description": "The reason for the current status. Server-assigned.",
+          "readOnly": true
+        },
+        "quantity": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The seat count."
+        },
+        "publisherName": {
+          "type": "string",
+          "description": "The publisher name. Server-resolved from ProductCode.",
+          "readOnly": true
+        },
+        "planName": {
+          "type": "string",
+          "description": "The plan name. Server-resolved from ProductCode.",
+          "readOnly": true
+        },
+        "offerName": {
+          "type": "string",
+          "description": "The offer name. Server-resolved from ProductCode.",
+          "readOnly": true
+        },
+        "termUnit": {
+          "type": "string",
+          "description": "The term unit (ISO 8601 duration, for example P1M or P1Y). Server-resolved from ProductCode.",
+          "readOnly": true
+        },
+        "billingPeriod": {
+          "type": "string",
+          "description": "The billing period (ISO 8601 duration). Server-resolved from ProductCode.",
+          "readOnly": true
+        },
+        "riskPropertyBagHeader": {
+          "type": "string",
+          "format": "password",
+          "description": "The risk property bag header (JSON format). Write-only — not returned in GET responses.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
+        },
+        "termStartDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The start date of the current term. Server-calculated.",
+          "readOnly": true
+        },
+        "termEndDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The end date of the current term. Server-calculated.",
+          "readOnly": true
+        },
+        "futureStartDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The future start date of the subscription commitment, when available. Server-calculated.",
+          "readOnly": true
+        },
+        "autoRenew": {
+          "type": "boolean",
+          "description": "Whether the SaaS subscription will auto-renew upon term end."
+        },
+        "isFreeTrial": {
+          "type": "boolean",
+          "description": "Whether the current term is a free trial term. Server-determined.",
+          "readOnly": true
+        },
+        "storefront": {
+          "type": "string",
+          "description": "The storefront."
+        },
+        "purchaserEmail": {
+          "type": "string",
+          "format": "password",
+          "description": "The purchaser email. Server-derived from authenticated identity. Read-only.\n\nCustomer data (PII): NEVER returned in `List` (`listByResourceGroup`,\n`listByAzureSubscription`, tenant `list`), `PUT`, `PATCH`, or default point `GET`\nresponses, so Azure Resource Graph and control-plane caches never receive or store\nPII. Returned exclusively on single-resource point `GET` when the caller explicitly\npasses `$expandCustomerData=true` (per `ARG002`). Present as an optional property on\nthe shared resource model because `RPC-Get-V1-10` requires collection `GET` `value[]`\nto use the same resource schema as point `GET`. Callers requesting customer data must\nhave appropriate authorization and handle the value per GDPR requirements.\n\n`@secret` is applied so SDK generators emit `format: password`, ensuring the value\nis redacted in logs, CLI output, and diagnostic traces.",
+          "readOnly": true,
+          "x-ms-secret": true
+        },
+        "quoteId": {
+          "type": "string",
+          "description": "The quote identifier associated with the purchase."
+        },
+        "privateOfferId": {
+          "type": "string",
+          "description": "The private offer identifier."
+        },
+        "productCode": {
+          "type": "string",
+          "description": "The product code. Primary purchase identifier for GA — used to resolve term details server-side."
+        },
+        "renewalProductCode": {
+          "type": "string",
+          "description": "The entitlement product code for the next renewal term. Must be a valid renewal target for productCode. If omitted on creation, the service derives the default renewal term from the catalog."
+        },
+        "availabilityToken": {
+          "type": "string",
+          "format": "password",
+          "description": "Optional availability token associated with the purchase. Accepted on create and update, never returned in resource responses, and must not be logged.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
+        },
+        "intent": {
+          "$ref": "#/definitions/PatchIntent",
+          "description": "Optional update intent specifying how term dates are handled during plan or term updates."
+        },
+        "name": {
+          "type": "string",
+          "description": "The proposed SaaS resource name within the invoice section.",
+          "minLength": 3,
+          "maxLength": 50,
+          "pattern": "^[a-zA-Z0-9-]{3,50}$"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "SaasBillingPurchaseValidationRequest": {
+      "type": "object",
+      "description": "Request payload for validating a billing-scoped SaaS purchase before creating the resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/SaasBillingPurchaseValidationProperties",
+          "description": "The proposed purchase properties and resource name."
+        }
+      },
+      "required": [
+        "properties"
+      ]
+    },
+    "SaasBillingResource": {
+      "type": "object",
+      "description": "A subscription-less SaaS purchase billed to a Microsoft Customer Agreement invoice section. Use properties.assetId to address the existing tenant-level management API after purchase.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/SaasResourceProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "SaasBillingResourceUpdate": {
+      "type": "object",
+      "description": "The mutable properties of a billing-scoped SaaS resource, without location or tags.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/SaasBillingResourceUpdateProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      }
+    },
+    "SaasBillingResourceUpdateProperties": {
+      "type": "object",
+      "description": "The updatable properties of the SaasBillingResource.",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Optional description. Used as subscription display name by Teams, Admin Center, and other consumers."
+        },
+        "quantity": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The seat count."
+        },
+        "riskPropertyBagHeader": {
+          "type": "string",
+          "format": "password",
+          "description": "The risk property bag header (JSON format). Write-only — not returned in GET responses.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
+        },
+        "autoRenew": {
+          "type": "boolean",
+          "description": "Whether the SaaS subscription will auto-renew upon term end."
+        },
+        "storefront": {
+          "type": "string",
+          "description": "The storefront."
+        },
+        "quoteId": {
+          "type": "string",
+          "description": "The quote identifier associated with the purchase."
+        },
+        "privateOfferId": {
+          "type": "string",
+          "description": "The private offer identifier."
+        },
+        "productCode": {
+          "type": "string",
+          "description": "The product code. Primary purchase identifier for GA — used to resolve term details server-side."
+        },
+        "renewalProductCode": {
+          "type": "string",
+          "description": "The entitlement product code for the next renewal term. Must be a valid renewal target for productCode. If omitted on creation, the service derives the default renewal term from the catalog."
+        },
+        "availabilityToken": {
+          "type": "string",
+          "format": "password",
+          "description": "Optional availability token associated with the purchase. Accepted on create and update, never returned in resource responses, and must not be logged.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
+        },
+        "intent": {
+          "$ref": "#/definitions/PatchIntent",
+          "description": "Optional update intent specifying how term dates are handled during plan or term updates."
+        }
+      }
+    },
+    "SaasBillingValidationRequest": {
+      "type": "object",
+      "description": "Request payload for validating mutable billing-scoped SaaS properties without modifying the resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/SaasBillingResourceUpdateProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      }
+    },
     "SaasProvisioningState": {
       "type": "string",
       "description": "The provisioning state of the SaaS resource.",
@@ -1333,6 +2245,20 @@
         "productCode": {
           "type": "string",
           "description": "The product code. Primary purchase identifier for GA — used to resolve term details server-side."
+        },
+        "renewalProductCode": {
+          "type": "string",
+          "description": "The entitlement product code for the next renewal term. Must be a valid renewal target for productCode. If omitted on creation, the service derives the default renewal term from the catalog."
+        },
+        "availabilityToken": {
+          "type": "string",
+          "format": "password",
+          "description": "Optional availability token associated with the purchase. Accepted on create and update, never returned in resource responses, and must not be logged.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
         },
         "intent": {
           "$ref": "#/definitions/PatchIntent",
@@ -1533,6 +2459,20 @@
           "type": "string",
           "description": "The product code. Primary purchase identifier for GA — used to resolve term details server-side."
         },
+        "renewalProductCode": {
+          "type": "string",
+          "description": "The entitlement product code for the next renewal term. Must be a valid renewal target for productCode. If omitted on creation, the service derives the default renewal term from the catalog."
+        },
+        "availabilityToken": {
+          "type": "string",
+          "format": "password",
+          "description": "Optional availability token associated with the purchase. Accepted on create and update, never returned in resource responses, and must not be logged.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
+        },
         "intent": {
           "$ref": "#/definitions/PatchIntent",
           "description": "Optional update intent specifying how term dates are handled during plan or term updates."
@@ -1640,6 +2580,20 @@
         "productCode": {
           "type": "string",
           "description": "The product code. Primary purchase identifier for GA — used to resolve term details server-side."
+        },
+        "renewalProductCode": {
+          "type": "string",
+          "description": "The entitlement product code for the next renewal term. Must be a valid renewal target for productCode. If omitted on creation, the service derives the default renewal term from the catalog."
+        },
+        "availabilityToken": {
+          "type": "string",
+          "format": "password",
+          "description": "Optional availability token associated with the purchase. Accepted on create and update, never returned in resource responses, and must not be logged.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
         },
         "intent": {
           "$ref": "#/definitions/PatchIntent",
@@ -1749,6 +2703,20 @@
         "productCode": {
           "type": "string",
           "description": "The product code. Primary purchase identifier for GA — used to resolve term details server-side."
+        },
+        "renewalProductCode": {
+          "type": "string",
+          "description": "The entitlement product code for the next renewal term. Must be a valid renewal target for productCode. If omitted on creation, the service derives the default renewal term from the catalog."
+        },
+        "availabilityToken": {
+          "type": "string",
+          "format": "password",
+          "description": "Optional availability token associated with the purchase. Accepted on create and update, never returned in resource responses, and must not be logged.",
+          "x-ms-mutability": [
+            "update",
+            "create"
+          ],
+          "x-ms-secret": true
         },
         "intent": {
           "$ref": "#/definitions/PatchIntent",
