@@ -735,9 +735,11 @@ interface Agents {
    * and a client that ignores them still sees the correct final state.
    * Root and child turns share event types. An event's subagent_id names the child agent, or is null for the root agent.
    * Use the subagent's items endpoint for its saved history. A stopped event closes the stream, not the Session.
-   * Every event carries the same envelope, including shell completion and stream errors.
-   * No Last-Event-ID or sequence cursor is accepted. Reconnect by buffering a new stream and
-   * reconciling Session, turn, and item snapshots. Live events can be lost on disconnect or takeover.
+   * Shell output arrives as agent.session.turn.tool.output.delta with stream set to stdout or stderr.
+   * Read the tool.call item for the shell result and the completed turn for total token usage.
+   * agent.session.stream.error is the last event before an error closes the stream. Open a new stream,
+   * buffer incoming events, and read the saved items to reconcile state. Live events do not replay.
+   * No Last-Event-ID or sequence cursor is accepted. Live events can be lost on disconnect or takeover.
    * Uses existing endpoint interact/action authorization and service-side creator isolation.
    */
   @summary("Stream session events")

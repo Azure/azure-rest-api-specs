@@ -273,6 +273,17 @@ model SessionItemError {
 })
 @example(#{
   kind: "tool.call",
+  id: "item_shell",
+  status: "in_progress",
+  turn_id: "turn_1",
+  subagent_id: null,
+  created_at: utcDateTime.fromISO("2026-12-16T10:00:02Z"),
+  completed_at: null,
+  tool: #{ type: "builtin", name: "bash" },
+  arguments: #{ command: "npm test", mode: "async", shellId: "job" },
+})
+@example(#{
+  kind: "tool.call",
   id: "item_F",
   status: "waiting",
   turn_id: "turn_1",
@@ -331,7 +342,11 @@ model SessionToolCallItem extends SessionItemBase {
   /** The called tool. */
   tool: SessionTool;
 
-  /** The tool's arguments, with their original keys. A skill load includes only the skill name under skill, not the skill body. A call with no arguments uses an empty object. */
+  /**
+   * The tool's input, with its original keys. A background bash call keeps mode and shellId
+   * in arguments. A skill load includes only the skill name under skill, not the skill body.
+   * A call with no arguments uses an empty object.
+   */
   arguments: Record<unknown>;
 
   /** The output as typed blocks, present when the call completed. It can be empty, such as for a background subagent. */
@@ -340,7 +355,7 @@ model SessionToolCallItem extends SessionItemBase {
   /** Why the call failed, present when the status is failed. */
   error?: SessionItemError;
 
-  /** The process exit code of a shell call. A nonzero code does not by itself mean the call failed. */
+  /** The process exit code of a shell call. The result is recorded on the item, not sent as a separate shell event. A nonzero code does not by itself mean the call failed. */
   exit_code?: int32;
 
   /** The child agent that a subagent tool call acts on. Items that the child itself makes carry its ID in subagent_id. */

@@ -13373,7 +13373,7 @@
       "get": {
         "operationId": "Agents_streamSessionEvents",
         "summary": "Stream session events",
-        "description": "Streams Session events as SSE.\nSession, turn, item, subagent, and Environment events report saved state. Saved items and GET responses win on conflict.\nMessage, reasoning summary, and tool output deltas and tool progress are live only. They do not replay,\nand a client that ignores them still sees the correct final state.\nRoot and child turns share event types. An event's subagent_id names the child agent, or is null for the root agent.\nUse the subagent's items endpoint for its saved history. A stopped event closes the stream, not the Session.\nEvery event carries the same envelope, including shell completion and stream errors.\nNo Last-Event-ID or sequence cursor is accepted. Reconnect by buffering a new stream and\nreconciling Session, turn, and item snapshots. Live events can be lost on disconnect or takeover.\nUses existing endpoint interact/action authorization and service-side creator isolation.",
+        "description": "Streams Session events as SSE.\nSession, turn, item, subagent, and Environment events report saved state. Saved items and GET responses win on conflict.\nMessage, reasoning summary, and tool output deltas and tool progress are live only. They do not replay,\nand a client that ignores them still sees the correct final state.\nRoot and child turns share event types. An event's subagent_id names the child agent, or is null for the root agent.\nUse the subagent's items endpoint for its saved history. A stopped event closes the stream, not the Session.\nShell output arrives as agent.session.turn.tool.output.delta with stream set to stdout or stderr.\nRead the tool.call item for the shell result and the completed turn for total token usage.\nagent.session.stream.error is the last event before an error closes the stream. Open a new stream,\nbuffer incoming events, and read the saved items to reconcile state. Live events do not replay.\nNo Last-Event-ID or sequence cursor is accepted. Live events can be lost on disconnect or takeover.\nUses existing endpoint interact/action authorization and service-side creator isolation.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -13802,26 +13802,14 @@
                         "data": {
                           "contentMediaType": "application/json",
                           "contentSchema": {
-                            "$ref": "#/components/schemas/SessionShellCompletedEvent"
-                          }
-                        },
-                        "event": {
-                          "const": "agent.session.shell.completed"
-                        }
-                      }
-                    },
-                    {
-                      "properties": {
-                        "data": {
-                          "contentMediaType": "application/json",
-                          "contentSchema": {
                             "$ref": "#/components/schemas/SessionStreamErrorEvent"
                           }
                         },
                         "event": {
                           "const": "agent.session.stream.error"
                         }
-                      }
+                      },
+                      "x-ms-sse-terminal-event": true
                     },
                     {
                       "properties": {
@@ -13863,7 +13851,6 @@
                               "agent.session.environment.reset",
                               "agent.session.subagent.created",
                               "agent.session.subagent.closed",
-                              "agent.session.shell.completed",
                               "agent.session.stream.error"
                             ]
                           }
@@ -117566,9 +117553,6 @@
             "$ref": "#/components/schemas/SessionSubagentClosedEvent"
           },
           {
-            "$ref": "#/components/schemas/SessionShellCompletedEvent"
-          },
-          {
             "$ref": "#/components/schemas/SessionStreamErrorEvent"
           },
           {
@@ -117605,7 +117589,6 @@
             "agent.session.environment.reset": "#/components/schemas/SessionEnvironmentResetEvent",
             "agent.session.subagent.created": "#/components/schemas/SessionSubagentCreatedEvent",
             "agent.session.subagent.closed": "#/components/schemas/SessionSubagentClosedEvent",
-            "agent.session.shell.completed": "#/components/schemas/SessionShellCompletedEvent",
             "agent.session.stream.error": "#/components/schemas/SessionStreamErrorEvent"
           },
           "defaultMapping": "#/components/schemas/SessionUnknownEvent"
@@ -120592,50 +120575,6 @@
           }
         ]
       },
-      "SessionShellCompletedEvent": {
-        "type": "object",
-        "required": [
-          "type",
-          "shell_id",
-          "exit_code"
-        ],
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "agent.session.shell.completed"
-            ],
-            "description": "The event type."
-          },
-          "shell_id": {
-            "type": "string",
-            "description": "The completed shell run."
-          },
-          "exit_code": {
-            "type": "integer",
-            "format": "int32",
-            "description": "The process exit code."
-          }
-        },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/SessionEventBase"
-          }
-        ],
-        "description": "An asynchronous shell run exited, possibly outside a turn.",
-        "examples": [
-          {
-            "type": "agent.session.shell.completed",
-            "event_id": "evt_shell_done_1",
-            "session_id": "ses_1",
-            "turn_id": null,
-            "subagent_id": null,
-            "timestamp": "2026-12-16T10:00:08Z",
-            "shell_id": "job",
-            "exit_code": 0
-          }
-        ]
-      },
       "SessionShellOutputStream": {
         "anyOf": [
           {
@@ -120728,6 +120667,24 @@
           }
         ]
       },
+      "SessionStreamError": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The machine-readable failure category."
+          },
+          "message": {
+            "type": "string",
+            "description": "The customer-safe explanation."
+          }
+        },
+        "description": "The failure that closed the Session event stream."
+      },
       "SessionStreamErrorDetails": {
         "type": "object",
         "required": [
@@ -120749,7 +120706,7 @@
             "description": "Whether the client can retry after reconciling saved state."
           }
         },
-        "description": "A customer-safe stream failure."
+        "description": "Details of a preparation or connection failure reported by an Environment event."
       },
       "SessionStreamErrorEvent": {
         "type": "object",
@@ -120767,7 +120724,7 @@
             "description": "The event type."
           },
           "error": {
-            "$ref": "#/components/schemas/SessionStreamErrorDetails",
+            "$ref": "#/components/schemas/SessionStreamError",
             "description": "The stream failure."
           },
           "request_id": {
@@ -120780,7 +120737,7 @@
             "$ref": "#/components/schemas/SessionEventBase"
           }
         ],
-        "description": "The stream ends with an error. Reconnect and reconcile saved state when retryable.",
+        "description": "The last event before the stream closes with an error. Open a new stream and read the saved items. Live events do not replay.",
         "examples": [
           {
             "type": "agent.session.stream.error",
@@ -120791,8 +120748,7 @@
             "timestamp": "2026-12-16T10:00:12Z",
             "error": {
               "code": "dependency_unavailable",
-              "message": "Service temporarily unavailable",
-              "retryable": true
+              "message": "Service temporarily unavailable"
             },
             "request_id": "request_1"
           }
@@ -121140,7 +121096,7 @@
           "arguments": {
             "type": "object",
             "additionalProperties": {},
-            "description": "The tool's arguments, with their original keys. A skill load includes only the skill name under skill, not the skill body. A call with no arguments uses an empty object."
+            "description": "The tool's input, with its original keys. A background bash call keeps mode and shellId\nin arguments. A skill load includes only the skill name under skill, not the skill body.\nA call with no arguments uses an empty object."
           },
           "output": {
             "type": "array",
@@ -121156,7 +121112,7 @@
           "exit_code": {
             "type": "integer",
             "format": "int32",
-            "description": "The process exit code of a shell call. A nonzero code does not by itself mean the call failed."
+            "description": "The process exit code of a shell call. The result is recorded on the item, not sent as a separate shell event. A nonzero code does not by itself mean the call failed."
           },
           "child_subagent_id": {
             "type": "string",
@@ -121253,6 +121209,24 @@
           },
           {
             "kind": "tool.call",
+            "id": "item_shell",
+            "status": "in_progress",
+            "turn_id": "turn_1",
+            "subagent_id": null,
+            "created_at": "2026-12-16T10:00:02Z",
+            "completed_at": null,
+            "tool": {
+              "type": "builtin",
+              "name": "bash"
+            },
+            "arguments": {
+              "command": "npm test",
+              "mode": "async",
+              "shellId": "job"
+            }
+          },
+          {
+            "kind": "tool.call",
             "id": "item_A",
             "status": "completed",
             "turn_id": "turn_1",
@@ -121339,7 +121313,7 @@
           },
           "stream": {
             "$ref": "#/components/schemas/SessionShellOutputStream",
-            "description": "The stream that produced the output, for shell calls."
+            "description": "Present for shell output. Omitted for tools without separate output streams."
           }
         },
         "allOf": [
@@ -121347,7 +121321,7 @@
             "$ref": "#/components/schemas/SessionEventBase"
           }
         ],
-        "description": "Tool output streams, such as shell output. Use the saved tool.call item for the final output.",
+        "description": "Live output from a tool call. Shell output includes stream to distinguish stdout from stderr. The saved tool.call item holds the final output.",
         "examples": [
           {
             "type": "agent.session.turn.tool.output.delta",
@@ -121692,7 +121666,7 @@
             "$ref": "#/components/schemas/SessionEventBase"
           }
         ],
-        "description": "A root or child turn completed. Inspect subagent_id before treating this as root completion.",
+        "description": "A root or child turn completed. turn.usage totals the model calls in this turn. Inspect subagent_id before treating this as root completion.",
         "examples": [
           {
             "type": "agent.session.turn.completed",
@@ -122019,7 +121993,6 @@
                 "agent.session.environment.reset",
                 "agent.session.subagent.created",
                 "agent.session.subagent.closed",
-                "agent.session.shell.completed",
                 "agent.session.stream.error"
               ]
             }

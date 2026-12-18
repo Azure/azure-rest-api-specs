@@ -7708,9 +7708,11 @@ paths:
         and a client that ignores them still sees the correct final state.
         Root and child turns share event types. An event's subagent_id names the child agent, or is null for the root agent.
         Use the subagent's items endpoint for its saved history. A stopped event closes the stream, not the Session.
-        Every event carries the same envelope, including shell completion and stream errors.
-        No Last-Event-ID or sequence cursor is accepted. Reconnect by buffering a new stream and
-        reconciling Session, turn, and item snapshots. Live events can be lost on disconnect or takeover.
+        Shell output arrives as agent.session.turn.tool.output.delta with stream set to stdout or stderr.
+        Read the tool.call item for the shell result and the completed turn for total token usage.
+        agent.session.stream.error is the last event before an error closes the stream. Open a new stream,
+        buffer incoming events, and read the saved items to reconcile state. Live events do not replay.
+        No Last-Event-ID or sequence cursor is accepted. Live events can be lost on disconnect or takeover.
         Uses existing endpoint interact/action authorization and service-side creator isolation.
       parameters:
         - name: Foundry-Features
@@ -7956,16 +7958,10 @@ paths:
                       data:
                         contentMediaType: application/json
                         contentSchema:
-                          $ref: '#/components/schemas/SessionShellCompletedEvent'
-                      event:
-                        const: agent.session.shell.completed
-                  - properties:
-                      data:
-                        contentMediaType: application/json
-                        contentSchema:
                           $ref: '#/components/schemas/SessionStreamErrorEvent'
                       event:
                         const: agent.session.stream.error
+                    x-ms-sse-terminal-event: true
                   - properties:
                       data:
                         contentMediaType: application/json
@@ -8002,7 +7998,6 @@ paths:
                             - agent.session.environment.reset
                             - agent.session.subagent.created
                             - agent.session.subagent.closed
-                            - agent.session.shell.completed
                             - agent.session.stream.error
         4XX:
           description: Client error
@@ -98138,7 +98133,6 @@ components:
         - $ref: '#/components/schemas/SessionEnvironmentResetEvent'
         - $ref: '#/components/schemas/SessionSubagentCreatedEvent'
         - $ref: '#/components/schemas/SessionSubagentClosedEvent'
-        - $ref: '#/components/schemas/SessionShellCompletedEvent'
         - $ref: '#/components/schemas/SessionStreamErrorEvent'
         - $ref: '#/components/schemas/SessionUnknownEvent'
       discriminator:
@@ -98171,7 +98165,6 @@ components:
           agent.session.environment.reset: '#/components/schemas/SessionEnvironmentResetEvent'
           agent.session.subagent.created: '#/components/schemas/SessionSubagentCreatedEvent'
           agent.session.subagent.closed: '#/components/schemas/SessionSubagentClosedEvent'
-          agent.session.shell.completed: '#/components/schemas/SessionShellCompletedEvent'
           agent.session.stream.error: '#/components/schemas/SessionStreamErrorEvent'
         defaultMapping: '#/components/schemas/SessionUnknownEvent'
       description: |-
@@ -100260,37 +100253,6 @@ components:
                   server_label: github
                 message: Sign in to github to use its tools.
                 url: https://login.example/consent?state=example
-    SessionShellCompletedEvent:
-      type: object
-      required:
-        - type
-        - shell_id
-        - exit_code
-      properties:
-        type:
-          type: string
-          enum:
-            - agent.session.shell.completed
-          description: The event type.
-        shell_id:
-          type: string
-          description: The completed shell run.
-        exit_code:
-          type: integer
-          format: int32
-          description: The process exit code.
-      allOf:
-        - $ref: '#/components/schemas/SessionEventBase'
-      description: An asynchronous shell run exited, possibly outside a turn.
-      examples:
-        - type: agent.session.shell.completed
-          event_id: evt_shell_done_1
-          session_id: ses_1
-          turn_id: null
-          subagent_id: null
-          timestamp: '2026-12-16T10:00:08Z'
-          shell_id: job
-          exit_code: 0
     SessionShellOutputStream:
       anyOf:
         - type: string
@@ -100348,6 +100310,19 @@ components:
             id: ses_1
             status: idle
           reason: idle_timeout
+    SessionStreamError:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: The machine-readable failure category.
+        message:
+          type: string
+          description: The customer-safe explanation.
+      description: The failure that closed the Session event stream.
     SessionStreamErrorDetails:
       type: object
       required:
@@ -100364,7 +100339,7 @@ components:
         retryable:
           type: boolean
           description: Whether the client can retry after reconciling saved state.
-      description: A customer-safe stream failure.
+      description: Details of a preparation or connection failure reported by an Environment event.
     SessionStreamErrorEvent:
       type: object
       required:
@@ -100378,14 +100353,14 @@ components:
             - agent.session.stream.error
           description: The event type.
         error:
-          $ref: '#/components/schemas/SessionStreamErrorDetails'
+          $ref: '#/components/schemas/SessionStreamError'
           description: The stream failure.
         request_id:
           type: string
           description: The request identifier for diagnostics.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
-      description: The stream ends with an error. Reconnect and reconcile saved state when retryable.
+      description: The last event before the stream closes with an error. Open a new stream and read the saved items. Live events do not replay.
       examples:
         - type: agent.session.stream.error
           event_id: evt_error_1
@@ -100396,7 +100371,6 @@ components:
           error:
             code: dependency_unavailable
             message: Service temporarily unavailable
-            retryable: true
           request_id: request_1
     SessionSubagent:
       type: object
@@ -100630,7 +100604,10 @@ components:
         arguments:
           type: object
           additionalProperties: {}
-          description: The tool's arguments, with their original keys. A skill load includes only the skill name under skill, not the skill body. A call with no arguments uses an empty object.
+          description: |-
+            The tool's input, with its original keys. A background bash call keeps mode and shellId
+            in arguments. A skill load includes only the skill name under skill, not the skill body.
+            A call with no arguments uses an empty object.
         output:
           type: array
           items:
@@ -100642,7 +100619,7 @@ components:
         exit_code:
           type: integer
           format: int32
-          description: The process exit code of a shell call. A nonzero code does not by itself mean the call failed.
+          description: The process exit code of a shell call. The result is recorded on the item, not sent as a separate shell event. A nonzero code does not by itself mean the call failed.
         child_subagent_id:
           type: string
           description: The child agent that a subagent tool call acts on. Items that the child itself makes carry its ID in subagent_id.
@@ -100712,6 +100689,20 @@ components:
           arguments:
             city: Paris
         - kind: tool.call
+          id: item_shell
+          status: in_progress
+          turn_id: turn_1
+          subagent_id: null
+          created_at: '2026-12-16T10:00:02Z'
+          completed_at: null
+          tool:
+            type: builtin
+            name: bash
+          arguments:
+            command: npm test
+            mode: async
+            shellId: job
+        - kind: tool.call
           id: item_A
           status: completed
           turn_id: turn_1
@@ -100775,10 +100766,10 @@ components:
           description: The typed piece. For text, it is the next part of the block's text. A delta can also carry a whole block that does not stream.
         stream:
           $ref: '#/components/schemas/SessionShellOutputStream'
-          description: The stream that produced the output, for shell calls.
+          description: Present for shell output. Omitted for tools without separate output streams.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
-      description: Tool output streams, such as shell output. Use the saved tool.call item for the final output.
+      description: Live output from a tool call. Shell output includes stream to distinguish stdout from stderr. The saved tool.call item holds the final output.
       examples:
         - type: agent.session.turn.tool.output.delta
           event_id: evt_shell_1
@@ -101006,7 +100997,7 @@ components:
           description: The affected turn and its recorded state, usage, and outcome.
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'
-      description: A root or child turn completed. Inspect subagent_id before treating this as root completion.
+      description: A root or child turn completed. turn.usage totals the model calls in this turn. Inspect subagent_id before treating this as root completion.
       examples:
         - type: agent.session.turn.completed
           event_id: evt_child_done_1
@@ -101231,7 +101222,6 @@ components:
               - agent.session.environment.reset
               - agent.session.subagent.created
               - agent.session.subagent.closed
-              - agent.session.shell.completed
               - agent.session.stream.error
       allOf:
         - $ref: '#/components/schemas/SessionEventBase'

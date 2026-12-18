@@ -517,7 +517,7 @@ model SessionTurnInProgressEvent
 model SessionTurnCancellingEvent
   is SessionTurnEvent<"agent.session.turn.cancelling">;
 
-/** A root or child turn completed. Inspect subagent_id before treating this as root completion. */
+/** A root or child turn completed. turn.usage totals the model calls in this turn. Inspect subagent_id before treating this as root completion. */
 @example(#{
   type: "agent.session.turn.completed",
   event_id: "evt_child_done_1",
@@ -688,7 +688,7 @@ model SessionMessageDeltaEvent
 model SessionReasoningSummaryDeltaEvent
   is SessionDeltaEvent<"agent.session.turn.reasoning.summary.delta">;
 
-/** Tool output streams, such as shell output. Use the saved tool.call item for the final output. */
+/** Live output from a tool call. Shell output includes stream to distinguish stdout from stderr. The saved tool.call item holds the final output. */
 @example(#{
   type: "agent.session.turn.tool.output.delta",
   event_id: "evt_shell_1",
@@ -703,7 +703,7 @@ model SessionReasoningSummaryDeltaEvent
 })
 model SessionToolOutputDeltaEvent
   is SessionDeltaEvent<"agent.session.turn.tool.output.delta"> {
-  /** The stream that produced the output, for shell calls. */
+  /** Present for shell output. Omitted for tools without separate output streams. */
   stream?: SessionShellOutputStream;
 }
 
@@ -828,42 +828,24 @@ model SessionSubagentCreatedEvent
 model SessionSubagentClosedEvent
   is SessionSubagentEvent<"agent.session.subagent.closed">;
 
-/** An asynchronous shell run exited, possibly outside a turn. */
-#suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "The shell completion shares the Session event envelope."
-@example(#{
-  type: "agent.session.shell.completed",
-  event_id: "evt_shell_done_1",
-  session_id: "ses_1",
-  turn_id: null,
-  subagent_id: null,
-  timestamp: utcDateTime.fromISO("2026-12-16T10:00:08Z"),
-  shell_id: "job",
-  exit_code: 0,
-})
-model SessionShellCompletedEvent extends SessionEventBase {
-  /** The event type. */
-  type: "agent.session.shell.completed";
-
-  /** The completed shell run. */
-  shell_id: string;
-
-  /** The process exit code. */
-  exit_code: int32;
-}
-
-/** A customer-safe stream failure. */
-model SessionStreamErrorDetails {
+/** The failure that closed the Session event stream. */
+model SessionStreamError {
   /** The machine-readable failure category. */
   code: string;
 
   /** The customer-safe explanation. */
   message: string;
+}
+
+/** Details of a preparation or connection failure reported by an Environment event. */
+model SessionStreamErrorDetails {
+  ...SessionStreamError;
 
   /** Whether the client can retry after reconciling saved state. */
   retryable: boolean;
 }
 
-/** The stream ends with an error. Reconnect and reconcile saved state when retryable. */
+/** The last event before the stream closes with an error. Open a new stream and read the saved items. Live events do not replay. */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "The stream error shares the Session event envelope."
 @example(#{
   type: "agent.session.stream.error",
@@ -875,7 +857,6 @@ model SessionStreamErrorDetails {
   error: #{
     code: "dependency_unavailable",
     message: "Service temporarily unavailable",
-    retryable: true,
   },
   request_id: "request_1",
 })
@@ -884,7 +865,7 @@ model SessionStreamErrorEvent extends SessionEventBase {
   type: "agent.session.stream.error";
 
   /** The stream failure. */
-  error: SessionStreamErrorDetails;
+  error: SessionStreamError;
 
   /** The request identifier for diagnostics. */
   request_id: string;
@@ -920,7 +901,6 @@ const KnownSessionEventTypes = #{
     "agent.session.environment.reset",
     "agent.session.subagent.created",
     "agent.session.subagent.closed",
-    "agent.session.shell.completed",
     "agent.session.stream.error"
   ],
 };
@@ -1025,9 +1005,8 @@ union SessionEvent extends SessionEventBase {
   @TypeSpec.Events.contentType("application/json")
   `agent.session.subagent.closed`: SessionSubagentClosedEvent,
 
-  @TypeSpec.Events.contentType("application/json")
-  `agent.session.shell.completed`: SessionShellCompletedEvent,
-
+  @extension("x-ms-sse-terminal-event", true)
+  @TypeSpec.SSE.terminalEvent
   @TypeSpec.Events.contentType("application/json")
   `agent.session.stream.error`: SessionStreamErrorEvent,
 
