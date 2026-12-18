@@ -66,13 +66,12 @@ model SessionTurnError {
   message: string;
 }
 
-/** One unit of root or subagent work, not one model request. A child terminal state does not complete the root turn. Provider agent IDs are not renamed to the route Agent name. */
+/** One unit of root or subagent work, not one model request. A child terminal state does not complete the root turn. */
 @extension("x-ms-foundry-meta", ManagedAgentsRequiredPreviews)
 @example(#{
   id: "turn_child",
-  session_id: "sess_team",
-  agent_id: "subagent_1",
-  subagent_id: "subagent_1",
+  session_id: "ses_1",
+  subagent_id: "sub_1",
   status: "completed",
   created_at: 1795000001,
   started_at: 1795000002,
@@ -87,10 +86,7 @@ model SessionTurn {
   /** The owning Session identifier. */
   session_id: string;
 
-  /** The identity of the agent that ran the turn. */
-  agent_id: string;
-
-  /** The subagent identifier, or null for a root turn. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order. */
+  /** The subagent that ran the turn, or null for the main agent. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order. */
   subagent_id: string | null;
 
   /** The current turn state. */
@@ -380,7 +376,7 @@ model SessionEventsAccepted {
   @body body: SessionEventReceipt;
 }
 
-/** The envelope of every stream event. A live event ID is not a replay cursor. */
+/** Every stream event includes turn_id and subagent_id, even when null. A live event ID is not a replay cursor. */
 model SessionEventBase {
   /** The server-event discriminator. Clients must accept unknown types. */
   type: string;
@@ -391,10 +387,10 @@ model SessionEventBase {
   /** The owning Session identifier. */
   session_id: string;
 
-  /** The turn the event belongs to, or null when it belongs to no turn, such as an Environment event. */
+  /** The turn that produced this event, or null for Session status, Environment, stopped, and stream error events. */
   turn_id: string | null;
 
-  /** The child agent the event belongs to, or null for the root agent. */
+  /** The subagent that produced this event, or null for the main agent. */
   subagent_id: string | null;
 
   /** When the event happened, as an ISO 8601 timestamp. */
@@ -420,6 +416,11 @@ model SessionStateEvent<Type extends string> extends SessionEventBase {
   /** The lifecycle event type. */
   type: Type;
 
+  // A bare null becomes unknown in SDKs. Constrain the wire value and keep the nullable string type.
+  /** Always null for a Session state change. */
+  @extension("const", null)
+  turn_id: string | null;
+
   /** The Session state, including the waiting items when action is required. */
   session: SessionEventSnapshot;
 }
@@ -435,7 +436,7 @@ model SessionInProgressEvent is SessionStateEvent<"agent.session.in_progress">;
   type: "agent.session.requires_action",
   event_id: "evt_wait_1",
   session_id: "ses_1",
-  turn_id: "turn_1",
+  turn_id: null,
   subagent_id: null,
   timestamp: utcDateTime.fromISO("2026-12-16T10:00:11Z"),
   session: #{
@@ -488,9 +489,9 @@ model SessionStoppedEvent is SessionStateEvent<"agent.session.stopped"> {
   reason: SessionStopReason;
 }
 
-/** The recorded turn state without a provider-specific agent identifier. */
+/** The saved turn state at the time of the event. */
 model SessionTurnSnapshot {
-  ...OmitProperties<SessionTurn, "agent_id">;
+  ...SessionTurn;
 }
 
 /** A committed root or child turn state change. */
@@ -521,13 +522,13 @@ model SessionTurnCancellingEvent
 @example(#{
   type: "agent.session.turn.completed",
   event_id: "evt_child_done_1",
-  session_id: "sess_team",
+  session_id: "ses_1",
   turn_id: "turn_child",
   subagent_id: "sub_1",
   timestamp: utcDateTime.fromISO("2026-11-25T10:00:05Z"),
   turn: #{
     id: "turn_child",
-    session_id: "sess_team",
+    session_id: "ses_1",
     subagent_id: "sub_1",
     status: "completed",
     created_at: 1795000001,
@@ -739,6 +740,10 @@ model SessionEnvironmentEvent<Type extends string> extends SessionEventBase {
   /** The lifecycle event type. */
   type: Type;
 
+  /** Always null for an Environment change. */
+  @extension("const", null)
+  turn_id: string | null;
+
   /** The current Environment snapshot. */
   environment: SessionEnvironmentState;
 
@@ -792,6 +797,7 @@ union SessionSubagentStatus {
 /** A child agent in the Session. */
 @example(#{
   id: "sub_1",
+  parent_agent_id: "ses_1",
   agent_type: "explore",
   name: "scan",
   status: "active",
@@ -799,6 +805,9 @@ union SessionSubagentStatus {
 model SessionSubagent {
   /** The subagent identifier, which is also the subagent_id on its items and events. */
   id: string;
+
+  /** The creator's ID. This is the Session ID for the main agent, or the parent subagent's ID for a nested subagent. */
+  parent_agent_id: string;
 
   /** The agent type that the subagent runs as, such as explore. */
   agent_type: string;
@@ -815,6 +824,9 @@ model SessionSubagent {
 model SessionSubagentEvent<Type extends string> extends SessionEventBase {
   /** The lifecycle event type. */
   type: Type;
+
+  /** The turn that triggered the subagent change. */
+  turn_id: string;
 
   /** The subagent. */
   subagent: SessionSubagent;
@@ -863,6 +875,10 @@ model SessionStreamErrorDetails {
 model SessionStreamErrorEvent extends SessionEventBase {
   /** The event type. */
   type: "agent.session.stream.error";
+
+  /** Always null for a stream error. */
+  @extension("const", null)
+  turn_id: string | null;
 
   /** The stream failure. */
   error: SessionStreamError;

@@ -733,7 +733,9 @@ interface Agents {
    * Session, turn, item, subagent, and Environment events report saved state. Saved items and GET responses win on conflict.
    * Message, reasoning summary, and tool output deltas and tool progress are live only. They do not replay,
    * and a client that ignores them still sees the correct final state.
-   * Root and child turns share event types. An event's subagent_id names the child agent, or is null for the root agent.
+   * Every event includes turn_id and subagent_id. The main agent has subagent_id set to null.
+   * Turn, item, delta, progress, and subagent events carry the triggering turn_id. All other events have turn_id set to null.
+   * To correlate a Session status change with a turn, use the preceding turn event.
    * Use the subagent's items endpoint for its saved history. A stopped event closes the stream, not the Session.
    * Shell output arrives as agent.session.turn.tool.output.delta with stream set to stdout or stderr.
    * Read the tool.call item for the shell result and the completed turn for total token usage.
@@ -914,6 +916,7 @@ interface Agents {
 
   /**
    * Lists saved items for a child agent. Each item carries the child's subagent_id and its own turn_id.
+   * Read parent_agent_id on the subagent to identify its creator.
    * Uses the same endpoint authorization and creator isolation as the Session.
    */
   @summary("List session subagent items")

@@ -13373,7 +13373,7 @@
       "get": {
         "operationId": "Agents_streamSessionEvents",
         "summary": "Stream session events",
-        "description": "Streams Session events as SSE.\nSession, turn, item, subagent, and Environment events report saved state. Saved items and GET responses win on conflict.\nMessage, reasoning summary, and tool output deltas and tool progress are live only. They do not replay,\nand a client that ignores them still sees the correct final state.\nRoot and child turns share event types. An event's subagent_id names the child agent, or is null for the root agent.\nUse the subagent's items endpoint for its saved history. A stopped event closes the stream, not the Session.\nShell output arrives as agent.session.turn.tool.output.delta with stream set to stdout or stderr.\nRead the tool.call item for the shell result and the completed turn for total token usage.\nagent.session.stream.error is the last event before an error closes the stream. Open a new stream,\nbuffer incoming events, and read the saved items to reconcile state. Live events do not replay.\nNo Last-Event-ID or sequence cursor is accepted. Live events can be lost on disconnect or takeover.\nUses existing endpoint interact/action authorization and service-side creator isolation.",
+        "description": "Streams Session events as SSE.\nSession, turn, item, subagent, and Environment events report saved state. Saved items and GET responses win on conflict.\nMessage, reasoning summary, and tool output deltas and tool progress are live only. They do not replay,\nand a client that ignores them still sees the correct final state.\nEvery event includes turn_id and subagent_id. The main agent has subagent_id set to null.\nTurn, item, delta, progress, and subagent events carry the triggering turn_id. All other events have turn_id set to null.\nTo correlate a Session status change with a turn, use the preceding turn event.\nUse the subagent's items endpoint for its saved history. A stopped event closes the stream, not the Session.\nShell output arrives as agent.session.turn.tool.output.delta with stream set to stdout or stderr.\nRead the tool.call item for the shell result and the completed turn for total token usage.\nagent.session.stream.error is the last event before an error closes the stream. Open a new stream,\nbuffer incoming events, and read the saved items to reconcile state. Live events do not replay.\nNo Last-Event-ID or sequence cursor is accepted. Live events can be lost on disconnect or takeover.\nUses existing endpoint interact/action authorization and service-side creator isolation.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -14337,7 +14337,7 @@
       "get": {
         "operationId": "Agents_listSessionSubagentItems",
         "summary": "List session subagent items",
-        "description": "Lists saved items for a child agent. Each item carries the child's subagent_id and its own turn_id.\nUses the same endpoint authorization and creator isolation as the Session.",
+        "description": "Lists saved items for a child agent. Each item carries the child's subagent_id and its own turn_id.\nRead parent_agent_id on the subagent to identify its creator.\nUses the same endpoint authorization and creator isolation as the Session.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -117085,6 +117085,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "environment"
         ],
         "properties": {
@@ -117094,6 +117095,18 @@
               "agent.session.environment.deleting"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for an Environment change.",
+            "const": null
           },
           "environment": {
             "$ref": "#/components/schemas/SessionEnvironmentState",
@@ -117122,6 +117135,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "environment"
         ],
         "properties": {
@@ -117131,6 +117145,18 @@
               "agent.session.environment.expired"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for an Environment change.",
+            "const": null
           },
           "environment": {
             "$ref": "#/components/schemas/SessionEnvironmentState",
@@ -117159,6 +117185,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "environment"
         ],
         "properties": {
@@ -117168,6 +117195,18 @@
               "agent.session.environment.failed"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for an Environment change.",
+            "const": null
           },
           "environment": {
             "$ref": "#/components/schemas/SessionEnvironmentState",
@@ -117196,6 +117235,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "environment"
         ],
         "properties": {
@@ -117205,6 +117245,18 @@
               "agent.session.environment.not_allocated"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for an Environment change.",
+            "const": null
           },
           "environment": {
             "$ref": "#/components/schemas/SessionEnvironmentState",
@@ -117233,6 +117285,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "environment"
         ],
         "properties": {
@@ -117242,6 +117295,18 @@
               "agent.session.environment.pending"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for an Environment change.",
+            "const": null
           },
           "environment": {
             "$ref": "#/components/schemas/SessionEnvironmentState",
@@ -117274,6 +117339,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "environment"
         ],
         "properties": {
@@ -117283,6 +117349,18 @@
               "agent.session.environment.ready"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for an Environment change.",
+            "const": null
           },
           "environment": {
             "$ref": "#/components/schemas/SessionEnvironmentState",
@@ -117311,6 +117389,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "environment"
         ],
         "properties": {
@@ -117320,6 +117399,18 @@
               "agent.session.environment.reset"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for an Environment change.",
+            "const": null
           },
           "environment": {
             "$ref": "#/components/schemas/SessionEnvironmentState",
@@ -117412,6 +117503,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "environment"
         ],
         "properties": {
@@ -117421,6 +117513,18 @@
               "agent.session.environment.suspended"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for an Environment change.",
+            "const": null
           },
           "environment": {
             "$ref": "#/components/schemas/SessionEnvironmentState",
@@ -117632,7 +117736,7 @@
                 "type": "null"
               }
             ],
-            "description": "The turn the event belongs to, or null when it belongs to no turn, such as an Environment event."
+            "description": "The turn that produced this event, or null for Session status, Environment, stopped, and stream error events."
           },
           "subagent_id": {
             "anyOf": [
@@ -117643,7 +117747,7 @@
                 "type": "null"
               }
             ],
-            "description": "The child agent the event belongs to, or null for the root agent."
+            "description": "The subagent that produced this event, or null for the main agent."
           },
           "timestamp": {
             "type": "string",
@@ -117662,7 +117766,7 @@
             "description": "Random padding when enabled on the connection; not identity or ordering information."
           }
         },
-        "description": "The envelope of every stream event. A live event ID is not a replay cursor."
+        "description": "Every stream event includes turn_id and subagent_id, even when null. A live event ID is not a replay cursor."
       },
       "SessionEventReceipt": {
         "type": "object",
@@ -117819,6 +117923,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "session"
         ],
         "properties": {
@@ -117828,6 +117933,18 @@
               "agent.session.failed"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for a Session state change.",
+            "const": null
           },
           "session": {
             "$ref": "#/components/schemas/SessionEventSnapshot",
@@ -119700,6 +119817,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "session"
         ],
         "properties": {
@@ -119709,6 +119827,18 @@
               "agent.session.idle"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for a Session state change.",
+            "const": null
           },
           "session": {
             "$ref": "#/components/schemas/SessionEventSnapshot",
@@ -119726,6 +119856,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "session"
         ],
         "properties": {
@@ -119735,6 +119866,18 @@
               "agent.session.in_progress"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for a Session state change.",
+            "const": null
           },
           "session": {
             "$ref": "#/components/schemas/SessionEventSnapshot",
@@ -120521,6 +120664,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "session"
         ],
         "properties": {
@@ -120530,6 +120674,18 @@
               "agent.session.requires_action"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for a Session state change.",
+            "const": null
           },
           "session": {
             "$ref": "#/components/schemas/SessionEventSnapshot",
@@ -120547,7 +120703,7 @@
             "type": "agent.session.requires_action",
             "event_id": "evt_wait_1",
             "session_id": "ses_1",
-            "turn_id": "turn_1",
+            "turn_id": null,
             "subagent_id": null,
             "timestamp": "2026-12-16T10:00:11Z",
             "session": {
@@ -120625,6 +120781,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "session",
           "reason"
         ],
@@ -120635,6 +120792,18 @@
               "agent.session.stopped"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for a Session state change.",
+            "const": null
           },
           "session": {
             "$ref": "#/components/schemas/SessionEventSnapshot",
@@ -120712,6 +120881,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "error",
           "request_id"
         ],
@@ -120722,6 +120892,18 @@
               "agent.session.stream.error"
             ],
             "description": "The event type."
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Always null for a stream error.",
+            "const": null
           },
           "error": {
             "$ref": "#/components/schemas/SessionStreamError",
@@ -120758,6 +120940,7 @@
         "type": "object",
         "required": [
           "id",
+          "parent_agent_id",
           "agent_type",
           "name",
           "status"
@@ -120766,6 +120949,10 @@
           "id": {
             "type": "string",
             "description": "The subagent identifier, which is also the subagent_id on its items and events."
+          },
+          "parent_agent_id": {
+            "type": "string",
+            "description": "The creator's ID. This is the Session ID for the main agent, or the parent subagent's ID for a nested subagent."
           },
           "agent_type": {
             "type": "string",
@@ -120784,6 +120971,7 @@
         "examples": [
           {
             "id": "sub_1",
+            "parent_agent_id": "ses_1",
             "agent_type": "explore",
             "name": "scan",
             "status": "active"
@@ -120794,6 +120982,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "subagent"
         ],
         "properties": {
@@ -120803,6 +120992,10 @@
               "agent.session.subagent.closed"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "type": "string",
+            "description": "The turn that triggered the subagent change."
           },
           "subagent": {
             "$ref": "#/components/schemas/SessionSubagent",
@@ -120820,6 +121013,7 @@
         "type": "object",
         "required": [
           "type",
+          "turn_id",
           "subagent"
         ],
         "properties": {
@@ -120829,6 +121023,10 @@
               "agent.session.subagent.created"
             ],
             "description": "The lifecycle event type."
+          },
+          "turn_id": {
+            "type": "string",
+            "description": "The turn that triggered the subagent change."
           },
           "subagent": {
             "$ref": "#/components/schemas/SessionSubagent",
@@ -121465,7 +121663,6 @@
         "required": [
           "id",
           "session_id",
-          "agent_id",
           "subagent_id",
           "status",
           "created_at",
@@ -121483,10 +121680,6 @@
             "type": "string",
             "description": "The owning Session identifier."
           },
-          "agent_id": {
-            "type": "string",
-            "description": "The identity of the agent that ran the turn."
-          },
           "subagent_id": {
             "anyOf": [
               {
@@ -121496,7 +121689,7 @@
                 "type": "null"
               }
             ],
-            "description": "The subagent identifier, or null for a root turn. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order."
+            "description": "The subagent that ran the turn, or null for the main agent. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order."
           },
           "status": {
             "$ref": "#/components/schemas/SessionTurnStatus",
@@ -121554,13 +121747,12 @@
             "description": "A failure description, or null when there is no failure."
           }
         },
-        "description": "One unit of root or subagent work, not one model request. A child terminal state does not complete the root turn. Provider agent IDs are not renamed to the route Agent name.",
+        "description": "One unit of root or subagent work, not one model request. A child terminal state does not complete the root turn.",
         "examples": [
           {
             "id": "turn_child",
-            "session_id": "sess_team",
-            "agent_id": "subagent_1",
-            "subagent_id": "subagent_1",
+            "session_id": "ses_1",
+            "subagent_id": "sub_1",
             "status": "completed",
             "created_at": 1795000001,
             "started_at": 1795000002,
@@ -121671,13 +121863,13 @@
           {
             "type": "agent.session.turn.completed",
             "event_id": "evt_child_done_1",
-            "session_id": "sess_team",
+            "session_id": "ses_1",
             "turn_id": "turn_child",
             "subagent_id": "sub_1",
             "timestamp": "2026-11-25T10:00:05Z",
             "turn": {
               "id": "turn_child",
-              "session_id": "sess_team",
+              "session_id": "ses_1",
               "subagent_id": "sub_1",
               "status": "completed",
               "created_at": 1795000001,
@@ -121831,7 +122023,7 @@
                 "type": "null"
               }
             ],
-            "description": "The subagent identifier, or null for a root turn. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order."
+            "description": "The subagent that ran the turn, or null for the main agent. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order."
           },
           "status": {
             "$ref": "#/components/schemas/SessionTurnStatus",
@@ -121889,7 +122081,7 @@
             "description": "A failure description, or null when there is no failure."
           }
         },
-        "description": "The recorded turn state without a provider-specific agent identifier."
+        "description": "The saved turn state at the time of the event."
       },
       "SessionTurnStatus": {
         "anyOf": [

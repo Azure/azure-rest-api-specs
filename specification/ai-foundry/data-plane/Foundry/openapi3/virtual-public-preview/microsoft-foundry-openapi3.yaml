@@ -9265,7 +9265,9 @@ paths:
         Session, turn, item, subagent, and Environment events report saved state. Saved items and GET responses win on conflict.
         Message, reasoning summary, and tool output deltas and tool progress are live only. They do not replay,
         and a client that ignores them still sees the correct final state.
-        Root and child turns share event types. An event's subagent_id names the child agent, or is null for the root agent.
+        Every event includes turn_id and subagent_id. The main agent has subagent_id set to null.
+        Turn, item, delta, progress, and subagent events carry the triggering turn_id. All other events have turn_id set to null.
+        To correlate a Session status change with a turn, use the preceding turn event.
         Use the subagent's items endpoint for its saved history. A stopped event closes the stream, not the Session.
         Shell output arrives as agent.session.turn.tool.output.delta with stream set to stdout or stderr.
         Read the tool.call item for the shell result and the completed turn for total token usage.
@@ -9887,6 +9889,7 @@ paths:
       summary: List session subagent items
       description: |-
         Lists saved items for a child agent. Each item carries the child's subagent_id and its own turn_id.
+        Read parent_agent_id on the subagent to identify its creator.
         Uses the same endpoint authorization and creator isolation as the Session.
       parameters:
         - name: Foundry-Features
@@ -102978,6 +102981,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - environment
       properties:
         type:
@@ -102985,6 +102989,12 @@ components:
           enum:
             - agent.session.environment.deleting
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for an Environment change.
+          const: null
         environment:
           $ref: '#/components/schemas/SessionEnvironmentState'
           description: The current Environment snapshot.
@@ -103000,6 +103010,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - environment
       properties:
         type:
@@ -103007,6 +103018,12 @@ components:
           enum:
             - agent.session.environment.expired
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for an Environment change.
+          const: null
         environment:
           $ref: '#/components/schemas/SessionEnvironmentState'
           description: The current Environment snapshot.
@@ -103022,6 +103039,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - environment
       properties:
         type:
@@ -103029,6 +103047,12 @@ components:
           enum:
             - agent.session.environment.failed
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for an Environment change.
+          const: null
         environment:
           $ref: '#/components/schemas/SessionEnvironmentState'
           description: The current Environment snapshot.
@@ -103044,6 +103068,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - environment
       properties:
         type:
@@ -103051,6 +103076,12 @@ components:
           enum:
             - agent.session.environment.not_allocated
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for an Environment change.
+          const: null
         environment:
           $ref: '#/components/schemas/SessionEnvironmentState'
           description: The current Environment snapshot.
@@ -103066,6 +103097,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - environment
       properties:
         type:
@@ -103073,6 +103105,12 @@ components:
           enum:
             - agent.session.environment.pending
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for an Environment change.
+          const: null
         environment:
           $ref: '#/components/schemas/SessionEnvironmentState'
           description: The current Environment snapshot.
@@ -103091,6 +103129,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - environment
       properties:
         type:
@@ -103098,6 +103137,12 @@ components:
           enum:
             - agent.session.environment.ready
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for an Environment change.
+          const: null
         environment:
           $ref: '#/components/schemas/SessionEnvironmentState'
           description: The current Environment snapshot.
@@ -103113,6 +103158,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - environment
       properties:
         type:
@@ -103120,6 +103166,12 @@ components:
           enum:
             - agent.session.environment.reset
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for an Environment change.
+          const: null
         environment:
           $ref: '#/components/schemas/SessionEnvironmentState'
           description: The current Environment snapshot.
@@ -103177,6 +103229,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - environment
       properties:
         type:
@@ -103184,6 +103237,12 @@ components:
           enum:
             - agent.session.environment.suspended
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for an Environment change.
+          const: null
         environment:
           $ref: '#/components/schemas/SessionEnvironmentState'
           description: The current Environment snapshot.
@@ -103308,12 +103367,12 @@ components:
           anyOf:
             - type: string
             - type: 'null'
-          description: The turn the event belongs to, or null when it belongs to no turn, such as an Environment event.
+          description: The turn that produced this event, or null for Session status, Environment, stopped, and stream error events.
         subagent_id:
           anyOf:
             - type: string
             - type: 'null'
-          description: The child agent the event belongs to, or null for the root agent.
+          description: The subagent that produced this event, or null for the main agent.
         timestamp:
           type: string
           format: date-time
@@ -103323,7 +103382,7 @@ components:
             - type: string
             - type: 'null'
           description: Random padding when enabled on the connection; not identity or ordering information.
-      description: The envelope of every stream event. A live event ID is not a replay cursor.
+      description: Every stream event includes turn_id and subagent_id, even when null. A live event ID is not a replay cursor.
     SessionEventReceipt:
       type: object
       required:
@@ -103422,6 +103481,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - session
       properties:
         type:
@@ -103429,6 +103489,12 @@ components:
           enum:
             - agent.session.failed
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for a Session state change.
+          const: null
         session:
           $ref: '#/components/schemas/SessionEventSnapshot'
           description: The Session state, including the waiting items when action is required.
@@ -104758,6 +104824,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - session
       properties:
         type:
@@ -104765,6 +104832,12 @@ components:
           enum:
             - agent.session.idle
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for a Session state change.
+          const: null
         session:
           $ref: '#/components/schemas/SessionEventSnapshot'
           description: The Session state, including the waiting items when action is required.
@@ -104775,6 +104848,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - session
       properties:
         type:
@@ -104782,6 +104856,12 @@ components:
           enum:
             - agent.session.in_progress
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for a Session state change.
+          const: null
         session:
           $ref: '#/components/schemas/SessionEventSnapshot'
           description: The Session state, including the waiting items when action is required.
@@ -105325,6 +105405,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - session
       properties:
         type:
@@ -105332,6 +105413,12 @@ components:
           enum:
             - agent.session.requires_action
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for a Session state change.
+          const: null
         session:
           $ref: '#/components/schemas/SessionEventSnapshot'
           description: The Session state, including the waiting items when action is required.
@@ -105342,7 +105429,7 @@ components:
         - type: agent.session.requires_action
           event_id: evt_wait_1
           session_id: ses_1
-          turn_id: turn_1
+          turn_id: null
           subagent_id: null
           timestamp: '2026-12-16T10:00:11Z'
           session:
@@ -105391,6 +105478,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - session
         - reason
       properties:
@@ -105399,6 +105487,12 @@ components:
           enum:
             - agent.session.stopped
           description: The lifecycle event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for a Session state change.
+          const: null
         session:
           $ref: '#/components/schemas/SessionEventSnapshot'
           description: The Session state, including the waiting items when action is required.
@@ -105453,6 +105547,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - error
         - request_id
       properties:
@@ -105461,6 +105556,12 @@ components:
           enum:
             - agent.session.stream.error
           description: The event type.
+        turn_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Always null for a stream error.
+          const: null
         error:
           $ref: '#/components/schemas/SessionStreamError'
           description: The stream failure.
@@ -105485,6 +105586,7 @@ components:
       type: object
       required:
         - id
+        - parent_agent_id
         - agent_type
         - name
         - status
@@ -105492,6 +105594,9 @@ components:
         id:
           type: string
           description: The subagent identifier, which is also the subagent_id on its items and events.
+        parent_agent_id:
+          type: string
+          description: The creator's ID. This is the Session ID for the main agent, or the parent subagent's ID for a nested subagent.
         agent_type:
           type: string
           description: The agent type that the subagent runs as, such as explore.
@@ -105504,6 +105609,7 @@ components:
       description: A child agent in the Session.
       examples:
         - id: sub_1
+          parent_agent_id: ses_1
           agent_type: explore
           name: scan
           status: active
@@ -105511,6 +105617,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - subagent
       properties:
         type:
@@ -105518,6 +105625,9 @@ components:
           enum:
             - agent.session.subagent.closed
           description: The lifecycle event type.
+        turn_id:
+          type: string
+          description: The turn that triggered the subagent change.
         subagent:
           $ref: '#/components/schemas/SessionSubagent'
           description: The subagent.
@@ -105528,6 +105638,7 @@ components:
       type: object
       required:
         - type
+        - turn_id
         - subagent
       properties:
         type:
@@ -105535,6 +105646,9 @@ components:
           enum:
             - agent.session.subagent.created
           description: The lifecycle event type.
+        turn_id:
+          type: string
+          description: The turn that triggered the subagent change.
         subagent:
           $ref: '#/components/schemas/SessionSubagent'
           description: The subagent.
@@ -105977,7 +106091,6 @@ components:
       required:
         - id
         - session_id
-        - agent_id
         - subagent_id
         - status
         - created_at
@@ -105992,14 +106105,11 @@ components:
         session_id:
           type: string
           description: The owning Session identifier.
-        agent_id:
-          type: string
-          description: The identity of the agent that ran the turn.
         subagent_id:
           anyOf:
             - type: string
             - type: 'null'
-          description: The subagent identifier, or null for a root turn. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order.
+          description: The subagent that ran the turn, or null for the main agent. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order.
         status:
           $ref: '#/components/schemas/SessionTurnStatus'
           description: The current turn state.
@@ -106029,12 +106139,11 @@ components:
             - $ref: '#/components/schemas/SessionTurnError'
             - type: 'null'
           description: A failure description, or null when there is no failure.
-      description: One unit of root or subagent work, not one model request. A child terminal state does not complete the root turn. Provider agent IDs are not renamed to the route Agent name.
+      description: One unit of root or subagent work, not one model request. A child terminal state does not complete the root turn.
       examples:
         - id: turn_child
-          session_id: sess_team
-          agent_id: subagent_1
-          subagent_id: subagent_1
+          session_id: ses_1
+          subagent_id: sub_1
           status: completed
           created_at: 1795000001
           started_at: 1795000002
@@ -106110,13 +106219,13 @@ components:
       examples:
         - type: agent.session.turn.completed
           event_id: evt_child_done_1
-          session_id: sess_team
+          session_id: ses_1
           turn_id: turn_child
           subagent_id: sub_1
           timestamp: '2026-11-25T10:00:05Z'
           turn:
             id: turn_child
-            session_id: sess_team
+            session_id: ses_1
             subagent_id: sub_1
             status: completed
             created_at: 1795000001
@@ -106223,7 +106332,7 @@ components:
           anyOf:
             - type: string
             - type: 'null'
-          description: The subagent identifier, or null for a root turn. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order.
+          description: The subagent that ran the turn, or null for the main agent. Correlate with subagent lifecycle events; do not infer a parent turn from arrival order.
         status:
           $ref: '#/components/schemas/SessionTurnStatus'
           description: The current turn state.
@@ -106253,7 +106362,7 @@ components:
             - $ref: '#/components/schemas/SessionTurnError'
             - type: 'null'
           description: A failure description, or null when there is no failure.
-      description: The recorded turn state without a provider-specific agent identifier.
+      description: The saved turn state at the time of the event.
     SessionTurnStatus:
       anyOf:
         - type: string
