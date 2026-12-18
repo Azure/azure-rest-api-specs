@@ -1,0 +1,30 @@
+{
+  "title": "Reject item maintenance on a Zarr v3 datacube",
+  "operationId": "Datacubes_UpdateItems",
+  "parameters": {
+    "collectionId": "weather",
+    "cubeId": "temperature-zarr",
+    "api-version": "2027-03-24-preview",
+    "operation-id": "7b2e9c41-5d3a-4f86-a1c0-e4f8d2b63a97",
+    "body": {
+      "items": [
+        {
+          "itemId": "weather-2027-03-24"
+        }
+      ]
+    }
+  },
+  "responses": {
+    "409": {
+      "headers": {
+        "x-ms-error-code": "DatacubeConflict"
+      },
+      "body": {
+        "error": {
+          "code": "DatacubeConflict",
+          "message": "Maintenance requires a compatible definition-managed Icechunk asset."
+        }
+      }
+    }
+  }
+}

@@ -240,6 +240,7 @@ interface Datacubes {
    * Build the saved selection as a new collection asset with the same ID.
    * Requires catalog contributor permission. An existing asset or active
    * operation conflicts. The service pins the admitted definition revision.
+   * Both icechunk and zarr_v3 definitions can be created.
    */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Reuses the existing INMA operation monitor and action headers."
   @added(Versions.v2027_03_24_preview)
@@ -263,7 +264,9 @@ interface Datacubes {
   /**
    * Re-evaluate the named items in an existing Icechunk asset. Requires catalog
    * contributor permission. Use reconcile instead when membership changes are
-   * unknown or the source policy changed.
+   * unknown or the source policy changed. Requires a definition-managed
+   * Icechunk asset with the saved layout; zarr_v3 cubes support create only,
+   * so this action returns 409 for them.
    */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Reuses the existing INMA operation monitor and action headers."
   @added(Versions.v2027_03_24_preview)
@@ -288,6 +291,8 @@ interface Datacubes {
    * Reconcile against the complete saved selection, including unknown
    * deletions. Requires catalog contributor permission. For a grouped
    * datacube, reconcile one group at a time; a new group must match groupBy.
+   * Requires a definition-managed Icechunk asset with the saved layout;
+   * zarr_v3 cubes support create only, so this action returns 409 for them.
    */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Reuses the existing INMA operation monitor and action headers."
   @added(Versions.v2027_03_24_preview)

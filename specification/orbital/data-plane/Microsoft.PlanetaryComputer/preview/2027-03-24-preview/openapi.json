@@ -21213,6 +21213,9 @@
         "x-ms-examples": {
           "Create a datacube definition without building it": {
             "$ref": "./examples/Datacubes_CreateOrReplace.json"
+          },
+          "Create a materialized Zarr v3 datacube definition": {
+            "$ref": "./examples/Datacubes_CreateOrReplace_Zarr.json"
           }
         }
       },
@@ -21393,7 +21396,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Build the saved selection as a new collection asset with the same ID.\nRequires catalog contributor permission. An existing asset or active\noperation conflicts. The service pins the admitted definition revision.",
+        "description": "Build the saved selection as a new collection asset with the same ID.\nRequires catalog contributor permission. An existing asset or active\noperation conflicts. The service pins the admitted definition revision.\nBoth icechunk and zarr_v3 definitions can be created.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -21497,6 +21500,9 @@
           }
         },
         "x-ms-examples": {
+          "Start a build of a saved Zarr v3 datacube definition": {
+            "$ref": "./examples/Datacubes_Create_Zarr.json"
+          },
           "Start a build of the saved datacube definition": {
             "$ref": "./examples/Datacubes_Create.json"
           }
@@ -21513,7 +21519,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Re-evaluate the named items in an existing Icechunk asset. Requires catalog\ncontributor permission. Use reconcile instead when membership changes are\nunknown or the source policy changed.",
+        "description": "Re-evaluate the named items in an existing Icechunk asset. Requires catalog\ncontributor permission. Use reconcile instead when membership changes are\nunknown or the source policy changed. Requires a definition-managed\nIcechunk asset with the saved layout; zarr_v3 cubes support create only,\nso this action returns 409 for them.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -21619,6 +21625,9 @@
         "x-ms-examples": {
           "Re-evaluate a changed item in an existing output group": {
             "$ref": "./examples/Datacubes_UpdateItems.json"
+          },
+          "Reject item maintenance on a Zarr v3 datacube": {
+            "$ref": "./examples/Datacubes_UpdateItems_ZarrConflict.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -21633,7 +21642,7 @@
         "tags": [
           "Datacubes"
         ],
-        "description": "Reconcile against the complete saved selection, including unknown\ndeletions. Requires catalog contributor permission. For a grouped\ndatacube, reconcile one group at a time; a new group must match groupBy.",
+        "description": "Reconcile against the complete saved selection, including unknown\ndeletions. Requires catalog contributor permission. For a grouped\ndatacube, reconcile one group at a time; a new group must match groupBy.\nRequires a definition-managed Icechunk asset with the saved layout;\nzarr_v3 cubes support create only, so this action returns 409 for them.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -24807,6 +24816,67 @@
       "maxLength": 128,
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
     },
+    "DatacubeChunkLength": {
+      "type": "integer",
+      "format": "int32",
+      "description": "Chunk length along one dimension. A chunk spans at least one element.",
+      "minimum": 1
+    },
+    "DatacubeCodec": {
+      "type": "object",
+      "description": "One codec in a materialized Zarr v3 compression pipeline.",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/DatacubeCodecName",
+          "description": "Codec name. Supported values are zstd, gzip, blosc and crc32c."
+        },
+        "configuration": {
+          "type": "object",
+          "description": "Codec configuration, passed to the Zarr v3 codec.",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "DatacubeCodecName": {
+      "type": "string",
+      "description": "Zarr v3 codec name.",
+      "enum": [
+        "zstd",
+        "gzip",
+        "blosc",
+        "crc32c"
+      ],
+      "x-ms-enum": {
+        "name": "DatacubeCodecName",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Zstd",
+            "value": "zstd",
+            "description": "Zstandard compression."
+          },
+          {
+            "name": "Gzip",
+            "value": "gzip",
+            "description": "Gzip compression."
+          },
+          {
+            "name": "Blosc",
+            "value": "blosc",
+            "description": "Blosc compression."
+          },
+          {
+            "name": "Crc32c",
+            "value": "crc32c",
+            "description": "CRC32C checksum."
+          }
+        ]
+      }
+    },
     "DatacubeConcatDimensionSource": {
       "type": "string",
       "description": "Coordinate source for the concatenation axis.",
@@ -24864,7 +24934,7 @@
     },
     "DatacubeDefinition": {
       "type": "object",
-      "description": "Saved source selection and layout for an Icechunk datacube.",
+      "description": "Saved source selection and layout for a datacube.",
       "properties": {
         "title": {
           "type": "string",
@@ -24921,10 +24991,11 @@
         },
         "format": {
           "type": "string",
-          "description": "Output store format. Icechunk references source bytes in place.",
+          "description": "Output store format. icechunk references the source bytes in place and\nsupports create, update and reconcile. zarr_v3 materializes a standalone\nstore and supports create only.",
           "default": "icechunk",
           "enum": [
-            "icechunk"
+            "icechunk",
+            "zarr_v3"
           ],
           "x-ms-enum": {
             "name": "DatacubeFormat",
@@ -24933,18 +25004,34 @@
               {
                 "name": "Icechunk",
                 "value": "icechunk",
-                "description": "Reference the source bytes in place."
+                "description": "Virtual Icechunk store that references the source bytes in place."
+              },
+              {
+                "name": "ZarrV3",
+                "value": "zarr_v3",
+                "description": "Materialized Zarr v3 store that decodes the source bytes into a store\nthat stands on its own. Supports create only; update and reconcile\nreturn 409."
               }
             ]
           }
         },
         "groupBy": {
           "type": "array",
-          "description": "Ordered, unique STAC property names for independent output groups. Omit for a flat cube.",
+          "description": "Ordered, unique STAC property names for independent output groups. Omit\nfor a flat cube. Grouped cubes support only icechunk; the service rejects\ngroupBy for zarr_v3 with 400.",
           "minItems": 1,
           "uniqueItems": true,
           "items": {
             "$ref": "#/definitions/DatacubeSourceName"
+          }
+        },
+        "encoding": {
+          "$ref": "#/definitions/DatacubeEncoding",
+          "description": "Output encoding applied to every variable. Only valid when format is zarr_v3."
+        },
+        "variableEncoding": {
+          "type": "object",
+          "description": "Per-variable encoding overrides, keyed by variable name. Only valid when format is zarr_v3.",
+          "additionalProperties": {
+            "$ref": "#/definitions/DatacubeEncoding"
           }
         }
       },
@@ -24993,7 +25080,7 @@
         },
         "format": {
           "$ref": "#/definitions/DatacubeFormat",
-          "description": "Set Icechunk explicitly or restore the default.",
+          "description": "Change the output store format or restore the default icechunk.",
           "x-nullable": true
         },
         "groupBy": {
@@ -25004,6 +25091,63 @@
           "x-nullable": true,
           "items": {
             "$ref": "#/definitions/DatacubeSourceName"
+          }
+        },
+        "encoding": {
+          "$ref": "#/definitions/DatacubeEncodingPatch",
+          "description": "Update or remove the output encoding. Only valid when the resulting format is zarr_v3.",
+          "x-nullable": true
+        },
+        "variableEncoding": {
+          "type": "object",
+          "description": "Update or remove the per-variable encoding overrides. Only valid when the resulting format is zarr_v3.",
+          "x-nullable": true,
+          "additionalProperties": {
+            "$ref": "#/definitions/DatacubeEncodingPatch"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DatacubeEncoding": {
+      "type": "object",
+      "description": "Storage layout of a materialized cube. Only valid when format is zarr_v3;\nan Icechunk store references its sources' own chunks and codecs, so the\nservice rejects encoding for icechunk with 400.",
+      "properties": {
+        "chunks": {
+          "type": "object",
+          "description": "Chunk length per dimension name. Dimensions left out keep the length the sources suggest.",
+          "additionalProperties": {
+            "$ref": "#/definitions/DatacubeChunkLength"
+          }
+        },
+        "codecs": {
+          "type": "array",
+          "description": "Compression pipeline. Omit to keep the sources' encoding; send an empty list to store uncompressed.",
+          "items": {
+            "$ref": "#/definitions/DatacubeCodec"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DatacubeEncodingPatch": {
+      "type": "object",
+      "description": "Changes to apply to a materialized Zarr v3 encoding. Null removes a property.",
+      "properties": {
+        "chunks": {
+          "type": "object",
+          "description": "Update or remove chunk lengths per dimension name.",
+          "x-nullable": true,
+          "additionalProperties": {
+            "$ref": "#/definitions/DatacubeChunkLength"
+          }
+        },
+        "codecs": {
+          "type": "array",
+          "description": "Replace or remove the compression pipeline.",
+          "x-nullable": true,
+          "items": {
+            "$ref": "#/definitions/DatacubeCodec"
           }
         }
       },
@@ -25024,9 +25168,10 @@
     },
     "DatacubeFormat": {
       "type": "string",
-      "description": "Datacube storage format. Only icechunk is supported in this version.",
+      "description": "Datacube storage format. icechunk supports create, update and reconcile.\nzarr_v3 supports create only; update and reconcile return 409.",
       "enum": [
-        "icechunk"
+        "icechunk",
+        "zarr_v3"
       ],
       "x-ms-enum": {
         "name": "DatacubeFormat",
@@ -25035,7 +25180,12 @@
           {
             "name": "Icechunk",
             "value": "icechunk",
-            "description": "Reference the source bytes in place."
+            "description": "Virtual Icechunk store that references the source bytes in place."
+          },
+          {
+            "name": "ZarrV3",
+            "value": "zarr_v3",
+            "description": "Materialized Zarr v3 store that decodes the source bytes into a store\nthat stands on its own. Supports create only; update and reconcile\nreturn 409."
           }
         ]
       }

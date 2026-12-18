@@ -59,16 +59,76 @@ union DatacubeConcatDimensionSource {
   Stac: "stac",
 }
 
-/** Datacube storage format. Only icechunk is supported in this version. */
+/**
+ * Datacube storage format. icechunk supports create, update and reconcile.
+ * zarr_v3 supports create only; update and reconcile return 409.
+ */
 @added(Versions.v2027_03_24_preview)
 union DatacubeFormat {
   string,
 
-  /** Reference the source bytes in place. */
+  /** Virtual Icechunk store that references the source bytes in place. */
   Icechunk: "icechunk",
+
+  /**
+   * Materialized Zarr v3 store that decodes the source bytes into a store
+   * that stands on its own. Supports create only; update and reconcile
+   * return 409.
+   */
+  ZarrV3: "zarr_v3",
 }
 
-/** Saved source selection and layout for an Icechunk datacube. */
+/** Zarr v3 codec name. */
+@added(Versions.v2027_03_24_preview)
+union DatacubeCodecName {
+  string,
+
+  /** Zstandard compression. */
+  Zstd: "zstd",
+
+  /** Gzip compression. */
+  Gzip: "gzip",
+
+  /** Blosc compression. */
+  Blosc: "blosc",
+
+  /** CRC32C checksum. */
+  Crc32c: "crc32c",
+}
+
+/** One codec in a materialized Zarr v3 compression pipeline. */
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeCodec {
+  /** Codec name. Supported values are zstd, gzip, blosc and crc32c. */
+  name: DatacubeCodecName;
+
+  /** Codec configuration, passed to the Zarr v3 codec. */
+  #suppress "@azure-tools/typespec-azure-core/bad-record-type" "Zarr v3 codec configuration is codec-specific and contains values of different types."
+  configuration?: Record<unknown>;
+}
+
+/** Chunk length along one dimension. A chunk spans at least one element. */
+@added(Versions.v2027_03_24_preview)
+@minValue(1)
+scalar DatacubeChunkLength extends int32;
+
+/**
+ * Storage layout of a materialized cube. Only valid when format is zarr_v3;
+ * an Icechunk store references its sources' own chunks and codecs, so the
+ * service rejects encoding for icechunk with 400.
+ */
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeEncoding {
+  /** Chunk length per dimension name. Dimensions left out keep the length the sources suggest. */
+  chunks?: Record<DatacubeChunkLength>;
+
+  /** Compression pipeline. Omit to keep the sources' encoding; send an empty list to store uncompressed. */
+  codecs?: DatacubeCodec[];
+}
+
+/** Saved source selection and layout for a datacube. */
 #suppress "@azure-tools/typespec-azure-core/no-nullable" "INMA accepts explicit null for these optional definition fields."
 @added(Versions.v2027_03_24_preview)
 @extension("additionalProperties", false)
@@ -97,13 +157,27 @@ model DatacubeDefinition {
   /** Source variables to include. Omit to include every variable. */
   variables?: string[];
 
-  /** Output store format. Icechunk references source bytes in place. */
+  /**
+   * Output store format. icechunk references the source bytes in place and
+   * supports create, update and reconcile. zarr_v3 materializes a standalone
+   * store and supports create only.
+   */
   format?: DatacubeFormat = "icechunk";
 
-  /** Ordered, unique STAC property names for independent output groups. Omit for a flat cube. */
+  /**
+   * Ordered, unique STAC property names for independent output groups. Omit
+   * for a flat cube. Grouped cubes support only icechunk; the service rejects
+   * groupBy for zarr_v3 with 400.
+   */
   @minItems(1)
   @extension("uniqueItems", true)
   groupBy?: DatacubeSourceName[];
+
+  /** Output encoding applied to every variable. Only valid when format is zarr_v3. */
+  encoding?: DatacubeEncoding;
+
+  /** Per-variable encoding overrides, keyed by variable name. Only valid when format is zarr_v3. */
+  variableEncoding?: Record<DatacubeEncoding>;
 }
 
 /** Changes to apply to an existing source selection. Null removes a property. */
@@ -137,7 +211,13 @@ model DatacubeSourcePatch {
 model DatacubeDefinitionPatch {
   ...OmitProperties<
     OptionalProperties<DatacubeDefinition>,
-    "source" | "concatDimensionSource" | "variables" | "format" | "groupBy"
+    | "source"
+    | "concatDimensionSource"
+    | "variables"
+    | "format"
+    | "groupBy"
+    | "encoding"
+    | "variableEncoding"
   >;
 
   /** Update or remove the source selection. */
@@ -150,14 +230,31 @@ model DatacubeDefinitionPatch {
   /** Replace the selected source variables. */
   variables?: DatacubeDefinition.variables | null;
 
-  /** Set Icechunk explicitly or restore the default. */
-  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Only Icechunk and merge-patch null are valid in this preview."
+  /** Change the output store format or restore the default icechunk. */
   format?: DatacubeFormat | null;
 
   /** Replace the ordered STAC properties that define the output groups. */
   @minItems(1)
   @extension("uniqueItems", true)
   groupBy?: DatacubeSourceName[] | null;
+
+  /** Update or remove the output encoding. Only valid when the resulting format is zarr_v3. */
+  encoding?: DatacubeEncodingPatch | null;
+
+  /** Update or remove the per-variable encoding overrides. Only valid when the resulting format is zarr_v3. */
+  variableEncoding?: Record<DatacubeEncodingPatch> | null;
+}
+
+/** Changes to apply to a materialized Zarr v3 encoding. Null removes a property. */
+#suppress "@azure-tools/typespec-azure-core/no-nullable" "JSON Merge Patch distinguishes null (remove) from omission (unchanged)."
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeEncodingPatch {
+  /** Update or remove chunk lengths per dimension name. */
+  chunks?: DatacubeEncoding.chunks | null;
+
+  /** Replace or remove the compression pipeline. */
+  codecs?: DatacubeEncoding.codecs | null;
 }
 
 /** A saved definition and the current state of its independently published asset. */
