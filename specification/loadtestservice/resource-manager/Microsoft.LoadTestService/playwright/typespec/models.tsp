@@ -148,6 +148,7 @@ model WebBotAuthSettingsUpdate {
 model PlaywrightWorkspacePatchProperties {
   ...OmitProperties<PlaywrightWorkspaceProperties, "webBotAuth" | "subnetId">;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published PATCH request body property predates safe PATCH body property rules."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "PATCH uses null to disconnect the workspace from its subnet; omission preserves the existing subnet."
   @added(Versions.v2026_12_01_preview)
   @visibility(Lifecycle.Update)
