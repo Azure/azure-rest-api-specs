@@ -572,7 +572,6 @@ interface Pools {
   @added(Microsoft.DevOpsInfrastructure.Versions.v2025_09_20)
   @action("resources")
   @post
-  @doc("This operation is not supported. In API versions that define it, use the `purge` action instead.")
   deleteResources is ArmResourceActionSync<
     Pool,
     DeleteResourcesDetails,
