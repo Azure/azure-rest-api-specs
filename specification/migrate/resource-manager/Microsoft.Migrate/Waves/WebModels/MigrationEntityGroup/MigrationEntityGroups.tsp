@@ -58,4 +58,14 @@ model MigrationEntityGroupProperties is AzureResourceProperties {
 
   @doc("Migration path")
   migrationPath?: string;
+
+  @doc("Service-managed execution mode of the migration entity group.")
+  @added(ApiVersions.v2026_09_01_preview)
+  @visibility(Lifecycle.Read)
+  executionMode?: ExecutionMode;
+
+  @doc("Normalized migration status of the migration entity group.")
+  @added(ApiVersions.v2026_09_01_preview)
+  @visibility(Lifecycle.Read)
+  migrationStatus?: MigrationStatus;
 }
