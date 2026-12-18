@@ -7,7 +7,6 @@ import "@typespec/http";
 
 import "../agents/routes.tsp";
 import "../voice-agents/routes.tsp";
-import "../memory-stores/routes.tsp";
 import "../toolboxes/routes.tsp";
 import "../agents-session-files/routes.tsp";
 import "../agents-microsoft365/routes.tsp";
@@ -133,28 +132,13 @@ using Azure.AI.Projects;
 @@access(Agents.updateAgentFromManifest, Access.internal);
 @@access(Agents.createAgentFromCode, Access.internal);
 
-// making methods private to add a public shim using the OpenAI types.
-@@access(MemoryStores.searchMemories, Access.internal);
-@@access(MemoryStores.updateMemories, Access.internal);
-@@clientName(MemoryStores.updateMemories, "internalUpdateMemories");
-@@clientName(MemoryStores.searchMemories, "internalSearchMemories");
-
 // Handwritten delete shims return void in place of these generated methods.
 @@convenientAPI(Agents.deleteAgent, false, "java");
 @@convenientAPI(Agents.deleteAgentVersion, false, "java");
-@@convenientAPI(MemoryStores.deleteMemoryStore, false, "java");
-@@convenientAPI(MemoryStores.deleteScope, false, "java");
-@@convenientAPI(MemoryStores.deleteMemory, false, "java");
 @@access(Agents.deleteAgentVersion, Access.internal);
 @@access(Agents.deleteAgent, Access.internal);
-@@access(MemoryStores.deleteMemoryStore, Access.internal);
-@@access(MemoryStores.deleteScope, Access.internal);
-@@access(MemoryStores.deleteMemory, Access.internal);
 @@clientName(Agents.deleteAgentVersion, "internalDeleteAgentVersion");
 @@clientName(Agents.deleteAgent, "internalDeleteAgent");
-@@clientName(MemoryStores.deleteMemoryStore, "internalDeleteMemoryStore");
-@@clientName(MemoryStores.deleteScope, "internalDeleteScope");
-@@clientName(MemoryStores.deleteMemory, "internalDeleteMemory");
 
 //Disabled convenient API generation for getSessionLogStream to handle deserialization manually
 @@convenientAPI(Agents.getSessionLogStream, false, "java");
@@ -197,11 +181,6 @@ using Azure.AI.Projects;
   "java"
 );
 @@clientName(ModelSamplingParams, "ModelSamplingParameters", "java");
-@@clientName(
-  MemoryStoreDefaultOptions.default_ttl_seconds,
-  "defaultTtl",
-  "java"
-);
 @@clientName(RoutingTraceEntry.latency_ms, "latency", "java");
 @@clientName(AgentOptimizationFixedTraceWindow.start_time, "startAt", "java");
 @@clientName(AgentOptimizationFixedTraceWindow.end_time, "endAt", "java");
@@ -281,7 +260,6 @@ using Azure.AI.Projects;
 );
 @@clientName(AgentObject, "AgentDetails");
 @@clientName(AgentVersionObject, "AgentVersionDetails");
-@@clientName(MemoryStoreObject, "MemoryStoreDetails");
 @@clientName(AzureAISearchTool.azure_ai_search, "AzureAISearch");
 @@clientName(OpenAI.FileSearchTool.max_num_results, "maxResults");
 @@clientName(OpenAI.MCPApprovalResponse.approve, "approved");
@@ -977,7 +955,6 @@ using Azure.AI.Projects;
 @@clientName(OpenAI.ContainerMemoryLimit.`4g`, "MEMORY_4GB");
 @@clientName(OpenAI.ContainerMemoryLimit.`16g`, "MEMORY_16GB");
 @@clientName(OpenAI.ContainerMemoryLimit.`64g`, "MEMORY_64GB");
-@@clientName(DeleteMemoryStoreResponse, "DeleteMemoryStoreResult");
 @@clientName(OpenAI.DetailEnum, "ImageDetailLevel");
 @@clientName(
   _PreviewAgentToolType.fabric_dataagent_preview,
@@ -1045,7 +1022,7 @@ using Azure.AI.Projects;
   OpenAI.RealtimeServerEventResponseMCPCallInProgress,
   "RealtimeResponseMcpCallInProgressEvent"
 );
-@@clientName(MemorySearchPreviewTool.update_delay, "updateDelaySeconds");
+@@clientName(MemoryTool.ingestion_delay_seconds, "ingestionDelaySeconds");
 @@clientName(AgentObject.blueprint, "blueprintIdentity");
 @@clientName(CodeConfiguration.content_hash, "contentSha256");
 @@clientName(
@@ -1086,13 +1063,10 @@ using Azure.AI.Projects;
 //rename object types to avoid confusion with Java objects
 @@clientName(AgentObject.object, "objectType");
 @@clientName(AgentVersionObject.object, "objectType");
-@@clientName(DeleteMemoryStoreResponse.object, "objectType");
-@@clientName(MemoryStoreObject.object, "objectType");
-@@clientName(MemoryStoreDeleteScopeResponse.object, "objectType");
 
 // Rename OpenAI.Error to avoid conflict with Azure.Core.Foundations.Error.
 // OpenAI.Error is the object type of the `error` properties in `ApiErrorResponse`
-// and `MemoryStoreUpdateResponse`.
+// and `MemoryStoreIngestion`.
 @@clientName(OpenAI.Error, "ApiError");
 @@clientName(OpenApiFunctionDefinition.default_params, "defaultParameters");
 @@clientName(OpenAI.ApplyPatchToolParam, "ApplyPatchToolParameter", "java");
@@ -1322,8 +1296,6 @@ using Azure.AI.Projects;
   Access.public,
   "java"
 );
-@@access(MemoryStoreSearchResponse, Access.public);
-@@usage(MemoryStoreSearchResponse, Usage.output);
 
 // Emit Azure-specific OutputItem subtypes as public Java classes
 @@access(BingGroundingToolCall, Access.public);
@@ -1362,12 +1334,6 @@ using Azure.AI.Projects;
 @@usage(A2AToolCall, Usage.input);
 @@access(A2AToolCallOutput, Access.public);
 @@usage(A2AToolCallOutput, Usage.input);
-@@access(MemorySearchToolCall, Access.public);
-@@usage(MemorySearchToolCall, Usage.input);
-@@access(MemoryCommandToolCall, Access.public);
-@@usage(MemoryCommandToolCall, Usage.input);
-@@access(MemoryCommandToolCallOutput, Access.public);
-@@usage(MemoryCommandToolCallOutput, Usage.input);
 @@access(ToolCallStatus, Access.public);
 @@usage(ToolCallStatus, Usage.input);
 @@usage(FoundryFeaturesOptInKeys, Usage.input);
@@ -1386,8 +1352,6 @@ using Azure.AI.Projects;
 @@access(AgentId, Access.public);
 @@usage(AgentReference, Usage.input);
 @@access(AgentReference, Access.public);
-@@usage(MemoryStoreUpdateResponse, Usage.output);
-@@access(MemoryStoreUpdateResponse, Access.public);
 @@usage(AzureCreateResponseOptions, Usage.input);
 @@access(AzureCreateResponseOptions, Access.public);
 @@usage(AzureCreateResponseDetails, Usage.output);

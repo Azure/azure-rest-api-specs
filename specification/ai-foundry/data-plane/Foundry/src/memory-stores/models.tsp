@@ -4,493 +4,542 @@ import "../openai/responses/models.tsp";
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace Azure.AI.ProjectsInternal {
-  using Azure.AI.Projects;
+namespace Azure.AI.Projects;
 
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  union MemoryStoreObjectType {
-    memoryStore: "memory_store",
-    memoryStoreDeleted: "memory_store.deleted",
-    memoryStoreScopeDeleted: "memory_store.scope.deleted",
-    memoryDeleted: "memory_store.item.deleted",
-  }
+// Shared types
+
+@doc("The name of a memory store. The name must start and end with an alphanumeric character and may contain only alphanumeric characters and hyphens.")
+@minLength(1)
+@maxLength(63)
+@pattern("^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$")
+scalar MemoryStoreName extends string;
+
+@doc("A case-sensitive identifier that groups memories within a memory store.")
+@minLength(1)
+@maxLength(256)
+@pattern("^(?!\\.{1,2}$)[A-Za-z0-9._:@-]+$")
+scalar MemoryScope extends string;
+
+alias MemoryStoreScopeParameters = {
+  @doc("The name of the memory store.")
+  @path
+  name: MemoryStoreName;
+
+  @doc("""
+    The scope within the memory store. When omitted, the scope is the authenticated caller's Microsoft Entra object ID.
+    Requests authenticated with an API key must supply it. Send the same value when polling an ingestion.
+    """)
+  @header("x-ms-memory-scope")
+  scope?: MemoryScope;
+};
+
+alias MemoryOperationIdHeader = {
+  @doc("""
+    A client-generated unique operation ID for recognizing retries of the same request.
+    If omitted, the service generates an ID.
+    """)
+  @header("Operation-Id")
+  operation_id?: Azure.Core.uuid;
+};
+
+@doc("Usage statistics of a memory store operation.")
+model MemoryTokenUsage {
+  @doc("The number of model input tokens. This count includes cached input tokens but excludes embedding tokens.")
+  @minValue(0)
+  input_tokens: int64;
+
+  @doc("The number of cached model input tokens, included in the total model input token count.")
+  @minValue(0)
+  cached_input_tokens: int64;
+
+  @doc("The number of model output tokens.")
+  @minValue(0)
+  output_tokens: int64;
+
+  @doc("The number of embedding tokens, excluded from the model input token count.")
+  @minValue(0)
+  embedding_tokens: int64;
 }
 
-namespace Azure.AI.Projects {
-  const MemoryStoreRequiredPreviews = #{
-    required_previews: #[FoundryFeaturesOptInKeys.memory_stores_v1_preview],
-  };
+// Memory stores
 
-  alias MemoryStoreObjectType = Azure.AI.ProjectsInternal.MemoryStoreObjectType;
+@doc("A memory store that can store and retrieve user memories.")
+model MemoryStore {
+  @doc("The unique identifier of the memory store.")
+  id: string;
 
-  @doc("A memory store that can store and retrieve user memories.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryStoreObject {
-    @doc("The object type, which is always 'memory_store'.")
-    object: MemoryStoreObjectType.memoryStore;
+  @doc("The time when the memory store was created.")
+  created_at: FoundryTimestamp;
 
-    @doc("The unique identifier of the memory store.")
-    id: string;
+  @doc("The time when the memory store was last updated.")
+  updated_at: FoundryTimestamp;
 
-    @doc("The Unix timestamp (seconds) when the memory store was created.")
-    created_at: FoundryTimestamp;
+  @doc("The name of the memory store.")
+  name: MemoryStoreName;
 
-    @doc("The Unix timestamp (seconds) when the memory store was last updated.")
-    updated_at: FoundryTimestamp;
+  @doc("A human-readable description of the memory store.")
+  @maxLength(512)
+  description?: string;
 
-    @doc("The name of the memory store.")
-    @maxLength(256)
-    name: string;
+  @doc("Metadata associated with the memory store. Supports up to 16 entries, with keys up to 64 characters and values up to 512 characters.")
+  metadata?: Record<string>;
 
-    @doc("A human-readable description of the memory store.")
-    @maxLength(512)
-    description?: string;
+  @doc("The chat model deployment used for memory processing, specified as `deployment` or `connection/deployment`.")
+  chat_model: string;
 
-    @doc("Arbitrary key-value metadata to associate with the memory store.")
-    metadata?: Record<string>;
+  @doc("The embedding model deployment used for memory processing, specified as `deployment` or `connection/deployment`.")
+  embedding_model: string;
 
-    @doc("The definition of the memory store.")
-    definition: MemoryStoreDefinition;
-  }
+  @doc("The name of the project connection to Azure AI Search. If omitted, the service manages the backing search index.")
+  search_connection_name?: string;
 
-  #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model DeleteMemoryStoreResponse {
-    @doc("The object type. Always 'memory_store.deleted'.")
-    object: MemoryStoreObjectType.memoryStoreDeleted;
+  @doc("Memory store options.")
+  options?: MemoryStoreOptions;
+}
 
-    @doc("The name of the memory store.")
-    name: string;
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("Memory store options.")
+model MemoryStoreOptions {
+  @doc("Whether to enable user profile extraction and storage. Defaults to `true`.")
+  profile_enabled?: boolean = true;
 
-    @doc("Whether the memory store was successfully deleted.")
-    deleted: boolean;
-  }
+  @doc("Specific categories or types of user profile information to extract and store.")
+  @maxLength(4096)
+  profile_details?: string;
 
-  @doc("The type of memory store implementation to use.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  union MemoryStoreKind {
-    string,
+  @doc("Whether to enable chat summary extraction and storage. Defaults to `true`.")
+  summary_enabled?: boolean = true;
 
-    @doc("The default memory store implementation.")
-    default: "default",
-  }
+  @doc("Whether to enable procedural memory extraction and storage. Defaults to `true`.")
+  procedure_enabled?: boolean = true;
 
-  @doc("Base definition for memory store configurations.")
-  @discriminator("kind")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryStoreDefinition {
-    @doc("The kind of the memory store.")
-    kind: MemoryStoreKind;
-  }
+  @doc("The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. Defaults to `0`.")
+  @encode(DurationKnownEncoding.seconds, int32)
+  @minValue(duration.fromISO("PT0S"))
+  default_ttl_seconds?: duration = duration.fromISO("PT0S");
+}
 
-  @doc("Default memory store implementation.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryStoreDefaultDefinition extends MemoryStoreDefinition {
-    @doc("The kind of the memory store.")
-    kind: MemoryStoreKind.default;
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("Mutable memory store options. Omitted properties remain unchanged.")
+model MemoryStoreUpdateOptions {
+  @doc("Whether to enable user profile extraction and storage.")
+  profile_enabled?: boolean;
 
-    @doc("The name or identifier of the chat completion model deployment used for memory processing.")
-    @visibility(Lifecycle.Create, Lifecycle.Read)
-    chat_model: string;
+  @doc("Specific categories or types of user profile information to extract and store. An empty string clears the current value.")
+  @maxLength(4096)
+  profile_details?: string;
 
-    @doc("The name or identifier of the embedding model deployment used for memory processing.")
-    @visibility(Lifecycle.Create, Lifecycle.Read)
-    embedding_model: string;
+  @doc("Whether to enable chat summary extraction and storage.")
+  summary_enabled?: boolean;
 
-    @doc("Default memory store options.")
-    @visibility(Lifecycle.Create, Lifecycle.Read)
-    options?: MemoryStoreDefaultOptions;
-  }
+  @doc("Whether to enable procedural memory extraction and storage.")
+  procedure_enabled?: boolean;
 
-  #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
-  @doc("Default memory store configurations.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryStoreDefaultOptions {
-    @doc("Whether to enable user profile extraction and storage. Default is true.")
-    user_profile_enabled: boolean = true;
+  @doc("The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire.")
+  @encode(DurationKnownEncoding.seconds, int32)
+  @minValue(duration.fromISO("PT0S"))
+  default_ttl_seconds?: duration;
+}
 
-    @doc("Specific categories or types of user profile information to extract and store.")
-    user_profile_details?: string;
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("The request body for creating a memory store.")
+model CreateMemoryStoreRequest {
+  @doc("The name of the memory store.")
+  name: MemoryStoreName;
 
-    @doc("Whether to enable chat summary extraction and storage. Defaults to `true`.")
-    chat_summary_enabled: boolean = true;
+  @doc("A human-readable description of the memory store.")
+  @maxLength(512)
+  description?: string;
 
-    @doc("Whether to enable procedural memory extraction and storage. The service defaults to `true` if a value is not specified by the caller.")
-    procedural_memory_enabled?: boolean = true;
+  @doc("Metadata associated with the memory store. Supports up to 16 entries, with keys up to 64 characters and values up to 512 characters.")
+  metadata?: Record<string>;
 
-    @doc("The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. Defaults to `0`.")
-    @encode(DurationKnownEncoding.seconds, int32)
-    default_ttl_seconds?: duration = duration.fromISO("P0D");
-  }
+  @doc("The chat model deployment used for memory processing, specified as `deployment` or `connection/deployment`.")
+  chat_model: string;
 
-  @doc("Usage statistics of a memory store operation.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryStoreOperationUsage {
-    @doc("The number of embedding tokens.")
-    embedding_tokens: int32;
+  @doc("The embedding model deployment used for memory processing, specified as `deployment` or `connection/deployment`.")
+  embedding_model: string;
 
-    ...OpenAI.ResponseUsage;
-  }
+  @doc("The name of the project connection to Azure AI Search. If omitted, the service manages the backing search index.")
+  search_connection_name?: string;
 
-  @doc("Status of a memory store update operation.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  union MemoryStoreUpdateStatus {
-    string,
-    queued: "queued",
-    in_progress: "in_progress",
+  @doc("Memory store options.")
+  options?: MemoryStoreOptions;
+}
 
-    @Azure.Core.lroSucceeded
-    completed: "completed",
+alias CreateMemoryStoreParameters = {
+  @body
+  body: CreateMemoryStoreRequest;
+};
 
-    @Azure.Core.lroFailed
-    failed: "failed",
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("Memory store configuration changes. Omitted properties remain unchanged.")
+model UpdateMemoryStoreRequest {
+  @doc("A human-readable description of the memory store.")
+  @maxLength(512)
+  description?: string;
 
-    @Azure.Core.lroCanceled
-    superseded: "superseded",
-  }
+  @doc("Metadata associated with the memory store. Supports up to 16 entries, with keys up to 64 characters and values up to 512 characters. An empty object clears existing metadata.")
+  metadata?: Record<string>;
 
-  #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
-  @doc("Provides the status of a memory store update operation.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryStoreUpdateResponse {
-    @doc("The unique ID of this update request. Use this value as previous_update_id in subsequent requests to perform incremental updates.")
-    update_id: string;
+  @doc("The chat model deployment used for memory processing, specified as `deployment` or `connection/deployment`.")
+  chat_model?: string;
 
-    @doc("""
-      The status of the memory update operation. One of "queued", "in_progress", "completed", "failed", or "superseded".
-      """)
-    @Azure.Core.lroStatus
-    status: MemoryStoreUpdateStatus;
+  @doc("The replacement embedding model deployment, specified as `deployment` or `connection/deployment`. It must use the same underlying embedding model and dimensions as the current deployment.")
+  embedding_model?: string;
 
-    @doc("The update_id the operation was superseded by when status is \"superseded\".")
-    superseded_by?: string;
+  @doc("Memory store option changes.")
+  options?: MemoryStoreUpdateOptions;
+}
 
-    @doc("The result of memory store update operation when status is \"completed\".")
-    @Azure.Core.lroResult
-    result?: MemoryStoreUpdateCompletedResult;
+alias UpdateMemoryStoreParameters = {
+  @doc("The name of the memory store to update.")
+  @path
+  name: MemoryStoreName;
 
-    @doc("Error object that describes the error when status is \"failed\".")
-    @Azure.Core.lroErrorResult
-    error?: ApiError;
-  }
+  @body
+  body: UpdateMemoryStoreRequest;
+};
 
-  @doc("Memory update result.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryStoreUpdateCompletedResult {
-    @doc("A list of individual memory operations that were performed during the update.")
-    memory_operations: MemoryOperation[];
+alias GetMemoryStoreParameters = {
+  @doc("The name of the memory store to retrieve.")
+  @path
+  name: MemoryStoreName;
+};
 
-    @doc("Usage statistics associated with the memory update operation.")
-    usage: MemoryStoreOperationUsage;
-  }
+alias ListMemoryStoresParameters = {
+  ...CommonPageQueryParameters;
+};
 
-  @doc("Represents a single memory operation (create, update, or delete) performed on a memory item.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryOperation {
-    @doc("The type of memory operation being performed.")
-    kind: MemoryOperationKind;
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+model DeleteMemoryStoreResponse {
+  @doc("The name of the memory store.")
+  name: MemoryStoreName;
 
-    @doc("The memory item to create, update, or delete.")
-    memory_item: MemoryItem;
-  }
+  @doc("Whether the memory store was successfully deleted.")
+  deleted: boolean;
+}
 
-  @doc("Memory operation kind.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  union MemoryOperationKind {
-    string,
+alias DeleteMemoryStoreParameters = {
+  @doc("The name of the memory store to delete.")
+  @path
+  name: MemoryStoreName;
+};
 
-    @doc("Create a new memory item.")
-    create: "create",
+// Scopes
 
-    @doc("Update an existing memory item.")
-    update: "update",
+@doc("A scope in a memory store.")
+model MemoryStoreScope {
+  @doc("The scope value.")
+  scope: MemoryScope;
+}
 
-    @doc("Delete an existing memory item.")
-    delete: "delete",
-  }
+alias ListScopesParameters = {
+  @doc("The name of the memory store.")
+  @path
+  name: MemoryStoreName;
 
-  #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
+  @doc("The maximum number of scopes to return.")
+  @minValue(1)
+  @maxValue(10000)
+  @query
+  limit?: int32 = 1000;
+
+  @doc("The sort order of the returned scopes.")
+  @query
+  order?: PageOrder;
+
+  ...PageAfterQueryParameter;
+  ...PageBeforeQueryParameter;
+};
+
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("Response for deleting a scope.")
+model DeleteMemoryStoreScopeResponse {
+  @doc("The deleted scope.")
+  scope: MemoryScope;
+
+  @doc("Whether the deletion operation was successful.")
+  deleted: boolean;
+}
+
+alias MemoryStoreDeleteScopeParameters = {
+  ...MemoryStoreScopeParameters;
+};
+
+// Memory items
+
+@doc("Memory item kind.")
+union MemoryItemKind {
+  string,
+
+  @doc("User profile information extracted from conversations.")
+  profile: "profile",
+
+  @doc("Summary of chat conversations.")
+  summary: "summary",
+
+  @doc("Routine procedures extracted from conversations.")
+  procedure: "procedure",
+}
+
+@doc("A memory item stored in a memory store.")
+model MemoryItem {
+  @doc("The unique ID of the memory item.")
+  memory_id: string;
+
+  @doc("The time when the memory item was last updated.")
+  updated_at: FoundryTimestamp;
+
+  @doc("The scope that contains the memory item.")
+  scope: MemoryScope;
+
+  @doc("The memory content.")
+  content: string;
+
+  @doc("The kind of the memory item.")
+  kind: MemoryItemKind;
+}
+
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("The request body for creating a memory item.")
+model CreateMemoryItemRequest {
+  @doc("The memory content.")
+  content: string;
+
+  @doc("The kind of the memory item.")
+  kind: MemoryItemKind;
+}
+
+alias CreateMemoryItemParameters = {
+  ...MemoryStoreScopeParameters;
+
+  @body
+  body: CreateMemoryItemRequest;
+};
+
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("The request body for updating a memory item.")
+model UpdateMemoryItemRequest {
+  @doc("The updated memory content.")
+  content: string;
+}
+
+alias UpdateMemoryItemParameters = {
+  ...MemoryStoreScopeParameters;
+
+  @doc("The ID of the memory item to update.")
+  @path
+  memory_id: string;
+
+  @body
+  body: UpdateMemoryItemRequest;
+};
+
+alias GetMemoryItemParameters = {
+  ...MemoryStoreScopeParameters;
+
+  @doc("The ID of the memory item to retrieve.")
+  @path
+  memory_id: string;
+};
+
+alias ListMemoryItemsParameters = {
+  ...MemoryStoreScopeParameters;
+
+  @doc("The kind of the memory item.")
+  @query
+  kind?: MemoryItemKind;
+
+  ...CommonPageQueryParameters;
+};
+
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("Response for deleting a memory item from a memory store.")
+model DeleteMemoryItemResponse {
+  @doc("The unique ID of the deleted memory item.")
+  memory_id: string;
+
+  @doc("Whether the memory item was successfully deleted.")
+  deleted: boolean;
+}
+
+alias DeleteMemoryItemParameters = {
+  ...MemoryStoreScopeParameters;
+
+  @doc("The ID of the memory item to delete.")
+  @path
+  memory_id: string;
+};
+
+// Search
+
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("Memory search options.")
+model MemorySearchOptions {
+  @doc("Maximum number of memory items to return.")
+  @minValue(1)
+  max_memories?: int32;
+}
+
+@doc("A memory item and its relevance to a search.")
+model MemorySearchMatch {
+  @doc("Retrieved memory item.")
+  memory_item: MemoryItem;
+
+  @doc("A normalized relevance score from 0 to 1, where a higher value indicates greater relevance.")
+  @minValue(0.0)
+  @maxValue(1.0)
+  score: float32;
+}
+
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("Memory search response.")
+model MemoryStoreSearchResponse {
+  @doc("The unique ID of the search operation.")
+  operation_id: string;
+
+  @doc("Related memory items found during the search operation.")
+  memories: MemorySearchMatch[];
+
+  @doc("Usage statistics associated with the memory search operation.")
+  usage: MemoryTokenUsage;
+}
+
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("The request body for searching a memory store.")
+model MemoryStoreSearchRequest {
+  @doc("""
+    Conversation input used to find relevant memories. Accepts a string as a user message or
+    an array of Responses API input items. If omitted or empty and `previous_operation_id` is also
+    omitted, returns user profile memories.
+    """)
+  input?: OpenAI.InputParam;
+
+  @doc("""
+    The ID of the latest search or ingestion in this operation chain. The operation must belong
+    to the same memory store and scope. Omit to start a new chain.
+    """)
+  previous_operation_id?: string;
+
   @doc("Memory search options.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemorySearchOptions {
-    @doc("Maximum number of memory items to return.")
-    max_memories?: int32;
-  }
-
-  #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
-  @doc("Memory search response.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryStoreSearchResponse {
-    @doc("The unique ID of this search request. Use this value as previous_search_id in subsequent requests to perform incremental searches.")
-    search_id: string;
-
-    @doc("Related memory items found during the search operation.")
-    memories: MemorySearchItem[];
-
-    @doc("Usage statistics associated with the memory search operation.")
-    usage: MemoryStoreOperationUsage;
-  }
-
-  @doc("A retrieved memory item from memory search.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemorySearchItem {
-    @doc("Retrieved memory item.")
-    memory_item: MemoryItem;
-  }
-
-  @doc("Memory item kind.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  union MemoryItemKind {
-    string,
-
-    @doc("User profile information extracted from conversations.")
-    user_profile: "user_profile",
-
-    @doc("Summary of chat conversations.")
-    chat_summary: "chat_summary",
-
-    @doc("Routine procedures extracted from conversations.")
-    procedural: "procedural",
-  }
-
-  @doc("A single memory item stored in the memory store, containing content and metadata.")
-  @discriminator("kind")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryItem {
-    @doc("The unique ID of the memory item.")
-    memory_id: string;
-
-    @doc("The last update time of the memory item.")
-    updated_at: FoundryTimestamp;
-
-    @doc("The namespace that logically groups and isolates memories, such as a user ID.")
-    scope: string;
-
-    @doc("The content of the memory.")
-    content: string;
-
-    @doc("The kind of the memory item.")
-    kind: MemoryItemKind;
-  }
-
-  @doc("A memory item specifically containing user profile information extracted from conversations, such as preferences, interests, and personal details.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model UserProfileMemoryItem extends MemoryItem {
-    @doc("The kind of the memory item.")
-    kind: MemoryItemKind.user_profile;
-  }
-
-  @doc("A memory item containing a summary extracted from conversations.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model ChatSummaryMemoryItem extends MemoryItem {
-    @doc("The kind of the memory item.")
-    kind: MemoryItemKind.chat_summary;
-  }
-
-  @doc("A memory item containing a procedure extracted from conversations.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model ProceduralMemoryItem extends MemoryItem {
-    @doc("The kind of the memory item.")
-    kind: MemoryItemKind.procedural;
-  }
-
-  #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
-  @doc("Response for deleting memories from a scope.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model MemoryStoreDeleteScopeResponse {
-    @doc("The object type. Always 'memory_store.scope.deleted'.")
-    object: MemoryStoreObjectType.memoryStoreScopeDeleted;
-
-    @doc("The name of the memory store.")
-    name: string;
-
-    @doc("The scope from which memories were deleted.")
-    scope: string;
-
-    @doc("Whether the deletion operation was successful.")
-    deleted: boolean;
-  }
-
-  #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
-  @doc("Response for deleting a memory item from a memory store.")
-  @extension("x-ms-foundry-meta", MemoryStoreRequiredPreviews)
-  model DeleteMemoryResponse {
-    @doc("The object type. Always 'memory_store.item.deleted'.")
-    object: MemoryStoreObjectType.memoryDeleted;
-
-    @doc("The unique ID of the deleted memory item.")
-    memory_id: string;
-
-    @doc("Whether the memory item was successfully deleted.")
-    deleted: boolean;
-  }
-
-  alias CreateMemoryStoreRequest = {
-    @doc("The name of the memory store.")
-    @maxLength(256)
-    name: string;
-
-    @doc("A human-readable description of the memory store.")
-    @maxLength(512)
-    description?: string;
-
-    @doc("Arbitrary key-value metadata to associate with the memory store.")
-    metadata?: Record<string>;
-
-    @doc("The memory store definition.")
-    @visibility(Lifecycle.Create, Lifecycle.Read)
-    definition: MemoryStoreDefinition;
-  };
-
-  alias UpdateMemoryStoreRequest = {
-    @doc("The name of the memory store to update.")
-    @path
-    name: string;
-
-    @doc("A human-readable description of the memory store.")
-    @maxLength(512)
-    description?: string;
-
-    @doc("Arbitrary key-value metadata to associate with the memory store.")
-    metadata?: Record<string>;
-  };
-
-  alias GetMemoryStoreRequest = {
-    @doc("The name of the memory store to retrieve.")
-    @path
-    name: string;
-  };
-
-  alias ListMemoryStoresRequest = {
-    ...CommonPageQueryParameters;
-  };
-
-  alias DeleteMemoryStoreRequest = {
-    @doc("The name of the memory store to delete.")
-    @path
-    name: string;
-  };
-
-  alias MemoryStoreSearchRequest = {
-    @doc("The name of the memory store to search.")
-    @path
-    name: string;
-
-    @doc("The namespace that logically groups and isolates memories, such as a user ID.")
-    scope: string;
-
-    @doc("Items for which to search for relevant memories.")
-    items?: OpenAI.InputItem[];
-
-    @doc("The unique ID of the previous search request, enabling incremental memory search from where the last operation left off.")
-    previous_search_id?: string;
-
-    @doc("Memory search options.")
-    options?: MemorySearchOptions;
-  };
-
-  alias MemoryStoreUpdateRequest = {
-    @doc("The name of the memory store to update.")
-    @path
-    name: string;
-
-    @doc("The namespace that logically groups and isolates memories, such as a user ID.")
-    scope: string;
-
-    @doc("Conversation items to be stored in memory.")
-    items?: OpenAI.InputItem[];
-
-    @doc("The unique ID of the previous update request, enabling incremental memory updates from where the last operation left off.")
-    previous_update_id?: string;
-
-    @doc("""
-      Timeout period before processing the memory update in seconds.
-      If a new update request is received during this period, it will cancel the current request and reset the timeout.
-      Set to 0 to immediately trigger the update without delay.
-      Defaults to 300 (5 minutes).
-      """)
-    update_delay?: int32 = 300;
-  };
-
-  alias MemoryStoreGetUpdateResultRequest = {
-    @doc("The name of the memory store.")
-    @path
-    name: string;
-
-    @doc("The ID of the memory update operation.")
-    @path
-    update_id: string;
-  };
-
-  alias MemoryStoreDeleteScopeRequest = {
-    @doc("The name of the memory store.")
-    @path
-    name: string;
-
-    @doc("The namespace that logically groups and isolates memories to delete, such as a user ID.")
-    scope: string;
-  };
-
-  alias CreateMemoryRequest = {
-    @doc("The name of the memory store.")
-    @path
-    name: string;
-
-    @doc("The namespace that logically groups and isolates memories, such as a user ID.")
-    scope: string;
-
-    @doc("The content of the memory.")
-    content: string;
-
-    @doc("The kind of the memory item.")
-    kind: MemoryItemKind;
-  };
-
-  alias UpdateMemoryRequest = {
-    @doc("The name of the memory store.")
-    @path
-    name: string;
-
-    @doc("The ID of the memory item to update.")
-    @path
-    memory_id: string;
-
-    @doc("The updated content of the memory.")
-    content: string;
-  };
-
-  alias GetMemoryRequest = {
-    @doc("The name of the memory store.")
-    @path
-    name: string;
-
-    @doc("The ID of the memory item to retrieve.")
-    @path
-    memory_id: string;
-  };
-
-  alias ListMemoriesRequest = {
-    @doc("The name of the memory store.")
-    @path
-    name: string;
-
-    @doc("The kind of the memory item.")
-    @query
-    kind?: MemoryItemKind;
-
-    @doc("The namespace that logically groups and isolates memories, such as a user ID.")
-    scope: string;
-
-    ...CommonPageQueryParameters;
-  };
-
-  alias DeleteMemoryRequest = {
-    @doc("The name of the memory store.")
-    @path
-    name: string;
-
-    @doc("The ID of the memory item to delete.")
-    @path
-    memory_id: string;
-  };
+  options?: MemorySearchOptions;
 }
+
+alias SearchMemoryStoreParameters = {
+  ...MemoryStoreScopeParameters;
+  ...MemoryOperationIdHeader;
+
+  @body
+  body: MemoryStoreSearchRequest;
+};
+
+// Ingestion
+
+@doc("Status of a memory store ingestion.")
+union MemoryStoreIngestionStatus {
+  string,
+  queued: "queued",
+  in_progress: "in_progress",
+
+  @Azure.Core.lroSucceeded
+  succeeded: "succeeded",
+
+  @Azure.Core.lroFailed
+  failed: "failed",
+
+  superseded: "superseded",
+}
+
+@doc("Provides the status of a memory store ingestion.")
+model MemoryStoreIngestion {
+  @doc("The unique ID of the ingestion operation.")
+  operation_id: string;
+
+  @doc("The status of the memory store ingestion.")
+  @Azure.Core.lroStatus
+  status: MemoryStoreIngestionStatus;
+
+  @doc("The ID of the ingestion that superseded this ingestion when status is \"superseded\".")
+  superseded_by?: string;
+
+  @doc("The ingestion result when status is \"succeeded\".")
+  @Azure.Core.lroResult
+  result?: MemoryStoreIngestionResult;
+
+  @doc("Error object that describes the error when status is \"failed\".")
+  @Azure.Core.lroErrorResult
+  error?: ApiError;
+}
+
+@doc("The result of a successful memory store ingestion.")
+model MemoryStoreIngestionResult {
+  @doc("A list of individual memory operations performed during ingestion.")
+  memory_operations: MemoryOperation[];
+
+  @doc("Usage statistics associated with the ingestion.")
+  usage: MemoryTokenUsage;
+}
+
+@doc("The type of operation performed on a memory item.")
+union MemoryOperationKind {
+  string,
+
+  @doc("Create a new memory item.")
+  create: "create",
+
+  @doc("Update an existing memory item.")
+  update: "update",
+
+  @doc("Delete an existing memory item.")
+  delete: "delete",
+}
+
+@doc("Represents a single memory operation (create, update, or delete) performed on a memory item.")
+model MemoryOperation {
+  @doc("The type of operation performed on the memory item.")
+  kind: MemoryOperationKind;
+
+  @doc("A snapshot of the memory item after creation or update, or before deletion.")
+  memory_item: MemoryItem;
+}
+
+#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
+@doc("The request body for starting memory-store ingestion.")
+model MemoryStoreIngestionRequest {
+  @doc("""
+    New conversation input used to derive memories, as a user message string or Responses API
+    input-item array. Required unless `previous_operation_id` is supplied.
+    """)
+  input?: OpenAI.InputParam;
+
+  @doc("""
+    The ID of the latest search or ingestion in the same memory store and scope.
+    Reuses its conversation input, appending any new `input`.
+    """)
+  previous_operation_id?: string;
+
+  @doc("""
+    The requested delay before ingestion starts, in seconds. Defaults to 300 (5 minutes).
+    The service may shorten this delay. Set to zero to request no delay.
+    """)
+  @encode(DurationKnownEncoding.seconds, int64)
+  @minValue(duration.fromISO("PT0S"))
+  ingestion_delay_seconds?: duration = duration.fromISO("PT5M");
+}
+
+alias IngestMemoryStoreParameters = {
+  ...MemoryStoreScopeParameters;
+  ...MemoryOperationIdHeader;
+
+  @body
+  body: MemoryStoreIngestionRequest;
+};
+
+alias GetMemoryStoreIngestionParameters = {
+  ...MemoryStoreScopeParameters;
+
+  @doc("The operation ID of the ingestion.")
+  @path
+  operation_id: string;
+};

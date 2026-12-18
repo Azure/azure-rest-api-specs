@@ -111,10 +111,6 @@ namespace Azure.AI.FineTuning.Sessions;
   "Opts in to the V1 preview of insight generation."
 );
 @@doc(
-  Azure.AI.Projects.FoundryFeaturesOptInKeys.memory_stores_v1_preview,
-  "Opts in to the V1 preview of persistent memory stores."
-);
-@@doc(
   Azure.AI.Projects.FoundryFeaturesOptInKeys.routines_v2_preview,
   "Opts in to the V2 preview of routines."
 );

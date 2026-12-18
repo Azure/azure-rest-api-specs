@@ -1,0 +1,24 @@
+{
+  "title": "Update a memory item",
+  "operationId": "updateMemoryItem",
+  "parameters": {
+    "api-version": "v1",
+    "name": "personal-memory",
+    "x-ms-memory-scope": "user-123",
+    "memory_id": "mem_789",
+    "body": {
+      "content": "Prefers concise status reports that list key risks first."
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "memory_id": "mem_789",
+        "updated_at": 1765760400,
+        "scope": "user-123",
+        "content": "Prefers concise status reports that list key risks first.",
+        "kind": "profile"
+      }
+    }
+  }
+}

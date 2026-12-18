@@ -788,9 +788,9 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@alternateType(
-    Azure.AI.Projects.MemorySearchPreviewTool,
+    Azure.AI.Projects.MemoryTool,
     {
-      identity: "Azure.AI.Extensions.OpenAI.MemorySearchPreviewTool",
+      identity: "Azure.AI.Extensions.OpenAI.MemoryTool",
       package: "Azure.AI.Extensions.OpenAI",
       minVersion: "3.0.0-alpha.20260908.3",
     },
@@ -799,7 +799,7 @@ namespace Azure.AI.Projects {
   @@alternateType(
     Azure.AI.Projects.MemorySearchOptions,
     {
-      identity: "Azure.AI.Extensions.OpenAI.MemorySearchOptions",
+      identity: "Azure.AI.Extensions.OpenAI.MemorySearchResultOptions",
       package: "Azure.AI.Extensions.OpenAI",
       minVersion: "3.0.0-alpha.20260908.3",
     },
