@@ -25408,15 +25408,21 @@
           "description": "Defaults to the definition's source collection, not the route's collection."
         },
         "itemId": {
-          "$ref": "#/definitions/DatacubeSourceName",
-          "description": "Item identifier in the source collection.",
-          "maxLength": 1024
+          "$ref": "#/definitions/DatacubeItemId",
+          "description": "Item identifier in the source collection."
         }
       },
       "required": [
         "itemId"
       ],
       "additionalProperties": false
+    },
+    "DatacubeItemId": {
+      "type": "string",
+      "description": "Source item identifier. The service limits it to 1024 UTF-16 code units.",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
     },
     "DatacubeNotFound": {
       "type": "object",

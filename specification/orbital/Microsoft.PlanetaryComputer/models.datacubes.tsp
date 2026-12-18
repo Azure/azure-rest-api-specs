@@ -25,6 +25,11 @@ scalar DatacubeGroupPath extends string;
 @pattern("[^\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]")
 scalar DatacubeSourceName extends string;
 
+/** Source item identifier. The service limits it to 1024 UTF-16 code units. */
+@added(Versions.v2027_03_24_preview)
+@maxLength(1024)
+scalar DatacubeItemId extends DatacubeSourceName;
+
 /** The selection of item assets to include in a datacube. */
 @added(Versions.v2027_03_24_preview)
 @extension("additionalProperties", false)
@@ -347,8 +352,7 @@ model DatacubeItem {
   collectionId?: DatacubeSourceName;
 
   /** Item identifier in the source collection. */
-  @maxLength(1024)
-  itemId: DatacubeSourceName;
+  itemId: DatacubeItemId;
 }
 
 /** Start a build using the saved definition without overrides. */
