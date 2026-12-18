@@ -115,20 +115,29 @@ interface DenyAssignments {
   /**
    * Get the specified deny assignment.
    */
-  get is Extension.Read<Extension.ScopeParameter, DenyAssignment>;
+  get is Extension.Read<
+    Extension.ScopeParameter,
+    DenyAssignment,
+    OverrideResourceName = "DenyAssignmentDenyAssignments"
+  >;
 
   /**
    * Create or update a deny assignment by scope and name.
    */
   createOrUpdate is Extension.CreateOrReplaceSync<
     Extension.ScopeParameter,
-    DenyAssignment
+    DenyAssignment,
+    OverrideResourceName = "DenyAssignmentDenyAssignments"
   >;
 
   /**
    * Delete a deny assignment by scope and name.
    */
-  delete is Extension.DeleteSync<Extension.ScopeParameter, DenyAssignment>;
+  delete is Extension.DeleteSync<
+    Extension.ScopeParameter,
+    DenyAssignment,
+    OverrideResourceName = "DenyAssignmentDenyAssignments"
+  >;
 
   /**
    * Gets deny assignments for a resource.
@@ -141,7 +150,8 @@ interface DenyAssignments {
        */
       @query("$filter")
       $filter?: string;
-    }
+    },
+    OverrideResourceName = "DenyAssignmentDenyAssignments"
   >;
 
   /**
@@ -156,7 +166,8 @@ interface DenyAssignments {
        */
       @query("$filter")
       $filter?: string;
-    }
+    },
+    OverrideResourceName = "DenyAssignmentDenyAssignments"
   >;
 
   /**
@@ -185,7 +196,8 @@ interface DenyAssignments {
        */
       @query("$filter")
       $filter?: string;
-    }
+    },
+    OverrideResourceName = "DenyAssignmentDenyAssignments"
   >;
 
   /**
