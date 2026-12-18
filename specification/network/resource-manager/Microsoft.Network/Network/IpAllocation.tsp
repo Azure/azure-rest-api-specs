@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * IpAllocation resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 model IpAllocation is ResourceInstance<IpAllocationPropertiesFormat> {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
@@ -36,12 +37,14 @@ interface IpAllocations {
   /**
    * Gets the specified IpAllocation by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     IpAllocation,
     Parameters = {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing IpAllocations.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -51,6 +54,7 @@ interface IpAllocations {
   /**
    * Creates or updates an IpAllocation in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     IpAllocation,
     Error = CloudError
@@ -59,6 +63,7 @@ interface IpAllocations {
   /**
    * Updates a IpAllocation tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     IpAllocation,
@@ -69,6 +74,7 @@ interface IpAllocations {
   /**
    * Deletes the specified IpAllocation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     IpAllocation,
@@ -82,6 +88,7 @@ interface IpAllocations {
   /**
    * Gets all IpAllocations in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     IpAllocation,
     Error = CloudError
@@ -90,6 +97,7 @@ interface IpAllocations {
   /**
    * Gets all IpAllocations in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscriptionWithResourceName<
     IpAllocation,
     OverrideResourceName = "IpAllocation",

@@ -26,6 +26,7 @@ model BotChannel is Azure.ResourceManager.ProxyResource<Channel> {
   /**
    * Specifies the location of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   location?: string;
 
@@ -129,17 +130,20 @@ interface BotChannels {
   /**
    * Returns a BotService Channel registration specified by the parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   get is ArmResourceRead<BotChannel, Error = Error>;
 
   /**
    * Creates a Channel registration for a Bot Service
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   create is BotChannelOps.CreateOrUpdateSync<BotChannel>;
 
   /**
    * Updates a Channel registration for a Bot Service
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is BotChannelOps.CustomPatchSync<
@@ -153,12 +157,14 @@ interface BotChannels {
   /**
    * Deletes a Channel registration from a Bot Service
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteSync<BotChannel, Error = Error>;
 
   /**
    * Returns all the Channel registrations of a particular BotService resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   listByResourceGroup is ArmResourceListByParent<
     BotChannel,
@@ -169,6 +175,7 @@ interface BotChannels {
   /**
    * Lists a Channel registration for a Bot Service including secrets
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("listChannelWithKeys")
   listWithKeys is BotChannelOps.ActionSync<
@@ -180,6 +187,7 @@ interface BotChannels {
   /**
    * Regenerates secret keys and returns them for the DirectLine Channel of a particular BotService resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("regeneratekeys")
   regenerateKeys is BotChannelRegenerateKeysOps.ActionSync<

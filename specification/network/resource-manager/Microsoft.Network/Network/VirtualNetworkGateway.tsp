@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * A common class for general resource information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.networkGateway)
 model VirtualNetworkGateway is ResourceInstance<
   VirtualNetworkGatewayPropertiesFormat,
@@ -53,12 +54,14 @@ interface VirtualNetworkGateways {
   /**
    * Gets the specified virtual network gateway by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   get is ArmResourceRead<VirtualNetworkGateway, Error = CloudError>;
 
   /**
    * Creates or updates a virtual network gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualNetworkGateway,
@@ -68,6 +71,7 @@ interface VirtualNetworkGateways {
   /**
    * Updates a virtual network gateway tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("VirtualNetworkGateways")
   @patch(#{ implicitOptionality: false })
@@ -82,6 +86,7 @@ interface VirtualNetworkGateways {
   /**
    * Deletes the specified virtual network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("VirtualNetworkGateways")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -96,12 +101,14 @@ interface VirtualNetworkGateways {
   /**
    * Gets all virtual network gateways by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   list is ArmResourceListByParent<VirtualNetworkGateway, Error = CloudError>;
 
   /**
    * Gets all the connections in a virtual network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @list
   @get
@@ -116,6 +123,7 @@ interface VirtualNetworkGateways {
   /**
    * Resets the primary of the virtual network gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   reset is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -135,6 +143,7 @@ interface VirtualNetworkGateways {
   /**
    * Resets the VPN client shared key of the virtual network gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @action("resetvpnclientsharedkey")
   resetVpnClientSharedKey is ArmResourceActionAsync<
@@ -151,6 +160,7 @@ interface VirtualNetworkGateways {
   /**
    * Generates VPN client package for P2S client of the virtual network gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   generatevpnclientpackage is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -166,6 +176,7 @@ interface VirtualNetworkGateways {
   /**
    * Generates VPN profile for P2S client of the virtual network gateway in the specified resource group. Used for IKEV2 and radius based authentication.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @action("generatevpnprofile")
   generateVpnProfile is ArmResourceActionAsync<
@@ -182,6 +193,7 @@ interface VirtualNetworkGateways {
   /**
    * Gets pre-generated VPN profile for P2S client of the virtual network gateway in the specified resource group. The profile needs to be generated first using generateVpnProfile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @action("getvpnprofilepackageurl")
   getVpnProfilePackageUrl is ArmResourceActionAsync<
@@ -198,6 +210,7 @@ interface VirtualNetworkGateways {
   /**
    * The GetBgpPeerStatus operation retrieves the status of all BGP peers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   getBgpPeerStatus is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -217,6 +230,7 @@ interface VirtualNetworkGateways {
   /**
    * Gets a xml format representation for supported vpn devices.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @action("supportedvpndevices")
   supportedVpnDevices is ArmResourceActionSync<
@@ -231,6 +245,7 @@ interface VirtualNetworkGateways {
   /**
    * List all Radius servers with respective radius secrets from virtual network gateway VpnClientConfiguration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @post
   listRadiusSecrets is ArmResourceActionSync<
@@ -243,6 +258,7 @@ interface VirtualNetworkGateways {
   /**
    * This operation retrieves a list of routes the virtual network gateway has learned, including routes learned from BGP peers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   getLearnedRoutes is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -254,6 +270,7 @@ interface VirtualNetworkGateways {
   /**
    * This operation retrieves a list of routes the virtual network gateway is advertising to the specified peer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   getAdvertisedRoutes is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -273,6 +290,7 @@ interface VirtualNetworkGateways {
   /**
    * This operation retrieves a list of effective routes for the virtual network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2025_09_01)
   @tag("VirtualNetworkGateways")
   getEffectiveRoutes is ArmResourceActionAsync<
@@ -285,6 +303,7 @@ interface VirtualNetworkGateways {
   /**
    * This operation retrieves the resiliency information for an Express Route Gateway, including the gateway's current resiliency score and recommendations to further improve the score
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   getResiliencyInformation is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -304,6 +323,7 @@ interface VirtualNetworkGateways {
   /**
    * This operation retrieves the route set information for an Express Route Gateway based on their resiliency
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   getRoutesInformation is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -323,6 +343,7 @@ interface VirtualNetworkGateways {
   /**
    * The Set VpnclientIpsecParameters operation sets the vpnclient ipsec policy for P2S client of virtual network gateway in the specified resource group through Network resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @action("setvpnclientipsecparameters")
   setVpnclientIpsecParameters is ArmResourceActionAsync<
@@ -335,6 +356,7 @@ interface VirtualNetworkGateways {
   /**
    * The Get VpnclientIpsecParameters operation retrieves information about the vpnclient ipsec policy for P2S client of virtual network gateway in the specified resource group through Network resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("VirtualNetworkGateways")
   @action("getvpnclientipsecparameters")
@@ -351,6 +373,7 @@ interface VirtualNetworkGateways {
   /**
    * Starts packet capture on virtual network gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("VirtualNetworkGateways")
   startPacketCapture is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -367,6 +390,7 @@ interface VirtualNetworkGateways {
   /**
    * Stops packet capture on virtual network gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("VirtualNetworkGateways")
   stopPacketCapture is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -382,6 +406,7 @@ interface VirtualNetworkGateways {
   /**
    * This operation retrieves the details of all the failover tests performed on the gateway for different peering locations
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @action("getFailoverAllTestsDetails")
   getFailoverAllTestDetails is ArmResourceActionAsync<
@@ -414,6 +439,7 @@ interface VirtualNetworkGateways {
   /**
    * This operation retrieves the details of a particular failover test performed on the gateway based on the test Guid
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   getFailoverSingleTestDetails is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -445,6 +471,7 @@ interface VirtualNetworkGateways {
   /**
    * This operation starts failover simulation on the gateway for the specified peering location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @action("startSiteFailoverTest")
   startExpressRouteSiteFailoverSimulation is ArmResourceActionAsync<
@@ -469,6 +496,7 @@ interface VirtualNetworkGateways {
   /**
    * This operation stops failover simulation on the gateway for the specified peering location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @action("stopSiteFailoverTest")
   stopExpressRouteSiteFailoverSimulation is ArmResourceActionAsync<
@@ -485,6 +513,7 @@ interface VirtualNetworkGateways {
   /**
    * Get VPN client connection health detail per P2S client connection of the virtual network gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   @action("getVpnClientConnectionHealth")
   getVpnclientConnectionHealth is ArmResourceActionAsync<
@@ -497,6 +526,8 @@ interface VirtualNetworkGateways {
   /**
    * Disconnect vpn connections of virtual network gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method VirtualNetworkGateways.disconnectVirtualNetworkGatewayVpnConnections; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGateways")
   disconnectVirtualNetworkGatewayVpnConnections is ArmResourceActionAsync<
     VirtualNetworkGateway,
@@ -512,6 +543,7 @@ interface VirtualNetworkGateways {
   /**
    * Trigger prepare migration for the virtual network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("prepareMigration")
   invokePrepareMigration is ArmResourceActionAsyncBase<
     VirtualNetworkGateway,
@@ -524,6 +556,7 @@ interface VirtualNetworkGateways {
   /**
    * Trigger execute migration for the virtual network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("executeMigration")
   invokeExecuteMigration is ArmResourceActionAsyncBase<
     VirtualNetworkGateway,
@@ -536,6 +569,7 @@ interface VirtualNetworkGateways {
   /**
    * Trigger commit migration for the virtual network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("commitMigration")
   invokeCommitMigration is ArmResourceActionAsyncBase<
     VirtualNetworkGateway,
@@ -548,6 +582,7 @@ interface VirtualNetworkGateways {
   /**
    * Trigger abort migration for the virtual network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("abortMigration")
   invokeAbortMigration is ArmResourceActionAsyncBase<
     VirtualNetworkGateway,

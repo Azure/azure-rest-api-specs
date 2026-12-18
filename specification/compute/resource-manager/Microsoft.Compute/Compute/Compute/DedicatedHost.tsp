@@ -37,6 +37,7 @@ interface DedicatedHosts {
   /**
    * Retrieves information about a dedicated host.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DedicatedHosts")
   get is ComputeResourceRead<
     DedicatedHost,
@@ -44,6 +45,7 @@ interface DedicatedHosts {
       /**
        * The expand expression to apply on the operation. 'InstanceView' will retrieve the list of instance views of the dedicated host. 'UserData' is not supported for dedicated host.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DedicatedHosts.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: InstanceViewTypes;
     }
@@ -52,6 +54,7 @@ interface DedicatedHosts {
   /**
    * Create or update a dedicated host .
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DedicatedHosts")
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
     DedicatedHost,
@@ -62,6 +65,7 @@ interface DedicatedHosts {
   /**
    * Update a dedicated host .
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DedicatedHosts")
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
@@ -75,6 +79,7 @@ interface DedicatedHosts {
   /**
    * Delete a dedicated host.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
@@ -84,6 +89,7 @@ interface DedicatedHosts {
   /**
    * Lists all of the dedicated hosts in the specified dedicated host group. Use the nextLink property in the response to get the next page of dedicated hosts.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DedicatedHost")
   listByHostGroup is ComputeResourceListByParent<
     DedicatedHost,
@@ -93,6 +99,7 @@ interface DedicatedHosts {
   /**
    * Lists all available dedicated host sizes to which the specified dedicated host can be resized. NOTE: The dedicated host sizes provided can be used to only scale up the existing dedicated host.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @tag("DedicatedHost")
   @get
@@ -107,6 +114,7 @@ interface DedicatedHosts {
   /**
    * Redeploy the dedicated host. The operation will complete successfully once the dedicated host has migrated to a new node and is running. To determine the health of VMs deployed on the dedicated host after the redeploy check the Resource Health Center in the Azure Portal. Please refer to https://docs.microsoft.com/azure/service-health/resource-health-overview for more details.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DedicatedHost")
   redeploy is ComputeResourceActionNoResponseContentAsync<
     DedicatedHost,
@@ -119,6 +127,7 @@ interface DedicatedHosts {
   /**
    * Restart the dedicated host. The operation will complete successfully once the dedicated host has restarted and is running. To determine the health of VMs deployed on the dedicated host after the restart check the Resource Health Center in the Azure Portal. Please refer to https://docs.microsoft.com/azure/service-health/resource-health-overview for more details.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes"
   @tag("DedicatedHost")
   restart is ComputeResourceActionAsyncBase<

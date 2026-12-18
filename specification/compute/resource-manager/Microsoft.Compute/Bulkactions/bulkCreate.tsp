@@ -44,6 +44,7 @@ alias BulkCreateId = {
 
 alias BulkCreateDeleteInstancesParameter = {
   /** When true, deletes all virtual machines created by this BulkAction Operation. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing BulkCreateDeleteInstancesParameter.deleteInstances retains the deleteInstances query parameter for DELETE operations; preserve wire compatibility."
   @query
   deleteInstances?: boolean;
 };
@@ -194,6 +195,7 @@ model BulkCreateListResult {
   nextLink?: url;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @added(Versions.`2026-09-06-preview`)
 @doc("The paged response for virtual machine operation statuses in a BulkCreate operation.")
 model BulkCreateOperationStatusListResult {

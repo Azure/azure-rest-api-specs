@@ -140,19 +140,23 @@ describe("buildMitigationReport", () => {
     expect(report).toContain(suppressionGuidance);
   });
 
-  it.each(["failure", "stale"] as const)(
+  it.each(["failure", "skipped", "stale"] as const)(
     "omits customization and action guidance for a %s result",
     async (kind) => {
       const github = createMockGithub();
       const core = createMockCore();
-      if (kind === "failure") {
+      const message =
+        kind === "skipped"
+          ? "No unsuppressed breaking changes to mitigate."
+          : "Customization failed";
+      if (kind !== "stale") {
         const artifact = JSON.parse(await readFile(mitigationResultPath, "utf8")) as Record<
           string,
           unknown
         >;
         await writeFile(
           mitigationResultPath,
-          JSON.stringify({ ...artifact, status: "failure", errorMessage: "Customization failed" }),
+          JSON.stringify({ ...artifact, status: kind, message }),
         );
       } else {
         github.rest.pulls.get.mockResolvedValue({ data: { head: { sha: "b".repeat(40) } } });
@@ -166,14 +170,20 @@ describe("buildMitigationReport", () => {
         workflowSummaryUrl: "https://github.com/owner/repo/actions/runs/456",
       });
 
-      expect(report).toContain(kind === "failure" ? "Customization failed" : "is stale;");
+      expect(report).toContain(kind === "stale" ? "is stale;" : message);
       expect(report).not.toContain("### Customization Code");
       expect(report).not.toContain("<details");
       expect(report).not.toContain("### Next Steps");
       expect(report).not.toContain(applyGuidance);
       expect(report).not.toContain(suppressionGuidance);
       expect(core.warning).toHaveBeenCalledOnce();
-      if (kind === "failure") expect(github.rest.pulls.get).not.toHaveBeenCalled();
+      if (kind !== "stale") {
+        expect(report).toContain(
+          `SDK breaking change mitigation ${kind === "skipped" ? "skipped" : "failed"}.`,
+        );
+        expect(report).toContain(`[See mitigation workflow](${workflowSummaryUrl})`);
+        expect(github.rest.pulls.get).not.toHaveBeenCalled();
+      }
     },
   );
 

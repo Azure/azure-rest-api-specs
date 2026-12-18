@@ -36,6 +36,7 @@ interface PrivateLinkResources {
   /**
    * Lists the private link resources for a container registry.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @OpenAPI.externalDocs("https://msdn.microsoft.com/en-us/library/azure/mt639379.aspx")
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<

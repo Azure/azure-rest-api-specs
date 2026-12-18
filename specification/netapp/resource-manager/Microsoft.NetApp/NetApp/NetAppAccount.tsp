@@ -75,6 +75,8 @@ model AccountProperties {
   @added(Versions.v2026_08_15_preview)
   @removed(Versions.v2026_09_01)
   @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   entraIdConfig?: EntraIdConfig;
 
   /**
@@ -148,6 +150,7 @@ model NetAppAccountPatchStable {
   /**
    * Resource location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -260,6 +263,8 @@ model AccountPropertiesPatch is PatchModel<
   @added(Versions.v2026_08_15_preview)
   @removed(Versions.v2026_09_01)
   @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   entraIdConfig?: EntraIdConfigPatch;
 
   /**
@@ -299,6 +304,8 @@ model AccountPropertiesPatch is PatchModel<
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 model EntraIdConfigPatch is PatchModel<EntraIdConfig, "entraIdAkvConfig"> {
   /**
    * Using AKV config, certificate will be fetched, which will contain private key & public certificate, that correspond to the public certificate which is uploaded on the application created by customer. This will be used further for authentication.
@@ -326,6 +333,8 @@ model EntraIdConfigPatch is PatchModel<EntraIdConfig, "entraIdAkvConfig"> {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 model EntraIdAkvConfigPatch is PatchModel<EntraIdAkvConfig>;
 
 /**
@@ -413,6 +422,8 @@ model AccountEncryptionPatch is PatchModel<
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 model EntraIdConfig {
   /**
    * ApplicationId of the app created by customer to provide authentication and required API permissions for Microsoft Graph endpoint.
@@ -463,6 +474,8 @@ model EntraIdConfig {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 model EntraIdAkvConfig {
   /**
    * The Azure Key Vault URI where the Entra ID credentials are stored.

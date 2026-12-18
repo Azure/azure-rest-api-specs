@@ -229,6 +229,7 @@ model Sku {
   /**
    * Namespace SKU name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 
   /**
@@ -455,6 +456,7 @@ model ApnsCredential {
   /**
    * Description of a NotificationHub ApnsCredential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: ApnsCredentialProperties;
 }
 
@@ -477,6 +479,7 @@ model ApnsCredentialProperties {
   /**
    * Gets or sets the endpoint of this credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   endpoint: string;
@@ -522,6 +525,7 @@ model WnsCredential {
   /**
    * Description of a NotificationHub WnsCredential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: WnsCredentialProperties;
 }
 
@@ -567,6 +571,7 @@ model GcmCredential {
   /**
    * Description of a NotificationHub GcmCredential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: GcmCredentialProperties;
 }
 
@@ -583,6 +588,7 @@ model GcmCredentialProperties {
   /**
    * Gets or sets the Google API key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   googleApiKey: string;
@@ -595,6 +601,7 @@ model MpnsCredential {
   /**
    * Description of a NotificationHub MpnsCredential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: MpnsCredentialProperties;
 }
 
@@ -605,6 +612,7 @@ model MpnsCredentialProperties {
   /**
    * Gets or sets the MPNS certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   mpnsCertificate: string;
@@ -612,6 +620,7 @@ model MpnsCredentialProperties {
   /**
    * Gets or sets the certificate key for this credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   certificateKey: string;
@@ -619,6 +628,7 @@ model MpnsCredentialProperties {
   /**
    * Gets or sets the MPNS certificate Thumbprint
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   thumbprint: string;
@@ -631,6 +641,7 @@ model AdmCredential {
   /**
    * Description of a NotificationHub AdmCredential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: AdmCredentialProperties;
 }
 
@@ -641,6 +652,7 @@ model AdmCredentialProperties {
   /**
    * Gets or sets the client identifier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   clientId: string;
@@ -648,6 +660,7 @@ model AdmCredentialProperties {
   /**
    * Gets or sets the credential secret access key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   clientSecret: string;
@@ -655,6 +668,7 @@ model AdmCredentialProperties {
   /**
    * Gets or sets the URL of the authorization token.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   @minLength(1)
   @secret
@@ -668,6 +682,7 @@ model BaiduCredential {
   /**
    * Description of a NotificationHub BaiduCredential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: BaiduCredentialProperties;
 }
 
@@ -678,6 +693,7 @@ model BaiduCredentialProperties {
   /**
    * Gets or sets baidu Api Key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   baiduApiKey: string;
@@ -685,6 +701,7 @@ model BaiduCredentialProperties {
   /**
    * Gets or sets baidu Endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   baiduEndPoint: string;
@@ -692,6 +709,7 @@ model BaiduCredentialProperties {
   /**
    * Gets or sets baidu Secret Key
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   baiduSecretKey: string;
@@ -704,6 +722,7 @@ model BrowserCredential {
   /**
    * Description of a NotificationHub BrowserCredential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: BrowserCredentialProperties;
 }
 
@@ -714,6 +733,7 @@ model BrowserCredentialProperties {
   /**
    * Gets or sets web push subject.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   subject: string;
@@ -721,6 +741,7 @@ model BrowserCredentialProperties {
   /**
    * Gets or sets VAPID private key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   vapidPrivateKey: string;
@@ -728,6 +749,7 @@ model BrowserCredentialProperties {
   /**
    * Gets or sets VAPID public key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   vapidPublicKey: string;
@@ -740,6 +762,7 @@ model XiaomiCredential {
   /**
    * Description of a NotificationHub XiaomiCredentialProperties.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: XiaomiCredentialProperties;
 }
 
@@ -767,6 +790,7 @@ model FcmV1Credential {
   /**
    * Description of a NotificationHub FcmV1Credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: FcmV1CredentialProperties;
 }
 
@@ -777,6 +801,7 @@ model FcmV1CredentialProperties {
   /**
    * Gets or sets client email.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   clientEmail: string;
@@ -784,6 +809,7 @@ model FcmV1CredentialProperties {
   /**
    * Gets or sets private key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   privateKey: string;
@@ -791,6 +817,7 @@ model FcmV1CredentialProperties {
   /**
    * Gets or sets project id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minLength(1)
   @secret
   projectId: string;
@@ -1034,6 +1061,7 @@ model NamespaceProperties {
   /**
    * Defines values for OperationProvisioningState.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   provisioningState?: OperationProvisioningState;
@@ -1058,6 +1086,7 @@ model NamespaceProperties {
   /**
    * Namespace subscription id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only subscription ID; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   subscriptionId?: string;
 
@@ -1141,6 +1170,7 @@ model NamespaceProperties {
   /**
    * Type of public network access.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 }
 
@@ -1183,6 +1213,7 @@ model PublicInternetAuthorizationRule {
   /**
    * List of access rights.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   rights: AccessRights[];
 }
 

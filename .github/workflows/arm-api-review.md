@@ -44,10 +44,21 @@ on:
         description: "Queued semantic-status URL from the automatic per-head review dispatcher"
         required: false
         type: string
+      quota_recovery_attempt:
+        description: "Reserved automatic quota recovery counter; leave empty for normal requests"
+        required: false
+        type: string
   permissions:
+    contents: read
     pull-requests: read
     statuses: write
   steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        sparse-checkout: |
+          .github
     - name: Resolve target pull request
       id: resolve_target_pr
       uses: actions/github-script@v9
@@ -55,6 +66,7 @@ on:
         TARGET_PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || github.event.inputs.pr_number }}
         EXPECTED_HEAD_SHA: ${{ github.event.inputs.head_sha }}
         RESERVATION_URL: ${{ github.event.inputs.reservation_url }}
+        QUOTA_RECOVERY_ATTEMPT: ${{ github.event.inputs.quota_recovery_attempt }}
       with:
         script: |
           const value = process.env.TARGET_PR_NUMBER ?? "";
@@ -71,10 +83,38 @@ on:
             throw new Error(`Pull request number is outside the safe integer range: ${value}`);
           }
 
-          const { data: pull } = await github.rest.pulls.get({
-            ...context.repo,
-            pull_number: pullNumber,
-          });
+          const recoveryAttempt = process.env.QUOTA_RECOVERY_ATTEMPT || "0";
+          if (!/^[01]$/.test(recoveryAttempt)) {
+            throw new Error("Invalid automatic quota recovery attempt");
+          }
+          let pull;
+          try {
+            ({ data: pull } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: pullNumber,
+            }));
+          } catch (error) {
+            if (
+              context.eventName === "workflow_dispatch" &&
+              context.actor === "github-actions[bot]" &&
+              process.env.EXPECTED_HEAD_SHA
+            ) {
+              const { createArmQuotaRecoveryRecord } = await import(
+                `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-review/arm-review-quota-recovery.ts`
+              );
+              const record = createArmQuotaRecoveryRecord(error, {
+                repository: `${context.repo.owner}/${context.repo.repo}`,
+                pullNumber,
+                headSha: process.env.EXPECTED_HEAD_SHA,
+                reservationUrl: process.env.RESERVATION_URL ?? "",
+                sourceRunId: context.runId,
+                sourceRunAttempt: Number(process.env.GITHUB_RUN_ATTEMPT),
+                recoveryAttempt: Number(recoveryAttempt),
+              });
+              if (record) core.setOutput("quota_recovery", JSON.stringify(record));
+            }
+            throw error;
+          }
           if (!/^[0-9a-f]{40}$/i.test(pull.head.sha)) {
             throw new Error(`Invalid pull request head SHA: ${JSON.stringify(pull.head.sha)}`);
           }
@@ -130,6 +170,27 @@ on:
           core.setOutput("target_pr_number", String(pull.number));
           core.setOutput("target_head_sha", pull.head.sha);
           core.setOutput("run_attempt", runAttempt);
+    - name: Preserve confirmed startup quota evidence
+      if: failure() && steps.resolve_target_pr.outputs.quota_recovery != ''
+      uses: actions/github-script@v9.0.0
+      env:
+        ARM_QUOTA_RECOVERY_RECORD: ${{ steps.resolve_target_pr.outputs.quota_recovery }}
+      with:
+        script: |
+          const { writeFile } = await import("node:fs/promises");
+          await writeFile(
+            `${process.env.RUNNER_TEMP}/arm-review-quota-recovery.json`,
+            process.env.ARM_QUOTA_RECOVERY_RECORD,
+          );
+    - name: Upload confirmed startup quota evidence
+      if: failure() && steps.resolve_target_pr.outputs.quota_recovery != ''
+      uses: actions/upload-artifact@v7
+      with:
+        name: arm-review-quota-recovery
+        path: ${{ runner.temp }}/arm-review-quota-recovery.json
+        if-no-files-found: error
+        retention-days: 1
+        overwrite: true
     - name: Prepare ARM semantic review correlation artifact
       if: steps.check_membership.outputs.is_team_member == 'true'
       shell: bash
@@ -189,6 +250,63 @@ jobs:
       run_attempt: ${{ steps.resolve_target_pr.outputs.run_attempt }}
       target_head_sha: ${{ steps.resolve_target_pr.outputs.target_head_sha }}
       target_pr_number: ${{ steps.resolve_target_pr.outputs.target_pr_number }}
+
+  prepare_arm_review:
+    needs: pre_activation
+    if: needs.pre_activation.outputs.activated == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      run_attempt: ${{ needs.pre_activation.outputs.run_attempt }}
+      target_head_sha: ${{ needs.pre_activation.outputs.target_head_sha }}
+      target_pr_number: ${{ needs.pre_activation.outputs.target_pr_number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows/src
+      - name: Upload trusted ARM review helpers
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: arm-review-helpers
+          include-hidden-files: true
+          path: |
+            .github/workflows/src/arm-review/arm-api-review-context.ts
+            .github/workflows/src/arm-api-review-tools.ts
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  finalize_preparation_failure:
+    needs: [pre_activation, prepare_arm_review, activation, agent]
+    if: >-
+      always() &&
+      needs.pre_activation.outputs.activated == 'true' &&
+      (needs.prepare_arm_review.result == 'failure' ||
+       needs.prepare_arm_review.result == 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Resolve ARM status after helper preparation failure
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          retries: 3
+          script: |
+            const { finalizeUnpublishedArmSemanticReview } =
+              await import('${{ github.workspace }}/.github/workflows/src/arm-auto-signoff/arm-semantic-review-workflow.ts');
+            await finalizeUnpublishedArmSemanticReview({ github, context, core });
 
   # Pre-activation posts a Pending `ARM Semantic Review` status, but the record job
   # only runs when the agent emitted a semantic item and threat detection passed.
@@ -295,6 +413,45 @@ checkout: false
 engine:
   id: copilot
 model: gpt-5.6-sol?effort=high
+steps:
+  - name: Download trusted ARM review helpers
+    uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+    with:
+      name: arm-review-helpers
+      path: ${{ runner.temp }}/arm-review-helpers
+  - name: Normalize trusted ARM review context
+    uses: actions/github-script@v9.0.0
+    env:
+      ARM_REVIEW_REPOSITORY: ${{ github.repository }}
+      ARM_REVIEW_PR_NUMBER: ${{ needs.prepare_arm_review.outputs.target_pr_number }}
+      ARM_REVIEW_HEAD_SHA: ${{ needs.prepare_arm_review.outputs.target_head_sha }}
+      ARM_REVIEW_RUN_ID: ${{ github.run_id }}
+      ARM_REVIEW_RUN_ATTEMPT: ${{ needs.prepare_arm_review.outputs.run_attempt }}
+    with:
+      script: |
+        const { prepareArmReviewContext } = await import(
+          `${process.env.RUNNER_TEMP}/arm-review-helpers/arm-review/arm-api-review-context.ts`
+        );
+        await prepareArmReviewContext("/tmp/gh-aw/aw-prompts/prompt.txt", {
+          repository: process.env.ARM_REVIEW_REPOSITORY ?? "",
+          pullNumber: process.env.ARM_REVIEW_PR_NUMBER ?? "",
+          headSha: process.env.ARM_REVIEW_HEAD_SHA ?? "",
+          runId: process.env.ARM_REVIEW_RUN_ID ?? "",
+          runAttempt: process.env.ARM_REVIEW_RUN_ATTEMPT ?? "",
+        });
+  - name: Restrict ARM review tool to COMMENT
+    uses: actions/github-script@v9.0.0
+    with:
+      script: |
+        const { prepareArmReviewTools } = await import(
+          `${process.env.RUNNER_TEMP}/arm-review-helpers/arm-api-review-tools.ts`
+        );
+        const outputPath = `${process.env.RUNNER_TEMP}/arm-review-safe-output-tools.json`;
+        await prepareArmReviewTools(
+          `${process.env.RUNNER_TEMP}/gh-aw/actions/safe_outputs_tools.json`,
+          outputPath,
+        );
+        core.exportVariable("GH_AW_SAFE_OUTPUTS_TOOLS_SOURCE_PATH", outputPath);
 tools:
   github:
     # Read-only toolsets only; `safe-outputs` below is the ONLY write channel.

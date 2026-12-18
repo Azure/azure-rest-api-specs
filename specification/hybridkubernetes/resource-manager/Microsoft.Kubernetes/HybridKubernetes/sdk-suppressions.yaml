@@ -7,3 +7,9 @@ suppressions:
     - package: sdk/resourcemanager/hybridkubernetes/armhybridkubernetes
       breaking-changes:
         - Type of `ConnectedClusterPatch.Properties` has been changed from `any` to `*ConnectedClusterPatchProperties`
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-hybridkubernetes
+      breaking-changes:
+        - "`models.ConnectedClusterPatch`: `properties()` was removed"
+        - "`models.ConnectedClusterPatch`: `withProperties(java.lang.Object)` was removed"
+        - "`models.ConnectedCluster$Update`: `withProperties(java.lang.Object)` was removed"

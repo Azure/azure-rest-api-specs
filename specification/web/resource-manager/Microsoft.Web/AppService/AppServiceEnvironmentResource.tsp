@@ -51,6 +51,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get the properties of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the properties of an App Service Environment.")
   get is ArmResourceRead<
     AppServiceEnvironmentResource,
@@ -60,6 +61,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Create or update an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create or update an App Service Environment.")
@@ -83,8 +85,10 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Create or update an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: App Service Environment PATCH returns 202 without polling headers or an LRO extension."
   @summary("Create or update an App Service Environment.")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
@@ -103,6 +107,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Delete an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete an App Service Environment.")
   delete is ArmResourceDeleteWithoutOkAsync<
     AppServiceEnvironmentResource,
@@ -110,6 +115,7 @@ interface AppServiceEnvironmentResources {
       /**
        * Specify <code>true</code> to force the deletion even if the App Service Environment contains resources. The default is <code>false</code>.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing AppServiceEnvironmentResources.delete.forceDelete retains the forceDelete query parameter for DELETE operations; preserve wire compatibility."
       @query("forceDelete")
       forceDelete?: boolean;
     },
@@ -119,6 +125,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get all App Service Environments in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all App Service Environments in a resource group.")
   listByResourceGroup is ArmResourceListByParent<
     AppServiceEnvironmentResource,
@@ -129,6 +136,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get all App Service Environments for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all App Service Environments for a subscription.")
   list is ArmListBySubscription<
     AppServiceEnvironmentResource,
@@ -139,6 +147,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get the used, available, and total worker capacity an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the used, available, and total worker capacity an App Service Environment.")
   @get
   @list
@@ -153,6 +162,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Move an App Service Environment to a different VNET.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Move an App Service Environment to a different VNET.")
   @action("changeVirtualNetwork")
@@ -172,6 +182,8 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get diagnostic information for an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get diagnostic information for an App Service Environment.")
   @get
   @action("diagnostics")
@@ -185,6 +197,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get a diagnostics item for an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a diagnostics item for an App Service Environment.")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/hostingEnvironments/{name}/diagnostics/{diagnosticsName}")
@@ -204,6 +217,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get the network endpoints of all inbound dependencies of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the network endpoints of all inbound dependencies of an App Service Environment.")
   @get
   @action("inboundNetworkDependenciesEndpoints")
@@ -218,6 +232,8 @@ interface AppServiceEnvironmentResources {
   /**
    * Send a test notification that an upgrade is available for this App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published AppServiceEnvironments_TestUpgradeAvailableNotification POST response is HTTP 200 without a body."
   @summary("Send a test notification that an upgrade is available for this App Service Environment.")
   testUpgradeAvailableNotification is ArmResourceActionSync<
     AppServiceEnvironmentResource,
@@ -231,6 +247,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Initiate an upgrade of an App Service Environment if one is available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Initiate an upgrade of an App Service Environment if one is available.")
   upgrade is ArmResourceActionAsyncBase<
     AppServiceEnvironmentResource,
@@ -243,6 +260,8 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for List all currently running operations on the App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List all currently running operations on the App Service Environment.")
   @get
   @action("operations")
@@ -256,6 +275,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get the network endpoints of all outbound dependencies of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the network endpoints of all outbound dependencies of an App Service Environment.")
   @get
   @action("outboundNetworkDependenciesEndpoints")
@@ -270,6 +290,8 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Gets the private link resources
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the private link resources")
   @get
   @action("privateLinkResources")
@@ -283,6 +305,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Reboot all machines in an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Reboot all machines in an App Service Environment.")
@@ -296,6 +319,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Resume an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Resume an App Service Environment.")
   @list
@@ -314,6 +338,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get all App Service plans in an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all App Service plans in an App Service Environment.")
   @get
   @action("serverfarms")
@@ -328,6 +353,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get all apps in an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all apps in an App Service Environment.")
   @get
   @action("sites")
@@ -349,6 +375,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Suspend an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Suspend an App Service Environment.")
   @list
@@ -367,6 +394,7 @@ interface AppServiceEnvironmentResources {
   /**
    * Description for Get global usage metrics of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get global usage metrics of an App Service Environment.")
   @get
   @action("usages")
@@ -392,6 +420,7 @@ interface AppServiceEnvironmentRecommendations {
   /**
    * Description for Get past recommendations for an app, optionally specified by the time range.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get past recommendations for an app, optionally specified by the time range.")
   @Azure.ResourceManager.Legacy.renamePathParameter(
@@ -424,6 +453,7 @@ interface AppServiceEnvironmentRecommendations {
   /**
    * Description for Get all recommendations for a hosting environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get all recommendations for a hosting environment.")
   @Azure.ResourceManager.Legacy.renamePathParameter(
@@ -455,6 +485,7 @@ interface AppServiceEnvironmentRecommendations {
   /**
    * Description for Disable all recommendations for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Disable all recommendations for an app.")
   @post
@@ -480,6 +511,7 @@ interface AppServiceEnvironmentRecommendations {
   /**
    * Description for Reset all recommendation opt-out settings for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Reset all recommendation opt-out settings for an app.")
   @post

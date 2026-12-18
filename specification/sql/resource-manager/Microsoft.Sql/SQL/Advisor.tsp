@@ -87,6 +87,7 @@ interface Advisors {
   /**
    * Gets a list of database advisors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published collection GET operation predates standard list response envelope rules."
   @tag("DatabaseAdvisors")
   listByDatabase is AdvisorOps.ListSinglePage<
     Advisor,
@@ -141,6 +142,7 @@ interface ServerAdvisors {
   /**
    * Gets a list of server advisors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published collection GET operation predates standard list response envelope rules."
   listByServer is ServerAdvisorOps.ListSinglePage<
     Advisor,
     Parameters = {

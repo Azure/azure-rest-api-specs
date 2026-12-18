@@ -34,12 +34,14 @@ model Database extends Azure.ResourceManager.Foundations.ProxyResource {
   /**
    * Resource location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   location?: string;
 
   /**
    * Kind of the database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   kind: Kind;
 }
@@ -64,6 +66,7 @@ interface Databases {
       /**
        * By default, any user who run operation on a database become an Admin on it. This property allows the caller to exclude the caller from Admins list.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Databases.createOrUpdate.callerRole retains the callerRole query parameter for PUT operations; preserve wire compatibility."
       @query("callerRole")
       callerRole?: CallerRole = CallerRole.Admin;
     },
@@ -94,6 +97,7 @@ interface Databases {
       /**
        * By default, any user who run operation on a database become an Admin on it. This property allows the caller to exclude the caller from Admins list.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Databases.update.callerRole retains the callerRole query parameter for PATCH operations; preserve wire compatibility."
       @query("callerRole")
       callerRole?: CallerRole = CallerRole.Admin;
     },

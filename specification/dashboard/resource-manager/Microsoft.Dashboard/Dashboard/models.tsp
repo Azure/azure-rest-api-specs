@@ -416,6 +416,7 @@ model Smtp {
   /**
    * Enable this to allow Grafana to send email. Default is false
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enabled?: boolean = false;
 
   /**
@@ -579,11 +580,13 @@ model ManagedGrafanaPropertiesUpdateParameters {
   /**
    * The zone redundancy setting of the Grafana instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   zoneRedundancy?: ZoneRedundancy = ZoneRedundancy.Disabled;
 
   /**
    * The api key setting of the Grafana instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   apiKey?: ApiKey = ApiKey.Disabled;
 
   /**
@@ -595,12 +598,14 @@ model ManagedGrafanaPropertiesUpdateParameters {
   /**
    * Whether a Grafana instance uses deterministic outbound IPs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   deterministicOutboundIP?: DeterministicOutboundIP = DeterministicOutboundIP.Disabled;
 
   /**
    * Indicate the state for enable or disable traffic over the public interface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
@@ -962,6 +967,7 @@ model ResourceSku {
   /**
    * The name of the SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 
   /**
