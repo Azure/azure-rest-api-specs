@@ -1,0 +1,657 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "SoftDelete",
+    "version": "2024-10-01-preview",
+    "description": "Provides APIs for delete options resource type.",
+    "x-typespec-generated": [
+      {
+        "emitter": "@azure-tools/typespec-autorest"
+      }
+    ]
+  },
+  "schemes": [
+    "https"
+  ],
+  "host": "management.azure.com",
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "azure_auth": [
+        "user_impersonation"
+      ]
+    }
+  ],
+  "securityDefinitions": {
+    "azure_auth": {
+      "type": "oauth2",
+      "description": "Azure Active Directory OAuth2 Flow.",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "impersonate your user account"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Operations"
+    },
+    {
+      "name": "DeleteOptionsDefinitions"
+    },
+    {
+      "name": "DeletedResourcesDefinitions"
+    }
+  ],
+  "paths": {
+    "/providers/Microsoft.Resources/operations": {
+      "get": {
+        "operationId": "Operations_List",
+        "tags": [
+          "Operations"
+        ],
+        "description": "List the operations for the provider",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/OperationListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Operation List": {
+            "$ref": "./examples/Operations_List.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResources": {
+      "get": {
+        "operationId": "DeletedResourcesBySubscriptionId_List",
+        "tags": [
+          "DeletedResourcesDefinitions"
+        ],
+        "description": "Get deleted resources by subscription id",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeletedResourcesListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get deleted resources by subscription id": {
+            "$ref": "./examples/GetDeletedResourcesBySubscriptionId.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}/providers/Microsoft.Resources/deleteOptions/default": {
+      "get": {
+        "operationId": "DeleteOptions_Get",
+        "tags": [
+          "DeleteOptionsDefinitions"
+        ],
+        "description": "Get delete options of resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "resourceProviderNamespace",
+            "in": "path",
+            "description": "The provider namespace.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "resourceType",
+            "in": "path",
+            "description": "The resource type name. For example the type name of a web app is 'sites' (from Microsoft.Web/sites).",
+            "required": true,
+            "type": "string",
+            "x-ms-skip-url-encoding": true
+          },
+          {
+            "name": "resourceName",
+            "in": "path",
+            "description": "The name of the resource.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63,
+            "pattern": "^[a-z][a-z0-9]*$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeleteOptionsDefinition"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get delete options": {
+            "$ref": "./examples/GetDeleteOptions.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "DeleteOptions_Create",
+        "tags": [
+          "DeleteOptionsDefinitions"
+        ],
+        "description": "Create delete options resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "resourceProviderNamespace",
+            "in": "path",
+            "description": "The provider namespace.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "resourceType",
+            "in": "path",
+            "description": "The resource type name. For example the type name of a web app is 'sites' (from Microsoft.Web/sites).",
+            "required": true,
+            "type": "string",
+            "x-ms-skip-url-encoding": true
+          },
+          {
+            "name": "resourceName",
+            "in": "path",
+            "description": "The name of the resource.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63,
+            "pattern": "^[a-z][a-z0-9]*$"
+          },
+          {
+            "name": "deleteOptionsDefinition",
+            "in": "body",
+            "description": "The definition to create deleteOptions resource.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DeleteOptionsDefinition"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'DeleteOptionsDefinition' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/DeleteOptionsDefinition"
+            }
+          },
+          "201": {
+            "description": "Resource 'DeleteOptionsDefinition' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/DeleteOptionsDefinition"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "create delete options object": {
+            "$ref": "./examples/CreateOrUpdateDeleteOptions.json"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "DeleteOptions_Delete",
+        "tags": [
+          "DeleteOptionsDefinitions"
+        ],
+        "description": "Delete delete options of resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "resourceProviderNamespace",
+            "in": "path",
+            "description": "The provider namespace.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "resourceType",
+            "in": "path",
+            "description": "The resource type name. For example the type name of a web app is 'sites' (from Microsoft.Web/sites).",
+            "required": true,
+            "type": "string",
+            "x-ms-skip-url-encoding": true
+          },
+          {
+            "name": "resourceName",
+            "in": "path",
+            "description": "The name of the resource.",
+            "required": true,
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 63,
+            "pattern": "^[a-z][a-z0-9]*$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Delete DeleteOptions": {
+            "$ref": "./examples/DeleteDeleteOptions.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Resources/deletedResources": {
+      "get": {
+        "operationId": "DeletedResourcesByResourceGroupName_List",
+        "tags": [
+          "DeletedResourcesDefinitions"
+        ],
+        "description": "Get deleted resources by resource group name",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeletedResourcesListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get deleted resources by resource group": {
+            "$ref": "./examples/GetDeletedResourcesByResourceGroup.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Resources/deletedResources/{deletedResourceId}": {
+      "get": {
+        "operationId": "DeletedResources_Get",
+        "tags": [
+          "DeletedResourcesDefinitions"
+        ],
+        "description": "Get deleted resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "deletedResourceId",
+            "in": "path",
+            "description": "The deleted resource id.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeletedResourcesDefinition"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get deleted resource": {
+            "$ref": "./examples/GetDeletedResource.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Resources/deletedResources/{deletedResourceId}/purge": {
+      "post": {
+        "operationId": "DeletedResource_Purge",
+        "tags": [
+          "DeletedResourcesDefinitions"
+        ],
+        "description": "Deletes soft deleted resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "deletedResourceId",
+            "in": "path",
+            "description": "The deleted resource id.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Purge deleted resource": {
+            "$ref": "./examples/PurgeDeletedResource.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Resources/deletedResources/{deletedResourceId}/undelete": {
+      "post": {
+        "operationId": "DeletedResource_Undelete",
+        "tags": [
+          "DeletedResourcesDefinitions"
+        ],
+        "description": "Recovers soft deleted resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "deletedResourceId",
+            "in": "path",
+            "description": "The deleted resource id.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Resource operation accepted.",
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "description": "A link to the status monitor"
+              },
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "string",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Undelete deleted resource": {
+            "$ref": "./examples/UndeleteDeletedResource.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location"
+        },
+        "x-ms-long-running-operation": true
+      }
+    }
+  },
+  "definitions": {
+    "DeleteOptionsDefinition": {
+      "type": "object",
+      "description": "A delete options response definition.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/DeleteOptionsProperties",
+          "description": "Delete option properties"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "DeleteOptionsProperties": {
+      "type": "object",
+      "description": "Delete option properties",
+      "properties": {
+        "retentionTime": {
+          "type": "string",
+          "description": "ISO 8601 duration format (e.g., P3Y6M4DT12H30M5S)"
+        }
+      }
+    },
+    "DeletedResourceProvisioningState": {
+      "type": "string",
+      "description": "State of the deletedResource.",
+      "enum": [
+        "Accepted",
+        "Succeeded",
+        "Failed",
+        "Canceled"
+      ],
+      "x-ms-enum": {
+        "name": "DeletedResourceProvisioningState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Accepted",
+            "value": "Accepted",
+            "description": "An async request on deleted resource has been accepted and is pending processing."
+          },
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "The soft deletion operation completed successfully and the deleted resource is now in a successful state."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "The deletion failed."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "The deletion was canceled."
+          }
+        ]
+      },
+      "readOnly": true
+    },
+    "DeletedResourcesDefinition": {
+      "type": "object",
+      "description": "Deleted Resource information.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/DeletedResourcesProperties",
+          "description": "Deleted Resource properties"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "DeletedResourcesListResult": {
+      "type": "object",
+      "description": "The response of a DeletedResourcesDefinition list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The DeletedResourcesDefinition items on this page",
+          "items": {
+            "$ref": "#/definitions/DeletedResourcesDefinition"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "description": "The link to the next page of items"
+        }
+      }
+    },
+    "DeletedResourcesProperties": {
+      "type": "object",
+      "description": "Deleted Resource properties",
+      "properties": {
+        "deletedResourceId": {
+          "type": "string",
+          "description": "GUID representing deleted resource id.",
+          "readOnly": true
+        },
+        "originalResourceLocation": {
+          "type": "string",
+          "description": "Resource location"
+        },
+        "originalResourceId": {
+          "type": "string",
+          "description": "The fully qualified resource ID of the original resource. Ex: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}"
+        },
+        "provisioningState": {
+          "$ref": "#/definitions/DeletedResourceProvisioningState",
+          "description": "State of the deletedResource.",
+          "readOnly": true
+        },
+        "purgeTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The time at which deleted resource should be purged.",
+          "readOnly": true
+        },
+        "softDeletedTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The time at which original resource got deleted.",
+          "readOnly": true
+        }
+      }
+    }
+  },
+  "parameters": {}
+}
