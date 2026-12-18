@@ -167,6 +167,7 @@ interface AutomationAccounts {
   /**
    * Gets the private link resources that need to be created for Automation account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/private-link-resource-schema" "Back compat: Published Automation privateLinkResources response schema omits standard private link properties."
   @tag("PrivateLinkResources")
   @list
   @get

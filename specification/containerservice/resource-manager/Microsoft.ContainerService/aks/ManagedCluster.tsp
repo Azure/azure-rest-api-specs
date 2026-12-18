@@ -621,6 +621,7 @@ interface ManagedClusters {
   /**
    * To learn more about private clusters, see: https://docs.microsoft.com/azure/aks/private-clusters
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/private-link-resource-schema" "Back compat: Published AKS privateLinkResources response schema uses top-level properties instead of a properties envelope."
   @tag("privateLinkResources")
   @get
   @action("privateLinkResources")
