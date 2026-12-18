@@ -6807,6 +6807,11 @@
         ]
       }
     },
+    "Ipv4Address": {
+      "type": "string",
+      "description": "An IPv4 address in dotted-decimal notation, for example 10.0.0.4.",
+      "pattern": "^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$"
+    },
     "KeyVaultResourceId": {
       "type": "string",
       "format": "arm-id",
@@ -8343,7 +8348,7 @@
           "type": "array",
           "description": "Ordered list of custom IPv4 DNS server addresses. Empty means Azure-provided DNS.",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/Ipv4Address"
           }
         },
         "enclaveDefaultSettings": {
@@ -8529,7 +8534,7 @@
           "type": "array",
           "description": "Ordered list of custom IPv4 DNS server addresses. Empty means Azure-provided DNS.",
           "items": {
-            "type": "string"
+            "$ref": "#/definitions/Ipv4Address"
           }
         },
         "enclaveDefaultSettings": {

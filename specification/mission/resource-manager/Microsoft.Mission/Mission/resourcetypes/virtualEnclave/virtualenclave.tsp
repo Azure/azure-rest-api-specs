@@ -221,6 +221,11 @@ model VirtualEnclaveApprovalSettings {
 model VirtualEnclaveApprovalSettingsPatchProperties
   is UpdateableProperties<OmitDefaults<VirtualEnclaveApprovalSettings>>;
 
+@added(Microsoft.Mission.Versions.v2026_11_01_preview)
+@doc("An IPv4 address in dotted-decimal notation, for example 10.0.0.4.")
+@pattern("^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$")
+scalar Ipv4Address extends string;
+
 @doc("Virtual Enclave Resource properties")
 model VirtualEnclaveBaseModel {
   @doc("Provisioning State.")
@@ -315,7 +320,7 @@ model VirtualEnclaveBaseModel {
 
   @added(Microsoft.Mission.Versions.v2026_11_01_preview)
   @doc("Ordered list of custom IPv4 DNS server addresses. Empty means Azure-provided DNS.")
-  dnsServers?: string[];
+  dnsServers?: Ipv4Address[];
 }
 
 @doc("Virtual Enclave Resource properties")
