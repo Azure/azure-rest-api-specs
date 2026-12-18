@@ -902,6 +902,13 @@ interface SharedAccessSignature {
 }
 
 // === Datacubes ===
+// C# exposes the wildcard as ETag.All via MatchConditions.IfNoneMatch.
+@@alternateType(
+  Datacubes.createOrReplace::parameters.ifNoneMatch,
+  eTag,
+  "csharp"
+);
+
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Aliases preserve the Datacubes service operations."
 @added(Versions.v2027_03_24_preview)
 @operationGroup
