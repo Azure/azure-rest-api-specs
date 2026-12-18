@@ -58,6 +58,7 @@ model FilterOrderByListParameters {
 
   @added(Versions.v2027_01_01_preview)
   @query
+  @pageSize
   @doc("The maximum number of items per page.")
   maxpagesize?: int32;
 }

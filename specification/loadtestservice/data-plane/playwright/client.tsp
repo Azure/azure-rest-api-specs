@@ -12,3 +12,15 @@ using Azure.ClientGenerator.Core;
 @@access(Playwright.TestRuns.createOrUpdate, Access.internal);
 @@access(Playwright.TestRuns.get, Access.internal);
 @@access(Playwright.TestRuns.list, Access.internal);
+
+// C# would otherwise still generate an empty public TestRuns subclient.
+@@scope(Playwright.TestRuns.createOrUpdate, "!csharp");
+@@scope(Playwright.TestRuns.get, "!csharp");
+@@scope(Playwright.TestRuns.list, "!csharp");
+
+// .NET parameter names are camelCase; the wire name stays "orderby".
+@@clientName(
+  Playwright.FilterOrderByListParameters.orderby,
+  "orderBy",
+  "csharp"
+);
