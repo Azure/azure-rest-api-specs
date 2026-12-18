@@ -7557,12 +7557,12 @@ model Placement {
   zonePlacementPolicy?: ZonePlacementPolicyType;
 
   /**
-   * This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set to 'Any'/'Auto', availability zone selected by the system must be present in the list of availability zones passed with 'includeZones'. If 'includeZones' is not provided, all availability zones in region will be considered for selection.
+   * This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set, the availability zone selected by the system must be present in the list of availability zones passed with 'includeZones'. If 'includeZones' is not provided, all availability zones in region will be considered for selection.
    */
   includeZones?: string[];
 
   /**
-   * This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set to 'Any'/'Auto', availability zone selected by the system must not be present in the list of availability zones passed with 'excludeZones'. If 'excludeZones' is not provided, all availability zones in region will be considered for selection.
+   * This property supplements the 'zonePlacementPolicy' property. If 'zonePlacementPolicy' is set, the availability zone selected by the system must not be present in the list of availability zones passed with 'excludeZones'. If 'excludeZones' is not provided, all availability zones in region will be considered for selection.
    */
   excludeZones?: string[];
 }
