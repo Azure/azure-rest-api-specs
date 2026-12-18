@@ -11,19 +11,6 @@ options:
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
     examples-dir: "{project-root}/examples"
     emit-lro-options: "all"
-  "@azure-typespec/http-client-csharp-mgmt":
-    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
-    namespace: "Azure.ResourceManager.Redis"
-    enable-wire-path-attribute: true
-  "@azure-typespec/http-client-csharp-provisioning":
-    namespace: "Azure.Provisioning.Redis"
-    emitter-output-dir: "{project-root}/Azure.Provisioning.Redis"
-  "@azure-tools/typespec-python":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-redis"
-    namespace: "azure.mgmt.redis"
-    generate-test: true
-    generate-sample: true
-    flavor: "azure"
   "@azure-tools/typespec-java":
     emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-redis"
     namespace: "com.azure.resourcemanager.redis"
@@ -38,23 +25,6 @@ options:
     uuid-as-string: false
     float32-as-double: false
     flavor: azure
-  "@azure-tools/typespec-ts":
-    emitter-output-dir: "{output-dir}/{service-dir}/arm-rediscache"
-    flavor: azure
-    compatibility-lro: true
-    experimental-extensible-enums: true
-    package-details:
-      name: "@azure/arm-rediscache"
-  "@azure-tools/typespec-go":
-    service-dir: "sdk/resourcemanager/redis"
-    emitter-output-dir: "{output-dir}/{service-dir}/armredis"
-    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armredis"
-    fix-const-stuttering: false
-    flavor: "azure"
-    generate-samples: true
-    generate-fakes: true
-    head-as-boolean: true
-    inject-spans: true
 linter:
   extends:
     - "@azure-tools/typespec-azure-rulesets/resource-manager"
