@@ -41,6 +41,11 @@ using Microsoft.CostManagement;
   SavingsPlanUtilizationSummary.properties
 );
 
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Required for compatibility with the existing utilization summary hierarchy."
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  FlexPlanUtilizationSummary.properties
+);
+
 @@clientLocation(CostAllocationRuleDefinitions.get, "CostAllocationRules");
 @@clientLocation(
   CostAllocationRuleDefinitions.createOrUpdate,
@@ -140,6 +145,10 @@ using Microsoft.CostManagement;
   BenefitUtilizationSummariesOperationGroup.listBySavingsPlanId,
   "BenefitUtilizationSummaries"
 );
+@@clientLocation(
+  BenefitUtilizationSummariesOperationGroup.listByFlexPlanOrderAndTerm,
+  "BenefitUtilizationSummaries"
+);
 
 @@clientLocation(
   GenerateBenefitUtilizationSummariesReportOperationGroup.generateByBillingAccount,
@@ -164,6 +173,14 @@ using Microsoft.CostManagement;
 @@clientLocation(
   GenerateBenefitUtilizationSummariesReportOperationGroup.generateBySavingsPlanId,
   "GenerateBenefitUtilizationSummariesReport"
+);
+@@clientLocation(
+  GenerateBenefitUtilizationSummariesReportOperationGroup.generateByFlexPlanId,
+  "FlexPlanReports"
+);
+@@clientName(
+  GenerateBenefitUtilizationSummariesReportOperationGroup.generateByFlexPlanId,
+  "GenerateBenefitUtilizationSummariesReportByFlexPlanId"
 );
 
 @@clientLocation(
@@ -244,6 +261,10 @@ using Microsoft.CostManagement;
 );
 @@clientName(
   GenerateBenefitUtilizationSummariesReportOperationGroup.generateByReservationId::parameters.body,
+  "benefitUtilizationSummariesRequest"
+);
+@@clientName(
+  GenerateBenefitUtilizationSummariesReportOperationGroup.generateByFlexPlanId::parameters.body,
   "benefitUtilizationSummariesRequest"
 );
 @@clientName(
