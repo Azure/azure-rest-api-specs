@@ -1,0 +1,42 @@
+{
+  "title": "Apply a merge patch to the definition",
+  "operationId": "Datacubes_Update",
+  "parameters": {
+    "collectionId": "weather",
+    "cubeId": "temperature",
+    "api-version": "2027-03-24-preview",
+    "If-Match": "\"0x8EB123456789ABC\"",
+    "body": {
+      "description": null,
+      "source": {
+        "skipMissingAssets": true
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "headers": {
+        "ETag": "\"0x8EB123456789ABD\""
+      },
+      "body": {
+        "id": "temperature",
+        "definition": {
+          "title": "Surface temperature",
+          "source": {
+            "collectionId": "weather",
+            "assetKeys": [
+              "temperature"
+            ],
+            "skipMissingAssets": true
+          },
+          "concatDimension": "time",
+          "concatDimensionSource": "stac",
+          "format": "icechunk"
+        },
+        "revision": "59057ea2-a636-4a2d-b27b-247fa0ed6619",
+        "assetExists": true,
+        "requiresReconciliation": true
+      }
+    }
+  }
+}

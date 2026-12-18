@@ -1,0 +1,34 @@
+{
+  "title": "Get a saved datacube definition and its ETag",
+  "operationId": "Datacubes_Get",
+  "parameters": {
+    "collectionId": "weather",
+    "cubeId": "temperature",
+    "api-version": "2027-03-24-preview"
+  },
+  "responses": {
+    "200": {
+      "headers": {
+        "ETag": "\"0x8EB123456789ABC\""
+      },
+      "body": {
+        "id": "temperature",
+        "definition": {
+          "title": "Surface temperature",
+          "source": {
+            "collectionId": "weather",
+            "assetKeys": [
+              "temperature"
+            ]
+          },
+          "concatDimension": "time",
+          "concatDimensionSource": "stac",
+          "format": "icechunk"
+        },
+        "revision": "b73d24ce-4219-4c44-965c-8a22a5e159a4",
+        "assetExists": true,
+        "requiresReconciliation": false
+      }
+    }
+  }
+}

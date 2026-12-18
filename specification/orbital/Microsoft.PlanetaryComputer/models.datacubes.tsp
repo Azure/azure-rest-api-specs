@@ -1,0 +1,221 @@
+import "./inma.tsp";
+import "./models.common.versions.tsp";
+
+using TypeSpec.Versioning;
+using TypeSpec.OpenAPI;
+
+namespace Microsoft.PlanetaryComputer;
+
+/** Collection asset identifier. */
+@added(Versions.v2027_03_24_preview)
+@minLength(1)
+@maxLength(128)
+@pattern("^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+scalar DatacubeAssetId extends string;
+
+/** Exact relative group path, preserving Unicode, spaces, and case. */
+@added(Versions.v2027_03_24_preview)
+@minLength(1)
+@pattern("^(?!(?:[^/]+/)*(?:\\.|\\.\\.|_array_wizard)(?:/|$))[^/\\\\]+(?:/[^/\\\\]+)*$")
+scalar DatacubeGroupPath extends string;
+
+/** Nonempty source identifier or property name. */
+@added(Versions.v2027_03_24_preview)
+@minLength(1)
+scalar DatacubeSourceName extends string;
+
+/** The selection of item assets to include in a datacube. */
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeSource {
+  /** Source collection in this catalog. Defaults to the route's collection. */
+  collectionId?: DatacubeSourceName;
+
+  /** Exact native dataset group. Immutable once the asset is published. */
+  group?: DatacubeGroupPath;
+
+  /** Asset keys to read from each item. Empty selects all item assets. */
+  assetKeys?: DatacubeSourceName[] = #[];
+
+  /** CQL2 JSON filter. A selection that matches no items is valid. */
+  #suppress "@azure-tools/typespec-azure-core/bad-record-type" "CQL2 JSON contains nested expressions and values of different types."
+  filter?: Record<unknown>;
+
+  /** Item properties to sort by, ascending. Empty orders by item ID. */
+  sortBy?: DatacubeSourceName[] = #[];
+
+  /** Skip missing selected asset keys, not authentication, transport, or parsing failures. */
+  skipMissingAssets?: boolean = false;
+}
+
+/** Coordinate source for the concatenation axis. */
+#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "INMA validates this closed set of coordinate sources."
+@added(Versions.v2027_03_24_preview)
+union DatacubeConcatDimensionSource {
+  /** Use the source file's coordinate. */
+  Asset: "asset",
+
+  /** Use the STAC item timestamp. */
+  Stac: "stac",
+}
+
+/** Storage format supported by this preview. */
+#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "This public preview supports only Icechunk."
+@added(Versions.v2027_03_24_preview)
+union DatacubeFormat {
+  /** Reference the source bytes in place. */
+  Icechunk: "icechunk",
+}
+
+/** Saved source selection and layout for an Icechunk datacube. */
+#suppress "@azure-tools/typespec-azure-core/no-nullable" "INMA accepts explicit null for these optional definition fields."
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeDefinition {
+  /** Display title. */
+  @maxLength(1024)
+  title?: string | null;
+
+  /** Human-readable description. */
+  @maxLength(8192)
+  description?: string | null;
+
+  /** Omit to select all item assets in the route's collection. */
+  source?: DatacubeSource | null;
+
+  /** Explicit dimension along which to concatenate the source data. */
+  concatDimension: DatacubeSourceName;
+
+  /**
+   * "asset" uses the source coordinate. "stac" creates a new axis from each
+   * item's timezone-aware properties.datetime, converted to UTC. The build
+   * fails if a timestamp is missing or invalid, or the axis already exists.
+   */
+  concatDimensionSource?: DatacubeConcatDimensionSource = "asset";
+
+  /** Source variables to include. Omit to include every variable. */
+  variables?: string[];
+
+  /** Output store format. Icechunk references source bytes in place. */
+  format?: DatacubeFormat = "icechunk";
+
+  /** Ordered, unique STAC property names for independent output groups. Omit for a flat cube. */
+  @minItems(1)
+  @extension("uniqueItems", true)
+  groupBy?: DatacubeSourceName[];
+}
+
+/** Changes to apply to an existing source selection. Null removes a property. */
+#suppress "@azure-tools/typespec-azure-core/no-nullable" "JSON Merge Patch distinguishes null (remove) from omission (unchanged)."
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeSourcePatch {
+  /** Change the source collection. */
+  collectionId?: DatacubeSource.collectionId | null;
+
+  /** Change the selected native dataset group. */
+  group?: DatacubeSource.group | null;
+
+  /** Replace the selected asset keys. */
+  assetKeys?: DatacubeSource.assetKeys | null;
+
+  /** Update the CQL2 JSON filter. */
+  filter?: DatacubeSource.filter | null;
+
+  /** Replace the sort properties. */
+  sortBy?: DatacubeSource.sortBy | null;
+
+  /** Change whether to skip missing selected asset keys. */
+  skipMissingAssets?: DatacubeSource.skipMissingAssets | null;
+}
+
+/** Changes to apply to an existing datacube definition. Null removes a property before validation. */
+#suppress "@azure-tools/typespec-azure-core/no-nullable" "JSON Merge Patch distinguishes null (remove) from omission (unchanged)."
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeDefinitionPatch {
+  ...OmitProperties<
+    OptionalProperties<DatacubeDefinition>,
+    "source" | "concatDimensionSource" | "variables" | "format" | "groupBy"
+  >;
+
+  /** Update or remove the source selection. */
+  source?: DatacubeSourcePatch | null;
+
+  /** Change the coordinate source or restore the default. */
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Only the runtime's coordinate sources and merge-patch null are valid."
+  concatDimensionSource?: DatacubeConcatDimensionSource | null;
+
+  /** Replace the selected source variables. */
+  variables?: DatacubeDefinition.variables | null;
+
+  /** Set Icechunk explicitly or restore the default. */
+  #suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Only Icechunk and merge-patch null are valid in this preview."
+  format?: DatacubeFormat | null;
+
+  /** Replace the ordered STAC properties that define the output groups. */
+  @minItems(1)
+  @extension("uniqueItems", true)
+  groupBy?: DatacubeSourceName[] | null;
+}
+
+/** A saved definition and the current state of its independently published asset. */
+@added(Versions.v2027_03_24_preview)
+model Datacube {
+  /** Identifier of the definition and its published collection asset. */
+  id: DatacubeAssetId;
+
+  /** Saved source selection and layout. */
+  definition: DatacubeDefinition;
+
+  /** Revision of the saved selection and layout. Not the HTTP ETag. */
+  revision: Azure.Core.uuid;
+
+  /** Whether the output asset exists. */
+  assetExists: boolean;
+
+  /** Whether the saved selection must be reconciled before an incremental update. */
+  requiresReconciliation: boolean;
+
+  /** Active maintenance operation, if any. */
+  activeOperationId?: Azure.Core.uuid;
+}
+
+/** An exact STAC item identity, including an item that has been deleted. */
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeItem {
+  /** Defaults to the definition's source collection, not the route's collection. */
+  collectionId?: DatacubeSourceName;
+
+  /** Item identifier in the source collection. */
+  @maxLength(1024)
+  itemId: DatacubeSourceName;
+}
+
+/** Start a build using the saved definition without overrides. */
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeCreateContent {}
+
+/** Re-evaluate only the named items against the saved definition. */
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeUpdateContent {
+  /** Required for a grouped cube; omit for a flat cube. Only this output group is affected. */
+  group?: DatacubeGroupPath;
+
+  /** Unique items in the definition's source collection. Contributions outside this list are preserved. */
+  @minItems(1)
+  @maxItems(128)
+  @extension("uniqueItems", true)
+  items: DatacubeItem[];
+}
+
+/** Reconcile the complete saved selection for a flat cube or a single grouped output. */
+@added(Versions.v2027_03_24_preview)
+@extension("additionalProperties", false)
+model DatacubeReconcileContent {
+  /** Required for a grouped cube; omit for a flat cube. Can name a new group matching groupBy. */
+  group?: DatacubeGroupPath;
+}

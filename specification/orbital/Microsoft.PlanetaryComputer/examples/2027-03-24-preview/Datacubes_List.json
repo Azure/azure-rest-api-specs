@@ -1,0 +1,35 @@
+{
+  "title": "List saved datacube definitions",
+  "operationId": "Datacubes_List",
+  "parameters": {
+    "collectionId": "weather",
+    "api-version": "2027-03-24-preview",
+    "top": 50
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "temperature",
+            "definition": {
+              "title": "Surface temperature",
+              "source": {
+                "collectionId": "weather",
+                "assetKeys": [
+                  "temperature"
+                ]
+              },
+              "concatDimension": "time",
+              "concatDimensionSource": "stac",
+              "format": "icechunk"
+            },
+            "revision": "b73d24ce-4219-4c44-965c-8a22a5e159a4",
+            "assetExists": true,
+            "requiresReconciliation": false
+          }
+        ]
+      }
+    }
+  }
+}
