@@ -42,7 +42,7 @@ describe("Protected Files", () => {
     expect(core.setFailed).not.toHaveBeenCalled();
   });
 
-  it.each(["spec-author", "dependabot-other[bot]", "azure-sdk-other"])(
+  it.each(["spec-author", "dependabot-other[bot]", "azure-sdk-other", "xirzec"])(
     "does not exempt author %s when a trusted account triggers the run",
     async (author) => {
       const { core, context, run } = setup(author);

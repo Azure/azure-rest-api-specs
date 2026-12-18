@@ -31,7 +31,6 @@ const ALLOWED_AUTHORS = new Set(
     "tjprescott",
     "vidapour",
     "vikeshi26",
-    "xirzec",
   ].map((author) => author.toLowerCase()),
 );
 const EXCLUDED_PATHS = [".github/CODEOWNERS", ".github/skills/*", ".github/skills/*/**"];
