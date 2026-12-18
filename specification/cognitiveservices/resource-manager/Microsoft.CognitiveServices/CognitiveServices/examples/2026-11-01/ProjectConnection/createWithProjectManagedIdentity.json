@@ -1,0 +1,41 @@
+{
+  "operationId": "ProjectConnections_Create",
+  "parameters": {
+    "accountName": "account-1",
+    "api-version": "2026-11-01",
+    "connection": {
+      "properties": {
+        "authType": "ProjectManagedIdentity",
+        "category": "AppInsights",
+        "metadata": {
+          "ResourceId": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/resourceGroup-1/providers/Microsoft.Insights/components/app-insights-1",
+          "ApplicationInsightsConnectionString": "InstrumentationKey=00000000-0000-0000-0000-000000000000;IngestionEndpoint=https://westus-0.in.applicationinsights.azure.com/;LiveEndpoint=https://westus.livediagnostics.monitor.azure.com/"
+        },
+        "target": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/resourceGroup-1/providers/Microsoft.Insights/components/app-insights-1"
+      }
+    },
+    "connectionName": "app-insights-connection",
+    "projectName": "project-1",
+    "resourceGroupName": "resourceGroup-1",
+    "subscriptionId": "00000000-1111-2222-3333-444444444444"
+  },
+  "title": "CreateProjectConnectionWithProjectManagedIdentity",
+  "responses": {
+    "200": {
+      "body": {
+        "name": "app-insights-connection",
+        "type": "Microsoft.CognitiveServices/accounts/projects/connections",
+        "id": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/resourceGroup-1/providers/Microsoft.CognitiveServices/accounts/account-1/projects/project-1/connections/app-insights-connection",
+        "properties": {
+          "authType": "ProjectManagedIdentity",
+          "category": "AppInsights",
+          "metadata": {
+            "ResourceId": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/resourceGroup-1/providers/Microsoft.Insights/components/app-insights-1",
+            "ApplicationInsightsConnectionString": "InstrumentationKey=00000000-0000-0000-0000-000000000000;IngestionEndpoint=https://westus-0.in.applicationinsights.azure.com/;LiveEndpoint=https://westus.livediagnostics.monitor.azure.com/"
+          },
+          "target": "/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/resourceGroup-1/providers/Microsoft.Insights/components/app-insights-1"
+        }
+      }
+    }
+  }
+}
