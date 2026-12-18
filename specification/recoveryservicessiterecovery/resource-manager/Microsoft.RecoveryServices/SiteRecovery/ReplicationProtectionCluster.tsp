@@ -230,7 +230,10 @@ interface ReplicationProtectionClusterOperationGroup {
    * Track the results of an asynchronous operation on the replication protection cluster.
    */
   @summary("Tracks the Replication protection cluster async operation.")
-  getOperationResults is ReplicationProtectionClusterOperationGroupOps.Read<ReplicationProtectionCluster>;
+  getOperationResults is ReplicationProtectionClusterOperationGroupOps.Read<
+    ReplicationProtectionCluster,
+    OverrideResourceName = "SiteRecoveryReplicationProtectionClusterOperationResultResource"
+  >;
 
   /**
    * Gets the list of ASR replication protected clusters in the protection container.
