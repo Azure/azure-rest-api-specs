@@ -38,6 +38,7 @@ interface Operations extends Azure.ResourceManager.Operations {}
 @armResourceOperations(Products)
 interface ProductList {
   /** Lists products for tenant. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   @route("/providers/Microsoft.Marketplace/products")
   @get
@@ -45,6 +46,7 @@ interface ProductList {
   listByTenant(
     ...ApiVersionParameter,
 
+    #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
     @doc(MarketParameterDescription)
     @query
     market?: string,
@@ -81,6 +83,7 @@ interface ProductList {
     | DiscoveryErrorPayload;
 
   /** Lists products for subscription. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   listBySubscription is ArmListBySubscriptionCustom<
     Products,
@@ -117,6 +120,7 @@ interface ProductList {
   >;
 
   /** Lists products for billing account. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   listByBillingAccount is ArmListByBillingAccount<
     Products,
@@ -157,6 +161,7 @@ interface ProductList {
   >;
 
   /** Lists products for billing profile. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DiscoveryErrorPayload for its error response."
   listByBillingProfile is ArmListByBillingProfile<
     Products,
@@ -209,6 +214,7 @@ interface ProductGet {
     ...ApiVersionParameter,
     ...ProductIdParameter,
 
+    #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
     #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductGet.getByTenant.market retains the market query parameter for GET operations; preserve wire compatibility."
     @doc(MarketSingleParameterDescription)
     @query

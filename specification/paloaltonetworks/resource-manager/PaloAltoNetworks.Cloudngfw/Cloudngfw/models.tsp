@@ -592,6 +592,7 @@ model GlobalRulestackResourceUpdate {
   /**
    * Global Location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -602,6 +603,7 @@ model GlobalRulestackResourceUpdate {
   /**
    * The updatable properties of the GlobalRulestackResource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: GlobalRulestackResourceUpdateProperties;
 }
 
@@ -1409,17 +1411,20 @@ model NetworkProfile {
   /**
    * vnet or vwan, cannot be updated
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   networkType: NetworkType;
 
   /**
    * List of IPs associated with the Firewall
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#[])
   publicIps: IPAddress[];
 
   /**
    * Enable egress NAT, enabled by default
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableEgressNat: EgressNat;
 
   /**
@@ -1460,16 +1465,19 @@ model VnetConfiguration {
   /**
    * Azure Virtual Network
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   vnet: IPAddressSpace;
 
   /**
    * Trust Subnet
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   trustSubnet: IPAddressSpace;
 
   /**
    * Untrust Subnet
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   unTrustSubnet: IPAddressSpace;
 
   /**
@@ -1521,6 +1529,7 @@ model VwanConfiguration {
   /**
    * vHub Address
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   vHub: IPAddressSpace;
 
   /**
@@ -1546,6 +1555,7 @@ model PanoramaConfig {
   /**
    * Base64 encoded string representing Panorama parameters to be used by Firewall to connect to Panorama. This string is generated via azure plugin in Panorama
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   configString: string;
 
   /**
@@ -1599,6 +1609,7 @@ model StrataCloudManagerConfig {
   /**
    * Strata Cloud Manager name which is intended to manage the policy for this firewall.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   cloudManagerName: string;
 
   /**
@@ -1723,11 +1734,13 @@ model PlanData {
   /**
    * different billing cycles like MONTHLY/WEEKLY
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   billingCycle: BillingCycle;
 
   /**
    * plan id as published by Liftr.PAN
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(50)
   planId: string;
 
@@ -1752,11 +1765,13 @@ model MarketplaceDetails {
   /**
    * Offer Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   offerId: string;
 
   /**
    * Publisher Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publisherId: string;
 
   /**
@@ -1892,6 +1907,7 @@ model FirewallResourceUpdate {
   /**
    * The updatable properties of the FirewallResource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: FirewallResourceUpdateProperties;
 }
 
@@ -2412,6 +2428,7 @@ model LocalRulestackResourceUpdate {
   /**
    * The updatable properties of the LocalRulestackResource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: LocalRulestackResourceUpdateProperties;
 }
 

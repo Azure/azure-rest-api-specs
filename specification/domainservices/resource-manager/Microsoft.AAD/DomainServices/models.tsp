@@ -611,6 +611,7 @@ model DomainServiceProperties {
   /**
    * All or CloudOnly, All users in AAD are synced to AAD DS domain or only users actively syncing in the cloud
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   syncScope?: SyncScope = SyncScope.All;
 
   /**
@@ -791,6 +792,7 @@ model LdapsSettings {
   /**
    * A flag to determine whether or not Secure LDAP is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   ldaps?: Ldaps = Ldaps.Disabled;
 
   /**
@@ -826,6 +828,7 @@ model LdapsSettings {
   /**
    * A flag to determine whether or not Secure LDAP access over the internet is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   externalAccess?: ExternalAccess = ExternalAccess.Disabled;
 }
 
@@ -883,51 +886,61 @@ model DomainSecuritySettings {
   /**
    * A flag to determine whether or not NtlmV1 is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   ntlmV1?: NtlmV1 = NtlmV1.Enabled;
 
   /**
    * A flag to determine whether or not TlsV1 is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   tlsV1?: TlsV1 = TlsV1.Enabled;
 
   /**
    * A flag to determine whether or not SyncNtlmPasswords is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   syncNtlmPasswords?: SyncNtlmPasswords = SyncNtlmPasswords.Enabled;
 
   /**
    * A flag to determine whether or not SyncKerberosPasswords is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   syncKerberosPasswords?: SyncKerberosPasswords = SyncKerberosPasswords.Enabled;
 
   /**
    * A flag to determine whether or not SyncOnPremPasswords is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   syncOnPremPasswords?: SyncOnPremPasswords = SyncOnPremPasswords.Enabled;
 
   /**
    * A flag to determine whether or not KerberosRc4Encryption is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberosRc4Encryption?: KerberosRc4Encryption = KerberosRc4Encryption.Enabled;
 
   /**
    * A flag to determine whether or not KerberosArmoring is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberosArmoring?: KerberosArmoring = KerberosArmoring.Disabled;
 
   /**
    * A flag to determine whether or not LdapSigning is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   ldapSigning?: LdapSigning = LdapSigning.Disabled;
 
   /**
    * A flag to determine whether or not ChannelBinding is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   channelBinding?: ChannelBinding = ChannelBinding.Disabled;
 
   /**
    * A flag to determine whether the SyncOnPremSamAccountName feature is active. When enabled, the samAccountName attribute in Entra Domain Services is synchronized from the onPremisesSamAccountName attribute in Entra ID
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   syncOnPremSamAccountName?: SyncOnPremSamAccountName = SyncOnPremSamAccountName.Disabled;
 }
 
@@ -1024,6 +1037,7 @@ model ConfigDiagnosticsValidatorResult {
   /**
    * Status for individual validator after running diagnostics.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status?: Status = Status.None;
 
   /**
@@ -1189,16 +1203,19 @@ model ContainerAccount {
   /**
    * The account name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   accountName?: string;
 
   /**
    * The account spn
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   spn?: string;
 
   /**
    * The account password
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @secret
   password?: string;
 }

@@ -4188,16 +4188,19 @@ model SqlServerInstanceUpdateProperties {
   /**
    * Indicates whether Microsoft PKI root-authority certificate (trusted by Azure) exists in SQL Server and trusted for Azure database.windows.net domains.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isMicrosoftPkiCertTrustConfigured?: boolean;
 
   /**
    * Indicates whether DigiCert PKI root-authority certificate (trusted by Azure) exists in SQL Server and trusted for Azure database.windows.net domains.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isDigiCertPkiCertTrustConfigured?: boolean;
 
   /**
    * maximum server memory (MB) value configured for this instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   maxServerMemoryMB?: int64;
 }
@@ -4243,6 +4246,7 @@ model SqlServerInstanceTelemetryRequest {
 /**
  * A section of the telemetry response for the SQL Server instance.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model SqlServerInstanceTelemetryResponse {
   /**
@@ -4310,6 +4314,7 @@ model SqlServerInstanceBpaRequest {
 /**
  * A section of the SQL best practices assessment response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model SqlServerInstanceBpaResponse {
   /**
@@ -5075,6 +5080,7 @@ model DataControllerProperties {
   /**
    * The infrastructure the data controller is running on.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   infrastructure?: Infrastructure = Infrastructure.Other;
 
   /**
@@ -5149,6 +5155,7 @@ model OnPremiseProperty {
   /**
    * A globally unique ID identifying the associated Kubernetes cluster
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-format" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @format("uuid")
@@ -5157,6 +5164,7 @@ model OnPremiseProperty {
   /**
    * Certificate that contains the Kubernetes cluster public key used to verify signing
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   publicSigningKey: string;
 

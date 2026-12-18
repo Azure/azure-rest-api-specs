@@ -176,6 +176,7 @@ model RelayCluster
 /**
  * The response from listing Relay namespace references in a cluster.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @added(Versions.v2026_07_01_preview)
 model RelayNamespaceIdListResult {
   /**
@@ -203,6 +204,7 @@ model RelayNamespaceReference {
 /**
  * The response from listing regions that have available Relay cluster capacity.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @added(Versions.v2026_07_01_preview)
 model AvailableRelayClustersList {
   /**
@@ -227,6 +229,7 @@ model AvailableRelayClusterRegion {
 /**
  * The response from listing supported SKUs for a Relay cluster.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @added(Versions.v2026_07_01_preview)
 model RelayClusterSkuListResult {
   /**
@@ -370,6 +373,7 @@ interface Clusters {
   /**
    * Lists Relay namespace resource IDs assigned to a Relay cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("namespaces")
   listNamespaces is ArmResourceActionSync<
@@ -382,6 +386,7 @@ interface Clusters {
   /**
    * Lists SKUs supported by a Relay cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("skus")
   listSkus is ArmResourceActionSync<

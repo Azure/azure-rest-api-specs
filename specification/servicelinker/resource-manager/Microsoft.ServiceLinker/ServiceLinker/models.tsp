@@ -322,6 +322,7 @@ model DryrunParameters {
   /**
    * The name of action for you dryrun job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   actionName: DryrunActionName;
 }
 
@@ -475,6 +476,7 @@ model TargetServiceBase {
   /**
    * The target service type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type: TargetServiceType;
 }
 
@@ -486,6 +488,7 @@ model AuthInfoBase {
   /**
    * The authentication type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   authType: AuthType;
 
   /**
