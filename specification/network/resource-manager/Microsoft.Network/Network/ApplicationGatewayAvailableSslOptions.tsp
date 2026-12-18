@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * Response for ApplicationGatewayAvailableSslOptions API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.applicationGateway)
 @singleton("default")
 @subscriptionResource
