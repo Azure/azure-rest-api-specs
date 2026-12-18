@@ -40,8 +40,6 @@ stimuli:
       files:
         - src: fixtures/_shared/setup.ts
           dest: eval-fixture/setup.ts
-        - src: fixtures/001001-property-change/check-assessment.ts
-          dest: eval-fixture/check-assessment.ts
         - src: fixtures/001001-property-change/.gitignore
           dest: eval-fixture/.gitignore
         - src: ../../../../package.json
@@ -73,19 +71,23 @@ stimuli:
           path: assessment-work/assessment.html
       - type: run-command
         config:
-          command: "node eval-fixture/check-assessment.ts semantic"
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.semantic;assert.equal(d?.status,'assessed');const facts=d.items.flatMap(i=>i.changeFacts??[]);const has=(name,action)=>facts.some(f=>(f.qualifiedName===name||f.qualifiedName?.endsWith('.'+name))&&f.action===action);assert.ok(has('EmployeeProperties.age','remove'),'Missing age removal');assert.ok(has('EmployeeProperties.city','add'),'Missing city addition');"
           expected_exit_code: 0
       - type: run-command
         config:
-          command: "node eval-fixture/check-assessment.ts rest"
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.rest;assert.equal(d?.status,'failed');assert.equal(d.coverage,'complete');assert.ok(Array.isArray(d.findings)&&d.findings.some(f=>f.rule==='serialized-property-removed'&&f.contractChange?.location?.endsWith('.properties.age')),'Missing REST age-removal finding');"
           expected_exit_code: 0
       - type: run-command
         config:
-          command: "node eval-fixture/check-assessment.ts downstream"
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.downstream;assert.equal(d?.status,'failed');assert.equal(d.coverage,'complete');assert.ok(Array.isArray(d.findings)&&d.findings.some(f=>{if(f.rule!=='model-property-removed'||f.crossLanguageDefinitionId!=='Microsoft.Widget.EmployeeProperties')return false;const model=role=>f.evidence?.find(e=>e.comparisonRole===role&&e.factKind==='model'&&e.crossLanguageDefinitionId===f.crossLanguageDefinitionId);const before=model('baseline');const after=model('target');return before?.properties?.some(p=>p.name==='age')&&Array.isArray(after?.properties)&&!after.properties.some(p=>p.name==='age');}),'Missing SDK model age-removal finding');"
           expected_exit_code: 0
       - type: run-command
         config:
-          command: "node eval-fixture/check-assessment.ts documentQuality"
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.documentQuality;assert.equal(d?.status,'not-applicable');assert.ok(Array.isArray(d.findings));assert.equal(d.findings.length,0);assert.equal(d.coverage?.declarationCount,0);"
           expected_exit_code: 0
       - type: prompt
         config:
