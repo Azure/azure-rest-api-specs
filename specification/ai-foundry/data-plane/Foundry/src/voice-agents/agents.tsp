@@ -7,6 +7,7 @@ import "../common/servicepatterns.tsp";
 import "../agents/models.tsp";
 import "../openai/responses/models.tsp";
 import "./handoff.tsp";
+import "./session-lifecycle.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
@@ -205,6 +206,15 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
   @doc("Optional post-call delivery configuration. After each session ends, the service notifies the configured destinations. Post-call delivery is in preview and requires `VoiceAgents=V1Preview`.")
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   post_call?: VoiceAgentPostCallConfig;
+
+  @doc("""
+    Optional session lifecycle policy that bounds caller silence and session length for every session of this agent
+    version, on every transport. Omit this property to keep the existing behavior. The policy is pinned for the life of
+    a session; a client `session.update` that carries `lifecycle` is rejected. Session lifecycle is in preview and
+    requires `VoiceAgents=V1Preview`.
+    """)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  lifecycle?: VoiceAgentLifecycleConfig;
 }
 
 @doc("""
