@@ -1226,7 +1226,7 @@
           }
         },
         "x-ms-examples": {
-          "List managed HSM Pools in a subscription": {
+          "List private endpoint connections of a managed HSM": {
             "$ref": "./examples/ManagedHsm_ListPrivateEndpointConnectionsByResource.json"
           }
         },
@@ -1518,7 +1518,7 @@
           }
         },
         "x-ms-examples": {
-          "List managed HSM Pools in a subscription": {
+          "List regions of a managed HSM": {
             "$ref": "./examples/ManagedHsm_ListRegionsByResource.json"
           }
         },
@@ -3206,7 +3206,7 @@
       "properties": {
         "name": {
           "type": "string",
-          "description": "The managed hsm name."
+          "description": "The managed hsm name.",
         }
       },
       "required": [
@@ -6301,7 +6301,7 @@
         },
         "protectionKeysWrappingKey": {
           "$ref": "#/definitions/WrappingKeyConfiguration",
-          "description": "Configures an external Managed HSM key used to wrap the vault's protection keys.\nWhen configured, this property is returned in create, update, get, and list responses.\nResponses contain the persisted key reference and authentication mechanism, not key material or credentials.\nIt can be supplied when enabling wrapping on an existing vault.\nThis property is available starting with API version 2027-01-01-preview, when the protection-key wrapping capability is available for the target vault.\nReapplying an equivalent configuration is supported; replacing or removing it is not.\nA versionless reference can match the persisted versioned reference; resubmitting it does not rotate the key.\nAfter configuration, vault availability depends on the persisted Managed HSM key version remaining usable and accessible to the service.\nDisabling or deleting that key version, or revoking the service's access, can make the vault unavailable.\nOmitting this property preserves the existing configuration.",
+          "description": "Configures an external Managed HSM key used to wrap the vault's protection keys.\nWhen configured, this property is returned in create, update, get, and list responses.\nResponses contain the persisted key reference and authentication mechanism, not key material or credentials.\nIt can be supplied when enabling wrapping on an existing vault.\nThis property is available starting with API version 2026-10-01-preview, when the protection-key wrapping capability is available for the target vault.\nReapplying an equivalent configuration is supported; replacing or removing it is not.\nA versionless reference can match the persisted versioned reference; resubmitting it does not rotate the key.\nAfter configuration, vault availability depends on the persisted Managed HSM key version remaining usable and accessible to the service.\nDisabling or deleting that key version, or revoking the service's access, can make the vault unavailable.\nOmitting this property preserves the existing configuration.",
           "x-ms-mutability": [
             "read",
             "update",
@@ -6417,7 +6417,7 @@
         },
         "protectionKeysWrappingKey": {
           "$ref": "#/definitions/WrappingKeyConfiguration",
-          "description": "Configures an external Managed HSM key used to wrap the vault's protection keys.\nWhen configured, this property is returned in create, update, get, and list responses.\nResponses contain the persisted key reference and authentication mechanism, not key material or credentials.\nIt can be supplied when creating a vault or enabling wrapping on an existing vault.\nThis property is available starting with API version 2027-01-01-preview, when the protection-key wrapping capability is available for the target vault.\nReapplying an equivalent configuration is supported; replacing or removing it is not.\nA versionless reference can match the persisted versioned reference; resubmitting it does not rotate the key.\nAfter configuration, vault availability depends on the persisted Managed HSM key version remaining usable and accessible to the service.\nDisabling or deleting that key version, or revoking the service's access, can make the vault unavailable.\nOmitting this property preserves the existing configuration.",
+          "description": "Configures an external Managed HSM key used to wrap the vault's protection keys.\nWhen configured, this property is returned in create, update, get, and list responses.\nResponses contain the persisted key reference and authentication mechanism, not key material or credentials.\nIt can be supplied when creating a vault or enabling wrapping on an existing vault.\nThis property is available starting with API version 2026-10-01-preview, when the protection-key wrapping capability is available for the target vault.\nReapplying an equivalent configuration is supported; replacing or removing it is not.\nA versionless reference can match the persisted versioned reference; resubmitting it does not rotate the key.\nAfter configuration, vault availability depends on the persisted Managed HSM key version remaining usable and accessible to the service.\nDisabling or deleting that key version, or revoking the service's access, can make the vault unavailable.\nOmitting this property preserves the existing configuration.",
           "x-ms-mutability": [
             "read",
             "update",
