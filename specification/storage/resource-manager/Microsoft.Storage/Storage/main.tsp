@@ -86,6 +86,11 @@ enum Versions {
    * The 2026-09-01 API version.
    */
   v2026_09_01: "2026-09-01",
+
+  /**
+   * The 2027-03-01 API version.
+   */
+  v2027_03_01: "2027-03-01",
 }
 
 interface Operations
