@@ -74,14 +74,6 @@
   reason: Suppress until spec can be updated
   rules: [SdkTspConfigValidation]
   sub-rules:
-    - options.@azure-tools/typespec-python.emitter-output-dir
-  paths:
-    - cognitiveservices/data-plane/AnomalyDetector/tspconfig.yaml
-
-- tool: TypeSpecValidation
-  reason: Suppress until spec can be updated
-  rules: [SdkTspConfigValidation]
-  sub-rules:
     - options.@azure-tools/typespec-java.emitter-output-dir
     - options.@azure-tools/typespec-python.emitter-output-dir
     - options.@azure-tools/typespec-ts.package-details.name
