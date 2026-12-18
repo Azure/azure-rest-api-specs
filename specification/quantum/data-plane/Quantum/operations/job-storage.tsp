@@ -42,6 +42,7 @@ interface JobStorage {
    * root, never a URL. Decode exactly once; reject absolute paths, backslashes, empty segments,
    * and dot or dot-dot segments. Apply the same visibility policy as artifact listing.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Back compat: Uses TypeSpec.Http.File template for raw binary artifact streaming."
   @get
   getArtifact is Azure.Core.Foundations.ResourceOperation<
     JobDetails,
