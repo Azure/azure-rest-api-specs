@@ -1,17 +1,18 @@
 parameters:
   "service-dir":
     default: "sdk/ai"
+  "openapi-api-version":
+    default: "v1"
+  "openapi-output-dir":
+    default: "{project-root}"
 emit:
-  - "@typespec/openapi3"
+  - "../../../../eng/scripts/emit-foundry-openapi.mjs"
 options:
-  "@typespec/openapi3":
-    emitter-output-dir: "{project-root}/"
-    output-file: "openapi3/{version}/microsoft-foundry-openapi3.{file-type}"
-    # output-file: "openapi3/{version}/microsoft-foundry-openapi3.yaml"
-    file-type: [yaml, json]
-    omit-unreachable-types: false
-    openapi-versions:
-      - "3.2.0"
+  "foundry-openapi":
+    emitter-output-dir: "{openapi-output-dir}"
+    api-version: "{openapi-api-version}"
+  "@azure-tools/typespec-client-generator-core":
+    api-version: "v1"
   "@typespec/json-schema":
     emitAllModels: true
     emitAllRefs: false
