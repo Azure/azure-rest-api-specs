@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * IpConfigurations.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualWAN)
 @parentResource(VirtualHub)
 model HubIpConfiguration

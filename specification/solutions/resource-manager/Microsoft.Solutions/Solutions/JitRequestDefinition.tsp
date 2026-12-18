@@ -48,6 +48,7 @@ interface JitRequestDefinitions {
   /**
    * Gets the JIT request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
   get is ArmResourceRead<
     JitRequestDefinition,
     Response = ArmResponse<JitRequestDefinition> | NotFoundResponse

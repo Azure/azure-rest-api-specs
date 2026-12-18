@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * Virtual Router Peering resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 @parentResource(VirtualRouter)
 model VirtualRouterPeering
