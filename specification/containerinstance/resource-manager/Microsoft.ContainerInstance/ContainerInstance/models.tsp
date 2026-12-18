@@ -616,6 +616,7 @@ model ContainerGroupUpdate {
   /**
    * The resource location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -2527,6 +2528,7 @@ model FileShareProperties {
   /**
    * Access tier for specific share. GpV2 account can choose between TransactionOptimized (default), Hot, and Cool. FileStorage account can choose Premium. Learn more at: https://learn.microsoft.com/en-us/rest/api/storagerp/file-shares/create?tabs=HTTP#shareaccesstier
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   shareAccessTier?: AzureFileShareAccessTier = AzureFileShareAccessTier.TransactionOptimized;
 }
 

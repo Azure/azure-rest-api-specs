@@ -4868,6 +4868,7 @@ model MetadataSource {
   /**
    * Source type of the content
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kind: SourceKind;
 
   /**
@@ -4908,6 +4909,7 @@ model MetadataSupport {
   /**
    * Type of support for content item
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   tier: SupportTier;
 
   /**

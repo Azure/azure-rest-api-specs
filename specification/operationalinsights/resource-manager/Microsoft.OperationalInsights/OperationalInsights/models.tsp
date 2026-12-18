@@ -1848,6 +1848,7 @@ model LogAnalyticsQueryPackQueryProperties {
   /**
    * Unique display name for your query within the Query Pack.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   displayName: string;
 
   /**
@@ -1878,6 +1879,7 @@ model LogAnalyticsQueryPackQueryProperties {
   /**
    * Body of the query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   body: string;
 
   /**
@@ -2887,11 +2889,13 @@ model WorkspaceProperties {
   /**
    * The network access type for accessing Log Analytics ingestion.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccessForIngestion?: PublicNetworkAccessType = PublicNetworkAccessType.Enabled;
 
   /**
    * The network access type for accessing Log Analytics query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccessForQuery?: PublicNetworkAccessType = PublicNetworkAccessType.Enabled;
 
   /**
@@ -2934,6 +2938,7 @@ model WorkspaceSku {
   /**
    * The name of the SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: WorkspaceSkuNameEnum;
 
   /**

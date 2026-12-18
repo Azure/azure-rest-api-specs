@@ -1059,6 +1059,7 @@ model AutoStorageBaseProperties {
   /**
    * The resource ID of the storage account to be used for auto-storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   storageAccountId: Azure.Core.armResourceIdentifier<[
     {
       type: "Microsoft.Storage/storageAccounts";
@@ -1068,6 +1069,7 @@ model AutoStorageBaseProperties {
   /**
    * The authentication mode which the Batch service will use to manage the auto-storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   authenticationMode?: AutoStorageAuthenticationMode = AutoStorageAuthenticationMode.StorageKeys;
 
   /**
@@ -1128,6 +1130,7 @@ model EndpointAccessProfile {
   /**
    * Default action for endpoint access. It is only applicable when publicNetworkAccess is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The default action when there is no IPRule matched.")
   defaultAction: EndpointAccessDefaultAction;
 
@@ -1428,6 +1431,7 @@ model PrivateLinkServiceConnectionState {
   /**
    * The status of the Batch private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The status of the Batch private endpoint connection")
   status: PrivateLinkServiceConnectionStatus;
 
@@ -1582,23 +1586,27 @@ model BatchAccountUpdateProperties {
   /**
    * The properties related to the auto-storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   autoStorage?: AutoStorageBaseProperties;
 
   /**
    * Configures how customer data is encrypted inside the Batch account. By default, accounts are encrypted using a Microsoft managed key. For additional control, a customer-managed key can be used instead.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The encryption configuration for the Batch account.")
   encryption?: EncryptionProperties;
 
   /**
    * List of allowed authentication modes for the Batch account that can be used to authenticate with the data plane. This does not affect authentication with the control plane.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "legacy design, needed for compatibility"
   allowedAuthenticationModes?: AuthenticationMode[] | null;
 
   /**
    * The network access type for operating on the resources in the Batch account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The network access type for accessing Azure Batch account.")
   publicNetworkAccess?: PublicNetworkAccessType = PublicNetworkAccessType.Enabled;
 
@@ -2043,6 +2051,7 @@ model CertificateCreateOrUpdateProperties extends CertificateBaseProperties {
   /**
    * The maximum size is 10KB.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @visibility(Lifecycle.Read, Lifecycle.Update)
   @summary("The base64-encoded contents of the certificate.")
   data: string;
@@ -2050,6 +2059,7 @@ model CertificateCreateOrUpdateProperties extends CertificateBaseProperties {
   /**
    * This must not be specified if the certificate format is Cer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The password to access the certificate's private key.")
   @secret
   password?: string;
@@ -2338,12 +2348,14 @@ model VirtualMachineConfiguration {
   /**
    * A reference to an Azure Virtual Machines Marketplace image or the Azure Image resource of a custom Virtual Machine. To get the list of all imageReferences verified by Azure Batch, see the 'List supported node agent SKUs' operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("A reference to the Azure Virtual Machines Marketplace Image or the custom Virtual Machine Image to use.")
   imageReference: ImageReference;
 
   /**
    * The Batch node agent is a program that runs on each node in the pool, and provides the command-and-control interface between the node and the Batch service. There are different implementations of the node agent, known as SKUs, for different operating systems. You must specify a node agent SKU which matches the selected image reference. To get the list of supported node agent SKUs along with their list of verified image references, see the 'List supported node agent SKUs' operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The SKU of the Batch node agent to be provisioned on compute nodes in the pool.")
   nodeAgentSkuId: string;
 
@@ -2804,6 +2816,7 @@ model ContainerConfiguration {
   /**
    * The container technology to be used.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The container technology to be used.")
   type: ContainerType;
 
@@ -3056,6 +3069,7 @@ model DiskEncryptionSetParameters {
   /**
    * The ARM resource id of the disk encryption set. The resource should be in the same subscription as the Batch account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The resource id of the disk encryption set.")
   id: Azure.Core.armResourceIdentifier;
 }
@@ -3166,6 +3180,7 @@ model ServiceArtifactReference {
   /**
    * The service artifact reference id in the form of /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/galleries/{galleryName}/serviceArtifacts/{serviceArtifactName}/vmArtifactsProfiles/{vmArtifactsProfilesName}
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The service artifact reference id of ServiceArtifactReference")
   id: string;
 }
@@ -3196,6 +3211,7 @@ model FixedScaleSettings {
   /**
    * The default value is 15 minutes. Timeout values use ISO 8601 format. For example, use PT10M for 10 minutes. The minimum value is 5 minutes. If you specify a value less than 5 minutes, the Batch service rejects the request with an error; if you are calling the REST API directly, the HTTP status code is 400 (Bad Request).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The timeout for allocation of compute nodes to the pool.")
   resizeTimeout?: duration = duration.fromISO("PT15M");
 
@@ -3229,6 +3245,7 @@ model AutoScaleSettings {
    * A formula for the desired number of compute nodes in the pool.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Legacy design that typespec didn't have a direct translation for"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("A formula for the desired number of compute nodes in the pool.")
   @OpenAPI.externalDocs(
     "https://learn.microsoft.com/azure/batch/batch-automatic-scaling",
@@ -3308,6 +3325,7 @@ model NetworkConfiguration {
   /**
    * The scope of dynamic vnet assignment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The scope of dynamic vnet assignment.")
   dynamicVnetAssignmentScope?: DynamicVNetAssignmentScope = DynamicVNetAssignmentScope.none;
 
@@ -3344,6 +3362,7 @@ model PoolEndpointConfiguration {
   /**
    * The maximum number of inbound NAT pools per Batch pool is 5. If the maximum number of inbound NAT pools is exceeded the request fails with HTTP status code 400. This cannot be specified if the IPAddressProvisioningType is NoPublicIPAddresses.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("A list of inbound NAT pools that can be used to address specific ports on an individual compute node externally.")
   @identifiers(#["name"])
   inboundNatPools: InboundNatPool[];
@@ -3489,6 +3508,7 @@ model TaskSchedulingPolicy {
   /**
    * How tasks should be distributed across compute nodes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("How tasks should be distributed across compute nodes.")
   nodeFillType: ComputeNodeFillType = ComputeNodeFillType.Spread;
 }
@@ -3620,6 +3640,7 @@ model StartTask {
   /**
    * The Batch service retries a task if its exit code is nonzero. Note that this value specifically controls the number of retries. The Batch service will try the task once, and may then retry up to this limit. For example, if the maximum retry count is 3, Batch tries the task up to 4 times (one initial try and 3 retries). If the maximum retry count is 0, the Batch service does not retry the task. If the maximum retry count is -1, the Batch service retries the task without limit. Default is 0
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The maximum number of times the task may be retried.")
   maxTaskRetryCount?: int32 = 0;
 
@@ -3767,6 +3788,7 @@ model TaskContainerSettings {
   /**
    * This is the full image reference, as would be specified to "docker pull". If no tag is provided as part of the image name, the tag ":latest" is used as a default.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("The image to use to create the container in which the task will run.")
   imageName: string;
 
@@ -4110,6 +4132,7 @@ model UpgradePolicy {
   /**
    * Specifies the mode of an upgrade to virtual machines in the scale set.<br /><br /> Possible values are:<br /><br /> **Manual** - You  control the application of updates to virtual machines in the scale set. You do this by using the manualUpgrade action.<br /><br /> **Automatic** - All virtual machines in the scale set are automatically updated at the same time.<br /><br /> **Rolling** - Scale set performs updates in batches with an optional pause time in between.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @summary("Specifies the mode of an upgrade to virtual machines in the scale set.<br /><br /> Possible values are:<br /><br /> **Manual** - You  control the application of updates to virtual machines in the scale set. You do this by using the manualUpgrade action.<br /><br /> **Automatic** - All virtual machines in the scale set are automatically updated at the same time.<br /><br /> **Rolling** - Scale set performs updates in batches with an optional pause time in between.")
   mode: UpgradeMode;
 

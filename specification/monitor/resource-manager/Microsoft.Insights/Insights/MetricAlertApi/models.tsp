@@ -287,6 +287,7 @@ model MetricAlertCriteria {
   /**
    * Specifies the type of the alert criteria. Previously undocumented values might be returned
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   `odata.type`: Odatatype;
 }
@@ -296,6 +297,7 @@ model ResolveConfiguration {
   /**
    * Indicates whether the alert should be auto resolved
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   autoResolved: boolean;
 
   /**

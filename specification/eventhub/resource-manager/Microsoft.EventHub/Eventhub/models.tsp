@@ -541,6 +541,7 @@ model ClusterSku {
   /**
    * Name of this SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: ClusterSkuName;
 
   /**
@@ -719,6 +720,7 @@ model Sku {
   /**
    * Name of this SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 
   /**
@@ -838,6 +840,7 @@ model EHNamespaceProperties {
   /**
    * This determines if traffic is allowed over public network. By default it is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
@@ -904,6 +907,7 @@ model Encryption {
   /**
    * Enumerates the possible value of keySource for Encryption
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keySource?: "Microsoft.KeyVault" = "Microsoft.KeyVault";
 
   /**

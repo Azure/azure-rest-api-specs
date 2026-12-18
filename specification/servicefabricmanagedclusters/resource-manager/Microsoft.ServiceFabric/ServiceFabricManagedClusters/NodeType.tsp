@@ -771,6 +771,7 @@ model NodeTypeSku {
   /**
    * The number of nodes in the node type. If present in request it will override properties.vmInstanceCount.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(2147483647)
   @minValue(1)
   capacity: int32;
