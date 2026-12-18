@@ -3886,6 +3886,7 @@ model SymmetricKey {
  * For more information, refer to: https://docs.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-virtual-machine-overview
  * By using this feature, you agree to the preview legal terms. See the https://azure.microsoft.com/en-us/support/legal/preview-supplemental-terms/ for additional details.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 model CloudEdgeManagementRole extends Role {
   /**
    * Properties specific to CloudEdgeManagementRole role.
