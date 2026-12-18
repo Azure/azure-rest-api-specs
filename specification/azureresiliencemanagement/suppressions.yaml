@@ -1,13 +1,3 @@
-- tool: TypeSpecValidation
-  reason: >
-    Not ready to generate SDKs from TypeSpec.
-    Responsibility: Service team with SDK team collaboration.
-    More info: https://aka.ms/azsdk/spec-gen-sdk-config.
-  rules: [SdkTspConfigValidation]
-  sub-rules:
-    - options.@azure-tools/typespec-ts.*
-  paths: [resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement/tspconfig.yaml]
-
 - tool: Swagger Avocado
   path: resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement/preview/2026-03-01-preview/openapi.json
   reason: >
