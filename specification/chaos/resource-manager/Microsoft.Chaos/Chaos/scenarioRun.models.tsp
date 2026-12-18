@@ -154,7 +154,7 @@ model ScenarioRunProperties {
   legacyExecutionErrors?: ScenarioErrors;
 
   /**
-   * Business errors encountered during the scenario run, including permission and resource state issues. When a run fails or is canceled, confirmed fault cleanup failures are reported as resource entries identifying the affected resource and failure details.
+   * Business errors encountered during the scenario run, including permission and resource state issues. For failed or canceled runs, `resource` may include entries for confirmed fault cleanup failures. The absence of an entry does not mean cleanup succeeded.
    */
   @added(Microsoft.Chaos.Versions.v2027_01_01)
   @visibility(Lifecycle.Read)
