@@ -1,0 +1,29 @@
+{
+  "parameters": {
+    "api-version": "2027-01-01",
+    "containerName": "iaasvmcontainer;iaasvmcontainerv2;exampleResourceGroup;exampleVm",
+    "fabricName": "Azure",
+    "parameters": {
+      "properties": {
+        "initiatorName": "iqn.2027-01.com.contoso:recovery-client",
+        "objectType": "IaasVMILRRegistrationRequest",
+        "recoveryPointId": "38823086363464",
+        "renewExistingRegistration": false,
+        "resourceGuardOperationRequests": [
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/securityResourceGroup/providers/Microsoft.DataProtection/resourceGuards/backupResourceGuard/provisionInstantItemRecoveryRequests/default"
+        ],
+        "virtualMachineId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/exampleResourceGroup/providers/Microsoft.Compute/virtualMachines/exampleVm"
+      }
+    },
+    "protectedItemName": "vm;iaasvmcontainerv2;exampleResourceGroup;exampleVm",
+    "recoveryPointId": "38823086363464",
+    "resourceGroupName": "backupResourceGroup",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "vaultName": "exampleVault"
+  },
+  "responses": {
+    "202": {}
+  },
+  "operationId": "ItemLevelRecoveryConnections_Provision",
+  "title": "Provision Azure VM file recovery with Resource Guard approval"
+}
