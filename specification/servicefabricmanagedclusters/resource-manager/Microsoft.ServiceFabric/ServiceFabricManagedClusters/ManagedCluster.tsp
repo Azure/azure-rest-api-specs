@@ -41,11 +41,12 @@ model ManagedCluster
   sku: Sku;
 }
 
-@armResourceOperations
+@armResourceOperations(#{ omitTags: true })
 interface ManagedClusters {
   /**
    * Get a Service Fabric managed cluster resource created or in the process of being created in the specified resource group.
    */
+  @tag("ManagedClusters")
   get is ArmResourceRead<ManagedCluster>;
 
   /**
@@ -53,6 +54,7 @@ interface ManagedClusters {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Day 0 Property"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Day 0 Property"
+  @tag("ManagedClusters")
   createOrUpdate is ArmResourceCreateOrUpdateAsync<
     ManagedCluster,
     Response =
@@ -67,6 +69,7 @@ interface ManagedClusters {
    * Update the tags of of a Service Fabric managed cluster resource with the specified name.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Day 0 Property"
+  @tag("ManagedClusters")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     ManagedCluster,
@@ -82,6 +85,7 @@ interface ManagedClusters {
   /**
    * Delete a Service Fabric managed cluster resource with the specified name.
    */
+  @tag("ManagedClusters")
   delete is ArmResourceDeleteWithoutOkAsync<
     ManagedCluster,
     LroHeaders = ArmCombinedLroHeaders
@@ -90,11 +94,13 @@ interface ManagedClusters {
   /**
    * Gets all Service Fabric cluster resources created or in the process of being created in the resource group.
    */
+  @tag("ManagedClusters")
   listByResourceGroup is ArmResourceListByParent<ManagedCluster>;
 
   /**
    * Gets all Service Fabric cluster resources created or in the process of being created in the subscription.
    */
+  @tag("ManagedClusters")
   listBySubscription is ArmListBySubscription<ManagedCluster>;
 
   /**

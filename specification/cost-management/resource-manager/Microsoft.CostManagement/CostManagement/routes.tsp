@@ -14,6 +14,7 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.CostManagement;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("CostAllocationRules")
 interface CostAllocationRulesOperationGroup {
   /**
    * Checks availability and correctness of a name for a cost allocation rule
@@ -55,6 +56,7 @@ interface CostAllocationRulesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("BenefitRecommendations")
 interface BenefitRecommendationsOperationGroup {
   /**
    * List of recommendations for purchasing savings plan.
@@ -102,6 +104,7 @@ interface BenefitRecommendationsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("BenefitUtilizationSummaries")
 interface BenefitUtilizationSummariesOperationGroup {
   /**
    * Lists savings plan utilization summaries for the enterprise agreement scope. Supported at grain values: 'Daily' and 'Monthly'.
@@ -302,6 +305,7 @@ interface BenefitUtilizationSummariesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("BenefitUtilizationSummariesAsync")
 interface GenerateBenefitUtilizationSummariesReportOperationGroup {
   /**
    * Triggers generation of a benefit utilization summaries report for the provided billing account. This API supports only enrollment accounts.
@@ -558,6 +562,7 @@ interface GenerateBenefitUtilizationSummariesReportOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("CostDetails")
 interface GenerateCostDetailsReportOperationGroup {
   /**
    * This API is the replacement for all previously release Usage Details APIs. Request to generate a cost details report for the provided date range, billing period (Only enterprise customers) or Invoice Id asynchronously at a certain scope. The initial call to request a report will return a 202 with a 'Location' and 'Retry-After' header. The 'Location' header will provide the endpoint to poll to get the result of the report generation. The 'Retry-After' provides the duration to wait before polling for the generated report. A call to poll the report operation will provide a 202 response with a 'Location' header if the operation is still in progress. Once the report generation operation completes, the polling endpoint will provide a 200 response along with details on the report blob(s) that are available for download. The details on the file(s) available for download will be available in the polling response body. To Understand cost details (formerly known as usage details) fields found in files ,see https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields
@@ -593,6 +598,7 @@ interface GenerateCostDetailsReportOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("UsageDetails")
 interface GenerateDetailedCostReportOperationGroup {
   /**
    * Generates the detailed cost report for provided date range, billing period(only enterprise customers) or Invoice ID asynchronously at a certain scope. Call returns a 202 with header Azure-Consumption-AsyncOperation providing a link to the operation created. A call on the operation will provide the status and if the operation is completed the blob file where generated detailed cost report is being stored.
@@ -633,6 +639,7 @@ interface GenerateDetailedCostReportOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Alerts")
 interface AlertsOperationGroup {
   /**
    * Lists the Alerts for external cloud provider type defined.
@@ -665,6 +672,7 @@ interface AlertsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Forecast")
 interface ForecastOperationGroup {
   /**
    * Lists the forecast charges for scope defined.
@@ -738,6 +746,7 @@ interface ForecastOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Dimensions")
 interface DimensionsOperationGroup {
   /**
    * Lists the dimensions by the defined scope.
@@ -845,6 +854,7 @@ interface DimensionsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Query")
 interface QueryOperationGroup {
   /**
    * Query the usage data for scope defined.
@@ -904,6 +914,7 @@ interface QueryOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ReservedInstances")
 interface GenerateReservationDetailsReportOperationGroup {
   /**
    * Generates the reservations details report for provided date range asynchronously based on enrollment id. The Reservation usage details can be viewed only by certain enterprise roles. For more details on the roles see, https://docs.microsoft.com/en-us/azure/cost-management-billing/manage/understand-ea-roles#usage-and-costs-access-by-role
@@ -1011,6 +1022,7 @@ interface GenerateReservationDetailsReportOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("PriceSheets")
 interface PriceSheetOperationGroup {
   /**
    * Gets a URL to download the pricesheet for an invoice. The operation is supported for billing accounts with agreement type Microsoft Partner Agreement or Microsoft Customer Agreement.
@@ -1175,6 +1187,7 @@ interface PriceSheetOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("ScheduledActions")
 interface ScheduledActionsOperationGroup {
   /**
    * Checks availability and correctness of the name for a scheduled action.

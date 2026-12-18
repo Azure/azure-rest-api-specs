@@ -40,6 +40,18 @@
   },
   "tags": [
     {
+      "name": "CheckEndpointNameAvailability"
+    },
+    {
+      "name": "CheckNameAvailability"
+    },
+    {
+      "name": "CheckNameAvailabilityWithSubscription"
+    },
+    {
+      "name": "ValidateProbe"
+    },
+    {
       "name": "Operations"
     },
     {
@@ -101,12 +113,24 @@
     },
     {
       "name": "KnowledgeSources"
+    },
+    {
+      "name": "CheckResourceUsage"
+    },
+    {
+      "name": "Edgenodes"
+    },
+    {
+      "name": "WebApplicationFirewallManagedRuleSets"
     }
   ],
   "paths": {
     "/providers/Microsoft.Cdn/checkNameAvailability": {
       "post": {
         "operationId": "CheckNameAvailability",
+        "tags": [
+          "CheckNameAvailability"
+        ],
         "description": "Check the availability of a resource name. This is needed for resources where name is globally unique, such as a CDN endpoint.",
         "parameters": [
           {
@@ -146,6 +170,9 @@
     "/providers/Microsoft.Cdn/edgenodes": {
       "get": {
         "operationId": "EdgeNodes_List",
+        "tags": [
+          "Edgenodes"
+        ],
         "description": "Edgenodes are the global Point of Presence (POP) locations used to deliver CDN content to end users.",
         "parameters": [
           {
@@ -215,6 +242,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/cdnWebApplicationFirewallManagedRuleSets": {
       "get": {
         "operationId": "ManagedRuleSets_List",
+        "tags": [
+          "WebApplicationFirewallManagedRuleSets"
+        ],
         "description": "Lists all available managed rule sets.",
         "parameters": [
           {
@@ -251,6 +281,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/checkNameAvailability": {
       "post": {
         "operationId": "CheckNameAvailabilityWithSubscription",
+        "tags": [
+          "CheckNameAvailabilityWithSubscription"
+        ],
         "description": "Check the availability of a resource name. This is needed for resources where name is globally unique, such as a CDN endpoint.",
         "parameters": [
           {
@@ -293,6 +326,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/checkResourceUsage": {
       "post": {
         "operationId": "ResourceUsage_List",
+        "tags": [
+          "CheckResourceUsage"
+        ],
         "description": "Check the quota and actual usage of the CDN profiles under the given subscription.",
         "parameters": [
           {
@@ -368,6 +404,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/validateProbe": {
       "post": {
         "operationId": "ValidateProbe",
+        "tags": [
+          "ValidateProbe"
+        ],
         "description": "Check if the probe path is a valid path and the file can be accessed. Probe path is the path to a file hosted on the origin server to help accelerate the delivery of dynamic content via the CDN endpoint. This path is relative to the origin path specified in the endpoint configuration.",
         "parameters": [
           {
@@ -449,6 +488,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/canMigrate": {
       "post": {
         "operationId": "Profiles_CanMigrate",
+        "tags": [
+          "Profiles"
+        ],
         "description": "Checks if CDN profile can be migrated to Azure Frontdoor(Standard/Premium) profile.",
         "parameters": [
           {
@@ -802,6 +844,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/checkEndpointNameAvailability": {
       "post": {
         "operationId": "CheckEndpointNameAvailability",
+        "tags": [
+          "CheckEndpointNameAvailability"
+        ],
         "description": "Check the availability of a resource name. This is needed for resources where name is globally unique, such as a afdx endpoint.",
         "parameters": [
           {
@@ -847,6 +892,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/migrate": {
       "post": {
         "operationId": "Profiles_Migrate",
+        "tags": [
+          "Profiles"
+        ],
         "description": "Migrate the CDN profile to Azure Frontdoor(Standard/Premium) profile. The change need to be committed after this.",
         "parameters": [
           {

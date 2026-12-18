@@ -26,6 +26,7 @@ model RestorePoint
   >;
 }
 
+@tag("restorePoint")
 @armResourceOperations(#{ omitTags: true })
 interface RestorePoints {
   /**

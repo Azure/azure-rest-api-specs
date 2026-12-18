@@ -55,9 +55,6 @@
       "name": "AvailableServiceTiers"
     },
     {
-      "name": "IntelligencePacks"
-    },
-    {
       "name": "DataSources"
     },
     {
@@ -65,6 +62,12 @@
     },
     {
       "name": "LinkedStorageAccounts"
+    },
+    {
+      "name": "QueryPackQueries"
+    },
+    {
+      "name": "QueryPacks"
     },
     {
       "name": "SavedSearches"
@@ -252,6 +255,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.OperationalInsights/queryPacks": {
       "get": {
         "operationId": "QueryPacks_List",
+        "tags": [
+          "QueryPacks"
+        ],
         "description": "Gets a list of all Log Analytics QueryPacks within a subscription.",
         "parameters": [
           {
@@ -742,6 +748,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/queryPacks": {
       "get": {
         "operationId": "QueryPacks_ListByResourceGroup",
+        "tags": [
+          "QueryPacks"
+        ],
         "description": "Gets a list of Log Analytics QueryPacks within a resource group.",
         "parameters": [
           {
@@ -779,6 +788,9 @@
       },
       "put": {
         "operationId": "QueryPacks_CreateOrUpdateWithoutName",
+        "tags": [
+          "QueryPacks"
+        ],
         "description": "Creates a Log Analytics QueryPack. Note: You cannot specify a different value for InstrumentationKey nor AppId in the Put operation.",
         "parameters": [
           {
@@ -827,6 +839,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/queryPacks/{queryPackName}": {
       "get": {
         "operationId": "QueryPacks_Get",
+        "tags": [
+          "QueryPacks"
+        ],
         "description": "Returns a Log Analytics QueryPack.",
         "parameters": [
           {
@@ -868,6 +883,9 @@
       },
       "put": {
         "operationId": "QueryPacks_CreateOrUpdate",
+        "tags": [
+          "QueryPacks"
+        ],
         "description": "Creates (or updates) a Log Analytics QueryPack. Note: You cannot specify a different value for InstrumentationKey nor AppId in the Put operation.",
         "parameters": [
           {
@@ -921,6 +939,9 @@
       },
       "patch": {
         "operationId": "QueryPacks_UpdateTags",
+        "tags": [
+          "QueryPacks"
+        ],
         "description": "Updates an existing QueryPack's tags. To update other fields use the CreateOrUpdate method.",
         "parameters": [
           {
@@ -971,6 +992,9 @@
       },
       "delete": {
         "operationId": "QueryPacks_Delete",
+        "tags": [
+          "QueryPacks"
+        ],
         "description": "Deletes a Log Analytics QueryPack.",
         "parameters": [
           {
@@ -1014,6 +1038,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/queryPacks/{queryPackName}/queries": {
       "get": {
         "operationId": "Queries_List",
+        "tags": [
+          "QueryPackQueries"
+        ],
         "description": "Gets a list of Queries defined within a Log Analytics QueryPack.",
         "parameters": [
           {
@@ -1082,6 +1109,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/queryPacks/{queryPackName}/queries/{id}": {
       "get": {
         "operationId": "Queries_Get",
+        "tags": [
+          "QueryPackQueries"
+        ],
         "description": "Gets a specific Log Analytics Query defined within a Log Analytics QueryPack.",
         "parameters": [
           {
@@ -1130,6 +1160,9 @@
       },
       "put": {
         "operationId": "Queries_Put",
+        "tags": [
+          "QueryPackQueries"
+        ],
         "description": "Adds or Updates a specific Query within a Log Analytics QueryPack.",
         "parameters": [
           {
@@ -1187,6 +1220,9 @@
       },
       "patch": {
         "operationId": "Queries_Update",
+        "tags": [
+          "QueryPackQueries"
+        ],
         "description": "Adds or Updates a specific Query within a Log Analytics QueryPack.",
         "parameters": [
           {
@@ -1244,6 +1280,9 @@
       },
       "delete": {
         "operationId": "Queries_Delete",
+        "tags": [
+          "QueryPackQueries"
+        ],
         "description": "Deletes a specific Query defined within an Log Analytics QueryPack.",
         "parameters": [
           {
@@ -1294,6 +1333,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/queryPacks/{queryPackName}/queries/search": {
       "post": {
         "operationId": "Queries_Search",
+        "tags": [
+          "QueryPackQueries"
+        ],
         "description": "Search a list of Queries defined within a Log Analytics QueryPack according to given search properties.",
         "parameters": [
           {
@@ -2330,8 +2372,7 @@
       "get": {
         "operationId": "IntelligencePacks_List",
         "tags": [
-          "Workspaces",
-          "IntelligencePacks"
+          "Workspaces"
         ],
         "description": "Lists all the intelligence packs possible and whether they are enabled or disabled for a given workspace.",
         "parameters": [
@@ -2383,8 +2424,7 @@
       "post": {
         "operationId": "IntelligencePacks_Disable",
         "tags": [
-          "Workspaces",
-          "IntelligencePacks"
+          "Workspaces"
         ],
         "description": "Disables an intelligence pack for a given workspace.",
         "parameters": [
@@ -2437,8 +2477,7 @@
       "post": {
         "operationId": "IntelligencePacks_Enable",
         "tags": [
-          "Workspaces",
-          "IntelligencePacks"
+          "Workspaces"
         ],
         "description": "Enables an intelligence pack for a given workspace.",
         "parameters": [

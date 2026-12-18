@@ -40,6 +40,9 @@
   },
   "tags": [
     {
+      "name": "Prediction"
+    },
+    {
       "name": "Operations"
     },
     {
@@ -59,6 +62,27 @@
     },
     {
       "name": "ResiliencyReviews"
+    },
+    {
+      "name": "triageRecommendations"
+    },
+    {
+      "name": "triageResources"
+    },
+    {
+      "name": "Configurations"
+    },
+    {
+      "name": "GenerateRecommendations"
+    },
+    {
+      "name": "Suppressions"
+    },
+    {
+      "name": "assessmentTypes"
+    },
+    {
+      "name": "workloads"
     }
   ],
   "paths": {
@@ -593,6 +617,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/assessmentTypes": {
       "get": {
         "operationId": "AssessmentTypes_List",
+        "tags": [
+          "assessmentTypes"
+        ],
         "summary": "Get assessment types list.",
         "description": "Get list of Azure Advisor assessment types.",
         "parameters": [
@@ -826,6 +853,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/configurations": {
       "get": {
         "operationId": "Configurations_ListBySubscription",
+        "tags": [
+          "Configurations"
+        ],
         "summary": "Retrieve Azure Advisor configurations.",
         "description": "Retrieve Azure Advisor configurations and also retrieve configurations of contained resource groups.",
         "parameters": [
@@ -863,6 +893,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/configurations/{configurationName}": {
       "put": {
         "operationId": "Configurations_CreateInSubscription",
+        "tags": [
+          "Configurations"
+        ],
         "summary": "Create/Overwrite Azure Advisor configuration.",
         "description": "Create/Overwrite Azure Advisor configuration and also delete all configurations of contained resource groups.",
         "parameters": [
@@ -926,6 +959,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/generateRecommendations": {
       "post": {
         "operationId": "Recommendations_Generate",
+        "tags": [
+          "GenerateRecommendations"
+        ],
         "summary": "Initiates the recommendation generation or computation process for a subscription. This operation is asynchronous. The generated recommendations are stored in a cache in the Advisor service.",
         "description": "Initiates the recommendation generation or computation process for a subscription. This operation is asynchronous. The generated recommendations are stored in a cache in the Advisor service.",
         "parameters": [
@@ -968,6 +1004,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/generateRecommendations/{operationId}": {
       "get": {
         "operationId": "Recommendations_GetGenerateStatus",
+        "tags": [
+          "GenerateRecommendations"
+        ],
         "summary": "Retrieves the status of the recommendation computation or generation process. Invoke this API after calling the generation recommendation. The URI of this API is returned in the Location field of the response header.",
         "description": "Retrieves the status of the recommendation computation or generation process. Invoke this API after calling the generation recommendation. The URI of this API is returned in the Location field of the response header.",
         "parameters": [
@@ -1017,6 +1056,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/predict": {
       "post": {
         "operationId": "Predict",
+        "tags": [
+          "Prediction"
+        ],
         "description": "Predicts a recommendation.",
         "parameters": [
           {
@@ -1227,6 +1269,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/resiliencyReviews/{reviewId}/providers/Microsoft.Advisor/triageRecommendations": {
       "get": {
         "operationId": "triageRecommendations_List",
+        "tags": [
+          "triageRecommendations"
+        ],
         "summary": "Get list of recommendations for an existing Resiliency Review Id.",
         "description": "Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.",
         "parameters": [
@@ -1288,6 +1333,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/resiliencyReviews/{reviewId}/providers/Microsoft.Advisor/triageRecommendations/{recommendationId}": {
       "get": {
         "operationId": "triageRecommendations_Get",
+        "tags": [
+          "triageRecommendations"
+        ],
         "summary": "Get an existing recommendation by id for an existing Resiliency Review Id.",
         "description": "Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.",
         "parameters": [
@@ -1337,6 +1385,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/resiliencyReviews/{reviewId}/providers/Microsoft.Advisor/triageRecommendations/{recommendationId}/approve": {
       "post": {
         "operationId": "triageRecommendations_ApproveTriageRecommendation",
+        "tags": [
+          "triageRecommendations"
+        ],
         "summary": "Approve triage recommendation by id.",
         "description": "Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.",
         "parameters": [
@@ -1383,6 +1434,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/resiliencyReviews/{reviewId}/providers/Microsoft.Advisor/triageRecommendations/{recommendationId}/providers/Microsoft.Advisor/triageResources": {
       "get": {
         "operationId": "triageResources_List",
+        "tags": [
+          "triageResources"
+        ],
         "summary": "List triage resources based on a review and recommendation.",
         "description": "Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.",
         "parameters": [
@@ -1435,6 +1489,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/resiliencyReviews/{reviewId}/providers/Microsoft.Advisor/triageRecommendations/{recommendationId}/providers/Microsoft.Advisor/triageResources/{recommendationResourceId}": {
       "get": {
         "operationId": "triageResources_Get",
+        "tags": [
+          "triageResources"
+        ],
         "summary": "Get existing triage resource.",
         "description": "Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.",
         "parameters": [
@@ -1491,6 +1548,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/resiliencyReviews/{reviewId}/providers/Microsoft.Advisor/triageRecommendations/{recommendationId}/reject": {
       "post": {
         "operationId": "triageRecommendations_RejectTriageRecommendation",
+        "tags": [
+          "triageRecommendations"
+        ],
         "summary": "Reject existing triage recommendation by id.",
         "description": "Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.",
         "parameters": [
@@ -1546,6 +1606,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/resiliencyReviews/{reviewId}/providers/Microsoft.Advisor/triageRecommendations/{recommendationId}/reset": {
       "post": {
         "operationId": "triageRecommendations_ResetTriageRecommendation",
+        "tags": [
+          "triageRecommendations"
+        ],
         "summary": "Reset existing triage recommendation by id.",
         "description": "Deprecated: This operation is no longer supported. The Azure Advisor triage workflow has been retired and there is no replacement API. Clients should stop calling this operation.",
         "parameters": [
@@ -1592,6 +1655,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/suppressions": {
       "get": {
         "operationId": "Suppressions_List",
+        "tags": [
+          "Suppressions"
+        ],
         "description": "Retrieves the list of snoozed or dismissed suppressions for a subscription. The snoozed or dismissed attribute of a recommendation is referred to as a suppression.",
         "parameters": [
           {
@@ -1643,6 +1709,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/workloads": {
       "get": {
         "operationId": "Workloads_List",
+        "tags": [
+          "workloads"
+        ],
         "summary": "Get Workloads list.",
         "description": "Get list of Workloads.",
         "parameters": [
@@ -1680,6 +1749,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations": {
       "get": {
         "operationId": "Configurations_ListByResourceGroup",
+        "tags": [
+          "Configurations"
+        ],
         "summary": "Retrieve Azure Advisor configurations.",
         "description": "Retrieve Azure Advisor configurations.",
         "parameters": [
@@ -1724,6 +1796,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations/{configurationName}": {
       "put": {
         "operationId": "Configurations_CreateInResourceGroup",
+        "tags": [
+          "Configurations"
+        ],
         "summary": "Create/Overwrite Azure Advisor configuration.",
         "description": "Create/Overwrite Azure Advisor configuration.",
         "parameters": [

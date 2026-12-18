@@ -14,6 +14,7 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.DomainRegistration;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Domains")
 interface DomainsOperationGroup {
   /**
    * Description for Check if a domain is available for registration.

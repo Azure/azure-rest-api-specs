@@ -9,6 +9,7 @@ using Azure.ResourceManager;
 namespace Microsoft.ServiceFabric;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Needed to avoid autoroute"
+@tag("LongRunningOperations")
 interface OperationResults {
   /**
    * Get long running operation result.
@@ -38,6 +39,7 @@ interface OperationResults {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Needed to avoid autoroute"
+@tag("LongRunningOperations")
 interface OperationStatus {
   /**
    * Get long running operation status.

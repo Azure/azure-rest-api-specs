@@ -14,6 +14,7 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.DBforMySQL;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("LocationBasedCapabilities")
 interface LocationBasedCapabilities {
   /**
    * Get capabilities at specified location in a given subscription.
@@ -31,6 +32,7 @@ interface LocationBasedCapabilities {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("CheckVirtualNetworkSubnetUsage")
 interface CheckVirtualNetworkSubnetUsage {
   /**
    * Get virtual network subnet usage for a given vNet resource id.
@@ -47,6 +49,7 @@ interface CheckVirtualNetworkSubnetUsage {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("CheckNameAvailability")
 interface CheckNameAvailability {
   /**
    * Check the availability of name for server
@@ -63,6 +66,7 @@ interface CheckNameAvailability {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("CheckNameAvailability")
 interface CheckNameAvailabilityWithoutLocation {
   /**
    * Check the availability of name for server
@@ -79,6 +83,7 @@ interface CheckNameAvailabilityWithoutLocation {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("OperationResults")
 interface OperationResults {
   /**
    * Get the operation result for a long running operation.
@@ -96,6 +101,7 @@ interface OperationResults {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("OperationProgress")
 interface OperationProgress {
   /**
    * Get the operation result for a long running operation.
@@ -114,6 +120,7 @@ interface OperationProgress {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("GetPrivateDnsZoneSuffix")
 interface GetPrivateDnsZoneSuffix {
   /**
    * Get private DNS zone suffix in the cloud.

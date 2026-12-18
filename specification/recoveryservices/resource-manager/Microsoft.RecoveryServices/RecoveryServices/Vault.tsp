@@ -311,6 +311,7 @@ interface GetOperationResult {
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Vaults")
 @get
 op getOperationStatus is VaultStatusOps.Read<
   Vault,

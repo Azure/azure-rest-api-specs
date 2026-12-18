@@ -200,6 +200,15 @@
     },
     {
       "name": "ManagedNetworkSettingsPropertiesBasicResources"
+    },
+    {
+      "name": "Usage"
+    },
+    {
+      "name": "VirtualMachineSizes"
+    },
+    {
+      "name": "Quota"
     }
   ],
   "paths": {
@@ -243,6 +252,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/availableQuota": {
       "get": {
         "operationId": "PTUQuota_ListAvailable",
+        "tags": [
+          "Quota"
+        ],
         "summary": "List available MaaS PTU quota.",
         "description": "List available MaaS PTU quota.",
         "parameters": [
@@ -290,6 +302,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/availableQuota/default": {
       "get": {
         "operationId": "PTUQuota_GetAvailable",
+        "tags": [
+          "Quota"
+        ],
         "summary": "Get available MaaS PTU quota.",
         "description": "Get available MaaS PTU quota.",
         "parameters": [
@@ -327,6 +342,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/quotaAndUsage": {
       "get": {
         "operationId": "PTUQuota_List",
+        "tags": [
+          "Quota"
+        ],
         "summary": "List MaaS PTU usage and quota.",
         "description": "List MaaS PTU usage and quota.",
         "parameters": [
@@ -374,6 +392,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/quotas": {
       "get": {
         "operationId": "Quotas_List",
+        "tags": [
+          "Quota"
+        ],
         "description": "Gets the currently assigned Workspace Quotas based on VMFamily.",
         "parameters": [
           {
@@ -413,6 +434,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/updateQuotas": {
       "post": {
         "operationId": "Quotas_Update",
+        "tags": [
+          "Quota"
+        ],
         "description": "Update quota for each VM family in workspace.",
         "parameters": [
           {
@@ -458,6 +482,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/usages": {
       "get": {
         "operationId": "Usages_List",
+        "tags": [
+          "Usage"
+        ],
         "description": "Gets the current usage information as well as limits for AML resources for given subscription and location.",
         "parameters": [
           {
@@ -497,6 +524,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/vmSizes": {
       "get": {
         "operationId": "VirtualMachineSizes_List",
+        "tags": [
+          "VirtualMachineSizes"
+        ],
         "description": "Returns supported VM Sizes in a location",
         "parameters": [
           {

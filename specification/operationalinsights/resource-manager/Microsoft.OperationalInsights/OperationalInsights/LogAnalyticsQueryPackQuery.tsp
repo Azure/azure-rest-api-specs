@@ -25,6 +25,7 @@ model LogAnalyticsQueryPackQuery
   >;
 }
 
+@tag("QueryPackQueries")
 @armResourceOperations(#{ omitTags: true })
 interface LogAnalyticsQueryPackQueries {
   /**
