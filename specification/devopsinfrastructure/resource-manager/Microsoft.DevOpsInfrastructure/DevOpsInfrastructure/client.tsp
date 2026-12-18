@@ -95,6 +95,8 @@ using Microsoft.DevOpsInfrastructure;
 
 @@clientName(DeleteResourcesDetails, "DevOpsDeleteResourcesDetails", "csharp");
 
+@@access(Pools.deleteResources, Access.internal, "python,java,javascript,go");
+
 @@clientName(PurgeAgentsDetails, "DevOpsPoolPurgeContent", "csharp");
 
 @@clientName(ResourceStatus, "DevOpsResourceStatus", "csharp");

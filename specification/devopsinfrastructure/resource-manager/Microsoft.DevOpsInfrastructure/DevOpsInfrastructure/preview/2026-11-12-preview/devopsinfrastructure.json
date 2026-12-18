@@ -618,7 +618,7 @@
         "tags": [
           "Pools"
         ],
-        "description": "Purges the specified agents from the pool. Each resource ID must identify an agent in this pool. Their virtual machines are deleted and replaced according to the pool's scaling settings.",
+        "description": "Releases eligible agents from the pool. Pass each agent's `id` from `ResourceDetails_ListByPool`; do not construct resource IDs from agent names. A valid pool resource ID that does not match an agent currently present is ignored. Agents that are leased, pending return, or returned are also ignored. The service marks matching agents for return, then deletes their virtual machines asynchronously. The pool's scaling settings determine whether replacements are created.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
@@ -649,7 +649,7 @@
         ],
         "responses": {
           "204": {
-            "description": "There is no content to send for this request, but the headers may be useful."
+            "description": "Eligible agents have been marked for return."
           },
           "default": {
             "description": "An unexpected error response.",
@@ -719,7 +719,7 @@
         "tags": [
           "Pools"
         ],
-        "description": "A synchronous resource action.",
+        "description": "This operation is not supported. In API versions that define it, use the `purge` action instead.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
@@ -1760,12 +1760,19 @@
       "properties": {
         "resourceIds": {
           "type": "array",
-          "description": "Resource IDs of the agents to purge, as returned by ResourceDetails_ListByPool.",
+          "description": "Resource IDs of agents to purge. Use each agent's `id` from ResourceDetails_ListByPool; do not build resource IDs from agent names.",
           "minItems": 1,
           "items": {
             "type": "string",
             "format": "arm-id",
-            "description": "A type definition that refers the id to an Azure Resource Manager resource."
+            "description": "A type definition that refers the id to an Azure Resource Manager resource.",
+            "x-ms-arm-id-details": {
+              "allowedResources": [
+                {
+                  "type": "Microsoft.DevOpsInfrastructure/pools/resources"
+                }
+              ]
+            }
           }
         }
       },

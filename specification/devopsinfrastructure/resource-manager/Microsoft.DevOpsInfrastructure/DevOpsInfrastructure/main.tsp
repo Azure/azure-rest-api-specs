@@ -572,15 +572,20 @@ interface Pools {
   @added(Microsoft.DevOpsInfrastructure.Versions.v2025_09_20)
   @action("resources")
   @post
+  @doc("This operation is not supported. In API versions that define it, use the `purge` action instead.")
   deleteResources is ArmResourceActionSync<
     Pool,
     DeleteResourcesDetails,
     ArmDeletedResponse | ErrorResponse
   >;
 
-  @doc("Purges the specified agents from the pool. Each resource ID must identify an agent in this pool. Their virtual machines are deleted and replaced according to the pool's scaling settings.")
+  @doc("Releases eligible agents from the pool. Pass each agent's `id` from `ResourceDetails_ListByPool`; do not construct resource IDs from agent names. A valid pool resource ID that does not match an agent currently present is ignored. Agents that are leased, pending return, or returned are also ignored. The service marks matching agents for return, then deletes their virtual machines asynchronously. The pool's scaling settings determine whether replacements are created.")
   @added(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12_preview)
-  purge is ArmResourceActionSync<Pool, PurgeAgentsDetails, NoContentResponse>;
+  purge is ArmResourceActionSync<
+    Pool,
+    PurgeAgentsDetails,
+    ArmNoContentResponse<"Eligible agents have been marked for return.">
+  >;
 }
 
 @parentResource(Pool)
@@ -661,9 +666,13 @@ model DeleteResourcesDetails {
 @doc("Request body for purging agents from a pool.")
 @added(Microsoft.DevOpsInfrastructure.Versions.v2026_11_12_preview)
 model PurgeAgentsDetails {
-  @doc("Resource IDs of the agents to purge, as returned by ResourceDetails_ListByPool.")
+  @doc("Resource IDs of agents to purge. Use each agent's `id` from ResourceDetails_ListByPool; do not build resource IDs from agent names.")
   @minItems(1)
-  resourceIds: armResourceIdentifier[];
+  resourceIds: armResourceIdentifier<[
+    {
+      type: "Microsoft.DevOpsInfrastructure/pools/resources";
+    }
+  ]>[];
 }
 
 /** Represents how SKU capacity scales. */

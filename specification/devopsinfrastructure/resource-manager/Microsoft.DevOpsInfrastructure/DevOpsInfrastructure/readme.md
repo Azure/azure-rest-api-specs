@@ -27,7 +27,7 @@ These are the global settings for the devopsinfrastructure.
 ```yaml
 openapi-type: arm
 openapi-subtype: providerHub
-tag: package-2026-11-12-preview
+tag: package-preview-2026-11-12
 ```
 
 ``` yaml
@@ -35,11 +35,11 @@ modelerfour:
   flatten-models: false
 ```
 
-### Tag: package-2026-11-12-preview
+### Tag: package-preview-2026-11-12
 
-These settings apply only when `--tag=package-2026-11-12-preview` is specified on the command line.
+These settings apply only when `--tag=package-preview-2026-11-12` is specified on the command line.
 
-```yaml $(tag) == 'package-2026-11-12-preview'
+```yaml $(tag) == 'package-preview-2026-11-12'
 input-file:
   - preview/2026-11-12-preview/devopsinfrastructure.json
 ```
