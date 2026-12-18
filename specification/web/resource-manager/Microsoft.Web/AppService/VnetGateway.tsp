@@ -130,6 +130,7 @@ interface VnetGatewayOperationGroup {
   /**
    * Description for Gets an app's Virtual Network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets an app's Virtual Network gateway.")
   getVnetConnectionGatewaySlot is VnetGatewayOperationGroupOps.Read<
@@ -200,6 +201,7 @@ interface VnetConnectionGatewayOperationGroup {
   /**
    * Description for Gets an app's Virtual Network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets an app's Virtual Network gateway.")
   getVnetConnectionGateway is VnetConnectionGatewayOperationGroupOps.Read<

@@ -283,6 +283,7 @@ interface NotificationContracts {
   /**
    * Determine if the Notification Recipient User is subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published notification recipient user HEAD check includes HTTP 404 when the entity does not exist."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/notifications/{notificationName}/recipientUsers/{userId}")
   checkEntityExists is NotificationRecipientUserOps.ActionSync<
@@ -336,6 +337,7 @@ interface NotificationContracts {
   /**
    * Determine if Notification Recipient Email subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published notification recipient email HEAD check returns HTTP 404 when not subscribed."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/notifications/{notificationName}/recipientEmails/{email}")
   notificationRecipientEmailCheckEntityExists is NotificationRecipientEmailOps.ActionSync<
@@ -478,6 +480,7 @@ interface WorkspaceNotification {
    * Determine if the Notification Recipient User is subscribed to the notification.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published workspace notification recipient user HEAD check includes HTTP 404 when the entity does not exist."
   @head
   checkEntityExists(...WorkspaceNotificationRecipientUserParameters):
     | NoContentResponse
@@ -535,6 +538,7 @@ interface WorkspaceNotification {
    * Determine if Notification Recipient Email subscribed to the notification.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published workspace notification recipient email HEAD check returns HTTP 404 when not subscribed."
   @head
   workspaceNotificationRecipientEmailCheckEntityExists(
     ...WorkspaceNotificationRecipientEmailParameters,

@@ -91,6 +91,7 @@ interface CurrentQuotaLimitBases {
    *   • To update the quota value, submit the JSON response to the quota request API to update the quota.
    *   • To update the quota. use the PATCH operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" ""
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."

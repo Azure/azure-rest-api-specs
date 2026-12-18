@@ -61,6 +61,7 @@ interface VnetInfoResources {
   /**
    * Description for Get a Virtual Network associated with an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get a Virtual Network associated with an App Service plan.")
   getVnetFromServerFarm is VnetInfoResourceOps.Read<
@@ -152,6 +153,7 @@ interface VnetInfoResourceOperationGroup {
   /**
    * Description for Deletes a connection from an app (or deployment slot to a named virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a connection from an app (or deployment slot to a named virtual network.")
@@ -238,6 +240,7 @@ interface VnetConnectionOperationGroup {
   /**
    * Description for Deletes a connection from an app (or deployment slot to a named virtual network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a connection from an app (or deployment slot to a named virtual network.")

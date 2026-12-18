@@ -36,6 +36,7 @@ export const $linter = defineLinter({
         "@azure-tools/typespec-azure-core/use-known-enum-default": true,
         "@azure-tools/typespec-azure-resource-manager/missing-error-response": true,
         "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put": true,
+        "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes": true,
         "@azure-tools/typespec-azure-resource-manager/no-resource-duplicates": true,
         "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing": true,
         "@azure-tools/typespec-azure-resource-manager/use-model-request-body": true,

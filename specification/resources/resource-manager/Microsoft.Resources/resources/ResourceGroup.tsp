@@ -45,6 +45,7 @@ interface ResourceGroups {
    * Checks whether a resource group exists.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @tag("ResourceGroups")
   checkExistence is ArmResourceCheckExistence<
