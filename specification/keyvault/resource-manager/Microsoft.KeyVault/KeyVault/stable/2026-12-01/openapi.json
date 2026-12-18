@@ -3181,7 +3181,7 @@
       "description": "The parameters used to check the availability of the managed hsm name.",
       "properties": {
         "name": {
-          "type": "string",
+          "$ref": "#/definitions/ManagedHsmCheckName",
           "description": "The managed hsm name."
         }
       },
@@ -4078,7 +4078,7 @@
         },
         "publicNetworkIpAddressType": {
           "$ref": "#/definitions/MhsmPublicNetworkIpAddressType",
-          "description": "The public network IP address type for the managed HSM pool. If omitted when creating a pool, the default is IPv4. If omitted when updating a pool, the existing value is preserved."
+          "description": "The public network IP address type for the managed HSM pool. If omitted when creating a pool, the default is IPv4. If omitted when updating/patching a pool, the existing value is preserved."
         },
         "ipRules": {
           "type": "array",
@@ -4407,6 +4407,12 @@
           "description": "The type of action."
         }
       }
+    },
+    "ManagedHsmCheckName": {
+      "type": "string",
+      "description": "The managed hsm name to check for availability.",
+      "maxLength": 24,
+      "pattern": "^[A-Za-z]([A-Za-z0-9]|\\-[A-Za-z0-9])+$"
     },
     "ManagedHsmError": {
       "type": "object",
@@ -5120,11 +5126,11 @@
     },
     "OperationListResult": {
       "type": "object",
-      "description": "Result of the request to list Storage operations. It contains a list of operations and a URL link to get the next set of results.",
+      "description": "Result of the request to list Key Vault operations. It contains a list of operations and a URL link to get the next set of results.",
       "properties": {
         "value": {
           "type": "array",
-          "description": "List of Storage operations supported by the Storage resource provider.",
+          "description": "List of Key Vault operations supported by the Key Vault resource provider.",
           "items": {
             "$ref": "#/definitions/Operation"
           },

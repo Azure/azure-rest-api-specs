@@ -1890,7 +1890,7 @@ model MhsmNetworkRuleSet {
   defaultAction?: NetworkRuleAction;
 
   /**
-   * The public network IP address type for the managed HSM pool. If omitted when creating a pool, the default is IPv4. If omitted when updating a pool, the existing value is preserved.
+   * The public network IP address type for the managed HSM pool. If omitted when creating a pool, the default is IPv4. If omitted when updating/patching a pool, the existing value is preserved.
    */
   @Versioning.added(KeyVault.Versions.v2026_12_01)
   publicNetworkIpAddressType?: MhsmPublicNetworkIpAddressType;
@@ -2238,8 +2238,17 @@ model CheckMhsmNameAvailabilityParameters {
   /**
    * The managed hsm name.
    */
-  name: string;
+  @Versioning.typeChangedFrom(KeyVault.Versions.v2026_12_01, string)
+  name: ManagedHsmCheckName;
 }
+
+/**
+ * The managed hsm name to check for availability.
+ */
+@Versioning.added(KeyVault.Versions.v2026_12_01)
+@maxLength(24)
+@pattern("^[A-Za-z]([A-Za-z0-9]|\\-[A-Za-z0-9])+$")
+scalar ManagedHsmCheckName extends string;
 
 /**
  * The CheckMhsmNameAvailability operation response.
@@ -2621,9 +2630,29 @@ model Operation {
 /**
  * Result of the request to list Storage operations. It contains a list of operations and a URL link to get the next set of results.
  */
-model OperationListResult {
+#suppress "@azure-tools/typespec-azure-core/friendly-name" "Back compat: Preserves the published OperationListResult definition name and descriptions for API versions before 2026-12-01."
+@friendlyName("OperationListResult")
+model LegacyOperationListResult {
   /**
    * List of Storage operations supported by the Storage resource provider.
+   */
+  @pageItems
+  @identifiers(#[])
+  value: Operation[];
+
+  /**
+   * The URL to get the next set of operations.
+   */
+  @nextLink
+  nextLink?: string;
+}
+
+/**
+ * Result of the request to list Key Vault operations. It contains a list of operations and a URL link to get the next set of results.
+ */
+model OperationListResult {
+  /**
+   * List of Key Vault operations supported by the Key Vault resource provider.
    */
   @pageItems
   @identifiers(#[])
