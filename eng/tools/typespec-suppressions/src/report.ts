@@ -82,8 +82,16 @@ export function renderMarkdownSummary(params: {
   specPaths: string[];
   newSuppressions: SuppressionRecord[];
   changedSuppressions: SuppressionChange[];
+  unusedSuppressions?: SuppressionRecord[];
 }): string {
-  const { baseRevision, changedSuppressions, headRevision, newSuppressions, specPaths } = params;
+  const {
+    baseRevision,
+    changedSuppressions,
+    headRevision,
+    newSuppressions,
+    specPaths,
+    unusedSuppressions = [],
+  } = params;
   const lines = [
     "# TypeSpec Suppressions",
     "",
@@ -97,7 +105,22 @@ export function renderMarkdownSummary(params: {
     lines.push("## Spec folders", "", ...specPaths.map((specPath) => `- \`${specPath}\``), "");
   }
 
-  if (newSuppressions.length === 0 && changedSuppressions.length === 0) {
+  if (unusedSuppressions.length > 0) {
+    lines.push(
+      `## Unused new or changed suppressions (${unusedSuppressions.length})`,
+      "",
+      "No diagnostic matched these directives during a successful no-emit compilation.",
+      "",
+      renderSuppressionTable(unusedSuppressions),
+      "",
+    );
+  }
+
+  if (
+    newSuppressions.length === 0 &&
+    changedSuppressions.length === 0 &&
+    unusedSuppressions.length === 0
+  ) {
     lines.push("## Result", "", "No new or changed TypeSpec suppressions were found.", "");
     return `${lines.join("\n")}\n`;
   }
