@@ -36,7 +36,8 @@ interface FileWorkspaceOps
         KeyName = "fileWorkspaceName",
         SegmentName = "fileWorkspaces",
         NamePattern = "^[0-9a-zA-Z_\\-. ]+$"
-      >>
+      >>,
+      ResourceName = "FileWorkspacesSubscription"
     > {}
 
 @armResourceOperations

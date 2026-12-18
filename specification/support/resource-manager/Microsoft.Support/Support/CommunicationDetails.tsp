@@ -64,7 +64,8 @@ interface CommunicationOps
         KeyName = "communicationName",
         SegmentName = "communications",
         NamePattern = ""
-      >>
+      >>,
+      ResourceName = "SupportTicketsCommunicationsSubscription"
     > {}
 
 @armResourceOperations
