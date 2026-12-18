@@ -80,6 +80,9 @@ enum Versions {
   v2026_11_01_preview: "2026-11-01-preview",
 
   @doc("Preview version 2026-12-01-preview with experimental features.")
-  @Azure.Core.previewVersion
   v2026_12_01_preview: "2026-12-01-preview",
+
+  @doc("Preview version 2027-01-01-preview with workspace-scoped secret stores and browser profiles, and list query parameters.")
+  @Azure.Core.previewVersion
+  v2027_01_01_preview: "2027-01-01-preview",
 }

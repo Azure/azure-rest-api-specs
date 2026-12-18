@@ -430,7 +430,7 @@
     "/playwrightworkspaces/{workspaceId}/browser-sessions": {
       "get": {
         "operationId": "BrowserSessions_List",
-        "description": "Lists browser sessions for the specified workspace ID. Supports filter and skip query parameters. Default page size is 20. Use nextLink in response to fetch additional results. Requires Bearer JWT access token provided by Entra ID.",
+        "description": "Lists browser sessions for the specified workspace ID. Supports OData query parameters such as $filter and $top. Default page size is 10. Use nextLink in response to fetch additional results. Requires Bearer JWT access token provided by Entra ID.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"

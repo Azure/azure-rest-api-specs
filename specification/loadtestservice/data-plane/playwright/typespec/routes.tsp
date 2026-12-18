@@ -26,7 +26,7 @@ alias Operations = Azure.Core.ResourceOperations<ServiceTraits>;
 
 @doc("Query parameters for filtering and paging a list.")
 model FilterSkipListParameters {
-  @added(Versions.v2026_12_01_preview)
+  @added(Versions.v2027_01_01_preview)
   @query
   @doc("An OData filter expression applied to the list items.")
   filter?: string;
@@ -36,7 +36,7 @@ model FilterSkipListParameters {
 
 @doc("Query parameters for paging a list.")
 model SkipListParameters {
-  @added(Versions.v2026_12_01_preview)
+  @added(Versions.v2027_01_01_preview)
   @query
   @doc("The number of items to skip.")
   skip?: int32;
@@ -46,17 +46,17 @@ model SkipListParameters {
 model FilterOrderByListParameters {
   ...FilterSkipListParameters;
 
-  @added(Versions.v2026_12_01_preview)
+  @added(Versions.v2027_01_01_preview)
   @query
   @doc("The maximum number of items to return across all pages.")
   top?: int32;
 
-  @added(Versions.v2026_12_01_preview)
+  @added(Versions.v2027_01_01_preview)
   @query
   @doc("Comma-separated fields to order by, each optionally followed by asc or desc.")
   orderby?: string;
 
-  @added(Versions.v2026_12_01_preview)
+  @added(Versions.v2027_01_01_preview)
   @query
   @doc("The maximum number of items per page.")
   maxpagesize?: int32;
@@ -115,7 +115,7 @@ interface BrowserSessions {
   get is Operations.ResourceRead<BrowserSession>;
 
   @added(Versions.v2026_04_01_preview)
-  @doc("Lists browser sessions for the specified workspace ID. Supports filter and skip query parameters. Default page size is 20. Use nextLink in response to fetch additional results. Requires Bearer JWT access token provided by Entra ID.")
+  @doc("Lists browser sessions for the specified workspace ID. Supports OData query parameters such as $filter and $top. Default page size is 10. Use nextLink in response to fetch additional results. Requires Bearer JWT access token provided by Entra ID.")
   list is Operations.ResourceList<
     BrowserSession,
     ListQueryParametersTrait<FilterSkipListParameters>

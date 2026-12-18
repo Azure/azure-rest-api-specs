@@ -3,15 +3,6 @@ import "@azure-tools/typespec-client-generator-core";
 
 using Azure.ClientGenerator.Core;
 
-// The service returns "liveViewUrl" on the wire. .NET guidelines prefer a "Uri" suffix,
-// so rename only the C# client property.
-@@clientName(Playwright.BrowserSession.liveViewUrl, "liveViewUri", "csharp");
-@@clientName(
-  Playwright.PatchRequestBrowserSession.liveViewUrl,
-  "liveViewUri",
-  "csharp"
-);
-
 // Legacy session entry point that answers with a 302 redirect. Browser sessions are created
 // with BrowserSessions.createOrUpdate, so keep this out of the public client surface.
 @@access(Playwright.Workspaces.getBrowsers, Access.internal);

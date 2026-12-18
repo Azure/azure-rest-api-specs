@@ -64,6 +64,266 @@
   },
   "tags": [],
   "paths": {
+    "/browser-profiles": {
+      "get": {
+        "operationId": "BrowserProfiles_List",
+        "description": "Lists browser profiles. Follow the nextLink URL in the response to retrieve the next page.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
+          },
+          {
+            "name": "x-ms-useragent",
+            "in": "header",
+            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/PagedBrowserProfile"
+            },
+            "headers": {
+              "x-ms-client-request-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "An opaque, globally-unique, client-generated string identifier for the request."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "List browser profiles": {
+            "$ref": "./examples/BrowserProfiles_List.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/browser-profiles/{browserProfileId}": {
+      "get": {
+        "operationId": "BrowserProfiles_Get",
+        "description": "Gets the browser profile with the specified ID.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "name": "browserProfileId",
+            "in": "path",
+            "description": "The browser profile ID in GUID format.",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
+          },
+          {
+            "name": "x-ms-useragent",
+            "in": "header",
+            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/BrowserProfile"
+            },
+            "headers": {
+              "x-ms-client-request-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "An opaque, globally-unique, client-generated string identifier for the request."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get a browser profile": {
+            "$ref": "./examples/BrowserProfiles_Get.json"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "BrowserProfiles_CreateOrUpdate",
+        "description": "Creates or updates a browser profile with the specified ID. Omitted properties remain unchanged on update.",
+        "consumes": [
+          "application/merge-patch+json"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "name": "browserProfileId",
+            "in": "path",
+            "description": "The browser profile ID in GUID format.",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
+          },
+          {
+            "name": "x-ms-useragent",
+            "in": "header",
+            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "The resource instance.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BrowserProfileCreateOrUpdate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/BrowserProfile"
+            },
+            "headers": {
+              "x-ms-client-request-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "An opaque, globally-unique, client-generated string identifier for the request."
+              }
+            }
+          },
+          "201": {
+            "description": "The request has succeeded and a new resource has been created as a result.",
+            "schema": {
+              "$ref": "#/definitions/BrowserProfile"
+            },
+            "headers": {
+              "x-ms-client-request-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "An opaque, globally-unique, client-generated string identifier for the request."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Create or update a browser profile": {
+            "$ref": "./examples/BrowserProfiles_CreateOrUpdate.json"
+          },
+          "Create or update a browser profile with minimum properties": {
+            "$ref": "./examples/BrowserProfiles_CreateOrUpdate_Minimum.json"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "BrowserProfiles_Delete",
+        "description": "Deletes the browser profile with the specified ID.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "name": "browserProfileId",
+            "in": "path",
+            "description": "The browser profile ID in GUID format.",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
+          },
+          {
+            "name": "x-ms-useragent",
+            "in": "header",
+            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "There is no content to send for this request, but the headers may be useful. ",
+            "headers": {
+              "x-ms-client-request-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "An opaque, globally-unique, client-generated string identifier for the request."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Delete a browser profile": {
+            "$ref": "./examples/BrowserProfiles_Delete.json"
+          }
+        }
+      }
+    },
     "/playwrightworkspaces/{workspaceId}": {
       "get": {
         "operationId": "Workspaces_Get",
@@ -427,313 +687,10 @@
         }
       }
     },
-    "/playwrightworkspaces/{workspaceId}/browser-profiles": {
-      "get": {
-        "operationId": "BrowserProfiles_List",
-        "description": "Lists browser profiles. Follow the nextLink URL in the response to retrieve the next page.",
-        "parameters": [
-          {
-            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
-          },
-          {
-            "name": "workspaceId",
-            "in": "path",
-            "description": "The workspace ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 36,
-            "pattern": "[A-Za-z0-9]+(-[A-Za-z0-9]+)+"
-          },
-          {
-            "$ref": "#/parameters/SkipListParameters"
-          },
-          {
-            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
-          },
-          {
-            "name": "x-ms-useragent",
-            "in": "header",
-            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "schema": {
-              "$ref": "#/definitions/PagedBrowserProfile"
-            },
-            "headers": {
-              "x-ms-client-request-id": {
-                "type": "string",
-                "format": "uuid",
-                "description": "An opaque, globally-unique, client-generated string identifier for the request."
-              }
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "String error code indicating what went wrong."
-              }
-            }
-          }
-        },
-        "x-ms-examples": {
-          "List browser profiles": {
-            "$ref": "./examples/BrowserProfiles_List.json"
-          }
-        },
-        "x-ms-pageable": {
-          "nextLinkName": "nextLink"
-        }
-      }
-    },
-    "/playwrightworkspaces/{workspaceId}/browser-profiles/{browserProfileId}": {
-      "get": {
-        "operationId": "BrowserProfiles_Get",
-        "description": "Gets the browser profile with the specified ID.",
-        "parameters": [
-          {
-            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
-          },
-          {
-            "name": "workspaceId",
-            "in": "path",
-            "description": "The workspace ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 36,
-            "pattern": "[A-Za-z0-9]+(-[A-Za-z0-9]+)+"
-          },
-          {
-            "name": "browserProfileId",
-            "in": "path",
-            "description": "The browser profile ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "format": "uuid"
-          },
-          {
-            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
-          },
-          {
-            "name": "x-ms-useragent",
-            "in": "header",
-            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "schema": {
-              "$ref": "#/definitions/BrowserProfile"
-            },
-            "headers": {
-              "x-ms-client-request-id": {
-                "type": "string",
-                "format": "uuid",
-                "description": "An opaque, globally-unique, client-generated string identifier for the request."
-              }
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "String error code indicating what went wrong."
-              }
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Get a browser profile": {
-            "$ref": "./examples/BrowserProfiles_Get.json"
-          }
-        }
-      },
-      "patch": {
-        "operationId": "BrowserProfiles_CreateOrUpdate",
-        "description": "Creates or updates a browser profile with the specified ID. Omitted properties remain unchanged on update.",
-        "consumes": [
-          "application/merge-patch+json"
-        ],
-        "parameters": [
-          {
-            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
-          },
-          {
-            "name": "workspaceId",
-            "in": "path",
-            "description": "The workspace ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 36,
-            "pattern": "[A-Za-z0-9]+(-[A-Za-z0-9]+)+"
-          },
-          {
-            "name": "browserProfileId",
-            "in": "path",
-            "description": "The browser profile ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "format": "uuid"
-          },
-          {
-            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
-          },
-          {
-            "name": "x-ms-useragent",
-            "in": "header",
-            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "resource",
-            "in": "body",
-            "description": "The resource instance.",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/BrowserProfileCreateOrUpdate"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "schema": {
-              "$ref": "#/definitions/BrowserProfile"
-            },
-            "headers": {
-              "x-ms-client-request-id": {
-                "type": "string",
-                "format": "uuid",
-                "description": "An opaque, globally-unique, client-generated string identifier for the request."
-              }
-            }
-          },
-          "201": {
-            "description": "The request has succeeded and a new resource has been created as a result.",
-            "schema": {
-              "$ref": "#/definitions/BrowserProfile"
-            },
-            "headers": {
-              "x-ms-client-request-id": {
-                "type": "string",
-                "format": "uuid",
-                "description": "An opaque, globally-unique, client-generated string identifier for the request."
-              }
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "String error code indicating what went wrong."
-              }
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Create or update a browser profile": {
-            "$ref": "./examples/BrowserProfiles_CreateOrUpdate.json"
-          },
-          "Create or update a browser profile with minimum properties": {
-            "$ref": "./examples/BrowserProfiles_CreateOrUpdate_Minimum.json"
-          }
-        }
-      },
-      "delete": {
-        "operationId": "BrowserProfiles_Delete",
-        "description": "Deletes the browser profile with the specified ID.",
-        "parameters": [
-          {
-            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
-          },
-          {
-            "name": "workspaceId",
-            "in": "path",
-            "description": "The workspace ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 36,
-            "pattern": "[A-Za-z0-9]+(-[A-Za-z0-9]+)+"
-          },
-          {
-            "name": "browserProfileId",
-            "in": "path",
-            "description": "The browser profile ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "format": "uuid"
-          },
-          {
-            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
-          },
-          {
-            "name": "x-ms-useragent",
-            "in": "header",
-            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "There is no content to send for this request, but the headers may be useful. ",
-            "headers": {
-              "x-ms-client-request-id": {
-                "type": "string",
-                "format": "uuid",
-                "description": "An opaque, globally-unique, client-generated string identifier for the request."
-              }
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "String error code indicating what went wrong."
-              }
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Delete a browser profile": {
-            "$ref": "./examples/BrowserProfiles_Delete.json"
-          }
-        }
-      }
-    },
     "/playwrightworkspaces/{workspaceId}/browser-sessions": {
       "get": {
         "operationId": "BrowserSessions_List",
-        "description": "Lists browser sessions for the specified workspace ID. Supports filter and skip query parameters. Default page size is 20. Use nextLink in response to fetch additional results. Requires Bearer JWT access token provided by Entra ID.",
+        "description": "Lists browser sessions for the specified workspace ID. Supports OData query parameters such as $filter and $top. Default page size is 10. Use nextLink in response to fetch additional results. Requires Bearer JWT access token provided by Entra ID.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -747,12 +704,6 @@
             "minLength": 3,
             "maxLength": 36,
             "pattern": "[A-Za-z0-9]+(-[A-Za-z0-9]+)+"
-          },
-          {
-            "$ref": "#/parameters/FilterSkipListParameters.filter"
-          },
-          {
-            "$ref": "#/parameters/SkipListParameters"
           },
           {
             "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
@@ -1075,7 +1026,7 @@
     "/playwrightworkspaces/{workspaceId}/proxy-configs": {
       "get": {
         "operationId": "ProxyConfigs_List",
-        "description": "Lists saved proxy configurations. Supports filter, orderby, top, skip and maxpagesize query parameters. Default page size is 20. Use nextLink in response to fetch additional results.",
+        "description": "Lists saved proxy configurations. Supports query parameters like top, skip, and filter. Default page size is 10. Use nextLink in response to fetch additional results.",
         "parameters": [
           {
             "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
@@ -1089,21 +1040,6 @@
             "minLength": 3,
             "maxLength": 36,
             "pattern": "[A-Za-z0-9]+(-[A-Za-z0-9]+)+"
-          },
-          {
-            "$ref": "#/parameters/FilterSkipListParameters.filter"
-          },
-          {
-            "$ref": "#/parameters/SkipListParameters"
-          },
-          {
-            "$ref": "#/parameters/FilterOrderByListParameters.top"
-          },
-          {
-            "$ref": "#/parameters/FilterOrderByListParameters.orderby"
-          },
-          {
-            "$ref": "#/parameters/FilterOrderByListParameters.maxpagesize"
           },
           {
             "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
@@ -1470,309 +1406,6 @@
         }
       }
     },
-    "/playwrightworkspaces/{workspaceId}/secret-stores": {
-      "get": {
-        "operationId": "SecretStores_List",
-        "description": "Lists secret stores, using nextLink to retrieve additional pages.",
-        "parameters": [
-          {
-            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
-          },
-          {
-            "name": "workspaceId",
-            "in": "path",
-            "description": "The workspace ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 36,
-            "pattern": "[A-Za-z0-9]+(-[A-Za-z0-9]+)+"
-          },
-          {
-            "$ref": "#/parameters/FilterSkipListParameters.filter"
-          },
-          {
-            "$ref": "#/parameters/SkipListParameters"
-          },
-          {
-            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
-          },
-          {
-            "name": "x-ms-useragent",
-            "in": "header",
-            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "schema": {
-              "$ref": "#/definitions/PagedSecretStore"
-            },
-            "headers": {
-              "x-ms-client-request-id": {
-                "type": "string",
-                "format": "uuid",
-                "description": "An opaque, globally-unique, client-generated string identifier for the request."
-              }
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "String error code indicating what went wrong."
-              }
-            }
-          }
-        },
-        "x-ms-examples": {
-          "List secret stores": {
-            "$ref": "./examples/SecretStores_List.json"
-          }
-        },
-        "x-ms-pageable": {
-          "nextLinkName": "nextLink"
-        }
-      }
-    },
-    "/playwrightworkspaces/{workspaceId}/secret-stores/{secretStoreId}": {
-      "get": {
-        "operationId": "SecretStores_Get",
-        "description": "Gets the secret store with the specified ID.",
-        "parameters": [
-          {
-            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
-          },
-          {
-            "name": "workspaceId",
-            "in": "path",
-            "description": "The workspace ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 36,
-            "pattern": "[A-Za-z0-9]+(-[A-Za-z0-9]+)+"
-          },
-          {
-            "name": "secretStoreId",
-            "in": "path",
-            "description": "The secret store ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "format": "uuid"
-          },
-          {
-            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
-          },
-          {
-            "name": "x-ms-useragent",
-            "in": "header",
-            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "schema": {
-              "$ref": "#/definitions/SecretStore"
-            },
-            "headers": {
-              "x-ms-client-request-id": {
-                "type": "string",
-                "format": "uuid",
-                "description": "An opaque, globally-unique, client-generated string identifier for the request."
-              }
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "String error code indicating what went wrong."
-              }
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Get a secret store": {
-            "$ref": "./examples/SecretStores_Get.json"
-          }
-        }
-      },
-      "patch": {
-        "operationId": "SecretStores_CreateOrUpdate",
-        "description": "Creates or updates a secret store with the specified ID. Omitted properties remain unchanged on update.",
-        "consumes": [
-          "application/merge-patch+json"
-        ],
-        "parameters": [
-          {
-            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
-          },
-          {
-            "name": "workspaceId",
-            "in": "path",
-            "description": "The workspace ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 36,
-            "pattern": "[A-Za-z0-9]+(-[A-Za-z0-9]+)+"
-          },
-          {
-            "name": "secretStoreId",
-            "in": "path",
-            "description": "The secret store ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "format": "uuid"
-          },
-          {
-            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
-          },
-          {
-            "name": "x-ms-useragent",
-            "in": "header",
-            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "resource",
-            "in": "body",
-            "description": "The resource instance.",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/SecretStoreCreateOrUpdate"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "schema": {
-              "$ref": "#/definitions/SecretStore"
-            },
-            "headers": {
-              "x-ms-client-request-id": {
-                "type": "string",
-                "format": "uuid",
-                "description": "An opaque, globally-unique, client-generated string identifier for the request."
-              }
-            }
-          },
-          "201": {
-            "description": "The request has succeeded and a new resource has been created as a result.",
-            "schema": {
-              "$ref": "#/definitions/SecretStore"
-            },
-            "headers": {
-              "x-ms-client-request-id": {
-                "type": "string",
-                "format": "uuid",
-                "description": "An opaque, globally-unique, client-generated string identifier for the request."
-              }
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "String error code indicating what went wrong."
-              }
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Create or update a secret store": {
-            "$ref": "./examples/SecretStores_CreateOrUpdate.json"
-          }
-        }
-      },
-      "delete": {
-        "operationId": "SecretStores_Delete",
-        "description": "Deletes the secret store with the specified ID.",
-        "parameters": [
-          {
-            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
-          },
-          {
-            "name": "workspaceId",
-            "in": "path",
-            "description": "The workspace ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 36,
-            "pattern": "[A-Za-z0-9]+(-[A-Za-z0-9]+)+"
-          },
-          {
-            "name": "secretStoreId",
-            "in": "path",
-            "description": "The secret store ID in GUID format.",
-            "required": true,
-            "type": "string",
-            "format": "uuid"
-          },
-          {
-            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
-          },
-          {
-            "name": "x-ms-useragent",
-            "in": "header",
-            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "There is no content to send for this request, but the headers may be useful. ",
-            "headers": {
-              "x-ms-client-request-id": {
-                "type": "string",
-                "format": "uuid",
-                "description": "An opaque, globally-unique, client-generated string identifier for the request."
-              }
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
-            },
-            "headers": {
-              "x-ms-error-code": {
-                "type": "string",
-                "description": "String error code indicating what went wrong."
-              }
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Delete a secret store": {
-            "$ref": "./examples/SecretStores_Delete.json"
-          }
-        }
-      }
-    },
     "/playwrightworkspaces/{workspaceId}/test-runs": {
       "get": {
         "operationId": "TestRuns_List",
@@ -2004,6 +1637,263 @@
         "x-ms-examples": {
           "TestRuns_CreateOrUpdate": {
             "$ref": "./examples/TestRuns_CreateOrUpdate.json"
+          }
+        }
+      }
+    },
+    "/secret-stores": {
+      "get": {
+        "operationId": "SecretStores_List",
+        "description": "Lists secret stores, using nextLink to retrieve additional pages.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
+          },
+          {
+            "name": "x-ms-useragent",
+            "in": "header",
+            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/PagedSecretStore"
+            },
+            "headers": {
+              "x-ms-client-request-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "An opaque, globally-unique, client-generated string identifier for the request."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "List secret stores": {
+            "$ref": "./examples/SecretStores_List.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/secret-stores/{secretStoreId}": {
+      "get": {
+        "operationId": "SecretStores_Get",
+        "description": "Gets the secret store with the specified ID.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "name": "secretStoreId",
+            "in": "path",
+            "description": "The secret store ID in GUID format.",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
+          },
+          {
+            "name": "x-ms-useragent",
+            "in": "header",
+            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/SecretStore"
+            },
+            "headers": {
+              "x-ms-client-request-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "An opaque, globally-unique, client-generated string identifier for the request."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get a secret store": {
+            "$ref": "./examples/SecretStores_Get.json"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "SecretStores_CreateOrUpdate",
+        "description": "Creates or updates a secret store with the specified ID. Omitted properties remain unchanged on update.",
+        "consumes": [
+          "application/merge-patch+json"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "name": "secretStoreId",
+            "in": "path",
+            "description": "The secret store ID in GUID format.",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
+          },
+          {
+            "name": "x-ms-useragent",
+            "in": "header",
+            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "The resource instance.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SecretStoreCreateOrUpdate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/SecretStore"
+            },
+            "headers": {
+              "x-ms-client-request-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "An opaque, globally-unique, client-generated string identifier for the request."
+              }
+            }
+          },
+          "201": {
+            "description": "The request has succeeded and a new resource has been created as a result.",
+            "schema": {
+              "$ref": "#/definitions/SecretStore"
+            },
+            "headers": {
+              "x-ms-client-request-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "An opaque, globally-unique, client-generated string identifier for the request."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Create or update a secret store": {
+            "$ref": "./examples/SecretStores_CreateOrUpdate.json"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "SecretStores_Delete",
+        "description": "Deletes the secret store with the specified ID.",
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "name": "secretStoreId",
+            "in": "path",
+            "description": "The secret store ID in GUID format.",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "$ref": "#/parameters/Azure.Core.ClientRequestIdHeader"
+          },
+          {
+            "name": "x-ms-useragent",
+            "in": "header",
+            "description": "Optional header to specify additional client information when the standard 'User-Agent' header cannot be explicitly set, such as when using Playwright Client. The value should follow the standard 'User-Agent' header format.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "There is no content to send for this request, but the headers may be useful. ",
+            "headers": {
+              "x-ms-client-request-id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "An opaque, globally-unique, client-generated string identifier for the request."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Delete a secret store": {
+            "$ref": "./examples/SecretStores_Delete.json"
           }
         }
       }
@@ -2403,7 +2293,7 @@
           "description": "The websocket endpoint that can be used to connect to the browser session.",
           "readOnly": true
         },
-        "liveViewUrl": {
+        "liveViewUri": {
           "type": "string",
           "description": "The URL to view the live browser session.",
           "readOnly": true
@@ -3173,7 +3063,7 @@
           "description": "The websocket endpoint that can be used to connect to the browser session.",
           "readOnly": true
         },
-        "liveViewUrl": {
+        "liveViewUri": {
           "type": "string",
           "description": "The URL to view the live browser session.",
           "readOnly": true
@@ -4382,49 +4272,6 @@
       "minLength": 1,
       "x-ms-parameter-location": "method",
       "x-ms-client-name": "apiVersion"
-    },
-    "FilterOrderByListParameters.maxpagesize": {
-      "name": "maxpagesize",
-      "in": "query",
-      "description": "The maximum number of items per page.",
-      "required": false,
-      "type": "integer",
-      "format": "int32",
-      "x-ms-parameter-location": "method"
-    },
-    "FilterOrderByListParameters.orderby": {
-      "name": "orderby",
-      "in": "query",
-      "description": "Comma-separated fields to order by, each optionally followed by asc or desc.",
-      "required": false,
-      "type": "string",
-      "x-ms-parameter-location": "method"
-    },
-    "FilterOrderByListParameters.top": {
-      "name": "top",
-      "in": "query",
-      "description": "The maximum number of items to return across all pages.",
-      "required": false,
-      "type": "integer",
-      "format": "int32",
-      "x-ms-parameter-location": "method"
-    },
-    "FilterSkipListParameters.filter": {
-      "name": "filter",
-      "in": "query",
-      "description": "An OData filter expression applied to the list items.",
-      "required": false,
-      "type": "string",
-      "x-ms-parameter-location": "method"
-    },
-    "SkipListParameters": {
-      "name": "skip",
-      "in": "query",
-      "description": "The number of items to skip.",
-      "required": false,
-      "type": "integer",
-      "format": "int32",
-      "x-ms-parameter-location": "method"
     }
   }
 }

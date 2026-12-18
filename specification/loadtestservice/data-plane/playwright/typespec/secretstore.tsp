@@ -12,9 +12,10 @@ namespace Playwright;
 
 @doc("A store of Key Vault secret references grouped by domain.")
 @added(Versions.v2026_12_01_preview)
+@removed(Versions.v2027_01_01_preview)
+@renamedFrom(Versions.v2027_01_01_preview, "SecretStore")
 @resource("secret-stores")
-@parentResource(Workspace)
-model SecretStore {
+model SecretStoreV20261201 {
   @doc("The secret store ID in GUID format.")
   @key("secretStoreId")
   @visibility(Lifecycle.Read)
@@ -53,21 +54,53 @@ model SecretConfiguration {
   secrets: Record<url>;
 }
 
-@doc("Operations for managing secret stores in a Playwright workspace.")
+@doc("Operations for managing secret stores at the service endpoint.")
 @added(Versions.v2026_12_01_preview)
 interface SecretStores {
   @doc("Creates or updates a secret store with the specified ID. Omitted properties remain unchanged on update.")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "createOrUpdate")
+  createOrUpdateV20261201 is Operations.ResourceCreateOrUpdate<SecretStoreV20261201>;
+
+  @doc("Gets the secret store with the specified ID.")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "get")
+  getV20261201 is Operations.ResourceRead<SecretStoreV20261201>;
+
+  @doc("Lists secret stores, using nextLink to retrieve additional pages.")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "list")
+  listV20261201 is Operations.ResourceList<SecretStoreV20261201>;
+
+  @doc("Deletes the secret store with the specified ID.")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "delete")
+  deleteV20261201 is Operations.ResourceDelete<SecretStoreV20261201>;
+
+  @added(Versions.v2027_01_01_preview)
+  @doc("Creates or updates a secret store with the specified ID. Omitted properties remain unchanged on update.")
   createOrUpdate is Operations.ResourceCreateOrUpdate<SecretStore>;
 
+  @added(Versions.v2027_01_01_preview)
   @doc("Gets the secret store with the specified ID.")
   get is Operations.ResourceRead<SecretStore>;
 
+  @added(Versions.v2027_01_01_preview)
   @doc("Lists secret stores, using nextLink to retrieve additional pages.")
   list is Operations.ResourceList<
     SecretStore,
     Azure.Core.Traits.ListQueryParametersTrait<FilterSkipListParameters>
   >;
 
+  @added(Versions.v2027_01_01_preview)
   @doc("Deletes the secret store with the specified ID.")
   delete is Operations.ResourceDelete<SecretStore>;
+}
+
+@doc("A store of Key Vault secret references grouped by domain.")
+@added(Versions.v2027_01_01_preview)
+@resource("secret-stores")
+@parentResource(Workspace)
+model SecretStore {
+  ...SecretStoreV20261201;
 }

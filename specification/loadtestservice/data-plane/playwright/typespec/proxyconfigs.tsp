@@ -100,7 +100,7 @@ interface ProxyConfigs {
   @doc("Deletes a proxy configuration.")
   delete is Operations.ResourceDelete<ProxyConfig>;
 
-  @doc("Lists saved proxy configurations. Supports filter, orderby, top, skip and maxpagesize query parameters. Default page size is 20. Use nextLink in response to fetch additional results.")
+  @doc("Lists saved proxy configurations. Supports query parameters like top, skip, and filter. Default page size is 10. Use nextLink in response to fetch additional results.")
   list is Operations.ResourceList<
     ProxyConfig,
     Azure.Core.Traits.ListQueryParametersTrait<FilterOrderByListParameters>
