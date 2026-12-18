@@ -155,15 +155,19 @@ model PlacementPolicyUpdateProperties {
   @doc("Whether the placement policy is enabled or disabled")
   state?: PlacementPolicyState;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Virtual machine members list")
   vmMembers?: string[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Host members list")
   hostMembers?: string[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("vm-host placement policy affinity strength (should/must)")
   affinityStrength?: AffinityStrength;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("placement policy azure hybrid benefit opt-in type")
   azureHybridBenefitType?: AzureHybridBenefitType;
 }

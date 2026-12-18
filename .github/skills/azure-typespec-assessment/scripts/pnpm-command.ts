@@ -6,14 +6,11 @@ type DependencyCommand = {
   args: string[];
 };
 
-function resolveWindowsNpmCli(
+function resolveWindowsNpxCli(
   executable: string,
   env: NodeJS.ProcessEnv = process.env,
 ): string | null {
-  const cliName = {
-    "npm.cmd": "npm-cli.js",
-    "npx.cmd": "npx-cli.js",
-  }[path.basename(executable).toLowerCase()];
+  const cliName = path.basename(executable).toLowerCase() === "npx.cmd" ? "npx-cli.js" : undefined;
   if (!cliName) return null;
   const directories = path.isAbsolute(executable)
     ? [path.dirname(executable)]
@@ -33,6 +30,17 @@ export function dependencyProcessCommand(
   { platform = process.platform, env = process.env, execPath = process.execPath } = {},
 ): DependencyCommand {
   if (platform !== "win32") return command;
-  const cli = resolveWindowsNpmCli(command.executable, env);
+  const cli = resolveWindowsNpxCli(command.executable, env);
   return cli ? { executable: execPath, args: [cli, ...command.args] } : command;
+}
+
+export function pnpmCommand(
+  version: string,
+  args: string[],
+  platform: NodeJS.Platform = process.platform,
+): DependencyCommand {
+  return {
+    executable: platform === "win32" ? "npx.cmd" : "npx",
+    args: ["--yes", `pnpm@${version}`, ...args],
+  };
 }

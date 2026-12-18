@@ -1,0 +1,89 @@
+{
+  "parameters": {
+    "api-version": "2026-12-05",
+    "location": "eastus",
+    "spotPlacementScoresInput": {
+      "availabilityZones": true,
+      "desiredCount": 1,
+      "desiredLocations": [
+        "eastus",
+        "eastus2"
+      ],
+      "desiredSizes": [
+        {
+          "sku": "Standard_D2_v2"
+        }
+      ],
+      "priority": "SpotPlus"
+    },
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "availabilityZones": true,
+        "desiredCount": 1,
+        "desiredLocations": [
+          "eastus",
+          "eastus2"
+        ],
+        "desiredSizes": [
+          {
+            "sku": "Standard_D2_v2"
+          }
+        ],
+        "placementScores": [
+          {
+            "availabilityZone": "1",
+            "placementPreference": 10,
+            "region": "eastus",
+            "score": "High",
+            "sku": "Standard_D2_v2"
+          },
+          {
+            "availabilityZone": "2",
+            "placementPreference": 9,
+            "region": "eastus",
+            "score": "High",
+            "sku": "Standard_D2_v2"
+          },
+          {
+            "availabilityZone": "3",
+            "placementPreference": 5,
+            "region": "eastus",
+            "score": "Medium",
+            "sku": "Standard_D2_v2"
+          },
+          {
+            "availabilityZone": "1",
+            "placementPreference": 10,
+            "region": "eastus2",
+            "score": "High",
+            "sku": "Standard_D2_v2"
+          },
+          {
+            "availabilityZone": "2",
+            "placementPreference": 6,
+            "region": "eastus2",
+            "score": "Medium",
+            "sku": "Standard_D2_v2"
+          },
+          {
+            "availabilityZone": "3",
+            "placementPreference": 9,
+            "region": "eastus2",
+            "score": "High",
+            "sku": "Standard_D2_v2"
+          }
+        ],
+        "priority": "SpotPlus"
+      },
+      "headers": {
+        "location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Compute/locations/eastus/placementScores/spot/generate?api-version=2026-12-05",
+        "x-ms-request-id": "48a2f168-dd6c-44de-9968-7a118bea39f8"
+      }
+    }
+  },
+  "operationId": "SpotPlacementScores_Post",
+  "title": "Returns Spot Plus VM placement scores for given configurations."
+}

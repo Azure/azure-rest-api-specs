@@ -231,6 +231,7 @@ interface NotificationContracts {
    * Create or Update API Management publisher notification.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing bodyless PUT contract for backward compatibility."
   createOrUpdate is NotificationContractOps.CreateOrUpdateSync<
     NotificationContract,
     Request = void,
@@ -271,6 +272,7 @@ interface NotificationContracts {
   /**
    * Gets the list of the Notification Recipient User subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("recipientUsers")
   listByNotification is NotificationContractOps.ActionSync<
@@ -323,6 +325,7 @@ interface NotificationContracts {
   /**
    * Gets the list of the Notification Recipient Emails subscribed to a notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("recipientEmails")
   notificationRecipientEmailListByNotification is NotificationContractOps.ActionSync<
@@ -422,6 +425,7 @@ interface WorkspaceNotification {
    * Create or Update API Management publisher notification for the workspace.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing bodyless PUT contract for backward compatibility."
   createOrUpdate is WorkspaceNotificationOps.CreateOrUpdateSync<
     NotificationContract,
     Request = void,
@@ -462,6 +466,7 @@ interface WorkspaceNotification {
   /**
    * Gets the list of the Notification Recipient User subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("recipientUsers")
   listByNotification is WorkspaceNotificationOps.ActionSync<
@@ -473,6 +478,7 @@ interface WorkspaceNotification {
   /**
    * Determine if the Notification Recipient User is subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
   @head
   checkEntityExists(...WorkspaceNotificationRecipientUserParameters):
     | NoContentResponse
@@ -482,6 +488,7 @@ interface WorkspaceNotification {
   /**
    * Adds the API Management User to the list of Recipients for the Notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request and resource response contracts for backward compatibility."
   @put
   workspaceNotificationRecipientUserCreateOrUpdate is WorkspaceNotificationOps.CreateOrUpdateSync<
     NotificationContract,
@@ -516,6 +523,7 @@ interface WorkspaceNotification {
   /**
    * Gets the list of the Notification Recipient Emails subscribed to a notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("recipientEmails")
   workspaceNotificationRecipientEmailListByNotification is WorkspaceNotificationOps.ActionSync<
@@ -527,6 +535,7 @@ interface WorkspaceNotification {
   /**
    * Determine if Notification Recipient Email subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
   @head
   workspaceNotificationRecipientEmailCheckEntityExists(
     ...WorkspaceNotificationRecipientEmailParameters,
@@ -535,6 +544,7 @@ interface WorkspaceNotification {
   /**
    * Adds the Email address to the list of Recipients for the Notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request and resource response contracts for backward compatibility."
   @put
   workspaceNotificationRecipientEmailCreateOrUpdate is WorkspaceNotificationOps.CreateOrUpdateSync<
     NotificationContract,
