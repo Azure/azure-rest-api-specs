@@ -93,7 +93,7 @@ This check is owned by One Engineering System. See [1ES PoliCheck] for help.
 ## `Protected Files`
 
 Only allowlisted repository maintainers and trusted automation accounts may change
-files outside `specification/`, except for the CODEOWNERS and skill exemptions below.
+files outside `specification/`, except for the exemptions below.
 This includes root files, documentation, tooling, and files in newly added directories.
 If you are not allowlisted, remove
 the changes listed in the check's errors from your PR, including any deletions or
@@ -111,8 +111,9 @@ Files under `eng/common/` and `.github/skills/azsdk-common-*` are synchronized f
 [Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools). Make changes in
 that repository rather than editing the synchronized copies here.
 
-`.github/CODEOWNERS` and non-synchronized `.github/skills/` files are exempt from
-this check. Their normal code-owner review requirements still apply.
+`.github/CODEOWNERS`, `.github/protected-labels.yml`, and non-synchronized
+`.github/skills/` files are exempt from this check. Their normal code-owner review
+requirements still apply.
 
 ## `Eng Common Sync`
 
