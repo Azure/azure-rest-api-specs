@@ -139,3 +139,11 @@ scalar IPGroupResourceId
       type: "Microsoft.Network/IpGroups",
     }
   ]>;
+
+@added(Microsoft.Mission.Versions.v2026_11_01_preview)
+scalar TemplateSpecResourceId
+  extends armResourceIdentifier<[
+    {
+      type: "Microsoft.Resources/templateSpecs",
+    }
+  ]>;

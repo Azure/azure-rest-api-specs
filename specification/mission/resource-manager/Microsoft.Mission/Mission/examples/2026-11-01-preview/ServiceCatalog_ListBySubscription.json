@@ -1,0 +1,64 @@
+{
+  "title": "ServiceCatalog_ListBySubscription",
+  "operationId": "ServiceCatalog_ListBySubscription",
+  "parameters": {
+    "api-version": "2026-11-01-preview",
+    "subscriptionId": "c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/rgopenapi/providers/Microsoft.Mission/serviceCatalogs/TestMyServiceCatalog",
+            "name": "TestMyServiceCatalog",
+            "type": "Microsoft.Mission/serviceCatalogs",
+            "location": "westcentralus",
+            "properties": {
+              "provisioningState": "Succeeded",
+              "managedResourceGroupName": "mrg-TestMyServiceCatalog-westcentralus",
+              "managedOnBehalfOfConfiguration": {
+                "moboBrokerResources": [
+                  {
+                    "id": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/mrg-TestMyServiceCatalog-westcentralus/providers/Microsoft.Resources/moboBrokers/TestMyServiceCatalog-broker"
+                  }
+                ]
+              },
+              "services": [
+                {
+                  "serviceName": "keyVaultV2",
+                  "version": "4.1",
+                  "availableVersions": [
+                    "4.2",
+                    "4.1"
+                  ],
+                  "templateSpecId": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/mrg-TestMyServiceCatalog-westcentralus/providers/Microsoft.Resources/templateSpecs/keyVaultV2"
+                },
+                {
+                  "serviceName": "aksV2",
+                  "version": "2.3",
+                  "availableVersions": [
+                    "2.3",
+                    "2.2"
+                  ],
+                  "templateSpecId": "/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/mrg-TestMyServiceCatalog-westcentralus/providers/Microsoft.Resources/templateSpecs/aksV2"
+                }
+              ]
+            },
+            "tags": {
+              "environment": "production"
+            },
+            "systemData": {
+              "createdBy": "user@example.com",
+              "createdByType": "User",
+              "createdAt": "2026-11-01T00:00:00.000Z",
+              "lastModifiedBy": "user@example.com",
+              "lastModifiedByType": "User",
+              "lastModifiedAt": "2026-11-01T00:00:00.000Z"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
