@@ -224,7 +224,7 @@ model VirtualEnclaveApprovalSettingsPatchProperties
 @added(Microsoft.Mission.Versions.v2026_11_01_preview)
 @doc("An IPv4 address in dotted-decimal notation, for example 10.0.0.4.")
 @pattern("^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$")
-scalar Ipv4Address extends string;
+scalar Ipv4Address extends Azure.Core.ipV4Address;
 
 @doc("Virtual Enclave Resource properties")
 model VirtualEnclaveBaseModel {
