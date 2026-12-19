@@ -67,36 +67,3 @@ namespace Azure.AI.Projects {
     Agents
   );
 }
-
-namespace Azure.AI.Projects.Beta {
-  interface MemoryStores {}
-  @@clientLocation(
-    Azure.AI.Projects.MemoryStores.createMemoryStore,
-    MemoryStores
-  );
-  @@clientLocation(
-    Azure.AI.Projects.MemoryStores.updateMemoryStore,
-    MemoryStores
-  );
-  @@clientLocation(Azure.AI.Projects.MemoryStores.getMemoryStore, MemoryStores);
-  @@clientLocation(
-    Azure.AI.Projects.MemoryStores.listMemoryStores,
-    MemoryStores
-  );
-  @@clientLocation(
-    Azure.AI.Projects.MemoryStores.deleteMemoryStore,
-    MemoryStores
-  );
-  @@clientLocation(Azure.AI.Projects.MemoryStores.searchMemories, MemoryStores);
-  @@clientLocation(Azure.AI.Projects.MemoryStores.updateMemories, MemoryStores);
-  @@clientLocation(
-    Azure.AI.Projects.MemoryStores.getUpdateResult,
-    MemoryStores
-  );
-  @@clientLocation(Azure.AI.Projects.MemoryStores.deleteScope, MemoryStores);
-  @@clientLocation(Azure.AI.Projects.MemoryStores.createMemory, MemoryStores);
-  @@clientLocation(Azure.AI.Projects.MemoryStores.updateMemory, MemoryStores);
-  @@clientLocation(Azure.AI.Projects.MemoryStores.getMemory, MemoryStores);
-  @@clientLocation(Azure.AI.Projects.MemoryStores.listMemories, MemoryStores);
-  @@clientLocation(Azure.AI.Projects.MemoryStores.deleteMemory, MemoryStores);
-}

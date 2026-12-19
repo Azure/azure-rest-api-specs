@@ -1,0 +1,39 @@
+{
+  "title": "List memory stores",
+  "operationId": "listMemoryStores",
+  "parameters": {
+    "api-version": "v1",
+    "limit": 20,
+    "order": "desc"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "data": [
+          {
+            "id": "memstore_123",
+            "created_at": 1765756800,
+            "updated_at": 1765756800,
+            "name": "personal-memory",
+            "metadata": {
+              "team": "support"
+            },
+            "chat_model": "gpt-5",
+            "embedding_model": "text-embedding-3-large",
+            "search_connection_name": "my-ai-search-connection",
+            "options": {
+              "profile_enabled": true,
+              "profile_details": "Track communication preferences.",
+              "summary_enabled": true,
+              "procedure_enabled": true,
+              "default_ttl_seconds": 0
+            }
+          }
+        ],
+        "first_id": "memstore_123",
+        "last_id": "memstore_123",
+        "has_more": false
+      }
+    }
+  }
+}

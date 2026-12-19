@@ -17665,20 +17665,8 @@
       "post": {
         "operationId": "createMemoryStore",
         "summary": "Create a memory store",
-        "description": "Creates a memory store resource with the provided configuration.",
+        "description": "Creates a memory store.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
           {
             "name": "api-version",
             "in": "query",
@@ -17696,7 +17684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MemoryStoreObject"
+                  "$ref": "#/components/schemas/MemoryStore"
                 }
               }
             }
@@ -17730,42 +17718,10 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "maxLength": 256,
-                    "description": "The name of the memory store."
-                  },
-                  "description": {
-                    "type": "string",
-                    "maxLength": 512,
-                    "description": "A human-readable description of the memory store."
-                  },
-                  "metadata": {
-                    "type": "object",
-                    "additionalProperties": {
-                      "type": "string"
-                    },
-                    "description": "Arbitrary key-value metadata to associate with the memory store."
-                  },
-                  "definition": {
-                    "$ref": "#/components/schemas/MemoryStoreDefinition",
-                    "description": "The memory store definition."
-                  }
-                },
-                "required": [
-                  "name",
-                  "definition"
-                ]
+                "$ref": "#/components/schemas/CreateMemoryStoreRequest"
               }
             }
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
         }
       },
       "get": {
@@ -17773,18 +17729,6 @@
         "summary": "List memory stores",
         "description": "Returns the memory stores available to the caller.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
           {
             "name": "limit",
             "in": "query",
@@ -17853,7 +17797,7 @@
                     "data": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/MemoryStoreObject"
+                        "$ref": "#/components/schemas/MemoryStore"
                       },
                       "description": "The requested list of items."
                     },
@@ -17898,39 +17842,22 @@
         },
         "tags": [
           "Memory Stores"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/memory_stores/{name}": {
       "post": {
         "operationId": "updateMemoryStore",
         "summary": "Update a memory store",
-        "description": "Updates the specified memory store with the supplied configuration changes.",
+        "description": "Updates a memory store. Omitted properties remain unchanged.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
           {
             "name": "name",
             "in": "path",
             "required": true,
             "description": "The name of the memory store to update.",
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/MemoryStoreName"
             }
           },
           {
@@ -17950,7 +17877,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MemoryStoreObject"
+                  "$ref": "#/components/schemas/MemoryStore"
                 }
               }
             }
@@ -17984,55 +17911,24 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "description": {
-                    "type": "string",
-                    "maxLength": 512,
-                    "description": "A human-readable description of the memory store."
-                  },
-                  "metadata": {
-                    "type": "object",
-                    "additionalProperties": {
-                      "type": "string"
-                    },
-                    "description": "Arbitrary key-value metadata to associate with the memory store."
-                  }
-                }
+                "$ref": "#/components/schemas/UpdateMemoryStoreRequest"
               }
             }
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
         }
       },
       "get": {
         "operationId": "getMemoryStore",
         "summary": "Get a memory store",
-        "description": "Retrieves the specified memory store and its current configuration.",
+        "description": "Retrieves a memory store and its configuration.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
           {
             "name": "name",
             "in": "path",
             "required": true,
             "description": "The name of the memory store to retrieve.",
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/MemoryStoreName"
             }
           },
           {
@@ -18052,7 +17948,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MemoryStoreObject"
+                  "$ref": "#/components/schemas/MemoryStore"
                 }
               }
             }
@@ -18080,12 +17976,7 @@
         },
         "tags": [
           "Memory Stores"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        ]
       },
       "delete": {
         "operationId": "deleteMemoryStore",
@@ -18093,24 +17984,12 @@
         "description": "Deletes the specified memory store.",
         "parameters": [
           {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
-          {
             "name": "name",
             "in": "path",
             "required": true,
             "description": "The name of the memory store to delete.",
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/MemoryStoreName"
             }
           },
           {
@@ -18158,39 +18037,213 @@
         },
         "tags": [
           "Memory Stores"
+        ]
+      }
+    },
+    "/memory_stores/{name}/ingestions": {
+      "post": {
+        "operationId": "startMemoryStoreIngestion",
+        "summary": "Ingest memories",
+        "description": "Starts asynchronous ingestion to derive and store memories from conversation input. Creates the scope if it does not exist.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "The name of the memory store.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryStoreName"
+            }
+          },
+          {
+            "name": "x-ms-memory-scope",
+            "in": "header",
+            "required": false,
+            "description": "The scope within the memory store. When omitted, the scope is the authenticated caller's Microsoft Entra object ID.\nRequests authenticated with an API key must supply it. Send the same value when polling an ingestion.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryScope"
+            }
+          },
+          {
+            "name": "Operation-Id",
+            "in": "header",
+            "required": false,
+            "description": "A client-generated unique operation ID for recognizing retries of the same request.\nIf omitted, the service generates an ID.",
+            "schema": {
+              "$ref": "#/components/schemas/Azure.Core.uuid"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
         ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
+        "responses": {
+          "202": {
+            "description": "The request has been accepted for processing, but processing has not yet completed.",
+            "headers": {
+              "Operation-Location": {
+                "required": true,
+                "description": "The location for monitoring the operation state.",
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryStoreIngestion"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Memory Stores"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemoryStoreIngestionRequest"
+              }
+            }
+          }
         }
+      }
+    },
+    "/memory_stores/{name}/ingestions/{operation_id}": {
+      "get": {
+        "operationId": "getMemoryStoreIngestion",
+        "summary": "Get a memory store ingestion",
+        "description": "Retrieves the status and result of a memory store ingestion.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "The name of the memory store.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryStoreName"
+            }
+          },
+          {
+            "name": "x-ms-memory-scope",
+            "in": "header",
+            "required": false,
+            "description": "The scope within the memory store. When omitted, the scope is the authenticated caller's Microsoft Entra object ID.\nRequests authenticated with an API key must supply it. Send the same value when polling an ingestion.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryScope"
+            }
+          },
+          {
+            "name": "operation_id",
+            "in": "path",
+            "required": true,
+            "description": "The operation ID of the ingestion.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryStoreIngestion"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Memory Stores"
+        ]
       }
     },
     "/memory_stores/{name}/items": {
       "post": {
-        "operationId": "createMemory",
+        "operationId": "createMemoryItem",
         "summary": "Create a memory item",
-        "description": "Creates a memory item in the specified memory store.",
+        "description": "Creates a memory item in a scope. Creates the scope if it does not exist.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
           {
             "name": "name",
             "in": "path",
             "required": true,
             "description": "The name of the memory store.",
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/MemoryStoreName"
+            }
+          },
+          {
+            "name": "x-ms-memory-scope",
+            "in": "header",
+            "required": false,
+            "description": "The scope within the memory store. When omitted, the scope is the authenticated caller's Microsoft Entra object ID.\nRequests authenticated with an API key must supply it. Send the same value when polling an ingestion.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryScope"
             }
           },
           {
@@ -18244,344 +18297,33 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "scope": {
-                    "type": "string",
-                    "description": "The namespace that logically groups and isolates memories, such as a user ID."
-                  },
-                  "content": {
-                    "type": "string",
-                    "description": "The content of the memory."
-                  },
-                  "kind": {
-                    "$ref": "#/components/schemas/MemoryItemKind",
-                    "description": "The kind of the memory item."
-                  }
-                },
-                "required": [
-                  "scope",
-                  "content",
-                  "kind"
-                ]
+                "$ref": "#/components/schemas/CreateMemoryItemRequest"
               }
             }
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      }
-    },
-    "/memory_stores/{name}/items/{memory_id}": {
-      "post": {
-        "operationId": "updateMemory",
-        "summary": "Update a memory item",
-        "description": "Updates the specified memory item in the memory store.",
-        "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "description": "The name of the memory store.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "memory_id",
-            "in": "path",
-            "required": true,
-            "description": "The ID of the memory item to update.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "api-version",
-            "in": "query",
-            "required": true,
-            "description": "The API version to use for this operation.",
-            "schema": {
-              "type": "string"
-            },
-            "explode": false
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MemoryItem"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "description": "Client error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorResponse"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Memory Stores"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "content": {
-                    "type": "string",
-                    "description": "The updated content of the memory."
-                  }
-                },
-                "required": [
-                  "content"
-                ]
-              }
-            }
-          }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
         }
       },
       "get": {
-        "operationId": "getMemory",
-        "summary": "Get a memory item",
-        "description": "Retrieves the specified memory item from the memory store.",
-        "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "description": "The name of the memory store.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "memory_id",
-            "in": "path",
-            "required": true,
-            "description": "The ID of the memory item to retrieve.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "api-version",
-            "in": "query",
-            "required": true,
-            "description": "The API version to use for this operation.",
-            "schema": {
-              "type": "string"
-            },
-            "explode": false
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MemoryItem"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "description": "Client error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorResponse"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Memory Stores"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      },
-      "delete": {
-        "operationId": "deleteMemory",
-        "summary": "Delete a memory item",
-        "description": "Deletes the specified memory item from the memory store.",
-        "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "description": "The name of the memory store.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "memory_id",
-            "in": "path",
-            "required": true,
-            "description": "The ID of the memory item to delete.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "api-version",
-            "in": "query",
-            "required": true,
-            "description": "The API version to use for this operation.",
-            "schema": {
-              "type": "string"
-            },
-            "explode": false
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeleteMemoryResponse"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "description": "Client error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorResponse"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Memory Stores"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      }
-    },
-    "/memory_stores/{name}/items:list": {
-      "post": {
-        "operationId": "listMemories",
+        "operationId": "listMemoryItems",
         "summary": "List memory items",
-        "description": "Returns memory items from the specified memory store.",
+        "description": "Returns memory items in the specified scope. Returns 404 if the scope does not exist.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
           {
             "name": "name",
             "in": "path",
             "required": true,
             "description": "The name of the memory store.",
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/MemoryStoreName"
+            }
+          },
+          {
+            "name": "x-ms-memory-scope",
+            "in": "header",
+            "required": false,
+            "description": "The scope within the memory store. When omitted, the scope is the authenticated caller's Microsoft Entra object ID.\nRequests authenticated with an API key must supply it. Send the same value when polling an ingestion.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryScope"
             }
           },
           {
@@ -18707,65 +18449,38 @@
         },
         "tags": [
           "Memory Stores"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "scope": {
-                    "type": "string",
-                    "description": "The namespace that logically groups and isolates memories, such as a user ID."
-                  }
-                },
-                "required": [
-                  "scope"
-                ]
-              }
-            }
-          }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        ]
       }
     },
-    "/memory_stores/{name}/updates/{update_id}": {
-      "get": {
-        "operationId": "getUpdateResult",
-        "summary": "Get an update result",
-        "description": "Retrieves the status and result of a memory store update operation.",
+    "/memory_stores/{name}/items/{memory_id}": {
+      "post": {
+        "operationId": "updateMemoryItem",
+        "summary": "Update a memory item",
+        "description": "Updates the specified memory item in a scope.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
           {
             "name": "name",
             "in": "path",
             "required": true,
             "description": "The name of the memory store.",
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/MemoryStoreName"
             }
           },
           {
-            "name": "update_id",
+            "name": "x-ms-memory-scope",
+            "in": "header",
+            "required": false,
+            "description": "The scope within the memory store. When omitted, the scope is the authenticated caller's Microsoft Entra object ID.\nRequests authenticated with an API key must supply it. Send the same value when polling an ingestion.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryScope"
+            }
+          },
+          {
+            "name": "memory_id",
             "in": "path",
             "required": true,
-            "description": "The ID of the memory update operation.",
+            "description": "The ID of the memory item to update.",
             "schema": {
               "type": "string"
             }
@@ -18787,7 +18502,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MemoryStoreUpdateResponse"
+                  "$ref": "#/components/schemas/MemoryItem"
                 }
               }
             }
@@ -18816,38 +18531,331 @@
         "tags": [
           "Memory Stores"
         ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMemoryItemRequest"
+              }
+            }
+          }
         }
+      },
+      "get": {
+        "operationId": "getMemoryItem",
+        "summary": "Get a memory item",
+        "description": "Retrieves the specified memory item from a scope.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "The name of the memory store.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryStoreName"
+            }
+          },
+          {
+            "name": "x-ms-memory-scope",
+            "in": "header",
+            "required": false,
+            "description": "The scope within the memory store. When omitted, the scope is the authenticated caller's Microsoft Entra object ID.\nRequests authenticated with an API key must supply it. Send the same value when polling an ingestion.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryScope"
+            }
+          },
+          {
+            "name": "memory_id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the memory item to retrieve.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryItem"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Memory Stores"
+        ]
+      },
+      "delete": {
+        "operationId": "deleteMemoryItem",
+        "summary": "Delete a memory item",
+        "description": "Deletes the specified memory item from a scope.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "The name of the memory store.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryStoreName"
+            }
+          },
+          {
+            "name": "x-ms-memory-scope",
+            "in": "header",
+            "required": false,
+            "description": "The scope within the memory store. When omitted, the scope is the authenticated caller's Microsoft Entra object ID.\nRequests authenticated with an API key must supply it. Send the same value when polling an ingestion.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryScope"
+            }
+          },
+          {
+            "name": "memory_id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the memory item to delete.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteMemoryItemResponse"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Memory Stores"
+        ]
+      }
+    },
+    "/memory_stores/{name}/scopes": {
+      "get": {
+        "operationId": "listScopes",
+        "summary": "List scopes",
+        "description": "Lists scopes in a memory store.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "The name of the memory store.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryStoreName"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The maximum number of scopes to return.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 10000,
+              "default": 1000
+            },
+            "explode": false
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "description": "The sort order of the returned scopes.",
+            "schema": {
+              "$ref": "#/components/schemas/PageOrder"
+            },
+            "explode": false
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "description": "A cursor for use in pagination. `after` is an object ID that defines your place in the list.\nFor instance, if you make a list request and receive 100 objects, ending with obj_foo, your\nsubsequent call can include after=obj_foo in order to fetch the next page of the list.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "description": "A cursor for use in pagination. `before` is an object ID that defines your place in the list.\nFor instance, if you make a list request and receive 100 objects, ending with obj_foo, your\nsubsequent call can include before=obj_foo in order to fetch the previous page of the list.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "required": true,
+            "description": "The API version to use for this operation.",
+            "schema": {
+              "type": "string"
+            },
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "has_more"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MemoryStoreScope"
+                      },
+                      "description": "The requested list of items."
+                    },
+                    "first_id": {
+                      "type": "string",
+                      "description": "The first ID represented in this list."
+                    },
+                    "last_id": {
+                      "type": "string",
+                      "description": "The last ID represented in this list."
+                    },
+                    "has_more": {
+                      "type": "boolean",
+                      "description": "A value indicating whether there are additional values available not captured in this list."
+                    }
+                  },
+                  "description": "The response data for a requested list of items."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Memory Stores"
+        ]
       }
     },
     "/memory_stores/{name}:delete_scope": {
       "post": {
-        "operationId": "deleteScopeMemories",
-        "summary": "Delete memories by scope",
-        "description": "Deletes all memories in the specified memory store that are associated with the provided scope.",
+        "operationId": "deleteMemoryStoreScope",
+        "summary": "Delete a scope",
+        "description": "Deletes a scope and its memories, invalidating its operation chains. Succeeds if the scope does not exist.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
           {
             "name": "name",
             "in": "path",
             "required": true,
             "description": "The name of the memory store.",
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/MemoryStoreName"
+            }
+          },
+          {
+            "name": "x-ms-memory-scope",
+            "in": "header",
+            "required": false,
+            "description": "The scope within the memory store. When omitted, the scope is the authenticated caller's Microsoft Entra object ID.\nRequests authenticated with an API key must supply it. Send the same value when polling an ingestion.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryScope"
             }
           },
           {
@@ -18867,7 +18875,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MemoryStoreDeleteScopeResponse"
+                  "$ref": "#/components/schemas/DeleteMemoryStoreScopeResponse"
                 }
               }
             }
@@ -18895,58 +18903,40 @@
         },
         "tags": [
           "Memory Stores"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "scope": {
-                    "type": "string",
-                    "description": "The namespace that logically groups and isolates memories to delete, such as a user ID."
-                  }
-                },
-                "required": [
-                  "scope"
-                ]
-              }
-            }
-          }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        ]
       }
     },
-    "/memory_stores/{name}:search_memories": {
+    "/memory_stores/{name}:search": {
       "post": {
         "operationId": "searchMemories",
         "summary": "Search memories",
-        "description": "Searches the specified memory store for memories relevant to the provided conversation context.",
+        "description": "Searches a scope for memories relevant to the conversation input. Creates the scope if it does not exist.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
           {
             "name": "name",
             "in": "path",
             "required": true,
-            "description": "The name of the memory store to search.",
+            "description": "The name of the memory store.",
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/MemoryStoreName"
+            }
+          },
+          {
+            "name": "x-ms-memory-scope",
+            "in": "header",
+            "required": false,
+            "description": "The scope within the memory store. When omitted, the scope is the authenticated caller's Microsoft Entra object ID.\nRequests authenticated with an API key must supply it. Send the same value when polling an ingestion.",
+            "schema": {
+              "$ref": "#/components/schemas/MemoryScope"
+            }
+          },
+          {
+            "name": "Operation-Id",
+            "in": "header",
+            "required": false,
+            "description": "A client-generated unique operation ID for recognizing retries of the same request.\nIf omitted, the service generates an ID.",
+            "schema": {
+              "$ref": "#/components/schemas/Azure.Core.uuid"
             }
           },
           {
@@ -19000,165 +18990,10 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "scope": {
-                    "type": "string",
-                    "description": "The namespace that logically groups and isolates memories, such as a user ID."
-                  },
-                  "items": {
-                    "type": "array",
-                    "items": {
-                      "$ref": "#/components/schemas/OpenAI.InputItem"
-                    },
-                    "description": "Items for which to search for relevant memories."
-                  },
-                  "previous_search_id": {
-                    "type": "string",
-                    "description": "The unique ID of the previous search request, enabling incremental memory search from where the last operation left off."
-                  },
-                  "options": {
-                    "$ref": "#/components/schemas/MemorySearchOptions",
-                    "description": "Memory search options."
-                  }
-                },
-                "required": [
-                  "scope"
-                ]
+                "$ref": "#/components/schemas/MemoryStoreSearchRequest"
               }
             }
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      }
-    },
-    "/memory_stores/{name}:update_memories": {
-      "post": {
-        "operationId": "updateMemories",
-        "summary": "Update memories",
-        "description": "Starts an update that writes conversation memories into the specified memory store.\nThe operation returns a long-running status location for polling the update result.",
-        "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "MemoryStores=V1Preview"
-              ]
-            }
-          },
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "description": "The name of the memory store to update.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "api-version",
-            "in": "query",
-            "required": true,
-            "description": "The API version to use for this operation.",
-            "schema": {
-              "type": "string"
-            },
-            "explode": false
-          }
-        ],
-        "responses": {
-          "202": {
-            "description": "The request has been accepted for processing, but processing has not yet completed.",
-            "headers": {
-              "Operation-Location": {
-                "required": true,
-                "description": "The location for monitoring the operation state.",
-                "schema": {
-                  "type": "string",
-                  "format": "uri"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MemoryStoreUpdateResponse"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "description": "Client error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorResponse"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Memory Stores"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "scope": {
-                    "type": "string",
-                    "description": "The namespace that logically groups and isolates memories, such as a user ID."
-                  },
-                  "items": {
-                    "type": "array",
-                    "items": {
-                      "$ref": "#/components/schemas/OpenAI.InputItem"
-                    },
-                    "description": "Conversation items to be stored in memory."
-                  },
-                  "previous_update_id": {
-                    "type": "string",
-                    "description": "The unique ID of the previous update request, enabling incremental memory updates from where the last operation left off."
-                  },
-                  "update_delay": {
-                    "type": "integer",
-                    "format": "int32",
-                    "description": "Timeout period before processing the memory update in seconds.\nIf a new update request is received during this period, it will cancel the current request and reset the timeout.\nSet to 0 to immediately trigger the update without delay.\nDefaults to 300 (5 minutes).",
-                    "default": 300
-                  }
-                },
-                "required": [
-                  "scope"
-                ]
-              }
-            }
-          }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
         }
       }
     },
@@ -41712,32 +41547,6 @@
           ]
         }
       },
-      "ChatSummaryMemoryItem": {
-        "type": "object",
-        "required": [
-          "kind"
-        ],
-        "properties": {
-          "kind": {
-            "type": "string",
-            "enum": [
-              "chat_summary"
-            ],
-            "description": "The kind of the memory item."
-          }
-        },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/MemoryItem"
-          }
-        ],
-        "description": "A memory item containing a summary extracted from conversations.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      },
       "ClusterInsightResult": {
         "type": "object",
         "required": [
@@ -42836,6 +42645,67 @@
         },
         "description": "The request used to create an evaluation run.\n\nSee [cloud evaluation with the Microsoft Foundry SDK](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation?tabs=python).",
         "title": "CreateEvalRunRequest"
+      },
+      "CreateMemoryItemRequest": {
+        "type": "object",
+        "required": [
+          "content",
+          "kind"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "The memory content."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/MemoryItemKind",
+            "description": "The kind of the memory item."
+          }
+        },
+        "description": "The request body for creating a memory item."
+      },
+      "CreateMemoryStoreRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "chat_model",
+          "embedding_model"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/MemoryStoreName",
+            "description": "The name of the memory store."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "A human-readable description of the memory store."
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Metadata associated with the memory store. Supports up to 16 entries, with keys up to 64 characters and values up to 512 characters."
+          },
+          "chat_model": {
+            "type": "string",
+            "description": "The chat model deployment used for memory processing, specified as `deployment` or `connection/deployment`."
+          },
+          "embedding_model": {
+            "type": "string",
+            "description": "The embedding model deployment used for memory processing, specified as `deployment` or `connection/deployment`."
+          },
+          "search_connection_name": {
+            "type": "string",
+            "description": "The name of the project connection to Azure AI Search. If omitted, the service manages the backing search index."
+          },
+          "options": {
+            "$ref": "#/components/schemas/MemoryStoreOptions",
+            "description": "Memory store options."
+          }
+        },
+        "description": "The request body for creating a memory store."
       },
       "CreateSkillVersionFromFilesBody": {
         "type": "object",
@@ -44056,21 +43926,13 @@
         },
         "description": "The result of deleting an evaluation run."
       },
-      "DeleteMemoryResponse": {
+      "DeleteMemoryItemResponse": {
         "type": "object",
         "required": [
-          "object",
           "memory_id",
           "deleted"
         ],
         "properties": {
-          "object": {
-            "type": "string",
-            "enum": [
-              "memory_store.item.deleted"
-            ],
-            "description": "The object type. Always 'memory_store.item.deleted'."
-          },
           "memory_id": {
             "type": "string",
             "description": "The unique ID of the deleted memory item."
@@ -44080,42 +43942,42 @@
             "description": "Whether the memory item was successfully deleted."
           }
         },
-        "description": "Response for deleting a memory item from a memory store.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        "description": "Response for deleting a memory item from a memory store."
       },
       "DeleteMemoryStoreResponse": {
         "type": "object",
         "required": [
-          "object",
           "name",
           "deleted"
         ],
         "properties": {
-          "object": {
-            "type": "string",
-            "enum": [
-              "memory_store.deleted"
-            ],
-            "description": "The object type. Always 'memory_store.deleted'."
-          },
           "name": {
-            "type": "string",
+            "$ref": "#/components/schemas/MemoryStoreName",
             "description": "The name of the memory store."
           },
           "deleted": {
             "type": "boolean",
             "description": "Whether the memory store was successfully deleted."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
         }
+      },
+      "DeleteMemoryStoreScopeResponse": {
+        "type": "object",
+        "required": [
+          "scope",
+          "deleted"
+        ],
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/MemoryScope",
+            "description": "The deleted scope."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Whether the deletion operation was successful."
+          }
+        },
+        "description": "Response for deleting a scope."
       },
       "DeleteResponseResult": {
         "type": "object",
@@ -49697,81 +49559,6 @@
         "type": "object",
         "description": "Configuration specific to the MCP protocol."
       },
-      "MemoryCommandToolCall": {
-        "type": "object",
-        "required": [
-          "type",
-          "call_id",
-          "arguments",
-          "status"
-        ],
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "memory_command_preview_call"
-            ]
-          },
-          "call_id": {
-            "type": "string",
-            "description": "The unique ID of the tool call generated by the model."
-          },
-          "arguments": {
-            "type": "string",
-            "description": "A JSON string of the arguments to pass to the tool, including `action` (`remember` or `forget`) and `content`."
-          },
-          "status": {
-            "$ref": "#/components/schemas/ToolCallStatus",
-            "description": "The status of the tool call."
-          }
-        },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenAI.OutputItem"
-          }
-        ],
-        "description": "A memory command tool call.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "preview_tool"
-          ]
-        }
-      },
-      "MemoryCommandToolCallOutput": {
-        "type": "object",
-        "required": [
-          "type",
-          "call_id",
-          "status"
-        ],
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "memory_command_preview_call_output"
-            ]
-          },
-          "call_id": {
-            "type": "string",
-            "description": "The unique ID of the tool call generated by the model."
-          },
-          "status": {
-            "$ref": "#/components/schemas/ToolCallStatus",
-            "description": "The status of the tool call."
-          }
-        },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenAI.OutputItem"
-          }
-        ],
-        "description": "The output of a memory command tool call.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "preview_tool"
-          ]
-        }
-      },
       "MemoryItem": {
         "type": "object",
         "required": [
@@ -49788,35 +49575,22 @@
           },
           "updated_at": {
             "$ref": "#/components/schemas/FoundryTimestamp",
-            "description": "The last update time of the memory item."
+            "description": "The time when the memory item was last updated."
           },
           "scope": {
-            "type": "string",
-            "description": "The namespace that logically groups and isolates memories, such as a user ID."
+            "$ref": "#/components/schemas/MemoryScope",
+            "description": "The scope that contains the memory item."
           },
           "content": {
             "type": "string",
-            "description": "The content of the memory."
+            "description": "The memory content."
           },
           "kind": {
             "$ref": "#/components/schemas/MemoryItemKind",
             "description": "The kind of the memory item."
           }
         },
-        "discriminator": {
-          "propertyName": "kind",
-          "mapping": {
-            "user_profile": "#/components/schemas/UserProfileMemoryItem",
-            "chat_summary": "#/components/schemas/ChatSummaryMemoryItem",
-            "procedural": "#/components/schemas/ProceduralMemoryItem"
-          }
-        },
-        "description": "A single memory item stored in the memory store, containing content and metadata.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        "description": "A memory item stored in a memory store."
       },
       "MemoryItemKind": {
         "anyOf": [
@@ -49826,18 +49600,13 @@
           {
             "type": "string",
             "enum": [
-              "user_profile",
-              "chat_summary",
-              "procedural"
+              "profile",
+              "summary",
+              "procedure"
             ]
           }
         ],
-        "description": "Memory item kind.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        "description": "Memory item kind."
       },
       "MemoryOperation": {
         "type": "object",
@@ -49848,19 +49617,14 @@
         "properties": {
           "kind": {
             "$ref": "#/components/schemas/MemoryOperationKind",
-            "description": "The type of memory operation being performed."
+            "description": "The type of operation performed on the memory item."
           },
           "memory_item": {
             "$ref": "#/components/schemas/MemoryItem",
-            "description": "The memory item to create, update, or delete."
+            "description": "A snapshot of the memory item after creation or update, or before deletion."
           }
         },
-        "description": "Represents a single memory operation (create, update, or delete) performed on a memory item.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        "description": "Represents a single memory operation (create, update, or delete) performed on a memory item."
       },
       "MemoryOperationKind": {
         "anyOf": [
@@ -49876,30 +49640,35 @@
             ]
           }
         ],
-        "description": "Memory operation kind.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        "description": "The type of operation performed on a memory item."
       },
-      "MemorySearchItem": {
+      "MemoryScope": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^(?!\\.{1,2}$)[A-Za-z0-9._:@-]+$",
+        "description": "A case-sensitive identifier that groups memories within a memory store."
+      },
+      "MemorySearchMatch": {
         "type": "object",
         "required": [
-          "memory_item"
+          "memory_item",
+          "score"
         ],
         "properties": {
           "memory_item": {
             "$ref": "#/components/schemas/MemoryItem",
             "description": "Retrieved memory item."
+          },
+          "score": {
+            "type": "number",
+            "format": "float",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "A normalized relevance score from 0 to 1, where a higher value indicates greater relevance."
           }
         },
-        "description": "A retrieved memory item from memory search.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        "description": "A memory item and its relevance to a search."
       },
       "MemorySearchOptions": {
         "type": "object",
@@ -49907,298 +49676,37 @@
           "max_memories": {
             "type": "integer",
             "format": "int32",
+            "minimum": 1,
             "description": "Maximum number of memory items to return."
           }
         },
-        "description": "Memory search options.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        "description": "Memory search options."
       },
-      "MemorySearchPreviewTool": {
+      "MemoryStore": {
         "type": "object",
         "required": [
-          "type",
-          "memory_store_name",
-          "scope"
-        ],
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "memory_search_preview"
-            ],
-            "description": "The type of the tool. Always `memory_search_preview`."
-          },
-          "memory_store_name": {
-            "type": "string",
-            "description": "The name of the memory store to use."
-          },
-          "scope": {
-            "type": "string",
-            "description": "The namespace used to group and isolate memories, such as a user ID.\nLimits which memories can be retrieved or updated.\nUse special variable `{{$userId}}` to scope memories to the current signed-in user."
-          },
-          "search_options": {
-            "$ref": "#/components/schemas/MemorySearchOptions",
-            "description": "Options for searching the memory store."
-          },
-          "update_delay": {
-            "type": "integer",
-            "format": "int32",
-            "description": "Time to wait before updating memories after inactivity (seconds). Default 300.",
-            "default": 300
-          }
-        },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenAI.Tool"
-          }
-        ],
-        "description": "A tool for integrating memories into the agent.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "preview_tool"
-          ]
-        }
-      },
-      "MemorySearchToolCall": {
-        "type": "object",
-        "required": [
-          "type",
-          "status"
-        ],
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "memory_search_call"
-            ]
-          },
-          "status": {
-            "$ref": "#/components/schemas/ToolCallStatus",
-            "description": "The status of the tool call."
-          },
-          "memories": {
-            "anyOf": [
-              {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/MemoryItem"
-                }
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The results returned from the memory search."
-          }
-        },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenAI.OutputItem"
-          }
-        ],
-        "description": "A memory search tool call.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "preview_tool"
-          ]
-        }
-      },
-      "MemoryStoreDefaultDefinition": {
-        "type": "object",
-        "required": [
-          "kind",
-          "chat_model",
-          "embedding_model"
-        ],
-        "properties": {
-          "kind": {
-            "type": "string",
-            "enum": [
-              "default"
-            ],
-            "description": "The kind of the memory store."
-          },
-          "chat_model": {
-            "type": "string",
-            "description": "The name or identifier of the chat completion model deployment used for memory processing."
-          },
-          "embedding_model": {
-            "type": "string",
-            "description": "The name or identifier of the embedding model deployment used for memory processing."
-          },
-          "options": {
-            "$ref": "#/components/schemas/MemoryStoreDefaultOptions",
-            "description": "Default memory store options."
-          }
-        },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/MemoryStoreDefinition"
-          }
-        ],
-        "description": "Default memory store implementation.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      },
-      "MemoryStoreDefaultOptions": {
-        "type": "object",
-        "required": [
-          "user_profile_enabled",
-          "chat_summary_enabled"
-        ],
-        "properties": {
-          "user_profile_enabled": {
-            "type": "boolean",
-            "description": "Whether to enable user profile extraction and storage. Default is true.",
-            "default": true
-          },
-          "user_profile_details": {
-            "type": "string",
-            "description": "Specific categories or types of user profile information to extract and store."
-          },
-          "chat_summary_enabled": {
-            "type": "boolean",
-            "description": "Whether to enable chat summary extraction and storage. Defaults to `true`.",
-            "default": true
-          },
-          "procedural_memory_enabled": {
-            "type": "boolean",
-            "description": "Whether to enable procedural memory extraction and storage. The service defaults to `true` if a value is not specified by the caller.",
-            "default": true
-          },
-          "default_ttl_seconds": {
-            "type": "integer",
-            "format": "int32",
-            "description": "The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. Defaults to `0`.",
-            "default": 0
-          }
-        },
-        "description": "Default memory store configurations.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      },
-      "MemoryStoreDefinition": {
-        "type": "object",
-        "required": [
-          "kind"
-        ],
-        "properties": {
-          "kind": {
-            "$ref": "#/components/schemas/MemoryStoreKind",
-            "description": "The kind of the memory store."
-          }
-        },
-        "discriminator": {
-          "propertyName": "kind",
-          "mapping": {
-            "default": "#/components/schemas/MemoryStoreDefaultDefinition"
-          }
-        },
-        "description": "Base definition for memory store configurations.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      },
-      "MemoryStoreDeleteScopeResponse": {
-        "type": "object",
-        "required": [
-          "object",
-          "name",
-          "scope",
-          "deleted"
-        ],
-        "properties": {
-          "object": {
-            "type": "string",
-            "enum": [
-              "memory_store.scope.deleted"
-            ],
-            "description": "The object type. Always 'memory_store.scope.deleted'."
-          },
-          "name": {
-            "type": "string",
-            "description": "The name of the memory store."
-          },
-          "scope": {
-            "type": "string",
-            "description": "The scope from which memories were deleted."
-          },
-          "deleted": {
-            "type": "boolean",
-            "description": "Whether the deletion operation was successful."
-          }
-        },
-        "description": "Response for deleting memories from a scope.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      },
-      "MemoryStoreKind": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "string",
-            "enum": [
-              "default"
-            ]
-          }
-        ],
-        "description": "The type of memory store implementation to use.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      },
-      "MemoryStoreObject": {
-        "type": "object",
-        "required": [
-          "object",
           "id",
           "created_at",
           "updated_at",
           "name",
-          "definition"
+          "chat_model",
+          "embedding_model"
         ],
         "properties": {
-          "object": {
-            "type": "string",
-            "enum": [
-              "memory_store"
-            ],
-            "description": "The object type, which is always 'memory_store'."
-          },
           "id": {
             "type": "string",
             "description": "The unique identifier of the memory store."
           },
           "created_at": {
             "$ref": "#/components/schemas/FoundryTimestamp",
-            "description": "The Unix timestamp (seconds) when the memory store was created."
+            "description": "The time when the memory store was created."
           },
           "updated_at": {
             "$ref": "#/components/schemas/FoundryTimestamp",
-            "description": "The Unix timestamp (seconds) when the memory store was last updated."
+            "description": "The time when the memory store was last updated."
           },
           "name": {
-            "type": "string",
-            "maxLength": 256,
+            "$ref": "#/components/schemas/MemoryStoreName",
             "description": "The name of the memory store."
           },
           "description": {
@@ -50211,96 +49719,79 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "Arbitrary key-value metadata to associate with the memory store."
+            "description": "Metadata associated with the memory store. Supports up to 16 entries, with keys up to 64 characters and values up to 512 characters."
           },
-          "definition": {
-            "$ref": "#/components/schemas/MemoryStoreDefinition",
-            "description": "The definition of the memory store."
-          }
-        },
-        "description": "A memory store that can store and retrieve user memories.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      },
-      "MemoryStoreOperationUsage": {
-        "type": "object",
-        "required": [
-          "embedding_tokens",
-          "input_tokens",
-          "input_tokens_details",
-          "output_tokens",
-          "output_tokens_details",
-          "total_tokens"
-        ],
-        "properties": {
-          "embedding_tokens": {
-            "type": "integer",
-            "format": "int32",
-            "description": "The number of embedding tokens."
-          },
-          "input_tokens": {
-            "$ref": "#/components/schemas/OpenAI.integer",
-            "description": "The number of input tokens."
-          },
-          "input_tokens_details": {
-            "$ref": "#/components/schemas/OpenAI.ResponseUsageInputTokensDetails",
-            "description": "A detailed breakdown of the input tokens."
-          },
-          "output_tokens": {
-            "$ref": "#/components/schemas/OpenAI.integer",
-            "description": "The number of output tokens."
-          },
-          "output_tokens_details": {
-            "$ref": "#/components/schemas/OpenAI.ResponseUsageOutputTokensDetails",
-            "description": "A detailed breakdown of the output tokens."
-          },
-          "total_tokens": {
-            "$ref": "#/components/schemas/OpenAI.integer",
-            "description": "The total number of tokens used."
-          }
-        },
-        "description": "Usage statistics of a memory store operation.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      },
-      "MemoryStoreSearchResponse": {
-        "type": "object",
-        "required": [
-          "search_id",
-          "memories",
-          "usage"
-        ],
-        "properties": {
-          "search_id": {
+          "chat_model": {
             "type": "string",
-            "description": "The unique ID of this search request. Use this value as previous_search_id in subsequent requests to perform incremental searches."
+            "description": "The chat model deployment used for memory processing, specified as `deployment` or `connection/deployment`."
           },
-          "memories": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/MemorySearchItem"
-            },
-            "description": "Related memory items found during the search operation."
+          "embedding_model": {
+            "type": "string",
+            "description": "The embedding model deployment used for memory processing, specified as `deployment` or `connection/deployment`."
           },
-          "usage": {
-            "$ref": "#/components/schemas/MemoryStoreOperationUsage",
-            "description": "Usage statistics associated with the memory search operation."
+          "search_connection_name": {
+            "type": "string",
+            "description": "The name of the project connection to Azure AI Search. If omitted, the service manages the backing search index."
+          },
+          "options": {
+            "$ref": "#/components/schemas/MemoryStoreOptions",
+            "description": "Memory store options."
           }
         },
-        "description": "Memory search response.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        "description": "A memory store that can store and retrieve user memories."
       },
-      "MemoryStoreUpdateCompletedResult": {
+      "MemoryStoreIngestion": {
+        "type": "object",
+        "required": [
+          "operation_id",
+          "status"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "description": "The unique ID of the ingestion operation."
+          },
+          "status": {
+            "$ref": "#/components/schemas/MemoryStoreIngestionStatus",
+            "description": "The status of the memory store ingestion."
+          },
+          "superseded_by": {
+            "type": "string",
+            "description": "The ID of the ingestion that superseded this ingestion when status is \"superseded\"."
+          },
+          "result": {
+            "$ref": "#/components/schemas/MemoryStoreIngestionResult",
+            "description": "The ingestion result when status is \"succeeded\"."
+          },
+          "error": {
+            "$ref": "#/components/schemas/OpenAI.Error",
+            "description": "Error object that describes the error when status is \"failed\"."
+          }
+        },
+        "description": "Provides the status of a memory store ingestion."
+      },
+      "MemoryStoreIngestionRequest": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/OpenAI.InputParam",
+            "description": "New conversation input used to derive memories, as a user message string or Responses API\ninput-item array. Required unless `previous_operation_id` is supplied."
+          },
+          "previous_operation_id": {
+            "type": "string",
+            "description": "The ID of the latest search or ingestion in the same memory store and scope.\nReuses its conversation input, appending any new `input`."
+          },
+          "ingestion_delay_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "The requested delay before ingestion starts, in seconds. Defaults to 300 (5 minutes).\nThe service may shorten this delay. Set to zero to request no delay.",
+            "default": 300
+          }
+        },
+        "description": "The request body for starting memory-store ingestion."
+      },
+      "MemoryStoreIngestionResult": {
         "type": "object",
         "required": [
           "memory_operations",
@@ -50312,56 +49803,16 @@
             "items": {
               "$ref": "#/components/schemas/MemoryOperation"
             },
-            "description": "A list of individual memory operations that were performed during the update."
+            "description": "A list of individual memory operations performed during ingestion."
           },
           "usage": {
-            "$ref": "#/components/schemas/MemoryStoreOperationUsage",
-            "description": "Usage statistics associated with the memory update operation."
+            "$ref": "#/components/schemas/MemoryTokenUsage",
+            "description": "Usage statistics associated with the ingestion."
           }
         },
-        "description": "Memory update result.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        "description": "The result of a successful memory store ingestion."
       },
-      "MemoryStoreUpdateResponse": {
-        "type": "object",
-        "required": [
-          "update_id",
-          "status"
-        ],
-        "properties": {
-          "update_id": {
-            "type": "string",
-            "description": "The unique ID of this update request. Use this value as previous_update_id in subsequent requests to perform incremental updates."
-          },
-          "status": {
-            "$ref": "#/components/schemas/MemoryStoreUpdateStatus",
-            "description": "The status of the memory update operation. One of \"queued\", \"in_progress\", \"completed\", \"failed\", or \"superseded\"."
-          },
-          "superseded_by": {
-            "type": "string",
-            "description": "The update_id the operation was superseded by when status is \"superseded\"."
-          },
-          "result": {
-            "$ref": "#/components/schemas/MemoryStoreUpdateCompletedResult",
-            "description": "The result of memory store update operation when status is \"completed\"."
-          },
-          "error": {
-            "$ref": "#/components/schemas/OpenAI.Error",
-            "description": "Error object that describes the error when status is \"failed\"."
-          }
-        },
-        "description": "Provides the status of a memory store update operation.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
-      },
-      "MemoryStoreUpdateStatus": {
+      "MemoryStoreIngestionStatus": {
         "anyOf": [
           {
             "type": "string"
@@ -50371,18 +49822,216 @@
             "enum": [
               "queued",
               "in_progress",
-              "completed",
+              "succeeded",
               "failed",
               "superseded"
             ]
           }
         ],
-        "description": "Status of a memory store update operation.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
+        "description": "Status of a memory store ingestion."
+      },
+      "MemoryStoreName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 63,
+        "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$",
+        "description": "The name of a memory store. The name must start and end with an alphanumeric character and may contain only alphanumeric characters and hyphens."
+      },
+      "MemoryStoreOptions": {
+        "type": "object",
+        "properties": {
+          "profile_enabled": {
+            "type": "boolean",
+            "description": "Whether to enable user profile extraction and storage. Defaults to `true`.",
+            "default": true
+          },
+          "profile_details": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Specific categories or types of user profile information to extract and store."
+          },
+          "summary_enabled": {
+            "type": "boolean",
+            "description": "Whether to enable chat summary extraction and storage. Defaults to `true`.",
+            "default": true
+          },
+          "procedure_enabled": {
+            "type": "boolean",
+            "description": "Whether to enable procedural memory extraction and storage. Defaults to `true`.",
+            "default": true
+          },
+          "default_ttl_seconds": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. Defaults to `0`.",
+            "default": 0
+          }
+        },
+        "description": "Memory store options."
+      },
+      "MemoryStoreScope": {
+        "type": "object",
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/MemoryScope",
+            "description": "The scope value."
+          }
+        },
+        "description": "A scope in a memory store."
+      },
+      "MemoryStoreSearchRequest": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/OpenAI.InputParam",
+            "description": "Conversation input used to find relevant memories. Accepts a string as a user message or\nan array of Responses API input items. If omitted or empty and `previous_operation_id` is also\nomitted, returns user profile memories."
+          },
+          "previous_operation_id": {
+            "type": "string",
+            "description": "The ID of the latest search or ingestion in this operation chain. The operation must belong\nto the same memory store and scope. Omit to start a new chain."
+          },
+          "options": {
+            "$ref": "#/components/schemas/MemorySearchOptions",
+            "description": "Memory search options."
+          }
+        },
+        "description": "The request body for searching a memory store."
+      },
+      "MemoryStoreSearchResponse": {
+        "type": "object",
+        "required": [
+          "operation_id",
+          "memories",
+          "usage"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "description": "The unique ID of the search operation."
+          },
+          "memories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemorySearchMatch"
+            },
+            "description": "Related memory items found during the search operation."
+          },
+          "usage": {
+            "$ref": "#/components/schemas/MemoryTokenUsage",
+            "description": "Usage statistics associated with the memory search operation."
+          }
+        },
+        "description": "Memory search response."
+      },
+      "MemoryStoreUpdateOptions": {
+        "type": "object",
+        "properties": {
+          "profile_enabled": {
+            "type": "boolean",
+            "description": "Whether to enable user profile extraction and storage."
+          },
+          "profile_details": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Specific categories or types of user profile information to extract and store. An empty string clears the current value."
+          },
+          "summary_enabled": {
+            "type": "boolean",
+            "description": "Whether to enable chat summary extraction and storage."
+          },
+          "procedure_enabled": {
+            "type": "boolean",
+            "description": "Whether to enable procedural memory extraction and storage."
+          },
+          "default_ttl_seconds": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire."
+          }
+        },
+        "description": "Mutable memory store options. Omitted properties remain unchanged."
+      },
+      "MemoryTokenUsage": {
+        "type": "object",
+        "required": [
+          "input_tokens",
+          "cached_input_tokens",
+          "output_tokens",
+          "embedding_tokens"
+        ],
+        "properties": {
+          "input_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "The number of model input tokens. This count includes cached input tokens but excludes embedding tokens."
+          },
+          "cached_input_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "The number of cached model input tokens, included in the total model input token count."
+          },
+          "output_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "The number of model output tokens."
+          },
+          "embedding_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "The number of embedding tokens, excluded from the model input token count."
+          }
+        },
+        "description": "Usage statistics of a memory store operation."
+      },
+      "MemoryTool": {
+        "type": "object",
+        "required": [
+          "type",
+          "memory_store_name"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "memory"
+            ],
+            "description": "The type of the tool. Always `memory`."
+          },
+          "memory_store_name": {
+            "$ref": "#/components/schemas/MemoryStoreName",
+            "description": "The name of the memory store to use."
+          },
+          "scope": {
+            "$ref": "#/components/schemas/MemoryScope",
+            "description": "The scope shared by every user of the agent. When omitted, each request uses a separate scope for its end user; requests without an end user are rejected."
+          },
+          "search_options": {
+            "$ref": "#/components/schemas/MemorySearchOptions",
+            "description": "Options for searching the memory store."
+          },
+          "ingestion_delay_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "The requested delay before ingestion starts, in seconds. The service may shorten this delay. Set to zero to request no delay.",
+            "default": 300
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.Tool"
+          }
+        ],
+        "description": "Integrates memory search, conversation ingestion, and remember/forget commands into an agent."
       },
       "Microsoft365PermissionScopes": {
         "type": "object",
@@ -67010,8 +66659,7 @@
               "computer_call_output.output.image_url",
               "code_interpreter_call.outputs",
               "reasoning.encrypted_content",
-              "message.output_text.logprobs",
-              "memory_search_call.results"
+              "message.output_text.logprobs"
             ]
           }
         ],
@@ -74584,9 +74232,6 @@
               "custom_tool_call_output",
               "structured_outputs",
               "oauth_consent_request",
-              "memory_search_call",
-              "memory_command_preview_call",
-              "memory_command_preview_call_output",
               "workflow_action",
               "a2a_preview_call",
               "a2a_preview_call_output",
@@ -74859,9 +74504,6 @@
               "custom_tool_call",
               "structured_outputs",
               "oauth_consent_request",
-              "memory_search_call",
-              "memory_command_preview_call",
-              "memory_command_preview_call_output",
               "workflow_action",
               "a2a_preview_call",
               "a2a_preview_call_output",
@@ -84038,9 +83680,6 @@
             "azure_function_call_output": "#/components/schemas/AzureFunctionToolCallOutput",
             "a2a_preview_call": "#/components/schemas/A2AToolCall",
             "a2a_preview_call_output": "#/components/schemas/A2AToolCallOutput",
-            "memory_search_call": "#/components/schemas/MemorySearchToolCall",
-            "memory_command_preview_call": "#/components/schemas/MemoryCommandToolCall",
-            "memory_command_preview_call_output": "#/components/schemas/MemoryCommandToolCallOutput",
             "output_message": "#/components/schemas/OpenAI.OutputItemOutputMessage",
             "file_search_call": "#/components/schemas/OpenAI.OutputItemFileSearchToolCall",
             "function_call": "#/components/schemas/OpenAI.OutputItemFunctionToolCall",
@@ -85730,9 +85369,6 @@
               "custom_tool_call_output",
               "structured_outputs",
               "oauth_consent_request",
-              "memory_search_call",
-              "memory_command_preview_call",
-              "memory_command_preview_call_output",
               "workflow_action",
               "a2a_preview_call",
               "a2a_preview_call_output",
@@ -97734,7 +97370,7 @@
             "work_iq_preview": "#/components/schemas/WorkIQPreviewTool",
             "fabric_iq_preview": "#/components/schemas/FabricIQPreviewTool",
             "web_iq_preview": "#/components/schemas/WebIQPreviewTool",
-            "memory_search_preview": "#/components/schemas/MemorySearchPreviewTool",
+            "memory": "#/components/schemas/MemoryTool",
             "function": "#/components/schemas/OpenAI.ToolFunctionTool",
             "file_search": "#/components/schemas/OpenAI.ToolFileSearchTool",
             "computer": "#/components/schemas/OpenAI.ToolComputerTool",
@@ -100306,7 +99942,6 @@
               "browser_automation_preview",
               "fabric_dataagent_preview",
               "sharepoint_grounding_preview",
-              "memory_search_preview",
               "work_iq_preview",
               "fabric_iq_preview",
               "toolbox_search_preview",
@@ -100319,6 +99954,7 @@
               "browser_automation",
               "capture_structured_outputs",
               "openapi",
+              "memory",
               "microsoft_copilot_toolset_preview"
             ]
           }
@@ -103150,32 +102786,6 @@
           }
         ],
         "description": "Phone-number address used by supported source and destination roles."
-      },
-      "ProceduralMemoryItem": {
-        "type": "object",
-        "required": [
-          "kind"
-        ],
-        "properties": {
-          "kind": {
-            "type": "string",
-            "enum": [
-              "procedural"
-            ],
-            "description": "The kind of the memory item."
-          }
-        },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/MemoryItem"
-          }
-        ],
-        "description": "A memory item containing a procedure extracted from conversations.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
-          ]
-        }
       },
       "PromptAgentDefinition": {
         "type": "object",
@@ -111858,6 +111468,49 @@
           }
         }
       },
+      "UpdateMemoryItemRequest": {
+        "type": "object",
+        "required": [
+          "content"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "The updated memory content."
+          }
+        },
+        "description": "The request body for updating a memory item."
+      },
+      "UpdateMemoryStoreRequest": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "A human-readable description of the memory store."
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Metadata associated with the memory store. Supports up to 16 entries, with keys up to 64 characters and values up to 512 characters. An empty object clears existing metadata."
+          },
+          "chat_model": {
+            "type": "string",
+            "description": "The chat model deployment used for memory processing, specified as `deployment` or `connection/deployment`."
+          },
+          "embedding_model": {
+            "type": "string",
+            "description": "The replacement embedding model deployment, specified as `deployment` or `connection/deployment`. It must use the same underlying embedding model and dimensions as the current deployment."
+          },
+          "options": {
+            "$ref": "#/components/schemas/MemoryStoreUpdateOptions",
+            "description": "Memory store option changes."
+          }
+        },
+        "description": "Memory store configuration changes. Omitted properties remain unchanged."
+      },
       "UpdateModelVersionRequest": {
         "type": "object",
         "properties": {
@@ -112311,32 +111964,6 @@
         "x-ms-foundry-meta": {
           "required_previews": [
             "Evaluations=V1Preview"
-          ]
-        }
-      },
-      "UserProfileMemoryItem": {
-        "type": "object",
-        "required": [
-          "kind"
-        ],
-        "properties": {
-          "kind": {
-            "type": "string",
-            "enum": [
-              "user_profile"
-            ],
-            "description": "The kind of the memory item."
-          }
-        },
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/MemoryItem"
-          }
-        ],
-        "description": "A memory item specifically containing user profile information extracted from conversations, such as preferences, interests, and personal details.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "MemoryStores=V1Preview"
           ]
         }
       },

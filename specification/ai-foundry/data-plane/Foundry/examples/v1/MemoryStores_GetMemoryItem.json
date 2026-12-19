@@ -1,0 +1,21 @@
+{
+  "title": "Get a memory item",
+  "operationId": "getMemoryItem",
+  "parameters": {
+    "api-version": "v1",
+    "name": "personal-memory",
+    "x-ms-memory-scope": "user-123",
+    "memory_id": "mem_789"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "memory_id": "mem_789",
+        "updated_at": 1765756800,
+        "scope": "user-123",
+        "content": "Prefers concise status reports.",
+        "kind": "profile"
+      }
+    }
+  }
+}

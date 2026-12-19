@@ -525,7 +525,7 @@ namespace JavaScriptToolCompatibility {
 
 // Rename OpenAI.Error to avoid conflict with Azure.Core.Foundations.Error.
 // OpenAI.Error is the object type of the `error` properties in `ApiErrorResponse`
-// and `MemoryStoreUpdateResponse`.
+// and `MemoryStoreIngestion`.
 @@clientName(OpenAI.Error, "ApiError");
 
 // ********************************************************************************
@@ -743,65 +743,48 @@ namespace JavaScriptToolCompatibility {
 );
 
 // --------------------------------------------------------------------------------
-// Beta Memories sub-client
+// Memory stores sub-client
 // --------------------------------------------------------------------------------
-
-@@clientName(MemoryStoreSearchRequest.items, exact("items"), "python");
 
 @@clientName(MemoryStores.createMemoryStore, "create");
 @@clientName(MemoryStores.updateMemoryStore, "update");
 @@clientName(MemoryStores.getMemoryStore, "get");
 @@clientName(MemoryStores.listMemoryStores, "list");
 @@clientName(MemoryStores.deleteMemoryStore, "delete");
+@@clientName(MemoryStores.createMemoryItem, "createItem");
+@@clientName(MemoryStores.updateMemoryItem, "updateItem");
+@@clientName(MemoryStores.getMemoryItem, "getItem");
+@@clientName(MemoryStores.listMemoryItems, "listItems");
+@@clientName(MemoryStores.deleteMemoryItem, "deleteItem");
+@@clientName(MemoryStoreScopeParameters.name, "memoryStoreName");
+@@clientName(ListScopesParameters.name, "memoryStoreName");
+@@clientName(GetMemoryStoreIngestionParameters.operation_id, "operationId");
 @@clientName(MemoryStoreSearchResponse, "MemoryStoreSearchResult", "python");
 @@clientName(DeleteMemoryStoreResponse, "DeleteMemoryStoreResult", "python");
-@@clientName(DeleteMemoryResponse, "DeleteMemoryResult", "python");
-@@clientName(MemoryStoreUpdateResponse, "MemoryStoreUpdateResult", "python");
+@@clientName(DeleteMemoryItemResponse, "DeleteMemoryItemResult", "python");
 @@clientName(
-  MemoryStoreDeleteScopeResponse,
-  "MemoryStoreDeleteScopeResult",
+  DeleteMemoryStoreScopeResponse,
+  "DeleteMemoryStoreScopeResult",
   "python"
 );
-
-// For Python and JS, Memory Stores update and search operations are the only Foundry operations that
+// For Python and JS, Memory Stores ingestion and search operations are the only Foundry operations that
 // define OpenAI.InputItem as inputs. This pulls in ~100 OpenAI classes related to input items. We want the
 // Foundry SDK to be free of those, therefore for the time being we define input item as a generic dictionary.
 @@alternateType(OpenAI.InputItem, Record<unknown>);
 
-// Note the doc string replacement below is for JavaScript only, because for Python we hand-write the
-// relevant methods with proper doc strings (see `begin_update_memories` and `search_memories` methods)
-@@clientDoc(
-  MemoryStoreUpdateRequest.items,
-  "A list of messages to store in memory, each one represented as an object with `role`, `content` and `type` keys. Similar to how OpenAI defines input items in Responses operations. Example of an item: {\"role\": \"user\", \"type\": \"message\", \"content\": \"my user message\"}. Only messages with `type` equals `message` are currently processed. Others are ignored.",
-  DocumentationMode.replace,
-  "javascript"
-);
-@@clientDoc(
-  MemoryStoreSearchRequest.items,
-  "A list of messages used to extract relevant memories, each one represented as an object with `role`, `content` and `type` keys. Similar to how OpenAI defines input items in Responses operations. Example of an item: {\"role\": \"user\", \"type\": \"message\", \"content\": \"my user message\"}. Only messages with `type` equals `message` are currently processed. Others are ignored.",
-  DocumentationMode.replace,
-  "javascript"
-);
+// The Python SDK handles memory ingestion and Responses input through custom code.
+// getIngestion stays public so Python, like every SDK, reads an ingestion by operation_id.
+@@access(MemoryStores.ingest, Access.internal, "python");
+@@usage(MemoryStoreIngestionResult, Usage.output);
+@@access(MemoryStoreIngestionResult, Access.public);
+@@usage(MemoryStoreIngestion, Usage.output);
+@@access(MemoryStoreIngestion, Access.public);
 
-// The Python SDK will have custom code to handle LRO memory updates, and
-// new input "items" specified via OpenAI classes.
-@@access(MemoryStores.updateMemories, Access.internal, "python");
-@@scope(MemoryStores.getUpdateResult, "!(python)");
-@@usage(MemoryStoreUpdateCompletedResult, Usage.output);
-@@access(MemoryStoreUpdateCompletedResult, Access.public);
-@@usage(MemoryStoreUpdateResponse, Usage.output);
-@@access(MemoryStoreUpdateResponse, Access.public);
-
-// The Python SDK will have custom code to handle memory search, with
-// new input "items" specified via OpenAI classes.
-@@access(MemoryStores.searchMemories, Access.internal, "python");
+// The Python SDK handles memory search and Responses input through custom code.
+@@access(MemoryStores.search, Access.internal, "python");
 @@access(MemoryStoreSearchResponse, Access.public, "python");
 
-// Rename models ending with 'Object' to end with 'Details' for Python
-@@clientName(MemoryStoreObject, "MemoryStoreDetails", "python");
-
-// Remove 'Object' suffix for JS client
-@@clientName(MemoryStoreObject, "MemoryStore", "javascript");
+@@clientName(MemoryStore, "MemoryStoreDetails", "python");
 
 // --------------------------------------------------------------------------------
 // Beta Routines sub-client

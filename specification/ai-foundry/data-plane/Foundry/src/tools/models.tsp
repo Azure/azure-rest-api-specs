@@ -14,7 +14,6 @@ namespace Azure.AI.ProjectsInternal {
     browser_automation_preview: "browser_automation_preview",
     fabric_dataagent_preview: "fabric_dataagent_preview",
     sharepoint_grounding_preview: "sharepoint_grounding_preview",
-    memory_search_preview: "memory_search_preview",
     work_iq_preview: "work_iq_preview",
     fabric_iq_preview: "fabric_iq_preview",
     toolbox_search_preview: "toolbox_search_preview",
@@ -30,17 +29,11 @@ namespace Azure.AI.ProjectsInternal {
     browser_automation: "browser_automation",
     capture_structured_outputs: "capture_structured_outputs",
     openapi: "openapi",
-
-    @removed(Versions.v1)
-    memory_search: "memory_search",
+    memory: "memory",
   }
 
   union _MicrosoftCopilotAgentToolType {
     microsoft_copilot_toolset_preview: "microsoft_copilot_toolset_preview",
-  }
-
-  union _AgentIncludable {
-    "memory_search_call.results",
   }
 
   /**
@@ -120,11 +113,6 @@ namespace Azure.AI.Projects {
     OpenAI.ToolType,
     Azure.AI.Projects._MicrosoftCopilotAgentToolType
   );
-
-  alias _AgentIncludable = Azure.AI.ProjectsInternal._AgentIncludable;
-
-  #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Using experimental feature"
-  @@copyVariants(OpenAI.IncludeEnum, Azure.AI.Projects._AgentIncludable);
 
   /**
    * Deprecated name and description fields retained for SDK backward compatibility.
@@ -1096,70 +1084,30 @@ namespace Azure.AI.Projects {
     require_approval?: OpenAI.MCPToolRequireApproval | string | null = "always";
   }
 
-  /**
-   * A tool for integrating memories into the agent.
-   */
-  @extension("x-ms-foundry-meta", PreviewTool)
-  model MemorySearchPreviewTool extends OpenAI.Tool {
-    /**
-     * The type of the tool. Always `memory_search_preview`.
-     */
-    type: "memory_search_preview";
+  // ==============================================================================
+  // Memory Tool Configuration
+  // ==============================================================================
 
-    /**
-     * The name of the memory store to use.
-     */
-    memory_store_name: string;
+  @doc("Integrates memory search, conversation ingestion, and remember/forget commands into an agent.")
+  model MemoryTool extends OpenAI.Tool {
+    @doc("The type of the tool. Always `memory`.")
+    type: "memory";
 
-    /**
-     * The namespace used to group and isolate memories, such as a user ID.
-     * Limits which memories can be retrieved or updated.
-     * Use special variable `{{$userId}}` to scope memories to the current signed-in user.
-     */
-    scope: string;
+    @doc("The name of the memory store to use.")
+    memory_store_name: MemoryStoreName;
 
-    /**
-     * Options for searching the memory store.
-     */
+    @doc("""
+      The scope shared by every user of the agent. When omitted, each request uses a separate scope for its end user; requests without an end user are rejected.
+      """)
+    scope?: MemoryScope;
+
+    @doc("Options for searching the memory store.")
     search_options?: MemorySearchOptions;
 
-    /**
-     * Time to wait before updating memories after inactivity (seconds). Default 300.
-     */
-    update_delay?: int32 = 300;
-  }
-
-  /**
-   * A tool for integrating memories into the agent.
-   */
-  @removed(Versions.v1)
-  model MemorySearchTool extends OpenAI.Tool {
-    /**
-     * The type of the tool. Always `memory_search_preview`.
-     */
-    type: "memory_search";
-
-    /**
-     * The name of the memory store to use.
-     */
-    memory_store_name: string;
-
-    /**
-     * The namespace used to group and isolate memories, such as a user ID.
-     * Limits which memories can be retrieved or updated.
-     * Use special variable `{{$userId}}` to scope memories to the current signed-in user.
-     */
-    scope: string;
-
-    /**
-     * Options for searching the memory store.
-     */
-    search_options?: MemorySearchOptions;
-
-    /**
-     * Time to wait before updating memories after inactivity (seconds). Default 300.
-     */
-    update_delay?: int32 = 300;
+    @doc("The requested delay before ingestion starts, in seconds. The service may shorten this delay. Set to zero to request no delay.")
+    @encode(DurationKnownEncoding.seconds, int64)
+    @minValue(duration.fromISO("PT0S"))
+    ingestion_delay_seconds?: duration = duration.fromISO("PT5M");
   }
 
   // ==============================================================================
@@ -1501,49 +1449,6 @@ namespace Azure.AI.Projects {
 
     @doc("The output from the A2A tool call.")
     output?: ToolCallOutputContent;
-
-    @doc("The status of the tool call.")
-    status: ToolCallStatus;
-  }
-
-  // ==============================================================================
-  // Memory Search Tool Call Models
-  // ==============================================================================
-
-  @doc("A memory search tool call.")
-  @extension("x-ms-foundry-meta", PreviewTool)
-  model MemorySearchToolCall extends OpenAI.OutputItem {
-    type: "memory_search_call";
-
-    @doc("The status of the tool call.")
-    status: ToolCallStatus;
-
-    @doc("The results returned from the memory search.")
-    memories?: MemoryItem[] | null;
-  }
-
-  @doc("A memory command tool call.")
-  @extension("x-ms-foundry-meta", PreviewTool)
-  model MemoryCommandToolCall extends OpenAI.OutputItem {
-    type: "memory_command_preview_call";
-
-    @doc("The unique ID of the tool call generated by the model.")
-    call_id: string;
-
-    @doc("A JSON string of the arguments to pass to the tool, including `action` (`remember` or `forget`) and `content`.")
-    arguments: string;
-
-    @doc("The status of the tool call.")
-    status: ToolCallStatus;
-  }
-
-  @doc("The output of a memory command tool call.")
-  @extension("x-ms-foundry-meta", PreviewTool)
-  model MemoryCommandToolCallOutput extends OpenAI.OutputItem {
-    type: "memory_command_preview_call_output";
-
-    @doc("The unique ID of the tool call generated by the model.")
-    call_id: string;
 
     @doc("The status of the tool call.")
     status: ToolCallStatus;

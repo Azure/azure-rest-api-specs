@@ -404,36 +404,9 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@alternateType(
-    MemoryCommandToolCall,
+    MemoryTool,
     {
-      identity: "Azure.AI.Extensions.OpenAI.MemoryCommandToolCall",
-      package: "Azure.AI.Extensions.OpenAI",
-      minVersion: "3.0.0-beta.1",
-    },
-    "csharp"
-  );
-  @@alternateType(
-    MemoryCommandToolCallOutput,
-    {
-      identity: "Azure.AI.Extensions.OpenAI.MemoryCommandToolCallOutput",
-      package: "Azure.AI.Extensions.OpenAI",
-      minVersion: "3.0.0-beta.1",
-    },
-    "csharp"
-  );
-  @@alternateType(
-    MemorySearchPreviewTool,
-    {
-      identity: "Azure.AI.Extensions.OpenAI.MemorySearchPreviewTool",
-      package: "Azure.AI.Extensions.OpenAI",
-      minVersion: "3.0.0-beta.1",
-    },
-    "csharp"
-  );
-  @@alternateType(
-    MemorySearchToolCall,
-    {
-      identity: "Azure.AI.Extensions.OpenAI.MemorySearchToolCall",
+      identity: "Azure.AI.Extensions.OpenAI.MemoryTool",
       package: "Azure.AI.Extensions.OpenAI",
       minVersion: "3.0.0-beta.1",
     },

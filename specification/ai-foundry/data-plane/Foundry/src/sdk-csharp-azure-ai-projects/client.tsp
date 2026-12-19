@@ -34,9 +34,8 @@ namespace Azure.AI.Projects;
 // --------------------------------------------------------------------------------
 @@clientName(Azure.AI.Projects, "AIProjectClient");
 
-@@usage(MemoryStoreUpdateCompletedResult, Usage.output);
-@@access(MemoryStoreUpdateCompletedResult, Access.public);
-@@clientName(MemoryStoreUpdateCompletedResult, "MemoryUpdateResultDetails");
+@@usage(MemoryStoreIngestionResult, Usage.output);
+@@access(MemoryStoreIngestionResult, Access.public);
 
 @@clientName(JobStatus, "ProjectsJobStatus");
 
@@ -281,26 +280,82 @@ namespace Azure.AI.Projects;
 // Memory stores sub‐client
 // --------------------------------------------------------------------------------
 
-@@clientName(DeleteMemoryResponse, "MemoryDeletionResult", "csharp");
+@@clientName(CreateMemoryStoreRequest, "CreateMemoryStoreContent", "csharp");
+@@clientName(UpdateMemoryStoreRequest, "UpdateMemoryStoreContent", "csharp");
+@@clientName(CreateMemoryItemRequest, "CreateMemoryItemContent", "csharp");
+@@clientName(UpdateMemoryItemRequest, "UpdateMemoryItemContent", "csharp");
+@@clientName(MemoryStoreSearchResponse, "MemoryStoreSearchResult", "csharp");
+@@clientName(DeleteMemoryStoreResponse, "MemoryStoreDeletionResult", "csharp");
+@@clientName(
+  DeleteMemoryStoreScopeResponse,
+  "MemoryStoreScopeDeletionResult",
+  "csharp"
+);
+@@clientName(DeleteMemoryItemResponse, "MemoryItemDeletionResult", "csharp");
+@@clientName(MemoryTokenUsage.input_tokens, "InputTokenCount", "csharp");
+@@clientName(
+  MemoryTokenUsage.cached_input_tokens,
+  "CachedInputTokenCount",
+  "csharp"
+);
+@@clientName(MemoryTokenUsage.output_tokens, "OutputTokenCount", "csharp");
+@@clientName(
+  MemoryTokenUsage.embedding_tokens,
+  "EmbeddingTokenCount",
+  "csharp"
+);
+@@clientName(MemorySearchOptions.max_memories, "MaxMemoryCount", "csharp");
+@@clientName(MemoryStores.listScopes, "listMemoryStoreScopes", "csharp");
+@@clientName(MemoryStores.deleteScope, "deleteMemoryStoreScope", "csharp");
+@@clientName(MemoryStores.search, "searchMemories", "csharp");
+@@clientName(MemoryStores.ingest, "ingestMemories", "csharp");
+@@clientName(MemoryStores.getIngestion, "getMemoryStoreIngestion", "csharp");
+@@clientName(MemoryStoreScopeParameters.name, "memoryStoreName", "csharp");
+@@clientName(ListScopesParameters.name, "memoryStoreName", "csharp");
+@@clientName(
+  GetMemoryStoreIngestionParameters.operation_id,
+  "operationId",
+  "csharp"
+);
+
+@@clientName(DeleteMemoryItemResponse.deleted, "IsDeleted", "csharp");
 @@clientName(DeleteMemoryStoreResponse.deleted, "IsDeleted", "csharp");
 
 @@clientName(
-  MemoryStoreDefaultOptions.chat_summary_enabled,
-  "IsChatSummaryEnabled",
+  MemoryTool.ingestion_delay_seconds,
+  "IngestionDelayInSeconds",
   "csharp"
 );
 @@clientName(
-  MemoryStoreDefaultOptions.user_profile_enabled,
-  "IsUserProfileEnabled",
-  "csharp"
-);
-@@clientName(
-  MemoryStoreDefaultOptions.procedural_memory_enabled,
-  "IsProceduralMemoryEnabled",
+  MemoryStoreIngestionRequest.ingestion_delay_seconds,
+  "IngestionDelayInSeconds",
   "csharp"
 );
 
-@@clientName(MemoryStoreDeleteScopeResponse.deleted, "IsDeleted", "csharp");
+@@clientName(MemoryStoreOptions.summary_enabled, "IsSummaryEnabled", "csharp");
+@@clientName(MemoryStoreOptions.profile_enabled, "IsProfileEnabled", "csharp");
+@@clientName(
+  MemoryStoreOptions.procedure_enabled,
+  "IsProcedureEnabled",
+  "csharp"
+);
+@@clientName(
+  MemoryStoreUpdateOptions.summary_enabled,
+  "IsSummaryEnabled",
+  "csharp"
+);
+@@clientName(
+  MemoryStoreUpdateOptions.profile_enabled,
+  "IsProfileEnabled",
+  "csharp"
+);
+@@clientName(
+  MemoryStoreUpdateOptions.procedure_enabled,
+  "IsProcedureEnabled",
+  "csharp"
+);
+
+@@clientName(DeleteMemoryStoreScopeResponse.deleted, "IsDeleted", "csharp");
 // --------------------------------------------------------------------------------
 // Schedules sub‐client
 // --------------------------------------------------------------------------------
@@ -589,9 +644,9 @@ namespace Azure.AI.Projects;
   "csharp"
 );
 @@alternateType(
-  Azure.AI.Projects.MemorySearchPreviewTool,
+  Azure.AI.Projects.MemoryTool,
   {
-    identity: "Azure.AI.Extensions.OpenAI.MemorySearchPreviewTool",
+    identity: "Azure.AI.Extensions.OpenAI.MemoryTool",
     package: "Azure.AI.Extensions.OpenAI",
     minVersion: "3.0.0-alpha.20260908.3",
   },
