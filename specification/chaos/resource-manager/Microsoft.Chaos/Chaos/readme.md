@@ -4,13 +4,15 @@
 
 This is the AutoRest configuration file for chaos.
 
-## API version 2027-01-01
+## API version 2027-01-01-preview
 
-The `2027-01-01` stable version carries the `2026-11-01` contract forward with the scenario error changes and retained validation reads described below. The `2026-11-01` sections also apply unless noted otherwise.
+The `2027-01-01-preview` API carries the `2026-11-01` contract forward with the scenario error changes and retained validation reads described below. The `2026-11-01` sections also apply unless noted otherwise. `2026-11-01` remains the default stable input.
 
-## Scenario error causes in 2027-01-01
+The preview also clarifies that execution errors can include confirmed fault cleanup failures, and corrects the experiment executions pagination example to stay on the same collection and API version.
 
-The `2027-01-01` contract uses a neutral resource-error code and adds optional, read-only authored-Action association to the errors used by validation results and scenario runs. The `2026-11-01` and earlier contracts retain their existing fields, descriptions, collection identifiers and error-code representations.
+## Scenario error causes in 2027-01-01-preview
+
+The `2027-01-01-preview` contract uses a neutral resource-error code and adds optional, read-only authored-Action association to the errors used by validation results and scenario runs. The `2026-11-01` and earlier contracts retain their existing fields, descriptions, collection identifiers and error-code representations.
 
 ### Resource-error codes
 
@@ -38,9 +40,9 @@ The same error models apply to `ValidationProperties.validationErrors` and `Scen
 
 This section defines the versioned contract, not deployed implementation or release acceptance. Gateway projection, Action-association evidence, SDK and Portal consumption, and rollout require their own implementation and validation. Generating models does not by itself replace runtime `"-1"` values or prove complete association.
 
-## Retained scenario-configuration validations in 2027-01-01
+## Retained scenario-configuration validations in 2027-01-01-preview
 
-In `2027-01-01`, each validation of a scenario configuration is a retained, read-only result at `.../configurations/{scenarioConfigurationName}/validations/{validationName}`. Earlier versions keep their existing validation contract.
+In `2027-01-01-preview`, each validation of a scenario configuration is a retained, read-only result at `.../configurations/{scenarioConfigurationName}/validations/{validationName}`. Earlier versions keep their existing validation contract.
 
 - `ScenarioConfigurations_Validate` still returns a bodyless `202`. Its `Location` is an operation-bound polling URL, distinct from the retained validation resource. When polling completes, it returns the typed `Validation` result. The POST itself returns an error response only when the request is rejected before a validation is admitted.
 - `RequiresAttention` (for example, a known permission denial) and `NoResolvedResources` are completed verdicts that return the typed result with their details. They are not failed operations. `Succeeded` means the scenario was ready to execute when it was validated, not that it is currently ready or approved.
@@ -683,16 +685,16 @@ These are the global settings for the chaos.
 title: ChaosManagementClient
 description: Chaos Management Client
 openapi-type: arm
-tag: package-2027-01
+tag: package-2026-11
 ```
 
-### Tag: package-2027-01
+### Tag: package-2027-01-preview
 
-These settings apply only when `--tag=package-2027-01` is specified on the command line.
+These settings apply only when `--tag=package-2027-01-preview` is specified on the command line.
 
-```yaml $(tag) == 'package-2027-01'
+```yaml $(tag) == 'package-2027-01-preview'
 input-file:
-  - stable/2027-01-01/openapi.json
+  - preview/2027-01-01-preview/openapi.json
 suppressions:
   - code: PathForNestedResource
     from: openapi.json
@@ -1474,8 +1476,8 @@ directive:
     from:
       - stable/2026-11-01/openapi.json
       - stable\2026-11-01\openapi.json
-      - stable/2027-01-01/openapi.json
-      - stable\2027-01-01\openapi.json
+      - preview/2027-01-01-preview/openapi.json
+      - preview\2027-01-01-preview\openapi.json
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}"].put.responses["200"]
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}"].put.responses["201"]
@@ -1484,8 +1486,8 @@ directive:
     from:
       - stable/2026-11-01/openapi.json
       - stable\2026-11-01\openapi.json
-      - stable/2027-01-01/openapi.json
-      - stable\2027-01-01\openapi.json
+      - preview/2027-01-01-preview/openapi.json
+      - preview\2027-01-01-preview\openapi.json
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}"].put.responses["200"]
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}"].put.responses["201"]
@@ -1494,8 +1496,8 @@ directive:
     from:
       - stable/2026-11-01/openapi.json
       - stable\2026-11-01\openapi.json
-      - stable/2027-01-01/openapi.json
-      - stable\2027-01-01\openapi.json
+      - preview/2027-01-01-preview/openapi.json
+      - preview\2027-01-01-preview\openapi.json
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}"].put.responses["200"]
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}"].put.responses["201"]
