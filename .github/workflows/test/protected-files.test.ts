@@ -42,7 +42,7 @@ describe("Protected Files", () => {
     expect(core.setFailed).not.toHaveBeenCalled();
   });
 
-  it.each(["spec-author", "dependabot-other[bot]", "azure-sdk-other"])(
+  it.each(["spec-author", "dependabot-other[bot]", "azure-sdk-other", "xirzec"])(
     "does not exempt author %s when a trusted account triggers the run",
     async (author) => {
       const { core, context, run } = setup(author);
@@ -92,6 +92,8 @@ describe("Protected Files", () => {
     ".github/CODEOWNERS.backup",
     ".github/CODEOWNERS\n",
     ".github/workflows/nested/.github/CODEOWNERS",
+    ".github/protected-labels.yml.backup",
+    ".github/workflows/nested/.github/protected-labels.yml",
     "eng/nested/.github/skills/custom/SKILL.md",
     ".github/skills/azsdk-common-example/SKILL.md",
     ".github/skills/azsdk-common-example",
@@ -116,6 +118,7 @@ describe("Protected Files", () => {
       [],
       ["specification/widgets/main.tsp"],
       [".github/CODEOWNERS"],
+      [".github/protected-labels.yml"],
       [".github/skills/custom/SKILL.md"],
       [".github/skills/custom/nested/file.ts"],
       [".github/skills/custom"],
@@ -139,6 +142,7 @@ describe("Protected Files", () => {
     const { core, run } = setup();
     vi.mocked(getChangedFiles).mockResolvedValue([
       ".github/CODEOWNERS",
+      ".github/protected-labels.yml",
       "specification/widgets/main.tsp",
       ".github/skills/custom/SKILL.md",
       ".github/workflows/test.yaml",

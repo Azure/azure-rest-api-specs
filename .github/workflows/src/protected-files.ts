@@ -31,10 +31,14 @@ const ALLOWED_AUTHORS = new Set(
     "tjprescott",
     "vidapour",
     "vikeshi26",
-    "xirzec",
   ].map((author) => author.toLowerCase()),
 );
-const EXCLUDED_PATHS = [".github/CODEOWNERS", ".github/skills/*", ".github/skills/*/**"];
+const EXCLUDED_PATHS = [
+  ".github/CODEOWNERS",
+  ".github/protected-labels.yml",
+  ".github/skills/*",
+  ".github/skills/*/**",
+];
 const SYNCED_PATHS = [
   ".github/skills/azsdk-common-*",
   ".github/skills/azsdk-common-*/**",
