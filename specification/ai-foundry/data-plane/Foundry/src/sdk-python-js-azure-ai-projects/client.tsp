@@ -773,8 +773,8 @@ namespace JavaScriptToolCompatibility {
 @@alternateType(OpenAI.InputItem, Record<unknown>);
 
 // The Python SDK handles memory ingestion and Responses input through custom code.
+// getIngestion stays public so Python, like every SDK, reads an ingestion by operation_id.
 @@access(MemoryStores.ingest, Access.internal, "python");
-@@scope(MemoryStores.getIngestion, "!(python)");
 @@usage(MemoryStoreIngestionResult, Usage.output);
 @@access(MemoryStoreIngestionResult, Access.public);
 @@usage(MemoryStoreIngestion, Usage.output);
