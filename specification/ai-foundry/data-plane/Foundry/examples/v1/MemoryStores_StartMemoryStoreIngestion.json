@@ -1,0 +1,31 @@
+{
+  "title": "Ingest memories",
+  "operationId": "startMemoryStoreIngestion",
+  "parameters": {
+    "api-version": "v1",
+    "name": "personal-memory",
+    "x-ms-memory-scope": "user-123",
+    "Operation-Id": "7ce5d550-f990-4fa9-9aad-b08021b729fb",
+    "body": {
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": "Please keep status reports short; I only need the key risks."
+        }
+      ],
+      "ingestion_delay_seconds": 300
+    }
+  },
+  "responses": {
+    "202": {
+      "headers": {
+        "Operation-Location": "https://my-account.services.ai.azure.com/api/projects/my-project/memory_stores/personal-memory/ingestions/7ce5d550-f990-4fa9-9aad-b08021b729fb?api-version=v1"
+      },
+      "body": {
+        "operation_id": "7ce5d550-f990-4fa9-9aad-b08021b729fb",
+        "status": "queued"
+      }
+    }
+  }
+}

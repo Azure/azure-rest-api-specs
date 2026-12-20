@@ -1,0 +1,38 @@
+{
+  "title": "Get a memory store ingestion",
+  "operationId": "getMemoryStoreIngestion",
+  "parameters": {
+    "api-version": "v1",
+    "name": "personal-memory",
+    "x-ms-memory-scope": "user-123",
+    "operation_id": "7ce5d550-f990-4fa9-9aad-b08021b729fb"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "operation_id": "7ce5d550-f990-4fa9-9aad-b08021b729fb",
+        "status": "succeeded",
+        "result": {
+          "memory_operations": [
+            {
+              "kind": "create",
+              "memory_item": {
+                "memory_id": "mem_789",
+                "updated_at": 1765756800,
+                "scope": "user-123",
+                "content": "Prefers concise status reports.",
+                "kind": "profile"
+              }
+            }
+          ],
+          "usage": {
+            "input_tokens": 120,
+            "cached_input_tokens": 0,
+            "output_tokens": 30,
+            "embedding_tokens": 12
+          }
+        }
+      }
+    }
+  }
+}

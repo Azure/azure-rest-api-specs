@@ -201,15 +201,6 @@ namespace Azure.AI.Projects {
     }
   );
 
-  model InternalServiceMemorySearchTool extends MemorySearchTool {
-    memory_store_id?: string;
-    chat_summary_enabled?: boolean;
-    user_profile_enabled?: boolean;
-    user_profile_details?: string;
-    chat_model?: string;
-    embedding_model?: string;
-  }
-
   // Propagate "id" to base of output items, not every union variant
   @@copyProperties(
     OpenAI.OutputItem,

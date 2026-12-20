@@ -730,8 +730,10 @@ namespace Azure.AI.Projects {
   // Renames and visibility changes for targeted suppressions
   // --------------------------------------------------------------------------------
 
-  @@clientName(MemoryItem, "MemoryOutputItem");
-
+  @@clientName(MemoryTokenUsage.input_tokens, "InputTokenCount");
+  @@clientName(MemoryTokenUsage.cached_input_tokens, "CachedInputTokenCount");
+  @@clientName(MemoryTokenUsage.output_tokens, "OutputTokenCount");
+  @@clientName(MemoryTokenUsage.embedding_tokens, "EmbeddingTokenCount");
   @@clientName(_AgentItemType.a2a_preview_call, "A2APreviewCall ");
   @@clientName(_AgentItemType.a2a_preview_call_output, "A2APreviewCallOutput");
 
@@ -813,15 +815,6 @@ namespace Azure.AI.Projects {
   @@access(Azure.AI.Projects.A2AToolCallOutput, Access.public);
   @@usage(Azure.AI.Projects.A2AToolCallOutput, Usage.input | Usage.output);
 
-  @@access(MemorySearchToolCall, Access.public);
-  @@usage(MemorySearchToolCall, Usage.input | Usage.output);
-
-  @@access(MemoryCommandToolCall, Access.public);
-  @@usage(MemoryCommandToolCall, Usage.input | Usage.output);
-
-  @@access(MemoryCommandToolCallOutput, Access.public);
-  @@usage(MemoryCommandToolCallOutput, Usage.input | Usage.output);
-
   @@usage(WorkflowActionOutputItem, Usage.input | Usage.output);
   @@usage(AISearchIndexResource, Usage.input | Usage.output);
   @@clientName(AISearchIndexResource, "AzureAISearchToolIndex");
@@ -862,8 +855,7 @@ namespace Azure.AI.Projects {
     Usage.input | Usage.output
   );
   @@usage(CaptureStructuredOutputsTool, Usage.input | Usage.output);
-  @@usage(MemorySearchOptions, Usage.input | Usage.output);
-  @@usage(MemorySearchPreviewTool, Usage.input | Usage.output);
+  @@usage(MemoryTool, Usage.input | Usage.output);
   @@usage(MicrosoftFabricPreviewTool, Usage.input | Usage.output);
   @@clientName(
     MicrosoftFabricPreviewTool.fabric_dataagent_preview,
@@ -911,8 +903,9 @@ namespace Azure.AI.Projects {
   @@access(AzureFunctionBinding.type, Access.internal);
   @@clientName(BingGroundingSearchConfiguration.set_lang, "Language");
 
-  @@clientName(MemorySearchPreviewTool.update_delay, "UpdateDelayInSeconds");
+  @@clientName(MemoryTool.ingestion_delay_seconds, "IngestionDelayInSeconds");
   @@clientName(MemorySearchOptions, "MemorySearchResultOptions");
+  @@clientName(MemorySearchOptions.max_memories, "MaxMemoryCount");
   @@alternateType(Azure.AI.Projects.OpenApiFunctionDefinition.spec, unknown);
   @@clientName(OpenApiFunctionDefinition.spec, "Specification");
   @@usage(OpenApiFunctionDefinition, Usage.input | Usage.output);
@@ -965,7 +958,7 @@ namespace Azure.AI.Projects {
     "csharp"
   );
 
-  // Memory Stores search/update operations are the only Foundry operations that define
+  // Memory Stores search/ingestion operations are the only Foundry operations that define
   // OpenAI.InputItem as inputs, which otherwise pulls in the entire OpenAI input-item
   // hierarchy (InputItem -> InputItemComputerToolCall -> ComputerAction -> ClickParam, etc.).
   // Map it to the OpenAI .NET library's ResponseItem, consistent with OutputItem above.

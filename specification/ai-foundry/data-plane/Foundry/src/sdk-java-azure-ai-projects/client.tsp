@@ -5,11 +5,13 @@ import "../agent-insights/routes.tsp";
 import "../connections/routes.tsp";
 import "../datasets/routes.tsp";
 import "../indexes/routes.tsp";
+import "../memory-stores/routes.tsp";
 import "../models/routes.tsp";
 import "../deployments/routes.tsp";
 import "../red-teams/routes.tsp";
 import "../evaluation-rules/routes.tsp";
 import "../openai/evaluations/models.tsp";
+import "../toolboxes/models.tsp";
 import "../evaluation-taxonomies/routes.tsp";
 import "../evaluators/routes.tsp";
 import "../insights/routes.tsp";
@@ -99,6 +101,19 @@ namespace Azure.AI.Projects;
 @@clientName(Indexes.listLatest, "listLatestIndexVersions");
 @@clientName(Indexes.listVersions, "listIndexVersions");
 
+// Memory stores
+@@clientName(MemoryStores.listScopes, "listMemoryStoreScopes");
+@@clientName(MemoryStores.getIngestion, "getMemoryStoreIngestion");
+@@clientName(MemoryStoreScopeParameters.name, "memoryStoreName");
+@@clientName(ListScopesParameters.name, "memoryStoreName");
+@@clientName(GetMemoryStoreIngestionParameters.operation_id, "operationId");
+@@clientName(MemoryStoreOptions.default_ttl_seconds, "defaultTtl", "java");
+@@clientName(
+  MemoryStoreUpdateOptions.default_ttl_seconds,
+  "defaultTtl",
+  "java"
+);
+
 // Insights
 @@clientName(Insights.list, "listInsights");
 @@clientName(Insights.get, "getInsight");
@@ -186,10 +201,19 @@ model ListAgentInsightRunsOptions {
 // Handwritten delete shims return void in place of these generated methods.
 @@convenientAPI(Skills.deleteSkill, false, "java");
 @@convenientAPI(Skills.deleteSkillVersion, false, "java");
+@@convenientAPI(MemoryStores.deleteMemoryStore, false, "java");
+@@convenientAPI(MemoryStores.deleteScope, false, "java");
+@@convenientAPI(MemoryStores.deleteMemoryItem, false, "java");
 @@access(Skills.deleteSkill, Access.internal);
 @@clientName(Skills.deleteSkill, "internalDeleteSkill");
 @@access(Skills.deleteSkillVersion, Access.internal);
 @@clientName(Skills.deleteSkillVersion, "internalDeleteSkillVersion");
+@@access(MemoryStores.deleteMemoryStore, Access.internal);
+@@clientName(MemoryStores.deleteMemoryStore, "internalDeleteMemoryStore");
+@@access(MemoryStores.deleteScope, Access.internal);
+@@clientName(MemoryStores.deleteScope, "internalDeleteScope");
+@@access(MemoryStores.deleteMemoryItem, Access.internal);
+@@clientName(MemoryStores.deleteMemoryItem, "internalDeleteMemoryItem");
 
 // Preserve the existing Java paging overloads that accept an initial continuation token.
 #suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the GA Java paging API."
@@ -215,6 +239,7 @@ model ListAgentInsightRunsOptions {
 @@clientName(Sku, "ModelDeploymentSku");
 @@clientName(SasCredential, "BlobReferenceSasCredential"); // Not to be confused with class "SASCredentials"
 @@clientName(Skill, "SkillDetails");
+@@clientName(MemoryStore, "MemoryStoreDetails");
 
 // // More accurate naming
 @@clientName(AssetCredentialResponse, "DatasetCredential");
@@ -375,7 +400,7 @@ model ListAgentInsightRunsOptions {
 
 // Rename OpenAI.Error to avoid conflict with Azure.Core.Foundations.Error.
 // OpenAI.Error is the object type of the `error` properties in `ApiErrorResponse`
-// and `MemoryStoreUpdateResponse`.
+// and `MemoryStoreIngestion`.
 @@clientName(OpenAI.Error, "ApiError");
 @@clientName(RedTeamTargetConfig, "TargetConfig");
 
@@ -384,10 +409,16 @@ model ListAgentInsightRunsOptions {
 @@clientName(ModelPendingUploadRequest, "ModelPendingUploadInput");
 @@clientName(ModelCredentialRequest, "ModelCredentialInput");
 @@clientName(EvaluatorCredentialRequest, "EvaluatorCredentialInput");
+@@clientName(CreateMemoryStoreRequest, "CreateMemoryStoreInput");
+@@clientName(UpdateMemoryStoreRequest, "UpdateMemoryStoreInput");
+@@clientName(CreateMemoryItemRequest, "CreateMemoryItemInput");
+@@clientName(UpdateMemoryItemRequest, "UpdateMemoryItemInput");
 
 // *Response → *Result renames for public response models
 @@clientName(ModelPendingUploadResponse, "ModelPendingUploadResult");
 @@clientName(DispatchRoutineResponse, "DispatchRoutineResult");
+@@clientName(MemoryStoreSearchResponse, "MemoryStoreSearchResult");
+@@clientName(DeleteMemoryStoreResponse, "DeleteMemoryStoreResult");
 @@clientName(ContinuousEvaluationRuleAction.evalId, "evaluationId");
 @@clientName(EvaluatorDefinition.init_parameters, "initializationParameters");
 @@clientName(
@@ -433,6 +464,16 @@ model ListAgentInsightRunsOptions {
 // --------------------------------------------------------------------------------
 // Visibility and usage
 // --------------------------------------------------------------------------------
+
+// Public shims accept OpenAI input types.
+@@access(MemoryStores.search, Access.internal);
+@@access(MemoryStores.ingest, Access.internal);
+@@clientName(MemoryStores.search, "internalSearchMemories");
+@@clientName(MemoryStores.ingest, "internalIngestMemories");
+@@access(MemoryStoreSearchResponse, Access.public);
+@@usage(MemoryStoreSearchResponse, Usage.output);
+@@usage(MemoryStoreIngestion, Usage.output);
+@@access(MemoryStoreIngestion, Access.public);
 
 // Keep preview opt-in enum internal to Java; public builders use allowPreview(boolean).
 @@usage(FoundryFeaturesOptInKeys, Usage.input, "java");

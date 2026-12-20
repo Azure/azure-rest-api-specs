@@ -1,0 +1,30 @@
+{
+  "title": "List memory items",
+  "operationId": "listMemoryItems",
+  "parameters": {
+    "api-version": "v1",
+    "name": "personal-memory",
+    "x-ms-memory-scope": "user-123",
+    "kind": "profile",
+    "limit": 20,
+    "order": "desc"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "data": [
+          {
+            "memory_id": "mem_789",
+            "updated_at": 1765756800,
+            "scope": "user-123",
+            "content": "Prefers concise status reports.",
+            "kind": "profile"
+          }
+        ],
+        "first_id": "mem_789",
+        "last_id": "mem_789",
+        "has_more": false
+      }
+    }
+  }
+}
