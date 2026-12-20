@@ -606,7 +606,7 @@
             "description": "The content of the action request",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/SaasBillingValidationRequest"
+              "$ref": "#/definitions/SaasBillingResourceUpdate"
             }
           }
         ],
@@ -2066,16 +2066,6 @@
         "intent": {
           "$ref": "#/definitions/PatchIntent",
           "description": "Optional update intent specifying how term dates are handled during plan or term updates."
-        }
-      }
-    },
-    "SaasBillingValidationRequest": {
-      "type": "object",
-      "description": "Request payload for validating mutable billing-scoped SaaS properties without modifying the resource.",
-      "properties": {
-        "properties": {
-          "$ref": "#/definitions/SaasBillingResourceUpdateProperties",
-          "description": "The resource-specific properties for this resource."
         }
       }
     },

@@ -59,8 +59,8 @@ using Microsoft.SaaS;
   "csharp"
 );
 @@clientName(
-  SaasBillingValidationRequest,
-  "SaasBillingValidationContent",
+  SaasBillingAccountLevel.validatePurchase,
+  "ValidateSaasBillingPurchase",
   "csharp"
 );
 @@clientName(

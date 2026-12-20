@@ -54,9 +54,6 @@ model SaasBillingResourceUpdate is Azure.ResourceManager.Foundations.ResourceUpd
   SaasResourceProperties
 >;
 
-/** Request payload for validating mutable billing-scoped SaaS properties without modifying the resource. */
-model SaasBillingValidationRequest is SaasBillingResourceUpdate;
-
 /** Proposed billing-scoped SaaS purchase properties, including the caller-chosen resource name. */
 model SaasBillingPurchaseValidationProperties {
   ...SaasResourceProperties;
@@ -130,7 +127,7 @@ interface SaasBillingAccountLevel {
   validateUpdate is Extension.ActionSync<
     SaasInvoiceSection,
     SaasBillingResource,
-    SaasBillingValidationRequest,
+    SaasBillingResourceUpdate,
     ResourceValidationResult
   >;
 
