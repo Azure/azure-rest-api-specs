@@ -1105,7 +1105,7 @@ namespace Azure.AI.Projects {
     search_options?: MemorySearchOptions;
 
     @doc("The requested delay before ingestion starts, in seconds. The service may shorten this delay. Set to zero to request no delay.")
-    @encode(DurationKnownEncoding.seconds, int64)
+    @encode(DurationKnownEncoding.seconds, int32)
     @minValue(duration.fromISO("PT0S"))
     ingestion_delay_seconds?: duration = duration.fromISO("PT5M");
   }

@@ -479,6 +479,26 @@ model MemoryStoreIngestionResult {
 
   @doc("Usage statistics associated with the ingestion.")
   usage: MemoryTokenUsage;
+
+  @doc("Conditions that did not fail the ingestion but affected what was learned. Omitted when there are none.")
+  warnings?: MemoryStoreIngestionWarning[];
+}
+
+@doc("The code of a memory store ingestion warning.")
+union MemoryStoreIngestionWarningCode {
+  string,
+
+  @doc("The chat model deployment's content filter or safety policy blocked some content, so it was not learned.")
+  content_filtered: "content_filtered",
+}
+
+@doc("A condition that did not fail a memory store ingestion but affected what was learned.")
+model MemoryStoreIngestionWarning {
+  @doc("The warning code.")
+  code: MemoryStoreIngestionWarningCode;
+
+  @doc("A human-readable description of the warning.")
+  message: string;
 }
 
 @doc("The type of operation performed on a memory item.")
@@ -523,7 +543,7 @@ model MemoryStoreIngestionRequest {
     The requested delay before ingestion starts, in seconds. Defaults to 300 (5 minutes).
     The service may shorten this delay. Set to zero to request no delay.
     """)
-  @encode(DurationKnownEncoding.seconds, int64)
+  @encode(DurationKnownEncoding.seconds, int32)
   @minValue(duration.fromISO("PT0S"))
   ingestion_delay_seconds?: duration = duration.fromISO("PT5M");
 }

@@ -49690,7 +49690,7 @@
           },
           "ingestion_delay_seconds": {
             "type": "integer",
-            "format": "int64",
+            "format": "int32",
             "minimum": 0,
             "description": "The requested delay before ingestion starts, in seconds. Defaults to 300 (5 minutes).\nThe service may shorten this delay. Set to zero to request no delay.",
             "default": 300
@@ -49715,6 +49715,13 @@
           "usage": {
             "$ref": "#/components/schemas/MemoryTokenUsage",
             "description": "Usage statistics associated with the ingestion."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemoryStoreIngestionWarning"
+            },
+            "description": "Conditions that did not fail the ingestion but affected what was learned. Omitted when there are none."
           }
         },
         "description": "The result of a successful memory store ingestion."
@@ -49736,6 +49743,38 @@
           }
         ],
         "description": "Status of a memory store ingestion."
+      },
+      "MemoryStoreIngestionWarning": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/MemoryStoreIngestionWarningCode",
+            "description": "The warning code."
+          },
+          "message": {
+            "type": "string",
+            "description": "A human-readable description of the warning."
+          }
+        },
+        "description": "A condition that did not fail a memory store ingestion but affected what was learned."
+      },
+      "MemoryStoreIngestionWarningCode": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "content_filtered"
+            ]
+          }
+        ],
+        "description": "The code of a memory store ingestion warning."
       },
       "MemoryStoreName": {
         "type": "string",
@@ -49927,7 +49966,7 @@
           },
           "ingestion_delay_seconds": {
             "type": "integer",
-            "format": "int64",
+            "format": "int32",
             "minimum": 0,
             "description": "The requested delay before ingestion starts, in seconds. The service may shorten this delay. Set to zero to request no delay.",
             "default": 300
