@@ -14505,7 +14505,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: api-version
           in: query
           required: true
@@ -14549,7 +14549,7 @@ paths:
         description: The definition to create.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     get:
       operationId: KnowledgeBases_list
       summary: List knowledge bases
@@ -14562,7 +14562,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: limit
           in: query
           required: false
@@ -14617,7 +14617,7 @@ paths:
                 description: One server-driven page of managed Knowledge resources.
                 x-ms-foundry-meta:
                   required_previews:
-                    - Knowledge=V1Preview
+                    - Knowledge=V2Preview
         4XX:
           description: Client error
           content:
@@ -14634,7 +14634,7 @@ paths:
         - Knowledge Bases
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
   /knowledge_bases/{name}:
     put:
       operationId: KnowledgeBases_createOrUpdate
@@ -14648,7 +14648,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: name
           in: path
           required: true
@@ -14722,7 +14722,7 @@ paths:
         description: The complete replacement definition. Its name must match the route.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     get:
       operationId: KnowledgeBases_get
       summary: Get a knowledge base
@@ -14735,7 +14735,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: name
           in: path
           required: true
@@ -14778,7 +14778,7 @@ paths:
         - Knowledge Bases
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     delete:
       operationId: KnowledgeBases_delete
       summary: Delete a knowledge base
@@ -14791,7 +14791,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: name
           in: path
           required: true
@@ -14836,7 +14836,7 @@ paths:
         - Knowledge Bases
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
   /knowledge_sources:
     post:
       operationId: KnowledgeSources_create
@@ -14850,7 +14850,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: api-version
           in: query
           required: true
@@ -14895,7 +14895,7 @@ paths:
           $ref: ../../examples/v1/KnowledgeSources_CreateWeb.json
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     get:
       operationId: KnowledgeSources_list
       summary: List knowledge sources
@@ -14908,7 +14908,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: limit
           in: query
           required: false
@@ -14963,7 +14963,7 @@ paths:
                 description: One server-driven page of managed Knowledge resources.
                 x-ms-foundry-meta:
                   required_previews:
-                    - Knowledge=V1Preview
+                    - Knowledge=V2Preview
         4XX:
           description: Client error
           content:
@@ -14980,7 +14980,7 @@ paths:
         - Knowledge Sources
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
   /knowledge_sources/{name}:
     post:
       operationId: KnowledgeSources_update
@@ -14994,7 +14994,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: name
           in: path
           required: true
@@ -15038,7 +15038,7 @@ paths:
         description: Source fields to update. Kind and File embedding deployment cannot be changed.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     get:
       operationId: KnowledgeSources_get
       summary: Get a knowledge source
@@ -15051,7 +15051,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: name
           in: path
           required: true
@@ -15088,7 +15088,7 @@ paths:
         - Knowledge Sources
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     delete:
       operationId: KnowledgeSources_delete
       summary: Delete a knowledge source
@@ -15101,7 +15101,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: name
           in: path
           required: true
@@ -15134,7 +15134,7 @@ paths:
         - Knowledge Sources
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
   /knowledge_sources/{name}/files:
     post:
       operationId: KnowledgeSources_uploadFile
@@ -15148,7 +15148,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: name
           in: path
           required: true
@@ -15198,7 +15198,7 @@ paths:
         description: The file content. A consumed stream must not be replayed automatically.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     get:
       operationId: KnowledgeSources_listFiles
       summary: List knowledge source files
@@ -15211,7 +15211,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: name
           in: path
           required: true
@@ -15279,7 +15279,7 @@ paths:
                 description: One server-driven page of managed Knowledge resources.
                 x-ms-foundry-meta:
                   required_previews:
-                    - Knowledge=V1Preview
+                    - Knowledge=V2Preview
         4XX:
           description: Client error
           content:
@@ -15296,7 +15296,7 @@ paths:
         - Knowledge Sources
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
   /knowledge_sources/{name}/files/{file_id}:
     delete:
       operationId: KnowledgeSources_deleteFile
@@ -15310,7 +15310,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: name
           in: path
           required: true
@@ -15349,7 +15349,7 @@ paths:
         - Knowledge Sources
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
   /knowledge_sources/{name}/status:
     get:
       operationId: KnowledgeSources_getStatus
@@ -15363,7 +15363,7 @@ paths:
           schema:
             type: string
             enum:
-              - Knowledge=V1Preview
+              - Knowledge=V2Preview
         - name: name
           in: path
           required: true
@@ -15400,7 +15400,7 @@ paths:
         - Knowledge Sources
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
   /managedAgentIdentityBlueprints:
     get:
       operationId: ManagedAgentIdentityBlueprints_listManagedAgentIdentityBlueprints
@@ -45680,7 +45680,7 @@ components:
       description: An Azure Blob source using an explicitly provisioned project connection.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     AzureBlobKnowledgeSourceCreate:
       type: object
       required:
@@ -45700,7 +45700,7 @@ components:
       description: An Azure Blob source using an explicitly provisioned project connection.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     AzureBlobKnowledgeSourceParameters:
       type: object
       required:
@@ -45713,7 +45713,7 @@ components:
           anyOf:
             - type: string
             - type: 'null'
-          description: An optional path prefix within the container.
+          description: An optional path prefix within the container. On update, omit to retain the saved prefix or set to null to clear it.
         is_adls_gen2:
           type: boolean
           description: Whether the source uses ADLS Gen2 semantics. On create, omission defaults to false. On update, omit to retain the saved value.
@@ -45721,11 +45721,11 @@ components:
           anyOf:
             - $ref: '#/components/schemas/KnowledgeSourceIngestionParameters'
             - type: 'null'
-          description: Source-specific ingestion settings.
+          description: Source-specific ingestion settings. On update, omit to retain saved settings or set to null to clear user-provided settings while preserving service-managed configuration.
       description: Managed Blob location settings. Credentials, identities and backing Search endpoints are not exposed.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     AzureBlobKnowledgeSourceParametersCreate:
       type: object
       required:
@@ -45742,7 +45742,7 @@ components:
           anyOf:
             - type: string
             - type: 'null'
-          description: An optional path prefix within the container.
+          description: An optional path prefix within the container. On update, omit to retain the saved prefix or set to null to clear it.
         is_adls_gen2:
           type: boolean
           description: Whether the source uses ADLS Gen2 semantics. On create, omission defaults to false. On update, omit to retain the saved value.
@@ -45750,11 +45750,11 @@ components:
           anyOf:
             - $ref: '#/components/schemas/KnowledgeSourceIngestionParameters'
             - type: 'null'
-          description: Source-specific ingestion settings.
+          description: Source-specific ingestion settings. On update, omit to retain saved settings or set to null to clear user-provided settings while preserving service-managed configuration.
       description: Managed Blob location settings. Credentials, identities and backing Search endpoints are not exposed.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     AzureBlobKnowledgeSourceUpdateParameters:
       type: object
       required:
@@ -45767,7 +45767,7 @@ components:
           anyOf:
             - type: string
             - type: 'null'
-          description: An optional path prefix within the container.
+          description: An optional path prefix within the container. On update, omit to retain the saved prefix or set to null to clear it.
         is_adls_gen2:
           type: boolean
           description: Whether the source uses ADLS Gen2 semantics. On create, omission defaults to false. On update, omit to retain the saved value.
@@ -45775,14 +45775,14 @@ components:
           anyOf:
             - $ref: '#/components/schemas/KnowledgeSourceIngestionParameters'
             - type: 'null'
-          description: Source-specific ingestion settings.
+          description: Source-specific ingestion settings. On update, omit to retain saved settings or set to null to clear user-provided settings while preserving service-managed configuration.
         project_connection_id:
           type: string
           description: The project connection name; omit to retain the saved connection. Never use an ARM resource ID.
       description: Blob location settings accepted on a named source update.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     AzureContentFilterBlocklistIdResult:
       type: object
       required:
@@ -51694,7 +51694,7 @@ components:
       description: Files uploaded to managed storage for ingestion. Upload acceptance is not retrieval readiness.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     FileSearchToolboxTool:
       type: object
       required:
@@ -52955,7 +52955,7 @@ components:
       description: A project-scoped knowledge-base definition.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeBaseCorsConfig:
       type: object
       required:
@@ -52972,7 +52972,7 @@ components:
       description: Cross-origin access settings for the knowledge base.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeBaseModelReference:
       type: object
       required:
@@ -52988,8 +52988,8 @@ components:
       description: A project model deployment and its actual backing model name.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
-    KnowledgeBaseTool:
+          - Knowledge=V2Preview
+    KnowledgeBasePreviewTool:
       type: object
       required:
         - type
@@ -53037,7 +53037,7 @@ components:
       description: Retrieve with automatically selected reasoning effort.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeRetrievalLowReasoningEffort:
       type: object
       required:
@@ -53053,7 +53053,7 @@ components:
       description: Retrieve with low reasoning effort.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeRetrievalMediumReasoningEffort:
       type: object
       required:
@@ -53069,7 +53069,7 @@ components:
       description: Retrieve with medium reasoning effort.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeRetrievalMinimalReasoningEffort:
       type: object
       required:
@@ -53085,7 +53085,7 @@ components:
       description: Retrieve without query planning or source selection.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeRetrievalOutputMode:
       anyOf:
         - type: string
@@ -53096,7 +53096,7 @@ components:
       description: The output produced when the knowledge base is used for retrieval.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeRetrievalReasoningEffort:
       type: object
       required:
@@ -53115,7 +53115,7 @@ components:
       description: Retrieval reasoning settings.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeRetrievalReasoningEffortKind:
       anyOf:
         - type: string
@@ -53128,7 +53128,7 @@ components:
       description: Reasoning effort values supported for retrieval.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSearchType:
       anyOf:
         - type: string
@@ -53138,7 +53138,7 @@ components:
       description: Name matching modes for Knowledge resource listings.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSource:
       type: object
       required:
@@ -53165,7 +53165,7 @@ components:
       description: A reusable, project-scoped knowledge source with explicitly modeled configuration.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceCompletedSynchronizationState:
       type: object
       required:
@@ -53196,7 +53196,7 @@ components:
       description: Diagnostics for a completed synchronization run.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceContentExtractionMode:
       anyOf:
         - type: string
@@ -53207,7 +53207,7 @@ components:
       description: Content extraction modes supported during source ingestion.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceFile:
       type: object
       required:
@@ -53251,7 +53251,7 @@ components:
       description: Public metadata for an uploaded file.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceIngestionParameters:
       type: object
       properties:
@@ -53283,7 +53283,7 @@ components:
       description: Deployment/model pairs and content extraction settings for managed Blob ingestion.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceInput:
       anyOf:
         - $ref: '#/components/schemas/FileKnowledgeSource'
@@ -53292,7 +53292,7 @@ components:
       description: Source definitions accepted when creating a File, Blob, or Web source.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceKind:
       anyOf:
         - type: string
@@ -53304,7 +53304,7 @@ components:
       description: Source kinds exposed by the baseline managed Knowledge experience.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceListItem:
       type: object
       required:
@@ -53325,7 +53325,7 @@ components:
       description: A source summary returned by the managed list operation.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceReference:
       type: object
       required:
@@ -53343,7 +53343,7 @@ components:
       description: A reusable knowledge source referenced by a knowledge base.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceStatistics:
       type: object
       required:
@@ -53365,7 +53365,7 @@ components:
       description: Historical source synchronization statistics.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceStatus:
       type: object
       properties:
@@ -53399,7 +53399,7 @@ components:
       description: Existing Search synchronization diagnostics, not a per-upload readiness guarantee.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceStatusResult:
       type: object
       required:
@@ -53416,7 +53416,7 @@ components:
       description: Synchronization diagnostics and optional details when diagnostics are unavailable.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceSynchronizationError:
       type: object
       required:
@@ -53445,7 +53445,7 @@ components:
       description: A document-level synchronization error.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceSynchronizationState:
       type: object
       required:
@@ -53477,7 +53477,7 @@ components:
       description: Diagnostics for an ongoing synchronization run.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceSynchronizationStatus:
       anyOf:
         - type: string
@@ -53489,7 +53489,7 @@ components:
       description: Source provisioning and synchronization states.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     KnowledgeSourceUpdate:
       type: object
       properties:
@@ -53503,7 +53503,7 @@ components:
           anyOf:
             - type: string
             - type: 'null'
-          description: The source description.
+          description: The source description. Omit to retain the saved description or set to null to clear it.
         embedding_model_name:
           type: string
           description: File embedding deployment, when supplied. Must match the saved value.
@@ -53521,7 +53521,7 @@ components:
       description: Mutable source fields accepted by the existing named POST update operation.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     LatencySummary:
       type: object
       required:
@@ -86271,7 +86271,7 @@ components:
       discriminator:
         propertyName: type
         mapping:
-          knowledge_base_preview: '#/components/schemas/KnowledgeBaseTool'
+          knowledge_base_preview: '#/components/schemas/KnowledgeBasePreviewTool'
           microsoft_copilot_toolset_preview: '#/components/schemas/MicrosoftCopilotToolsetPreview'
           github_copilot_toolset_preview: '#/components/schemas/GitHubCopilotToolsetPreview'
           bing_grounding: '#/components/schemas/BingGroundingTool'
@@ -102189,7 +102189,7 @@ components:
       description: A managed web knowledge source.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     WebKnowledgeSourceDomain:
       type: object
       required:
@@ -102204,7 +102204,7 @@ components:
       description: A domain used by a web knowledge source.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     WebKnowledgeSourceDomains:
       type: object
       properties:
@@ -102221,7 +102221,7 @@ components:
       description: Domain allow and block configuration.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     WebKnowledgeSourceParameters:
       type: object
       properties:
@@ -102231,7 +102231,7 @@ components:
       description: Parameters that control the domains used for web retrieval.
       x-ms-foundry-meta:
         required_previews:
-          - Knowledge=V1Preview
+          - Knowledge=V2Preview
     WebSearchConfiguration:
       type: object
       required:
