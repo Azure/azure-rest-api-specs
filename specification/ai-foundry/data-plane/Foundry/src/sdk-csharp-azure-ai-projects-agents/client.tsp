@@ -472,7 +472,7 @@ namespace Azure.AI.Projects {
   @@clientName(VoiceAgentLifecycleIdle.timeout_seconds, "Timeout", "csharp");
   @@clientName(
     VoiceAgentLifecycleIdleEngagement.after_seconds,
-    "After",
+    "Delay",
     "csharp"
   );
   @@clientName(VoiceAgentLifecycleMaxDuration.seconds, "Duration", "csharp");

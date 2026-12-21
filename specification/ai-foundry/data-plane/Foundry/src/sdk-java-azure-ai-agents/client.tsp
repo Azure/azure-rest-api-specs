@@ -772,7 +772,7 @@ using Azure.AI.Projects;
   "java"
 );
 @@clientName(VoiceAgentLifecycleIdle.timeout_seconds, "timeout", "java");
-@@clientName(VoiceAgentLifecycleIdleEngagement.after_seconds, "after", "java");
+@@clientName(VoiceAgentLifecycleIdleEngagement.after_seconds, "delay", "java");
 @@clientName(VoiceAgentLifecycleMaxDuration.seconds, "duration", "java");
 @@clientName(VoiceAgentLifecycleNearEnd.lead_time_seconds, "leadTime", "java");
 @@clientName(
