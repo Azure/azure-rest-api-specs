@@ -18,3 +18,10 @@ model WebPubSubClientOptions {
     parameters: WebPubSubClientOptions,
   }
 );
+
+@@access(WebPubSubService.generateClientToken, Access.internal, "python");
+@@access(WebPubSubService.listConnectionsInGroup, Access.internal, "python");
+@@access(WebPubSubService.checkPermission, Access.internal, "python");
+@@access(WebPubSubService.addConnectionsToGroups, Access.internal, "python");
+@@access(WebPubSubService.removeConnectionsFromGroups, Access.internal, "python");
+@@access(WebPubSubService.GroupMember, Access.internal, "python");
