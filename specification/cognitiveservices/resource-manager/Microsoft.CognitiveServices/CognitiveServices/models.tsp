@@ -2354,6 +2354,14 @@ model AccountProperties {
   @added(Versions.v2026_11_15_preview)
   @visibility(Lifecycle.Read, Lifecycle.Update)
   costControlConnections?: CostControlConnections | null;
+
+  /**
+   * Specifies whether account-level Purview enforcement is enabled. Supported only for AIServices accounts.
+   * Defaults to false when omitted during account creation. Omitting this property during an update preserves its existing value.
+   */
+  @added(Versions.v2027_02_15_preview)
+  @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
+  purviewEnforcementEnabled?: boolean;
 }
 
 /**
