@@ -1,0 +1,63 @@
+{
+  "title": "List resiliency agents in a subscription",
+  "operationId": "ResiliencyAgents_ListBySubscription",
+  "parameters": {
+    "subscriptionId": "12345678-1234-1234-1234-123456789012",
+    "api-version": "2027-01-01-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/MyResourceGroup/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/contoso-resiliency-agent",
+            "name": "contoso-resiliency-agent",
+            "type": "Microsoft.AzureResilienceManagement/resiliencyAgents",
+            "location": "eastus",
+            "tags": {
+              "environment": "production"
+            },
+            "identity": {
+              "type": "SystemAssigned",
+              "principalId": "11111111-2222-3333-4444-555555555555",
+              "tenantId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+            },
+            "properties": {
+              "provisioningState": "Succeeded",
+              "baseTypes": [
+                {
+                  "baseType": "Agent",
+                  "version": "2026-04-01"
+                }
+              ],
+              "displayName": "Contoso resiliency agent",
+              "description": "Assesses and improves the resiliency posture of Contoso workloads.",
+              "definition": {
+                "model": "gpt-4.1",
+                "modelDeploymentRef": "contoso-gpt-41-deployment"
+              },
+              "tools": [
+                {
+                  "type": "function",
+                  "name": "getResiliencyPosture"
+                }
+              ],
+              "agentIdentity": {
+                "id": "66666666-7777-8888-9999-000000000000",
+                "agentsUserAccountId": "resiliency-agent-user"
+              }
+            },
+            "systemData": {
+              "createdBy": "admin@contoso.com",
+              "createdByType": "User",
+              "createdAt": "2026-12-01T10:00:00.000Z",
+              "lastModifiedBy": "admin@contoso.com",
+              "lastModifiedByType": "User",
+              "lastModifiedAt": "2026-12-01T10:00:00.000Z"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

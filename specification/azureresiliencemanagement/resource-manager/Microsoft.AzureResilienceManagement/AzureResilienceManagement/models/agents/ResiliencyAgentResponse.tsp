@@ -29,6 +29,11 @@ model ResiliencyAgentResponseProperties {
   ...DefaultProvisioningStateProperty;
   ...ResiliencyAgentResponseUpdateProperties;
 
+  /** The service-assigned identifier of the response. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "The Agent base type requires this service-assigned read-only identifier in the response even though it also appears in the resource path."
+  @visibility(Lifecycle.Read)
+  responseId: string;
+
   /** The time this response was created, in Unix seconds (UTC). */
   @visibility(Lifecycle.Read)
   createdAt: int64;

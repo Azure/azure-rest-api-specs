@@ -1,0 +1,73 @@
+{
+  "title": "Create or replace a resiliency agent conversation file",
+  "operationId": "ResiliencyAgentConversationFiles_CreateOrUpdate",
+  "parameters": {
+    "subscriptionId": "12345678-1234-1234-1234-123456789012",
+    "resourceGroupName": "MyResourceGroup",
+    "api-version": "2027-01-01-preview",
+    "resiliencyAgentName": "contoso-resiliency-agent",
+    "conversationId": "conv-zone-review-001",
+    "fileId": "file-workload-inventory",
+    "resource": {
+      "properties": {
+        "filename": "workload-inventory.csv",
+        "mimeType": "text/csv",
+        "content": "resourceName,resourceType,zoneRedundant\nsql-prod-01,SQL Database,false\nvm-app-03,Virtual Machine,false\n"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "headers": {
+        "ETag": "\"0x8DD1F2A3B4C5D7F\""
+      },
+      "body": {
+        "id": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/MyResourceGroup/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/contoso-resiliency-agent/conversations/conv-zone-review-001/files/file-workload-inventory",
+        "name": "file-workload-inventory",
+        "type": "Microsoft.AzureResilienceManagement/resiliencyAgents/conversations/files",
+        "etag": "\"0x8DD1F2A3B4C5D7F\"",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "filename": "workload-inventory.csv",
+          "mimeType": "text/csv",
+          "sizeBytes": 103,
+          "readOnly": false
+        },
+        "systemData": {
+          "createdBy": "admin@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T10:00:00.000Z",
+          "lastModifiedBy": "admin@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-01T10:00:00.000Z"
+        }
+      }
+    },
+    "201": {
+      "headers": {
+        "ETag": "\"0x8DD1F2A3B4C5D6E\""
+      },
+      "body": {
+        "id": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/MyResourceGroup/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/contoso-resiliency-agent/conversations/conv-zone-review-001/files/file-workload-inventory",
+        "name": "file-workload-inventory",
+        "type": "Microsoft.AzureResilienceManagement/resiliencyAgents/conversations/files",
+        "etag": "\"0x8DD1F2A3B4C5D6E\"",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "filename": "workload-inventory.csv",
+          "mimeType": "text/csv",
+          "sizeBytes": 103,
+          "readOnly": false
+        },
+        "systemData": {
+          "createdBy": "admin@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T10:00:00.000Z",
+          "lastModifiedBy": "admin@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-01T10:00:00.000Z"
+        }
+      }
+    }
+  }
+}

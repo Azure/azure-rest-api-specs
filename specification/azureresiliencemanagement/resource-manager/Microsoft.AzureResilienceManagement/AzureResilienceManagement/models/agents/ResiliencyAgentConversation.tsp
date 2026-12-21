@@ -29,6 +29,11 @@ model ResiliencyAgentConversationProperties {
   ...DefaultProvisioningStateProperty;
   ...ResiliencyAgentConversationUpdateProperties;
 
+  /** The service-assigned identifier of the conversation. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "The Agent base type requires this service-assigned read-only identifier in the response even though it also appears in the resource path."
+  @visibility(Lifecycle.Read)
+  conversationId: string;
+
   /** The time this conversation was created, in Unix seconds (UTC). */
   @visibility(Lifecycle.Read)
   createdAt: int64;

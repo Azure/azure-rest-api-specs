@@ -1,0 +1,78 @@
+{
+  "title": "Create a resiliency agent response",
+  "operationId": "ResiliencyAgentResponses_CreateOrUpdate",
+  "parameters": {
+    "subscriptionId": "12345678-1234-1234-1234-123456789012",
+    "resourceGroupName": "MyResourceGroup",
+    "api-version": "2027-01-01-preview",
+    "resiliencyAgentName": "contoso-resiliency-agent",
+    "responseId": "resp-zone-assessment-001",
+    "resource": {
+      "properties": {
+        "metadata": {
+          "requestedBy": "sre-team"
+        },
+        "conversation": {
+          "id": "conv-zone-review-001"
+        },
+        "input": "Which production resources are not zone redundant?"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/MyResourceGroup/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/contoso-resiliency-agent/responses/resp-zone-assessment-001",
+        "name": "resp-zone-assessment-001",
+        "type": "Microsoft.AzureResilienceManagement/resiliencyAgents/responses",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "metadata": {
+            "requestedBy": "sre-team"
+          },
+          "createdAt": 1796119260,
+          "status": "queued",
+          "conversation": {
+            "id": "conv-zone-review-001"
+          },
+          "responseId": "resp-zone-assessment-001"
+        },
+        "systemData": {
+          "createdBy": "admin@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T10:00:00.000Z",
+          "lastModifiedBy": "admin@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-01T10:00:00.000Z"
+        }
+      }
+    },
+    "201": {
+      "body": {
+        "id": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/MyResourceGroup/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/contoso-resiliency-agent/responses/resp-zone-assessment-001",
+        "name": "resp-zone-assessment-001",
+        "type": "Microsoft.AzureResilienceManagement/resiliencyAgents/responses",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "metadata": {
+            "requestedBy": "sre-team"
+          },
+          "createdAt": 1796119260,
+          "status": "queued",
+          "conversation": {
+            "id": "conv-zone-review-001"
+          },
+          "responseId": "resp-zone-assessment-001"
+        },
+        "systemData": {
+          "createdBy": "admin@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T10:00:00.000Z",
+          "lastModifiedBy": "admin@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-01T10:00:00.000Z"
+        }
+      }
+    }
+  }
+}
