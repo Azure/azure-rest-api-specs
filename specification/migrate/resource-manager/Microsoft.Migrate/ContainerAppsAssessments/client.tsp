@@ -220,6 +220,7 @@ using Microsoft.Migrate;
 @@clientName(AzureTarget.SqlMI, "SqlManagedInstance", "csharp");
 @@clientName(AzureTarget.FlexServerPG, "PostgreSqlFlexibleServer", "csharp");
 @@clientName(Microsoft.Migrate.LicensingProgram.MCA, "Mca", "csharp");
+// cspell:ignore Scom
 @@clientName(
   AzureManagementOfferingType.SCOMMI,
   "ScomManagedInstance",
