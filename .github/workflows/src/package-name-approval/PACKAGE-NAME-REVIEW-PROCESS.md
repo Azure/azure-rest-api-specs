@@ -21,14 +21,16 @@ This process is automated via GitHub Actions on this repository.
 
 ### Detection
 
-When a PR modifies any `tspconfig.yaml` file, the analyze-code workflow:
+For PR updates targeting `main`, the analyze-code workflow first checks for `tspconfig.yaml` changes in a sparse checkout. If none remain, including after a full revert, it uploads an explicit empty result for that PR without installing dependencies.
+
+When configuration changes remain, it:
 
 1. Identifies which languages have package name configuration
 2. Runs `tsp compile --emit @azure-tools/typespec-metadata` to extract package names and namespaces
 3. Compares against the base branch to detect only **changed** package names
 4. Determines if the service is data-plane or management-plane (from the emitter metadata)
 5. For management-plane PRs, validates package name format against language-specific naming rules (defined in `.github/package-name-format-rules.yml`)
-6. Uploads results for the status workflow
+6. Uploads the results and PR number as a single-file artifact for Summarize Checks, including an empty project list when no package names changed
 
 ### Tier 1 Language Requirement
 
@@ -41,10 +43,24 @@ Languages with configuration in `tspconfig.yaml` show their proposed package nam
 
 ### Status + Approval
 
-The status workflow posts the package name review comment (showing both package name and namespace per language), applies `package-name-<lang>-pending` labels for all Tier 1 languages, and validates architect approval labels.
+When the analyze-code workflow completes, Summarize Checks reads its results, posts the package name review comment (showing both package name and namespace per language), applies `package-name-<lang>-pending` labels for all Tier 1 languages, and validates architect approval labels. An analysis marker on the review comment prevents later runs from resetting the same approvals again.
+
+Summarize Checks selects analysis for the current PR and head commit, skipping runs associated only with other PRs. When GitHub omits a run's PR association, as it can for forks, the artifact's PR number identifies ownership. Artifact lookups are bounded; rerun analysis for the current PR if that limit is reached. An unfinished, failed or unreadable candidate whose ownership is unknown keeps review blocked rather than reviving older approvals.
 
 - **Data plane:** Each language architect approves their language by applying `package-name-<lang>-approved`
 - **Management plane:** ArthurMa1978 or m-nash can apply `package-name-approved-all` to approve all languages at once
+
+### Multiple Projects
+
+A PR can propose package names for multiple TypeSpec projects in the same plane. The bot keeps one review comment, with a separate table for each project and the existing Pending / Approved statuses. A single-project PR has one table.
+
+A `package-name-<lang>-approved` label approves that language across **all projects currently shown**. Review every proposed name before applying it. The management-plane shortcut applies to all displayed projects and languages. Labels do not select individual projects.
+
+Approvals are retained by project path and package name. Adding or renaming a project requires review for that project; it does not inherit another project's approvals. Removing a project drops its table. Merge remains blocked until every required language is approved for every remaining project. Management-plane and data-plane proposals must be split into separate PRs.
+
+If analysis reports outdated results, update the PR branch from `main` to generate fresh analysis. Rerunning the old workflow run uses its original code and may produce the same outdated results. Existing review comments without project identifiers require fresh approval once; the bot cannot safely assign their approvals to a project.
+
+Missing, invalid or outdated results replace the review tables with an analysis-required notice. Approval labels cannot clear this block. Fresh analysis for the current PR head must regenerate the project tables or explicitly confirm no changes for this PR. Results belonging to another PR cannot clear the review, even when both PRs share a head commit.
 
 ### Status Check
 
@@ -52,17 +68,14 @@ A required status check (`Package Name Approval`) blocks merge until all Tier 1 
 
 - Passes when all `package-name-*-pending` labels have corresponding `package-name-*-approved` labels
 - Fails when any pending package name lacks approval
+- Stays pending when the analysis run fails or its results are missing, invalid or outdated
 - Skipped when the PR doesn't modify tspconfig.yaml (no package name changes)
 
 ### Reset on Change
 
-If a service team pushes a commit that changes package name configuration, only the **affected languages** are reset:
+Changing an existing proposed package name resets that project's required language approvals so architects can re-confirm cross-language naming alignment. Approvals for unchanged projects are retained in their tables.
 
-- Only languages whose package name actually changed have their `package-name-<lang>-approved` label removed
-- Languages with unchanged package names keep their approval
-- The `package-name-<lang>-pending` label is re-applied for reset languages
-- The status check fails again until re-approved
-- The bot comment names which specific languages were reset
+Configuring a previously unconfigured language requires approval for that language without resetting other languages. Aggregate pending labels remain until that language is approved in every project. The bot comment identifies reset languages, and a separate notice alerts the previous approvers.
 
 ### Next Steps to Merge Integration
 
@@ -141,12 +154,13 @@ Package name format validation (regex-based naming rules from `.github/package-n
 
 ## Security Model
 
-The approval workflow uses `pull_request_target` events, which grant write access to the repository. This is required because `pull_request` events from forks run with read-only permissions and cannot modify labels or commit statuses.
+Summarize Checks (`summarize-checks.yaml`) owns the review comment, labels, approval enforcement, and the `Package Name Approval` status. It runs with write access on `workflow_run` events, serialized per PR. This is required because `pull_request` events from forks run with read-only permissions and cannot modify labels or commit statuses.
 
 Mitigations:
 
 - **Detection runs in read-only context:** The `pull_request` workflow (`package-name-approval-code.yaml`) checks out the PR and runs `tsp compile` to extract metadata. This workflow has read-only permissions and cannot modify labels or commit statuses.
-- **Label/status changes use `pull_request_target` and `workflow_run`:** These workflows have write access but only read configuration files (approvers YAML, format rules) from the base branch, never execute PR code.
+- **Label/status changes use `workflow_run`:** Summarize Checks has write access but only reads configuration files (approvers YAML, format rules) from the base branch and the analysis results as data. It never executes PR code. Results are schema-validated and size-bounded, and only artifacts from the current run attempt are used.
+- **Authoritative label history:** For PRs with package-name labels or a persisted bot review, Summarize Checks validates each package-name label's latest change and its actor from the PR's issue events, not from the triggering payload. A later run still enforces a change whose own run was replaced in the per-PR queue, including removal of every package-name label. Reopening a PR enforces changes made while it was closed. Summarize Checks creates the first `Package Name Approval` status only after analysis completes for the PR head; before that it only corrects an existing status. If the history doesn't match the current labels, the run fails without changing the status so it can be retried.
 - **Unauthorized label reversal:** If an unauthorized user adds an approval label, the workflow removes it and posts a warning comment.
 - **Unauthorized removal guard:** If an unauthorized user removes a pending label, the workflow re-applies it.
 - **Approver allowlist:** Only users listed in `.github/protected-labels.yml` can approve package names.

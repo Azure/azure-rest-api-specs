@@ -23,6 +23,8 @@ interface BulkActions {
     Response = ArmResponse<LocationBasedLaunchBulkInstancesOperation>
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @doc("Get the status of a LaunchBulkInstancesOperation.")
   getOperationStatus is ArmResourceRead<
     Resource = LocationBasedLaunchBulkInstancesOperation,

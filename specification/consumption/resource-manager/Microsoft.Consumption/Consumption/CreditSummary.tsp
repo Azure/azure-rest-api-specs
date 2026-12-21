@@ -57,6 +57,7 @@ interface CreditSummaries {
   /**
    * The credit summary by billingAccountId and billingProfileId.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published credit summary GET returns HTTP 204 when no results are available."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/consumption/")
   get is Extension.Read<

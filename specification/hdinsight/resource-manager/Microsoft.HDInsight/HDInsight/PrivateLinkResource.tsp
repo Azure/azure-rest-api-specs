@@ -30,11 +30,14 @@ interface PrivateLinkResources {
   /**
    * Gets the specific private link resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<PrivateLinkResource, Error = ErrorResponse>;
 
   /**
    * Lists the private link resources in a HDInsight cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByCluster is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     PrivateLinkResource,
     Response = ArmResponse<PrivateLinkResourceListResult>,

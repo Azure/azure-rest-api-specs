@@ -38,12 +38,14 @@ interface NspAccessRules {
   /**
    * Gets the specified NSP access rule by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterAccessRules")
   get is ArmResourceRead<NspAccessRule, Error = CloudError>;
 
   /**
    * Creates or updates a network access rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterAccessRules")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     NspAccessRule,
@@ -53,12 +55,14 @@ interface NspAccessRules {
   /**
    * Deletes an NSP access rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterAccessRules")
   delete is ArmResourceDeleteSync<NspAccessRule, Error = CloudError>;
 
   /**
    * Lists the NSP access rules in the specified NSP profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterAccessRules")
   list is ArmResourceListByParent<
     NspAccessRule,
@@ -83,6 +87,7 @@ interface NspAccessRules {
   /**
    * Reconcile NSP access rules
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing reconcile retains its request-body shape; preserve wire compatibility."
   @tag("NetworkSecurityPerimeterAccessRules")
   reconcile is ArmResourceActionSync<

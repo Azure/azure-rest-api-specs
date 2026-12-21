@@ -74,6 +74,7 @@ interface ComputeResources {
   /**
    * Updates properties of a compute. This call will overwrite a compute if it exists. This is a nonrecoverable operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "LRO final state pattern matches existing API behavior"
   @Azure.Core.useFinalStateVia("location")
   @patch(#{ implicitOptionality: false })
@@ -94,6 +95,7 @@ interface ComputeResources {
       /**
        * Delete the underlying compute if 'Delete', or detach the underlying compute from workspace if 'Detach'.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ComputeResources.delete.underlyingResourceAction retains the underlyingResourceAction query parameter for DELETE operations; preserve wire compatibility."
       @query("underlyingResourceAction")
       underlyingResourceAction: UnderlyingResourceAction;
     },

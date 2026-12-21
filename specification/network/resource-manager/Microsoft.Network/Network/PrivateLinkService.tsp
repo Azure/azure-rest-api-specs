@@ -18,6 +18,7 @@ interface PrivateLinkServices {
   /**
    * Gets the specified private link service by resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("PrivateLinkServices")
   get is ArmResourceRead<
     PrivateLinkService,
@@ -25,6 +26,7 @@ interface PrivateLinkServices {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing PrivateLinkServices.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -34,6 +36,7 @@ interface PrivateLinkServices {
   /**
    * Creates or updates an private link service in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("PrivateLinkService")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     PrivateLinkService,
@@ -43,6 +46,7 @@ interface PrivateLinkServices {
   /**
    * Deletes the specified private link service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PrivateLinkServices")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -57,12 +61,14 @@ interface PrivateLinkServices {
   /**
    * Gets all private link services in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("PrivateLinkServices")
   list is ArmResourceListByParent<PrivateLinkService, Error = Error>;
 
   /**
    * Gets all private link service in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @tag("PrivateLinkServices")
   listBySubscription is ArmListBySubscriptionWithResourceName<
     PrivateLinkService,

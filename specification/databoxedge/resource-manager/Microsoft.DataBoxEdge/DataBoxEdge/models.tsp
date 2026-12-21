@@ -1695,6 +1695,7 @@ model DataBoxEdgeDevicePropertiesPatch {
   /**
    * Edge Profile property of the Data Box Edge/Gateway device
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   edgeProfile?: EdgeProfilePatch;
 }
 
@@ -3886,6 +3887,7 @@ model SymmetricKey {
  * For more information, refer to: https://docs.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-virtual-machine-overview
  * By using this feature, you agree to the preview legal terms. See the https://azure.microsoft.com/en-us/support/legal/preview-supplemental-terms/ for additional details.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 model CloudEdgeManagementRole extends Role {
   /**
    * Properties specific to CloudEdgeManagementRole role.

@@ -56,7 +56,6 @@
     - applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WorkbookTemplatesApi
     - applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WorkbooksApi
     - applink/AppLink.Management
-    - artifactsigning/data-plane/ArtifactSigning
     - attestation/data-plane/Attestation
     - attestation/resource-manager/Microsoft.Attestation/Attestation
     - authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview
@@ -125,7 +124,6 @@
     - computeschedule/resource-manager/Microsoft.ComputeSchedule/ComputeSchedule
     - confidentialledger/data-plane/CodeTransparency
     - confidentialledger/data-plane/ConfidentialLedger
-    - confidentialledger/data-plane/ConfidentialLedgerIdentity
     - confidentialledger/resource-manager/Microsoft.ConfidentialLedger/ConfidentialLedger
     - confluent/resource-manager/Microsoft.Confluent/Confluent
     - connectedcache/resource-manager/Microsoft.ConnectedCache/ConnectedCache
@@ -186,11 +184,11 @@
     - edge/resource-manager/Microsoft.Edge/edge
     - edge/resource-manager/Microsoft.Edge/sites
     - edgemarketplace/resource-manager/Microsoft.EdgeMarketplace/EdgeMarketplace
+    - edgeoperator/resource-manager/Microsoft.EdgeOperator/LogCollections
     - edgeoperator/resource-manager/Microsoft.EdgeOperator/ObservabilityConfiguration
     - edgeoperator/resource-manager/Microsoft.EdgeOperator/SystemConfiguration
     - edgeoperator/resource-manager/Microsoft.EdgeOperator/SystemReadiness
     - edgeorder/resource-manager/Microsoft.EdgeOrder/EdgeOrder
-    - edgezones/resource-manager/Microsoft.EdgeZones/EdgeZones
     - education/resource-manager/Microsoft.Education/Education
     - elastic/resource-manager/Microsoft.Elastic/Elastic
     - elasticsan/resource-manager/Microsoft.ElasticSan/ElasticSan
@@ -213,7 +211,6 @@
     - gcpconnector/resource-manager/Microsoft.GcpConnector/StorageBucket
     - github-network/resource-manager/GitHub.Network/GitHubNetwork
     - guestconfiguration/resource-manager/Microsoft.GuestConfiguration/Assignments
-    - hanaonazure/resource-manager/Microsoft.HanaOnAzure/HanaOnAzure
     - hardwaresecuritymodules/resource-manager/Microsoft.HardwareSecurityModules/HardwareSecurityModules
     - hdinsight/resource-manager/Microsoft.HDInsight/HDInsight
     - healthbot/resource-manager/Microsoft.HealthBot/HealthBot
@@ -253,14 +250,12 @@
     - liftrcommvault/Commvault.ContentStore.Management
     - liftrhyperexecute/resource-manager/LambdaTest.HyperExecute/HyperExecute
     - liftrmongodb/resource-manager/MongoDB.Atlas/MongoDBAtlas
-    - liftrpinecone/resource-manager/Pinecone.VectorDb/PineconeVectorDb
     - liftrqumulo/resource-manager/Qumulo.Storage/QumuloStorage
     - liftrweightsandbiases/resource-manager/Microsoft.WeightsAndBiases/WeightsAndBiases
     - loadtestservice/data-plane/loadtesting
     - loadtestservice/data-plane/playwright
     - loadtestservice/resource-manager/Microsoft.LoadTestService/loadtesting
     - loadtestservice/resource-manager/Microsoft.LoadTestService/playwright
-    - logic/resource-manager/Microsoft.Logic/Logic
     - machinelearningservices/data-plane/AIAssets
     - machinelearningservices/data-plane/ModelDataplane
     - machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices
@@ -269,8 +264,6 @@
     - managedoperations/ManagedOps.Management
     - management/resource-manager/Microsoft.Management/ManagementGroups
     - management/resource-manager/Microsoft.Management/ServiceGroups
-    - manufacturingplatform/Manufacturingplatform.Management
-    - maps/data-plane/Geolocation
     - maps/data-plane/Render
     - maps/data-plane/Route
     - maps/data-plane/Search
@@ -327,8 +320,7 @@
     - mysql/resource-manager/Microsoft.DBforMySQL/FlexibleServers
     - napster/Napster.CompanionAPI.Management
     - netapp/resource-manager/Microsoft.NetApp/NetApp
-    - network/resource-manager/Microsoft.Network/Network/Network
-    - network/resource-manager/Microsoft.Network/Network/Vmss
+    - network/resource-manager/Microsoft.Network/Network
     - networkcloud/resource-manager/Microsoft.NetworkCloud/NetworkCloud
     - networkfunction/resource-manager/Microsoft.NetworkFunction/TrafficCollector
     - networksecurity/resource-manager/Microsoft.NetworkSecurity/agentFabric
@@ -350,14 +342,11 @@
     - policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyInsightsApi
     - policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights/PolicyTrackedResourcesApi
     - portal/resource-manager/Microsoft.Portal/Portal
-    - portalservices/resource-manager/Microsoft.PortalServices/copilotSettings
-    - portalservices/resource-manager/Microsoft.PortalServices/extensions
     - postgresql/resource-manager/Microsoft.DBforPostgreSQL/PostgreSql
     - postgresqlhsc/resource-manager/Microsoft.DBforPostgreSQL/PostgresqlHsc
     - powerbidedicated/resource-manager/Microsoft.PowerBIdedicated/PowerBIDedicated
     - powerplatform/resource-manager/Microsoft.PowerPlatform/PowerPlatform
     - privatedns/resource-manager/Microsoft.Network/PrivateDns
-    - programenrollment/resource-manager/Microsoft.ProgramEnrollment/ProgramEnrollment
     - programmableconnectivity/Azure.ProgrammableConnectivity
     - programmableconnectivity/ProgrammableConnectivity.Management
     - providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub
@@ -477,6 +466,29 @@
     - workloads/resource-manager/Microsoft.Workloads/SAPDiscoverySites
     - workloads/resource-manager/Microsoft.Workloads/SAPVirtualInstance
     - workloads/resource-manager/Microsoft.Workloads/monitors
+
+- tool: TypeSpecValidation
+  rules: [DisallowedFileTypes]
+  reason: Existing scripts, pending relocation outside the service folder
+  paths:
+    - ai-foundry/data-plane/Foundry/compile_all.cmd
+    - ai-foundry/data-plane/Foundry/compile_all.ps1
+    - azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI/.github/eng/convert-doc-to-jsdoc.ps1
+    - iotoperations/resource-manager/Microsoft.IoTOperations/IoTOperations/eng/openapi-script.sh
+    - portal/resource-manager/Microsoft.Portal/Portal/Scripts/*.ps1
+    - quantum/data-plane/Quantum/eng/**
+
+- tool: TypeSpecValidation
+  rules: [DisallowedFileTypes]
+  reason: Existing non-JSON examples, documentation assets, Terraform samples, and spelling dictionaries
+  paths:
+    - frontdoor/resource-manager/Microsoft.Network/FrontDoor/*/*/assets/frontdoor.svg
+    - impact/resource-manager/Microsoft.Impact/Impact/custom-words.txt
+    - keyvault/data-plane/**/ReleasePolicy-example
+    - kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/legacy/*/*/examples/CreateFluxConfigurationWithAzureBlob
+    - signalr/resource-manager/Microsoft.SignalRService/SignalRService/preview/2024-08-01-preview/terraform/**/main.tf
+    - splitio/resource-manager/custom-words.txt
+    - webpubsub/resource-manager/Microsoft.SignalRService/SignalRService/preview/2024-08-01-preview/terraform/**/main.tf
 
 - tool: TypeSpecValidation
   rules: [FolderStructure]

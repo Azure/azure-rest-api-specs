@@ -64,6 +64,8 @@ interface IntegrationRuntimeResources {
   /**
    * Gets an integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   get is ArmResourceRead<
     IntegrationRuntimeResource,
@@ -82,6 +84,7 @@ interface IntegrationRuntimeResources {
   /**
    * Creates or updates an integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("integrationRuntimes")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -101,6 +104,7 @@ interface IntegrationRuntimeResources {
   /**
    * Updates an integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("integrationRuntimes")
   @patch(#{ implicitOptionality: false })
@@ -113,6 +117,7 @@ interface IntegrationRuntimeResources {
   /**
    * Deletes an integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   delete is ArmResourceDeleteSync<
     IntegrationRuntimeResource,
@@ -122,6 +127,7 @@ interface IntegrationRuntimeResources {
   /**
    * Lists integration runtimes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   listByFactory is ArmResourceListByParent<
     IntegrationRuntimeResource,
@@ -132,6 +138,7 @@ interface IntegrationRuntimeResources {
   /**
    * Gets detailed status information for an integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   getStatus is ArmResourceActionSync<
     IntegrationRuntimeResource,
@@ -143,6 +150,8 @@ interface IntegrationRuntimeResources {
   /**
    * Gets the list of outbound network dependencies for a given Azure-SSIS integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   @get
   @action("outboundNetworkDependenciesEndpoints")
@@ -156,6 +165,7 @@ interface IntegrationRuntimeResources {
   /**
    * Gets the on-premises integration runtime connection information for encrypting the on-premises data source credentials.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   getConnectionInfo is ArmResourceActionSync<
     IntegrationRuntimeResource,
@@ -167,6 +177,7 @@ interface IntegrationRuntimeResources {
   /**
    * Regenerates the authentication key for an integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   regenerateAuthKey is ArmResourceActionSync<
     IntegrationRuntimeResource,
@@ -178,6 +189,7 @@ interface IntegrationRuntimeResources {
   /**
    * Retrieves the authentication keys for an integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   listAuthKeys is ArmResourceActionSync<
     IntegrationRuntimeResource,
@@ -189,6 +201,7 @@ interface IntegrationRuntimeResources {
   /**
    * Starts a ManagedReserved type integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   start is ArmResourceActionAsync<
     IntegrationRuntimeResource,
@@ -200,6 +213,7 @@ interface IntegrationRuntimeResources {
   /**
    * Stops a ManagedReserved type integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   stop is ArmResourceActionAsync<
     IntegrationRuntimeResource,
@@ -215,6 +229,7 @@ interface IntegrationRuntimeResources {
   /**
    * Force the integration runtime to synchronize credentials across integration runtime nodes, and this will override the credentials across all worker nodes with those available on the dispatcher node. If you already have the latest credential backup file, you should manually import it (preferred) on any self-hosted integration runtime node than using this API directly.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published IntegrationRuntimes_SyncCredentials POST response is HTTP 200 without a body."
   @tag("integrationRuntimes")
   syncCredentials is ArmResourceActionSync<
@@ -227,6 +242,7 @@ interface IntegrationRuntimeResources {
   /**
    * Get the integration runtime monitoring data, which includes the monitor data for all the nodes under this integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   @action("monitoringData")
   getMonitoringData is ArmResourceActionSync<
@@ -239,6 +255,7 @@ interface IntegrationRuntimeResources {
   /**
    * Upgrade self-hosted integration runtime to latest version if availability.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published IntegrationRuntimes_Upgrade POST response is HTTP 200 without a body."
   @tag("integrationRuntimes")
   upgrade is ArmResourceActionSync<
@@ -251,6 +268,7 @@ interface IntegrationRuntimeResources {
   /**
    * Remove all linked integration runtimes under specific data factory in a self-hosted integration runtime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published IntegrationRuntimes_RemoveLinks POST response is HTTP 200 without a body."
   @tag("integrationRuntimes")
   removeLinks is ArmResourceActionSync<
@@ -263,6 +281,8 @@ interface IntegrationRuntimeResources {
   /**
    * Create a linked integration runtime entry in a shared integration runtime.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method IntegrationRuntimes.createLinkedIntegrationRuntime; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimes")
   @action("linkedIntegrationRuntime")
   createLinkedIntegrationRuntime is ArmResourceActionSync<
@@ -275,6 +295,7 @@ interface IntegrationRuntimeResources {
   /**
    * Refresh a SSIS integration runtime object metadata.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimeObjectMetadata")
   @action("refreshObjectMetadata")
   refresh is ArmResourceActionAsync<
@@ -287,6 +308,7 @@ interface IntegrationRuntimeResources {
   /**
    * Get a SSIS integration runtime object metadata by specified path. The return is pageable metadata list.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimeObjectMetadata")
   @action("getObjectMetadata")
   integrationRuntimeObjectMetadataGet is ArmResourceActionSync<
@@ -300,6 +322,7 @@ interface IntegrationRuntimeResources {
   /**
    * Gets a self-hosted integration runtime node.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimeNodes")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}")
@@ -323,6 +346,7 @@ interface IntegrationRuntimeResources {
   /**
    * Deletes a self-hosted integration runtime node.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimeNodes")
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}")
@@ -346,6 +370,7 @@ interface IntegrationRuntimeResources {
   /**
    * Updates a self-hosted integration runtime node.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimeNodes")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}")
   @patch(#{ implicitOptionality: false })
@@ -369,6 +394,7 @@ interface IntegrationRuntimeResources {
   /**
    * Get the IP address of self-hosted integration runtime node.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("integrationRuntimeNodes")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}/ipAddress")
   getIpAddress is IntegrationRuntimesOps.ActionSync<
