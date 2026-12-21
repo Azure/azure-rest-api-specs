@@ -92,6 +92,7 @@ enum Versions {
 }
 
 interface Operations {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
   @tag("operations")
   @autoRoute
   @doc("List the operations for the provider")
