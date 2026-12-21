@@ -43,21 +43,16 @@ interface NetworkSecurityPerimeters {
   /**
    * Creates or updates a Network Security Perimeter.
    */
-  @removed(Versions.v2026_07_01)
-  @renamedFrom(Versions.v2026_07_01, "createOrUpdate")
-  @sharedRoute
-  createOrUpdateSync is ArmResourceCreateOrReplaceSync<
-    NetworkSecurityPerimeter,
-    Error = CloudError
-  >;
-
-  /**
-   * Creates or updates a Network Security Perimeter.
-   */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The service returns 202 Accepted because perimeter creation is asynchronous when business continuity and disaster recovery is enabled for the subscription."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "The service includes the network security perimeter in its 202 Accepted response."
-  @added(Versions.v2026_07_01)
-  @sharedRoute
+  #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "API versions before 2026-07-01 are synchronous and return no Azure-AsyncOperation header; final-state-via applies only to the 2026-07-01 long-running PUT."
+  @returnTypeChangedFrom(
+    Versions.v2026_07_01,
+
+      | ArmResourceUpdatedResponse<NetworkSecurityPerimeter>
+      | ArmResourceCreatedSyncResponse<NetworkSecurityPerimeter>
+      | CloudError
+  )
   @Azure.Core.useFinalStateVia("azure-async-operation")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     NetworkSecurityPerimeter,
@@ -174,10 +169,6 @@ interface NetworkSecurityPerimeters {
 @@doc(
   NetworkSecurityPerimeter.properties,
   "The network security perimeter properties"
-);
-@@doc(
-  NetworkSecurityPerimeters.createOrUpdateSync::parameters.resource,
-  "Parameter supplied to create or update the network security perimeter."
 );
 @@doc(
   NetworkSecurityPerimeters.createOrUpdate::parameters.resource,

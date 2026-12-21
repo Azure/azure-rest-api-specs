@@ -5735,6 +5735,12 @@ model LoadBalancingRulePropertiesWithAdditionalProperties {
 );
 
 @@clientName(
+  Microsoft.Network.NspCreateMode,
+  "NetworkSecurityPerimeterCreateMode",
+  "csharp"
+);
+
+@@clientName(
   Microsoft.Network.HttpHeader,
   "NetworkWatcherHttpHeader",
   "csharp"
