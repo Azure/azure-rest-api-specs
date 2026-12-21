@@ -1,3 +1,4 @@
+import "@typespec/http-client";
 import "../common/service.tsp";
 import "../sdk-common/error.default.tsp";
 import "../agent-insights/routes.tsp";
@@ -13,6 +14,7 @@ import "../evaluators/routes.tsp";
 import "../insights/routes.tsp";
 import "../schedules/routes.tsp";
 import "../memory-stores/routes.tsp";
+import "../knowledge/routes.tsp";
 import "../routines/routes.tsp";
 import "../data_generation_jobs/routes.tsp";
 import "../toolboxes/models.tsp";
@@ -301,6 +303,281 @@ namespace Azure.AI.Projects;
 );
 
 @@clientName(MemoryStoreDeleteScopeResponse.deleted, "IsDeleted", "csharp");
+
+// --------------------------------------------------------------------------------
+// Knowledge bases and knowledge sources sub‐clients (Private Preview)
+// --------------------------------------------------------------------------------
+
+@@TypeSpec.HttpClient.experimental(
+  KnowledgeBases,
+  #{ emitterScope: "@typespec/http-client-csharp", diagnosticId: "AAIP001" }
+);
+@@TypeSpec.HttpClient.experimental(
+  KnowledgeSources,
+  #{ emitterScope: "@typespec/http-client-csharp", diagnosticId: "AAIP001" }
+);
+
+// Keep Knowledge clients and models together out of the root namespace, and avoid CS0104
+// collisions with same-named Azure.Search.Documents models when both namespaces are imported.
+@@clientNamespace(KnowledgeBases, "Azure.AI.Projects.Knowledge", "csharp");
+@@clientNamespace(KnowledgeSources, "Azure.AI.Projects.Knowledge", "csharp");
+@@clientNamespace(
+  AzureBlobKnowledgeSource,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  AzureBlobKnowledgeSourceParameters,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  AzureBlobKnowledgeSourceUpdateParameters,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(FileKnowledgeSource, "Azure.AI.Projects.Knowledge", "csharp");
+@@clientNamespace(KnowledgeBase, "Azure.AI.Projects.Knowledge", "csharp");
+@@clientNamespace(
+  KnowledgeBaseCorsConfig,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeBaseModelReference,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeRetrievalAutoReasoningEffort,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeRetrievalLowReasoningEffort,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeRetrievalMediumReasoningEffort,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeRetrievalMinimalReasoningEffort,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeRetrievalOutputMode,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeRetrievalReasoningEffort,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeRetrievalReasoningEffortKind,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(KnowledgeSearchType, "Azure.AI.Projects.Knowledge", "csharp");
+@@clientNamespace(KnowledgeSource, "Azure.AI.Projects.Knowledge", "csharp");
+@@clientNamespace(
+  KnowledgeSourceCompletedSynchronizationState,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeSourceContentExtractionMode,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(KnowledgeSourceFile, "Azure.AI.Projects.Knowledge", "csharp");
+@@clientNamespace(
+  KnowledgeSourceIngestionParameters,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeSourceInput,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(KnowledgeSourceKind, "Azure.AI.Projects.Knowledge", "csharp");
+@@clientNamespace(
+  KnowledgeSourceListItem,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeSourceReference,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeSourceStatistics,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeSourceStatus,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeSourceStatusResult,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeSourceSynchronizationError,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeSourceSynchronizationState,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeSourceSynchronizationStatus,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  KnowledgeSourceUpdate,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(WebKnowledgeSource, "Azure.AI.Projects.Knowledge", "csharp");
+@@clientNamespace(
+  WebKnowledgeSourceDomain,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  WebKnowledgeSourceDomains,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+@@clientNamespace(
+  WebKnowledgeSourceParameters,
+  "Azure.AI.Projects.Knowledge",
+  "csharp"
+);
+
+@@clientName(KnowledgeBases.get, "getKnowledgeBase", "csharp");
+@@clientName(KnowledgeBases.list, "listKnowledgeBases", "csharp");
+@@clientName(KnowledgeSources.get, "getKnowledgeSource", "csharp");
+@@clientName(KnowledgeSources.list, "listKnowledgeSources", "csharp");
+
+// The SDK hand-writes a public UploadFile that formats Content-Disposition.
+@@access(KnowledgeSources.uploadFile, Access.internal, "csharp");
+
+// ApiError generates as the package-internal FoundryOpenAIError.
+@@alternateType(KnowledgeSourceStatusResult.error, unknown, "csharp");
+
+@@clientName(
+  KnowledgeSourceReference.enable_image_serving,
+  "IsImageServingEnabled",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceReference.enable_freshness,
+  "IsFreshnessEnabled",
+  "csharp"
+);
+@@clientName(KnowledgeBaseCorsConfig.max_age_in_seconds, "MaxAge", "csharp");
+@@clientName(
+  FileKnowledgeSource.embedding_model_name,
+  "EmbeddingDeploymentName",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceUpdate.embedding_model_name,
+  "EmbeddingDeploymentName",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceIngestionParameters.embedding_model,
+  "EmbeddingDeploymentName",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceIngestionParameters.chat_completion_model,
+  "ChatCompletionDeploymentName",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceSynchronizationError.doc_id,
+  "DocumentId",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceSynchronizationState.start_time,
+  "StartedAt",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceCompletedSynchronizationState.start_time,
+  "StartedAt",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceCompletedSynchronizationState.end_time,
+  "EndedAt",
+  "csharp"
+);
+
+@@clientName(
+  AzureBlobKnowledgeSourceParameters,
+  "AzureBlobKnowledgeSourceConfiguration",
+  "csharp"
+);
+@@clientName(
+  AzureBlobKnowledgeSourceUpdateParameters,
+  "AzureBlobKnowledgeSourceConfigurationUpdate",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceIngestionParameters,
+  "KnowledgeSourceIngestionConfiguration",
+  "csharp"
+);
+@@clientName(
+  WebKnowledgeSourceParameters,
+  "WebKnowledgeSourceConfiguration",
+  "csharp"
+);
+@@clientName(
+  AzureBlobKnowledgeSource.azure_blob_parameters,
+  "AzureBlobConfiguration",
+  "csharp"
+);
+@@clientName(
+  KnowledgeSourceUpdate.azure_blob_parameters,
+  "AzureBlobConfiguration",
+  "csharp"
+);
+@@clientName(
+  AzureBlobKnowledgeSourceParameters.ingestion_parameters,
+  "IngestionConfiguration",
+  "csharp"
+);
+@@clientName(
+  AzureBlobKnowledgeSourceUpdateParameters.ingestion_parameters,
+  "IngestionConfiguration",
+  "csharp"
+);
+@@clientName(WebKnowledgeSource.web_parameters, "WebConfiguration", "csharp");
+@@clientName(
+  KnowledgeSourceUpdate.web_parameters,
+  "WebConfiguration",
+  "csharp"
+);
 // --------------------------------------------------------------------------------
 // Schedules sub‐client
 // --------------------------------------------------------------------------------

@@ -25,6 +25,7 @@ import "../evaluators/routes.tsp";
 import "../insights/routes.tsp";
 import "../memory-stores/routes.tsp";
 import "../model-router/routes.tsp";
+import "../knowledge/routes.tsp";
 import "../models/routes.tsp";
 import "../red-teams/routes.tsp";
 import "../routines/routes.tsp";
@@ -607,6 +608,7 @@ namespace JavaScriptToolCompatibility {
   "ring_timeout",
   "python"
 );
+@@clientName(KnowledgeBaseCorsConfig.max_age_in_seconds, "max_age", "python");
 
 // --------------------------------------------------------------------------------
 // Beta Voice Agent Conversations sub-client
