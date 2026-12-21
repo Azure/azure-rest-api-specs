@@ -1,0 +1,39 @@
+{
+  "operationId": "ManagedComputeCapacityReservations_Get",
+  "title": "GetManagedComputeCapacityReservation",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myRG",
+    "reservationName": "h100-prod",
+    "api-version": "2026-11-15-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-prod",
+        "name": "h100-prod",
+        "type": "Microsoft.CognitiveServices/managedComputeCapacityReservations",
+        "location": "eastus",
+        "sku": {
+          "name": "GlobalManagedCompute",
+          "capacity": 8
+        },
+        "properties": {
+          "scopeId": "",
+          "requestExpiresAt": "2026-12-10T16:00:00Z",
+          "availableCapacity": 8,
+          "usedCapacity": 0,
+          "provisioningState": "Succeeded",
+          "deploymentTypeProperties": {
+            "acceleratorType": "H100_80GB",
+            "capacityAllocation": "Contiguous",
+            "attachedDeployments": {
+              "count": 0,
+              "value": []
+            }
+          }
+        }
+      }
+    }
+  }
+}
