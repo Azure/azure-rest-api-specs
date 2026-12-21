@@ -474,6 +474,7 @@ interface WorkspaceNotification {
   /**
    * Determine if the Notification Recipient User is subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
   @head
   checkEntityExists(...WorkspaceNotificationRecipientUserParameters):
     | NoContentResponse
@@ -529,6 +530,7 @@ interface WorkspaceNotification {
   /**
    * Determine if Notification Recipient Email subscribed to the notification.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
   @head
   workspaceNotificationRecipientEmailCheckEntityExists(
     ...WorkspaceNotificationRecipientEmailParameters,
