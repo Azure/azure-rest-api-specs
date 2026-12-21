@@ -59,6 +59,7 @@ interface BackupResourceStorageConfigsNonCRR {
   /**
    * Updates vault storage model type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @patch(#{ implicitOptionality: false })
   patch is ArmCustomPatchSync<

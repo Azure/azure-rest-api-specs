@@ -82,6 +82,7 @@ interface DelegationSettings {
    * Update Delegation settings.
    */
   #deprecated "deprecated"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     PortalDelegationSettings,

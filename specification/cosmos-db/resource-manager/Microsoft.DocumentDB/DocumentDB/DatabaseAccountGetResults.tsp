@@ -66,6 +66,7 @@ interface DatabaseAccounts {
   /**
    * Updates the properties of an existing Azure Cosmos DB database account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     DatabaseAccountGetResults,
