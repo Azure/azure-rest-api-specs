@@ -1800,5 +1800,7 @@ namespace Azure.AI.Projects {
 @@access(OpenAI.ToolCallCaller, Access.public, "csharp");
 @@access(OpenAI.DirectToolCallCaller, Access.public, "csharp");
 @@access(OpenAI.ProgramToolCallCaller, Access.public, "csharp");
+// The subtype identifies the caller, so the discriminator enum stays internal.
+@@access(OpenAI.ToolCallCallerType, Access.internal, "csharp");
 @@usage(OpenAI.ToolCallCaller, Usage.input | Usage.output | Usage.json);
 @@usage(OpenAI.MCPToolCallStatus, Usage.input | Usage.output | Usage.json);
