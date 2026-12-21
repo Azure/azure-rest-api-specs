@@ -47,6 +47,11 @@ using Microsoft.Migrate;
 
 // C# assessment contracts must be unambiguous before the first package release.
 @@clientName(
+  AssessmentSizingCriterion,
+  "ContainerAppsAssessmentSizingCriterion",
+  "csharp"
+);
+@@clientName(
   PerformanceData,
   "ContainerAppsAssessmentPerformanceConfiguration",
   "csharp"
