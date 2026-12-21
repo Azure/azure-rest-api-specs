@@ -20,6 +20,7 @@ namespace Data.Tables {
     | TablesServiceError;
 
   /** Azure Tables operation template. Supported by both Storage and Cosmos. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing TablesJsonOperation response contract for backward compatibility."
   op TablesJsonOperation<
     TParams extends TypeSpec.Reflection.Model,
     TResponse extends TypeSpec.Reflection.Model
@@ -190,6 +191,7 @@ namespace Data.Tables {
     /**
      * Retrieve a single entity.
      */
+    #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing queryEntityWithPartitionAndRowKey response contract for backward compatibility."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API"
     #suppress "@azure-tools/typespec-azure-core/use-standard-names" "Existing API"
     @get
@@ -393,6 +395,7 @@ namespace Data.Tables {
     /**
      * Insert entity in a table.
      */
+    #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing insertEntity response contract for backward compatibility."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API"
     @post
     @route("/{table}")

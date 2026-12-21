@@ -771,6 +771,7 @@ model NewRelicMonitorResourceUpdate {
   /**
    * The updatable properties of the NewRelicMonitorResource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: NewRelicMonitorResourceUpdateProperties;
 }
 
@@ -1204,6 +1205,7 @@ model TagRuleUpdate {
   /**
    * The updatable properties of the TagRule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties?: TagRuleUpdateProperties;
 }
 

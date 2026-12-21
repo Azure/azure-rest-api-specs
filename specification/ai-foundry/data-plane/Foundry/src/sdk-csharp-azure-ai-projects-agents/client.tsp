@@ -255,8 +255,45 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(
+    VoiceAgentInlineSubagentConfig,
+    "VoiceAgentInlineSubagentConfiguration",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentDelegateSubagentConfig,
+    "VoiceAgentDelegateSubagentConfiguration",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentDefinition.subagent_config,
+    "SubagentConfiguration",
+    "csharp"
+  );
+  @@clientName(
     VoiceAgentAvatarVideoParams,
     "VoiceAgentAvatarVideoParameters",
+    "csharp"
+  );
+  @@clientName(VoiceAgentVoiceConfig, "VoiceAgentVoiceConfiguration", "csharp");
+  @@clientName(
+    VoiceAgentVoiceConfig.custom_lexicon_url,
+    "CustomLexiconUri",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentVoiceConfig.custom_text_normalization_url,
+    "CustomTextNormalizationUri",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentVoiceConfig.custom_text_normalization_url,
+    "CustomTextNormalizationUri",
+    "csharp"
+  );
+  @@clientName(VoiceAgentSystemTool.timeout_seconds, "Timeout", "csharp");
+  @@clientName(
+    VoiceAgentTransferRouting.ring_timeout_seconds,
+    "RingTimeout",
     "csharp"
   );
   @@clientName(OpenAI.InlineSkillParam, "InlineSkill", "csharp");
@@ -269,6 +306,7 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(VersionRefIndicator, "VersionReferenceIndicator", "csharp");
+  @@clientName(VersionIndicatorType.VersionRef, "VersionReference", "csharp");
   @@clientName(
     AgentOptimizationCandidatePromotionInfo,
     "AgentOptimizationCandidatePromotion",
@@ -295,6 +333,7 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(TelemetryEndpointAuth, "TelemetryEndpointAuthentication");
+  @@clientName(TelemetryEndpointKind.OTLP, "Otlp", "csharp");
   @@clientName(TelemetryEndpoint.auth, "Authentication");
   @@clientName(TelemetryEndpoint.data, "ExportedDataTypes");
   @@clientName(
@@ -447,6 +486,9 @@ namespace Azure.AI.Projects {
   );
   @@clientName(VoiceAgentHandoffCondition.delay_ms, "Delay", "csharp");
   @@clientName(VoiceAgentHandoffEdgeState.delay_ms, "Delay", "csharp");
+
+  // Avoid generation of anonymous AzureFunctionDefinitionFunction
+  @@alternateType(AzureFunctionDefinition.function, unknown);
 
   // Align turn-detection flags with the OpenAI SDK.
   @@clientName(

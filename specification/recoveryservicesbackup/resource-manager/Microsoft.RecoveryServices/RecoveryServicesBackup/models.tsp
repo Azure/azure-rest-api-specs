@@ -2152,6 +2152,7 @@ model BackupResourceEncryptionConfig {
   /**
    * Key Vault Subscription Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published request identifies the key vault subscription in the body separately from the backup vault subscription in the path."
   subscriptionId?: string;
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -2438,6 +2439,7 @@ model ProtectedItem {
   /**
    * Unique name of container
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published protected item PUT accepts containerName in both the path and the request body."
   containerName?: string;
 
   /**
@@ -3455,6 +3457,7 @@ model PatchRecoveryPointPropertiesInput {
   /**
    * Expiry time of Recovery Point in UTC.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   expiryTime?: utcDateTime;
 }
 

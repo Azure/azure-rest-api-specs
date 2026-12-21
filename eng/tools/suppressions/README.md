@@ -30,7 +30,7 @@ Each entry supports the following properties:
 
 - `tool` (required) — name of the tool the suppression applies to (matched exactly).
 - `paths` — array of glob patterns, relative to the `suppressions.yaml` file, that the path under
-  analysis must match. Patterns use [minimatch](https://github.com/isaacs/minimatch) syntax.
+  analysis must match. Patterns use Node.js `path.matchesGlob` syntax.
 - `path` — convenience for a single pattern; if present it is inserted at the start of `paths`. At
   least one of `path` or `paths` must be present.
 - `reason` (required) — human-readable explanation for the suppression.
@@ -42,33 +42,15 @@ Each entry supports the following properties:
 Example `suppressions.yaml`:
 
 ```yaml
-- tool: TypeSpecRequirement
-  paths: ["data-plane/Foo/stable/2023-01-01/*.json"]
-  reason: Legacy API version predates the TypeSpec requirement.
-
 - tool: TypeSpecValidation
   reason: Specs added as folder structure v1, not yet converted to v2
   rules: [FolderStructure]
   paths: [Automation.Management]
 ```
 
-Once a service contains TypeSpec-generated Swagger, `TypeSpecRequirement` suppressions cannot
-permit new handwritten API versions. Normally, an API version is new if its directory does not
-exist on `main`. Changes within existing API versions, including newly added Swagger files,
-retain their previous behavior and applicable suppressions.
-
-Folder migrations can retain version-specific suppressions for historical Swagger. A Git-detected
-Swagger rename establishes a relocated API version when it keeps the version identifier within
-the same specification area and API plane. This also permits moves between `preview` and `stable`
-without changing the version identifier. Copies, version changes, and moves across specification
-areas or API planes do not qualify.
-
-Migration is detected across `preview` and `stable` under the directory immediately containing
-those folders, independently of other services and API planes. The check looks for generated
-Swagger in the current checkout.
-
-Services without generated Swagger retain the existing requirement: new handwritten API versions
-require a version-specific suppression. Suppressions for other tools are unaffected.
+`TypeSpecRequirement` cannot be suppressed. Spec Change Policies ignores `TypeSpecRequirement`
+suppressions, so new handwritten API versions always fail. See
+[TypeSpec Requirement](../../../documentation/validation/typespec-requirement.md).
 
 ### Command line
 

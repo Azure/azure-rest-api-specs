@@ -6,7 +6,7 @@ import {
   matchesWorkflowName,
   MONITORED_STATUS_CHECKS,
   selectChecksForEvent,
-  syncMonitoredStatusesImpl,
+  syncMonitoredStatuses,
 } from "../src/set-status.ts";
 import {
   createMockContext,
@@ -125,7 +125,9 @@ describe("selectChecksForEvent", () => {
   });
 });
 
-describe("syncMonitoredStatusesImpl", () => {
+type SyncOptions = Parameters<typeof syncMonitoredStatuses>[0];
+
+describe("syncMonitoredStatuses", () => {
   let core: ReturnType<typeof createMockCore>;
   let github: ReturnType<typeof createMockGithub>;
 
@@ -134,34 +136,48 @@ describe("syncMonitoredStatusesImpl", () => {
     github = createMockGithub();
   });
 
+  function sync(
+    overrides: Partial<Omit<SyncOptions, "workflowRuns" | "listRunArtifacts">> & {
+      workflowRuns?: object[];
+      artifactsByRun?: Record<number, string[]>;
+    } = {},
+  ) {
+    const { workflowRuns = [], artifactsByRun = {}, ...rest } = overrides;
+    return syncMonitoredStatuses({
+      owner: "test-owner",
+      repo: "test-repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      target_url: "https://test.com/run",
+      github,
+      core,
+      checks: [AVOCADO_CHECK],
+      prLabels: [],
+      workflowRuns: workflowRuns as SyncOptions["workflowRuns"],
+      listRunArtifacts: (runId) =>
+        Promise.resolve((artifactsByRun[runId] ?? []).map((name) => ({ name }))),
+      ...rest,
+    });
+  }
+
+  function mockCombinedStatuses(
+    statuses: { context: string; state: string; description: string | null; target_url: string }[],
+  ) {
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: { statuses, total_count: statuses.length },
+    });
+  }
+
   it.each([null, undefined, "", "abc123"])("throws when head_sha is %o", async (head_sha) => {
-    await expect(
-      syncMonitoredStatusesImpl({
-        owner: "test-owner",
-        repo: "test-repo",
-        head_sha: head_sha as string,
-        issue_number: 123,
-        target_url: "https://test.com/run",
-        github,
-        core,
-        checks: [AVOCADO_CHECK],
-      }),
-    ).rejects.toThrow("head_sha is not a valid full git SHA");
+    await expect(sync({ head_sha: head_sha as string })).rejects.toThrow(
+      "head_sha is not a valid full git SHA",
+    );
   });
 
   it.each([null, undefined, NaN, 0, -1])("throws when issue_number is %o", async (issue_number) => {
-    await expect(
-      syncMonitoredStatusesImpl({
-        owner: "test-owner",
-        repo: "test-repo",
-        head_sha: fullGitSha,
-        issue_number: issue_number as number,
-        target_url: "https://test.com/run",
-        github,
-        core,
-        checks: [AVOCADO_CHECK],
-      }),
-    ).rejects.toThrow("issue_number must be a positive integer");
+    await expect(sync({ issue_number: issue_number as number })).rejects.toThrow(
+      "issue_number must be a positive integer",
+    );
   });
 
   it.each([
@@ -197,40 +213,29 @@ describe("syncMonitoredStatusesImpl", () => {
   ])(
     "maps analyzer state (%s, %s, %o) => %s (%s)",
     async (checkStatus, checkConclusion, expectedState, artifactNames, expectedUrl) => {
-      if (checkStatus) {
-        github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+      if (checkConclusion === CheckConclusion.FAILURE) {
+        github.rest.actions.listJobsForWorkflowRun.mockResolvedValue({
           data: [
-            {
-              id: 42,
-              name: "Swagger Avocado - Analyze Code",
-              status: checkStatus,
-              conclusion: checkConclusion,
-              updated_at: "2026-01-01",
-              html_url: "https://test.com/workflow_run_html_url",
-            },
+            { conclusion: CheckConclusion.FAILURE, html_url: "https://test.com/job_html_url" },
           ],
         });
-        github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
-          data: artifactNames.map((name) => ({ name })),
-        });
-        if (checkConclusion === CheckConclusion.FAILURE) {
-          github.rest.actions.listJobsForWorkflowRun.mockResolvedValue({
-            data: [
-              { conclusion: CheckConclusion.FAILURE, html_url: "https://test.com/job_html_url" },
-            ],
-          });
-        }
       }
 
-      const result = await syncMonitoredStatusesImpl({
-        owner: "test-owner",
-        repo: "test-repo",
-        head_sha: fullGitSha,
-        issue_number: 123,
+      const result = await sync({
         target_url: "https://test.com/set_status_url",
-        github,
-        core,
-        checks: [AVOCADO_CHECK],
+        workflowRuns: checkStatus
+          ? [
+              {
+                id: 42,
+                name: "Swagger Avocado - Analyze Code",
+                status: checkStatus,
+                conclusion: checkConclusion,
+                updated_at: "2026-01-01",
+                html_url: "https://test.com/workflow_run_html_url",
+              },
+            ]
+          : [],
+        artifactsByRun: { 42: artifactNames },
       });
 
       expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith({
@@ -246,12 +251,26 @@ describe("syncMonitoredStatusesImpl", () => {
     },
   );
 
-  it("shares API reads across checks, links approved statuses to the analyzer report, and skips unchanged writes", async () => {
-    github.rest.issues.listLabelsOnIssue.mockResolvedValue({
-      data: [{ name: "Approved-Avocado" }],
-    });
-    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
-      data: [
+  it("links approved statuses to the analyzer report and skips unchanged writes", async () => {
+    mockCombinedStatuses([
+      {
+        context: "Swagger LintDiff",
+        state: CommitStatusState.SUCCESS,
+        description: null,
+        target_url: "https://test.com/lintdiff-run",
+      },
+      {
+        context: "Swagger ModelValidation",
+        state: CommitStatusState.PENDING,
+        description: null,
+        target_url: "https://test.com/previous-run",
+      },
+    ]);
+
+    await sync({
+      target_url: "https://test.com/current-run",
+      prLabels: ["Approved-Avocado"],
+      workflowRuns: [
         {
           id: 1,
           name: "Swagger Avocado - Analyze Code",
@@ -269,38 +288,7 @@ describe("syncMonitoredStatusesImpl", () => {
           html_url: "https://test.com/lintdiff-run",
         },
       ],
-    });
-    github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
-      data: [{ name: "job-summary" }],
-    });
-    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
-      data: {
-        statuses: [
-          {
-            context: "Swagger LintDiff",
-            state: CommitStatusState.SUCCESS,
-            description: null,
-            target_url: "https://test.com/lintdiff-run",
-          },
-          {
-            context: "Swagger ModelValidation",
-            state: CommitStatusState.PENDING,
-            description: null,
-            target_url: "https://test.com/previous-run",
-          },
-        ],
-        total_count: 2,
-      },
-    });
-
-    await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
-      target_url: "https://test.com/current-run",
-      github,
-      core,
+      artifactsByRun: { 1: ["job-summary"] },
       checks: MONITORED_STATUS_CHECKS.filter((c) =>
         ["Swagger Avocado", "Swagger LintDiff", "Swagger ModelValidation"].includes(
           c.requiredStatusName,
@@ -308,8 +296,6 @@ describe("syncMonitoredStatusesImpl", () => {
       ),
     });
 
-    expect(github.rest.issues.listLabelsOnIssue).toHaveBeenCalledTimes(1);
-    expect(github.rest.actions.listWorkflowRunsForRepo).toHaveBeenCalledTimes(1);
     expect(github.rest.repos.getCombinedStatusForRef).toHaveBeenCalledTimes(1);
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith({
       owner: "test-owner",
@@ -327,14 +313,7 @@ describe("syncMonitoredStatusesImpl", () => {
       .mockRejectedValueOnce(new Error("transient API error"))
       .mockResolvedValueOnce({});
 
-    const result = await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
-      target_url: "https://test.com/run",
-      github,
-      core,
+    const result = await sync({
       checks: MONITORED_STATUS_CHECKS.filter((c) =>
         ["Swagger ModelValidation", "Swagger Avocado"].includes(c.requiredStatusName),
       ),
@@ -358,14 +337,7 @@ describe("syncMonitoredStatusesImpl", () => {
       .mockResolvedValueOnce({})
       .mockRejectedValueOnce(new Error("transient API error"));
 
-    const result = await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
-      target_url: "https://test.com/run",
-      github,
-      core,
+    const result = await sync({
       checks: MONITORED_STATUS_CHECKS.filter((c) =>
         ["Swagger Avocado", "Swagger ModelValidation"].includes(c.requiredStatusName),
       ),
@@ -378,14 +350,7 @@ describe("syncMonitoredStatusesImpl", () => {
   });
 
   it("returns armSignoffRecheckNeeded false for non-ARM checks", async () => {
-    const result = await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
-      target_url: "https://test.com/run",
-      github,
-      core,
+    const result = await sync({
       checks: MONITORED_STATUS_CHECKS.filter(
         (c) => c.requiredStatusName === "TypeSpec Suppressions",
       ),
@@ -395,98 +360,61 @@ describe("syncMonitoredStatusesImpl", () => {
   });
 
   it("avoids ARM signoff loops on unchanged non-targeted runs and preserves targeted retries", async () => {
-    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
-      data: [
-        {
-          id: 10,
-          name: "Swagger Avocado - Analyze Code",
-          status: CheckStatus.COMPLETED,
-          conclusion: CheckConclusion.SUCCESS,
-          updated_at: "2026-01-01",
-          html_url: "https://test.com/avocado-run",
-        },
-      ],
-    });
-    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
-      data: {
-        statuses: [
-          {
-            context: "Swagger Avocado",
-            state: CommitStatusState.SUCCESS,
-            description: null,
-            target_url: "https://test.com/avocado-run",
-          },
-        ],
-        total_count: 1,
+    const workflowRuns = [
+      {
+        id: 10,
+        name: "Swagger Avocado - Analyze Code",
+        status: CheckStatus.COMPLETED,
+        conclusion: CheckConclusion.SUCCESS,
+        updated_at: "2026-01-01",
+        html_url: "https://test.com/avocado-run",
       },
-    });
+    ];
+    mockCombinedStatuses([
+      {
+        context: "Swagger Avocado",
+        state: CommitStatusState.SUCCESS,
+        description: null,
+        target_url: "https://test.com/avocado-run",
+      },
+    ]);
 
     // Unchanged status on workflow_dispatch (empty eventTargetedContexts) -> no ARM loop.
-    const backfillResult = await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
-      target_url: "https://test.com/run",
-      github,
-      core,
-      checks: [AVOCADO_CHECK],
-      eventTargetedContexts: new Set(),
+    expect(await sync({ workflowRuns, eventTargetedContexts: new Set() })).toEqual({
+      armSignoffRecheckNeeded: false,
+      errors: [],
     });
-    expect(backfillResult).toEqual({ armSignoffRecheckNeeded: false, errors: [] });
 
     // Unchanged status on an Avocado-targeted retry -> still signals recheck.
-    const retryResult = await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
-      target_url: "https://test.com/run",
-      github,
-      core,
-      checks: [AVOCADO_CHECK],
-      eventTargetedContexts: new Set(["Swagger Avocado"]),
-    });
-    expect(retryResult).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
+    expect(
+      await sync({ workflowRuns, eventTargetedContexts: new Set(["Swagger Avocado"]) }),
+    ).toEqual({ armSignoffRecheckNeeded: true, errors: [] });
   });
 
   it("preserves existing fallback URL for label-overridden checks without an analyzer run", async () => {
-    github.rest.issues.listLabelsOnIssue.mockResolvedValue({
-      data: [{ name: "Approved-Avocado" }],
-    });
-    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({ data: [] });
-    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
-      data: {
-        statuses: [
-          {
-            context: "Swagger Avocado",
-            state: CommitStatusState.SUCCESS,
-            description: "Found label 'Approved-Avocado'",
-            target_url: "https://test.com/previous-summarize-run",
-          },
-        ],
-        total_count: 1,
+    mockCombinedStatuses([
+      {
+        context: "Swagger Avocado",
+        state: CommitStatusState.SUCCESS,
+        description: "Found label 'Approved-Avocado'",
+        target_url: "https://test.com/previous-summarize-run",
       },
-    });
-
-    const result = await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
+    ]);
+    const options = {
       target_url: "https://test.com/new-summarize-run",
-      github,
-      core,
-      checks: [AVOCADO_CHECK],
-      eventTargetedContexts: new Set(),
-    });
+      prLabels: ["Approved-Avocado"],
+      eventTargetedContexts: new Set<string>(),
+    };
+
+    const result = await sync(options);
 
     expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
     expect(result).toEqual({ armSignoffRecheckNeeded: false, errors: [] });
 
     // Once an analyzer run appears, the status upgrades its target_url to the analyzer report.
-    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
-      data: [
+    const upgradedResult = await sync({
+      ...options,
+      workflowRuns: [
         {
           id: 55,
           name: "Swagger Avocado - Analyze Code",
@@ -496,21 +424,7 @@ describe("syncMonitoredStatusesImpl", () => {
           html_url: "https://test.com/avocado-run",
         },
       ],
-    });
-    github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
-      data: [{ name: "job-summary" }],
-    });
-
-    const upgradedResult = await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
-      target_url: "https://test.com/new-summarize-run",
-      github,
-      core,
-      checks: [AVOCADO_CHECK],
-      eventTargetedContexts: new Set(),
+      artifactsByRun: { 55: ["job-summary"] },
     });
 
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith({
@@ -526,11 +440,27 @@ describe("syncMonitoredStatusesImpl", () => {
   });
 
   it("fails closed on unverified overrides and re-resolves failed job links on rerun attempt 2", async () => {
-    github.rest.issues.listLabelsOnIssue.mockResolvedValue({
-      data: [{ name: "typespec-suppressions-approved" }],
-    });
-    github.rest.actions.listWorkflowRunsForRepo.mockResolvedValue({
+    github.rest.actions.listJobsForWorkflowRun.mockResolvedValue({
       data: [
+        {
+          conclusion: CheckConclusion.FAILURE,
+          html_url: "https://test.com/actions/runs/888/job/1002",
+        },
+      ],
+    });
+    mockCombinedStatuses([
+      {
+        context: "Swagger ModelValidation",
+        state: CommitStatusState.FAILURE,
+        description: null,
+        target_url: "https://test.com/actions/runs/888/job/999?pr=123",
+      },
+    ]);
+
+    await sync({
+      target_url: "https://test.com/current-run",
+      prLabels: ["typespec-suppressions-approved"],
+      workflowRuns: [
         {
           id: 777,
           run_attempt: 1,
@@ -550,41 +480,7 @@ describe("syncMonitoredStatusesImpl", () => {
           html_url: "https://test.com/actions/runs/888",
         },
       ],
-    });
-    github.rest.actions.listWorkflowRunArtifacts.mockImplementation(
-      ({ run_id }: { run_id: number }) =>
-        Promise.resolve({ data: run_id === 777 ? [{ name: "job-summary" }] : [] }),
-    );
-    github.rest.actions.listJobsForWorkflowRun.mockResolvedValue({
-      data: [
-        {
-          conclusion: CheckConclusion.FAILURE,
-          html_url: "https://test.com/actions/runs/888/job/1002",
-        },
-      ],
-    });
-    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
-      data: {
-        statuses: [
-          {
-            context: "Swagger ModelValidation",
-            state: CommitStatusState.FAILURE,
-            description: null,
-            target_url: "https://test.com/actions/runs/888/job/999?pr=123",
-          },
-        ],
-        total_count: 1,
-      },
-    });
-
-    await syncMonitoredStatusesImpl({
-      owner: "test-owner",
-      repo: "test-repo",
-      head_sha: fullGitSha,
-      issue_number: 123,
-      target_url: "https://test.com/current-run",
-      github,
-      core,
+      artifactsByRun: { 777: ["job-summary"] },
       checks: MONITORED_STATUS_CHECKS.filter((c) =>
         ["TypeSpec Suppressions", "Swagger ModelValidation"].includes(c.requiredStatusName),
       ),

@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * Virtual Appliance Site resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualWAN)
 @parentResource(VirtualHub)
 model BgpConnection is SubResourceInstance<BgpConnectionProperties> {
@@ -61,11 +62,13 @@ interface BgpConnections {
   /**
    * Retrieves the details of a Virtual Hub Bgp Connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<BgpConnection, Error = CloudError>;
 
   /**
    * Creates a VirtualHubBgpConnection resource if it doesn't exist else updates the existing VirtualHubBgpConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     BgpConnection,
     Error = CloudError
@@ -74,6 +77,7 @@ interface BgpConnections {
   /**
    * Deletes a VirtualHubBgpConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     BgpConnection,
@@ -87,6 +91,7 @@ interface BgpConnections {
   /**
    * Retrieves the details of all VirtualHubBgpConnections.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     BgpConnection,
     Response = ArmResponse<ListVirtualHubBgpConnectionResults>,
@@ -96,6 +101,8 @@ interface BgpConnections {
   /**
    * Retrieves a list of routes the virtual hub bgp connection has learned.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listLearnedRoutes response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("learnedRoutes")
   listLearnedRoutes is VirtualHubBgpConnectionOps.ActionAsync<
     BgpConnection,
@@ -111,6 +118,8 @@ interface BgpConnections {
   /**
    * Retrieves a list of routes the virtual hub bgp connection is advertising to the specified peer.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAdvertisedRoutes response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("advertisedRoutes")
   listAdvertisedRoutes is VirtualHubBgpConnectionOps.ActionAsync<
     BgpConnection,
