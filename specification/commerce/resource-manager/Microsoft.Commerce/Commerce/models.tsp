@@ -169,6 +169,7 @@ model ErrorResponse {
 /**
  * Price and Metadata information for resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ResourceRateCardInfo {
   /**
    * The currency in which the rates are provided.
@@ -353,6 +354,7 @@ model MonetaryCommitment extends OfferTermInfo {
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-core/no-generic-numeric" "Preserve the existing decimal wire format for compatibility; changing numeric precision requires service review."
   TieredDiscount?: Record<decimal>;
 
   /**

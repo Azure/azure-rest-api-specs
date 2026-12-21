@@ -73,11 +73,22 @@ interface Projects {
         })
       | ErrorResponse
   )
+  @returnTypeChangedFrom(
+    Versions.v2026_11_15_preview,
+
+      | ArmResourceUpdatedResponse<Project>
+      | ArmResourceCreatedResponse<Project>
+      | (ArmAcceptedLroResponse<LroHeaders = ArmCombinedLroHeaders<FinalResult = Project> &
+          Azure.Core.Foundations.RetryAfterHeader> & {
+          @bodyRoot
+          _: Project,
+        })
+      | ErrorResponse
+  )
   create is ArmResourceCreateOrReplaceAsync<
     Project,
     Response =
       | ArmResourceUpdatedResponse<Project>
-      | ArmResourceCreatedResponse<Project>
       | (ArmAcceptedLroResponse<LroHeaders = ArmCombinedLroHeaders<FinalResult = Project> &
           Azure.Core.Foundations.RetryAfterHeader> & {
           @bodyRoot
@@ -88,6 +99,7 @@ interface Projects {
   /**
    * Updates a Cognitive Services Project
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "'create' returns no response body, matching existing service endpoint behavior"
   @tag("CognitiveServicesProjects")
   @patch(#{ implicitOptionality: false })

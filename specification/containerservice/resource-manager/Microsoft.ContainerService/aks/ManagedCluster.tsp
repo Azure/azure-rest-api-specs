@@ -13,6 +13,7 @@ namespace Microsoft.ContainerService;
 /**
  * The list of available versions for an agent pool.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AgentPoolAvailableVersions {
   /**
    * The ID of the agent pool version list.
@@ -84,6 +85,15 @@ model RunCommandRequest {
   /**
    * AuthToken issued for AKS AAD Server App.
    */
+  @renamedFrom(Versions.v2026_09_01, "clusterToken")
+  @removed(Versions.v2026_09_01)
+  legacyClusterToken?: string;
+
+  /**
+   * AuthToken issued for AKS AAD Server App.
+   */
+  @secret
+  @added(Versions.v2026_09_01)
   clusterToken?: string;
 }
 
@@ -216,6 +226,13 @@ model PrivateLinkResourcesListResult {
    */
   @pageItems
   value?: PrivateLinkResource[];
+
+  /**
+   * The link to the next page, if any. Omitted when all results are returned in a single response.
+   */
+  @added(Versions.v2026_09_01)
+  @nextLink
+  nextLink?: url;
 }
 
 /**
@@ -323,7 +340,8 @@ interface ManagedClusters {
        * ignore-pod-disruption-budget=true to delete those pods on a node without considering Pod Disruption Budget
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Property name maintained for backward compatibility with existing API versions"
-      @added(Versions.v2026_08_02_preview)
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ManagedClusters.delete.ignore-pod-disruption-budget retains the ignore-pod-disruption-budget query parameter for DELETE operations; preserve wire compatibility."
+      @added(Versions.v2026_09_02_preview)
       @query("ignore-pod-disruption-budget")
       `ignore-pod-disruption-budget`?: boolean;
     }
@@ -376,6 +394,7 @@ interface ManagedClusters {
        * server fqdn type for credentials to be returned
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Property name maintained for backward compatibility with existing API versions"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listClusterAdminCredentials POST contract uses server-fqdn in the query; preserve wire compatibility."
       @query("server-fqdn")
       `server-fqdn`?: string;
     }
@@ -395,12 +414,14 @@ interface ManagedClusters {
        * server fqdn type for credentials to be returned
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Property name maintained for backward compatibility with existing API versions"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listClusterUserCredentials POST contract uses server-fqdn in the query; preserve wire compatibility."
       @query("server-fqdn")
       `server-fqdn`?: string;
 
       /**
        * Only apply to AAD clusters, specifies the format of returned kubeconfig. Format 'azure' will return azure auth-provider kubeconfig; format 'exec' will return exec format kubeconfig, which requires kubelogin binary in the path.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listClusterUserCredentials POST contract uses format in the query; preserve wire compatibility."
       @query("format")
       format?: Format;
     }
@@ -420,6 +441,7 @@ interface ManagedClusters {
        * server fqdn type for credentials to be returned
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Property name maintained for backward compatibility with existing API versions"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listClusterMonitoringUserCredentials POST contract uses server-fqdn in the query; preserve wire compatibility."
       @query("server-fqdn")
       `server-fqdn`?: string;
     }
@@ -572,7 +594,7 @@ interface ManagedClusters {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Keeping both 202 and 204 responses for passing the lintdiff validator. See https://github.com/Azure/azure-openapi-validator/issues/809"
   @tag("ManagedClusters")
-  @added(Versions.v2026_08_02_preview)
+  @added(Versions.v2026_09_02_preview)
   rebalanceLoadBalancers is ArmResourceActionAsync<
     ManagedCluster,
     RebalanceLoadBalancersRequestBody,
@@ -584,6 +606,8 @@ interface ManagedClusters {
   /**
    * See [supported Kubernetes versions](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions) for more details about the version lifecycle.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentPools.getAvailableAgentPoolVersions; renaming it would change the client API."
   @tag("AgentPools")
   @get
   @action("availableAgentPoolVersions")
@@ -597,10 +621,12 @@ interface ManagedClusters {
   /**
    * To learn more about private clusters, see: https://docs.microsoft.com/azure/aks/private-clusters
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/private-link-resource-schema" "Back compat: Published AKS privateLinkResources response schema uses top-level properties instead of a properties envelope."
   @tag("privateLinkResources")
   @get
   @action("privateLinkResources")
   @summary("Gets a list of private link resources in the specified managed cluster.")
+  @list
   privateLinkResourcesList is ArmResourceActionSync<
     ManagedCluster,
     void,
@@ -625,7 +651,7 @@ interface ManagedClusters {
   @list
   @get
   @action("operations")
-  @added(Versions.v2026_08_02_preview)
+  @added(Versions.v2026_09_02_preview)
   operationStatusResultList is ArmResourceActionSync<
     ManagedCluster,
     void,
@@ -638,7 +664,7 @@ interface ManagedClusters {
   @tag("ManagedClusters")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/operations/{operationId}")
-  @added(Versions.v2026_08_02_preview)
+  @added(Versions.v2026_09_02_preview)
   operationStatusResultGet is ManagedClusterOps.ActionSync<
     ManagedCluster,
     void,
@@ -654,7 +680,7 @@ interface ManagedClusters {
   >;
 }
 
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Legacy routing helper consumed by the decorated ManagedClusters resource interface; it does not expose independent resource operations."
 interface ManagedClusterOps
   extends Azure.ResourceManager.Legacy.RoutedOperations<
       {

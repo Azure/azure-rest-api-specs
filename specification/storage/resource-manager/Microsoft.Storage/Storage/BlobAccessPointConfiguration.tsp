@@ -339,6 +339,7 @@ model BlobAccessPointAccessKeyAuthPropertiesUpdate
 @discriminator("sourceType")
 @doc("Information about the data source exposed through a Blob Access Point.")
 model BlobAccessPointSourcePropertiesUpdate {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The source type. This value determines the remaining shape of the source object.")
   sourceType: BlobAccessPointSourceType;
 }

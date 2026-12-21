@@ -273,6 +273,11 @@ using Microsoft.Storage;
   Azure.Core.azureLocation,
   "csharp"
 );
+@@alternateType(
+  BlobAccessPointPrivateLinkConnectionProperties.privateLinkLocation,
+  Azure.Core.azureLocation,
+  "csharp"
+);
 @@clientName(
   UsagesOperationGroup.listByLocation,
   "GetUsagesByLocation",
@@ -300,6 +305,7 @@ using Microsoft.Storage;
 @clientName("ManagementPolicyName", "csharp")
 union CSharpManagementPolicyName {
   /** Default. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Default: "default",
 }
 
@@ -310,6 +316,7 @@ union CSharpManagementPolicyName {
 @clientName("BlobInventoryPolicyName", "csharp")
 union CSharpBlobInventoryPolicyName {
   /** Default. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Default: "default",
 }
 
@@ -389,6 +396,11 @@ union CSharpBlobInventoryPolicyName {
 );
 @@clientName(Reason, "StorageAccountNameUnavailableReason", "csharp");
 @@clientName(
+  Azure.ResourceManager.ResourceProvisioningState,
+  "StorageResourceProvisioningState",
+  "csharp"
+);
+@@clientName(
   ContextCacheCheckNameAvailabilityFailureReason,
   "ContextCacheNameUnavailableReason",
   "csharp"
@@ -436,6 +448,11 @@ union CSharpBlobInventoryPolicyName {
 // C# SAS casing: new generator preserves uppercase SAS, prior GA used Sas
 @@clientName(StorageAccounts.listAccountSAS, "GetAccountSas", "csharp");
 @@clientName(StorageAccounts.listServiceSAS, "GetServiceSas", "csharp");
+@@clientName(
+  BlobAccessPointConnectionTests.testProposedConnection,
+  "TestBlobAccessPointProposedConnection",
+  "csharp"
+);
 @@clientName(ImmutableStorageWithVersioning.timeStamp, "timestamp", "java");
 @@clientName(FileShareRecommendations.baseIOPS, "baseIops", "java");
 @@clientName(AccountSasParameters.signedIp, "ipAddressOrRange", "java");
@@ -462,6 +479,7 @@ union CSharpBlobInventoryPolicyName {
 /**
  * Get properties of specified deleted account resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
@@ -487,6 +505,7 @@ op getDeletedAccountCustomized(
 /**
  * Get properties of specified deleted account resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"
@@ -1020,12 +1039,12 @@ namespace Azure.ResourceManager.Models {
 );
 @@clientName(
   BlobAccessPointRemoteAuthPropertiesUpdate,
-  "BlobAccessPointRemoteAuthPropertiesPatch",
+  "BlobAccessPointRemoteAuthenticationPropertiesPatch",
   "csharp"
 );
 @@clientName(
   BlobAccessPointAccessKeyAuthPropertiesUpdate,
-  "BlobAccessPointAccessKeyAuthPropertiesPatch",
+  "BlobAccessPointAccessKeyAuthenticationPropertiesPatch",
   "csharp"
 );
 @@clientName(
@@ -1142,12 +1161,125 @@ namespace Azure.ResourceManager.Models {
 // ManagementPolicy flattened property access
 @@clientName(ManagementPolicySchema.rules, "Rules", "csharp");
 
+// Expand authentication names only within the new Blob Access Point family.
+@@clientName(
+  BlobAccessPointRemoteAuthType,
+  "BlobAccessPointRemoteAuthenticationType",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointRemoteAuthProperties,
+  "BlobAccessPointRemoteAuthenticationProperties",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointAccessKeyAuthProperties,
+  "BlobAccessPointAccessKeyAuthenticationProperties",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointRemoteAuthProperties.authType,
+  "AuthenticationType",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointAccessKeyAuthProperties.authType,
+  "AuthenticationType",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointRemoteAuthPropertiesUpdate.authType,
+  "AuthenticationType",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointAccessKeyAuthPropertiesUpdate.authType,
+  "AuthenticationType",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointNetAppOntapSourceProperties.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointAzureNetAppFilesSourceProperties.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointDellOneFsSourceProperties.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointQumuloSourceProperties.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointCommvaultSourceProperties.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointNasuniSourceProperties.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointGenericS3SourceProperties.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointNetAppOntapSourcePropertiesUpdate.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointAzureNetAppFilesSourcePropertiesUpdate.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointDellOneFsSourcePropertiesUpdate.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointQumuloSourcePropertiesUpdate.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointCommvaultSourcePropertiesUpdate.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointNasuniSourcePropertiesUpdate.auth,
+  "Authentication",
+  "csharp"
+);
+@@clientName(
+  BlobAccessPointGenericS3SourcePropertiesUpdate.auth,
+  "Authentication",
+  "csharp"
+);
+
 // @@alternateType decorators for C# backward compat types
 @@alternateType(ResourceAccessRule.resourceId, armResourceIdentifier, "csharp");
 @@alternateType(VirtualNetworkRule.id, armResourceIdentifier, "csharp");
 @@alternateType(PrivateEndpoint.id, armResourceIdentifier, "csharp");
 @@alternateType(ResourceAccessRule.tenantId, uuid, "csharp");
 @@alternateType(ActiveDirectoryProperties.domainGuid, uuid, "csharp");
+@@alternateType(BlobAccessPointConnectionTestRequest.uniqueId, uuid, "csharp");
+@@alternateType(
+  BlobAccessPointConfigurationProperties.uniqueId,
+  uuid,
+  "csharp"
+);
 @@alternateType(EncryptionScopeKeyVaultProperties.keyUri, url, "csharp");
 @@alternateType(KeyVaultProperties.keyvaulturi, url, "csharp");
 @@alternateType(

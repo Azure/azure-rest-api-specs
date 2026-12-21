@@ -60,6 +60,7 @@ interface RecommendationRules {
   /**
    * Description for Get a recommendation rule for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a recommendation rule for an app.")
   getRuleDetailsByHostingEnvironment is RecommendationRuleOps.Read<
     RecommendationRule,
@@ -67,12 +68,14 @@ interface RecommendationRules {
       /**
        * Specify <code>true</code> to update the last-seen timestamp of the recommendation object.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing RecommendationRules.getRuleDetailsByHostingEnvironment.updateSeen retains the updateSeen query parameter for GET operations; preserve wire compatibility."
       @query("updateSeen")
       updateSeen?: boolean;
 
       /**
        * The GUID of the recommendation object if you query an expired one. You don't need to specify it to query an active entry.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing RecommendationRules.getRuleDetailsByHostingEnvironment.recommendationId retains the recommendationId query parameter for GET operations; preserve wire compatibility."
       @query("recommendationId")
       recommendationId?: string;
     },
@@ -82,6 +85,8 @@ interface RecommendationRules {
   /**
    * Description for Disables the specific rule for a web site permanently.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Recommendations.disableRecommendationForHostingEnvironment; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Disables the specific rule for a web site permanently.")
   @action("disable")
   disableRecommendationForHostingEnvironment is RecommendationRuleOps.ActionSync<
@@ -94,6 +99,7 @@ interface RecommendationRules {
       /**
        * Site name
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing disableRecommendationForHostingEnvironment POST contract uses environmentName in the query; preserve wire compatibility."
       @query("environmentName")
       environmentName: string;
     },
@@ -130,6 +136,7 @@ interface Recommendations {
   /**
    * Description for Get a recommendation rule for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a recommendation rule for an app.")
   getRuleDetailsByWebApp is RecommendationOps.Read<
     RecommendationRule,
@@ -137,12 +144,14 @@ interface Recommendations {
       /**
        * Specify <code>true</code> to update the last-seen timestamp of the recommendation object.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Recommendations.getRuleDetailsByWebApp.updateSeen retains the updateSeen query parameter for GET operations; preserve wire compatibility."
       @query("updateSeen")
       updateSeen?: boolean;
 
       /**
        * The GUID of the recommendation object if you query an expired one. You don't need to specify it to query an active entry.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Recommendations.getRuleDetailsByWebApp.recommendationId retains the recommendationId query parameter for GET operations; preserve wire compatibility."
       @query("recommendationId")
       recommendationId?: string;
     },
@@ -152,6 +161,8 @@ interface Recommendations {
   /**
    * Description for Disables the specific rule for a web site permanently.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Recommendations.disableRecommendationForSite; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Disables the specific rule for a web site permanently.")
   @action("disable")
   disableRecommendationForSite is RecommendationOps.ActionSync<

@@ -50,6 +50,7 @@ interface Alerts {
   /**
    * Get information related to a specific alert.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published AlertsManagementErrorResponse payload."
   @summary("Get a specific alert.")
   getByIdTenant is AlertOps.Read<
     Alert,
@@ -59,6 +60,8 @@ interface Alerts {
   /**
    * Get the history of an alert, which captures any monitor condition changes (Fired/Resolved), alert state changes (New/Acknowledged/Closed) and applied action rules for that particular alert.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published AlertsManagementErrorResponse payload."
   @get
   @action("history")
   getHistoryTenant is AlertOps.ActionSync<
@@ -71,6 +74,7 @@ interface Alerts {
   /**
    * Change the state of an alert.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published AlertsManagementErrorResponse payload."
   @action("changestate")
   changeStateTenant is AlertOps.ActionSync<
     Alert,
@@ -80,6 +84,7 @@ interface Alerts {
       /**
        * New state of the alert.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing changeStateTenant POST contract uses newState in the query; preserve wire compatibility."
       @query("newState")
       newState: AlertState;
     },
@@ -131,6 +136,7 @@ interface AlertGetAllTenantOperation {
   /**
    * List all existing alerts, where the results can be filtered on the basis of multiple parameters (e.g. time range). The results can then be sorted on the basis specific fields, with the default being lastModifiedDateTime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published AlertsManagementErrorResponse payload."
   getAllTenant is GetAllTenantOps.List<
     Alert,
     Parameters = {
@@ -246,6 +252,7 @@ interface AlertOperationGroup {
   /**
    * Get information related to a specific alert. If scope is a deleted resource then please use scope as parent resource of the delete resource. For example if my alert id is '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/virtualMachines/vm1/providers/Microsoft.AlertsManagement/alerts/{alertId}' and 'vm1' is deleted then if you want to get alert by id then use parent resource of scope. So in this example get alert by id call will look like this: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AlertsManagement/alerts/{alertId}'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published AlertsManagementErrorResponse payload."
   @summary("Get a specific alert.")
   getById is AlertOperationGroupOps.Read<
     Alert,
@@ -255,6 +262,7 @@ interface AlertOperationGroup {
   /**
    * List all existing alerts, where the results can be filtered on the basis of multiple parameters (e.g. time range). The results can then be sorted on the basis specific fields, with the default being lastModifiedDateTime.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published AlertsManagementErrorResponse payload."
   getAll is AlertOperationGroupOps.List<
     Alert,
     Parameters = {
@@ -367,6 +375,7 @@ interface AlertOperationGroup {
   /**
    * Change the state of an alert. If scope is a deleted resource then please use scope as parent resource of the delete resource. For example if my alert id is '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/virtualMachines/vm1/providers/Microsoft.AlertsManagement/alerts/{alertId}' and 'vm1' is deleted then if you want to change state of this particular alert then use parent resource of scope. So in this example change state call will look like this: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AlertsManagement/alerts/{alertId}'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published AlertsManagementErrorResponse payload."
   #suppress "@azure-tools/typespec-client-generator-core/duplicate-client-name-warning" "Tenant variant uses same C# name; resolved by separate resource class"
   @action("changestate")
   changeState is AlertOperationGroupOps.ActionSync<
@@ -377,6 +386,7 @@ interface AlertOperationGroup {
       /**
        * New state of the alert.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing changeState POST contract uses newState in the query; preserve wire compatibility."
       @query("newState")
       newState: AlertState;
     },
@@ -387,6 +397,8 @@ interface AlertOperationGroup {
   /**
    * Get the history of an alert, which captures any monitor condition changes (Fired/Resolved), alert state changes (New/Acknowledged/Closed) and applied action rules for that particular alert. If scope is a deleted resource then please use scope as parent resource of the delete resource. For example if my alert id is '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/virtualMachines/vm1/providers/Microsoft.AlertsManagement/alerts/{alertId}' and 'vm1' is deleted then if you want to get history of this particular alert then use parent resource of scope. So in this example get history call will look like this: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AlertsManagement/alerts/{alertId}/history'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published AlertsManagementErrorResponse payload."
   #suppress "@azure-tools/typespec-client-generator-core/duplicate-client-name-warning" "Tenant variant uses same C# name; resolved by separate resource class"
   @get
   @action("history")

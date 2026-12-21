@@ -35,6 +35,7 @@ interface Recommendations {
   /**
    * Gets a recommendation by its id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("recommendations")
   singleRecommendation is Extension.Read<
     workspaceExternalResource,
@@ -45,6 +46,7 @@ interface Recommendations {
   /**
    * Patch a recommendation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("recommendations")
   @patch(#{ implicitOptionality: false })
   recommendation is Extension.CustomPatchSync<
@@ -57,6 +59,7 @@ interface Recommendations {
   /**
    * Gets a list of all recommendations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("recommendations")
   list is Extension.ListByTarget<
     workspaceExternalResource,
@@ -68,6 +71,7 @@ interface Recommendations {
   /**
    * Reevaluate a recommendation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("triggerEvaluation")
   @tag("recommendations")
   reevaluateRecommendation is Extension.ActionSync<

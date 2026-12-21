@@ -91,8 +91,9 @@ One cross-cutting reference is scoped by consumer rather than by plane:
   to ARM reviewers in both interactive and autonomous modes. Direct interactive
   posting and deferred gh-aw `safe-outputs` have different post-post
   verification mechanics, but they share the same canonical finding,
-  cross-session deduplication, and contradiction-clarification contract. The
-  data-plane reviewer is advisory and does not use ARM reconciliation.
+  cross-session deduplication, contradiction-clarification, and single-review-body
+  summary contract. The data-plane reviewer is advisory and does not use ARM
+  reconciliation.
 
 ## ARM cross-session reconciliation
 
@@ -117,12 +118,15 @@ rationale records material non-identity differences (for example, shifted line
 number, top-level versus inline surface, human origin, or missing marker) and
 states why they do not make the finding new. Line movement does not make a
 finding new, but it does select the action. Apply this precedence:
-`CLARIFY-CONFLICT` for incompatible guidance, the applicable line-shift action
-for a shifted inline anchor, `SKIP-COVERED` for other actionable coverage, then
-`POST-NEW`. Use these canonical actions:
+`CLARIFY-CONFLICT` for incompatible guidance, `SKIP-COVERED` for a verified
+addressed approval exception with unchanged scope even if its anchor shifted,
+the applicable line-shift action for an active finding at a shifted inline
+anchor, `SKIP-COVERED` for other actionable coverage, then `POST-NEW`. Use these
+canonical actions:
 
 - `SKIP-COVERED`: actionable prior feedback already covers the same finding.
-  No matching inline anchor shifted. Do not post another standalone finding.
+  No matching inline anchor shifted, or the shared addressed-exception
+  criteria are verified with unchanged scope. Do not post another standalone finding.
   Use the literal `SKIP-COVERED` token even for human-authored top-level
   comments, review bodies, resolved threads, or marker-free feedback.
 - `REPLY-LINE-SHIFT`: a human-origin inline finding still applies at a moved
@@ -380,7 +384,7 @@ These documents in this repo provide additional context:
 - [OpenAPI authoring automated guidelines](../../../documentation/openapi-authoring-automated-guidelines.md)
 - [Swagger extensions](https://github.com/Azure/autorest/blob/main/docs/extensions/readme.md)
 - [CI fix guide](../../../documentation/ci-fix.md)
-- [TypeSpec dev process](https://github.com/Azure/azure-rest-api-specs/wiki/Azure-REST-API,-SDK-development-process-with-TypeSpec)
+- [TypeSpec dev process](../../../documentation/contributing/typespec-development-process.md)
 
 ## Relationship to Instruction Files
 

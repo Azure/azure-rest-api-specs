@@ -18,6 +18,8 @@ interface DeploymentsOperationGroup {
   /**
    * Calculate the hash of the given template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing calculateTemplateHash retains its request-body shape; preserve wire compatibility."
   @tag("Deployments")
   @autoRoute
   calculateTemplateHash is ArmProviderActionSync<
@@ -32,6 +34,8 @@ interface DeploymentOperationsOperationGroup {
   /**
    * Gets a deployments operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "For backward compatibility"
@@ -63,6 +67,8 @@ interface DeploymentOperationsOperationGroup {
   /**
    * Gets all deployments operations for a deployment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @tag("DeploymentOperations")
   @route("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/deployments/{deploymentName}/operations")
   @get

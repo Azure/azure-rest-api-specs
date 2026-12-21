@@ -74,6 +74,7 @@ interface ComputeResources {
   /**
    * Updates properties of a compute. This call will overwrite a compute if it exists. This is a nonrecoverable operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "LRO final state pattern matches existing API behavior"
   @Azure.Core.useFinalStateVia("location")
   @patch(#{ implicitOptionality: false })
@@ -94,6 +95,7 @@ interface ComputeResources {
       /**
        * Delete the underlying compute if 'Delete', or detach the underlying compute from workspace if 'Detach'.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ComputeResources.delete.underlyingResourceAction retains the underlyingResourceAction query parameter for DELETE operations; preserve wire compatibility."
       @query("underlyingResourceAction")
       underlyingResourceAction: UnderlyingResourceAction;
     },
@@ -121,6 +123,8 @@ interface ComputeResources {
   /**
    * Updates the custom services list. The list of custom services provided shall be overwritten.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Compute_UpdateCustomServices POST response is HTTP 200 without a body."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing updateCustomServices retains its request-body shape; preserve wire compatibility."
   @removed(Versions.v2025_12_01)
   @added(Versions.v2026_01_15_preview)
   @removed(Versions.v2026_03_01)
@@ -164,6 +168,8 @@ interface ComputeResources {
   /**
    * Update Data Mounts of a Machine Learning compute.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Compute_UpdateDataMounts POST response is HTTP 200 without a body."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-model-request-body" "Back compat: Existing updateDataMounts retains its request-body shape; preserve wire compatibility."
   @removed(Versions.v2025_12_01)
   @added(Versions.v2026_01_15_preview)
   @removed(Versions.v2026_03_01)
@@ -218,6 +224,7 @@ interface ComputeResources {
   /**
    * Updates the idle shutdown setting of a compute instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Compute_UpdateIdleShutdownSetting POST response is HTTP 200 without a body."
   @removed(Versions.v2025_12_01)
   @added(Versions.v2026_01_15_preview)
   @removed(Versions.v2026_03_01)

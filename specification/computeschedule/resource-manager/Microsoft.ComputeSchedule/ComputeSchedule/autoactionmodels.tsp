@@ -177,6 +177,7 @@ model NotificationProperties {
   @doc("The language the notification should be sent on.")
   language: Language;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Tells if the notification is enabled or not.")
   disabled?: boolean = false;
 }

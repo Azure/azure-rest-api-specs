@@ -198,6 +198,7 @@ interface Jobs {
     /**
      * OData filter options.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing export POST contract uses $filter in the query; preserve wire compatibility."
     @query("$filter")
     $filter?: string,
   ): ArmAcceptedResponse<ExtraHeaders = {}> | ErrorResponse;
@@ -366,6 +367,7 @@ interface ProtectionContainerRefreshOperationResults {
   /**
    * Provides the result of the refresh operation triggered by the BeginRefresh operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 204 response without a 200 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/operationResults/{operationId}")
   @get
@@ -463,6 +465,7 @@ interface ProtectionContainersOperationGroup {
     /**
      * OData filter options.
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing refresh POST contract uses $filter in the query; preserve wire compatibility."
     @query("$filter")
     $filter?: string,
   ): ArmAcceptedResponse<ExtraHeaders = {}> | ErrorResponse;
@@ -476,6 +479,7 @@ interface BackupOperationResults {
    * successful completion, the status code will be OK. This method expects OperationID as an argument. OperationID is
    * part of the Location header of the operation response.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 204 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupOperationResults/{operationId}")

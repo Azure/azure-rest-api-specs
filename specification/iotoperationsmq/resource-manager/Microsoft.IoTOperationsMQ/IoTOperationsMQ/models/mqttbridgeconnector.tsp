@@ -73,6 +73,7 @@ model MqttBridgeRemoteBrokerConnectionSpec {
   @doc("The endpoint of remote broker to connect to.")
   endpoint: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Protocol for remote connection.")
   protocol?: MqttBridgeRemoteBrokerProtocol = MqttBridgeRemoteBrokerProtocol.mqtt;
 
@@ -163,6 +164,7 @@ model MqttBridgeRoutes {
   @doc("Name of the route.")
   name: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Qos for MQTT connection.")
   @minValue(0)
   @maxValue(2)

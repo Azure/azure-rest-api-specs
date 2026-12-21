@@ -20,6 +20,7 @@ interface ManagedClustersOperationGroup {
   /**
    * Contains extra metadata on the version, including supported patch versions, capabilities, available upgrades, and details on preview status of the version
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @summary("Gets a list of supported Kubernetes versions in the specified subscription.")
   @tag("ManagedClusters")
   @autoRoute
@@ -50,7 +51,7 @@ interface TrustedAccessRolesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Adding @armResourceOperations would inject an undesired resource-derived tag on these location-scoped operations."
-@added(Versions.v2026_08_02_preview)
+@added(Versions.v2026_09_02_preview)
 interface ContainerServiceOperationGroup {
   /**
    * Only returns the latest version of each node image. For example there may be an AKSUbuntu-1804gen2containerd-2024.01.26, but only AKSUbuntu-1804gen2containerd-2024.02.02 is visible in this list.
@@ -68,7 +69,7 @@ interface ContainerServiceOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Adding @armResourceOperations would inject an undesired resource-derived tag on these location-scoped operations."
-@added(Versions.v2026_08_02_preview)
+@added(Versions.v2026_09_02_preview)
 interface VmSkusOperationGroup {
   /**
    * Gets the list of VM SKUs accepted by AKS when creating node pools in a specified location. AKS will perform a best effort approach to provision the requested VM SKUs, but availability is not guaranteed.

@@ -131,6 +131,14 @@ union ApplicationType {
   `SAP-HANA`: "SAP-HANA",
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "For backward compatibility"
   ORACLE: "ORACLE",
+
+  /**
+   * Custom application type allows min 2 and max 12 data volumes in a volume group.
+   */
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
+  CUSTOM: "CUSTOM",
 }
 
 /**

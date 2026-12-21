@@ -335,6 +335,10 @@ union DeviceRole {
   @doc("Device Role Management Switch")
   ManagementSwitch: "ManagementSwitch",
 
+  @doc("Device Role Terminal Server (NetworkBootstrapDevice)")
+  @added(Versions.v2026_01_15_preview)
+  TerminalServer: "TerminalServer",
+
   string,
 }
 
@@ -362,6 +366,7 @@ model IcmpConfigurationProperties {
 @doc("Internet Control Message Protocol (ICMP) configuration patch properties")
 @added(Versions.v2024_06_15_preview)
 model IcmpConfigurationPatchProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Internet Control Message Protocol (ICMP) types")
   @minItems(1)
   @removed(Versions.v2025_07_15)

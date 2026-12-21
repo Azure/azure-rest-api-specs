@@ -1,5 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
+import {
+  captureAssessmentRuntime,
+  createRuntimePhaseProvenance,
+  resolvedRuntimeCommand,
+} from "./assessment-runtime.ts";
 import { isMain, parseArgs, readJsonObject, runMain } from "./cli.ts";
 import { readComplianceCatalog } from "./compliance-assessment.ts";
 import {
@@ -118,7 +124,7 @@ function decisionsDraft(modelInput: AssessmentModelInput, declarationNames: Map<
     rationale: "",
   });
   return {
-    schemaVersion: 1,
+    schemaVersion: modelInput.pipelineVersion === 2 ? 2 : 1,
     semanticSummaries: modelInput.semanticReviewUnits.map((unit) => ({
       reviewUnitId: unit.reviewUnitId,
       title: "",
@@ -126,6 +132,16 @@ function decisionsDraft(modelInput: AssessmentModelInput, declarationNames: Map<
     })),
     restDecisions: modelInput.restCandidates.map(decision),
     downstreamDecisions: modelInput.downstreamCandidates.map(decision),
+    ...(modelInput.pipelineVersion === 2
+      ? {}
+      : {
+          sourceReviews: (modelInput.sourceReviewRequests ?? []).map((request) => ({
+            candidateId: request.candidateId,
+            outcome: "__UNRESOLVED__",
+            selectedDeclarationIds: request.deterministicDeclarationIds,
+            rationale: "",
+          })),
+        }),
     ...(modelInput.inferenceRequests.length
       ? {
           inferenceResults: modelInput.inferenceRequests.map((request) => ({
@@ -174,6 +190,7 @@ function canonicalPaths(modelInput: AssessmentModelInput) {
 export function buildAgentWorkspace({ work }: { work: string }) {
   const started = performance.now();
   const root = path.resolve(work);
+  const runtime = captureAssessmentRuntime(import.meta.url);
   const modelInputPath = path.join(root, "model-input.json");
   if (!fs.existsSync(modelInputPath)) throw new Error("Missing model-input.json.");
   const modelInput = readJsonObject(modelInputPath) as AssessmentModelInput;
@@ -184,6 +201,22 @@ export function buildAgentWorkspace({ work }: { work: string }) {
     force: true,
   });
   fs.rmSync(resolveWorkPath(root, "agent-workspace/assessment-judgment.draft.json"), {
+    force: true,
+  });
+  fs.rmSync(resolveWorkPath(root, "agent-workspace/source-association-input.json"), {
+    force: true,
+  });
+  fs.rmSync(resolveWorkPath(root, "agent-workspace/source-association-decisions.draft.json"), {
+    force: true,
+  });
+  fs.rmSync(resolveWorkPath(root, "agent-workspace/source-association-decisions.json"), {
+    force: true,
+  });
+  fs.rmSync(resolveWorkPath(root, "agent-workspace/source-queries"), {
+    recursive: true,
+    force: true,
+  });
+  fs.rmSync(resolveWorkPath(root, "source-association.json"), {
     force: true,
   });
   atomicWriteJson(
@@ -198,6 +231,9 @@ export function buildAgentWorkspace({ work }: { work: string }) {
   const modelInputBytes = fs.statSync(modelInputPath).size;
   const index = {
     schemaVersion: 1,
+    preparationId: randomUUID(),
+    runtime,
+    ...(modelInput.pipelineVersion === 2 ? { pipelineVersion: 2 } : {}),
     comparisonIdentity: comparisonIdentity(modelInput),
     input: {
       path: "model-input.json",
@@ -209,37 +245,98 @@ export function buildAgentWorkspace({ work }: { work: string }) {
       informationalSemanticIntents: modelInput.informationalSemanticIntentIds?.length ?? 0,
       restCandidates: modelInput.restCandidates.length,
       downstreamCandidates: modelInput.downstreamCandidates.length,
+      sourceReviewRequests: modelInput.sourceReviewRequests?.length ?? 0,
       inferenceRequests: modelInput.inferenceRequests.length,
       guidelineRequests: modelInput.complianceSearchRequests.length,
     },
     requiredOutputs: {
       agentDecisions: DECISIONS_FILE,
+      ...(modelInput.pipelineVersion === 2
+        ? {
+            sourceAssociationDecisions: "agent-workspace/source-association-decisions.json",
+          }
+        : {}),
       materialized: {
         inference: modelInput.inferenceRequests.length > 0 ? "inference.json" : null,
         guidelineEvidence: "compliance-search-evidence.json",
         judgment: "assessment-judgment.json",
+        ...(modelInput.pipelineVersion === 2
+          ? { sourceAssociation: "source-association.json" }
+          : {}),
       },
       structuredResult: "assessment.json",
       report: "assessment.html",
       schemas: {
         agentDecisions: "scripts/agent-decisions.schema.json",
+        ...(modelInput.pipelineVersion === 2
+          ? {
+              sourceAssociationDecisions: "scripts/source-association-decisions.schema.json",
+            }
+          : {}),
         inference: "scripts/inference.schema.json",
         guidelineEvidence: "scripts/compliance-search-evidence.schema.json",
         judgment: "scripts/assessment-judgment.schema.json",
       },
+      resolvedSchemas: {
+        agentDecisions: path.join(runtime.root, "scripts", "agent-decisions.schema.json"),
+        ...(modelInput.pipelineVersion === 2
+          ? {
+              sourceAssociationDecisions: path.join(
+                runtime.root,
+                "scripts",
+                "source-association-decisions.schema.json",
+              ),
+            }
+          : {}),
+        inference: path.join(runtime.root, "scripts", "inference.schema.json"),
+        guidelineEvidence: path.join(
+          runtime.root,
+          "scripts",
+          "compliance-search-evidence.schema.json",
+        ),
+        judgment: path.join(runtime.root, "scripts", "assessment-judgment.schema.json"),
+        assessment: path.join(runtime.root, "scripts", "assessment.schema.json"),
+      },
     },
     drafts: {
       agentDecisions: DECISIONS_DRAFT,
+      ...(modelInput.pipelineVersion === 2
+        ? {
+            sourceAssociationDecisions: "agent-workspace/source-association-decisions.draft.json",
+          }
+        : {}),
     },
     materialization: {
       script: "scripts/materialize-assessment-results.ts",
-      command:
-        "node <skill-directory>/scripts/materialize-assessment-results.ts --work <work-directory>",
+      command: resolvedRuntimeCommand(runtime, "scripts/materialize-assessment-results.ts", [
+        "--work",
+        root,
+      ]),
+      ...(modelInput.pipelineVersion === 2
+        ? {
+            querySourceCommand: resolvedRuntimeCommand(
+              runtime,
+              "scripts/materialize-assessment-results.ts",
+              ["--work", root, "--query-source"],
+            ),
+            sourceAssociationCommand: resolvedRuntimeCommand(
+              runtime,
+              "scripts/materialize-assessment-results.ts",
+              ["--work", root, "--source-association"],
+            ),
+          }
+        : {}),
+    },
+    finalization: {
+      script: "scripts/finalize-assessment.ts",
+      command: resolvedRuntimeCommand(runtime, "scripts/finalize-assessment.ts", ["--work", root]),
     },
     serving: {
       script: "scripts/serve-assessment.ts",
-      command:
-        "node <skill-directory>/scripts/serve-assessment.ts --file <work-directory>/assessment.html",
+      command: resolvedRuntimeCommand(runtime, "scripts/serve-assessment.ts", [
+        "--file",
+        path.join(root, "assessment.html"),
+      ]),
       requiredOutput: "http://127.0.0.1:<port>/assessment.html",
       longLived: true,
       readStartupOutputImmediately: true,
@@ -250,22 +347,39 @@ export function buildAgentWorkspace({ work }: { work: string }) {
       informationalSemanticIntentIds: modelInput.informationalSemanticIntentIds ?? [],
       restCandidateIds: modelInput.restCandidates.map((candidate) => candidate.id),
       downstreamCandidateIds: modelInput.downstreamCandidates.map((candidate) => candidate.id),
+      sourceReviewCandidateIds: (modelInput.sourceReviewRequests ?? []).map(
+        (request) => request.candidateId,
+      ),
       inferenceRequestIds: modelInput.inferenceRequests.map((request) => request.requestId),
       guidelineRequestIds: modelInput.complianceSearchRequests.map((request) => request.requestId),
     },
     completionChecklist: [
       "Read model-input.json exactly once.",
       ...(modelInput.inferenceRequests.length
-        ? ["Resolve every inference request in the compact Agent decisions."]
+        ? [
+            "Resolve every inference request in the compact Agent decisions and judge any inferred candidates.",
+          ]
         : []),
+      ...(modelInput.pipelineVersion === 2
+        ? [
+            "Step 2a (Judgment): complete semanticSummaries, restDecisions, downstreamDecisions, inferenceResults (if any), and Azure Guidelines judgments in agent-workspace/agent-decisions.json without sourceReviews.",
+          ]
+        : [
+            "Review deterministic TypeSpec source proposals for every candidate, including inferred candidates; select only canonical declaration IDs.",
+          ]),
       ...(modelInput.complianceSearchRequests.length
         ? [
             "Score the full catalog, fetch the first four retrievable documents with fallback, and complete the compact Agent decisions; use only prefilled intent-scoped declarationNames in complianceJudgments.",
           ]
         : []),
-      "Run materialize-assessment-results.ts and require all materialized Agent artifacts.",
-      "Run finalize-assessment.ts and require validated assessment.json and assessment.html.",
-      "Start serve-assessment.ts as an attached long-lived process, immediately read its startup output without waiting for process completion or a completion notification, and return its localhost URL as the clickable Assessment report link with the absolute assessment.json path.",
+      "Execute materialization.command using its exact executable and args, without substituting another runtime; require all materialized Agent artifacts.",
+      ...(modelInput.pipelineVersion === 2
+        ? [
+            "Step 2b (Source Association in the same AI turn): inspect materialization.command output. If sourceAssociationRequired is false, proceed directly to finalization.command. If sourceAssociationRequired is true, immediately read agent-workspace/source-association-input.json once, optionally run materialization.querySourceCommand (passing --item <item-id> --name <qualified-name> or repeatable --query <item-id>=<qualified-name>), write agent-workspace/source-association-decisions.json (rationale is optional when outcome is keep), and run materialization.sourceAssociationCommand without modifying frozen judgment.",
+          ]
+        : []),
+      "Execute finalization.command using its exact executable and args; require validated assessment.json and assessment.html.",
+      "Execute serving.command using its exact executable and args as an attached long-lived process, immediately read its startup output without waiting for process completion or a completion notification, and return its localhost URL as the clickable Assessment report link with the absolute assessment.json path.",
     ],
     canonicalArtifactHashes: artifactHashes,
   };
@@ -280,6 +394,15 @@ export function buildAgentWorkspace({ work }: { work: string }) {
       agentDecisionsDraft: DECISIONS_DRAFT,
     },
     artifactHashes,
+    runtime,
+    runtimePhases: {
+      preparation: createRuntimePhaseProvenance(root, runtime, [], [INDEX_FILE]),
+    },
+    judgmentArtifactHashes: undefined,
+    sourceInputHash: undefined,
+    sourceQueryHashes: undefined,
+    sourceResultHash: undefined,
+    resultHashes: undefined,
     failure: undefined,
     telemetry: {
       deterministicReadyAt: new Date().toISOString(),

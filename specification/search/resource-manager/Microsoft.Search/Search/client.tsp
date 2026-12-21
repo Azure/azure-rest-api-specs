@@ -32,6 +32,7 @@ model `search-management-request-options` {
 /**
  * Checks whether or not the given search service name is available for use. Search service names must be globally unique since they are part of the service URI (https://<name>.search.windows.net).
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -55,6 +56,7 @@ op servicesCheckNameAvailabilityCustomization(
 /**
  * Checks whether or not the given search service name is available for use. Search service names must be globally unique since they are part of the service URI (https://<name>.search.windows.net).
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -82,6 +84,7 @@ op servicesCheckNameAvailabilityCustomizationForJs(
 /**
  * Get a list of all Azure AI Search quota usages across the subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -103,6 +106,7 @@ op usagesListBySubscriptionCustomization(
 /**
  * Gets the quota usage for a search SKU in the given subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -125,6 +129,7 @@ op usageBySubscriptionSkuCustomization(
 /**
  * Gets a list of all Search services in the given subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -142,6 +147,7 @@ op searchServicesListBySubscriptionCustomization(
 /**
  * Gets a list of all Search services in the given resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -158,9 +164,12 @@ op searchServicesListByResourceGroupCustomization(
 /**
  * Gets the search service with the given name in the given resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Retain the client-only GET signature whose request options carry a header rather than a wire payload."
 @autoRoute
 @get
 @action("searchGetCustomization")
@@ -184,10 +193,12 @@ op searchGetCustomization(
 /**
  * Creates or updates a search service in the given resource group. If the search service already exists, all properties will be updated with the given values.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-action-verb" "Client-only override: retains existing action verb."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: the SDK-only search service customization uses a synthetic PUT action route."
 @autoRoute
 @put
 @action("searchCreateOrUpdateCustomization")
@@ -216,6 +227,7 @@ op searchCreateOrUpdateCustomization(
 /**
  * Updates an existing search service in the given resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -240,8 +252,10 @@ op searchUpdateCustomization(
   /**
    * The definition of the search service to update.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: SearchServiceUpdate,
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "Documented on the request-options model."
   params?: `search-management-request-options`,
 ): ArmResponse<SearchService> | CloudError;
@@ -249,10 +263,14 @@ op searchUpdateCustomization(
 /**
  * Deletes a search service in the given resource group, along with its associated resources.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-action-verb" "Client-only override: retains existing action verb."
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Retain the client-only service DELETE signature whose request options carry a header rather than a wire payload."
 @autoRoute
 @delete
 @action("searchDeleteCustomization")
@@ -276,6 +294,7 @@ op searchDeleteCustomization(
 /**
  * Generates a new query key for the specified search service. You can create up to 50 query keys per service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -308,9 +327,13 @@ op queryKeysCreateCustomization(
 /**
  * Deletes the specified query key. Unlike admin keys, query keys are not regenerated. The process for regenerating a query key is to delete and then recreate it.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Retain the client-only query-key DELETE signature with its explicit void body placeholder."
 @autoRoute
 @delete
 op queryKeysDeleteCustomization(
@@ -340,6 +363,7 @@ op queryKeysDeleteCustomization(
 /**
  * Gets the primary and secondary admin API keys for the specified Azure AI Search service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -367,6 +391,7 @@ op adminKeysGetCustomization(
 /**
  * Returns the list of query API keys for the given Azure AI Search service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -395,9 +420,12 @@ op queryKeysListBySearchServiceCustomization(
 /**
  * Gets a list of all private endpoint connections in the given service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Retain the client-only list signature whose request options carry a header rather than a wire payload."
 @autoRoute
 @get
 @action("privateEndpointConnectionsListByService")
@@ -421,9 +449,11 @@ op privateEndpointConnectionsListByServiceCustomization(
 /**
  * Gets the details of the private endpoint connection to the search service in the given resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Retain the client-only GET signature whose request options carry a header rather than a wire payload."
 @autoRoute
 @get
 op privateEndpointConnectionsGetCustomization(
@@ -452,9 +482,11 @@ op privateEndpointConnectionsGetCustomization(
 /**
  * Updates a private endpoint connection to the search service in the given resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: the SDK-only private endpoint update retains its custom client route."
 @autoRoute
 @put
 op privateEndpointConnectionsUpdateCustomization(
@@ -490,9 +522,14 @@ op privateEndpointConnectionsUpdateCustomization(
 /**
  * Disconnects the private endpoint connection and deletes it from the search service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Retain the client-only private endpoint DELETE signature whose request options carry a header rather than a wire payload."
+#suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
 @autoRoute
 @delete
 op privateEndpointConnectionsDeleteCustomization(
@@ -524,9 +561,12 @@ op privateEndpointConnectionsDeleteCustomization(
 /**
  * Gets a list of all supported private link resource types for the given service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Retain the client-only list signature with its explicit void body placeholder."
 @autoRoute
 @get
 @action("privateLinkResourcesCustomization")
@@ -552,6 +592,7 @@ op privateLinkResourcesListSupportedCustomization(
 /**
  * Regenerates either the primary or secondary admin API key. You can only regenerate one key at a time.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
@@ -584,6 +625,9 @@ op privateLinkResourcesRegenerateCustomization(
 /**
  * Gets a list of all shared private link resources managed by the given service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Retain the client-only list signature whose request options carry a header rather than a wire payload."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "Client-only override: retains client method name."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -611,6 +655,8 @@ op SharedPrivateLinkResourcesListByServiceCustomization(
 /**
  * Gets the details of the shared private link resource managed by the search service in the given resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Retain the client-only GET signature whose request options carry a header rather than a wire payload."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "Client-only override: retains client method name."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
@@ -643,11 +689,13 @@ op SharedPrivateLinkResourcesGetCustomization(
 /**
  * Initiates the creation or update of a shared private link resource managed by the search service in the given resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "Client-only override: retains client method name."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Client-only override, not an ARM resource operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Client-only override: retains async operation headers."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: the SDK-only shared private link update retains its custom client route."
 @autoRoute
 @put
 op SharedPrivateLinkResourcesCreateOrUpdateCustomization(
@@ -691,6 +739,10 @@ op SharedPrivateLinkResourcesCreateOrUpdateCustomization(
 /**
  * Initiates the deletion of the shared private link resource from the search service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Retain the client-only shared private link DELETE signature whose request options carry a header rather than a wire payload."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "Client-only override: retains client method name."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"

@@ -65,11 +65,13 @@ interface NetworkRuleSets {
   /**
    * Gets NetworkRuleSet for a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getNetworkRuleSet is ArmResourceRead<NetworkRuleSet, Error = ErrorResponse>;
 
   /**
    * Create or update NetworkRuleSet for a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Existing PUT operation response codes match the original OpenAPI specification. Changing would be a breaking change for existing clients."
   createOrUpdateNetworkRuleSet is ArmResourceCreateOrReplaceSync<
     NetworkRuleSet,
@@ -80,6 +82,8 @@ interface NetworkRuleSets {
   /**
    * Gets NetworkRuleSet for a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listNetworkRuleSet is NetworkRuleSetsOps.ListSinglePage<
     NetworkRuleSet,
     Response = NetworkRuleSetListResult,

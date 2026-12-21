@@ -2,6 +2,36 @@
 # Remove suppressions as specs are fixed
 
 - tool: TypeSpecValidation
+  rules: [DisallowedFileTypes]
+  reason: Existing voice-event emitter and its regression test, pending relocation outside the service folder
+  paths:
+    - ai-foundry/data-plane/Foundry/emitters/voice-event-reference.mjs
+    - ai-foundry/data-plane/Foundry/emitters/voice-event-reference.test.mjs
+
+- tool: TypeSpecValidation
+  rules: [DisallowedFileTypes]
+  reason: Existing scripts, pending relocation outside the service folder
+  paths:
+    - ai-foundry/data-plane/Foundry/compile_all.cmd
+    - ai-foundry/data-plane/Foundry/compile_all.ps1
+    - azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI/.github/eng/convert-doc-to-jsdoc.ps1
+    - iotoperations/resource-manager/Microsoft.IoTOperations/IoTOperations/eng/openapi-script.sh
+    - portal/resource-manager/Microsoft.Portal/Portal/Scripts/*.ps1
+    - quantum/data-plane/Quantum/eng/**
+
+- tool: TypeSpecValidation
+  rules: [DisallowedFileTypes]
+  reason: Existing non-JSON examples, documentation assets, Terraform samples, and spelling dictionaries
+  paths:
+    - frontdoor/resource-manager/Microsoft.Network/FrontDoor/*/*/assets/frontdoor.svg
+    - impact/resource-manager/Microsoft.Impact/Impact/custom-words.txt
+    - keyvault/data-plane/**/ReleasePolicy-example
+    - kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/legacy/*/*/examples/CreateFluxConfigurationWithAzureBlob
+    - signalr/resource-manager/Microsoft.SignalRService/SignalRService/preview/2024-08-01-preview/terraform/**/main.tf
+    - splitio/resource-manager/custom-words.txt
+    - webpubsub/resource-manager/Microsoft.SignalRService/SignalRService/preview/2024-08-01-preview/terraform/**/main.tf
+
+- tool: TypeSpecValidation
   rules: [FolderStructure]
   sub-rules: [MustUseV2]
   reason: Specs added as folder structure v1, not yet converted to v2

@@ -1,6 +1,7 @@
 import "../common/models.tsp";
 import "../common/servicepatterns.tsp";
 import "./models.tsp";
+import "./diagnostics.tsp";
 
 namespace Azure.AI.Projects;
 using Http;
@@ -18,10 +19,74 @@ alias ListEvaluatorVersionsParameters = {
   limit?: int32 = 20;
 };
 
+alias ListEvaluatorDiagnosticsParameters = {
+  ...OmitProperties<CommonPageQueryParameters, "order" | "limit">;
+
+  @doc("The maximum number of lineage entries to return, between 1 and 100. The default is 20.")
+  @minValue(1)
+  @maxValue(100)
+  @query
+  limit?: int32 = 20;
+
+  @doc("Sort completed diagnostics by `occurred_at`, then diagnostic identifier. The default is `desc`.")
+  @query
+  order?: PageOrder = "desc";
+
+  @doc("Inclusive lower bound for the diagnostic occurrence time, expressed as Unix seconds.")
+  @query
+  start_time?: FoundryTimestamp;
+
+  @doc("Inclusive upper bound for the diagnostic occurrence time, expressed as Unix seconds. Includes all entries occurring within that second.")
+  @query
+  end_time?: FoundryTimestamp;
+
+  @doc("Filter lineage diagnostics by the exact published evaluator version.")
+  @query
+  evaluator_version?: EvaluatorVersionNumber;
+
+  @doc("Filter completed diagnostics for one public rubric dimension identifier.")
+  @minLength(1)
+  @maxLength(128)
+  @query
+  dimension_id?: string;
+
+  @doc("Filter by one or more completed diagnostic types by repeating the query parameter.")
+  @minItems(1)
+  @query(#{ explode: true })
+  type?: EvaluatorDiagnosticType[];
+};
+
 @tag("Evaluators")
 interface Evaluators {
+  /**
+   * Returns immutable publication lineage for the specified evaluator.
+   *
+   * Time, evaluator-version, dimension, and type filters are intersected.
+   * Returns recorded changes from completed evaluator version writes.
+   * Historical backfill and diagnostic calculation jobs are not included.
+   */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.listEvaluatorDiagnostics; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Evaluator diagnostics are immutable completed resources with custom evaluator-scoped filtering."
+  @summary("List evaluator diagnostics")
+  @route("/evaluators/{name}/diagnostics")
+  @get
+  @list
+  @extension("x-ms-foundry-meta", EvaluatorDiagnosticsRequiredPreviews)
+  listDiagnostics is FoundryDataPlaneRequiredPreviewOperation<
+    FoundryFeaturesOptInKeys.evaluations_v1_preview,
+    {
+      @doc("The evaluator name.")
+      @path
+      name: string;
+
+      ...ListEvaluatorDiagnosticsParameters;
+    },
+    CompletedEvaluatorDiagnosticsPage
+  >;
+
   // GET /evaluators/{name}/versions
   /** Returns the available versions for the specified evaluator. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.listEvaluatorVersions; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/verb-conflict" "Resource action used as a building block."
   @summary("List evaluator versions")
   @Rest.action("versions")
@@ -36,6 +101,7 @@ interface Evaluators {
 
   // GET /evaluators
   /** Lists the latest version of each evaluator. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.listLatestEvaluatorVersions; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("List latest evaluator versions")
   @Rest.listsResource(EvaluatorVersion)
@@ -47,6 +113,7 @@ interface Evaluators {
 
   // GET /evaluators/{name}/versions/{version}
   /** Retrieves the specified evaluator version, returning 404 if it does not exist. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.getEvaluatorVersion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Get an evaluator version")
   getVersion is FoundryResourceOperation<
@@ -65,6 +132,7 @@ interface Evaluators {
 
   // DELETE /evaluators/{name}/versions/{version}
   /** Removes the specified evaluator version. Returns 204 whether the version existed or not. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.deleteEvaluatorVersion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Delete an evaluator version")
   @Http.delete
@@ -81,6 +149,7 @@ interface Evaluators {
 
   // POST /evaluators/{evaluatorName}/versions
   /** Creates a new evaluator version with an auto-incremented version identifier. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.createEvaluatorVersion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Create an evaluator version")
   @Rest.segment("versions")
@@ -96,6 +165,7 @@ interface Evaluators {
 
   // PATCH /evaluators/{evaluatorName}/versions/{version}
   /** Updates the specified evaluator version in place. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.updateEvaluatorVersion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-response-body"
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Update an evaluator version")
@@ -175,6 +245,7 @@ interface EvaluatorGenerationJobs {
    * Creates an evaluator generation job. The service generates rubric-based evaluator
    * definitions from the provided source materials asynchronously.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.createEvaluatorGenerationJob; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" "LRO polling is handled by the client via Operation-Location"
   @summary("Create an evaluator generation job")
   @route("evaluator_generation_jobs")
@@ -193,6 +264,7 @@ interface EvaluatorGenerationJobs {
   /**
    * Gets the details of an evaluator generation job by its ID.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.getEvaluatorGenerationJob; renaming it would change the client API."
   @summary("Get an evaluator generation job")
   @route("evaluator_generation_jobs/{jobId}")
   get is queryJobStatus<EvaluatorGenerationJob>;
@@ -203,6 +275,8 @@ interface EvaluatorGenerationJobs {
    * immediately; use the Get evaluator generation job API with the job ID to
    * retrieve a specific job without delay.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing list response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.listEvaluatorGenerationJobs; renaming it would change the client API."
   @summary("List evaluator generation jobs")
   @route("evaluator_generation_jobs")
   list is listJobs<EvaluatorGenerationJob>;
@@ -210,6 +284,7 @@ interface EvaluatorGenerationJobs {
   /**
    * Cancels an evaluator generation job by its ID.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.cancelEvaluatorGenerationJob; renaming it would change the client API."
   @summary("Cancel an evaluator generation job")
   @route("evaluator_generation_jobs/{jobId}:cancel")
   cancel is cancelJob<EvaluatorGenerationJob>;
@@ -218,6 +293,7 @@ interface EvaluatorGenerationJobs {
    * Deletes an evaluator generation job by its ID. Deletes the job record only;
    * the generated evaluator (if any) is preserved.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluators.deleteEvaluatorGenerationJob; renaming it would change the client API."
   @summary("Delete an evaluator generation job")
   @route("evaluator_generation_jobs/{jobId}")
   delete is deleteJob<EvaluatorGenerationJob>;

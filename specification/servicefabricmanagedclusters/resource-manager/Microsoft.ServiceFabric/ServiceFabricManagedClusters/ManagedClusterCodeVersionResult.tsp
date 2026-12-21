@@ -1,7 +1,6 @@
 import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
 import "@azure-tools/typespec-client-generator-core";
-import "@typespec/openapi";
 import "@typespec/rest";
 import "./models.tsp";
 
@@ -12,6 +11,7 @@ using Azure.ClientGenerator.Core;
 using TypeSpec.Http;
 
 namespace Microsoft.ServiceFabric;
+
 /**
  * The result of the Service Fabric runtime versions
  */
@@ -56,18 +56,12 @@ interface ManagedClusterVersion {
     /**
      * The location for the cluster code versions. This is different from cluster location.
      */
-    #suppress "@azure-tools/typespec-azure-core/no-openapi" "Day 0 property"
-    #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-parameter-location' OpenAPI extension predates the no-openapi-client-extensions rule; suppressed pending migration to @clientLocation in client.tsp."
-    @OpenAPI.extension("x-ms-parameter-location", "method")
     @path
     location: string,
 
     /**
      * The cluster code version.
      */
-    #suppress "@azure-tools/typespec-azure-core/no-openapi" "Day 0 property"
-    #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-parameter-location' OpenAPI extension predates the no-openapi-client-extensions rule; suppressed pending migration to @clientLocation in client.tsp."
-    @OpenAPI.extension("x-ms-parameter-location", "method")
     @path
     clusterVersion: string,
   ): ArmResponse<ManagedClusterCodeVersionResult> | ErrorResponse;
@@ -75,6 +69,7 @@ interface ManagedClusterVersion {
   /**
    * Gets all available code versions for Service Fabric cluster resources by location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Necessary to avoid standard routing"
@@ -89,9 +84,6 @@ interface ManagedClusterVersion {
     /**
      * The location for the cluster code versions. This is different from cluster location.
      */
-    #suppress "@azure-tools/typespec-azure-core/no-openapi" "Day 0 property"
-    #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-parameter-location' OpenAPI extension predates the no-openapi-client-extensions rule; suppressed pending migration to @clientLocation in client.tsp."
-    @OpenAPI.extension("x-ms-parameter-location", "method")
     @path
     location: string,
   ): ArmResponse<ManagedClusterCodeVersionListResult> | ErrorResponse;
@@ -113,27 +105,18 @@ interface ManagedClusterVersion {
     /**
      * The location for the cluster code versions. This is different from cluster location.
      */
-    #suppress "@azure-tools/typespec-azure-core/no-openapi" "Day 0 property"
-    #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-parameter-location' OpenAPI extension predates the no-openapi-client-extensions rule; suppressed pending migration to @clientLocation in client.tsp."
-    @OpenAPI.extension("x-ms-parameter-location", "method")
     @path
     location: string,
 
     /**
      * The operating system of the cluster.
      */
-    #suppress "@azure-tools/typespec-azure-core/no-openapi" "Day 0 property"
-    #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-parameter-location' OpenAPI extension predates the no-openapi-client-extensions rule; suppressed pending migration to @clientLocation in client.tsp."
-    @OpenAPI.extension("x-ms-parameter-location", "method")
     @path
     environment: ManagedClusterVersionEnvironment,
 
     /**
      * The cluster code version.
      */
-    #suppress "@azure-tools/typespec-azure-core/no-openapi" "Day 0 property"
-    #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-parameter-location' OpenAPI extension predates the no-openapi-client-extensions rule; suppressed pending migration to @clientLocation in client.tsp."
-    @OpenAPI.extension("x-ms-parameter-location", "method")
     @path
     clusterVersion: string,
   ): ArmResponse<ManagedClusterCodeVersionResult> | ErrorResponse;
@@ -141,6 +124,7 @@ interface ManagedClusterVersion {
   /**
    * Gets all available code versions for Service Fabric cluster resources by environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "Necessary to avoid standard routing"
@@ -155,18 +139,12 @@ interface ManagedClusterVersion {
     /**
      * The location for the cluster code versions. This is different from cluster location.
      */
-    #suppress "@azure-tools/typespec-azure-core/no-openapi" "Day 0 property"
-    #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-parameter-location' OpenAPI extension predates the no-openapi-client-extensions rule; suppressed pending migration to @clientLocation in client.tsp."
-    @OpenAPI.extension("x-ms-parameter-location", "method")
     @path
     location: string,
 
     /**
      * The operating system of the cluster.
      */
-    #suppress "@azure-tools/typespec-azure-core/no-openapi" "Day 0 property"
-    #suppress "@azure-tools/typespec-azure-core/no-openapi-client-extensions" "Existing use of the 'x-ms-parameter-location' OpenAPI extension predates the no-openapi-client-extensions rule; suppressed pending migration to @clientLocation in client.tsp."
-    @OpenAPI.extension("x-ms-parameter-location", "method")
     @path
     environment: ManagedClusterVersionEnvironment,
   ): ArmResponse<ManagedClusterCodeVersionListResult> | ErrorResponse;

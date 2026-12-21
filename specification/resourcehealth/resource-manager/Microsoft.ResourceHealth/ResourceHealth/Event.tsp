@@ -50,6 +50,7 @@ interface EventOperationGroup {
   /**
    * Service health event in the subscription by event tracking id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Event")
   getBySubscriptionIdAndTrackingId is EventOperationGroupOps.Read<
     Event,
@@ -57,12 +58,14 @@ interface EventOperationGroup {
       /**
        * The filter to apply on the operation. For more information please see https://docs.microsoft.com/en-us/rest/api/apimanagement/apis?redirectedfrom=MSDN
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing EventOperationGroup.getBySubscriptionIdAndTrackingId.$filter retains the $filter query parameter for GET operations; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
 
       /**
        * Specifies from when to return events (default is 3 days), based on the lastUpdateTime property. For example, queryStartTime = 7/24/2020 OR queryStartTime=7%2F24%2F2020
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing EventOperationGroup.getBySubscriptionIdAndTrackingId.queryStartTime retains the queryStartTime query parameter for GET operations; preserve wire compatibility."
       @query("queryStartTime")
       queryStartTime?: string;
     },
@@ -72,6 +75,7 @@ interface EventOperationGroup {
   /**
    * Lists service health events in the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Events")
   listBySubscriptionId is EventOperationGroupOps.List<
     Event,
@@ -95,6 +99,7 @@ interface EventOperationGroup {
   /**
    * Lists impacted resources in the subscription by an event (Security Advisory).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @action("listSecurityAdvisoryImpactedResources")
   @tag("SecurityAdvisoryImpactedResources")
@@ -105,6 +110,7 @@ interface EventOperationGroup {
       /**
        * The filter to apply on the operation. For more information please see https://docs.microsoft.com/en-us/rest/api/apimanagement/apis?redirectedfrom=MSDN
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listBySubscriptionIdAndEventId POST contract uses $filter in the query; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
     },
@@ -115,6 +121,7 @@ interface EventOperationGroup {
   /**
    * Service health event details in the subscription by event tracking id. This can be used to fetch sensitive properties for Security Advisory events. Please see https://learn.microsoft.com/en-us/azure/service-health/security-advisories-elevated-access
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("Event_fetchDetailsBySubscriptionIdAndTrackingId")
   @action("fetchEventDetails")
@@ -129,6 +136,7 @@ interface EventOperationGroup {
   /**
    * Service health event details specific in the subscription by event tracking id. This can be used to fetch sensitive properties for Billing event type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("Event_fetchBilllingCommunicationDetailsBySubscriptionIdAndTrackingId")
   @action("fetchBillingCommunicationDetails")
@@ -166,6 +174,7 @@ interface TenantEventOperationGroup {
   /**
    * Service health event in the tenant by event tracking id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Event")
   getByTenantIdAndTrackingId is TenantEventOperationGroupOps.Read<
     Event,
@@ -173,12 +182,14 @@ interface TenantEventOperationGroup {
       /**
        * The filter to apply on the operation. For more information please see https://docs.microsoft.com/en-us/rest/api/apimanagement/apis?redirectedfrom=MSDN
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing TenantEventOperationGroup.getByTenantIdAndTrackingId.$filter retains the $filter query parameter for GET operations; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
 
       /**
        * Specifies from when to return events (default is 3 days), based on the lastUpdateTime property. For example, queryStartTime = 7/24/2020 OR queryStartTime=7%2F24%2F2020
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing TenantEventOperationGroup.getByTenantIdAndTrackingId.queryStartTime retains the queryStartTime query parameter for GET operations; preserve wire compatibility."
       @query("queryStartTime")
       queryStartTime?: string;
     },
@@ -188,6 +199,7 @@ interface TenantEventOperationGroup {
   /**
    * Lists current service health events in the tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Events")
   listByTenantId is TenantEventOperationGroupOps.List<
     Event,
@@ -211,6 +223,7 @@ interface TenantEventOperationGroup {
   /**
    * Lists impacted resources in the tenant by an event (Security Advisory).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   @action("listSecurityAdvisoryImpactedResources")
   @tag("SecurityAdvisoryImpactedResources")
@@ -221,6 +234,7 @@ interface TenantEventOperationGroup {
       /**
        * The filter to apply on the operation. For more information please see https://docs.microsoft.com/en-us/rest/api/apimanagement/apis?redirectedfrom=MSDN
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing listByTenantIdAndEventId POST contract uses $filter in the query; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
     },
@@ -231,6 +245,7 @@ interface TenantEventOperationGroup {
   /**
    * Service health event details in the tenant by event tracking id. This can be used to fetch sensitive properties for Security Advisory events. Please see https://learn.microsoft.com/en-us/azure/service-health/security-advisories-elevated-access
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("Event_fetchDetailsByTenantIdAndTrackingId")
   @action("fetchEventDetails")

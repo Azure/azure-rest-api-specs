@@ -1,86 +1,106 @@
 import { renderMarkdownDoc } from "@azure-tools/specs-shared/markdown";
-import { unlink, writeFile } from "node:fs/promises";
-import { join } from "node:path";
-import { z } from "zod";
-import { execFile } from "../../../shared/src/exec.ts";
-import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
-import { commentOrUpdate, parseExistingComments } from "../comment.ts";
-import { extractInputs } from "../context.ts";
-import type { Core, GitHub, GitHubScriptArgs } from "../github.ts";
+import type { z } from "zod";
+import { CheckConclusion, CheckStatus, PER_PAGE_MAX } from "../../../shared/src/github.ts";
+import {
+  readResponseBytesWithLimit,
+  type RunArtifactMetadata,
+} from "@azure-tools/github-core/artifacts";
+import { commentOrUpdate, type IssueCommentsCache } from "@azure-tools/github-core/comment";
+import type { Core, GitHub, WorkflowRuns } from "@azure-tools/github-core/github";
 import { loadApproversConfig } from "./approvers.ts";
 import { buildApprovalResetComment } from "../label-policy-comments.ts";
 import { ALLOWED_BOT_LOGINS } from "./policy.ts";
-import { removeLabelIfPresent } from "./labels.ts";
+import { removeLabelIfPresent } from "@azure-tools/github-core/label";
+import { findLatestWorkflowRun } from "../set-status.ts";
+import {
+  FormatValidationResultSchema,
+  PackageNameResultsSchema,
+  ANALYSIS_REQUIRED_MARKER,
+  REVIEW_COMMENT_AUTHOR,
+  getReviewComment,
+  parseProjectReviewTables,
+  projectReviewMarker,
+  reviewProject,
+  type ProjectNamespaceResult,
+  type ReviewRow,
+} from "./project-reviews.ts";
 
-const FormatValidationResultSchema = z.object({
-  valid: z.boolean(),
-  namespace: z.string(),
-  language: z.string(),
-  matchedRule: z.string().optional(),
-  error: z.string().optional(),
-});
+export const PACKAGE_NAME_ANALYSIS_WORKFLOW_NAME = "Package Name Approval - Analyze Code";
+export const PACKAGE_NAME_RESULTS_ARTIFACT_NAME = "package-name-results.json";
+// Zipped artifact uploaded by analyzer runs that predate single-file results.
+const LEGACY_RESULTS_ARTIFACT_NAME = "package-name-results";
+const MAX_RESULTS_BYTES = 4 * 1024 * 1024;
+const MAX_RESULTS_LOOKUPS = 10;
 
-const NamespaceResultsSchema = z.object({
-  namespacesFound: z.record(z.string(), z.string()),
-  namespaces: z.record(z.string(), z.string()).optional().default({}),
-  allConfiguredPackageNames: z.record(z.string(), z.string()).optional().default({}),
-  allConfiguredNamespaces: z.record(z.string(), z.string()).optional().default({}),
-  formatResults: z.array(FormatValidationResultSchema).optional().default([]),
-  isMgmt: z.boolean(),
-  isDataPlane: z.boolean(),
-  prNumber: z.number().int().positive(),
-  action: z.string().optional(),
-});
+/** Whether this head has usable analysis: complete, failed, or not (yet) available. */
+export type PackageNameAnalysis = "complete" | "failed" | "unavailable";
 
-async function downloadNamespaceResults(
+type AnalysisRun = WorkflowRuns[number];
+
+/** Records which analyzer run attempt the review comment reflects, so it is applied once. */
+function analysisRunMarker(run: AnalysisRun): string {
+  return `<!-- package-name-analysis-run:${run.id}:${run.run_attempt ?? 1} -->`;
+}
+
+type PackageNameResultsDownload =
+  | { kind: "outdated"; reason: string }
+  | { kind: "results"; text: string };
+
+/**
+ * Download the single-file results artifact uploaded by this run attempt. Artifacts from earlier
+ * attempts of the same run are ignored. Legacy or expired results are reported as outdated, so
+ * they are never mistaken for an analysis that found no package-name changes.
+ */
+async function downloadPackageNameResults(
   github: GitHub,
-  core: Core,
   owner: string,
   repo: string,
-  runId: number,
-): Promise<z.infer<typeof NamespaceResultsSchema> | null> {
-  const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
-    owner,
-    repo,
-    run_id: runId,
-    name: "package-name-results",
-    per_page: PER_PAGE_MAX,
-  });
-
-  const artifact = artifacts.sort((left, right) => {
-    const leftTime = new Date(left.updated_at ?? 0).getTime();
-    const rightTime = new Date(right.updated_at ?? 0).getTime();
-    return rightTime - leftTime;
-  })[0];
-
-  if (!artifact) {
-    core.info(
-      `No package-name-results artifact found for run ${runId} (PR likely has no tspconfig changes)`,
+  run: AnalysisRun,
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>,
+): Promise<PackageNameResultsDownload> {
+  const startedAt = Date.parse(run.run_started_at ?? "");
+  const artifact = (await listRunArtifacts(run.id))
+    .filter(
+      (item) =>
+        (item.name === PACKAGE_NAME_RESULTS_ARTIFACT_NAME ||
+          item.name === LEGACY_RESULTS_ARTIFACT_NAME) &&
+        (Number.isNaN(startedAt) || Date.parse(item.created_at ?? "") >= startedAt),
+    )
+    .sort((left, right) => (right.id ?? 0) - (left.id ?? 0))[0];
+  if (!artifact?.id) {
+    return { kind: "outdated", reason: "results artifact is missing for the current run attempt" };
+  }
+  if (artifact.name === LEGACY_RESULTS_ARTIFACT_NAME) {
+    return { kind: "outdated", reason: "results use the legacy artifact format" };
+  }
+  if (artifact.expired) {
+    return { kind: "outdated", reason: `results artifact ${artifact.id} has expired` };
+  }
+  if ((artifact.size_in_bytes ?? 0) > MAX_RESULTS_BYTES) {
+    throw new Error(
+      `Package-name results artifact ${artifact.id} exceeds ${MAX_RESULTS_BYTES} bytes`,
     );
-    return null;
   }
 
   const download = await github.rest.actions.downloadArtifact({
     owner,
     repo,
     artifact_id: artifact.id,
+    // The REST API uses "zip" even for single-file (archive: false) artifacts.
     archive_format: "zip",
+    request: { parseSuccessResponseBody: false },
   });
-
-  const runnerTemp = process.env.RUNNER_TEMP;
-  if (!runnerTemp) {
-    throw new Error("RUNNER_TEMP environment variable is required");
+  const data: unknown = download.data;
+  const bytes =
+    data instanceof ReadableStream
+      ? await readResponseBytesWithLimit(new Response(data), MAX_RESULTS_BYTES)
+      : data instanceof ArrayBuffer || data instanceof Uint8Array
+        ? new Uint8Array(data)
+        : undefined;
+  if (!bytes || bytes.byteLength > MAX_RESULTS_BYTES) {
+    throw new Error(`Unexpected or oversized download for artifact ${artifact.id}`);
   }
-  const zipPath = join(runnerTemp, `package-name-results-${runId}.zip`);
-  const zipBuffer = Buffer.from(new Uint8Array(download.data as ArrayBuffer));
-  await writeFile(zipPath, zipBuffer);
-
-  try {
-    const { stdout } = await execFile("unzip", ["-p", zipPath, "package-name-results.json"]);
-    return NamespaceResultsSchema.parse(JSON.parse(stdout));
-  } finally {
-    await unlink(zipPath).catch(() => undefined);
-  }
+  return { kind: "results", text: new TextDecoder("utf-8", { fatal: true }).decode(bytes) };
 }
 
 export function getApprovers(
@@ -109,41 +129,6 @@ export function getApprovers(
     );
   }
   return approvers;
-}
-
-/**
- * Parse the package name review table from an existing bot comment.
- *
- * Extracts language, package name, and approval status from each row.
- * Table format: Language | Package Name | Namespace | Format | Status | Approvers
- * @param body - The full comment body.
- */
-export function parseCommentTable(
-  body: string,
-): Map<string, { namespace: string; status: string }> {
-  const results: Map<string, { namespace: string; status: string }> = new Map();
-  // 6-column row: | language | `packageName` | `namespace` | format | status | approvers |
-  const rowRegex = /\| (\w+)[^|]*\| `([^`]+)` \| [^|]+ \| [^|]+ \| ([^|]+) \|/g;
-  let match;
-  while ((match = rowRegex.exec(body)) !== null) {
-    const lang = match[1];
-    if (!results.has(lang)) {
-      results.set(lang, {
-        namespace: match[2],
-        status: match[3].trim(),
-      });
-    }
-  }
-  return results;
-}
-
-/**
- * Whether the add-only "Mgmt" label should be cleared. post-results is its only writer,
- * so it goes stale when a push removes the management tspconfig. Label hygiene now that
- * authorization keys off resource-manager, not "Mgmt" (#46785). Mixed PRs (isMgmt) keep it.
- */
-export function shouldRemoveStaleMgmtLabel(isMgmt: boolean, existingLabels: string[]): boolean {
-  return !isMgmt && existingLabels.includes("Mgmt");
 }
 
 /**
@@ -191,7 +176,7 @@ export async function resolveResetApprovers(
   return [...new Set(latestApproverByLabel.values())];
 }
 
-export function buildCommentBody({
+export function buildProjectReviewSection({
   approversConfig,
   namespacesFound,
   namespaces,
@@ -199,10 +184,11 @@ export function buildCommentBody({
   allConfiguredNamespaces,
   formatResults,
   isMgmt,
-  baseRef,
   resetLanguages,
   preservedApprovals,
   allLanguages,
+  projectPath,
+  showProjectHeading = true,
 }: {
   approversConfig: import("./approvers.ts").ApproversConfig;
   namespacesFound: Record<string, string>;
@@ -211,12 +197,12 @@ export function buildCommentBody({
   allConfiguredNamespaces?: Record<string, string>;
   formatResults: z.infer<typeof FormatValidationResultSchema>[];
   isMgmt: boolean;
-  baseRef: string;
   resetLanguages?: string[];
-  preservedApprovals?: Map<string, { namespace: string; status: string }>;
+  preservedApprovals?: ReadonlyMap<string, ReviewRow>;
   allLanguages: string[];
+  projectPath: string;
+  showProjectHeading?: boolean;
 }) {
-  const planeType = isMgmt ? "Management Plane" : "Data Plane";
   const reviewTable = [
     "| Language | Package Name | Namespace | Format | Status | Approvers |",
     "|----------|--------------|-----------|--------|--------|----------|",
@@ -233,10 +219,6 @@ export function buildCommentBody({
     const isChanged = changedName !== undefined;
     const isConfigured = configuredName !== undefined;
 
-    // Three states:
-    // 1. Changed: show new name, pending approval
-    // 2. Configured but unchanged: show existing name, no approval needed
-    // 3. Not configured: show "(not yet configured)", pending approval
     let displayName;
     let displayNs;
     let status;
@@ -244,8 +226,7 @@ export function buildCommentBody({
     if (isChanged) {
       displayName = `\`${changedName}\``;
       displayNs = `\`${namespaces?.[language] ?? "—"}\``;
-      const preserved = preservedApprovals?.get(language);
-      status = preserved?.status ?? "⏳ Pending";
+      status = "⏳ Pending";
     } else if (isConfigured) {
       displayName = `\`${configuredName}\``;
       displayNs = `\`${allConfiguredNamespaces?.[language] ?? "—"}\``;
@@ -255,6 +236,7 @@ export function buildCommentBody({
       displayNs = "—";
       status = "⏳ Pending";
     }
+    status = preservedApprovals?.get(language)?.status ?? status;
 
     const formatResult = formatMap.get(language);
     const formatStatus = !isChanged
@@ -274,8 +256,7 @@ export function buildCommentBody({
 
   const formatErrors = formatResults.filter((result) => !result.valid);
   return renderMarkdownDoc([
-    "## Package Name Review Required",
-    `**Plane:** ${planeType}`,
+    `${showProjectHeading ? `### Project: \`${projectPath}\`\n\n` : ""}${projectReviewMarker(projectPath)}`,
     reviewTable.join("\n"),
     formatErrors.length > 0
       ? [
@@ -285,270 +266,288 @@ export function buildCommentBody({
           "> _Format validation does not block approval but should be reviewed._",
         ].join("\n")
       : undefined,
-    [
-      "**How to approve:**",
-      "- Per language: apply `package-name-<language>-approved` label",
-      "- All at once: apply `package-name-approved-all` label (shortcut for mgmt plane)",
-      "",
-      "Merge is blocked until all languages are approved.",
-    ].join("\n"),
-    resetLanguages && resetLanguages.length > 0
-      ? `> ⚠️ **Package name changed** -- approvals for ${resetLanguages.join(", ")} have been reset.`
-      : undefined,
+    approvalResetWarning(resetLanguages),
+  ]);
+}
+
+function approvalResetWarning(languages: string[] = []): string | undefined {
+  return languages.length > 0
+    ? `> ⚠️ **Package name changed** -- approvals for ${languages.join(", ")} have been reset.`
+    : undefined;
+}
+
+function approvalGuidance(): string {
+  return [
+    "**How to approve:**",
+    "- Per language: apply `package-name-<language>-approved` label",
+    "- All at once: apply `package-name-approved-all` label (shortcut for mgmt plane)",
+    "",
+    "Merge is blocked until all languages are approved.",
+  ].join("\n");
+}
+
+async function postProjectResults({
+  github,
+  core,
+  owner,
+  repo,
+  issueNumber,
+  projects,
+  existingLabels,
+  approversConfig,
+  baseRef,
+  commentsCache,
+  existingBody,
+  runMarker,
+}: {
+  github: GitHub;
+  core: Core;
+  owner: string;
+  repo: string;
+  issueNumber: number;
+  projects: ProjectNamespaceResult[];
+  existingLabels: string[];
+  approversConfig: import("./approvers.ts").ApproversConfig;
+  baseRef: string;
+  commentsCache: IssueCommentsCache;
+  existingBody: string | undefined;
+  runMarker: string;
+}): Promise<void> {
+  const previous = parseProjectReviewTables(existingBody ?? "");
+  if (previous.size === 0 && existingBody) {
+    core.info("Previous review has no project identifiers; requiring fresh project approvals");
+  }
+  const tier1 = projects[0].isMgmt
+    ? (approversConfig.tier1?.["management-plane"] ?? [])
+    : (approversConfig.tier1?.["data-plane"] ?? []);
+  const reviews = projects.map((project) => ({
+    project,
+    ...reviewProject(project, tier1, previous.get(project.typespecPath)),
+  }));
+  const languages = new Set(reviews.flatMap((review) => review.languages));
+  // Labels summarize all tables; one pending project keeps that language pending PR-wide.
+  const pending = new Set(reviews.flatMap((review) => review.pendingLanguages));
+  const resets = [...new Set(reviews.flatMap((review) => review.resetLanguages))];
+  const labelsToAdd = new Set<string>();
+  const labelsToRemove = new Set<string>();
+  for (const language of languages) {
+    const approved = `package-name-${language}-approved`;
+    const pendingLabel = `package-name-${language}-pending`;
+    labelsToAdd.add(pending.has(language) ? pendingLabel : approved);
+    labelsToRemove.add(pending.has(language) ? approved : pendingLabel);
+  }
+  for (const label of existingLabels) {
+    const language = /^package-name-(\w+)-(?:pending|approved)$/.exec(label)?.[1];
+    if (language && !languages.has(language)) labelsToRemove.add(label);
+  }
+  if (pending.size > 0) {
+    labelsToAdd.add("package-name-review-required");
+    labelsToRemove.add("package-name-approved");
+    labelsToRemove.add("package-name-approved-all");
+  } else {
+    labelsToAdd.add("package-name-approved");
+    labelsToRemove.add("package-name-review-required");
+  }
+  if (projects[0].isMgmt) labelsToAdd.add("Mgmt");
+  else {
+    labelsToAdd.add("data-plane");
+    if (existingLabels.includes("Mgmt")) labelsToRemove.add("Mgmt");
+  }
+  const multipleProjects = projects.length > 1;
+  const sections = reviews.map((review) =>
+    buildProjectReviewSection({
+      approversConfig,
+      ...review.project,
+      allLanguages: review.languages,
+      preservedApprovals: review.preservedApprovals,
+      resetLanguages: multipleProjects ? review.resetLanguages : undefined,
+      projectPath: review.project.typespecPath,
+      showProjectHeading: multipleProjects,
+    }),
+  );
+  const body = renderMarkdownDoc([
+    "## Package Name Review Required",
+    `**Plane:** ${projects[0].isMgmt ? "Management Plane" : "Data Plane"}`,
+    ...sections,
+    approvalGuidance(),
+    multipleProjects ? undefined : approvalResetWarning(reviews[0].resetLanguages),
     [
       `_Approver list: [.github/protected-labels.yml](../blob/${baseRef}/.github/protected-labels.yml)_`,
       `_Process: [.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md](../blob/${baseRef}/.github/workflows/src/package-name-approval/PACKAGE-NAME-REVIEW-PROCESS.md)_`,
       "_Package names extracted via tsp compile with typespec-metadata emitter_",
     ].join("\n"),
+    runMarker,
   ]);
-}
-
-export default async function postResults({ github, context, core }: GitHubScriptArgs) {
-  const { owner, repo, issue_number, run_id } = await extractInputs(github, context, core);
-  const approversConfig = await loadApproversConfig();
-  const results = await downloadNamespaceResults(github, core, owner, repo, run_id);
-
-  if (!results) {
-    core.info("No package name results to process");
-
-    // Only clean up labels if the code workflow completed successfully (meaning no package
-    // name changes were found). A missing artifact from a failed workflow run does NOT mean
-    // config was reverted — it could be a compilation or detection failure.
-    // The conclusion is available directly from the workflow_run event payload.
-    const workflowConclusion = (
-      context.payload as {
-        workflow_run?: {
-          conclusion?: string;
-        };
-      }
-    ).workflow_run?.conclusion;
-    if (workflowConclusion !== "success") {
-      core.info(
-        `Code workflow run ${run_id} concluded with "${workflowConclusion}", skipping cleanup`,
-      );
-      return;
-    }
-
-    // Clean up if package-name labels were previously applied but config was reverted.
-    // Without this, removing package name entries from tspconfig leaves stale pending
-    // labels and a blocking status check.
-    const { data: pr } = await github.rest.pulls.get({
-      owner,
-      repo,
-      pull_number: issue_number,
-    });
-    const existingLabels = pr.labels.map((label: { name?: string }) => label.name ?? "");
-
-    if (existingLabels.includes("package-name-review-required")) {
-      core.info("Cleaning up stale package-name labels (config was reverted)");
-      const packageNameLabels = existingLabels.filter((l) => l.startsWith("package-name-"));
-      for (const label of packageNameLabels) {
-        await removeLabelIfPresent(github, owner, repo, issue_number, label);
-      }
-      // The tspconfig was removed, so this is no longer a package PR. Clear the stale
-      // add-only "Mgmt" label here too, since the results-based reconcile below is
-      // skipped on the no-artifact path (#46785).
-      await removeLabelIfPresent(github, owner, repo, issue_number, "Mgmt");
-
-      // Update status check to success
-      await github.rest.repos.createCommitStatus({
-        owner,
-        repo,
-        sha: pr.head.sha,
-        state: "success",
-        context: "Package Name Approval",
-        description: "No package name review required (config reverted)",
-      });
-
-      // Delete the bot comment — configuration was reverted, table is no longer relevant
-      const comments = await github.paginate(github.rest.issues.listComments, {
-        owner,
-        repo,
-        issue_number,
-        per_page: PER_PAGE_MAX,
-      });
-      const botComment = comments.find(
-        (comment: { user?: { type?: string } | null; body?: string }) =>
-          comment.user?.type === "Bot" &&
-          (comment.body?.includes("<!-- package-name-review-bot -->") ?? false),
-      );
-      if (botComment) {
-        await github.rest.issues.deleteComment({ owner, repo, comment_id: botComment.id });
-      }
-    }
-    return;
-  }
-
-  const { data: pr } = await github.rest.pulls.get({
-    owner,
-    repo,
-    pull_number: issue_number,
-  });
-
-  const existingLabels: string[] = pr.labels.map((label: { name?: string }) => label.name ?? "");
-  const languages = Object.keys(results.namespacesFound);
-
-  const resetLanguages: string[] = [];
-
-  const preservedApprovals: Map<string, { namespace: string; status: string }> = new Map();
-
-  if (results.action === "synchronize") {
-    // Fetch existing bot comment to compare package names per language
-    const comments = await github.paginate(github.rest.issues.listComments, {
-      owner,
-      repo,
-      issue_number,
-      per_page: PER_PAGE_MAX,
-    });
-    const [, existingBody] = parseExistingComments(comments, "package-name-review-bot");
-
-    const previousTable = existingBody
-      ? parseCommentTable(existingBody)
-      : new Map<string, { namespace: string; status: string }>();
-
-    for (const language of languages) {
-      const prev = previousTable.get(language);
-      const newNs = results.namespacesFound[language];
-
-      if (prev && prev.namespace !== newNs) {
-        // Package name genuinely changed from a previously-recorded value
-        const approvedLabel = `package-name-${language}-approved`;
-        if (existingLabels.includes(approvedLabel)) {
-          core.info(
-            `Package name changed for ${language}: "${prev.namespace}" → "${newNs}", resetting approval`,
-          );
-          await removeLabelIfPresent(github, owner, repo, issue_number, approvedLabel);
-          existingLabels.splice(existingLabels.indexOf(approvedLabel), 1);
-          resetLanguages.push(language);
-        }
-      } else if (prev && prev.status && !prev.status.includes("Pending")) {
-        // Package name unchanged and previously approved: preserve status
-        core.info(`Package name unchanged for ${language}: "${newNs}", preserving approval`);
-        preservedApprovals.set(language, prev);
-      }
-      // No previous entry (!prev) means first detection — treat as new pending (no reset).
-      // This covers the "not yet configured" → "configured" transition: parseCommentTable
-      // cannot parse rows without backtick-wrapped names, so prev will be undefined.
-      // By design, adding a NEW language config does not cascade-reset other approvals —
-      // only CHANGING an existing name triggers cross-language re-review.
-    }
-
-    // If any Tier 1 language name changed, reset ALL Tier 1 approvals for cross-language
-    // re-review. This ensures architects re-confirm naming alignment across the board.
-    // Note: resetLanguages.push(lang) below is safe — we iterate `tier1`, not `resetLanguages`.
-    // After this loop, resetLanguages contains both originally-changed AND cascade-reset languages,
-    // which buildCommentBody uses to display the reset warning.
-    if (resetLanguages.length > 0) {
-      const tier1 = results.isMgmt
-        ? (approversConfig.tier1?.["management-plane"] ?? [])
-        : (approversConfig.tier1?.["data-plane"] ?? []);
-      for (const lang of tier1) {
-        if (resetLanguages.includes(lang)) continue; // already reset above
-        const approvedLabel = `package-name-${lang}-approved`;
-        if (existingLabels.includes(approvedLabel)) {
-          core.info(
-            `Resetting ${lang} approval for cross-language re-review (${resetLanguages.join(", ")} changed)`,
-          );
-          await removeLabelIfPresent(github, owner, repo, issue_number, approvedLabel);
-          existingLabels.splice(existingLabels.indexOf(approvedLabel), 1);
-          resetLanguages.push(lang);
-        }
-      }
-      for (const label of ["package-name-approved-all", "package-name-approved"]) {
-        if (existingLabels.includes(label)) {
-          await removeLabelIfPresent(github, owner, repo, issue_number, label);
-          existingLabels.splice(existingLabels.indexOf(label), 1);
-        }
-      }
-    }
-  }
-
-  if (languages.length === 0) {
-    core.info("No package name changes detected");
-    return;
-  }
-
-  // Use Tier 1 order first for consistent table rendering, then any extra detected languages
-  const tier1 = results.isMgmt
-    ? (approversConfig.tier1?.["management-plane"] ?? [])
-    : (approversConfig.tier1?.["data-plane"] ?? []);
-  const extraLanguages = languages.filter((l) => !tier1.includes(l));
-  const allLanguages = [...tier1, ...extraLanguages];
-
-  const labelsToAdd = new Set(["package-name-review-required"]);
-  if (results.isMgmt) {
-    labelsToAdd.add("Mgmt");
-  }
-  if (results.isDataPlane) {
-    labelsToAdd.add("data-plane");
-  }
-  for (const language of allLanguages) {
-    // Skip adding pending label if language is already approved
-    const approvedLabel = `package-name-${language}-approved`;
-    if (existingLabels.includes(approvedLabel)) continue;
-
-    // All Tier 1 languages get pending — even configured-unchanged ones need to
-    // re-confirm alignment when any other language's name changes.
-    labelsToAdd.add(`package-name-${language}-pending`);
-  }
-
-  // Don't re-add package-name-review-required if all Tier 1 languages are already approved
-  const allApproved =
-    allLanguages.length > 0 &&
-    allLanguages.every((lang) => existingLabels.includes(`package-name-${lang}-approved`));
-  if (allApproved) {
-    labelsToAdd.delete("package-name-review-required");
-  }
-
+  // Resolve reset actors before removing the labels that identify their approvals.
+  const approvers = await resolveResetApprovers(github, owner, repo, issueNumber, resets);
   for (const label of labelsToAdd) {
     if (!existingLabels.includes(label)) {
       await github.rest.issues.addLabels({
         owner,
         repo,
-        issue_number,
+        issue_number: issueNumber,
         labels: [label],
       });
     }
   }
-
-  // Clear the stale add-only "Mgmt" label. See shouldRemoveStaleMgmtLabel (#46785).
-  if (shouldRemoveStaleMgmtLabel(results.isMgmt, existingLabels)) {
-    await removeLabelIfPresent(github, owner, repo, issue_number, "Mgmt");
+  for (const label of labelsToRemove) {
+    if (existingLabels.includes(label)) {
+      await removeLabelIfPresent(github, owner, repo, issueNumber, label);
+    }
   }
-
-  const body = buildCommentBody({
-    approversConfig,
-    namespacesFound: results.namespacesFound,
-    namespaces: results.namespaces,
-    allConfiguredPackageNames: results.allConfiguredPackageNames,
-    allConfiguredNamespaces: results.allConfiguredNamespaces,
-    formatResults: results.formatResults,
-    isMgmt: results.isMgmt,
-    baseRef: pr.base.ref,
-    resetLanguages,
-    preservedApprovals,
-    allLanguages,
-  });
-
-  await commentOrUpdate(github, core, owner, repo, issue_number, body, "package-name-review-bot");
-
-  // Notify approvers whose sign-off was invalidated by the package name change (#46786).
-  // The review table already shows the reset row, but updating that comment does not send
-  // a notification, so post a distinct note (naturally de-duplicated: the approved label is
-  // gone after the reset, so a later synchronize will not re-detect the same reset).
-  if (resetLanguages.length > 0) {
-    const approvers = await resolveResetApprovers(
-      github,
-      owner,
-      repo,
-      issue_number,
-      resetLanguages,
-    );
+  await commentOrUpdate(
+    github,
+    core,
+    owner,
+    repo,
+    issueNumber,
+    body,
+    "package-name-review-bot",
+    REVIEW_COMMENT_AUTHOR,
+    { commentsCache },
+  );
+  if (resets.length > 0) {
     await github.rest.issues.createComment({
       owner,
       repo,
-      issue_number,
-      body: buildApprovalResetComment({ resetLanguages, approvers }),
+      issue_number: issueNumber,
+      body: buildApprovalResetComment({ resetLanguages: resets, approvers }),
     });
+  }
+}
+
+/**
+ * Applies this PR's latest package-name analysis for `headSha` to the review comment and labels.
+ * Each analyzer run attempt is applied once; later Summarize Checks runs on the same head reuse
+ * the recorded result. The caller publishes the commit status from the returned state.
+ */
+export async function reconcilePackageNameAnalysis({
+  github,
+  core,
+  owner,
+  repo,
+  issueNumber,
+  baseRef,
+  currentLabels,
+  workflowRuns,
+  commentsCache,
+  listRunArtifacts,
+}: {
+  github: GitHub;
+  core: Core;
+  owner: string;
+  repo: string;
+  issueNumber: number;
+  baseRef: string;
+  currentLabels: string[];
+  workflowRuns: WorkflowRuns;
+  commentsCache: IssueCommentsCache;
+  listRunArtifacts: (runId: number) => Promise<ReadonlyArray<RunArtifactMetadata>>;
+}): Promise<{ analysis: PackageNameAnalysis; changed: boolean }> {
+  let candidates = workflowRuns.filter(
+    (run) =>
+      !run.pull_requests?.length || run.pull_requests.some((pr) => pr.number === issueNumber),
+  );
+  let lookups = 0;
+  while (true) {
+    const run = findLatestWorkflowRun(candidates, PACKAGE_NAME_ANALYSIS_WORKFLOW_NAME);
+    if (!run || run.status !== CheckStatus.COMPLETED) {
+      return { analysis: "unavailable", changed: false };
+    }
+    if (run.conclusion !== CheckConclusion.SUCCESS) {
+      core.warning(`Package-name analysis run ${run.id} concluded with "${run.conclusion}"`);
+      return { analysis: "failed", changed: false };
+    }
+
+    const runMarker = analysisRunMarker(run);
+    const review = getReviewComment(await commentsCache.get());
+    if (review.body?.split("\n").includes(runMarker)) {
+      return { analysis: "complete", changed: false };
+    }
+
+    if (++lookups > MAX_RESULTS_LOOKUPS) {
+      throw new Error(
+        `Package-name analysis lookup exceeded ${MAX_RESULTS_LOOKUPS} artifacts; rerun analysis for PR #${issueNumber}`,
+      );
+    }
+    const download = await downloadPackageNameResults(github, owner, repo, run, listRunArtifacts);
+    let results: z.infer<typeof PackageNameResultsSchema>;
+    try {
+      if (download.kind === "outdated") throw new Error(download.reason);
+      results = PackageNameResultsSchema.parse(JSON.parse(download.text));
+    } catch (error) {
+      // Old flat artifacts may have lost projects through name overwrites; do not infer them.
+      // Persist the block in the review comment until current-head analysis replaces it.
+      core.warning(
+        `Invalid or outdated package-name results in run ${run.id}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      await commentOrUpdate(
+        github,
+        core,
+        owner,
+        repo,
+        issueNumber,
+        renderMarkdownDoc([
+          "## Package Name Review Required",
+          "Package-name analysis is invalid or outdated. Update the PR branch from main to run fresh analysis before approving package names.",
+          ANALYSIS_REQUIRED_MARKER,
+          runMarker,
+        ]),
+        "package-name-review-bot",
+        REVIEW_COMMENT_AUTHOR,
+        { commentsCache },
+      );
+      if (!currentLabels.includes("package-name-review-required")) {
+        await github.rest.issues.addLabels({
+          owner,
+          repo,
+          issue_number: issueNumber,
+          labels: ["package-name-review-required"],
+        });
+      }
+      return { analysis: "complete", changed: true };
+    }
+    if (results.prNumber !== issueNumber) {
+      core.warning(`Package-name analysis run ${run.id} belongs to PR #${results.prNumber}`);
+      // A sole GitHub association contradicting the artifact must not revive an older success.
+      if (run.pull_requests?.length === 1) return { analysis: "unavailable", changed: false };
+      // Fork runs can lack PR associations. Their artifact identifies which PR to skip.
+      candidates = candidates.filter((candidate) => candidate.id !== run.id);
+      continue;
+    }
+
+    if (results.projects.length === 0) {
+      const staleLabels = currentLabels.filter((name) => name.startsWith("package-name-"));
+      if (staleLabels.length === 0 && review.id === undefined) {
+        return { analysis: "complete", changed: false };
+      }
+      core.info("Cleaning up stale package-name review (verified no package-name changes)");
+      for (const label of staleLabels) {
+        await removeLabelIfPresent(github, owner, repo, issueNumber, label);
+      }
+      // The add-only "Mgmt" label is only reconciled from results (#46785).
+      await removeLabelIfPresent(github, owner, repo, issueNumber, "Mgmt");
+      if (review.id !== undefined) {
+        await github.rest.issues.deleteComment({ owner, repo, comment_id: review.id });
+        commentsCache.recordDeleted(review.id);
+      }
+      return { analysis: "complete", changed: true };
+    }
+
+    await postProjectResults({
+      github,
+      core,
+      owner,
+      repo,
+      issueNumber,
+      projects: results.projects,
+      existingLabels: currentLabels,
+      approversConfig: await loadApproversConfig(),
+      baseRef,
+      commentsCache,
+      existingBody: review.body,
+      runMarker,
+    });
+    return { analysis: "complete", changed: true };
   }
 }

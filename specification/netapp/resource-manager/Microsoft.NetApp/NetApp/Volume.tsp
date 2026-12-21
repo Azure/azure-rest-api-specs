@@ -93,6 +93,12 @@ model VolumeProperties {
   @added(Versions.v2026_08_01)
   @removed(Versions.v2026_08_15_preview)
   @renamedFrom(Versions.v2026_08_15_preview, "usageThreshold")
+  @added(Versions.v2026_09_01)
+  @removed(Versions.v2026_09_15_preview)
+  @renamedFrom(Versions.v2026_09_15_preview, "usageThreshold")
+  @added(Versions.v2026_10_01)
+  @removed(Versions.v2026_10_15_preview)
+  @renamedFrom(Versions.v2026_10_15_preview, "usageThreshold")
   @maxValue(2638827906662400)
   @minValue(53687091200)
   usageThresholdOld: int64 = 107374182400;
@@ -117,6 +123,10 @@ model VolumeProperties {
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_08_01)
   @added(Versions.v2026_08_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   @maxValue(7916483719987200)
   @minValue(53687091200)
   usageThreshold: int64 = 107374182400;
@@ -282,6 +292,7 @@ model VolumeProperties {
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_08_01)
   @added(Versions.v2026_08_15_preview)
+  @added(Versions.v2026_09_01)
   smbOplocks?: SmbOplocks;
 
   /**
@@ -330,6 +341,7 @@ model VolumeProperties {
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_08_01)
   @added(Versions.v2026_08_15_preview)
+  @added(Versions.v2026_09_01)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   ldapServerType?: LdapServerType;
 
@@ -398,6 +410,10 @@ model VolumeProperties {
    * Async Directory Delete configuration for the volume.
    */
   @added(Versions.v2026_08_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   asyncDirectoryDelete?: AsyncDirectoryDelete;
 
   /**
@@ -461,6 +477,7 @@ model VolumeProperties {
    */
   #suppress "deprecated" "Suppress this warning until the property is removed."
   #deprecated "Deprecated. This property will be removed in a future API version."
+  @removed(Versions.v2026_09_01)
   enableSubvolumes?: EnableSubvolumes = EnableSubvolumes.Disabled;
 
   /**
@@ -496,6 +513,10 @@ model VolumeProperties {
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_08_01)
   @added(Versions.v2026_08_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   largeVolumeType?: LargeVolumeType;
 
@@ -531,6 +552,10 @@ model VolumeProperties {
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_08_01)
   @added(Versions.v2026_08_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   language?: VolumeLanguage;
 
   /**
@@ -570,13 +595,30 @@ model VolumeProperties {
    * Geographic namespace properties for this volume.
    */
   @added(Versions.v2026_08_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   geoNamespaceProperties?: VolumeNamespaceProperties;
+
+  /**
+   * Specifies the workload application type.
+   */
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  workloadApplicationType?: WorkloadApplicationType;
 }
 
 /**
  * Indicates whether a volume is designated as an origin for cache volumes.
  */
 @added(Versions.v2026_08_15_preview)
+@removed(Versions.v2026_09_01)
+@added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 union OriginVolume {
   string,
 
@@ -595,6 +637,10 @@ union OriginVolume {
  * Geographic namespace properties for a volume.
  */
 @added(Versions.v2026_08_15_preview)
+@removed(Versions.v2026_09_01)
+@added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 model VolumeNamespaceProperties {
   /**
    * Indicates whether this volume is designated as an origin for cache volumes.
@@ -606,6 +652,10 @@ model VolumeNamespaceProperties {
  * Geographic namespace properties for a volume patch operation.
  */
 @added(Versions.v2026_08_15_preview)
+@removed(Versions.v2026_09_01)
+@added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 model VolumePatchNamespaceProperties {
   /**
    * Indicates whether this volume is designated as an origin for cache volumes.
@@ -627,7 +677,15 @@ union LdapServerType {
   /**
    * The volume should use OpenLDAP for LDAP connections.
    */
-  OpenLDAP: "OpenLDAP",
+  @removed(Versions.v2026_09_01)
+  @renamedFrom(Versions.v2026_09_01, "OpenLDAP")
+  OpenLDAPOld: "OpenLDAP",
+
+  /**
+   * The volume should use OpenLdap for LDAP connections.
+   */
+  @added(Versions.v2026_09_01)
+  OpenLdap: "OpenLdap",
 }
 
 /**
@@ -1017,31 +1075,37 @@ model ExportPolicyRule {
   /**
    * Kerberos5 Read only access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5ReadOnly?: boolean = false;
 
   /**
    * Kerberos5 Read and write access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5ReadWrite?: boolean = false;
 
   /**
    * Kerberos5i Read only access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5iReadOnly?: boolean = false;
 
   /**
    * Kerberos5i Read and write access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5iReadWrite?: boolean = false;
 
   /**
    * Kerberos5p Read only access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5pReadOnly?: boolean = false;
 
   /**
    * Kerberos5p Read and write access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5pReadWrite?: boolean = false;
 
   /**
@@ -1067,11 +1131,13 @@ model ExportPolicyRule {
   /**
    * Has root access to volume
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   hasRootAccess?: boolean = true;
 
   /**
    * This parameter specifies who is authorized to change the ownership of a file. restricted - Only root user can change the ownership of the file. unrestricted - Non-root users can change ownership of files that they own.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   chownMode?: ChownMode = ChownMode.Restricted;
 }
 
@@ -1377,6 +1443,7 @@ model VolumePatch {
   /**
    * Resource location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -1421,6 +1488,7 @@ model VolumePatchProperties {
   /**
    * Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB. For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB. Values expressed in bytes as multiples of 1 GiB.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @removed(Versions.v2025_12_15_preview)
   @renamedFrom(Versions.v2025_12_15_preview, "usageThreshold")
   @added(Versions.v2026_01_01)
@@ -1444,6 +1512,12 @@ model VolumePatchProperties {
   @added(Versions.v2026_08_01)
   @removed(Versions.v2026_08_15_preview)
   @renamedFrom(Versions.v2026_08_15_preview, "usageThreshold")
+  @added(Versions.v2026_09_01)
+  @removed(Versions.v2026_09_15_preview)
+  @renamedFrom(Versions.v2026_09_15_preview, "usageThreshold")
+  @added(Versions.v2026_10_01)
+  @removed(Versions.v2026_10_15_preview)
+  @renamedFrom(Versions.v2026_10_15_preview, "usageThreshold")
   @maxValue(2638827906662400)
   @minValue(53687091200)
   usageThreshold20250901?: int64;
@@ -1468,6 +1542,10 @@ model VolumePatchProperties {
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_08_01)
   @added(Versions.v2026_08_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   @maxValue(7916483719987200)
   @minValue(53687091200)
   usageThreshold?: int64;
@@ -1502,6 +1580,10 @@ model VolumePatchProperties {
    * Async Directory Delete configuration for the volume.
    */
   @added(Versions.v2026_08_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   asyncDirectoryDelete?: AsyncDirectoryDelete;
 
   /**
@@ -1567,12 +1649,17 @@ model VolumePatchProperties {
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_08_01)
   @added(Versions.v2026_08_15_preview)
+  @added(Versions.v2026_09_01)
   smbOplocks?: SmbOplocks;
 
   /**
    * Geographic namespace properties for this volume.
    */
   @added(Versions.v2026_08_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   geoNamespaceProperties?: VolumePatchNamespaceProperties;
 }
 
@@ -1683,6 +1770,7 @@ model ReestablishReplicationRequest {
 /**
  * Replication status
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReplicationStatus {
   /**
    * Replication health check
@@ -2208,6 +2296,7 @@ union SmbNonBrowsable {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_08_01)
 @added(Versions.v2026_08_15_preview)
+@added(Versions.v2026_09_01)
 union SmbOplocks {
   string,
 
@@ -2305,6 +2394,7 @@ union AvsDataStore {
  * Deprecated. This type will be removed in a future API version.
  */
 #deprecated "Deprecated. This type will be removed in a future API version."
+@removed(Versions.v2026_09_01)
 union EnableSubvolumes {
   string,
 
@@ -2323,6 +2413,10 @@ union EnableSubvolumes {
  * Whether Async Directory Delete is enabled for the volume.
  */
 @added(Versions.v2026_08_15_preview)
+@removed(Versions.v2026_09_01)
+@added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 union AsyncDirectoryDeleteStatus {
   string,
 
@@ -2341,6 +2435,10 @@ union AsyncDirectoryDeleteStatus {
  * Async Directory Delete configuration for the volume.
  */
 @added(Versions.v2026_08_15_preview)
+@removed(Versions.v2026_09_01)
+@added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 model AsyncDirectoryDelete {
   /**
    * Specifies whether Async Directory Delete is enabled for the volume.
@@ -2413,6 +2511,52 @@ union BreakthroughMode {
    * The volume uses configuration that provides basic performance and throughput.
    */
   Disabled: "Disabled",
+}
+
+/**
+ * The type of workload application for the volume.
+ */
+union WorkloadApplicationType {
+  string,
+
+  /** Database - SAP HANA */
+  DatabaseSAPHANA: "DatabaseSAPHANA",
+
+  /** Database - DB2 */
+  DatabaseDB2: "DatabaseDB2",
+
+  /** Database - Oracle */
+  DatabaseOracle: "DatabaseOracle",
+
+  /** Database - Other */
+  DatabaseOther: "DatabaseOther",
+
+  /** AVD - FSLogix */
+  AVDFSLogix: "AVDFSLogix",
+
+  /** AVD - Other */
+  AVDOther: "AVDOther",
+
+  /** Citrix - FSLogix */
+  CitrixFSLogix: "CitrixFSLogix",
+
+  /** Citrix - Other */
+  CitrixOther: "CitrixOther",
+
+  /** Azure VMware Solution - Datastore */
+  AzureVMwareSolutionDatastore: "AzureVMwareSolutionDatastore",
+
+  /** Azure VMware Solution - Guest mount */
+  AzureVMwareSolutionGuestMount: "AzureVMwareSolutionGuestMount",
+
+  /** Azure Red Hat OpenShift */
+  AzureRedHatOpenShift: "AzureRedHatOpenShift",
+
+  /** Azure Kubernetes Service */
+  AzureKubernetesService: "AzureKubernetesService",
+
+  /** Other workload application */
+  Other: "Other",
 }
 
 /**
@@ -2616,6 +2760,7 @@ interface Volumes {
       /**
        * An option to force delete the volume. Will cleanup resources connected to the particular volume
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Volumes.delete.forceDelete retains the forceDelete query parameter for DELETE operations; preserve wire compatibility."
       @query("forceDelete")
       forceDelete?: boolean;
     }
@@ -2731,6 +2876,7 @@ interface Volumes {
   /**
    * Get the status of the replication
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   replicationStatus is ArmResourceActionSync<
     Volume,

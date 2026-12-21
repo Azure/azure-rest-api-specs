@@ -5,6 +5,18 @@ using Azure.ClientGenerator.Core;
 using Microsoft.Compute.WorkloadManager;
 
 @@clientName(ProvisioningState, "WorkloadManagerProvisioningState", "csharp");
+@@clientName(
+  AggregateOperationStatus,
+  "WorkloadSpaceAggregateOperationStatus",
+  "csharp"
+);
+@@clientName(DependencyStatus, "WorkloadSpaceDependencyStatus", "csharp");
+@@clientName(DependencyState, "WorkloadSpaceDependencyState", "csharp");
+@@clientName(
+  CapabilityDependencyStatus,
+  "WorkloadSpaceCapabilityDependencyStatus",
+  "csharp"
+);
 @@clientName(VersionPolicy, "WorkloadCapabilityVersionPolicy", "csharp");
 @@clientName(CapabilityKind, "WorkloadCapabilityKind", "csharp");
 @@clientName(EgressMode, "RuntimeEgressMode", "csharp");
@@ -15,9 +27,16 @@ using Microsoft.Compute.WorkloadManager;
   "csharp"
 );
 @@access(CapacityProfileUpdate, Access.public, "csharp");
+@@clientName(CapabilitySetting, "WorkloadCapabilitySetting", "csharp");
+@@clientName(CapabilityState, "WorkloadCapabilityState", "csharp");
 @@clientName(CapabilityProperties, "WorkloadCapabilityProperties", "csharp");
 @@clientName(Capability, "WorkloadCapability", "csharp");
 @@clientName(CapabilityUpdate, "WorkloadCapabilityPatch", "csharp");
+@@alternateType(
+  WorkloadSpace.identity,
+  Azure.ResourceManager.Foundations.ManagedServiceIdentity,
+  "csharp"
+);
 @@clientName(
   RuntimeLinkMutableProperties.capacityProfile,
   "CapacityProfile",

@@ -1,0 +1,71 @@
+{
+  "parameters": {
+    "api-version": "2026-11-01-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg1",
+    "serviceConnectorName": "connector1",
+    "resource": {
+      "location": "eastus2",
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/connector-identity-1": {},
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/connector-identity-2": {}
+        }
+      },
+      "properties": {}
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Windows365/serviceConnectors/connector1",
+        "name": "connector1",
+        "type": "Microsoft.Windows365/serviceConnectors",
+        "location": "eastus2",
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/connector-identity-1": {
+              "clientId": "44444444-4444-4444-8444-444444444444",
+              "principalId": "22222222-2222-4222-8222-222222222222"
+            },
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/connector-identity-2": {
+              "clientId": "55555555-5555-4555-8555-555555555555",
+              "principalId": "33333333-3333-4333-8333-333333333333"
+            }
+          }
+        },
+        "properties": {
+          "provisioningState": "Succeeded"
+        }
+      }
+    },
+    "201": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Windows365/serviceConnectors/connector1",
+        "name": "connector1",
+        "type": "Microsoft.Windows365/serviceConnectors",
+        "location": "eastus2",
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/connector-identity-1": {
+              "clientId": "44444444-4444-4444-8444-444444444444",
+              "principalId": "22222222-2222-4222-8222-222222222222"
+            },
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/connector-identity-2": {
+              "clientId": "55555555-5555-4555-8555-555555555555",
+              "principalId": "33333333-3333-4333-8333-333333333333"
+            }
+          }
+        },
+        "properties": {
+          "provisioningState": "Succeeded"
+        }
+      }
+    }
+  },
+  "operationId": "ServiceConnector_CreateOrUpdate",
+  "title": "Create a service connector with multiple user-assigned identities"
+}

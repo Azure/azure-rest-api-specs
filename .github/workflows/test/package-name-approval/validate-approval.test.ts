@@ -1,17 +1,15 @@
-import type { GitHubScriptArgs } from "../../src/github.ts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createMockContext, createMockCore, createMockGithub } from "../mocks.ts";
-
-vi.mock("node:fs/promises", () => ({
-  readFile: vi.fn(),
-}));
-vi.mock("yaml", () => ({
-  parse: vi.fn(),
-}));
-
-import { readFile } from "node:fs/promises";
-import { parse } from "yaml";
-import validateApproval from "../../src/package-name-approval/validate-approval.ts";
+import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
+import {
+  createIssueCommentsCache,
+  type IssueCommentsCache,
+} from "@azure-tools/github-core/comment";
+import {
+  validateLabelChange,
+  type LabelChange,
+} from "../../src/package-name-approval/validate-approval.ts";
+import { parsePackageNamePolicy } from "../../src/package-name-approval/policy.ts";
+import { ANALYSIS_REQUIRED_MARKER } from "../../src/package-name-approval/project-reviews.ts";
 
 /** Mock protected-labels.yml content */
 const protectedLabelsYaml = {
@@ -39,12 +37,7 @@ const protectedLabelsYaml = {
   },
 };
 
-function setupMocks() {
-  (readFile as ReturnType<typeof vi.fn>).mockResolvedValue("yaml-content");
-  vi.mocked(parse).mockReturnValue(protectedLabelsYaml);
-}
-
-function createPRLabeledPayload({
+function createLabelChange({
   action,
   labelName,
   actor,
@@ -52,7 +45,7 @@ function createPRLabeledPayload({
   isMgmt = false,
   noPlane = false,
 }: {
-  action: string;
+  action: LabelChange["action"];
   labelName: string;
   actor: string;
   labels?: string[];
@@ -61,91 +54,155 @@ function createPRLabeledPayload({
 }) {
   const planeLabels = isMgmt ? ["resource-manager"] : noPlane ? [] : ["data-plane"];
   const labelNames: string[] = [...(labels ?? []), ...planeLabels];
-  const allLabels = labelNames.map((name) => ({ name }));
   return {
     action,
-    label: { name: labelName },
-    sender: { login: actor, type: "User" },
-    repository: { owner: { login: "owner" }, name: "repo" },
-    pull_request: {
-      number: 42,
-      head: { sha: "abc123" },
-      labels: allLabels,
-    },
+    targetLabel: labelName,
+    actor,
+    labels: labelNames,
   };
 }
 
 describe("validate-approval", () => {
   let github: ReturnType<typeof createMockGithub>;
 
-  let context: ReturnType<typeof createMockContext>;
-
   let core: ReturnType<typeof createMockCore>;
+  let change: ReturnType<typeof createLabelChange>;
+  let commentsCache: IssueCommentsCache;
 
-  function args(): GitHubScriptArgs {
+  function args(): LabelChange {
     return {
       github,
-      context,
       core,
+      owner: "owner",
+      repo: "repo",
+      prNumber: 42,
+      packageNamePolicy: parsePackageNamePolicy(protectedLabelsYaml),
+      commentsCache,
+      ...change,
     };
   }
 
   beforeEach(() => {
     vi.clearAllMocks();
-    setupMocks();
     github = createMockGithub();
-    context = createMockContext();
-    context.eventName = "pull_request_target";
     core = createMockCore();
-
-    (github.rest.issues as Record<string, unknown>).createComment = vi.fn();
-    (github.rest.issues as Record<string, unknown>).getLabel = vi.fn();
-    (github.rest.issues as Record<string, unknown>).createLabel = vi.fn();
-    (github.rest.issues as Record<string, unknown>).listComments = vi
-      .fn()
-      .mockResolvedValue({ data: [] });
-  });
-
-  it.each(["labeled", "unlabeled"])("rejects a %s event without a label", async (action) => {
-    context.payload = {
-      ...createPRLabeledPayload({
-        action,
-        labelName: "package-name-java-approved",
-        actor: "approver1",
-      }),
-      label: undefined,
-    };
-
-    await expect(validateApproval(args())).rejects.toThrow(
-      "Pull request label event is missing a label name.",
-    );
-    expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+    commentsCache = createIssueCommentsCache(github, "owner", "repo", 42);
   });
 
   describe("labeled - per-language approval", () => {
+    it.each(["package-name-java-approved", "package-name-approved-all"])(
+      "does not accept %s while fresh analysis is required",
+      async (labelName) => {
+        change = createLabelChange({
+          action: "labeled",
+          labelName,
+          actor: "global-admin1",
+          labels: ["package-name-review-required", "package-name-java-pending"],
+          isMgmt: true,
+        });
+        github.rest.issues.listComments.mockResolvedValue({
+          data: [
+            {
+              id: 1,
+              user: { login: "github-actions[bot]" },
+              body: `${ANALYSIS_REQUIRED_MARKER}\n<!-- package-name-review-bot -->`,
+            },
+          ],
+        });
+
+        await validateLabelChange(args());
+
+        expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        expect(github.rest.issues.updateComment).not.toHaveBeenCalled();
+        expect(github.rest.issues.createComment).not.toHaveBeenCalled();
+        expect(github.rest.pulls.get).not.toHaveBeenCalled();
+        expect(core.warning).toHaveBeenCalledWith(
+          "Fresh package-name analysis is required before accepting approvals",
+        );
+      },
+    );
+
+    it("approves the language across both project tables without adding a summary", async () => {
+      change = createLabelChange({
+        action: "labeled",
+        labelName: "package-name-java-approved",
+        actor: "approver1",
+        labels: [
+          "package-name-review-required",
+          "package-name-java-approved",
+          "package-name-java-pending",
+        ],
+      });
+      github.rest.pulls.get.mockResolvedValue({
+        data: { labels: [{ name: "package-name-java-approved" }] },
+      });
+      github.rest.issues.listComments.mockResolvedValue({
+        data: [
+          {
+            id: 123,
+            user: { type: "Bot", login: "github-actions[bot]" },
+            body: [
+              "### Project: A",
+              "| java | `azure-ai-a` | — | — | ⏳ Pending | reviewer |",
+              "### Project: B",
+              "| java | `azure-ai-b` | — | — | ⏳ Pending | reviewer |",
+              "<!-- package-name-review-bot -->",
+            ].join("\n"),
+          },
+        ],
+      });
+
+      await validateLabelChange(args());
+
+      expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
+      expect((await commentsCache.get())[0].body).toContain("✅ Approved by @approver1");
+
+      expect(github.rest.issues.updateComment).toHaveBeenCalledWith(
+        expect.objectContaining({
+          comment_id: 123,
+          body: expect.stringContaining(
+            "| java | `azure-ai-a` | — | — | ✅ Approved by @approver1 |",
+          ) as unknown,
+        }),
+      );
+      expect(github.rest.issues.updateComment).toHaveBeenCalledWith(
+        expect.objectContaining({
+          body: expect.stringContaining(
+            "| java | `azure-ai-b` | — | — | ✅ Approved by @approver1 |",
+          ) as unknown,
+        }),
+      );
+      expect(github.rest.issues.updateComment).toHaveBeenCalledWith(
+        expect.objectContaining({
+          body: expect.not.stringContaining("**Overall:**") as unknown,
+        }),
+      );
+    });
+
     it("should skip when package-name-review-required label is absent", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-java-approved",
         actor: "approver1",
         labels: ["package-name-java-pending"],
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(core.info).toHaveBeenCalledWith("No namespace review, skipping");
       expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
     });
 
     it("should skip non-namespace labels", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "some-other-label",
         actor: "anyone",
         labels: ["package-name-review-required"],
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(core.info).toHaveBeenCalledWith(
         expect.stringContaining("is not a namespace approval label"),
@@ -153,7 +210,7 @@ describe("validate-approval", () => {
     });
 
     it("should allow authorized approver to approve their language", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-java-approved",
         actor: "approver1",
@@ -167,7 +224,7 @@ describe("validate-approval", () => {
         .fn()
         .mockResolvedValue({ data: [] });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
         expect.objectContaining({ name: "package-name-java-pending" }),
@@ -175,7 +232,7 @@ describe("validate-approval", () => {
     });
 
     it("should allow global approver to approve any language", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-java-approved",
         actor: "global-admin1",
@@ -189,7 +246,7 @@ describe("validate-approval", () => {
         .fn()
         .mockResolvedValue({ data: [] });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
         expect.objectContaining({ name: "package-name-java-pending" }),
@@ -197,7 +254,7 @@ describe("validate-approval", () => {
     });
 
     it("should allow mgmt-plane approver for mgmt PR", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-dotnet-approved",
         actor: "approver3",
@@ -212,7 +269,7 @@ describe("validate-approval", () => {
         .fn()
         .mockResolvedValue({ data: [] });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
         expect.objectContaining({ name: "package-name-dotnet-pending" }),
@@ -220,14 +277,14 @@ describe("validate-approval", () => {
     });
 
     it("should reject an unauthorized per-language approver before changing review state", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-java-approved",
         actor: "random-user",
         labels: ["package-name-review-required", "package-name-java-pending"],
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.removeLabel).toHaveBeenCalledTimes(1);
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
@@ -250,7 +307,7 @@ describe("validate-approval", () => {
     });
 
     it("should allow any user when the plane is unprotected (#46728)", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-go-approved",
         actor: "random-user",
@@ -264,7 +321,7 @@ describe("validate-approval", () => {
         .fn()
         .mockResolvedValue({ data: [] });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
         expect.objectContaining({ name: "package-name-go-pending" }),
@@ -277,14 +334,14 @@ describe("validate-approval", () => {
     it("should stay fail-closed for a label absent from config (not 'unprotected')", async () => {
       // "unprotected" status (label not in protected-labels.yml) must NOT be treated
       // as an opt-out here; only an explicit plane keyword (plane-unprotected) opens.
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-ruby-approved",
         actor: "random-user",
         labels: ["package-name-review-required", "package-name-ruby-pending"],
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
         expect.objectContaining({ name: "package-name-ruby-approved" }),
@@ -301,7 +358,7 @@ describe("validate-approval", () => {
       // A management PR in the window after post-results adds "Mgmt" + review-required but
       // before summarize-checks adds "resource-manager". Neither reconciled plane label is
       // present, so a data-plane approver must NOT be able to consume approvals; defer.
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-java-approved",
         actor: "approver1", // authorized java data-plane approver in the test config
@@ -309,7 +366,7 @@ describe("validate-approval", () => {
         noPlane: true,
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
       expect(github.rest.issues.createComment).not.toHaveBeenCalled();
@@ -318,7 +375,7 @@ describe("validate-approval", () => {
 
   describe("labeled - package-name-approved-all shortcut", () => {
     it("should approve all pending languages for authorized user", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-approved-all",
         actor: "approver3",
@@ -337,7 +394,7 @@ describe("validate-approval", () => {
         .fn()
         .mockResolvedValue({ data: [] });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
         expect.objectContaining({ name: "package-name-dotnet-pending" }),
@@ -348,14 +405,14 @@ describe("validate-approval", () => {
     });
 
     it("should reject package-name-approved-all on data-plane PR", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-approved-all",
         actor: "approver3",
         labels: ["package-name-review-required", "package-name-dotnet-pending"],
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
         expect.objectContaining({ name: "package-name-approved-all" }),
@@ -368,7 +425,7 @@ describe("validate-approval", () => {
     });
 
     it("should reject an unauthorized shortcut before expanding approvals", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "labeled",
         labelName: "package-name-approved-all",
         actor: "random-user",
@@ -380,7 +437,7 @@ describe("validate-approval", () => {
         isMgmt: true,
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.removeLabel).toHaveBeenCalledTimes(1);
       expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
@@ -403,14 +460,14 @@ describe("validate-approval", () => {
 
   describe("unlabeled - guard against unauthorized removal", () => {
     it("should re-apply pending label when removed by unauthorized user", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "unlabeled",
         labelName: "package-name-java-pending",
         actor: "random-user",
         labels: ["package-name-review-required"],
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.addLabels).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -425,14 +482,14 @@ describe("validate-approval", () => {
     });
 
     it("should allow trusted bot to remove pending label", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "unlabeled",
         labelName: "package-name-java-pending",
         actor: "github-actions[bot]",
         labels: ["package-name-review-required"],
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
       const infoArgs = core.info.mock.calls.map((call: unknown[]) => String(call[0]));
@@ -440,14 +497,14 @@ describe("validate-approval", () => {
     });
 
     it("should allow authorized approver to remove pending label", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "unlabeled",
         labelName: "package-name-dotnet-pending",
         actor: "approver2",
         labels: ["package-name-review-required"],
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
       const infoArgs = core.info.mock.calls.map((call: unknown[]) => String(call[0]));
@@ -457,14 +514,14 @@ describe("validate-approval", () => {
     });
 
     it("should ignore non-namespace labels on unlabeled", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "unlabeled",
         labelName: "some-other-label",
         actor: "random-user",
         labels: ["package-name-review-required"],
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
       const infoArgs = core.info.mock.calls.map((call: unknown[]) => String(call[0]));
@@ -474,14 +531,14 @@ describe("validate-approval", () => {
     });
 
     it("should guard package-name-review-required label too", async () => {
-      context.payload = createPRLabeledPayload({
+      change = createLabelChange({
         action: "unlabeled",
         labelName: "package-name-review-required",
         actor: "random-user",
         labels: [],
       });
 
-      await validateApproval(args());
+      await validateLabelChange(args());
 
       expect(github.rest.issues.addLabels).toHaveBeenCalledWith(
         expect.objectContaining({

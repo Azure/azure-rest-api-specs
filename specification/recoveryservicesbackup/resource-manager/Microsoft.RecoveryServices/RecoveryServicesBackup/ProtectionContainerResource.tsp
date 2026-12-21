@@ -82,6 +82,7 @@ interface ProtectionContainers {
       /**
        * OData filter options.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-post" "Back compat: Existing inquire POST contract uses $filter in the query; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
     }
@@ -152,6 +153,7 @@ interface ProtectionContainerOperationResults {
   /**
    * Fetches the result of any operation on the container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 204 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   get is ProtectionContainerOperationResultOps.Read<
     ProtectionContainerResource,

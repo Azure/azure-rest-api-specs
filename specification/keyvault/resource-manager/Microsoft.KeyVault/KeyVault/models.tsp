@@ -494,7 +494,7 @@ union ManagedHsmSkuFamily {
 /**
  * This specifies whether token binding is disabled, enabled or enforced.
  */
-@Versioning.added(KeyVault.Versions.v2026_06_01_preview)
+@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
 union TokenBindingMode {
   string,
 
@@ -508,7 +508,7 @@ union TokenBindingMode {
 /**
  * Must be one of the following values "NoValidation", "Unattested", "AttestedTrustedLaunch", "AttestedConfidential". Strength of the token binding increases with each value in that order.
  */
-@Versioning.added(KeyVault.Versions.v2026_06_01_preview)
+@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
 union TokenBindingStrength {
   string,
 
@@ -1036,6 +1036,10 @@ model ManagedHsmKeyReleasePolicy {
  * Parameters for creating or updating a vault
  */
 model VaultCreateOrUpdateParameters {
+  /** Managed service identity assigned to the vault. */
+  @Versioning.added(Versions.v2026_10_01_preview)
+  identity?: CommonTypes.ManagedServiceIdentity;
+
   /**
    * The supported Azure location where the key vault should be created.
    */
@@ -1162,8 +1166,78 @@ model VaultProperties {
   /**
    * Configuration for Token Binding for Entra tokens
    */
-  @Versioning.added(KeyVault.Versions.v2026_06_01_preview)
+  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
   tokenBindingParameters?: TokenBindingParameters;
+
+  /**
+   * Whether cross-tenant access protection is enabled for this vault. When enabled, the vault tenant ID can only be set or changed to the subscription's home tenant ID. Once enabled, this protection cannot be disabled. If omitted when creating a vault, protection is disabled. If omitted when updating a vault, the existing value is preserved.
+   */
+  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+  enableCrossTenantAccessProtection?: boolean;
+
+  /**
+   * Configures an external Managed HSM key used to wrap the vault's protection keys.
+   * When configured, this property is returned in create, update, get, and list responses.
+   * Responses contain the persisted key reference and authentication mechanism, not key material or credentials.
+   * It can be supplied when creating a vault or enabling wrapping on an existing vault.
+   * This property is available starting with API version 2026-10-01-preview, when the protection-key wrapping capability is available for the target vault.
+   * Reapplying an equivalent configuration is supported; replacing or removing it is not.
+   * A versionless reference can match the persisted versioned reference; resubmitting it does not rotate the key.
+   * After configuration, vault availability depends on the persisted Managed HSM key version remaining usable and accessible to the service.
+   * Disabling or deleting that key version, or revoking the service's access, can make the vault unavailable.
+   * Omitting this property preserves the existing configuration.
+   */
+  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+  @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
+  protectionKeysWrappingKey?: WrappingKeyConfiguration;
+}
+
+/**
+ * Configuration of the external key used to wrap a vault's protection keys.
+ * Unsupported properties in this configuration and its nested objects are rejected.
+ * Unsupported API versions or a feature that is not enabled result in HTTP 400 with NotSupported.
+ * Invalid configurations or attempted replacement result in HTTP 400 with BadRequest or InvalidParameter.
+ * Protection key wrapping throttling results in HTTP 429 with InternalError.
+ * Other protection key wrapping failures result in HTTP 503 with InternalError.
+ * Errors use the existing CloudError response.
+ */
+@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+model WrappingKeyConfiguration {
+  /** Identifies the external wrapping key. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
+  keyValue: WrappingKeyValue;
+
+  /** Specifies how the service authenticates to the external wrapping key. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
+  keyAuthenticationData: WrappingKeyAuthenticationData;
+}
+
+/** Reference to an external Managed HSM wrapping key. */
+@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+model WrappingKeyValue {
+  /**
+   * Absolute HTTPS URL of a key on a supported Managed HSM endpoint.
+   * The path must be /keys/{key-name} or /keys/{key-name}/{key-version}.
+   * User information, query strings, fragments, and non-default ports are not supported.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
+  @minLength(1)
+  url: url;
+
+  /** Wrapping key type. Only oct is supported. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
+  kty: "oct";
+}
+
+/** Authentication mechanism for accessing the external wrapping key. */
+@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+model WrappingKeyAuthenticationData {
+  /**
+   * Authentication mechanism. Only ServiceIdentity is supported.
+   * A caller-supplied vault managed identity is not required.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
+  authType: "ServiceIdentity";
 }
 
 /**
@@ -1173,11 +1247,13 @@ model Sku {
   /**
    * SKU family name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   family: SkuFamily;
 
   /**
    * SKU name to specify whether the key vault is a standard vault or a premium vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 }
 
@@ -1234,7 +1310,7 @@ model Permissions {
 /**
  * Configuration for Token Binding for Entra tokens
  */
-@Versioning.added(KeyVault.Versions.v2026_06_01_preview)
+@Versioning.added(KeyVault.Versions.v2026_10_01_preview)
 model TokenBindingParameters {
   /**
    * This specifies whether token binding is disabled, enabled or enforced.
@@ -1405,6 +1481,10 @@ model CloudErrorBody {
  * Parameters for creating or updating a vault
  */
 model VaultPatchParameters {
+  /** Managed service identity assigned to the vault. */
+  @Versioning.added(Versions.v2026_10_01_preview)
+  identity?: CommonTypes.ManagedServiceIdentity;
+
   /**
    * The tags that will be assigned to the key vault.
    */
@@ -1490,8 +1570,30 @@ model VaultPatchProperties {
   /**
    * Configuration for Token Binding for Entra tokens
    */
-  @Versioning.added(KeyVault.Versions.v2026_06_01_preview)
+  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
   tokenBindingParameters?: TokenBindingParameters;
+
+  /**
+   * Whether cross-tenant access protection is enabled for this vault. When enabled, changes to the vault tenant ID must use the subscription's home tenant ID. Once enabled, this protection cannot be disabled. If omitted, the existing value is preserved.
+   */
+  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+  enableCrossTenantAccessProtection?: boolean;
+
+  /**
+   * Configures an external Managed HSM key used to wrap the vault's protection keys.
+   * When configured, this property is returned in create, update, get, and list responses.
+   * Responses contain the persisted key reference and authentication mechanism, not key material or credentials.
+   * It can be supplied when enabling wrapping on an existing vault.
+   * This property is available starting with API version 2026-10-01-preview, when the protection-key wrapping capability is available for the target vault.
+   * Reapplying an equivalent configuration is supported; replacing or removing it is not.
+   * A versionless reference can match the persisted versioned reference; resubmitting it does not rotate the key.
+   * After configuration, vault availability depends on the persisted Managed HSM key version remaining usable and accessible to the service.
+   * Disabling or deleting that key version, or revoking the service's access, can make the vault unavailable.
+   * Omitting this property preserves the existing configuration.
+   */
+  @Versioning.added(KeyVault.Versions.v2026_10_01_preview)
+  @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
+  protectionKeysWrappingKey?: WrappingKeyConfiguration;
 }
 
 /**
@@ -1625,6 +1727,7 @@ model CheckNameAvailabilityResult {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourceListResult {
   /**
    * Array of private link resources
@@ -1702,16 +1805,19 @@ model ManagedHsmProperties {
   /**
    * Property to specify whether the 'soft delete' functionality is enabled for this managed HSM pool. Soft delete is enabled by default for all managed HSMs and is immutable.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableSoftDelete?: boolean = true;
 
   /**
    * Soft deleted data retention days. When you delete an HSM or a key, it will remain recoverable for the configured retention period or for a default period of 90 days. It accepts values between 7 and 90.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   softDeleteRetentionInDays?: int32 = 90;
 
   /**
    * Property specifying whether protection against purge is enabled for this managed HSM pool. Setting this property to true activates protection against purge for this managed HSM pool and its content - only the Managed HSM service may initiate a hard, irrecoverable deletion. Enabling this functionality is irreversible.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enablePurgeProtection?: boolean = true;
 
   /**
@@ -1752,6 +1858,7 @@ model ManagedHsmProperties {
   /**
    * Control permission to the managed HSM from public networks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
@@ -1948,11 +2055,13 @@ model ManagedHsmSku {
   /**
    * SKU Family of the managed HSM Pool
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   family: ManagedHsmSkuFamily;
 
   /**
    * SKU of the managed HSM Pool
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @Versioning.typeChangedFrom(KeyVault.Versions.v2026_05_15, ManagedHsmSkuName)
   name: ManagedHsmSkuNameV2;
 }
@@ -2041,6 +2150,7 @@ model DeletedManagedHsmProperties {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model MhsmPrivateLinkResourceListResult {
   /**
    * Array of private link resources
@@ -2361,6 +2471,7 @@ model SecretPatchParameters {
   /**
    * The tags that will be assigned to the secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   tags?: Record<string>;
 
