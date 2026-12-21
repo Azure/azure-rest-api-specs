@@ -41,14 +41,6 @@
       "OAuth2Auth_": [
         "https://management.core.windows.net/.default"
       ]
-    },
-    {
-      "OAuth2Auth": [
-        "https://playwright.microsoft.com/.default"
-      ],
-      "OAuth2Auth__": [
-        "https://playwright.microsoft.com/.default"
-      ]
     }
   ],
   "securityDefinitions": {
@@ -57,8 +49,7 @@
       "flow": "implicit",
       "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
       "scopes": {
-        "https://management.core.windows.net/.default": "",
-        "https://playwright.microsoft.com/.default": ""
+        "https://management.core.windows.net/.default": ""
       }
     },
     "OAuth2Auth_": {
@@ -67,15 +58,6 @@
       "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
       "scopes": {
         "https://management.core.windows.net/.default": ""
-      },
-      "tokenUrl": "https://login.microsoftonline.com/common/v2.0/oauth2/token"
-    },
-    "OAuth2Auth__": {
-      "type": "oauth2",
-      "flow": "accessCode",
-      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
-      "scopes": {
-        "https://playwright.microsoft.com/.default": ""
       },
       "tokenUrl": "https://login.microsoftonline.com/common/v2.0/oauth2/token"
     }
