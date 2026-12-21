@@ -756,6 +756,7 @@ model ParameterDefinitionsValue {
 /**
  * General metadata for the parameter.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ParameterDefinitionsValueMetadata additional-properties contract for backward compatibility."
 model ParameterDefinitionsValueMetadata {
   ...Record<unknown>;
 

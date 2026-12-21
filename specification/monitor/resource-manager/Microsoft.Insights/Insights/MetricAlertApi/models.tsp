@@ -281,6 +281,7 @@ model MetricAlertProperties {
  * The rule criteria that defines the conditions of the alert rule.
  */
 @discriminator("odata.type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing MetricAlertCriteria additional-properties contract for backward compatibility."
 model MetricAlertCriteria {
   ...Record<unknown>;
 
@@ -583,6 +584,7 @@ model MetricCriteria extends MultiMetricCriteria {
  * The types of conditions for a multi resource alert.
  */
 @discriminator("criterionType")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing MultiMetricCriteria additional-properties contract for backward compatibility."
 model MultiMetricCriteria {
   ...Record<unknown>;
 

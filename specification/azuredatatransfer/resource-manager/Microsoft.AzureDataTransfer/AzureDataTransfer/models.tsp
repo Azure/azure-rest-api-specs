@@ -865,6 +865,7 @@ model PipelineProperties {
 /**
  * Internal metadata of the connection inside pipeline.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing InternalMetadataProperties additional-properties contract for backward compatibility."
 model InternalMetadataProperties {
   ...Record<unknown>;
 
@@ -1622,6 +1623,7 @@ model AzureResourceManagerArmResponsePipeline {
 /**
  * The ReadPipelineconnection.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ReadPipelineConnection additional-properties contract for backward compatibility."
 model ReadPipelineConnection {
   ...Record<unknown>;
 
@@ -1664,6 +1666,7 @@ model ReadPipelineConnection {
 /**
  * Connection properties inside pipeline
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing PipelineConnectionProperties additional-properties contract for backward compatibility."
 model PipelineConnectionProperties {
   ...Record<unknown>;
 

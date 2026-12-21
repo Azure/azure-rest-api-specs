@@ -4359,6 +4359,7 @@ model IntegrationRuntimeListResponse
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntime additional-properties contract for backward compatibility."
 model IntegrationRuntime {
   ...Record<unknown>;
 
@@ -4438,6 +4439,7 @@ model IntegrationRuntimeStatusResponse {
  * Integration runtime status.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntimeStatus additional-properties contract for backward compatibility."
 model IntegrationRuntimeStatus {
   ...Record<unknown>;
 
@@ -4516,6 +4518,7 @@ model IntegrationRuntimeOutboundNetworkDependenciesEndpointDetails {
 /**
  * Connection information for encrypting the on-premises data source credentials.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntimeConnectionInfo additional-properties contract for backward compatibility."
 model IntegrationRuntimeConnectionInfo {
   ...Record<unknown>;
 
@@ -4601,6 +4604,7 @@ model IntegrationRuntimeMonitoringData {
 /**
  * Monitoring data for integration runtime node.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntimeNodeMonitoringData additional-properties contract for backward compatibility."
 model IntegrationRuntimeNodeMonitoringData {
   ...Record<unknown>;
 
@@ -4758,6 +4762,7 @@ model SsisObjectMetadata {
 /**
  * Properties of Self-hosted integration runtime node.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing SelfHostedIntegrationRuntimeNode additional-properties contract for backward compatibility."
 model SelfHostedIntegrationRuntimeNode {
   ...Record<unknown>;
 
@@ -4920,6 +4925,7 @@ model LinkedServiceListResponse is Azure.Core.Page<LinkedServiceResource>;
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing LinkedService additional-properties contract for backward compatibility."
 model LinkedService {
   ...Record<unknown>;
 
@@ -5004,6 +5010,7 @@ model DatasetListResponse is Azure.Core.Page<DatasetResource>;
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Dataset additional-properties contract for backward compatibility."
 model Dataset {
   ...Record<unknown>;
 
@@ -5147,6 +5154,7 @@ model Pipeline {
  * A pipeline activity.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Activity additional-properties contract for backward compatibility."
 model Activity {
   ...Record<unknown>;
 
@@ -5192,6 +5200,7 @@ model Activity {
 /**
  * Activity dependency information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ActivityDependency additional-properties contract for backward compatibility."
 model ActivityDependency {
   ...Record<unknown>;
 
@@ -5368,6 +5377,7 @@ model PipelineRunsQueryResponse {
 /**
  * Information about a pipeline run.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing PipelineRun additional-properties contract for backward compatibility."
 model PipelineRun {
   ...Record<unknown>;
 
@@ -5511,6 +5521,7 @@ model ActivityRunsQueryResponse {
 /**
  * Information about an activity run in a pipeline.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ActivityRun additional-properties contract for backward compatibility."
 model ActivityRun {
   ...Record<unknown>;
 
@@ -5608,6 +5619,7 @@ model TriggerListResponse is Azure.Core.Page<TriggerResource>;
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Trigger additional-properties contract for backward compatibility."
 model Trigger {
   ...Record<unknown>;
 
@@ -5706,6 +5718,7 @@ model TriggerRunsQueryResponse {
 /**
  * Trigger runs.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing TriggerRun additional-properties contract for backward compatibility."
 model TriggerRun {
   ...Record<unknown>;
 
@@ -5893,6 +5906,7 @@ model QueryDataFlowDebugSessionsResponse
 /**
  * Data flow debug session info.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing DataFlowDebugSessionInfo additional-properties contract for backward compatibility."
 model DataFlowDebugSessionInfo {
   ...Record<unknown>;
 
@@ -5945,6 +5959,7 @@ model DataFlowDebugSessionInfo {
 /**
  * Request body structure for starting data flow debug session.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing DataFlowDebugPackage additional-properties contract for backward compatibility."
 model DataFlowDebugPackage {
   ...Record<unknown>;
 
@@ -6061,6 +6076,7 @@ model DataFlowDebugPackageDebugSettings {
 /**
  * Definition of data flow source setting for debug.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing DataFlowSourceSetting additional-properties contract for backward compatibility."
 model DataFlowSourceSetting {
   ...Record<unknown>;
 
@@ -6165,6 +6181,7 @@ model ManagedVirtualNetworkListResponse
  * A managed Virtual Network associated with the Azure Data Factory
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ManagedVirtualNetwork additional-properties contract for backward compatibility."
 model ManagedVirtualNetwork {
   ...Record<unknown>;
 
@@ -6190,6 +6207,7 @@ model managedPrivateEndpointListResponse
 /**
  * Properties of a managed private endpoint
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ManagedPrivateEndpoint additional-properties contract for backward compatibility."
 model ManagedPrivateEndpoint {
   ...Record<unknown>;
 
@@ -6260,6 +6278,7 @@ model CredentialListResponse is Azure.Core.Page<CredentialResource>;
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Credential additional-properties contract for backward compatibility."
 model Credential {
   ...Record<unknown>;
 
@@ -6942,6 +6961,7 @@ model DatasetReference {
  * Response body structure for get data factory operation status.
  */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing GetDataFactoryOperationStatusResponse additional-properties contract for backward compatibility."
 model GetDataFactoryOperationStatusResponse {
   ...Record<unknown>;
 
@@ -6954,6 +6974,7 @@ model GetDataFactoryOperationStatusResponse {
 /**
  * Data flow reference type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing DataFlowReference additional-properties contract for backward compatibility."
 model DataFlowReference {
   ...Record<unknown>;
 
@@ -6998,6 +7019,7 @@ model ManagedVirtualNetworkReference {
 /**
  * Credential reference type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CredentialReference additional-properties contract for backward compatibility."
 model CredentialReference {
   ...Record<unknown>;
 
@@ -7227,6 +7249,7 @@ model PowerQuerySink extends DataFlowSink {
  * Dataset location.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing DatasetLocation additional-properties contract for backward compatibility."
 model DatasetLocation {
   ...Record<unknown>;
 
@@ -7462,6 +7485,7 @@ model DatasetDataElement {
 /**
  * Columns that define the physical type schema of the dataset.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing DatasetSchemaDataElement additional-properties contract for backward compatibility."
 model DatasetSchemaDataElement {
   ...Record<unknown>;
 
@@ -7480,6 +7504,7 @@ model DatasetSchemaDataElement {
  * The format definition of a storage.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing DatasetStorageFormat additional-properties contract for backward compatibility."
 model DatasetStorageFormat {
   ...Record<unknown>;
 
@@ -7625,6 +7650,7 @@ model ParquetFormat extends DatasetStorageFormat {
 /**
  * The compression method used on a dataset.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing DatasetCompression additional-properties contract for backward compatibility."
 model DatasetCompression {
   ...Record<unknown>;
 
@@ -10717,6 +10743,7 @@ model ManagedIntegrationRuntimeTypeProperties {
 /**
  * The compute resource properties for managed integration runtime.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntimeComputeProperties additional-properties contract for backward compatibility."
 model IntegrationRuntimeComputeProperties {
   ...Record<unknown>;
 
@@ -10766,6 +10793,7 @@ model IntegrationRuntimeComputeProperties {
 /**
  * Data flow properties for managed integration runtime.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntimeDataFlowProperties additional-properties contract for backward compatibility."
 model IntegrationRuntimeDataFlowProperties {
   ...Record<unknown>;
 
@@ -10814,6 +10842,7 @@ model IntegrationRuntimeDataFlowPropertiesCustomPropertiesItem {
  * VNet properties for managed integration runtime.
  */
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntimeVNetProperties additional-properties contract for backward compatibility."
 model IntegrationRuntimeVNetProperties {
   ...Record<unknown>;
 
@@ -10842,6 +10871,7 @@ model IntegrationRuntimeVNetProperties {
 /**
  * CopyComputeScale properties for managed integration runtime.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CopyComputeScaleProperties additional-properties contract for backward compatibility."
 model CopyComputeScaleProperties {
   ...Record<unknown>;
 
@@ -10861,6 +10891,7 @@ model CopyComputeScaleProperties {
 /**
  * PipelineExternalComputeScale properties for managed integration runtime.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing PipelineExternalComputeScaleProperties additional-properties contract for backward compatibility."
 model PipelineExternalComputeScaleProperties {
   ...Record<unknown>;
 
@@ -10888,6 +10919,7 @@ model PipelineExternalComputeScaleProperties {
 /**
  * SSIS properties for managed integration runtime.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntimeSsisProperties additional-properties contract for backward compatibility."
 model IntegrationRuntimeSsisProperties {
   ...Record<unknown>;
 
@@ -10937,6 +10969,7 @@ model IntegrationRuntimeSsisProperties {
 /**
  * Catalog information for managed dedicated integration runtime.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntimeSsisCatalogInfo additional-properties contract for backward compatibility."
 model IntegrationRuntimeSsisCatalogInfo {
   ...Record<unknown>;
 
@@ -11321,6 +11354,7 @@ model ManagedIntegrationRuntimeStatusTypeProperties {
 /**
  * Properties of integration runtime node.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ManagedIntegrationRuntimeNode additional-properties contract for backward compatibility."
 model ManagedIntegrationRuntimeNode {
   ...Record<unknown>;
 
@@ -11346,6 +11380,7 @@ model ManagedIntegrationRuntimeNode {
 /**
  * Error definition for managed integration runtime.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ManagedIntegrationRuntimeError additional-properties contract for backward compatibility."
 model ManagedIntegrationRuntimeError {
   ...Record<unknown>;
 
@@ -11378,6 +11413,7 @@ model ManagedIntegrationRuntimeError {
 /**
  * Properties of managed integration runtime operation result.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ManagedIntegrationRuntimeOperationResult additional-properties contract for backward compatibility."
 model ManagedIntegrationRuntimeOperationResult {
   ...Record<unknown>;
 
@@ -19821,6 +19857,7 @@ alias ExecutionActivityProperties = {
 /**
  * Execution policy for an activity.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ActivityPolicy additional-properties contract for backward compatibility."
 model ActivityPolicy {
   ...Record<unknown>;
 
@@ -19856,6 +19893,7 @@ model ActivityPolicy {
  * Connector read setting.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing StoreReadSettings additional-properties contract for backward compatibility."
 model StoreReadSettings {
   ...Record<unknown>;
 
@@ -20261,6 +20299,7 @@ model SftpWriteSettings extends StoreWriteSettings {
  * Connector write settings.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing StoreWriteSettings additional-properties contract for backward compatibility."
 model StoreWriteSettings {
   ...Record<unknown>;
 
@@ -20854,6 +20893,7 @@ model LakeHouseWriteSettings extends StoreWriteSettings {
  * Format read settings.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing FormatReadSettings additional-properties contract for backward compatibility."
 model FormatReadSettings {
   ...Record<unknown>;
 
@@ -20868,6 +20908,7 @@ model FormatReadSettings {
  * Compression read settings.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CompressionReadSettings additional-properties contract for backward compatibility."
 model CompressionReadSettings {
   ...Record<unknown>;
 
@@ -21029,6 +21070,7 @@ model BinaryReadSettings extends FormatReadSettings {
  * Format write settings.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing FormatWriteSettings additional-properties contract for backward compatibility."
 model FormatWriteSettings {
   ...Record<unknown>;
 
@@ -21189,6 +21231,7 @@ model AvroSource extends CopySource {
  * A copy activity source.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CopySource additional-properties contract for backward compatibility."
 model CopySource {
   ...Record<unknown>;
 
@@ -21389,6 +21432,7 @@ model DelimitedTextSink extends CopySink {
  * A copy activity sink.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CopySink additional-properties contract for backward compatibility."
 model CopySink {
   ...Record<unknown>;
 
@@ -21585,6 +21629,7 @@ model CopyActivityTypeProperties {
 /**
  * Staging settings.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing StagingSettings additional-properties contract for backward compatibility."
 model StagingSettings {
   ...Record<unknown>;
 
@@ -21607,6 +21652,7 @@ model StagingSettings {
 /**
  * Redirect incompatible row settings
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing RedirectIncompatibleRowSettings additional-properties contract for backward compatibility."
 model RedirectIncompatibleRowSettings {
   ...Record<unknown>;
 
@@ -21624,6 +21670,7 @@ model RedirectIncompatibleRowSettings {
 /**
  * (Deprecated. Please use LogSettings) Log storage settings.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing LogStorageSettings additional-properties contract for backward compatibility."
 model LogStorageSettings {
   ...Record<unknown>;
 
@@ -23171,6 +23218,7 @@ model TeradataImportCommand extends ImportSettings {
  * Import command settings.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ImportSettings additional-properties contract for backward compatibility."
 model ImportSettings {
   ...Record<unknown>;
 
@@ -23281,6 +23329,7 @@ model MongoDbAtlasSource extends CopySource {
 /**
  * Cursor methods for Mongodb query
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing MongoDbCursorMethodsProperties additional-properties contract for backward compatibility."
 model MongoDbCursorMethodsProperties {
   ...Record<unknown>;
 
@@ -24356,6 +24405,7 @@ model SnowflakeExportCopyCommand extends ExportSettings {
  * Export command settings.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ExportSettings additional-properties contract for backward compatibility."
 model ExportSettings {
   ...Record<unknown>;
 
@@ -25127,6 +25177,7 @@ model SqlDWSink extends CopySink {
 /**
  * PolyBase settings.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing PolybaseSettings additional-properties contract for backward compatibility."
 model PolybaseSettings {
   ...Record<unknown>;
 
@@ -25623,6 +25674,7 @@ model LakeHouseTableSink extends CopySink {
  * A copy activity translator.
  */
 @discriminator("type")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CopyTranslator additional-properties contract for backward compatibility."
 model CopyTranslator {
   ...Record<unknown>;
 
@@ -26505,6 +26557,7 @@ model ExecutePipelineActivity extends Activity {
 /**
  * Execution policy for an execute pipeline activity.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ExecutePipelineActivityPolicy additional-properties contract for backward compatibility."
 model ExecutePipelineActivityPolicy {
   ...Record<unknown>;
 
@@ -27417,6 +27470,7 @@ model DatabricksNotebookActivityTypeProperties {
    * A list of libraries to be installed on the cluster that will execute the job.
    */
   @identifiers(#[])
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing libraries dictionary array contract for backward compatibility."
   libraries?: Record<unknown>[];
 }
 
@@ -27457,6 +27511,7 @@ model DatabricksSparkJarActivityTypeProperties {
    * A list of libraries to be installed on the cluster that will execute the job.
    */
   @identifiers(#[])
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing libraries dictionary array contract for backward compatibility."
   libraries?: Record<unknown>[];
 }
 
@@ -27497,6 +27552,7 @@ model DatabricksSparkPythonActivityTypeProperties {
    * A list of libraries to be installed on the cluster that will execute the job.
    */
   @identifiers(#[])
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing libraries dictionary array contract for backward compatibility."
   libraries?: Record<unknown>[];
 }
 
@@ -28507,6 +28563,7 @@ model ScheduleTriggerTypeProperties {
 /**
  * The workflow trigger recurrence.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ScheduleTriggerRecurrence additional-properties contract for backward compatibility."
 model ScheduleTriggerRecurrence {
   ...Record<unknown>;
 
@@ -28546,6 +28603,7 @@ model ScheduleTriggerRecurrence {
 /**
  * The recurrence schedule.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing RecurrenceSchedule additional-properties contract for backward compatibility."
 model RecurrenceSchedule {
   ...Record<unknown>;
 
@@ -28579,6 +28637,7 @@ model RecurrenceSchedule {
 /**
  * The recurrence schedule occurrence.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing RecurrenceScheduleOccurrence additional-properties contract for backward compatibility."
 model RecurrenceScheduleOccurrence {
   ...Record<unknown>;
 

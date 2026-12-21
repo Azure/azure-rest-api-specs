@@ -49,6 +49,7 @@ union ResourceValidationType {
 }
 
 /** The body of the resource to validate. In most cases, this should be the exact same resource body as on an ARM resource PUT request plus the apiVersion property. */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ResourceValidationRequestResource additional-properties contract for backward compatibility."
 model ResourceValidationRequestResource {
   /** The API version to use with this resource. */
   apiVersion: string;

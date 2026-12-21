@@ -15,6 +15,7 @@ namespace Microsoft.ApiManagement;
  * Content type contract details.
  */
 @parentResource(ContentTypeContract)
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ContentItemContract resource-properties dictionary contract for backward compatibility."
 model ContentItemContract
   is Azure.ResourceManager.ProxyResource<Record<unknown>> {
   ...ResourceNameParameter<

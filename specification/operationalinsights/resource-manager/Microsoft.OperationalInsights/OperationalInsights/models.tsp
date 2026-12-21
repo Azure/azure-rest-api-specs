@@ -2987,6 +2987,7 @@ model PrivateLinkScopedResource {
 /**
  * Workspace features.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing WorkspaceFeatures additional-properties contract for backward compatibility."
 model WorkspaceFeatures {
   ...Record<unknown>;
 

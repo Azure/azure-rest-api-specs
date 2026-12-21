@@ -15,6 +15,7 @@ namespace Microsoft.DataFactory;
  * Change data capture resource type.
  */
 @parentResource(Factory)
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ChangeDataCaptureResource additional-properties contract for backward compatibility."
 model ChangeDataCaptureResource is Azure.ResourceManager.ProxyResource<
   ChangeDataCapture,
   false

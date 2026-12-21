@@ -98,6 +98,7 @@ interface BgpConnections {
    */
   #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listLearnedRoutes response contract for backward compatibility."
   @action("learnedRoutes")
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing listLearnedRoutes dictionary response contract for backward compatibility."
   listLearnedRoutes is VirtualHubBgpConnectionOps.ActionAsync<
     BgpConnection,
     void,
@@ -114,6 +115,7 @@ interface BgpConnections {
    */
   #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAdvertisedRoutes response contract for backward compatibility."
   @action("advertisedRoutes")
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing listAdvertisedRoutes dictionary response contract for backward compatibility."
   listAdvertisedRoutes is VirtualHubBgpConnectionOps.ActionAsync<
     BgpConnection,
     void,

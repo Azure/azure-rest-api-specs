@@ -470,6 +470,7 @@ model PolicyEventsQueryResults {
 /**
  * Policy event record.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing PolicyEvent additional-properties contract for backward compatibility."
 model PolicyEvent {
   ...Record<unknown>;
 
@@ -635,6 +636,7 @@ model PolicyEvent {
 /**
  * Component event details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ComponentEventDetails additional-properties contract for backward compatibility."
 model ComponentEventDetails {
   ...Record<unknown>;
 
@@ -710,6 +712,7 @@ model PolicyStatesQueryResults {
 /**
  * Policy state record.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing PolicyState additional-properties contract for backward compatibility."
 model PolicyState {
   ...Record<unknown>;
 
@@ -967,6 +970,7 @@ model IfNotExistsEvaluationDetails {
 /**
  * Component state details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ComponentStateDetails additional-properties contract for backward compatibility."
 model ComponentStateDetails {
   ...Record<unknown>;
 
@@ -1555,6 +1559,7 @@ model ComponentPolicyStatesQueryResults {
 /**
  * Component Policy State record.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ComponentPolicyState additional-properties contract for backward compatibility."
 model ComponentPolicyState {
   ...Record<unknown>;
 

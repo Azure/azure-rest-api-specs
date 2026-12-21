@@ -41,6 +41,7 @@ model ComputeResource is Azure.ResourceManager.ProxyResource<Compute> {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "Existing API includes additional envelope properties"
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Existing API contract allows null values"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing tags dictionary contract for backward compatibility."
   tags?: Record<string> | null;
 
   /**

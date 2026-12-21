@@ -4954,6 +4954,7 @@ op replaceprivateDnsZoneGroupsList(
 
 /** Properties of the load balancer. */
 @clientName("LoadBalancingRuleProperties", "csharp")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing LoadBalancingRulePropertiesWithAdditionalProperties additional-properties contract for backward compatibility."
 model LoadBalancingRulePropertiesWithAdditionalProperties {
   ...Microsoft.Network.LoadBalancingRulePropertiesFormat;
   ...Record<unknown>;
@@ -5915,6 +5916,7 @@ model LoadBalancingRulePropertiesWithAdditionalProperties {
 
 /** Properties of Inbound NAT pool. */
 @clientName("LoadBalancerInboundNatPoolProperties", "csharp")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing LoadBalancerInboundNatPoolPropertiesWithAdditionalProperties additional-properties contract for backward compatibility."
 model LoadBalancerInboundNatPoolPropertiesWithAdditionalProperties {
   ...Microsoft.Network.InboundNatPoolPropertiesFormat;
   ...Record<unknown>;

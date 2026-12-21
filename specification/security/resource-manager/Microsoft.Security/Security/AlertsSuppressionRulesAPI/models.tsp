@@ -97,6 +97,7 @@ model SuppressionAlertsScope {
 /**
  * A more specific scope used to identify the alerts to suppress.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ScopeElement additional-properties contract for backward compatibility."
 model ScopeElement {
   ...Record<unknown>;
 

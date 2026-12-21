@@ -73,6 +73,7 @@ model ResourcesHistoryRequestOptions {
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ResourcesHistoryResult additional-properties contract for backward compatibility."
 model ResourcesHistoryResult {
   ...Record<unknown>;
 }

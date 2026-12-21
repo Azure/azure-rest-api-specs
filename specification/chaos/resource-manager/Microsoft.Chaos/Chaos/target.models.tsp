@@ -17,6 +17,7 @@ namespace Microsoft.Chaos;
 /**
  * Model that represents a Target resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Target resource-properties dictionary contract for backward compatibility."
 model Target is Azure.ResourceManager.ProxyResource<Record<unknown>, false> {
   ...ResourceNameParameter<
     Resource = Target,

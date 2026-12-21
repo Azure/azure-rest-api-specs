@@ -97,6 +97,7 @@ model SecurityTaskProperties {
 /**
  * Changing set of properties, depending on the task type that is derived from the name field
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing SecurityTaskParameters additional-properties contract for backward compatibility."
 model SecurityTaskParameters {
   ...Record<unknown>;
 
