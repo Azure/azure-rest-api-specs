@@ -1344,8 +1344,8 @@ namespace Azure.AI.Projects {
     target: TelephonyTransferTargetName;
   }
 
+  #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "The accept request is internal in C# and follows the telephony request naming convention."
   @doc("Options for accepting a pending inbound call.")
-  @clientName("TelephonyCallAcceptContent", "csharp")
   model TelephonyCallAcceptRequest {
     @doc("Structured inputs for this call, limited to 32 KiB when serialized as JSON. Only non-reserved inputs declared by the voice agent override upstream values with the same keys. Undeclared inputs and provider-reserved fields such as `caller_id` and `provider_call_id` are ignored.")
     structured_inputs?: Record<unknown>;

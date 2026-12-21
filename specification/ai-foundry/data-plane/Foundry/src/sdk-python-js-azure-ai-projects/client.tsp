@@ -710,7 +710,7 @@ namespace JavaScriptToolCompatibility {
 @@clientName(AgentTelephony.getTelephonyCall, "getCall");
 @@clientName(AgentTelephony.transferTelephonyCall, "transferCall");
 @@clientName(AgentTelephony.endTelephonyCall, "endCall");
-@@clientName(AgentTelephony.acceptTelephonyCall, "acceptCall", "javascript");
+@@clientName(AgentTelephony.acceptTelephonyCall, "acceptCall", "!python");
 @@clientName(AgentTelephony.rejectTelephonyCall, "rejectCall");
 @@clientName(AgentTelephony.getTelephonyTransferTargets, "getTransferTargets");
 @@clientName(
