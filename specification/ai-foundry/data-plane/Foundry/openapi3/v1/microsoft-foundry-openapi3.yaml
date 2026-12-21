@@ -2531,18 +2531,18 @@ paths:
         Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`
         headers. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`
         opt-in is required only when the agent's definition uses a preview feature, such as Handoff (inline subagents),
-        SIP transfer destinations, or post-call delivery. Supply it through either the `Foundry-Features` header or the
+        SIP transfer destinations, post-call delivery, or session lifecycle. Supply it through the `Foundry-Features` header or the
         `foundry_features` query parameter.
 
         Handshake failures are evaluated in the following order, independent of the requested `transport`:
 
         1. Agent enablement (any transport): if the target agent is disabled, the handshake fails before the
-        `101 Switching Protocols` upgrade with `409 Conflict`, using the shared Foundry `ApiErrorResponse` shape
-        with `error.code = agent_disabled`. This failure is terminal until the caller enables the agent, and it
+        `101 Switching Protocols` upgrade with `403 Forbidden`, using the shared Foundry `ApiErrorResponse` shape
+        with `error.code = AgentDisabled`. This failure is terminal until the caller enables the agent, and it
         takes precedence over the WebRTC-specific checks below.
         2. WebRTC availability (only when `transport=webrtc`, and only once the agent itself is enabled): the agent
         must have the WebRTC transport capability configured. If the agent is enabled but WebRTC is not available
-        for it, the handshake fails with `404 Not Found`. This is distinct from the `409 agent_disabled` case
+        for it, the handshake fails with `404 Not Found`. This is distinct from the `403 AgentDisabled` case
         above, which concerns the agent itself rather than its WebRTC capability.
         3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)
         or hosted-agent voice agents; those requests fail with `400 Bad Request`.
@@ -94329,12 +94329,14 @@ components:
             required_previews:
               - VoiceAgents=V1Preview
         lifecycle:
-          $ref: '#/components/schemas/VoiceAgentLifecycleConfig'
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentLifecycleConfig'
+            - type: 'null'
           description: |-
             Optional session lifecycle policy that bounds caller silence and session length for every session of this agent
-            version, on every transport. Omit this property to keep the existing behavior. The policy is pinned for the life of
-            a session; a client `session.update` that carries `lifecycle` is rejected. Session lifecycle is in preview and
-            requires `VoiceAgents=V1Preview`.
+            version, on every transport. Omit this property or set it to null to configure no policy. The policy is pinned
+            for the life of a session. A client `session.update` that carries `lifecycle`, even null, is rejected.
+            Session lifecycle is in preview and requires `VoiceAgents=V1Preview`.
           x-ms-foundry-meta:
             required_previews:
               - VoiceAgents=V1Preview
@@ -95101,7 +95103,7 @@ components:
           anyOf:
             - $ref: '#/components/schemas/VoiceAgentLifecycleIdle'
             - type: 'null'
-          description: What happens when the caller stays silent. Silence is counted only while the agent waits for the caller.
+          description: Silence accumulates while the agent waits for the caller, including during proactive check-ins. Ordinary replies and tool processing pause the silence clock.
         max_duration:
           anyOf:
             - $ref: '#/components/schemas/VoiceAgentLifecycleMaxDuration'
@@ -95112,8 +95114,8 @@ components:
             - $ref: '#/components/schemas/VoiceAgentLifecycleGracefulEnding'
             - type: 'null'
           description: |-
-            When present, even as an empty object, idle and maximum-duration endings say a model-generated farewell before the
-            session closes.
+            When set, even to an empty object, the service attempts a model-generated farewell on idle and maximum-duration
+            endings. The farewell has up to 10 seconds and cannot extend the effective maximum duration.
       description: |-
         A session lifecycle policy that bounds caller silence and session length. Each part is disabled when it is omitted or
         null. When `graceful_ending` is set, `max_duration.near_end.lead_time_seconds` must be greater than 10.
@@ -95145,7 +95147,7 @@ components:
             - type: 'null'
           minimum: 10
           maximum: 3600
-          description: The accumulated caller silence, in seconds, after which the session ends with reason `idle_timeout`.
+          description: The accumulated caller silence, in seconds, that starts an `idle_timeout` ending.
         engagement:
           anyOf:
             - $ref: '#/components/schemas/VoiceAgentLifecycleIdleEngagement'
@@ -95165,13 +95167,13 @@ components:
           format: int32
           minimum: 5
           maximum: 300
-          description: The caller silence, in seconds, before each check-in. Must be less than `idle.timeout_seconds` when both are set.
+          description: Seconds of silence before the first check-in and the minimum wait after the previous check-in finishes playing. Must be less than `idle.timeout_seconds` when both are set.
         max_count:
           type: integer
           format: int32
           minimum: 1
           maximum: 5
-          description: The maximum number of check-ins in one silence episode.
+          description: 'The maximum number of check-ins in one silence episode. The service skips a check-in if fewer than 15 seconds remain before the idle threshold or maximum-duration wrap-up: 10 seconds for the check-in and 5 for a reply.'
           default: 1
         instructions:
           anyOf:
@@ -95193,7 +95195,7 @@ components:
           format: int32
           minimum: 180
           maximum: 3600
-          description: The maximum session length in seconds, counted from session creation.
+          description: The requested maximum session length in seconds, counted from session creation. A platform limit can shorten it. Use `session.expires_at` when available for the effective expiry.
         near_end:
           anyOf:
             - $ref: '#/components/schemas/VoiceAgentLifecycleNearEnd'

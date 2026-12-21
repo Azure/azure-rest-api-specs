@@ -209,12 +209,12 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
 
   @doc("""
     Optional session lifecycle policy that bounds caller silence and session length for every session of this agent
-    version, on every transport. Omit this property to keep the existing behavior. The policy is pinned for the life of
-    a session; a client `session.update` that carries `lifecycle` is rejected. Session lifecycle is in preview and
-    requires `VoiceAgents=V1Preview`.
+    version, on every transport. Omit this property or set it to null to configure no policy. The policy is pinned
+    for the life of a session. A client `session.update` that carries `lifecycle`, even null, is rejected.
+    Session lifecycle is in preview and requires `VoiceAgents=V1Preview`.
     """)
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
-  lifecycle?: VoiceAgentLifecycleConfig;
+  lifecycle?: VoiceAgentLifecycleConfig | null;
 }
 
 @doc("""

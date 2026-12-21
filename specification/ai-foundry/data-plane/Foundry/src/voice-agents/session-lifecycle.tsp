@@ -27,15 +27,15 @@ alias VoiceAgentLifecycleServerEventUsage = Usage.output | Usage.json;
   """)
 @extension("x-ms-foundry-meta", VoiceAgentLifecycleRequiredPreview)
 model VoiceAgentLifecycleConfig {
-  @doc("What happens when the caller stays silent. Silence is counted only while the agent waits for the caller.")
+  @doc("Silence accumulates while the agent waits for the caller, including during proactive check-ins. Ordinary replies and tool processing pause the silence clock.")
   idle?: VoiceAgentLifecycleIdle | null;
 
   @doc("A hard session-length limit counted from session creation. Caller input does not extend it.")
   max_duration?: VoiceAgentLifecycleMaxDuration | null;
 
   @doc("""
-    When present, even as an empty object, idle and maximum-duration endings say a model-generated farewell before the
-    session closes.
+    When set, even to an empty object, the service attempts a model-generated farewell on idle and maximum-duration
+    endings. The farewell has up to 10 seconds and cannot extend the effective maximum duration.
     """)
   graceful_ending?: VoiceAgentLifecycleGracefulEnding | null;
 }
@@ -43,7 +43,7 @@ model VoiceAgentLifecycleConfig {
 @doc("Idle settings. At least one of `timeout_seconds` and `engagement` must be set.")
 @extension("x-ms-foundry-meta", VoiceAgentLifecycleRequiredPreview)
 model VoiceAgentLifecycleIdle {
-  @doc("The accumulated caller silence, in seconds, after which the session ends with reason `idle_timeout`.")
+  @doc("The accumulated caller silence, in seconds, that starts an `idle_timeout` ending.")
   @encode(DurationKnownEncoding.seconds, int32)
   @minValue(duration.fromISO("PT10S"))
   @maxValue(duration.fromISO("PT1H"))
@@ -56,13 +56,13 @@ model VoiceAgentLifecycleIdle {
 @doc("Proactive check-ins during one silence episode.")
 @extension("x-ms-foundry-meta", VoiceAgentLifecycleRequiredPreview)
 model VoiceAgentLifecycleIdleEngagement {
-  @doc("The caller silence, in seconds, before each check-in. Must be less than `idle.timeout_seconds` when both are set.")
+  @doc("Seconds of silence before the first check-in and the minimum wait after the previous check-in finishes playing. Must be less than `idle.timeout_seconds` when both are set.")
   @encode(DurationKnownEncoding.seconds, int32)
   @minValue(duration.fromISO("PT5S"))
   @maxValue(duration.fromISO("PT5M"))
   after_seconds: duration;
 
-  @doc("The maximum number of check-ins in one silence episode.")
+  @doc("The maximum number of check-ins in one silence episode. The service skips a check-in if fewer than 15 seconds remain before the idle threshold or maximum-duration wrap-up: 10 seconds for the check-in and 5 for a reply.")
   @minValue(1)
   @maxValue(5)
   max_count?: int32 = 1;
@@ -75,7 +75,7 @@ model VoiceAgentLifecycleIdleEngagement {
 @doc("A hard session-length limit with an optional silent wrap-up hint.")
 @extension("x-ms-foundry-meta", VoiceAgentLifecycleRequiredPreview)
 model VoiceAgentLifecycleMaxDuration {
-  @doc("The maximum session length in seconds, counted from session creation.")
+  @doc("The requested maximum session length in seconds, counted from session creation. A platform limit can shorten it. Use `session.expires_at` when available for the effective expiry.")
   @encode(DurationKnownEncoding.seconds, int32)
   @minValue(duration.fromISO("PT3M"))
   @maxValue(duration.fromISO("PT1H"))
@@ -120,7 +120,7 @@ model VoiceAgentLifecycleGracefulEnding {
 union VoiceAgentSessionEndReason {
   string,
 
-  @doc("The session reached `max_duration.seconds`.")
+  @doc("The configured maximum duration triggered the ending.")
   max_duration: "max_duration",
 
   @doc("Caller silence reached `idle.timeout_seconds`.")
@@ -138,7 +138,7 @@ union VoiceAgentSessionEndReason {
   @doc("The client transport was lost without a `session.close`.")
   client_disconnected: "client_disconnected",
 
-  @doc("The platform session limit was reached.")
+  @doc("The platform limit shortened the configured maximum duration and triggered the ending.")
   platform_limit: "platform_limit",
 
   @doc("The transport was idle for too long.")
@@ -156,10 +156,10 @@ union VoiceAgentSessionEndReason {
 union VoiceAgentSessionEndOutcome {
   string,
 
-  @doc("The ending finished, including any farewell.")
+  @doc("The ending finished without a forced close at the deadline. This does not imply a farewell was attempted. See `grace_attempted` on the corresponding `session.lifecycle.ending` event.")
   graceful: "graceful",
 
-  @doc("The session closed at the farewell deadline.")
+  @doc("The deadline forced the session to close.")
   deadline: "deadline",
 }
 
