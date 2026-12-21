@@ -84,7 +84,11 @@ using Microsoft.Migrate;
   "ContainerAppsAssessmentReadiness",
   "csharp"
 );
-@@clientName(Configuration, "ContainerAppsAssessmentConfiguration", "csharp");
+@@clientName(
+  Configuration,
+  "ContainerAppsAssessmentRecommendationConfiguration",
+  "csharp"
+);
 @@clientName(CostDetailsCommon, "ContainerAppsAssessmentCostDetails", "csharp");
 @@clientName(CostType, "ContainerAppsAssessmentCostType", "csharp");
 @@clientName(
@@ -141,6 +145,8 @@ using Microsoft.Migrate;
 @@clientName(SavingsSettings.savingsOptions, "savingsOption", "csharp");
 @@clientName(CostDetailsCommon.savingOptions, "savingsOption", "csharp");
 @@clientName(SavingsDetailsCommon.savingOptions, "savingsOption", "csharp");
+@@clientName(CostDetailsCommon.costDetail, "costAmounts", "csharp");
+@@clientName(SavingsDetailsCommon.savingsDetail, "savingsAmounts", "csharp");
 @@clientName(SkuDetails, "ContainerAppsAssessmentSkuDetails", "csharp");
 @@clientName(SkuKind, "ContainerAppsAssessmentSkuKind", "csharp");
 @@clientName(SkuType, "ContainerAppsAssessmentSkuType", "csharp");
@@ -155,6 +161,11 @@ using Microsoft.Migrate;
 );
 @@clientName(TargetSourcePair.sourceRef, "source", "csharp");
 @@clientName(TargetSourcePair.targetRef, "target", "csharp");
+@@clientName(
+  ContainerAppsSummaryProperties.targetSourceMapping,
+  "targetSourceMappings",
+  "csharp"
+);
 @@clientName(TimeRange, "ContainerAppsAssessmentTimeRange", "csharp");
 @@clientName(
   ContainerAppsCostDetailOperations.listByParent,
@@ -181,7 +192,6 @@ using Microsoft.Migrate;
 );
 @@alternateType(DownloadUrl.assessmentReportUrl, TypeSpec.url, "csharp");
 @@alternateType(MoreInformation.url, TypeSpec.url, "csharp");
-@@alternateType(Skus.resourceUri, TypeSpec.url, "csharp");
 @@alternateType(
   AssessmentSettings.azureLocation,
   Azure.Core.azureLocation,
@@ -209,11 +219,7 @@ using Microsoft.Migrate;
 @@clientName(AssessmentSource.MySQLServer, "MySqlServer", "csharp");
 @@clientName(AzureTarget.AKS, "Aks", "csharp");
 @@clientName(AzureTarget.SAPAzureInstance, "SapAzureInstance", "csharp");
-@@clientName(
-  AzureTarget.MySQLAzureFlexServer,
-  "MySqlAzureFlexServer",
-  "csharp"
-);
+@@clientName(AzureTarget.MySQLAzureFlexServer, "MySqlFlexibleServer", "csharp");
 @@clientName(AzureTarget.AzureSQLVM, "AzureSqlVm", "csharp");
 @@clientName(AzureTarget.AzureVM, "AzureVm", "csharp");
 @@clientName(AzureTarget.OracleIaasVM, "OracleIaasVm", "csharp");
