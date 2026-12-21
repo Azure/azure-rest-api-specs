@@ -699,7 +699,7 @@ namespace JavaScriptToolCompatibility {
 @@clientName(AgentTelephony.getTelephonyCall, "getCall");
 @@clientName(AgentTelephony.transferTelephonyCall, "transferCall");
 @@clientName(AgentTelephony.endTelephonyCall, "endCall");
-@@clientName(AgentTelephony.acceptTelephonyCall, "acceptCall");
+@@clientName(AgentTelephony.acceptTelephonyCall, "acceptCall", "javascript");
 @@clientName(AgentTelephony.rejectTelephonyCall, "rejectCall");
 @@clientName(AgentTelephony.getTelephonyTransferTargets, "getTransferTargets");
 @@clientName(
@@ -711,6 +711,20 @@ namespace JavaScriptToolCompatibility {
 @@clientName(AgentTelephony.listTelephonyCallJobs, "listCallJobs");
 @@clientName(AgentTelephony.deleteTelephonyCallJob, "deleteCallJob");
 @@clientName(AgentTelephony.cancelTelephonyCallJob, "cancelCallJob");
+
+// With @@override on an optional body, Python defaults body to None and skips
+// serializing structured_inputs. Spread the request only for Python so omitting
+// the keyword sends the supported empty object.
+@@scope(AgentTelephony.acceptTelephonyCall, "!python");
+@@TypeSpec.Http.sharedRoute(AgentTelephony.acceptTelephonyCall);
+namespace Azure.AI.Projects.Beta.VoiceAgents {
+  #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Reuse the Foundry telephony action and its required preview header for the Python signature."
+  @scope("python")
+  @clientName("acceptCall", "python")
+  @TypeSpec.Http.sharedRoute
+  @clientLocation(Telephony)
+  op acceptCallWithInputs is AcceptTelephonyCallOperation<TelephonyCallAcceptRequest>;
+}
 
 // --------------------------------------------------------------------------------
 // Class renames related to Responses

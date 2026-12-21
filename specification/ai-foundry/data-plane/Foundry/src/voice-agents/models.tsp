@@ -1347,7 +1347,7 @@ namespace Azure.AI.Projects {
   @doc("Options for accepting a pending inbound call.")
   @clientName("TelephonyCallAcceptContent", "csharp")
   model TelephonyCallAcceptRequest {
-    @doc("Values for the structured inputs declared by the voice agent, applied to this call. They override values supplied by the telephony provider for the same keys.")
+    @doc("Structured inputs for this call, limited to 32 KiB when serialized as JSON. Only non-reserved inputs declared by the voice agent override upstream values with the same keys. Undeclared inputs and provider-reserved fields such as `caller_id` and `provider_call_id` are ignored.")
     structured_inputs?: Record<unknown>;
   }
 

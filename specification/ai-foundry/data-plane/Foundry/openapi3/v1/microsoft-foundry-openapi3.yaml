@@ -5535,7 +5535,7 @@ paths:
       parameters:
         - name: Foundry-Features
           in: header
-          required: false
+          required: true
           description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
           schema:
             type: string
@@ -5582,11 +5582,12 @@ paths:
       tags:
         - Agent Telephony
       requestBody:
-        required: true
+        required: false
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/TelephonyCallAcceptRequest'
+        description: Options for accepting the pending call.
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview
@@ -5655,7 +5656,7 @@ paths:
       parameters:
         - name: Foundry-Features
           in: header
-          required: false
+          required: true
           description: A feature flag opt-in required when using preview operations or modifying persisted preview resources.
           schema:
             type: string
@@ -87125,7 +87126,7 @@ components:
         structured_inputs:
           type: object
           additionalProperties: {}
-          description: Values for the structured inputs declared by the voice agent, applied to this call. They override values supplied by the telephony provider for the same keys.
+          description: Structured inputs for this call, limited to 32 KiB when serialized as JSON. Only non-reserved inputs declared by the voice agent override upstream values with the same keys. Undeclared inputs and provider-reserved fields such as `caller_id` and `provider_call_id` are ignored.
       description: Options for accepting a pending inbound call.
     TelephonyCallDurationBasis:
       anyOf:
