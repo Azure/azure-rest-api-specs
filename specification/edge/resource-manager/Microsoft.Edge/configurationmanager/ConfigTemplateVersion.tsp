@@ -21,6 +21,7 @@ model ConfigTemplateVersionProperties {
   #suppress "@azure-tools/typespec-autorest/union-unsupported" "Union of string | Record<unknown> is required to support both legacy string-encoded JSON and structured object payloads during client migration from prior API versions"
   @doc("Configuration values")
   @typeChangedFrom(Versions.v2026_05_01_preview, string)
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing configurations dictionary contract for backward compatibility."
   configurations: string | Record<unknown>;
 
   @doc("Provisioning state of resource")

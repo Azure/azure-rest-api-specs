@@ -15,6 +15,7 @@ namespace Microsoft.StorageMover;
 /**
  * Represents arbitrary object properties preserved from resource snapshots.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ArbitraryProperties additional-properties contract for backward compatibility."
 model ArbitraryProperties {
   ...Record<unknown>;
 }

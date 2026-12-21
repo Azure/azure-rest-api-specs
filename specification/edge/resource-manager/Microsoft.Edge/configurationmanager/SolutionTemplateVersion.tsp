@@ -30,6 +30,7 @@ model SolutionTemplateVersionProperties {
   @doc("Config expressions for this solution version")
   @typeChangedFrom(Versions.v2026_05_01_preview, string)
   @madeOptional(Versions.v2026_05_01_preview)
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing configurations dictionary contract for backward compatibility."
   configurations?: string | Record<unknown>;
 
   #suppress "@azure-tools/typespec-azure-core/no-unknown" "Suppress no-unknown to handle the datatype object used in dependent service"

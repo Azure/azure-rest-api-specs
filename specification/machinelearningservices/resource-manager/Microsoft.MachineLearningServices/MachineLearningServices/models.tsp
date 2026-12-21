@@ -4332,6 +4332,7 @@ model ScaleSettings {
 /**
  * Specifies the custom service configuration
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CustomService additional-properties contract for backward compatibility."
 model CustomService {
   ...Record<unknown>;
 
@@ -4376,6 +4377,7 @@ model CustomService {
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Existing API contract - suppression reason updated"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Image additional-properties contract for backward compatibility."
 model Image {
   ...Record<unknown>;
 
@@ -4397,6 +4399,7 @@ model Image {
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Existing API contract - suppression reason updated"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing EnvironmentVariable additional-properties contract for backward compatibility."
 model EnvironmentVariable {
   ...Record<unknown>;
 
@@ -4413,6 +4416,7 @@ model EnvironmentVariable {
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Existing API contract - suppression reason updated"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Docker additional-properties contract for backward compatibility."
 model Docker {
   ...Record<unknown>;
 
@@ -12845,6 +12849,7 @@ model TableVerticalFeaturizationSettings extends FeaturizationSettings {
    * User can specify additional transformers to be used along with the columns to which it would be applied and parameters for the transformer constructor.
    */
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Existing API contract allows null values"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing transformerParams dictionary contract for backward compatibility."
   transformerParams?: Record<ColumnTransformer[] | null> | null;
 }
 

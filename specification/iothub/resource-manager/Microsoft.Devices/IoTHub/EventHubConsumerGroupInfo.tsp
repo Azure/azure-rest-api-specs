@@ -31,6 +31,7 @@ model EventHubEndpoint is Azure.ResourceManager.ProxyResource<{}> {
  * The properties of the EventHubConsumerGroupInfo object.
  */
 @parentResource(EventHubEndpoint)
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing EventHubConsumerGroupInfo resource-properties dictionary contract for backward compatibility."
 model EventHubConsumerGroupInfo
   is Azure.ResourceManager.ProxyResource<Record<unknown>> {
   ...ResourceNameParameter<

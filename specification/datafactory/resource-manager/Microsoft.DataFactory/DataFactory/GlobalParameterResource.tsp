@@ -15,6 +15,7 @@ namespace Microsoft.DataFactory;
  * Global parameters resource type.
  */
 @parentResource(Factory)
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing GlobalParameterResource resource-properties dictionary contract for backward compatibility."
 model GlobalParameterResource is Azure.ResourceManager.ProxyResource<
   Record<GlobalParameterSpecification>,
   false

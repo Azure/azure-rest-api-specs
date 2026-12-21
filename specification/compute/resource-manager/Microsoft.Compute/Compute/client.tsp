@@ -703,6 +703,7 @@ namespace ComputeCombine;
 /**
  * Describes an upgrade policy - automatic, manual, or rolling.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing UpgradePolicyWithAdditionalProperties additional-properties contract for backward compatibility."
 model UpgradePolicyWithAdditionalProperties {
   ...UpgradePolicy;
   ...Record<unknown>;
@@ -717,6 +718,7 @@ model UpgradePolicyWithAdditionalProperties {
 /**
  * Describes the properties of a Virtual Machine Scale Set.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing VirtualMachineScaleSetPropertiesWithAdditionalProperties additional-properties contract for backward compatibility."
 model VirtualMachineScaleSetPropertiesWithAdditionalProperties {
   ...VirtualMachineScaleSetProperties;
   ...Record<unknown>;
@@ -735,6 +737,7 @@ model VirtualMachineScaleSetPropertiesWithAdditionalProperties {
 /**
  * Describes the properties of a virtual machine scale set virtual machine.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing VirtualMachineScaleSetVMPropertiesWithAdditionalProperties additional-properties contract for backward compatibility."
 model VirtualMachineScaleSetVMPropertiesWithAdditionalProperties {
   ...VirtualMachineScaleSetVMProperties;
   ...Record<unknown>;
@@ -753,6 +756,7 @@ model VirtualMachineScaleSetVMPropertiesWithAdditionalProperties {
 /**
  * Specifies VM Size Property settings on the virtual machine.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing VMSizePropertiesWithAdditionalProperties additional-properties contract for backward compatibility."
 model VMSizePropertiesWithAdditionalProperties {
   ...VMSizeProperties;
   ...Record<unknown>;

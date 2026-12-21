@@ -13,6 +13,7 @@ namespace Microsoft.DataFactory;
 /**
  * Factory resource type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Factory additional-properties contract for backward compatibility."
 model Factory is Azure.ResourceManager.ProxyResource<FactoryProperties> {
   ...ResourceNameParameter<
     Resource = Factory,

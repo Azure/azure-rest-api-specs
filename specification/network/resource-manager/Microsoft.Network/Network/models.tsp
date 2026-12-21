@@ -19898,6 +19898,7 @@ model ConnectivityIssue {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-x-ms-identifiers" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @visibility(Lifecycle.Read)
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing context dictionary array contract for backward compatibility."
   context?: Record<string>[];
 }
 

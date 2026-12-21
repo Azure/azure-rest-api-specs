@@ -8631,6 +8631,7 @@ model ServiceResourceListResult {
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @discriminator("serviceType")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ServiceResourceProperties additional-properties contract for backward compatibility."
 model ServiceResourceProperties {
   ...Record<unknown>;
 

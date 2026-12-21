@@ -152,6 +152,7 @@ model NeuroShieldPatchProperties {
 @added(Versions.v2026_10_01_preview)
 model NeuroShieldPatch {
   /** Resource tags. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing tags dictionary contract for backward compatibility."
   tags?: {
     ...Record<NeuroShieldTagValue>;
   };
@@ -362,6 +363,7 @@ model NeuroShieldProtectedResourceIdentity {
    * For UserAssigned, supply exactly one non-null entry with a nonblank key and
    * nonzero principalId and clientId. Other identity kinds reject a nonempty map.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing userAssignedIdentities dictionary contract for backward compatibility."
   userAssignedIdentities?: {
     ...Record<NeuroShieldProtectedResourceUserAssignedIdentity>;
   };

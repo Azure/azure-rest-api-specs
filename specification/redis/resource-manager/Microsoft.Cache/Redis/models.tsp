@@ -651,6 +651,7 @@ alias RedisCommonPropertiesRedisConfigurationProperties = {
 /**
  * All Redis Settings. Few possible keys: rdb-backup-enabled,rdb-storage-connection-string,rdb-backup-frequency,maxmemory-delta, maxmemory-policy,notify-keyspace-events, aof-backup-enabled, aof-storage-connection-string-0, aof-storage-connection-string-1 etc.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing RedisCommonPropertiesRedisConfiguration additional-properties contract for backward compatibility."
 model RedisCommonPropertiesRedisConfiguration {
   ...Record<unknown>;
   ...RedisCommonPropertiesRedisConfigurationProperties;

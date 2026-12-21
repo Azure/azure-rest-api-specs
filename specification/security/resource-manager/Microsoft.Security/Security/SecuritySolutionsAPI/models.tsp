@@ -792,6 +792,7 @@ model CefSolutionProperties extends ExternalSecuritySolutionProperties {
 /**
  * The solution properties (correspond to the solution kind)
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ExternalSecuritySolutionProperties additional-properties contract for backward compatibility."
 model ExternalSecuritySolutionProperties {
   ...Record<unknown>;
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

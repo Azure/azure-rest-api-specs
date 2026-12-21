@@ -2427,6 +2427,7 @@ model SqlManagedInstanceProperties {
 /**
  * The raw kubernetes information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing SqlManagedInstanceK8sRaw additional-properties contract for backward compatibility."
 model SqlManagedInstanceK8sRaw {
   ...Record<unknown>;
 
@@ -2439,6 +2440,7 @@ model SqlManagedInstanceK8sRaw {
 /**
  * The kubernetes spec information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing SqlManagedInstanceK8sSpec additional-properties contract for backward compatibility."
 model SqlManagedInstanceK8sSpec {
   ...Record<unknown>;
 
@@ -2466,6 +2468,7 @@ model SqlManagedInstanceK8sSpec {
 /**
  * The kubernetes scheduling information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing K8sScheduling additional-properties contract for backward compatibility."
 model K8sScheduling {
   ...Record<unknown>;
 
@@ -2479,6 +2482,7 @@ model K8sScheduling {
  * The kubernetes scheduling options. It describes restrictions used to help Kubernetes select appropriate nodes to host the database service
  */
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing K8sSchedulingOptions additional-properties contract for backward compatibility."
 model K8sSchedulingOptions {
   ...Record<unknown>;
 
@@ -2491,6 +2495,7 @@ model K8sSchedulingOptions {
 /**
  * The kubernetes resource limits and requests used to restrict or reserve resource usage.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing K8sResourceRequirements additional-properties contract for backward compatibility."
 model K8sResourceRequirements {
   ...Record<unknown>;
 
@@ -2510,6 +2515,7 @@ model K8sResourceRequirements {
 /**
  * The kubernetes security information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing K8sSecurity additional-properties contract for backward compatibility."
 model K8sSecurity {
   #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   ...Record<unknown>;
@@ -2595,6 +2601,7 @@ model k8stransparentDataEncryption {
 /**
  * The kubernetes settings information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing K8sSettings additional-properties contract for backward compatibility."
 model K8sSettings {
   ...Record<unknown>;
 
@@ -2728,6 +2735,7 @@ model SqlManagedInstanceUpdate {
 /**
  * The properties of a failover group resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing FailoverGroupProperties additional-properties contract for backward compatibility."
 model FailoverGroupProperties {
   #suppress "@azure-tools/typespec-azure-core/no-unknown" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   ...Record<unknown>;
@@ -2758,6 +2766,7 @@ model FailoverGroupProperties {
 /**
  * The specifications of the failover group resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing FailoverGroupSpec additional-properties contract for backward compatibility."
 model FailoverGroupSpec {
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   ...Record<unknown>;
@@ -5383,6 +5392,7 @@ model ActiveDirectoryConnectorDNSDetails {
 /**
  * The status of the Kubernetes custom resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ActiveDirectoryConnectorStatus additional-properties contract for backward compatibility."
 model ActiveDirectoryConnectorStatus {
   ...Record<unknown>;
 

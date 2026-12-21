@@ -2798,6 +2798,7 @@ model PrivateEndpointConnectionProperties {
 /**
  * The api properties for special APIs.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ApiProperties additional-properties contract for backward compatibility."
 model ApiProperties {
   ...Record<unknown>;
 

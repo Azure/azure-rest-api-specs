@@ -664,6 +664,7 @@ model Status {
    * A list of messages that carry the error details. There is a common set of message types for APIs to use.
    */
   @identifiers(#[])
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing details dictionary array contract for backward compatibility."
   details?: Record<unknown>[];
 
   /**

@@ -142,6 +142,7 @@ model CostControlPatchProperties {
    * The complete merged result may contain at most one notification, including disabled notifications; otherwise the request returns HTTP 400.
    */
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "PATCH uses null dictionary entries to delete named notifications and null on the collection to clear it."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing notifications dictionary contract for backward compatibility."
   notifications?: Record<CostControlNotificationPatch | null> | null;
 
   /** Merges provider-specific settings. Set to null to remove all blocking actions; omission preserves them. */
@@ -355,6 +356,7 @@ model CostControlProviderPropertiesPatch {
    * The complete merged result may contain at most one Block action; otherwise the request returns HTTP 400.
    */
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "PATCH uses null dictionary entries to delete named actions and null on the collection to clear it."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing actions dictionary contract for backward compatibility."
   actions?: Record<CostControlActionPatch | null> | null;
 }
 

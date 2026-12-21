@@ -364,6 +364,7 @@ model AlertProperties {
    */
   @visibility(Lifecycle.Read)
   @identifiers(#[])
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing extendedLinks dictionary array contract for backward compatibility."
   extendedLinks?: Record<string>[];
 
   /**
@@ -456,6 +457,7 @@ model ResourceIdentifier {
 /**
  * Changing set of properties depending on the entity type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing AlertEntity additional-properties contract for backward compatibility."
 model AlertEntity {
   ...Record<unknown>;
 
@@ -469,6 +471,7 @@ model AlertEntity {
 /**
  * Changing set of properties depending on the supportingEvidence type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing AlertPropertiesSupportingEvidence additional-properties contract for backward compatibility."
 model AlertPropertiesSupportingEvidence {
   ...Record<unknown>;
 
@@ -493,6 +496,7 @@ model AlertSimulatorRequestBody {
  * Describes properties of an alert simulation request
  */
 @discriminator("kind")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing AlertSimulatorRequestProperties additional-properties contract for backward compatibility."
 model AlertSimulatorRequestProperties {
   ...Record<unknown>;
 

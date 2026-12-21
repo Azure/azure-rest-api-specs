@@ -47,6 +47,7 @@ model Error {
  * Error details.
  */
 @summary("Error details.")
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ErrorDetails additional-properties contract for backward compatibility."
 model ErrorDetails {
   ...Record<unknown>;
 

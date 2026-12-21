@@ -30,6 +30,7 @@ using Microsoft.Cache;
 /**
  * All Redis Settings. Few possible keys: rdb-backup-enabled,rdb-storage-connection-string,rdb-backup-frequency,maxmemory-delta, maxmemory-policy,notify-keyspace-events, aof-backup-enabled, aof-storage-connection-string-0, aof-storage-connection-string-1 etc.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing RedisCommonPropertiesRedisConfigurationRecordString additional-properties contract for backward compatibility."
 model RedisCommonPropertiesRedisConfigurationRecordString {
   ...Record<string>;
   ...RedisCommonPropertiesRedisConfigurationProperties;
