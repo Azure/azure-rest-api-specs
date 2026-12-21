@@ -19,6 +19,8 @@ namespace Microsoft.NetApp;
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 @parentResource(ExternalCluster)
 model ClusterPeer
   is Azure.ResourceManager.ProxyResource<ClusterPeerProperties> {
@@ -38,6 +40,8 @@ model ClusterPeer
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model ExternalResourceNetworkInterfaces {
   /**
    * Network Interface Resource ID
@@ -63,6 +67,8 @@ model ExternalResourceNetworkInterfaces {
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model ClusterPeerProperties {
   /**
    * Azure lifecycle management
@@ -148,6 +154,8 @@ model ClusterPeerProperties {
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model ClusterPeerList is Azure.Core.Page<ClusterPeer>;
 
 @added(Versions.v2026_08_15_preview)
@@ -155,6 +163,8 @@ model ClusterPeerList is Azure.Core.Page<ClusterPeer>;
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 @armResourceOperations
 interface ClusterPeers {
   /**
