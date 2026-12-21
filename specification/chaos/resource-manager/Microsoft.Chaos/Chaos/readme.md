@@ -700,10 +700,6 @@ suppressions:
     from: openapi.json
     where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/discoveries/latest"]
     reason: This is a read-only singleton discovery resource modeled with the standard TypeSpec singleton("latest") decorator. Its fixed name is latest; inventing an unconstrained discovery-name path parameter would misrepresent the implemented route. ARM API review remains required.
-  - code: EnumInsteadOfBoolean
-    from: openapi.json
-    where: $.definitions.WorkspaceDiscoveryProperties.properties.warningsTruncated
-    reason: warningsTruncated is the exact binary predicate warnings.length < warningsTotalCount. True and false are exhaustive; absence remains distinct from false. An enum would add states without meaning and weaken the required arithmetic contract.
   - code: TrackedExtensionResourcesAreNotAllowed
     from: openapi.json
     where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}"].get
@@ -723,7 +719,7 @@ suppressions:
   - code: AvoidAdditionalProperties
     from: openapi.json
     where: $.definitions.Target.properties.properties
-    reason: Existing GA-exposed resource which relies on additionalProperties currently. Our RP will release a V2 in the future.
+    reason: Target.properties is an open Record<unknown> in the published 2026-11-01 contract and is unchanged in this preview. Restricting the map would reject existing payload shapes.
   - code: PostResponseCodes
     from: openapi.json
     where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}/fixResourcePermissions"].post
