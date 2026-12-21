@@ -82,6 +82,21 @@
       "name": "VirtualEndpoints"
     },
     {
+      "name": "CapabilitiesByLocation"
+    },
+    {
+      "name": "NameAvailability"
+    },
+    {
+      "name": "PrivateDnsZoneSuffix"
+    },
+    {
+      "name": "QuotaUsagesForFlexibleServers"
+    },
+    {
+      "name": "VirtualNetworkSubnetUsage"
+    },
+    {
       "name": "MaintenanceEvents"
     },
     {
@@ -95,6 +110,9 @@
     "/providers/Microsoft.DBforPostgreSQL/getPrivateDnsZoneSuffix": {
       "post": {
         "operationId": "PrivateDnsZoneSuffix_Get",
+        "tags": [
+          "PrivateDnsZoneSuffix"
+        ],
         "description": "Gets the private DNS zone suffix.",
         "parameters": [
           {
@@ -161,6 +179,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforPostgreSQL/checkNameAvailability": {
       "post": {
         "operationId": "NameAvailability_CheckGlobally",
+        "tags": [
+          "NameAvailability"
+        ],
         "description": "Checks the validity and availability of the given name, to assign it to a new server or to use it as the base name of a new pair of virtual endpoints.",
         "parameters": [
           {
@@ -242,6 +263,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforPostgreSQL/locations/{locationName}/capabilities": {
       "get": {
         "operationId": "CapabilitiesByLocation_List",
+        "tags": [
+          "CapabilitiesByLocation"
+        ],
         "description": "Lists the capabilities available in a given location for a specific subscription.",
         "parameters": [
           {
@@ -287,6 +311,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforPostgreSQL/locations/{locationName}/checkNameAvailability": {
       "post": {
         "operationId": "NameAvailability_CheckWithLocation",
+        "tags": [
+          "NameAvailability"
+        ],
         "description": "Check the availability of name for resource",
         "parameters": [
           {
@@ -338,6 +365,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforPostgreSQL/locations/{locationName}/checkVirtualNetworkSubnetUsage": {
       "post": {
         "operationId": "VirtualNetworkSubnetUsage_List",
+        "tags": [
+          "VirtualNetworkSubnetUsage"
+        ],
         "description": "Lists the virtual network subnet usage for a given virtual network.",
         "parameters": [
           {
@@ -389,6 +419,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforPostgreSQL/locations/{locationName}/resourceType/flexibleServers/usages": {
       "get": {
         "operationId": "QuotaUsages_List",
+        "tags": [
+          "QuotaUsagesForFlexibleServers"
+        ],
         "description": "Get quota usages at specified location in a given subscription.",
         "parameters": [
           {

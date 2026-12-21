@@ -14,6 +14,7 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.RecoveryServices;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("RecoveryServices")
 interface RecoveryServicesOperationGroup {
   /**
    * API to check for resource name availability.

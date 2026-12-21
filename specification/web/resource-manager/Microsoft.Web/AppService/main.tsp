@@ -145,9 +145,9 @@ enum Versions {
   v2026_09_01: "2026-09-01",
 }
 
-@tag("Provider")
 interface Operations
   extends Azure.ResourceManager.Legacy.Operations<
       ArmResponse<CsmOperationCollection>,
-      DefaultErrorResponse
+      DefaultErrorResponse,
+      Tag = "Provider"
     > {}

@@ -12,6 +12,7 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.DevCenter;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Non-standard resource operation. SKU model is defined by ARM."
+@tag("SKUs")
 interface SkusOperationGroup {
   @doc("Lists the Microsoft.DevCenter SKUs available in a subscription.")
   @autoRoute
@@ -30,6 +31,7 @@ interface SkusOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Non-standard resource operation."
+@tag("OperationStatus")
 interface OperationStatusesOperationGroup {
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "This is a valid response per operation status contract."
   @doc("Gets the current status of an async operation.")
@@ -58,6 +60,7 @@ interface OperationStatusesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Non-standard resource operation."
+@tag("Usages")
 interface UsagesOperationGroup {
   @doc("Lists the current usages and limits in this location for the provided subscription.")
   @autoRoute
@@ -72,6 +75,7 @@ interface UsagesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Non-standard resource operation."
+@tag("CheckNameAvailability")
 interface CheckNameAvailabilityOperationGroup {
   @doc("Check the availability of name for resource.")
   @autoRoute
@@ -85,6 +89,7 @@ interface CheckNameAvailabilityOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Non-standard resource operation."
+@tag("CheckScopedNameAvailability")
 interface CheckScopedNameAvailabilityOperationGroup {
   @doc("Check the availability of name for resource.")
   @autoRoute

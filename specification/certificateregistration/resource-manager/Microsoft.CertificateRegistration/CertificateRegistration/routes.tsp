@@ -14,6 +14,7 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.CertificateRegistration;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("AppServiceCertificateOrders")
 interface AppServiceCertificateOrdersOperationGroup {
   /**
    * Description for Validate information for a certificate order.

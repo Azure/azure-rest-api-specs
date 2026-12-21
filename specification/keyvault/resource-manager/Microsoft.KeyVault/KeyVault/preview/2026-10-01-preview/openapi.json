@@ -119,6 +119,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.KeyVault/checkMhsmNameAvailability": {
       "post": {
         "operationId": "ManagedHsms_CheckMhsmNameAvailability",
+        "tags": [
+          "ManagedHsms"
+        ],
         "description": "Checks that the managed hsm name is valid and is not already in use.",
         "parameters": [
           {
@@ -161,6 +164,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.KeyVault/checkNameAvailability": {
       "post": {
         "operationId": "Vaults_CheckNameAvailability",
+        "tags": [
+          "Vaults"
+        ],
         "description": "Checks that the vault name is valid and is not already in use.",
         "parameters": [
           {
@@ -203,6 +209,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.KeyVault/deletedManagedHSMs": {
       "get": {
         "operationId": "ManagedHsms_ListDeleted",
+        "tags": [
+          "ManagedHsms"
+        ],
         "description": "The List operation gets information about the deleted managed HSMs associated with the subscription.",
         "parameters": [
           {
@@ -239,6 +248,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.KeyVault/deletedVaults": {
       "get": {
         "operationId": "Vaults_ListDeleted",
+        "tags": [
+          "Vaults"
+        ],
         "description": "Gets information about the deleted vaults in a subscription.",
         "parameters": [
           {
@@ -2901,6 +2913,9 @@
     "/subscriptions/{subscriptionId}/resources": {
       "get": {
         "operationId": "Vaults_List",
+        "tags": [
+          "Vaults"
+        ],
         "description": "The List operation gets information about the vaults associated with the subscription.",
         "parameters": [
           {

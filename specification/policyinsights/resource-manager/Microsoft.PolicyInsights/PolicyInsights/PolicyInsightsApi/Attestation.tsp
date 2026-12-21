@@ -84,6 +84,7 @@ alias AttestationAtResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ErrorType = ErrorResponse
 >;
 
+@tag("attestations")
 @armResourceOperations(#{ omitTags: true })
 interface Attestations {
   /**

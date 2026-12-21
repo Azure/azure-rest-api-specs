@@ -91,6 +91,24 @@
       "name": "PrivateLinkResources"
     },
     {
+      "name": "LocationBasedCapabilities"
+    },
+    {
+      "name": "CheckVirtualNetworkSubnetUsage"
+    },
+    {
+      "name": "CheckNameAvailability"
+    },
+    {
+      "name": "OperationResults"
+    },
+    {
+      "name": "OperationProgress"
+    },
+    {
+      "name": "GetPrivateDnsZoneSuffix"
+    },
+    {
       "name": "Replicas"
     },
     {
@@ -101,6 +119,9 @@
     "/providers/Microsoft.DBforMySQL/getPrivateDnsZoneSuffix": {
       "post": {
         "operationId": "GetPrivateDnsZoneSuffix_Execute",
+        "tags": [
+          "GetPrivateDnsZoneSuffix"
+        ],
         "description": "Get private DNS zone suffix in the cloud.",
         "parameters": [
           {
@@ -167,6 +188,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/checkNameAvailability": {
       "post": {
         "operationId": "CheckNameAvailabilityWithoutLocation_Execute",
+        "tags": [
+          "CheckNameAvailability"
+        ],
         "description": "Check the availability of name for server",
         "parameters": [
           {
@@ -248,6 +272,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/capabilities": {
       "get": {
         "operationId": "LocationBasedCapabilities_List",
+        "tags": [
+          "LocationBasedCapabilities"
+        ],
         "description": "Get capabilities at specified location in a given subscription.",
         "parameters": [
           {
@@ -377,6 +404,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/checkNameAvailability": {
       "post": {
         "operationId": "CheckNameAvailability_Execute",
+        "tags": [
+          "CheckNameAvailability"
+        ],
         "description": "Check the availability of name for server",
         "parameters": [
           {
@@ -422,6 +452,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/checkVirtualNetworkSubnetUsage": {
       "post": {
         "operationId": "CheckVirtualNetworkSubnetUsage_Execute",
+        "tags": [
+          "CheckVirtualNetworkSubnetUsage"
+        ],
         "description": "Get virtual network subnet usage for a given vNet resource id.",
         "parameters": [
           {
@@ -467,6 +500,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/operationProgress/{operationId}": {
       "get": {
         "operationId": "OperationProgress_Get",
+        "tags": [
+          "OperationProgress"
+        ],
         "summary": "Get the operation result for a long running operation.",
         "description": "Get the operation result for a long running operation.",
         "parameters": [
@@ -510,6 +546,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/operationResults/{operationId}": {
       "get": {
         "operationId": "OperationResults_Get",
+        "tags": [
+          "OperationResults"
+        ],
         "summary": "Get the operation result for a long running operation.",
         "description": "Get the operation result for a long running operation.",
         "parameters": [

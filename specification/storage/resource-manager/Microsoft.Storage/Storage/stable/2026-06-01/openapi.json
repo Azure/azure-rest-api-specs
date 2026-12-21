@@ -119,6 +119,12 @@
     },
     {
       "name": "AdvancedPlatformMetrics"
+    },
+    {
+      "name": "Skus"
+    },
+    {
+      "name": "LocationUsage"
     }
   ],
   "paths": {
@@ -245,6 +251,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Storage/deletedAccounts": {
       "get": {
         "operationId": "DeletedAccounts_List",
+        "tags": [
+          "DeletedAccounts"
+        ],
         "description": "Lists deleted accounts under the subscription.",
         "parameters": [
           {
@@ -329,6 +338,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Storage/locations/{location}/usages": {
       "get": {
         "operationId": "Usages_ListByLocation",
+        "tags": [
+          "LocationUsage"
+        ],
         "description": "Gets the current usage count and the limit for the resources of the location under the subscription.",
         "parameters": [
           {
@@ -368,6 +380,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Storage/skus": {
       "get": {
         "operationId": "Skus_List",
+        "tags": [
+          "Skus"
+        ],
         "description": "Lists the available SKUs supported by Microsoft.Storage for given subscription.",
         "parameters": [
           {

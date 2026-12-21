@@ -54,6 +54,7 @@ interface TriageRecommendationOps
     > {}
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "Compatibility: preserves the legacy triage recommendation operation and action route shapes in API versions 2025-05-01-preview and 2026-02-01-preview; changing it would alter the TriageRecommendations interface."
+@tag("triageRecommendations")
 @removed(Versions.v2026_03_01_preview)
 interface TriageRecommendations {
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Compatibility: preserves the legacy GET triage recommendation wire shape in API versions 2025-05-01-preview and 2026-02-01-preview; changing it would alter the triageRecommendations_Get operation."

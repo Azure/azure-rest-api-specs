@@ -20,6 +20,7 @@ namespace Microsoft.Cdn;
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("CheckEndpointNameAvailability")
 @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/checkEndpointNameAvailability")
 @post
 op checkEndpointNameAvailability(
@@ -37,6 +38,7 @@ op checkEndpointNameAvailability(
 /**
  * Check the availability of a resource name. This is needed for resources where name is globally unique, such as a CDN endpoint.
  */
+@tag("CheckNameAvailability")
 @autoRoute
 op checkNameAvailability is ArmProviderActionSync<
   Request = CheckNameAvailabilityInput,
@@ -46,6 +48,7 @@ op checkNameAvailability is ArmProviderActionSync<
 /**
  * Check the availability of a resource name. This is needed for resources where name is globally unique, such as a CDN endpoint.
  */
+@tag("CheckNameAvailabilityWithSubscription")
 @autoRoute
 @action("checkNameAvailability")
 op checkNameAvailabilityWithSubscription is ArmProviderActionSync<
@@ -58,6 +61,7 @@ op checkNameAvailabilityWithSubscription is ArmProviderActionSync<
 /**
  * Check if the probe path is a valid path and the file can be accessed. Probe path is the path to a file hosted on the origin server to help accelerate the delivery of dynamic content via the CDN endpoint. This path is relative to the origin path specified in the endpoint configuration.
  */
+@tag("ValidateProbe")
 @autoRoute
 op validateProbe is ArmProviderActionSync<
   Request = ValidateProbeInput,
@@ -67,6 +71,7 @@ op validateProbe is ArmProviderActionSync<
 >;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Profiles")
 interface ProfilesOperationGroup {
   /**
    * Checks if CDN profile can be migrated to Azure Frontdoor(Standard/Premium) profile.
@@ -114,6 +119,7 @@ interface ProfilesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("CheckResourceUsage")
 interface ResourceUsageOperationGroup {
   /**
    * Check the quota and actual usage of the CDN profiles under the given subscription.
@@ -129,6 +135,7 @@ interface ResourceUsageOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Edgenodes")
 interface EdgeNodesOperationGroup {
   /**
    * Edgenodes are the global Point of Presence (POP) locations used to deliver CDN content to end users.
@@ -141,6 +148,7 @@ interface EdgeNodesOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("WebApplicationFirewallManagedRuleSets")
 interface ManagedRuleSetsOperationGroup {
   /**
    * Lists all available managed rule sets.

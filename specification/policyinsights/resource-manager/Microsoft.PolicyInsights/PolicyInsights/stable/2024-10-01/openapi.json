@@ -38,11 +38,39 @@
       }
     }
   },
-  "tags": [],
+  "tags": [
+    {
+      "name": "operations"
+    },
+    {
+      "name": "remediations"
+    },
+    {
+      "name": "policyMetadata"
+    },
+    {
+      "name": "attestations"
+    },
+    {
+      "name": "policyEvents"
+    },
+    {
+      "name": "policyStates"
+    },
+    {
+      "name": "checkPolicyRestrictions"
+    },
+    {
+      "name": "componentPolicyStates"
+    }
+  ],
   "paths": {
     "/{resourceId}/providers/Microsoft.PolicyInsights/attestations": {
       "get": {
         "operationId": "Attestations_ListForResource",
+        "tags": [
+          "attestations"
+        ],
         "description": "Gets all attestations for a resource.",
         "parameters": [
           {
@@ -105,6 +133,9 @@
     "/{resourceId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}": {
       "get": {
         "operationId": "Attestations_GetAtResource",
+        "tags": [
+          "attestations"
+        ],
         "description": "Gets an existing attestation at resource scope.",
         "parameters": [
           {
@@ -148,6 +179,9 @@
       },
       "put": {
         "operationId": "Attestations_CreateOrUpdateAtResource",
+        "tags": [
+          "attestations"
+        ],
         "description": "Creates or updates an attestation at resource scope.",
         "parameters": [
           {
@@ -222,6 +256,9 @@
       },
       "delete": {
         "operationId": "Attestations_DeleteAtResource",
+        "tags": [
+          "attestations"
+        ],
         "description": "Deletes an existing attestation at individual resource scope.",
         "parameters": [
           {
@@ -267,6 +304,9 @@
     "/{resourceId}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults": {
       "post": {
         "operationId": "ComponentPolicyStates_ListQueryResultsForResource",
+        "tags": [
+          "componentPolicyStates"
+        ],
         "description": "Queries component policy states for the resource.",
         "parameters": [
           {
@@ -406,6 +446,9 @@
     "/{resourceId}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults": {
       "post": {
         "operationId": "PolicyEvents_ListQueryResultsForResource",
+        "tags": [
+          "policyEvents"
+        ],
         "description": "Queries policy events for the resource.",
         "parameters": [
           {
@@ -562,6 +605,9 @@
     "/{resourceId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults": {
       "post": {
         "operationId": "PolicyStates_ListQueryResultsForResource",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Queries policy states for the resource.",
         "parameters": [
           {
@@ -727,6 +773,9 @@
     "/{resourceId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize": {
       "post": {
         "operationId": "PolicyStates_SummarizeForResource",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Summarizes policy states for the resource.",
         "parameters": [
           {
@@ -822,6 +871,9 @@
     "/{resourceId}/providers/Microsoft.PolicyInsights/remediations": {
       "get": {
         "operationId": "Remediations_ListForResource",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets all remediations for a resource.",
         "parameters": [
           {
@@ -884,6 +936,9 @@
     "/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}": {
       "get": {
         "operationId": "Remediations_GetAtResource",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets an existing remediation at resource scope.",
         "parameters": [
           {
@@ -927,6 +982,9 @@
       },
       "put": {
         "operationId": "Remediations_CreateOrUpdateAtResource",
+        "tags": [
+          "remediations"
+        ],
         "description": "Creates or updates a remediation at resource scope.",
         "parameters": [
           {
@@ -985,6 +1043,9 @@
       },
       "delete": {
         "operationId": "Remediations_DeleteAtResource",
+        "tags": [
+          "remediations"
+        ],
         "description": "Deletes an existing remediation at individual resource scope.",
         "parameters": [
           {
@@ -1033,6 +1094,9 @@
     "/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel": {
       "post": {
         "operationId": "Remediations_CancelAtResource",
+        "tags": [
+          "remediations"
+        ],
         "description": "Cancel a remediation at resource scope.",
         "parameters": [
           {
@@ -1078,6 +1142,9 @@
     "/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments": {
       "post": {
         "operationId": "Remediations_ListDeploymentsAtResource",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets all deployments for a remediation at resource scope.",
         "parameters": [
           {
@@ -1136,6 +1203,9 @@
     "/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/checkPolicyRestrictions": {
       "post": {
         "operationId": "PolicyRestrictions_CheckAtManagementGroupScope",
+        "tags": [
+          "checkPolicyRestrictions"
+        ],
         "description": "Checks what restrictions Azure Policy will place on resources within a management group.",
         "parameters": [
           {
@@ -1195,6 +1265,9 @@
     "/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults": {
       "post": {
         "operationId": "PolicyEvents_ListQueryResultsForManagementGroup",
+        "tags": [
+          "policyEvents"
+        ],
         "description": "Queries policy events for the resources under the management group.",
         "parameters": [
           {
@@ -1340,6 +1413,9 @@
     "/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults": {
       "post": {
         "operationId": "PolicyStates_ListQueryResultsForManagementGroup",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Queries policy states for the resources under the management group.",
         "parameters": [
           {
@@ -1491,6 +1567,9 @@
     "/providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize": {
       "post": {
         "operationId": "PolicyStates_SummarizeForManagementGroup",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Summarizes policy states for the resources under the management group.",
         "parameters": [
           {
@@ -1598,6 +1677,9 @@
     "/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations": {
       "get": {
         "operationId": "Remediations_ListForManagementGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets all remediations for the management group.",
         "parameters": [
           {
@@ -1673,6 +1755,9 @@
     "/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}": {
       "get": {
         "operationId": "Remediations_GetAtManagementGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets an existing remediation at management group scope.",
         "parameters": [
           {
@@ -1729,6 +1814,9 @@
       },
       "put": {
         "operationId": "Remediations_CreateOrUpdateAtManagementGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Creates or updates a remediation at management group scope.",
         "parameters": [
           {
@@ -1800,6 +1888,9 @@
       },
       "delete": {
         "operationId": "Remediations_DeleteAtManagementGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Deletes an existing remediation at management group scope.",
         "parameters": [
           {
@@ -1861,6 +1952,9 @@
     "/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel": {
       "post": {
         "operationId": "Remediations_CancelAtManagementGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Cancels a remediation at management group scope.",
         "parameters": [
           {
@@ -1918,6 +2012,9 @@
     "/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments": {
       "post": {
         "operationId": "Remediations_ListDeploymentsAtManagementGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets all deployments for a remediation at management group scope.",
         "parameters": [
           {
@@ -1988,6 +2085,9 @@
     "/providers/Microsoft.PolicyInsights/operations": {
       "get": {
         "operationId": "Operations_List",
+        "tags": [
+          "operations"
+        ],
         "description": "Lists available operations.",
         "parameters": [
           {
@@ -2018,6 +2118,9 @@
     "/providers/Microsoft.PolicyInsights/policyMetadata": {
       "get": {
         "operationId": "PolicyMetadata_List",
+        "tags": [
+          "policyMetadata"
+        ],
         "description": "Get a list of the policy metadata resources.",
         "parameters": [
           {
@@ -2064,6 +2167,9 @@
     "/providers/Microsoft.PolicyInsights/policyMetadata/{resourceName}": {
       "get": {
         "operationId": "PolicyMetadata_GetResource",
+        "tags": [
+          "policyMetadata"
+        ],
         "description": "Get policy metadata resource.",
         "parameters": [
           {
@@ -2102,6 +2208,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults": {
       "post": {
         "operationId": "ComponentPolicyStates_ListQueryResultsForSubscriptionLevelPolicyAssignment",
+        "tags": [
+          "componentPolicyStates"
+        ],
         "description": "Queries component policy states for the subscription level policy assignment.",
         "parameters": [
           {
@@ -2239,6 +2348,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults": {
       "post": {
         "operationId": "PolicyEvents_ListQueryResultsForSubscriptionLevelPolicyAssignment",
+        "tags": [
+          "policyEvents"
+        ],
         "description": "Queries policy events for the subscription level policy assignment.",
         "parameters": [
           {
@@ -2387,6 +2499,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults": {
       "post": {
         "operationId": "PolicyStates_ListQueryResultsForSubscriptionLevelPolicyAssignment",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Queries policy states for the subscription level policy assignment.",
         "parameters": [
           {
@@ -2541,6 +2656,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize": {
       "post": {
         "operationId": "PolicyStates_SummarizeForSubscriptionLevelPolicyAssignment",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Summarizes policy states for the subscription level policy assignment.",
         "parameters": [
           {
@@ -2651,6 +2769,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults": {
       "post": {
         "operationId": "ComponentPolicyStates_ListQueryResultsForPolicyDefinition",
+        "tags": [
+          "componentPolicyStates"
+        ],
         "description": "Queries component policy states for the subscription level policy definition.",
         "parameters": [
           {
@@ -2788,6 +2909,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults": {
       "post": {
         "operationId": "PolicyEvents_ListQueryResultsForPolicyDefinition",
+        "tags": [
+          "policyEvents"
+        ],
         "description": "Queries policy events for the subscription level policy definition.",
         "parameters": [
           {
@@ -2936,6 +3060,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults": {
       "post": {
         "operationId": "PolicyStates_ListQueryResultsForPolicyDefinition",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Queries policy states for the subscription level policy definition.",
         "parameters": [
           {
@@ -3090,6 +3217,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policyDefinitions/{policyDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize": {
       "post": {
         "operationId": "PolicyStates_SummarizeForPolicyDefinition",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Summarizes policy states for the subscription level policy definition.",
         "parameters": [
           {
@@ -3200,6 +3330,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults": {
       "post": {
         "operationId": "PolicyEvents_ListQueryResultsForPolicySetDefinition",
+        "tags": [
+          "policyEvents"
+        ],
         "description": "Queries policy events for the subscription level policy set definition.",
         "parameters": [
           {
@@ -3348,6 +3481,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults": {
       "post": {
         "operationId": "PolicyStates_ListQueryResultsForPolicySetDefinition",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Queries policy states for the subscription level policy set definition.",
         "parameters": [
           {
@@ -3502,6 +3638,9 @@
     "/subscriptions/{subscriptionId}/providers/{authorizationNamespace}/policySetDefinitions/{policySetDefinitionName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize": {
       "post": {
         "operationId": "PolicyStates_SummarizeForPolicySetDefinition",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Summarizes policy states for the subscription level policy set definition.",
         "parameters": [
           {
@@ -3612,6 +3751,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/attestations": {
       "get": {
         "operationId": "Attestations_ListForSubscription",
+        "tags": [
+          "attestations"
+        ],
         "description": "Gets all attestations for the subscription.",
         "parameters": [
           {
@@ -3669,6 +3811,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}": {
       "get": {
         "operationId": "Attestations_GetAtSubscription",
+        "tags": [
+          "attestations"
+        ],
         "description": "Gets an existing attestation at subscription scope.",
         "parameters": [
           {
@@ -3707,6 +3852,9 @@
       },
       "put": {
         "operationId": "Attestations_CreateOrUpdateAtSubscription",
+        "tags": [
+          "attestations"
+        ],
         "description": "Creates or updates an attestation at subscription scope.",
         "parameters": [
           {
@@ -3779,6 +3927,9 @@
       },
       "delete": {
         "operationId": "Attestations_DeleteAtSubscription",
+        "tags": [
+          "attestations"
+        ],
         "description": "Deletes an existing attestation at subscription scope.",
         "parameters": [
           {
@@ -3819,6 +3970,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/checkPolicyRestrictions": {
       "post": {
         "operationId": "PolicyRestrictions_CheckAtSubscriptionScope",
+        "tags": [
+          "checkPolicyRestrictions"
+        ],
         "description": "Checks what restrictions Azure Policy will place on a resource within a subscription.",
         "parameters": [
           {
@@ -3864,6 +4018,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults": {
       "post": {
         "operationId": "ComponentPolicyStates_ListQueryResultsForSubscription",
+        "tags": [
+          "componentPolicyStates"
+        ],
         "description": "Queries component policy states under subscription scope.",
         "parameters": [
           {
@@ -3981,6 +4138,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults": {
       "post": {
         "operationId": "PolicyEvents_ListQueryResultsForSubscription",
+        "tags": [
+          "policyEvents"
+        ],
         "description": "Queries policy events for the resources under the subscription.",
         "parameters": [
           {
@@ -4124,6 +4284,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults": {
       "post": {
         "operationId": "PolicyStates_ListQueryResultsForSubscription",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Queries policy states for the resources under the subscription.",
         "parameters": [
           {
@@ -4273,6 +4436,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize": {
       "post": {
         "operationId": "PolicyStates_SummarizeForSubscription",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Summarizes policy states for the resources under the subscription.",
         "parameters": [
           {
@@ -4366,6 +4532,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/policyStates/latest/triggerEvaluation": {
       "post": {
         "operationId": "PolicyStates_TriggerSubscriptionEvaluation",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Triggers a policy evaluation scan for all the resources under the subscription",
         "parameters": [
           {
@@ -4420,6 +4589,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations": {
       "get": {
         "operationId": "Remediations_ListForSubscription",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets all remediations for the subscription.",
         "parameters": [
           {
@@ -4477,6 +4649,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}": {
       "get": {
         "operationId": "Remediations_GetAtSubscription",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets an existing remediation at subscription scope.",
         "parameters": [
           {
@@ -4515,6 +4690,9 @@
       },
       "put": {
         "operationId": "Remediations_CreateOrUpdateAtSubscription",
+        "tags": [
+          "remediations"
+        ],
         "description": "Creates or updates a remediation at subscription scope.",
         "parameters": [
           {
@@ -4574,6 +4752,9 @@
       },
       "delete": {
         "operationId": "Remediations_DeleteAtSubscription",
+        "tags": [
+          "remediations"
+        ],
         "description": "Deletes an existing remediation at subscription scope.",
         "parameters": [
           {
@@ -4617,6 +4798,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel": {
       "post": {
         "operationId": "Remediations_CancelAtSubscription",
+        "tags": [
+          "remediations"
+        ],
         "description": "Cancels a remediation at subscription scope.",
         "parameters": [
           {
@@ -4657,6 +4841,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments": {
       "post": {
         "operationId": "Remediations_ListDeploymentsAtSubscription",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets all deployments for a remediation at subscription scope.",
         "parameters": [
           {
@@ -4710,6 +4897,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults": {
       "post": {
         "operationId": "ComponentPolicyStates_ListQueryResultsForResourceGroupLevelPolicyAssignment",
+        "tags": [
+          "componentPolicyStates"
+        ],
         "description": "Queries component policy states for the resource group level policy assignment.",
         "parameters": [
           {
@@ -4854,6 +5044,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/attestations": {
       "get": {
         "operationId": "Attestations_ListForResourceGroup",
+        "tags": [
+          "attestations"
+        ],
         "description": "Gets all attestations for the resource group.",
         "parameters": [
           {
@@ -4914,6 +5107,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/attestations/{attestationName}": {
       "get": {
         "operationId": "Attestations_GetAtResourceGroup",
+        "tags": [
+          "attestations"
+        ],
         "description": "Gets an existing attestation at resource group scope.",
         "parameters": [
           {
@@ -4955,6 +5151,9 @@
       },
       "put": {
         "operationId": "Attestations_CreateOrUpdateAtResourceGroup",
+        "tags": [
+          "attestations"
+        ],
         "description": "Creates or updates an attestation at resource group scope.",
         "parameters": [
           {
@@ -5027,6 +5226,9 @@
       },
       "delete": {
         "operationId": "Attestations_DeleteAtResourceGroup",
+        "tags": [
+          "attestations"
+        ],
         "description": "Deletes an existing attestation at resource group scope.",
         "parameters": [
           {
@@ -5070,6 +5272,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/checkPolicyRestrictions": {
       "post": {
         "operationId": "PolicyRestrictions_CheckAtResourceGroupScope",
+        "tags": [
+          "checkPolicyRestrictions"
+        ],
         "description": "Checks what restrictions Azure Policy will place on a resource within a resource group. Use this when the resource group the resource will be created in is already known.",
         "parameters": [
           {
@@ -5118,6 +5323,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults": {
       "post": {
         "operationId": "ComponentPolicyStates_ListQueryResultsForResourceGroup",
+        "tags": [
+          "componentPolicyStates"
+        ],
         "description": "Queries component policy states under resource group scope.",
         "parameters": [
           {
@@ -5238,6 +5446,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults": {
       "post": {
         "operationId": "PolicyEvents_ListQueryResultsForResourceGroup",
+        "tags": [
+          "policyEvents"
+        ],
         "description": "Queries policy events for the resources under the resource group.",
         "parameters": [
           {
@@ -5369,6 +5580,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults": {
       "post": {
         "operationId": "PolicyStates_ListQueryResultsForResourceGroup",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Queries policy states for the resources under the resource group.",
         "parameters": [
           {
@@ -5506,6 +5720,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize": {
       "post": {
         "operationId": "PolicyStates_SummarizeForResourceGroup",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Summarizes policy states for the resources under the resource group.",
         "parameters": [
           {
@@ -5599,6 +5816,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/policyStates/latest/triggerEvaluation": {
       "post": {
         "operationId": "PolicyStates_TriggerResourceGroupEvaluation",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Triggers a policy evaluation scan for all the resources under the resource group.",
         "parameters": [
           {
@@ -5660,6 +5880,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations": {
       "get": {
         "operationId": "Remediations_ListForResourceGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets all remediations for the subscription.",
         "parameters": [
           {
@@ -5720,6 +5943,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations/{remediationName}": {
       "get": {
         "operationId": "Remediations_GetAtResourceGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets an existing remediation at resource group scope.",
         "parameters": [
           {
@@ -5761,6 +5987,9 @@
       },
       "put": {
         "operationId": "Remediations_CreateOrUpdateAtResourceGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Creates or updates a remediation at resource group scope.",
         "parameters": [
           {
@@ -5817,6 +6046,9 @@
       },
       "delete": {
         "operationId": "Remediations_DeleteAtResourceGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Deletes an existing remediation at resource group scope.",
         "parameters": [
           {
@@ -5863,6 +6095,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel": {
       "post": {
         "operationId": "Remediations_CancelAtResourceGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Cancels a remediation at resource group scope.",
         "parameters": [
           {
@@ -5906,6 +6141,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments": {
       "post": {
         "operationId": "Remediations_ListDeploymentsAtResourceGroup",
+        "tags": [
+          "remediations"
+        ],
         "description": "Gets all deployments for a remediation at resource group scope.",
         "parameters": [
           {
@@ -5962,6 +6200,9 @@
     "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults": {
       "post": {
         "operationId": "PolicyEvents_ListQueryResultsForResourceGroupLevelPolicyAssignment",
+        "tags": [
+          "policyEvents"
+        ],
         "description": "Queries policy events for the resource group level policy assignment.",
         "parameters": [
           {
@@ -6117,6 +6358,9 @@
     "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults": {
       "post": {
         "operationId": "PolicyStates_ListQueryResultsForResourceGroupLevelPolicyAssignment",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Queries policy states for the resource group level policy assignment.",
         "parameters": [
           {
@@ -6278,6 +6522,9 @@
     "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{authorizationNamespace}/policyAssignments/{policyAssignmentName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize": {
       "post": {
         "operationId": "PolicyStates_SummarizeForResourceGroupLevelPolicyAssignment",
+        "tags": [
+          "policyStates"
+        ],
         "description": "Summarizes policy states for the resource group level policy assignment.",
         "parameters": [
           {

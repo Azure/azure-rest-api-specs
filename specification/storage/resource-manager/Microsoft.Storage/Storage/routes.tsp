@@ -14,6 +14,7 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.Storage;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("Skus")
 interface SkusOperationGroup {
   /**
    * Lists the available SKUs supported by Microsoft.Storage for given subscription.
@@ -32,6 +33,7 @@ interface SkusOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("DeletedAccounts")
 interface DeletedAccountsOperationGroup {
   /**
    * Lists deleted accounts under the subscription.
@@ -50,6 +52,7 @@ interface DeletedAccountsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("LocationUsage")
 interface UsagesOperationGroup {
   /**
    * Gets the current usage count and the limit for the resources of the location under the subscription.

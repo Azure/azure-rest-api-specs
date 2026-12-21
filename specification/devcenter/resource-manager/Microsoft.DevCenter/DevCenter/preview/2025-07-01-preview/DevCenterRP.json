@@ -128,6 +128,21 @@
     },
     {
       "name": "HealthCheckStatusDetailsOperationGroup"
+    },
+    {
+      "name": "SKUs"
+    },
+    {
+      "name": "OperationStatus"
+    },
+    {
+      "name": "Usages"
+    },
+    {
+      "name": "CheckNameAvailability"
+    },
+    {
+      "name": "CheckScopedNameAvailability"
     }
   ],
   "paths": {
@@ -170,6 +185,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DevCenter/checkNameAvailability": {
       "post": {
         "operationId": "CheckNameAvailability_Execute",
+        "tags": [
+          "CheckNameAvailability"
+        ],
         "description": "Check the availability of name for resource.",
         "parameters": [
           {
@@ -212,6 +230,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DevCenter/checkScopedNameAvailability": {
       "post": {
         "operationId": "CheckScopedNameAvailability_Execute",
+        "tags": [
+          "CheckScopedNameAvailability"
+        ],
         "description": "Check the availability of name for resource.",
         "parameters": [
           {
@@ -304,6 +325,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DevCenter/locations/{location}/operationStatuses/{operationId}": {
       "get": {
         "operationId": "OperationStatuses_Get",
+        "tags": [
+          "OperationStatus"
+        ],
         "summary": "Get Operation Status",
         "description": "Gets the current status of an async operation.",
         "parameters": [
@@ -360,6 +384,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DevCenter/locations/{location}/usages": {
       "get": {
         "operationId": "Usages_ListByLocation",
+        "tags": [
+          "Usages"
+        ],
         "description": "Lists the current usages and limits in this location for the provided subscription.",
         "parameters": [
           {
@@ -493,6 +520,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DevCenter/skus": {
       "get": {
         "operationId": "Skus_ListBySubscription",
+        "tags": [
+          "SKUs"
+        ],
         "description": "Lists the Microsoft.DevCenter SKUs available in a subscription.",
         "parameters": [
           {

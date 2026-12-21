@@ -114,6 +114,7 @@ alias RemediationAtResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ResourceName = "PolicyRemediation"
 >;
 
+@tag("remediations")
 @armResourceOperations(#{ omitTags: true })
 interface Remediations {
   /**
