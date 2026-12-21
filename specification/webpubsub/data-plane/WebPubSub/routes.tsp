@@ -454,6 +454,7 @@ namespace WebPubSubService {
       /**
        * Excluded connection Ids
        */
+      @clientName("excludedConnections", "javascript")
       @query(#{ explode: true })
       excluded?: string[];
 
