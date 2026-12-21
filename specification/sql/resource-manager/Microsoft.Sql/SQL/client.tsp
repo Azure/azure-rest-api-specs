@@ -1990,10 +1990,12 @@ union BlobAuditingPolicyNameType {
   "csharp"
 );
 @@alternateType(QueryTextDatabase.type, armResourceType, "csharp");
+@@clientName(QueryTextDatabase.type, "ResourceType", "csharp");
 @@alternateType(TopQueriesDatabase.type, armResourceType, "csharp");
+@@clientName(TopQueriesDatabase.type, "ResourceType", "csharp");
 @@clientName(
   RestorableDroppedManagedInstanceProperties.reservedStorageSizeGb,
-  "ReservedStorageSizeGB",
+  "ReservedStorageSizeInGB",
   "csharp"
 );
 @@clientName(ExecutionType, "QueryExecutionType", "csharp");
