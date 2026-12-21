@@ -59,6 +59,7 @@ interface LinkedServer {
   /**
    * Adds a linked server to the Redis cache (requires Premium SKU).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @put
   create is LinkedServerOps.CreateOrUpdateAsync<
     RedisLinkedServerWithProperties,

@@ -252,3 +252,9 @@ using Microsoft.Migrate;
 @@clientName(AzureCurrency.ARS, "Ars", "csharp");
 @@clientName(AzureCurrency.AUD, "Aud", "csharp");
 @@clientName(AzureCurrency.CNY, "Cny", "csharp");
+
+@@clientName(
+  Microsoft.Migrate,
+  "MigrateContainerAppsAssessmentsManagementClient",
+  "javascript"
+);

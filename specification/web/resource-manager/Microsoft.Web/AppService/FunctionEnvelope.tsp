@@ -154,6 +154,8 @@ interface FunctionEnvelopes {
   /**
    * Description for Get function information by its ID for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get function information by its ID for web site, or a deployment slot.")
   getFunction is FunctionEnvelopeOps.Read<
     FunctionEnvelope,
@@ -164,6 +166,7 @@ interface FunctionEnvelopes {
   /**
    * Description for Create function for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create function for web site, or a deployment slot.")
   createFunction is FunctionEnvelopeOps.CreateOrUpdateAsync<
@@ -179,6 +182,8 @@ interface FunctionEnvelopes {
   /**
    * Description for Delete a function for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a function for web site, or a deployment slot.")
@@ -191,6 +196,8 @@ interface FunctionEnvelopes {
   /**
    * Description for List the functions for a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List the functions for a web site, or a deployment slot.")
   listFunctions is FunctionEnvelopeOps.List<
     FunctionEnvelope,
@@ -201,6 +208,8 @@ interface FunctionEnvelopes {
   /**
    * Description for Add or update a function secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Add or update a function secret.")
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/functions/{functionName}/keys/{keyName}")
@@ -218,6 +227,8 @@ interface FunctionEnvelopes {
   /**
    * Description for Delete a function secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a function secret.")
   @delete
@@ -237,6 +248,7 @@ interface FunctionEnvelopes {
   /**
    * Description for Get function keys for a function in a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get function keys for a function in a web site, or a deployment slot.")
   @action("listkeys")
   listFunctionKeys is FunctionEnvelopeOps.ActionSync<
@@ -249,6 +261,7 @@ interface FunctionEnvelopes {
   /**
    * Description for Get function secrets for a function in a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get function secrets for a function in a web site, or a deployment slot.")
   @action("listsecrets")
   listFunctionSecrets is FunctionEnvelopeOps.ActionSync<
@@ -295,6 +308,8 @@ interface FunctionEnvelopeOperationGroup {
   /**
    * Description for Get function information by its ID for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get function information by its ID for web site, or a deployment slot.")
   getInstanceFunctionSlot is FunctionEnvelopeOperationGroupOps.Read<
     FunctionEnvelope,
@@ -305,6 +320,7 @@ interface FunctionEnvelopeOperationGroup {
   /**
    * Description for Create function for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create function for web site, or a deployment slot.")
   createInstanceFunctionSlot is FunctionEnvelopeOperationGroupOps.CreateOrUpdateAsync<
@@ -320,6 +336,8 @@ interface FunctionEnvelopeOperationGroup {
   /**
    * Description for Delete a function for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a function for web site, or a deployment slot.")
@@ -332,6 +350,8 @@ interface FunctionEnvelopeOperationGroup {
   /**
    * Description for List the functions for a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List the functions for a web site, or a deployment slot.")
   listInstanceFunctionsSlot is FunctionEnvelopeOperationGroupOps.List<
     FunctionEnvelope,
@@ -342,9 +362,11 @@ interface FunctionEnvelopeOperationGroup {
   /**
    * Description for Add or update a function secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request and resource response contracts for backward compatibility."
   @put
   @summary("Add or update a function secret.")
   createOrUpdateFunctionSecretSlot is FunctionEnvelopeSlotOperationGroupOps.CreateOrUpdateAsync<
@@ -357,6 +379,8 @@ interface FunctionEnvelopeOperationGroup {
   /**
    * Description for Delete a function secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -373,6 +397,7 @@ interface FunctionEnvelopeOperationGroup {
   /**
    * Description for Get function keys for a function in a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get function keys for a function in a web site, or a deployment slot.")
   @action("listkeys")
   listFunctionKeysSlot is FunctionEnvelopeSlotOperationWithoutKeysGroupOps.ActionSync<
@@ -385,6 +410,7 @@ interface FunctionEnvelopeOperationGroup {
   /**
    * Description for Get function secrets for a function in a web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get function secrets for a function in a web site, or a deployment slot.")
   @action("listsecrets")
   listFunctionSecretsSlot is FunctionEnvelopeOperationGroupOps.ActionSync<

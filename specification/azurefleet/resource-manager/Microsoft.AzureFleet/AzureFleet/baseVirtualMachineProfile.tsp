@@ -696,6 +696,7 @@ model VirtualMachineScaleSetOSDisk {
    * the imageReference element described above. If you are using a marketplace
    * image, you  also use the plan element previously described.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   createOption: DiskCreateOptionTypes;
 
   /**

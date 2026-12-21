@@ -62,6 +62,7 @@ interface RecommendedActions {
   /**
    * Gets list of Database Recommended Actions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published collection GET operation predates standard list response envelope rules."
   @tag("DatabaseRecommendedActions")
   listByDatabaseAdvisor is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     RecommendedAction,

@@ -29,6 +29,7 @@ interface MetricDefinitionsOperationGroup {
   /**
    * Lists the metric definitions for the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorContract for its error response."
   @autoRoute
   @get
   @action("metricDefinitions")
@@ -55,6 +56,7 @@ interface MetricDefinitionsOperationGroup {
   /**
    * Lists the metric definitions for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @autoRoute
   @get
   @action("metricDefinitions")
@@ -79,6 +81,8 @@ interface MetricNamespacesOperationGroup {
   /**
    * Lists the metric namespaces for the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @action("metricNamespaces")
   @tag("metricNamespaces")
@@ -107,6 +111,8 @@ interface MetricsOperationGroup {
   /**
    * **Lists the metric data for a subscription**. This API used the [default ARM throttling limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/request-limits-and-throttling).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorContract for its error response."
   @autoRoute
   @get
   @action("metrics")
@@ -201,6 +207,7 @@ interface MetricsOperationGroup {
   /**
    * **Lists the metric data for a subscription**. Parameters can be specified on either query params or the body. This API used the [default ARM throttling limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/request-limits-and-throttling).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorContract for its error response."
   @autoRoute
   @action("metrics")
   @tag("Metrics")
@@ -308,6 +315,8 @@ interface MetricsOperationGroup {
   /**
    * **Lists the metric values for a resource**. This API used the [default ARM throttling limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/request-limits-and-throttling).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   @autoRoute
   @get
   @action("metrics")

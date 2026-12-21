@@ -292,7 +292,7 @@ model SyncProperties {
   /**
    * The resource ID of the ACR token used to authenticate the connected registry to its parent during sync.
    */
-  @madeOptional(Versions.vLatestPreview)
+  @madeOptional(Versions.v2026_11_01)
   tokenId?: string;
 
   /**
@@ -388,11 +388,13 @@ model LoggingProperties {
   /**
    * The verbosity of logs persisted on the connected registry.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   logLevel?: LogLevel = LogLevel.Information;
 
   /**
    * Indicates whether audit logs are enabled on the connected registry.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   auditLogStatus?: AuditLogStatus = AuditLogStatus.Disabled;
 }
 
@@ -553,21 +555,25 @@ model SyncUpdateProperties {
   /**
    * The cron expression indicating the schedule that the connected registry will sync with its parent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   schedule?: string;
 
   /**
    * The time window during which sync is enabled for each schedule occurrence. Specify the duration using the format P[n]Y[n]M[n]DT[n]H[n]M[n]S as per ISO8601.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   syncWindow?: duration;
 
   /**
    * The period of time for which a message is available to sync before it is expired. Specify the duration using the format P[n]Y[n]M[n]DT[n]H[n]M[n]S as per ISO8601.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   messageTtl?: duration;
 
   /**
    * The authentication type used for the connected registry to sync with its parent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.vLatestPreview)
   authType?: AuthType;
 }

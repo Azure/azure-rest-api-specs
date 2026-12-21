@@ -206,6 +206,7 @@ model AdditionalAuthenticationUpdateProperties {
    * The existing authentication type, or the type to configure when no authentication exists.
    * This discriminator is required, but changing an existing authentication type is not supported.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   authenticationType: AdditionalAuthenticationType;
 }
 

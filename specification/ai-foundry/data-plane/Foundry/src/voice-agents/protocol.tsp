@@ -157,9 +157,9 @@ namespace Azure.AI.Projects {
     rtc_call_sdp_create: VoiceAgentClientEventRtcCallSdpCreate,
   }
 
-  #suppress "@azure-tools/typespec-autorest/union-unsupported" "Server WebSocket messages are selected by their `type` property."
+  #suppress "@azure-tools/typespec-autorest/union-unsupported" "Server transport messages are selected by their `type` property."
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
-  @doc("A stable v1 message sent by the service over a voice-agent WebSocket.")
+  @doc("A stable v1 message sent by the service over a voice-agent transport. In WebSocket transport mode, messages are JSON text frames on the WebSocket. In WebRTC transport mode, JSON event messages are exchanged over the peer-to-peer data channel while the signaling WebSocket carries only SDP.")
   @usage(VoiceAgentServerEventUsage)
   @oneOf
   @extension("x-foundry-event-direction", "server")
@@ -185,6 +185,8 @@ namespace Azure.AI.Projects {
     mcp_list_tools_completed: OpenAI.RealtimeServerEventMCPListToolsCompleted,
     mcp_list_tools_failed: OpenAI.RealtimeServerEventMCPListToolsFailed,
     mcp_list_tools_in_progress: OpenAI.RealtimeServerEventMCPListToolsInProgress,
+    output_audio_buffer_started: OpenAI.RealtimeServerEventOutputAudioBufferStarted,
+    output_audio_buffer_stopped: OpenAI.RealtimeServerEventOutputAudioBufferStopped,
     output_audio_buffer_cleared: OpenAI.RealtimeServerEventOutputAudioBufferCleared,
     rate_limits_updated: OpenAI.RealtimeServerEventRateLimitsUpdated,
     response_output_audio_delta: OpenAI.RealtimeServerEventResponseAudioDelta,
@@ -1146,6 +1148,20 @@ namespace Azure.AI.Projects {
   // Keep event models reachable without HTTP frame bodies.
   @@usage(OpenAI.LiveClientEvent, Usage.input | Usage.json);
   @@usage(OpenAI.LiveServerEvent, Usage.output | Usage.json);
+
+  #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Expose the native Live client event union in OpenAPI."
+  @doc("A client event sent over a GPT Live voice-agent WebSocket.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  union VoiceAgentLiveClientEvent {
+    native: OpenAI.LiveClientEvent,
+  }
+
+  #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Expose the native Live server event union in OpenAPI."
+  @doc("A server event received over a GPT Live voice-agent WebSocket.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  union VoiceAgentLiveServerEvent {
+    native: OpenAI.LiveServerEvent,
+  }
 
   #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Add Foundry persistence correlation to the primary session-started event without replacing native session metadata."
   @@copyProperties(

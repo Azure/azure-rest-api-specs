@@ -43,6 +43,7 @@ interface WcfRelaysOps {
   /**
    * Returns the description for the specified WCF relay.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 204 response."
   get is ArmResourceRead<
     WcfRelay,
     Response = ArmResponse<WcfRelay> | ArmNoContentResponse

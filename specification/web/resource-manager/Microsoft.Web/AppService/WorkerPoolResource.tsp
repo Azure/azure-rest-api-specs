@@ -109,6 +109,7 @@ interface WorkerPoolResources {
   /**
    * Description for Get properties of a multi-role pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get properties of a multi-role pool.")
   getMultiRolePool is WorkerPoolResourceOps.Read<
     WorkerPoolResource,
@@ -118,6 +119,7 @@ interface WorkerPoolResources {
   /**
    * Description for Create or update a multi-role pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create or update a multi-role pool.")
@@ -135,8 +137,11 @@ interface WorkerPoolResources {
   /**
    * Description for Create or update a multi-role pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Multi-role pool PATCH returns 202 without polling headers or an LRO extension."
   @summary("Create or update a multi-role pool.")
   @patch(#{ implicitOptionality: false })
   updateMultiRolePool is WorkerPoolResourceOps.CustomPatchSync<
@@ -154,6 +159,7 @@ interface WorkerPoolResources {
   /**
    * Description for Get all multi-role pools.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all multi-role pools.")
   @segment("multiRolePools")
   listMultiRolePools is WorkerPoolResourceOps.List<
@@ -165,6 +171,7 @@ interface WorkerPoolResources {
   /**
    * Description for Get metric definitions for a specific instance of a multi-role pool of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get metric definitions for a specific instance of a multi-role pool of an App Service Environment.")
   @get
   @list
@@ -186,6 +193,7 @@ interface WorkerPoolResources {
   /**
    * Description for Get metric definitions for a multi-role pool of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get metric definitions for a multi-role pool of an App Service Environment.")
   @get
   @action("metricdefinitions")
@@ -200,6 +208,7 @@ interface WorkerPoolResources {
   /**
    * Description for Get available SKUs for scaling a multi-role pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available SKUs for scaling a multi-role pool.")
   @get
   @action("skus")
@@ -214,6 +223,7 @@ interface WorkerPoolResources {
   /**
    * Description for Get usage metrics for a multi-role pool of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get usage metrics for a multi-role pool of an App Service Environment.")
   @get
   @action("usages")
@@ -255,6 +265,7 @@ interface AppServiceEnvironments {
   /**
    * Description for Get properties of a worker pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get properties of a worker pool.")
   getWorkerPool is AppServiceEnvironmentOps.Read<
     WorkerPoolResource,
@@ -264,6 +275,7 @@ interface AppServiceEnvironments {
   /**
    * Description for Create or update a worker pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create or update a worker pool.")
@@ -281,8 +293,11 @@ interface AppServiceEnvironments {
   /**
    * Description for Create or update a worker pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Worker pool PATCH returns 202 without polling headers or an LRO extension."
   @summary("Create or update a worker pool.")
   @patch(#{ implicitOptionality: false })
   updateWorkerPool is AppServiceEnvironmentOps.CustomPatchSync<
@@ -300,6 +315,7 @@ interface AppServiceEnvironments {
   /**
    * Description for Get all worker pools of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all worker pools of an App Service Environment.")
   @segment("workerPools")
   listWorkerPools is AppServiceEnvironmentOps.List<
@@ -311,6 +327,7 @@ interface AppServiceEnvironments {
   /**
    * Description for Get metric definitions for a specific instance of a worker pool of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get metric definitions for a specific instance of a worker pool of an App Service Environment.")
   @get
   @action("metricdefinitions")
@@ -333,6 +350,7 @@ interface AppServiceEnvironments {
   /**
    * Description for Get metric definitions for a worker pool of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get metric definitions for a worker pool of an App Service Environment.")
   @get
   @action("metricdefinitions")
@@ -347,6 +365,7 @@ interface AppServiceEnvironments {
   /**
    * Description for Get available SKUs for scaling a worker pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available SKUs for scaling a worker pool.")
   @get
   @action("skus")
@@ -361,6 +380,7 @@ interface AppServiceEnvironments {
   /**
    * Description for Get usage metrics for a worker pool of an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get usage metrics for a worker pool of an App Service Environment.")
   @get
   @action("usages")

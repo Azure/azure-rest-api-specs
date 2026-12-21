@@ -93,6 +93,301 @@ interface BatchClient {
   listNodeFiles is Azure.Batch.Nodes.listNodeFiles;
 }
 
+/* JAVA NAMING OVERRIDES */
+@@clientName(Azure.Batch.IPFamily, "IpFamily", "java");
+@@clientName(Azure.Batch.IPTag, "IpTag", "java");
+@@clientName(Azure.Batch.UserAccount, "TaskUserAccount", "java");
+@@clientName(Azure.Batch.UserIdentity, "TaskUserIdentity", "java");
+@@clientName(Azure.Batch.VMSizeProperties, "VmSizeProperties", "java");
+@@clientName(
+  Azure.Batch.VMSizeProperties.vCPUsAvailable,
+  "vCpusAvailable",
+  "java"
+);
+@@clientName(Azure.Batch.VMSizeProperties.vCPUsPerCore, "vCpusPerCore", "java");
+@@clientName(Azure.Batch.InboundEndpoint.publicFQDN, "publicFqdn", "java");
+@@clientName(
+  Azure.Batch.BatchOsDisk.ephemeralOSDiskSettings,
+  "ephemeralOsDiskSettings",
+  "java"
+);
+@@clientName(
+  Azure.Batch.MaxInstancePercentPerZonePolicy.value,
+  "maxInstancePercent",
+  "java"
+);
+@@clientName(Azure.Batch.BatchErrorMessage.lang, "language", "java");
+@@clientName(
+  Azure.Batch.FileProperties.contentLength,
+  "contentLengthInBytes",
+  "java"
+);
+
+@@clientName(
+  Azure.Batch.BatchPool.mountConfiguration,
+  "mountConfigurations",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchPoolCreateOptions.mountConfiguration,
+  "mountConfigurations",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchPoolSpecification.mountConfiguration,
+  "mountConfigurations",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchPoolUpdateOptions.mountConfiguration,
+  "mountConfigurations",
+  "java"
+);
+
+@@clientName(Azure.Batch.BatchJob.executionInfo, "executionDetails", "java");
+@@clientName(
+  Azure.Batch.BatchJobPreparationTaskExecutionInfo.failureInfo,
+  "failureDetails",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobReleaseTaskExecutionInfo.failureInfo,
+  "failureDetails",
+  "java"
+);
+@@clientName(Azure.Batch.BatchJobUpdateOptions.poolInfo, "poolDetails", "java");
+@@clientName(Azure.Batch.BatchNode.nodeAgentInfo, "nodeAgentDetails", "java");
+@@clientName(Azure.Batch.BatchNode.startTaskInfo, "startTaskDetails", "java");
+@@clientName(
+  Azure.Batch.BatchStartTaskInfo.containerInfo,
+  "containerDetails",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchStartTaskInfo.failureInfo,
+  "failureDetails",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchSubtask.containerInfo,
+  "containerDetails",
+  "java"
+);
+@@clientName(Azure.Batch.BatchSubtask.failureInfo, "failureDetails", "java");
+@@clientName(Azure.Batch.BatchSubtask.nodeInfo, "nodeDetails", "java");
+@@clientName(Azure.Batch.BatchTask.affinityInfo, "affinityDetails", "java");
+@@clientName(Azure.Batch.BatchTask.executionInfo, "executionDetails", "java");
+@@clientName(Azure.Batch.BatchTask.nodeInfo, "nodeDetails", "java");
+@@clientName(
+  Azure.Batch.BatchTaskCreateOptions.affinityInfo,
+  "affinityDetails",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchTaskExecutionInfo.containerInfo,
+  "containerDetails",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchTaskExecutionInfo.failureInfo,
+  "failureDetails",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchTaskInfo.executionInfo,
+  "executionDetails",
+  "java"
+);
+
+@@clientName(Azure.Batch.AutoScaleRun.timestamp, "lastEvaluatedAt", "java");
+@@clientName(Azure.Batch.BatchJob.creationTime, "createdAt", "java");
+@@clientName(Azure.Batch.BatchJob.lastModified, "lastModifiedAt", "java");
+@@clientName(
+  Azure.Batch.BatchJob.previousStateTransitionTime,
+  "previousStateTransitionedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJob.stateTransitionTime,
+  "stateTransitionedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchJobExecutionInfo.endTime, "endedAt", "java");
+@@clientName(Azure.Batch.BatchJobExecutionInfo.startTime, "startedAt", "java");
+@@clientName(
+  Azure.Batch.BatchJobPreparationTaskExecutionInfo.endTime,
+  "endedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobPreparationTaskExecutionInfo.lastRetryTime,
+  "lastRetriedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobPreparationTaskExecutionInfo.startTime,
+  "startedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobReleaseTaskExecutionInfo.endTime,
+  "endedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobReleaseTaskExecutionInfo.startTime,
+  "startedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchJobSchedule.creationTime, "createdAt", "java");
+@@clientName(
+  Azure.Batch.BatchJobSchedule.lastModified,
+  "lastModifiedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobSchedule.previousStateTransitionTime,
+  "previousStateTransitionedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobSchedule.stateTransitionTime,
+  "stateTransitionedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobScheduleExecutionInfo.endTime,
+  "endedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobScheduleExecutionInfo.nextRunTime,
+  "nextRunAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobScheduleStatistics.lastUpdateTime,
+  "lastUpdatedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobScheduleStatistics.startTime,
+  "startedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobStatistics.lastUpdateTime,
+  "lastUpdatedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchJobStatistics.startTime, "startedAt", "java");
+@@clientName(Azure.Batch.BatchNode.allocationTime, "allocatedAt", "java");
+@@clientName(Azure.Batch.BatchNode.lastBootTime, "lastBootedAt", "java");
+@@clientName(
+  Azure.Batch.BatchNode.stateTransitionTime,
+  "stateTransitionedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchNodeAgentInfo.lastUpdateTime,
+  "lastUpdatedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchNodeUserCreateOptions.expiryTime,
+  "expiresAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchNodeUserUpdateOptions.expiryTime,
+  "expiresAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchPool.allocationStateTransitionTime,
+  "allocationStateTransitionedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchPool.creationTime, "createdAt", "java");
+@@clientName(Azure.Batch.BatchPool.lastModified, "lastModifiedAt", "java");
+@@clientName(
+  Azure.Batch.BatchPool.stateTransitionTime,
+  "stateTransitionedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchPoolResourceStatistics.lastUpdateTime,
+  "lastUpdatedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchPoolResourceStatistics.startTime,
+  "startedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchPoolStatistics.lastUpdateTime,
+  "lastUpdatedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchPoolStatistics.startTime, "startedAt", "java");
+@@clientName(Azure.Batch.BatchStartTaskInfo.endTime, "endedAt", "java");
+@@clientName(
+  Azure.Batch.BatchStartTaskInfo.lastRetryTime,
+  "lastRetriedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchStartTaskInfo.startTime, "startedAt", "java");
+@@clientName(Azure.Batch.BatchSubtask.endTime, "endedAt", "java");
+@@clientName(
+  Azure.Batch.BatchSubtask.previousStateTransitionTime,
+  "previousStateTransitionedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchSubtask.startTime, "startedAt", "java");
+@@clientName(
+  Azure.Batch.BatchSubtask.stateTransitionTime,
+  "stateTransitionedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchTask.creationTime, "createdAt", "java");
+@@clientName(Azure.Batch.BatchTask.lastModified, "lastModifiedAt", "java");
+@@clientName(
+  Azure.Batch.BatchTask.previousStateTransitionTime,
+  "previousStateTransitionedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchTask.stateTransitionTime,
+  "stateTransitionedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchTaskCreateResult.lastModified,
+  "lastModifiedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchTaskExecutionInfo.endTime, "endedAt", "java");
+@@clientName(
+  Azure.Batch.BatchTaskExecutionInfo.lastRequeueTime,
+  "lastRequeuedAt",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchTaskExecutionInfo.lastRetryTime,
+  "lastRetriedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchTaskExecutionInfo.startTime, "startedAt", "java");
+@@clientName(
+  Azure.Batch.BatchTaskStatistics.lastUpdateTime,
+  "lastModifiedAt",
+  "java"
+);
+@@clientName(Azure.Batch.BatchTaskStatistics.startTime, "startedAt", "java");
+@@clientName(Azure.Batch.FileProperties.creationTime, "createdAt", "java");
+@@clientName(Azure.Batch.FileProperties.lastModified, "lastModifiedAt", "java");
+
 /* C SHARP OVERRIDES */
 // Api overrides
 
@@ -467,6 +762,20 @@ interface BatchClient {
 @@access(Azure.Batch.BatchJobDisableOptions, Access.public, "python");
 @@access(Azure.Batch.BatchNodeDeallocationOption, Access.public, "python");
 @@access(Azure.Batch.DisableBatchJobOption, Access.public, "python");
+
+// Fix Sphinx docutils warnings: render glob wildcards as literals and flatten the licenseType value list
+@@clientDoc(
+  Azure.Batch.OutputFile.filePattern,
+  "A pattern indicating which file(s) to upload. Both relative and absolute paths are supported. Relative paths are relative to the Task working directory. The following wildcards are supported: `*` matches 0 or more characters (for example pattern `abc*` would match `abc` or `abcdef`), `**` matches any directory, `?` matches any single character, `[abc]` matches one character in the brackets, and `[a-c]` matches one character in the range. Brackets can include a negation to match any character not specified (for example `[!abc]` matches any character but a, b, or c). If a file name starts with \".\" it is ignored by default but may be matched by specifying it explicitly (for example `*.gif` will not match `.a.gif`, but `.*.gif` will). A simple example: `**/*.txt` matches any file that does not start in '.' and ends with .txt in the Task working directory or any subdirectory. If the filename contains a wildcard character it can be escaped using brackets (for example `abc[*]` would match a file named `abc*`). On Windows, backslashes and forward slashes are treated as directory separators; on Linux, only forward slashes are separators. Environment variables (`%var%` on Windows or `$var` on Linux) are expanded prior to the pattern being applied.",
+  DocumentationMode.replace,
+  "python"
+);
+@@clientDoc(
+  Azure.Batch.VirtualMachineConfiguration.licenseType,
+  "This only applies to Images that contain the Windows operating system, and should only be used when you hold valid on-premises licenses for the Compute Nodes which will be deployed. If omitted, no on-premises licensing discount is applied. Values are: `Windows_Server` - The on-premises license is for Windows Server. `Windows_Client` - The on-premises license is for Windows Client.",
+  DocumentationMode.replace,
+  "python"
+);
 
 /* JAVASCRIPT OVERRIDES */
 @@clientName(

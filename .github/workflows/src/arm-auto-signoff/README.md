@@ -145,6 +145,68 @@ if it evaluates while required statuses are pending or missing, it requests revo
 
 The model proposes; trusted code validates and publishes. Any doubt ends as "not Passed".
 
+## Failure recovery
+
+Reviewer quota helpers live in `../arm-review/`; semantic status and signoff policy remain here.
+
+`ARM Review Quota Recovery` can recover one confirmed primary-quota denial from the initial PR
+lookup of an automatically dispatched review. Scheduled recovery is disabled unless maintainers
+set the repository variable `ARM_QUOTA_RECOVERY_ENABLED` to `true`. A manual run defaults to a dry
+run; disabling that preview still requires the repository variable before any recovery writes.
+
+Recovery waits until the server-provided reset time plus one minute, requires at least 100 core
+requests remaining before discovery, and scans at most two pages of 20 remaining artifacts named
+`arm-review-quota-recovery`. It checks each distinct source run before selecting at most five
+candidates. Expired, malformed, unrelated, or older-than-six-hour artifact metadata is skipped
+before source lookup. The second page requires at least 200 requests remaining at discovery start;
+discovery stops early after five candidates or a short page. Discovery uses at most 43 requests,
+including the quota check, before candidate processing.
+
+Handled quota artifacts are logged and deleted; unrelated artifacts and failed workflow-run history
+are untouched. Deletion frees discovery slots on later ticks, so already-handled failed runs do not
+hide older evidence. Discovery remains bounded and best-effort: the five-candidate batch, scan cap,
+API failures, retained ineligible evidence, continuous arrivals, and six-hour evidence expiry can
+still prevent recovery. Dry runs and not-yet-due records retain their evidence.
+
+Before a new handoff, recovery validates the original bot-owned run, current PR/head/readiness, and
+exact queued reservation twice. The recovered request carries a counter that prevents another
+automatic review dispatch. If that retry's initial PR lookup also exhausts quota, it preserves
+cleanup-only evidence. After reset plus the safety margin, cleanup can mark only the still-owned
+queued status incomplete, even if the PR is now held, draft, or closed. It retains source, current
+head, and reservation-ownership checks, never starts another review, and retires the cleanup
+evidence only after a successful status write. A completed or superseding status makes that
+evidence obsolete and may also retire it.
+
+This does not automatically retry human-triggered requests, secondary limits, permission failures,
+ambiguous dispatch errors, failed or completed semantic reviews, or publication/finalization quota
+failures after review starts. Those cases still use the explicit recovery paths below. Enable the
+schedule only after dry-run inspection and controlled workflow verification.
+
+Before retrying, inspect the current head's `ARM Semantic Review` status and its linked run.
+Check for an active or queued review, then use an explicit `/arm-review` only when another
+review is needed. Keep `ARMInitialReviewRequested` and existing status evidence intact;
+rerunning Summarize Checks is not a review retry.
+
+- **Integrity-filtered or inaccessible evidence:** have a maintainer resolve the access or
+  admission policy before retrying. Do not remove integrity filtering or treat successful
+  pagination as proof that all discussion was available. Use human ARM review when complete
+  evidence remains inaccessible.
+- **Unavailable reviewer or detector model:** correct the workflow's pinned model before
+  retrying. Repeating the same request does not restore model availability.
+- **Runner dependency or download failure:** after the dependency service recovers, request
+  one explicit retry. Do not repeatedly queue reviews during an outage.
+- **Stale review:** request a review of the current head after the PR stabilizes. A result for
+  an older SHA cannot authorize the new head.
+- **Review publication failure:** inspect the semantic result separately. A failed formal
+  review submission does not invalidate an otherwise passing semantic result; do not rerun AI
+  just to obtain a redundant approval. If GitHub rejects inline findings on a large diff,
+  have a maintainer recover the complete verified findings at the reviewed SHA before posting
+  them through a supported comment surface. A summary's counts alone are not the findings,
+  and a posting failure does not clear Blocking evidence.
+
+For a failed Universal or Update Labels handoff, retry that downstream workflow with the
+trusted correlation described above instead of repeating the AI review.
+
 ## Signoff policy
 
 ```text
