@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * NetworkVirtualAppliance Resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 model NetworkVirtualAppliance
   is ResourceInstance<NetworkVirtualAppliancePropertiesFormat> {
@@ -67,6 +68,8 @@ interface NetworkVirtualApplianceConnections {
   /**
    * Creates a connection to Network Virtual Appliance, if it doesn't exist else updates the existing NVA connection'
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkVirtualAppliances/{networkVirtualApplianceName}/networkVirtualApplianceConnections/{connectionName}")
   networkVirtualApplianceConnectionsCreateOrUpdate is NetworkVirtualApplianceNetworkVirtualApplianceOps.ActionAsync<
@@ -86,6 +89,7 @@ interface NetworkVirtualApplianceConnections {
   /**
    * Retrieves the details of specified NVA connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkVirtualAppliances/{networkVirtualApplianceName}/networkVirtualApplianceConnections/{connectionName}")
   networkVirtualApplianceConnectionsGet is NetworkVirtualApplianceNetworkVirtualApplianceOps.ActionSync<
@@ -98,6 +102,7 @@ interface NetworkVirtualApplianceConnections {
   /**
    * Deletes a NVA connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkVirtualAppliances/{networkVirtualApplianceName}/networkVirtualApplianceConnections/{connectionName}")
   networkVirtualApplianceConnectionsDelete is NetworkVirtualApplianceNetworkVirtualApplianceOps.ActionAsync<
@@ -116,6 +121,7 @@ interface NetworkVirtualApplianceConnections {
   /**
    * Lists NetworkVirtualApplianceConnections under the NVA.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @autoRoute
@@ -134,12 +140,14 @@ interface NetworkVirtualAppliances {
   /**
    * Gets the specified Network Virtual Appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     NetworkVirtualAppliance,
     Parameters = {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing NetworkVirtualAppliances.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -149,6 +157,7 @@ interface NetworkVirtualAppliances {
   /**
    * Creates or updates the specified Network Virtual Appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @Azure.Core.useFinalStateVia("azure-async-operation")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     NetworkVirtualAppliance,
@@ -160,6 +169,7 @@ interface NetworkVirtualAppliances {
   /**
    * Updates a Network Virtual Appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     NetworkVirtualAppliance,
@@ -170,6 +180,7 @@ interface NetworkVirtualAppliances {
   /**
    * Deletes the specified Network Virtual Appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     NetworkVirtualAppliance,
@@ -183,6 +194,7 @@ interface NetworkVirtualAppliances {
   /**
    * Lists all Network Virtual Appliances in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     NetworkVirtualAppliance,
     Error = CloudError
@@ -191,6 +203,7 @@ interface NetworkVirtualAppliances {
   /**
    * Gets all Network Virtual Appliances in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscriptionWithResourceName<
     NetworkVirtualAppliance,
     OverrideResourceName = "NetworkVirtualAppliance",
@@ -200,6 +213,7 @@ interface NetworkVirtualAppliances {
   /**
    * Restarts one or more VMs belonging to the specified Network Virtual Appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   restart is ArmResourceActionAsync<
     NetworkVirtualAppliance,
     NetworkVirtualApplianceInstanceIds,
@@ -211,6 +225,7 @@ interface NetworkVirtualAppliances {
   /**
    * Reimages one VM belonging to the specified Network Virtual Appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   reimage is ArmResourceActionAsync<
     NetworkVirtualAppliance,
     NetworkVirtualApplianceInstanceIds,
@@ -222,6 +237,7 @@ interface NetworkVirtualAppliances {
   /**
    * Retrieves the boot diagnostic logs for a VM instance belonging to the specified Network Virtual Appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getBootDiagnosticLogs is ArmResourceActionAsync<
     NetworkVirtualAppliance,
     NetworkVirtualApplianceBootDiagnosticParameters,
@@ -232,6 +248,7 @@ interface NetworkVirtualAppliances {
   /**
    * Prepares the migration of the specified Network Virtual Appliance. This is the first step of a migration workflow, such as migrating to a new OS version or to the new internal load balancer architecture.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The generic resource marker exposes this legacy action response shape."
   @added(Versions.v2025_09_01)
   prepareMigration is ArmResourceActionAsyncBase<
@@ -247,6 +264,7 @@ interface NetworkVirtualAppliances {
   /**
    * Executes the migration of the specified Network Virtual Appliance. This step performs the migration workflow that was previously prepared.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The generic resource marker exposes this legacy action response shape."
   @added(Versions.v2025_09_01)
   executeMigration is ArmResourceActionAsyncBase<
@@ -262,6 +280,7 @@ interface NetworkVirtualAppliances {
   /**
    * Commits the migration of the specified Network Virtual Appliance. This finalizes a previously executed migration workflow.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The generic resource marker exposes this legacy action response shape."
   @added(Versions.v2025_09_01)
   commitMigration is ArmResourceActionAsyncBase<
@@ -277,6 +296,7 @@ interface NetworkVirtualAppliances {
   /**
    * Aborts an in-progress migration of the specified Network Virtual Appliance and rolls back to the previous state.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The generic resource marker exposes this legacy action response shape."
   @added(Versions.v2025_09_01)
   abortMigration is ArmResourceActionAsyncBase<

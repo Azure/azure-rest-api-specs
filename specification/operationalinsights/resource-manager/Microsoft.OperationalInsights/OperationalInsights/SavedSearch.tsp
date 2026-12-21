@@ -58,6 +58,7 @@ interface SavedSearches {
   /**
    * Gets the saved searches for a given Log Analytics Workspace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   listByWorkspace is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     SavedSearch,
     Response = ArmResponse<SavedSearchesListResult>

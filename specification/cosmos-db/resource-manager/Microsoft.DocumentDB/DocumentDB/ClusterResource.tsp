@@ -25,6 +25,7 @@ model ClusterResource
   >;
 
   /** The location of the resource group to which the resource belongs. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   location?: string;
 
@@ -49,16 +50,18 @@ alias DeallocateParameters = {
   `x-ms-force-deallocate`?: string;
 };
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface ClusterResources {
   /**
    * Get the properties of a managed Cassandra cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<ClusterResource, Error = CloudError>;
 
   /**
    * Create or update a managed Cassandra cluster. When updating, you must specify all writable properties. To update only some properties, use PATCH.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createUpdate is ArmResourceCreateOrReplaceAsync<
     ClusterResource,
     LroHeaders = ArmLroLocationHeader<FinalResult = ClusterResource> &
@@ -69,6 +72,8 @@ interface ClusterResources {
   /**
    * Updates some of the properties of a managed Cassandra cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -87,6 +92,7 @@ interface ClusterResources {
   /**
    * Deletes a managed Cassandra cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<
     ClusterResource,
     Error = CloudError
@@ -95,6 +101,7 @@ interface ClusterResources {
   /**
    * List all managed Cassandra clusters in this resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     ClusterResource,
     Response = ArmResponse<ListClusters>,
@@ -104,6 +111,7 @@ interface ClusterResources {
   /**
    * List all managed Cassandra clusters in this subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ArmListBySubscription<
     ClusterResource,
     Response = ArmResponse<ListClusters>,
@@ -113,6 +121,7 @@ interface ClusterResources {
   /**
    * Invoke a command like nodetool for cassandra maintenance
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   invokeCommand is ArmResourceActionAsyncBase<
     ClusterResource,
@@ -146,6 +155,7 @@ interface ClusterResources {
   /**
    * List all commands currently running on ring info
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -162,6 +172,8 @@ interface ClusterResources {
   /**
    * Get details about a specified command that was run asynchronously.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -187,6 +199,7 @@ interface ClusterResources {
   /**
    * List the backups of this cluster that are available to restore.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -203,6 +216,8 @@ interface ClusterResources {
   /**
    * Get the properties of an individual backup of this cluster that is available to restore.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -228,6 +243,7 @@ interface ClusterResources {
   /**
    * Deallocate the Managed Cassandra Cluster and Associated Data Centers. Deallocation will deallocate the host virtual machine of this cluster, and reserved the data disk. This won't do anything on an already deallocated cluster. Use Start to restart the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   deallocate is ArmResourceActionAsyncBase<
     ClusterResource,
     void,
@@ -240,6 +256,7 @@ interface ClusterResources {
   /**
    * Start the Managed Cassandra Cluster and Associated Data Centers. Start will start the host virtual machine of this cluster with reserved data disk. This won't do anything on an already running cluster. Use Deallocate to deallocate the cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   start is ArmResourceActionAsyncBase<
     ClusterResource,
     void,
@@ -251,6 +268,8 @@ interface ClusterResources {
   /**
    * Gets the CPU, memory, and disk usage statistics for each Cassandra node in a cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   status is ArmResourceActionSync<
     ClusterResource,

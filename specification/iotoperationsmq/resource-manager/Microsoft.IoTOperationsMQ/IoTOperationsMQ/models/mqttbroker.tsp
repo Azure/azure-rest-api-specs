@@ -51,6 +51,7 @@ model BrokerProperties {
   @doc("The settings of the disk-backed message buffer.")
   diskBackedMessageBufferSettings?: DiskBackedMessageBufferSettings;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The setting to enable or disable encryption of internal Traffic.")
   encryptInternalTraffic?: boolean = true;
 
@@ -63,6 +64,7 @@ model BrokerProperties {
   @doc("Details of the internal CA cert that will be used to secure communication between pods.")
   internalCerts?: CertManagerCertOptions;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Memory profile of broker.")
   memoryProfile?: BrokerMemoryProfile = BrokerMemoryProfile.medium;
 
@@ -116,6 +118,7 @@ model BackendChain {
   @doc("Defines the limits for resources of the backend instances of the MQTT broker.")
   temporaryResourceLimits?: TemporaryResourceLimitsConfig;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Number of logical backend workers per pod.")
   @minValue(0)
   @maxValue(65535)
@@ -132,6 +135,7 @@ model Frontend {
   @doc("Defines the limits for resources of the frontend instances of the MQTT broker.")
   temporaryResourceLimits?: TemporaryResourceLimitsConfig;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Number of logical frontend workers per pod.")
   @minValue(0)
   @maxValue(65535)
@@ -181,52 +185,65 @@ model BrokerDiagnostics {
   @doc("Diagnostic Service endpoint")
   diagnosticServiceEndpoint?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Knob to enable/disable metrics. Default = true")
   enableMetrics?: boolean = true;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Enable self check on Broker via Probe.")
   enableSelfCheck?: boolean = true;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Enable self tracing on the Broker so that every selfCheckFrequencySeconds a random message is traced even if it didn't have trace context.")
   enableSelfTracing?: boolean = true;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Knob to enable/disable entire tracing infrastructure.")
   enableTracing?: boolean = true;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Format for the logs generated.")
   logFormat?: string = "text";
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Log level for the Broker.")
   logLevel?: string = "info,hyper=off,kube_client=off,tower=off,conhash=off,h2=off";
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Maximum time for the CellMap to live.")
   @minValue(0)
   @maxValue(9223372036854000000)
   maxCellMapLifetime?: int64 = 60;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Metric update frequency in seconds.")
   @minValue(0)
   @maxValue(9223372036854000000)
   metricUpdateFrequencySeconds?: int64 = 30;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Probe Image to run.")
   probeImage?: string = "sample.azurecr.io/diagnostics-probe:0.5.0";
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Frequency for the self check to run.")
   @minValue(0)
   @maxValue(9223372036854000000)
   selfCheckFrequencySeconds?: int64 = 30;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Time out period of the self check.")
   @minValue(0)
   @maxValue(9223372036854000000)
   selfCheckTimeoutSeconds?: int64 = 15;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The frequency at which selfTrace should run.")
   @minValue(0)
   @maxValue(9223372036854000000)
   selfTraceFrequencySeconds?: int64 = 30;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The number of the spans generated by the Tracing.")
   @minValue(0)
   @maxValue(9223372036854000000)
@@ -388,9 +405,11 @@ model BrokerListenerResource is TrackedResource<BrokerListenerProperties> {
 
 @doc("Broker Listener Resource properties")
 model BrokerListenerProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The flag for enabling Authentication rules on Listener Port.")
   authenticationEnabled?: boolean = false;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The flag for enabling Authorization policies on Listener Port. false - AllowAll, true - Use Authorization resource rules if present.")
   authorizationEnabled?: boolean = false;
 
@@ -407,9 +426,11 @@ model BrokerListenerProperties {
   @maxValue(65535)
   port: int32;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The service name to expose Listener port on.")
   serviceName?: string = "aio-mq-dmqtt-frontend";
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The Kubernetes Service type to deploy for Listener.")
   serviceType?: ServiceType = ServiceType.clusterIp;
 
@@ -451,6 +472,7 @@ model TlsCertMethod {
 
 @doc("Automatic TLS server certificate management with cert-manager")
 model AutomaticCertMethod {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Lifetime of automatically-managed certificate.")
   duration?: string = "720h";
 
@@ -460,6 +482,7 @@ model AutomaticCertMethod {
   @doc("Cert Manager private key.")
   privateKey?: CertManagerPrivateKey;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("When to begin renewing automatically-managed certificate.")
   renewBefore?: string = "240h";
 
@@ -579,11 +602,13 @@ model BrokerAuthenticatorMethodSvid {
   @doc("Mounted socket path for spiffe agent.")
   agentSocketPath: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Maximum number of re-tries to fetch identity.")
   @minValue(0)
   @maxValue(4294967295)
   identityMaxRetry?: int64 = 3;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Maximum time to wait before fetching identity again.")
   @minValue(0)
   @maxValue(9223372036854000000)
@@ -604,6 +629,7 @@ model BrokerAuthenticatorMethodX509 {
   @doc("K8S Secret name to mount for username and password.")
   attributes?: BrokerAuthenticatorMethodX509Attributes;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Trusted client ca cert config map.")
   trustedClientCaCertConfigMap?: string = "client-ca";
 }
@@ -655,6 +681,7 @@ model BrokerAuthorizationProperties {
 
 @doc("Broker AuthorizationConfig properties")
 model AuthorizationConfig {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Enable caching of the authorization rules.")
   enableCache?: boolean = true;
 
@@ -675,6 +702,7 @@ model AuthorizationBasicRule {
 
 @doc("PrincipalDefinition properties of Basic Rule")
 model PrincipalDefinition {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "existing API"
   @doc("A list of key-value pairs that match the attributes of the clients. The attributes are case-sensitive and must match the attributes provided by the clients during authentication.")
   @identifiers(#[])

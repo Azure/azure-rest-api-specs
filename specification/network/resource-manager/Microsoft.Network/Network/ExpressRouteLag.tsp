@@ -127,6 +127,7 @@ interface ExpressRouteLags {
   /**
    * Retrieves the requested ExpressRouteLag resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLags")
   @autoRoute
   get is ArmResourceRead<ExpressRouteLag, Error = CloudError>;
@@ -134,6 +135,7 @@ interface ExpressRouteLags {
   /**
    * Creates or updates the specified ExpressRouteLag resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLags")
   @autoRoute
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -144,6 +146,7 @@ interface ExpressRouteLags {
   /**
    * Update ExpressRouteLag tags or identity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLags")
   @autoRoute
   @patch(#{ implicitOptionality: false })
@@ -156,6 +159,7 @@ interface ExpressRouteLags {
   /**
    * Deletes the specified ExpressRouteLag resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLags")
   @autoRoute
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -170,6 +174,7 @@ interface ExpressRouteLags {
   /**
    * List all the ExpressRouteLag resources in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLags")
   @autoRoute
   listByResourceGroup is ArmResourceListByParent<
@@ -181,6 +186,7 @@ interface ExpressRouteLags {
   /**
    * List all the ExpressRouteLag resources in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLags")
   @autoRoute
   list is ArmListBySubscriptionWithResourceName<
@@ -193,6 +199,7 @@ interface ExpressRouteLags {
   /**
    * Generate a letter of authorization for the requested ExpressRouteLag resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLags")
   @action("generateLoa")
   @autoRoute
@@ -206,6 +213,7 @@ interface ExpressRouteLags {
   /**
    * Retrieves the specified ExpressRouteLagLink resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLagLinks")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteLags/{expressRouteLagName}/links/{linkName}")
@@ -219,6 +227,7 @@ interface ExpressRouteLags {
   /**
    * Retrieve the ExpressRouteLagLink sub-resources of the specified ExpressRouteLag resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLagLinks")
   @list
   @get
@@ -234,6 +243,7 @@ interface ExpressRouteLags {
   /**
    * Retrieves the specified ExpressRouteLagMember resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLagMembers")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteLags/{expressRouteLagName}/links/{linkName}/members/{memberName}")
@@ -247,6 +257,7 @@ interface ExpressRouteLags {
   /**
    * Retrieve the ExpressRouteLagMember sub-resources of the specified ExpressRouteLagLink resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLagMembers")
   @list
   @get

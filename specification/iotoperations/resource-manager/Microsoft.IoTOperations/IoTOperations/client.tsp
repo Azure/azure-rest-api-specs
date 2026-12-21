@@ -64,6 +64,8 @@ using Microsoft.IoTOperations;
 @@clientName(InstanceProperties, "IotOperationsInstanceProperties", "csharp");
 @@clientName(InstanceFeature, "IotOperationsInstanceFeature", "csharp");
 @@clientName(InstanceFeatureMode, "IotOperationsInstanceFeatureMode", "csharp");
+@@clientName(InstanceSku, "IotOperationsInstanceSku", "csharp");
+@@clientName(InstanceSkuName, "IotOperationsInstanceSkuName", "csharp");
 @@clientName(EdgeRegistryResource, "IotOperationsEdgeRegistry", "csharp");
 @@clientName(
   EdgeRegistryProperties,

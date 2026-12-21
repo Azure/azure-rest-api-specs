@@ -88,6 +88,7 @@ interface SubscriptionContracts {
   /**
    * Creates or updates the subscription of specified user to the specified product.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createOrUpdate is SubscriptionContractOps.CreateOrUpdateSync<
     SubscriptionContract,
     Request = SubscriptionCreateParameters,
@@ -97,6 +98,7 @@ interface SubscriptionContracts {
        *  - If false, do not send any email notification for change of state of subscription
        *  - If true, send email notification of change of state of subscription
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing SubscriptionContracts.createOrUpdate.notify retains the notify query parameter for PUT operations; preserve wire compatibility."
       @query("notify")
       notify?: boolean;
 
@@ -110,6 +112,7 @@ interface SubscriptionContracts {
       /**
        * Determines the type of application which send the create user request. Default is legacy publisher portal.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing SubscriptionContracts.createOrUpdate.appType retains the appType query parameter for PUT operations; preserve wire compatibility."
       @query("appType")
       appType?: AppType;
     },
@@ -143,6 +146,7 @@ interface SubscriptionContracts {
        *  - If false, do not send any email notification for change of state of subscription
        *  - If true, send email notification of change of state of subscription
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing SubscriptionContracts.update.notify retains the notify query parameter for PATCH operations; preserve wire compatibility."
       @query("notify")
       notify?: boolean;
 
@@ -156,6 +160,7 @@ interface SubscriptionContracts {
       /**
        * Determines the type of application which send the create user request. Default is legacy publisher portal.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing SubscriptionContracts.update.appType retains the appType query parameter for PATCH operations; preserve wire compatibility."
       @query("appType")
       appType?: AppType;
     },
@@ -400,6 +405,7 @@ interface WorkspaceSubscription {
   /**
    * Creates or updates the subscription of specified user to the specified product.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createOrUpdate is WorkspaceSubscriptionOps.CreateOrUpdateSync<
     SubscriptionContract,
     Request = SubscriptionCreateParameters,
@@ -409,6 +415,7 @@ interface WorkspaceSubscription {
        *  - If false, do not send any email notification for change of state of subscription
        *  - If true, send email notification of change of state of subscription
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WorkspaceSubscription.createOrUpdate.notify retains the notify query parameter for PUT operations; preserve wire compatibility."
       @query("notify")
       notify?: boolean;
 
@@ -422,6 +429,7 @@ interface WorkspaceSubscription {
       /**
        * Determines the type of application which send the create user request. Default is legacy publisher portal.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WorkspaceSubscription.createOrUpdate.appType retains the appType query parameter for PUT operations; preserve wire compatibility."
       @query("appType")
       appType?: AppType;
     },
@@ -455,6 +463,7 @@ interface WorkspaceSubscription {
        *  - If false, do not send any email notification for change of state of subscription
        *  - If true, send email notification of change of state of subscription
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WorkspaceSubscription.update.notify retains the notify query parameter for PATCH operations; preserve wire compatibility."
       @query("notify")
       notify?: boolean;
 
@@ -468,6 +477,7 @@ interface WorkspaceSubscription {
       /**
        * Determines the type of application which send the create user request. Default is legacy publisher portal.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WorkspaceSubscription.update.appType retains the appType query parameter for PATCH operations; preserve wire compatibility."
       @query("appType")
       appType?: AppType;
     },
