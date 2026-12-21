@@ -14,11 +14,12 @@ export type IssueCommentsCache = {
   get: () => Promise<IssueComment[]>;
   recordCreated: (comment: IssueComment) => void;
   recordUpdated: (commentId: number, body: string) => void;
+  recordDeleted: (commentId: number) => void;
 };
 
 /**
  * Lazily fetches all comments on an issue/PR once via pagination and keeps the in-memory list
- * synchronized across subsequent comment creations and updates in the same run.
+ * synchronized across subsequent comment mutations in the same run.
  */
 export function createIssueCommentsCache(
   github: GitHub,
@@ -65,6 +66,11 @@ export function createIssueCommentsCache(
       if (existing) {
         existing.body = body;
       }
+    },
+    recordDeleted(commentId: number): void {
+      if (cached === undefined) return;
+      const index = cached.findIndex((comment) => comment.id === commentId);
+      if (index !== -1) cached.splice(index, 1);
     },
   };
 }

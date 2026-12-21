@@ -46,7 +46,7 @@ export const ProjectNamespaceResultSchema = z.object({
 // PR-wide approval labels cannot represent different plane policies in one review.
 export const PackageNameResultsSchema = z
   .object({
-    projects: z.array(ProjectNamespaceResultSchema).min(1),
+    projects: z.array(ProjectNamespaceResultSchema),
     prNumber: z.number().int().positive(),
   })
   .superRefine(({ projects }, ctx) => {
