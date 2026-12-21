@@ -82,6 +82,7 @@ interface KnowledgeBases {
   >;
 
   /** List saved definitions with lazy, server-driven continuation. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Knowledge lists use the shared Foundry inline next-link page shape, matching other Foundry list operations."
   @summary("List knowledge bases")
   @get
   @list
@@ -181,6 +182,7 @@ interface KnowledgeSources {
   >;
 
   /** List source summaries without eagerly fetching source details or files. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Knowledge lists use the shared Foundry inline next-link page shape, matching other Foundry list operations."
   @summary("List knowledge sources")
   @get
   @list
@@ -250,6 +252,7 @@ interface KnowledgeSources {
   >;
 
   /** List files with server-driven continuation. File operations require a File source. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Knowledge lists use the shared Foundry inline next-link page shape, matching other Foundry list operations."
   @summary("List knowledge source files")
   @get
   @list
