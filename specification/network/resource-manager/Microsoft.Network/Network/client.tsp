@@ -2358,6 +2358,16 @@ union ProvisioningStateUnion {
   "csharp"
 );
 @@clientName(
+  Microsoft.Network.ApplicationGatewayBackendSettingsPropertiesFormat.validateCertChainAndExpiry,
+  "IsValidateCertChainAndExpiryEnabled",
+  "csharp"
+);
+@@clientName(
+  Microsoft.Network.ApplicationGatewayBackendSettingsPropertiesFormat.validateSNI,
+  "IsValidateSniEnabled",
+  "csharp"
+);
+@@clientName(
   Microsoft.Network.ConnectionMonitorHttpConfiguration.preferHTTPS,
   "PreferHttps",
   "csharp"
@@ -4298,6 +4308,11 @@ op replaceprivateDnsZoneGroupsList(
 );
 @@clientName(
   Microsoft.Network.ApplicationGatewayBackendHttpSettingsPropertiesFormat.validateSNI,
+  "validateSni",
+  "java"
+);
+@@clientName(
+  Microsoft.Network.ApplicationGatewayBackendSettingsPropertiesFormat.validateSNI,
   "validateSni",
   "java"
 );
