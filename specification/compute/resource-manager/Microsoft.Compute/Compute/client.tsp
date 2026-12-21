@@ -1678,6 +1678,10 @@ model VMSizePropertiesWithAdditionalProperties {
 
 // ── Is* prefix / verb prefix property renames (C# backward compat) ──
 @@clientName(EventGridAndResourceGraph.enable, "IsEnabled", "csharp");
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Keep ExtendedScheduledEvents public; its flattened flag collides with the existing C# ScheduledEventsPolicy.Enable"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Keep ExtendedScheduledEvents public; its flattened flag collides with the existing C# ScheduledEventsPolicy.Enable"
+@@clientOption(ExtendedScheduledEvents, "disable-safe-flatten", true, "csharp");
+@@clientName(ExtendedScheduledEvents.enable, "IsEnabled", "csharp");
 @@clientName(RollingUpgradePolicy.maxSurge, "IsMaxSurgeEnabled", "csharp");
 @@clientName(UefiSettings.secureBootEnabled, "IsSecureBootEnabled", "csharp");
 @@clientName(UefiSettings.vTpmEnabled, "IsVirtualTpmEnabled", "csharp");
