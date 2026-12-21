@@ -2533,18 +2533,18 @@ paths:
         Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`
         headers. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`
         opt-in is required only when the agent's definition uses a preview feature, such as Handoff (inline subagents),
-        SIP transfer destinations, or post-call delivery. Supply it through either the `Foundry-Features` header or the
+        SIP transfer destinations, post-call delivery, or session lifecycle. Supply it through the `Foundry-Features` header or the
         `foundry_features` query parameter.
 
         Handshake failures are evaluated in the following order, independent of the requested `transport`:
 
         1. Agent enablement (any transport): if the target agent is disabled, the handshake fails before the
-        `101 Switching Protocols` upgrade with `409 Conflict`, using the shared Foundry `ApiErrorResponse` shape
-        with `error.code = agent_disabled`. This failure is terminal until the caller enables the agent, and it
+        `101 Switching Protocols` upgrade with `403 Forbidden`, using the shared Foundry `ApiErrorResponse` shape
+        with `error.code = AgentDisabled`. This failure is terminal until the caller enables the agent, and it
         takes precedence over the WebRTC-specific checks below.
         2. WebRTC availability (only when `transport=webrtc`, and only once the agent itself is enabled): the agent
         must have the WebRTC transport capability configured. If the agent is enabled but WebRTC is not available
-        for it, the handshake fails with `404 Not Found`. This is distinct from the `409 agent_disabled` case
+        for it, the handshake fails with `404 Not Found`. This is distinct from the `403 AgentDisabled` case
         above, which concerns the agent itself rather than its WebRTC capability.
         3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)
         or hosted-agent voice agents; those requests fail with `400 Bad Request`.
@@ -40413,6 +40413,9 @@ components:
         - session.handoff.started
         - session.handoff.completed
         - session.handoff.aborted
+        - session.lifecycle.ending
+        - session.lifecycle.cancelled
+        - session.lifecycle.ended
       x-ms-foundry-meta:
         conditional_previews:
           - VoiceAgents=V1Preview
@@ -73221,6 +73224,9 @@ components:
           response.animation_viseme.delta: '#/components/schemas/VoiceAgentServerEventResponseAnimationVisemeDelta'
           response.animation_viseme.done: '#/components/schemas/VoiceAgentServerEventResponseAnimationVisemeDone'
           response.video.delta: '#/components/schemas/VoiceAgentServerEventResponseVideoDelta'
+          session.lifecycle.ending: '#/components/schemas/VoiceAgentServerEventSessionLifecycleEnding'
+          session.lifecycle.cancelled: '#/components/schemas/VoiceAgentServerEventSessionLifecycleCancelled'
+          session.lifecycle.ended: '#/components/schemas/VoiceAgentServerEventSessionLifecycleEnded'
           conversation.created: '#/components/schemas/OpenAI.RealtimeServerEventConversationCreated'
           input_audio_buffer.dtmf_event_received: '#/components/schemas/OpenAI.RealtimeServerEventInputAudioBufferDtmfEventReceived'
           error: '#/components/schemas/OpenAI.RealtimeServerEventRealtimeServerEventError'
@@ -90894,6 +90900,18 @@ components:
           x-ms-foundry-meta:
             required_previews:
               - VoiceAgents=V1Preview
+        lifecycle:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentLifecycleConfig'
+            - type: 'null'
+          description: |-
+            Optional session lifecycle policy that bounds caller silence and session length for every session of this agent
+            version, on every transport. Omit this property or set it to null to configure no policy. The policy is pinned
+            for the life of a session. A client `session.update` that carries `lifecycle`, even null, is rejected.
+            Session lifecycle is in preview and requires `VoiceAgents=V1Preview`.
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
       allOf:
         - $ref: '#/components/schemas/VoiceAgentBaseDefinition'
       description: |-
@@ -91650,6 +91668,136 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentSystemTool'
       description: Switches supported conversation language settings.
+    VoiceAgentLifecycleConfig:
+      type: object
+      properties:
+        idle:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentLifecycleIdle'
+            - type: 'null'
+          description: Silence accumulates while the agent waits for the caller, including during proactive check-ins. Ordinary replies and tool processing pause the silence clock.
+        max_duration:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentLifecycleMaxDuration'
+            - type: 'null'
+          description: A hard session-length limit counted from session creation. Caller input does not extend it.
+        graceful_ending:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentLifecycleGracefulEnding'
+            - type: 'null'
+          description: |-
+            When set, even to an empty object, the service attempts a model-generated farewell on idle and maximum-duration
+            endings. The farewell has up to 10 seconds and cannot extend the effective maximum duration.
+      description: |-
+        A session lifecycle policy that bounds caller silence and session length. Each part is disabled when it is omitted or
+        null. When `graceful_ending` is set, `max_duration.near_end.lead_time_seconds` must be greater than 10.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLifecycleGracefulEnding:
+      type: object
+      properties:
+        instructions:
+          anyOf:
+            - type: string
+            - type: 'null'
+          minLength: 1
+          description: |-
+            Optional literal farewell instructions. They also apply to the `end_conversation` system tool, so they cannot be
+            combined with a custom `end_conversation` description. Must not be blank.
+      description: A farewell said before idle and maximum-duration endings.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLifecycleIdle:
+      type: object
+      properties:
+        timeout_seconds:
+          anyOf:
+            - type: integer
+              format: int32
+            - type: 'null'
+          minimum: 10
+          maximum: 3600
+          description: The accumulated caller silence, in seconds, that starts an `idle_timeout` ending.
+        engagement:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentLifecycleIdleEngagement'
+            - type: 'null'
+          description: Proactive check-ins during caller silence.
+      description: Idle settings. At least one of `timeout_seconds` and `engagement` must be set.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLifecycleIdleEngagement:
+      type: object
+      required:
+        - after_seconds
+      properties:
+        after_seconds:
+          type: integer
+          format: int32
+          minimum: 5
+          maximum: 300
+          description: Seconds of silence before the first check-in and the minimum wait after the previous check-in finishes playing. Must be less than `idle.timeout_seconds` when both are set.
+        max_count:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 5
+          description: 'The maximum number of check-ins in one silence episode. The service skips a check-in if fewer than 15 seconds remain before the idle threshold or maximum-duration wrap-up: 10 seconds for the check-in and 5 for a reply.'
+          default: 1
+        instructions:
+          anyOf:
+            - type: string
+            - type: 'null'
+          minLength: 1
+          description: Optional literal instructions for generating check-ins. Must not be blank.
+      description: Proactive check-ins during one silence episode.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLifecycleMaxDuration:
+      type: object
+      required:
+        - seconds
+      properties:
+        seconds:
+          type: integer
+          format: int32
+          minimum: 180
+          maximum: 3600
+          description: The requested maximum session length in seconds, counted from session creation. A platform limit can shorten it. Use `session.expires_at` when available for the effective expiry.
+        near_end:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentLifecycleNearEnd'
+            - type: 'null'
+          description: A silent wrap-up hint added to the model context before the deadline. It produces no audio and no event.
+      description: A hard session-length limit with an optional silent wrap-up hint.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentLifecycleNearEnd:
+      type: object
+      required:
+        - lead_time_seconds
+      properties:
+        lead_time_seconds:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 600
+          description: How many seconds before the deadline the hint is added. Must be less than `max_duration.seconds`.
+        instructions:
+          anyOf:
+            - type: string
+            - type: 'null'
+          minLength: 1
+          description: Optional literal wrap-up instructions. Must not be blank.
+      description: A silent wrap-up hint added to the model context before the maximum-duration deadline.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentLiveClientDelegation:
       type: object
       required:
@@ -92721,6 +92869,9 @@ components:
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffStarted'
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffCompleted'
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffAborted'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSessionLifecycleEnding'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSessionLifecycleCancelled'
+        - $ref: '#/components/schemas/VoiceAgentServerEventSessionLifecycleEnded'
       description: A stable v1 message sent by the service over a voice-agent transport. In WebSocket transport mode, messages are JSON text frames on the WebSocket. In WebRTC transport mode, JSON event messages are exchanged over the peer-to-peer data channel while the signaling WebSocket carries only SDP.
       x-ms-foundry-meta:
         conditional_previews:
@@ -93325,6 +93476,146 @@ components:
       x-ms-foundry-meta:
         required_previews:
           - VoiceAgents=V1Preview
+    VoiceAgentServerEventSessionLifecycleBase:
+      type: object
+      required:
+        - event_id
+        - ending_id
+        - reason
+      properties:
+        event_id:
+          type: string
+          description: The server-generated event identifier.
+        ending_id:
+          type: string
+          description: The identifier that ties together the events of one ending.
+        reason:
+          $ref: '#/components/schemas/VoiceAgentSessionEndReason'
+          description: Why the session is ending.
+      description: Fields shared by server events that report one session ending.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentServerEventSessionLifecycleCancelled:
+      type: object
+      required:
+        - event_id
+        - ending_id
+        - reason
+        - cancel_reason
+        - type
+      properties:
+        event_id:
+          type: string
+          description: The server-generated event identifier.
+        ending_id:
+          type: string
+          description: The identifier that ties together the events of one ending.
+        reason:
+          $ref: '#/components/schemas/VoiceAgentSessionEndReason'
+          description: Why the session is ending.
+        cancel_reason:
+          $ref: '#/components/schemas/VoiceAgentSessionEndCancelReason'
+          description: Why the ending was withdrawn.
+        type:
+          type: string
+          enum:
+            - session.lifecycle.cancelled
+          description: The event type. Always `session.lifecycle.cancelled`.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
+      description: The `session.lifecycle.cancelled` server event. A pending idle ending was withdrawn and the session continues.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentServerEventSessionLifecycleEnded:
+      type: object
+      required:
+        - event_id
+        - ending_id
+        - reason
+        - outcome
+        - duration_ms
+        - engagement_count
+        - initiator
+        - type
+      properties:
+        event_id:
+          type: string
+          description: The server-generated event identifier.
+        ending_id:
+          type: string
+          description: The identifier that ties together the events of one ending.
+        reason:
+          $ref: '#/components/schemas/VoiceAgentSessionEndReason'
+          description: Why the session is ending.
+        outcome:
+          $ref: '#/components/schemas/VoiceAgentSessionEndOutcome'
+          description: How the ending finished.
+        duration_ms:
+          $ref: '#/components/schemas/FoundryDurationMilliseconds'
+          description: The session duration, counted from session creation.
+        engagement_count:
+          type: integer
+          format: int32
+          minimum: 0
+          description: The total number of idle check-ins in the session.
+        initiator:
+          $ref: '#/components/schemas/VoiceAgentSessionEndInitiator'
+          description: Which side initiated the ending.
+        tool_call_id:
+          type: string
+          description: The `end_conversation` function-call identifier, when `reason` is `end_conversation`.
+        type:
+          type: string
+          enum:
+            - session.lifecycle.ended
+          description: The event type. Always `session.lifecycle.ended`.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
+      description: The `session.lifecycle.ended` server event, sent just before the service closes the connection.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentServerEventSessionLifecycleEnding:
+      type: object
+      required:
+        - event_id
+        - ending_id
+        - reason
+        - grace_attempted
+        - cancellable
+        - type
+      properties:
+        event_id:
+          type: string
+          description: The server-generated event identifier.
+        ending_id:
+          type: string
+          description: The identifier that ties together the events of one ending.
+        reason:
+          $ref: '#/components/schemas/VoiceAgentSessionEndReason'
+          description: Why the session is ending.
+        grace_attempted:
+          type: boolean
+          description: Whether the service will attempt a farewell before closing.
+        cancellable:
+          type: boolean
+          description: Whether meaningful caller input can still cancel this ending.
+        tool_call_id:
+          type: string
+          description: The `end_conversation` function-call identifier, when `reason` is `end_conversation`.
+        type:
+          type: string
+          enum:
+            - session.lifecycle.ending
+          description: The event type. Always `session.lifecycle.ending`.
+      allOf:
+        - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
+      description: The `session.lifecycle.ending` server event. A `session.lifecycle.ended` or `session.lifecycle.cancelled` event with the same `ending_id` follows.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentServerEventSessionSubagentAborted:
       type: object
       required:
@@ -93580,6 +93871,57 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentAvatarConfig'
       description: Avatar settings accepted by the stable voice-agent WebSocket contract.
+    VoiceAgentSessionEndCancelReason:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - user_input
+      description: Why a pending session ending was withdrawn.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentSessionEndInitiator:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - server
+            - client
+      description: Which side initiated a session ending.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentSessionEndOutcome:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - graceful
+            - deadline
+      description: How a session ending finished.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentSessionEndReason:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - max_duration
+            - idle_timeout
+            - end_conversation
+            - processing_timeout
+            - client_closed
+            - client_disconnected
+            - platform_limit
+            - transport_idle
+            - transfer
+            - error
+      description: Why a voice-agent session ended or is ending.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentSessionIncludeOption:
       type: string
       enum:
@@ -93680,6 +94022,14 @@ components:
             - $ref: '#/components/schemas/FoundryTimestamp'
             - type: 'null'
           description: The session expiration time as a Unix timestamp in seconds.
+        lifecycle:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentLifecycleConfig'
+            - type: 'null'
+          description: The installed session lifecycle policy, when one is configured. Clients cannot change it during the session.
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
       description: The effective stable realtime session settings returned by the voice-agent service.
     VoiceAgentSessionUpdate:
       $ref: '#/components/schemas/VoiceAgentSessionUpdateConfig'
