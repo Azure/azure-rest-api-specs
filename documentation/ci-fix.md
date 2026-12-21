@@ -92,28 +92,15 @@ This check is owned by One Engineering System. See [1ES PoliCheck] for help.
 
 ## `Protected Files`
 
-Only allowlisted repository maintainers and trusted automation accounts may change
-files outside `specification/`, except for the exemptions below.
-This includes root files, documentation, tooling, and files in newly added directories.
-If you are not allowlisted, remove
-the changes listed in the check's errors from your PR, including any deletions or
-renames. If a tooling change is needed, open an issue for the repository maintainers.
+Repository-managed files, including `.github/protected-labels.yml`, rely on
+CODEOWNERS and required code-owner review before merging. This check does not
+restrict who may author changes to repository-managed configuration or tooling.
 
-This restriction also applies to maintenance-only PRs that do not change
-`specification/`. Approvals, labels or reruns by maintainers do not authorize a
-non-allowlisted PR author. The allowlist is maintained in
-[`ALLOWED_AUTHORS`](../.github/workflows/src/protected-files.ts).
-Dependabot (`dependabot[bot]`) is a trusted automation author and may update protected files.
-Normal CODEOWNERS reviews and other merge requirements still apply, including
-to changes to the allowlist.
-
-Files under `eng/common/` and `.github/skills/azsdk-common-*` are synchronized from
-[Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools). Make changes in
-that repository rather than editing the synchronized copies here.
-
-`.github/CODEOWNERS`, `.github/protected-labels.yml`, and non-synchronized
-`.github/skills/` files are exempt from this check. Their normal code-owner review
-requirements still apply.
+The check protects only `eng/common/` and `.github/skills/azsdk-common-*`, which are
+synchronized from [Azure/azure-sdk-tools](https://github.com/Azure/azure-sdk-tools).
+Remove direct changes to these files, including deletions and renames, and make
+the changes in the source repository instead. Trusted automation accounts may
+update the synchronized copies.
 
 ## `Eng Common Sync`
 
