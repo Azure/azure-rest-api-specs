@@ -1023,6 +1023,7 @@ interface NetAppAccounts {
   /**
    * Patch the specified NetApp account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   @patch(#{ implicitOptionality: false })
   @removed(Versions.v2025_12_15_preview)
@@ -1058,6 +1059,7 @@ interface NetAppAccounts {
   /**
    * Patch the specified NetApp account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   @patch(#{ implicitOptionality: false })
   @added(Versions.v2025_12_15_preview)

@@ -50,6 +50,7 @@ interface ManagedHsms {
   /**
    * Gets the specified managed HSM Pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   get is ArmResourceRead<
     ManagedHsm,
@@ -78,6 +79,7 @@ interface ManagedHsms {
   /**
    * Update a managed HSM Pool in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })

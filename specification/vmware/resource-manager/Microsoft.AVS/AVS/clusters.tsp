@@ -22,6 +22,7 @@ interface Clusters {
   >;
 
   #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @Azure.Core.useFinalStateVia("location")
   update is ArmCustomPatchAsync<
     Cluster,
