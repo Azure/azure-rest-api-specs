@@ -20,6 +20,7 @@ import {
   type Namespace,
   type Operation,
   type Program,
+  type Type,
 } from "@typespec/compiler";
 import { unsafe_mutateSubgraphWithNamespace } from "@typespec/compiler/experimental";
 import { listHttpOperationsIn, type HttpOperation } from "@typespec/http";
@@ -166,8 +167,13 @@ export function resolveTypeSpecProject(specInputPath: string): {
   };
 }
 
-export function extractOperationSourceLocation(op: Operation): TypeSpecSourceLocation | undefined {
-  const loc = getSourceLocation(op, { locateId: true });
+export function extractTypeSpecSourceLocation(
+  target: Type | undefined,
+): TypeSpecSourceLocation | undefined {
+  if (!target) {
+    return undefined;
+  }
+  const loc = getSourceLocation(target, { locateId: true });
   if (!loc || !loc.file) {
     return undefined;
   }
@@ -177,6 +183,10 @@ export function extractOperationSourceLocation(op: Operation): TypeSpecSourceLoc
     line: lineAndChar.line + 1,
     column: lineAndChar.character + 1,
   };
+}
+
+export function extractOperationSourceLocation(op: Operation): TypeSpecSourceLocation | undefined {
+  return extractTypeSpecSourceLocation(op);
 }
 
 export async function loadProjectedTypeSpecService(

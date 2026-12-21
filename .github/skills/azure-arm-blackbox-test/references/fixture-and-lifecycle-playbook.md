@@ -17,6 +17,11 @@ Achieving 100% operation coverage on an ARM service requires executing operation
      - `--kind storage-account`: Creates `Microsoft.Storage/storageAccounts` (`Standard_LRS`, `StorageV2`, `allowBlobPublicAccess: false`).
      - `--kind log-analytics`: Creates `Microsoft.OperationalInsights/workspaces` (`PerGB2018`).
      - `--kind custom --resource-path "providers/<RP>/<type>/<name>" --api-version <ver> --body-file <json>`: Safely provisions any other cross-RP prerequisite (Key Vault, Compute VM, EventHub, ServiceBus, etc.) inside the disposable RG with full RG-ownership and cross-scope Resource ID guardrails.
+   - If the parent ledger was created with `discover --check-live-provider` (without
+     `--skip-provider-registration`), `fixture` first checks the exact fixture RP and
+     deterministically registers it when needed. It registers only fixture RPs that are
+     actually used. This subscription-scoped registration persists after RG teardown.
+     Use `fixture --skip-provider-registration` for an explicit no-registration override.
 3. **Negative Pre-Create Check (`expectError: true`)**:
    - Call parent `GET` before `PUT` to elicit a safe `404 ResourceNotFound` and verify the RP's error envelope without risking mutation.
 4. **Parent Resource Lifecycle (`depth = 1`)**:

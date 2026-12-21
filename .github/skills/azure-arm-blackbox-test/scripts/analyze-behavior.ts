@@ -18,6 +18,8 @@ import {
   type ObservedLroBehavior,
   type OperationContract,
   type TypeSpecSchemaIssue,
+  type TypeSpecSourceLocation,
+  type TypeSpecSourceReference,
   type WireHttpExchange,
 } from "./types.ts";
 
@@ -222,6 +224,7 @@ export function analyzeBehavioralDiscrepancies(
       specExpectation: `Synchronous ${contract.method} operation in TypeSpec (no LRO metadata; declared statuses: ${contract.declaredStatusCodes.join(", ") || "none"}).`,
       actualWireBehavior: `Initial HTTP ${initial.response.status} exhibited LRO signals [${observedLro.detectionSignals.join(", ")}]; polled ${observedLro.pollCount} time(s) via ${observedLro.pollingHeaderUsed ?? "n/a"} to terminal state "${observedLro.terminalProvisioningState ?? "completed"}".`,
       evidence: {
+        statusCode: initial.response.status,
         initialStatus: initial.response.status,
         pollingHeaders: {
           "azure-asyncoperation": scrubDiagnosticUrl(
@@ -258,6 +261,7 @@ export function analyzeBehavioralDiscrepancies(
         specExpectation: `ARM LRO responses returning 202 or non-terminal provisioningState must include Azure-AsyncOperation and/or Location polling headers matching declared response headers.`,
         actualWireBehavior: `HTTP ${initial.response.status} returned headers [${Object.keys(initial.response.headers).join(", ")}] with no polling URL.`,
         evidence: {
+          statusCode: initial.response.status,
           initialStatus: initial.response.status,
           initialProvisioningState: initialProvState,
           declaredHeadersForStatus: contract.declaredResponseHeaders[initialStatus] ?? [],
@@ -288,8 +292,15 @@ export function analyzeBehavioralDiscrepancies(
             (declaredHeaders.includes("location") && !actualHasLocation && !actualHasAzureAsync);
 
       const allowsAzureAsync = declaredHeaders.includes("azure-asyncoperation");
+      // In ARM, returning both Location and Azure-AsyncOperation when the spec declares Location
+      // satisfies the declared Location contract (Azure-AsyncOperation is a standard superset header).
+      const declaresLocationAndSatisfied =
+        declaredHeaders.includes("location") && actualHasLocation;
       const unexpectedAzureAsync =
-        declaredHeaders.length > 0 && !allowsAzureAsync && actualHasAzureAsync;
+        declaredHeaders.length > 0 &&
+        !allowsAzureAsync &&
+        actualHasAzureAsync &&
+        !declaresLocationAndSatisfied;
 
       if (
         (initial.response.status === 201 || initial.response.status === 202) &&
@@ -305,6 +316,7 @@ export function analyzeBehavioralDiscrepancies(
           specExpectation: `Declared response headers on ${initialStatus}: [${declaredHeaders.join(", ")}]${requiredAlternatives ? ` (required alternatives: ${JSON.stringify(requiredAlternatives)})` : ""}.`,
           actualWireBehavior: `Live response provided: azure-asyncoperation=${actualHasAzureAsync}, location=${actualHasLocation}, operation-location=${actualHasOpLocation}.`,
           evidence: {
+            statusCode: initial.response.status,
             declaredHeaders,
             requiredAlternatives,
             actualAsyncOperation: actualHasAzureAsync,
@@ -409,11 +421,48 @@ export function analyzeBehavioralDiscrepancies(
 
   // 6. Response schema drift reported by TypeSpec wire validator.
   if (!expectError && isInitial2xx && responseSchemaErrors.length > 0) {
+    const schemaRefs: TypeSpecSourceReference[] = [];
+    const seenRefKeys = new Set<string>();
+    const addSchemaRef = (
+      role: TypeSpecSourceReference["role"],
+      symbol: string,
+      location: TypeSpecSourceLocation | undefined,
+    ): void => {
+      if (!location) return;
+      const k = `${role}::${location.file.toLowerCase()}::${location.line}`;
+      if (!seenRefKeys.has(k)) {
+        seenRefKeys.add(k);
+        schemaRefs.push({ role, symbol, location });
+      }
+    };
+
+    for (const issue of responseSchemaErrors) {
+      const defLoc = issue.sourceLocation;
+      const propLoc = issue.propertyLocation;
+      const isDistinctDefinition =
+        defLoc &&
+        (!propLoc ||
+          defLoc.file.toLowerCase() !== propLoc.file.toLowerCase() ||
+          defLoc.line !== propLoc.line);
+      if (isDistinctDefinition) {
+        addSchemaRef("definition", issue.symbolName ?? issue.path, defLoc);
+      }
+      if (propLoc) {
+        addSchemaRef("property", issue.propertySymbol ?? issue.path, propLoc);
+      } else if (defLoc && !isDistinctDefinition) {
+        addSchemaRef("property", issue.symbolName ?? issue.path, defLoc);
+      }
+    }
+    if (contract.sourceLocation) {
+      addSchemaRef("operation", contract.operationId, contract.sourceLocation);
+    }
+
     discrepancies.push({
       ruleId: DISCREPANCY_RULES.SCHEMA_RESPONSE_DRIFT,
       severity: "warning",
       operationId: contract.operationId,
       sourceLocation: contract.sourceLocation,
+      ...(schemaRefs.length > 0 ? { relatedLocations: schemaRefs } : {}),
       summary: `TypeSpec wire validator found ${responseSchemaErrors.length} response schema discrepancy(ies) on ${contract.operationId}.`,
       specExpectation: `Live response body and headers must conform to the TypeSpec response model for HTTP ${initialStatus}.`,
       actualWireBehavior: responseSchemaErrors
@@ -421,6 +470,7 @@ export function analyzeBehavioralDiscrepancies(
         .map((e) => `[${e.code}] ${e.message}`)
         .join("; "),
       evidence: {
+        statusCode: initial.response.status,
         issues: responseSchemaErrors,
       },
     });
@@ -520,6 +570,7 @@ export function analyzeBehavioralDiscrepancies(
               ? `Page ${pageIdx + 1} returned a bare top-level JSON array instead of { ${itemField}: [...] }.`
               : `Page ${pageIdx + 1} response top-level keys: [${respBody && typeof respBody === "object" ? Object.keys(respBody).join(", ") : typeof respBody}].`,
             evidence: {
+              statusCode: pageEx.response.status,
               pageIndex: pageIdx + 1,
               declaredPageable: contract.pageable,
             },
@@ -543,6 +594,7 @@ export function analyzeBehavioralDiscrepancies(
           specExpectation: `Non-pageable GET operation.`,
           actualWireBehavior: `Response included "value" array and continuation "nextLink".`,
           evidence: {
+            statusCode: pageEx.response.status,
             hasNextLink: true,
           },
         });
@@ -649,6 +701,7 @@ export function analyzeBehavioralDiscrepancies(
         specExpectation: `ARM RPC requires terminal provisioningState values Succeeded, Failed, or Canceled.`,
         actualWireBehavior: `Terminal response had properties.provisioningState = "${termState}".`,
         evidence: {
+          statusCode: terminalExchange.response.status,
           terminalProvisioningState: termState,
         },
       });
@@ -658,6 +711,15 @@ export function analyzeBehavioralDiscrepancies(
   for (const d of discrepancies) {
     if (!d.sourceLocation && contract.sourceLocation) {
       d.sourceLocation = contract.sourceLocation;
+    }
+    if ((!d.relatedLocations || d.relatedLocations.length === 0) && d.sourceLocation) {
+      d.relatedLocations = [
+        {
+          role: "operation",
+          symbol: contract.operationId,
+          location: d.sourceLocation,
+        },
+      ];
     }
     d.category = classifyApiQualityCategory(d);
   }

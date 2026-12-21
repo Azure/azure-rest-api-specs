@@ -47,6 +47,10 @@ import {
   saveLedger,
   TRACES_DIRNAME,
 } from "./ledger-store.ts";
+import {
+  ensureProviderRegistered,
+  upsertProviderRegistrationRecord,
+} from "./provider-registration.ts";
 import { escapeSecretPropertySegment } from "./sanitize-example.ts";
 import {
   extractOperationSourceLocation,
@@ -87,6 +91,7 @@ export interface DiscoverInventoryOptions {
   location?: string;
   resourceFilter?: string | string[];
   checkLiveProvider?: boolean;
+  skipProviderRegistration?: boolean;
   reset?: boolean;
   bearerToken?: string;
 }
@@ -1974,6 +1979,9 @@ export async function discoverSpecInventory(
 
   const effectiveSubscriptionId = options.subscriptionId ?? preSeededLedger?.subscriptionId;
   let providerLiveMetadata: ProviderLiveMetadata | undefined;
+  let providerRegistrationRecord: Awaited<ReturnType<typeof ensureProviderRegistered>> | undefined;
+  const providerAutoRegistrationEnabled =
+    Boolean(options.checkLiveProvider) && !options.skipProviderRegistration;
   if (
     options.checkLiveProvider &&
     effectiveSubscriptionId &&
@@ -1988,6 +1996,28 @@ export async function discoverSpecInventory(
       targetApiVersion: apiVersion,
       bearerToken: options.bearerToken,
     });
+    if (
+      providerAutoRegistrationEnabled &&
+      providerLiveMetadata.registrationState?.toLowerCase() !== "registered"
+    ) {
+      providerRegistrationRecord = await ensureProviderRegistered({
+        subscriptionId: effectiveSubscriptionId,
+        providerNamespace: detectedNamespace,
+        armBaseUrl,
+        armTokenResource,
+        allowedArmOrigins,
+        bearerToken: options.bearerToken,
+      });
+      providerLiveMetadata = await fetchProviderLiveMetadata({
+        armBaseUrl,
+        armTokenResource,
+        allowedArmOrigins,
+        subscriptionId: effectiveSubscriptionId,
+        providerNamespace: detectedNamespace,
+        targetApiVersion: apiVersion,
+        bearerToken: options.bearerToken,
+      });
+    }
   }
 
   const now = new Date().toISOString();
@@ -2015,6 +2045,8 @@ export async function discoverSpecInventory(
       ? { disposableResourceGroup: preSeededLedger.disposableResourceGroup }
       : {}),
     providerLiveMetadata,
+    providerAutoRegistrationEnabled,
+    providerRegistrations: preSeededLedger?.providerRegistrations ?? [],
     externalDependencies,
     executionGraph,
     provisionedFixtures: preSeededLedger?.provisionedFixtures ?? [],
@@ -2027,6 +2059,9 @@ export async function discoverSpecInventory(
     operations: operationsMap,
     coverage,
   };
+  if (providerRegistrationRecord) {
+    upsertProviderRegistrationRecord(ledger, providerRegistrationRecord);
+  }
 
   saveLedger(options.workDir, ledger);
   return ledger;
@@ -2255,6 +2290,14 @@ export function partitionLedgerIntoShards(options: {
         : {}),
       ...(parentLedger.providerLiveMetadata
         ? { providerLiveMetadata: parentLedger.providerLiveMetadata }
+        : {}),
+      ...(parentLedger.providerAutoRegistrationEnabled !== undefined
+        ? {
+            providerAutoRegistrationEnabled: parentLedger.providerAutoRegistrationEnabled,
+          }
+        : {}),
+      ...(parentLedger.providerRegistrations
+        ? { providerRegistrations: parentLedger.providerRegistrations }
         : {}),
       externalDependencies: shardExtDeps,
       executionGraph: shardDag,

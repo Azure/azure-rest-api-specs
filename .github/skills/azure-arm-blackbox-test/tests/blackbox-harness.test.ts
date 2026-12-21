@@ -34,6 +34,10 @@ import {
   provisionExternalFixture,
 } from "../scripts/manage-rg.ts";
 import { discoverSpecInventory, partitionLedgerIntoShards } from "../scripts/plan-inventory.ts";
+import {
+  ensureProviderRegistered,
+  resolveFixtureProviderNamespace,
+} from "../scripts/provider-registration.ts";
 import { buildSummaryReport } from "../scripts/render-report.ts";
 import { sanitizePayload } from "../scripts/sanitize-example.ts";
 import {
@@ -319,6 +323,323 @@ describe("azure-arm-blackbox-test TypeSpec-native harness", () => {
         ctx,
       ),
     ).toThrow(/strictly confined/);
+  });
+
+  it("deterministically registers target providers and preserves read-only opt-out behavior", async () => {
+    let baseUrl = "";
+    let providerState = "NotRegistered";
+    let metadataGetCount = 0;
+    let registerPostCount = 0;
+    let forbidden = false;
+    let stayRegistering = false;
+    let managedIdentityState = "NotRegistered";
+    let managedIdentityGetCount = 0;
+    let managedIdentityRegisterPostCount = 0;
+    const fixtureRgName = "rg-arm-blackbox-provider-test";
+    const fixtureRunId = "provider-test-run";
+
+    const server = http.createServer((req, res) => {
+      const reqUrl = new URL(req.url ?? "/", baseUrl);
+      const expectedPath = `/subscriptions/${REAL_SUB_ID}/providers/Microsoft.MockWidget`;
+      if (reqUrl.pathname.toLowerCase() === expectedPath.toLowerCase()) {
+        metadataGetCount++;
+        if (stayRegistering) {
+          providerState = "Registering";
+        } else if (providerState === "Registering" && metadataGetCount >= 3) {
+          providerState = "Registered";
+        }
+        res.writeHead(200, {
+          "Content-Type": "application/json",
+          "Retry-After": "0",
+        });
+        res.end(
+          JSON.stringify({
+            namespace: "Microsoft.MockWidget",
+            registrationState: providerState,
+            resourceTypes: [
+              {
+                resourceType: "widgets",
+                apiVersions: ["2025-01-01"],
+                locations: ["eastus"],
+              },
+            ],
+          }),
+        );
+        return;
+      }
+      if (reqUrl.pathname.toLowerCase() === `${expectedPath}/register`.toLowerCase()) {
+        registerPostCount++;
+        if (forbidden) {
+          res.writeHead(403, { "Content-Type": "application/json" });
+          res.end(
+            JSON.stringify({
+              error: {
+                code: "AuthorizationFailed",
+                message: "provider registration denied",
+              },
+            }),
+          );
+          return;
+        }
+        providerState = "Registering";
+        res.writeHead(200, {
+          "Content-Type": "application/json",
+          "Retry-After": "0",
+        });
+        res.end(JSON.stringify({ registrationState: providerState }));
+        return;
+      }
+      const managedIdentityProviderPath = `/subscriptions/${REAL_SUB_ID}/providers/Microsoft.ManagedIdentity`;
+      if (
+        req.method === "GET" &&
+        reqUrl.pathname.toLowerCase() === managedIdentityProviderPath.toLowerCase()
+      ) {
+        managedIdentityGetCount++;
+        if (managedIdentityState === "Registering" && managedIdentityGetCount >= 2) {
+          managedIdentityState = "Registered";
+        }
+        res.writeHead(200, {
+          "Content-Type": "application/json",
+          "Retry-After": "0",
+        });
+        res.end(
+          JSON.stringify({
+            namespace: "Microsoft.ManagedIdentity",
+            registrationState: managedIdentityState,
+            resourceTypes: [],
+          }),
+        );
+        return;
+      }
+      if (
+        req.method === "POST" &&
+        reqUrl.pathname.toLowerCase() === `${managedIdentityProviderPath}/register`.toLowerCase()
+      ) {
+        managedIdentityRegisterPostCount++;
+        managedIdentityState = "Registering";
+        res.writeHead(200, {
+          "Content-Type": "application/json",
+          "Retry-After": "0",
+        });
+        res.end(JSON.stringify({ registrationState: managedIdentityState }));
+        return;
+      }
+      if (
+        req.method === "GET" &&
+        reqUrl.pathname.toLowerCase() ===
+          `/subscriptions/${REAL_SUB_ID}/resourcegroups/${fixtureRgName}`.toLowerCase()
+      ) {
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(
+          JSON.stringify({
+            id: `/subscriptions/${REAL_SUB_ID}/resourceGroups/${fixtureRgName}`,
+            name: fixtureRgName,
+            location: "eastus",
+            tags: { "arm-blackbox-run-id": fixtureRunId },
+          }),
+        );
+        return;
+      }
+      if (
+        (req.method === "PUT" || req.method === "GET") &&
+        reqUrl.pathname
+          .toLowerCase()
+          .startsWith(
+            `/subscriptions/${REAL_SUB_ID}/resourcegroups/${fixtureRgName}/providers/microsoft.managedidentity/userassignedidentities/`,
+          )
+      ) {
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(
+          JSON.stringify({
+            id: reqUrl.pathname,
+            name: reqUrl.pathname.split("/").pop(),
+            location: "eastus",
+            properties: { provisioningState: "Succeeded" },
+          }),
+        );
+        return;
+      }
+      res.writeHead(404, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: { code: "NotFound" } }));
+    });
+    servers.push(server);
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    baseUrl = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+
+    const registered = await ensureProviderRegistered({
+      subscriptionId: REAL_SUB_ID,
+      providerNamespace: "Microsoft.MockWidget",
+      armBaseUrl: baseUrl,
+      allowedArmOrigins: [baseUrl],
+      bearerToken: MOCK_TOKEN,
+      pollIntervalMs: 1,
+      timeoutMs: 2_000,
+    });
+    expect(registered.action).toBe("registered");
+    expect(registered.initialState).toBe("NotRegistered");
+    expect(registered.finalState).toBe("Registered");
+    expect(registerPostCount).toBe(1);
+
+    const alreadyRegistered = await ensureProviderRegistered({
+      subscriptionId: REAL_SUB_ID,
+      providerNamespace: "Microsoft.MockWidget",
+      armBaseUrl: baseUrl,
+      allowedArmOrigins: [baseUrl],
+      bearerToken: MOCK_TOKEN,
+      pollIntervalMs: 1,
+      timeoutMs: 2_000,
+    });
+    expect(alreadyRegistered.action).toBe("already_registered");
+    expect(registerPostCount).toBe(1);
+
+    expect(resolveFixtureProviderNamespace("managed-identity")).toBe("Microsoft.ManagedIdentity");
+    expect(resolveFixtureProviderNamespace("private-endpoint")).toBe("Microsoft.Network");
+    expect(resolveFixtureProviderNamespace("storage-account")).toBe("Microsoft.Storage");
+    expect(resolveFixtureProviderNamespace("log-analytics")).toBe("Microsoft.OperationalInsights");
+    expect(
+      resolveFixtureProviderNamespace(
+        "custom",
+        `/subscriptions/${REAL_SUB_ID}/resourceGroups/rg-arm-blackbox-x/providers/Microsoft.KeyVault/vaults/v1`,
+      ),
+    ).toBe("Microsoft.KeyVault");
+
+    await expect(
+      ensureProviderRegistered({
+        subscriptionId: REAL_SUB_ID,
+        providerNamespace: "Microsoft.KeyVault/../../bad",
+        armBaseUrl: baseUrl,
+        allowedArmOrigins: [baseUrl],
+        bearerToken: MOCK_TOKEN,
+      }),
+    ).rejects.toThrow(/Invalid provider namespace/);
+
+    forbidden = true;
+    providerState = "NotRegistered";
+    metadataGetCount = 0;
+    await expect(
+      ensureProviderRegistered({
+        subscriptionId: REAL_SUB_ID,
+        providerNamespace: "Microsoft.MockWidget",
+        armBaseUrl: baseUrl,
+        allowedArmOrigins: [baseUrl],
+        bearerToken: MOCK_TOKEN,
+        pollIntervalMs: 1,
+        timeoutMs: 100,
+      }),
+    ).rejects.toThrow(/HTTP 403.*AuthorizationFailed/);
+    forbidden = false;
+
+    stayRegistering = true;
+    providerState = "Registering";
+    metadataGetCount = 0;
+    await expect(
+      ensureProviderRegistered({
+        subscriptionId: REAL_SUB_ID,
+        providerNamespace: "Microsoft.MockWidget",
+        armBaseUrl: baseUrl,
+        allowedArmOrigins: [baseUrl],
+        bearerToken: MOCK_TOKEN,
+        pollIntervalMs: 1,
+        timeoutMs: 20,
+      }),
+    ).rejects.toThrow(/timed out.*Registering/);
+    stayRegistering = false;
+
+    providerState = "NotRegistered";
+    metadataGetCount = 0;
+    registerPostCount = 0;
+    const tempRoot = makeTempDir();
+    const projectDir = createMinimalArmMockTypeSpecProject(tempRoot);
+    const registeredWorkDir = path.join(tempRoot, "work-register");
+    const registeredLedger = await discoverSpecInventory({
+      specPath: projectDir,
+      apiVersion: "2025-01-01",
+      workDir: registeredWorkDir,
+      subscriptionId: REAL_SUB_ID,
+      location: "eastus",
+      armBaseUrl: baseUrl,
+      allowedArmOrigins: [baseUrl],
+      bearerToken: MOCK_TOKEN,
+      checkLiveProvider: true,
+    });
+    expect(registeredLedger.providerAutoRegistrationEnabled).toBe(true);
+    expect(registeredLedger.providerLiveMetadata?.registrationState).toBe("Registered");
+    expect(registeredLedger.providerRegistrations?.[0]?.action).toBe("registered");
+    expect(registerPostCount).toBe(1);
+
+    providerState = "NotRegistered";
+    metadataGetCount = 0;
+    registerPostCount = 0;
+    const readOnlyLedger = await discoverSpecInventory({
+      specPath: projectDir,
+      apiVersion: "2025-01-01",
+      workDir: path.join(tempRoot, "work-readonly"),
+      subscriptionId: REAL_SUB_ID,
+      location: "eastus",
+      armBaseUrl: baseUrl,
+      allowedArmOrigins: [baseUrl],
+      bearerToken: MOCK_TOKEN,
+      checkLiveProvider: true,
+      skipProviderRegistration: true,
+    });
+    expect(readOnlyLedger.providerAutoRegistrationEnabled).toBe(false);
+    expect(readOnlyLedger.providerLiveMetadata?.registrationState).toBe("NotRegistered");
+    expect(readOnlyLedger.providerRegistrations).toEqual([]);
+    expect(registerPostCount).toBe(0);
+
+    const fixtureWorkDir = path.join(tempRoot, "work-fixture-registration");
+    fs.mkdirSync(fixtureWorkDir, { recursive: true });
+    const fixtureLedger: CoverageLedger = {
+      schemaVersion: "2.0-typespec",
+      runId: fixtureRunId,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      serviceName: "mockwidget",
+      providerNamespace: "Microsoft.MockWidget",
+      apiVersion: "2025-01-01",
+      availableApiVersions: ["2025-01-01"],
+      typespecProjectDir: projectDir,
+      entrypointFile: path.join(projectDir, "main.tsp"),
+      subscriptionId: REAL_SUB_ID,
+      location: "eastus",
+      armBaseUrl: baseUrl,
+      allowedArmOrigins: [baseUrl],
+      disposableResourceGroup: {
+        name: fixtureRgName,
+        location: "eastus",
+        runId: fixtureRunId,
+        createdAt: new Date().toISOString(),
+        cleanupStatus: "active",
+      },
+      providerAutoRegistrationEnabled: true,
+      providerRegistrations: [],
+      externalDependencies: [],
+      provisionedFixtures: [],
+      executionOrder: [],
+      operations: {},
+      coverage: {},
+    };
+    fs.writeFileSync(
+      path.join(fixtureWorkDir, "coverage-ledger.json"),
+      `${JSON.stringify(fixtureLedger, null, 2)}\n`,
+      "utf8",
+    );
+    const identityFixture = await provisionExternalFixture({
+      workDir: fixtureWorkDir,
+      kind: "managed-identity",
+      bearerToken: MOCK_TOKEN,
+      pollIntervalMs: 1,
+    });
+    expect(identityFixture.kind).toBe("managed-identity");
+    expect(managedIdentityRegisterPostCount).toBe(1);
+    const persistedFixtureLedger = JSON.parse(
+      fs.readFileSync(path.join(fixtureWorkDir, "coverage-ledger.json"), "utf8"),
+    ) as CoverageLedger;
+    expect(
+      persistedFixtureLedger.providerRegistrations?.find(
+        (r) => r.providerNamespace === "Microsoft.ManagedIdentity",
+      )?.action,
+    ).toBe("registered");
   });
 
   it("compiles multi-resource ARM TypeSpec in-memory and builds a parent-child-delete-purge DAG with .tsp:line provenance", async () => {
@@ -1570,6 +1891,89 @@ interface PrivateConns {
       ),
     ).toBe(false);
 
+    // When spec declares Location LRO header: returning BOTH Location and Azure-AsyncOperation is valid in ARM (no LRO-HEADER-DRIFT),
+    // while returning ONLY Azure-AsyncOperation without Location MUST still flag LRO-HEADER-DRIFT.
+    const locationDeclaredContract = {
+      ...vaultPutContract,
+      declaredResponseHeaders: { "202": ["location", "retry-after"] },
+      requiredResponseHeaderAlternatives: { "202": [["location"]] },
+      declaredStatusCodes: ["200", "202", "204"],
+    };
+    const bothHeadersDiscrepancies = analyzeBehavioralDiscrepancies({
+      contract: locationDeclaredContract,
+      expectError: false,
+      exchanges: [
+        {
+          step: "initial",
+          timestamp: new Date().toISOString(),
+          durationMs: 10,
+          request: {
+            method: "DELETE",
+            url: `${baseUrl}/subscriptions/${REAL_SUB_ID}/resourceGroups/rg-arm-blackbox-test/providers/Microsoft.V2Vault/vaults/v-del?api-version=2025-03-01`,
+            headers: {},
+          },
+          response: {
+            status: 202,
+            headers: {
+              location: `${baseUrl}/monitors/loc-1`,
+              "azure-asyncoperation": `${baseUrl}/monitors/async-1`,
+            },
+          },
+        },
+      ],
+      observedLro: {
+        detected: true,
+        detectionSignals: ["azure-asyncoperation", "location", "status-202"],
+        pollingHeaderUsed: "azure-asyncoperation",
+        pollCount: 1,
+        completionStatus: "succeeded",
+        terminalProvisioningState: "Succeeded",
+      },
+      requestSchemaErrors: [],
+      responseSchemaErrors: [],
+    });
+    expect(
+      bothHeadersDiscrepancies.some((d) => d.ruleId === DISCREPANCY_RULES.LRO_HEADER_DRIFT),
+    ).toBe(false);
+
+    const asyncOnlyDiscrepancies = analyzeBehavioralDiscrepancies({
+      contract: locationDeclaredContract,
+      expectError: false,
+      exchanges: [
+        {
+          step: "initial",
+          timestamp: new Date().toISOString(),
+          durationMs: 10,
+          request: {
+            method: "DELETE",
+            url: `${baseUrl}/subscriptions/${REAL_SUB_ID}/resourceGroups/rg-arm-blackbox-test/providers/Microsoft.V2Vault/vaults/v-del?api-version=2025-03-01`,
+            headers: {},
+          },
+          response: {
+            status: 202,
+            headers: {
+              "azure-asyncoperation": `${baseUrl}/monitors/async-1`,
+            },
+          },
+        },
+      ],
+      observedLro: {
+        detected: true,
+        detectionSignals: ["azure-asyncoperation", "status-202"],
+        pollingHeaderUsed: "azure-asyncoperation",
+        pollCount: 1,
+        completionStatus: "succeeded",
+        terminalProvisioningState: "Succeeded",
+      },
+      requestSchemaErrors: [],
+      responseSchemaErrors: [],
+    });
+    expect(
+      asyncOnlyDiscrepancies.some(
+        (d) => d.ruleId === DISCREPANCY_RULES.LRO_HEADER_DRIFT && d.severity === "warning",
+      ),
+    ).toBe(true);
+
     // Ambiguous multi-project root directory is rejected (#8112)!
     const multiRoot = path.join(tempRoot, "multi-spec-root", "resource-manager");
     fs.mkdirSync(path.join(multiRoot, "SubA"), { recursive: true });
@@ -1655,11 +2059,47 @@ interface PrivateConns {
     );
     expect(stylesText).toContain(".pagination-bar");
     expect(stylesText).toContain(".disc-category-strip");
+    expect(stylesText).toContain(".source-ref-pill");
+    expect(stylesText).toContain(".source-ref-switch");
+    expect(stylesText).toContain(".source-ref-file-link");
+    expect(stylesText).toContain(".disc-box-interactive");
+    expect(stylesText).toContain(".json-code-view");
+    expect(stylesText).toContain(".json-line.highlight");
+    expect(stylesText).toContain(".pin-jump-btn");
+    expect(stylesText).toContain(".tsp-snippet");
     const appJsText = fs.readFileSync(path.join(finalReport.htmlDir!, "assets", "app.js"), "utf8");
     expect(appJsText).toContain("renderPaginationBar");
     expect(appJsText).toContain("paginateItems");
     expect(appJsText).toContain("resetPaginationPages");
     expect(appJsText).toContain("API_QUALITY_CATEGORY_ORDER");
+    expect(appJsText).toContain("renderSourceRefChipsHtml");
+    expect(appJsText).toContain("renderTypeSpecSnippetHtml");
+    expect(appJsText).toContain("bindSourceRefSwitchers");
+    expect(appJsText).toContain("renderInlineExamplesHtml");
+    expect(appJsText).toContain("formatJsonLinesWithPaths");
+    expect(appJsText).toContain("resolveDiscrepancyExampleTargets");
+    expect(appJsText).toContain("centerPinnedLineInCodeBox");
+
+    // Verify symbol-level AST provenance on SCHEMA-RESPONSE-DRIFT (every ref has a snippet, and operation ref contains complete declaration)!
+    const listSchemaDisc = finalReport.report.discrepancies.find(
+      (d) =>
+        d.operationId === "Vaults_ListByResourceGroup" &&
+        d.ruleId === DISCREPANCY_RULES.SCHEMA_RESPONSE_DRIFT,
+    );
+    expect(listSchemaDisc?.evidence?.statusCode).toBe(200);
+    expect(listSchemaDisc?.relatedLocations?.some((r) => r.role === "property")).toBe(true);
+    expect(listSchemaDisc?.relatedLocations?.every((r) => (r.snippet?.lines.length ?? 0) > 0)).toBe(
+      true,
+    );
+    const listOpRef = listSchemaDisc?.relatedLocations?.find((r) => r.role === "operation");
+    expect(listOpRef?.snippet?.lines.join("\n")).toContain(";");
+    const portalDataText = fs.readFileSync(
+      path.join(finalReport.htmlDir!, "assets", "portal-data.json"),
+      "utf8",
+    );
+    expect(portalDataText).not.toContain(tempRoot.replace(/\\/g, "/"));
+    expect(portalDataText).not.toContain(tempRoot.replace(/\\/g, "\\\\"));
+    expect(mdText).toContain("- **TypeSpec Provenance**:");
 
     // Verify API Quality Category classification & byCategory breakdown across all doc categories!
     expect(finalReport.report.discrepancySummary.byCategory).toBeDefined();
@@ -3284,6 +3724,20 @@ op listCloudServiceNics(
       );
 
       // 5. Sharding & execution across shards + custom fixture + sync-200 LRO skip + async-202 expectError + pending===0 gate:
+      updateLedgerAtomically(workDir, (locked) => {
+        locked.providerAutoRegistrationEnabled = true;
+        locked.providerRegistrations = [
+          {
+            providerNamespace: "Microsoft.Network",
+            initialState: "Registered",
+            finalState: "Registered",
+            action: "already_registered",
+            startedAt: new Date().toISOString(),
+            completedAt: new Date().toISOString(),
+            attemptCount: 1,
+          },
+        ];
+      });
       const manifest = partitionLedgerIntoShards({
         workDir,
         shardCount: 2,
@@ -3295,6 +3749,15 @@ op listCloudServiceNics(
         const sLedger = JSON.parse(
           fs.readFileSync(path.join(s.workDir, "coverage-ledger.json"), "utf8"),
         ) as CoverageLedger;
+        expect(sLedger.providerAutoRegistrationEnabled).toBe(true);
+        expect(sLedger.providerRegistrations?.[0]?.providerNamespace).toBe("Microsoft.Network");
+        // Disable live provider registration for the remainder of this fixture-focused mock test.
+        sLedger.providerAutoRegistrationEnabled = false;
+        fs.writeFileSync(
+          path.join(s.workDir, "coverage-ledger.json"),
+          `${JSON.stringify(sLedger, null, 2)}\n`,
+          "utf8",
+        );
         for (const opId of Object.keys(sLedger.coverage)) {
           unionShardOps.add(opId);
         }

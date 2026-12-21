@@ -42,6 +42,15 @@ node .github/skills/azure-arm-blackbox-test/scripts/cli.ts <subcommand> [options
      --work-dir <work-dir>
    ```
 
+   `--check-live-provider` is a deterministic live preflight. It queries the target RP's
+   subscription registration state, supported resource types/API versions, and recommended
+   locations. When the target RP is not registered, the harness sends the exact ARM provider
+   registration request and waits until the state becomes `Registered` before continuing.
+   Provider registration is subscription-scoped and persists after disposable RG teardown.
+   The caller must have `Microsoft.Resources/subscriptions/providers/register/action` (or an
+   equivalent role permission). Use `--skip-provider-registration` with
+   `--check-live-provider` when metadata-only/read-only discovery is required.
+
    _(Optional Canary / EUAP / Dogfood / Sovereign cloud target: pass `--arm-base-url <https-url>`, `--arm-token-resource <audience>`, or `--allowed-arm-origins <csv>`. Optional `--resource-filter <csv>` narrows discovery while automatically retaining transitive intra-RP `create`/`delete` prerequisites ONLY when the user explicitly asked for a subset.)_
 
    Inspect the JSON output and `<work-dir>/coverage-ledger.json`:
@@ -85,6 +94,13 @@ node .github/skills/azure-arm-blackbox-test/scripts/cli.ts <subcommand> [options
      --api-version 2023-07-01 \
      --body-file <work-dir>/requests/kv-fixture.json
    ```
+
+   When target-provider auto-registration was enabled during `discover`, each fixture command
+   also deterministically registers only the RP it is about to provision (for example
+   `Microsoft.ManagedIdentity`, `Microsoft.Network`, or the namespace parsed from a custom
+   `providers/<Namespace>/...` path). Registration is idempotent and occurs before the fixture
+   PUT. Pass `--skip-provider-registration` to an individual `fixture` command to suppress that
+   just-in-time registration.
 
    _(Provision `private-endpoint` fixtures mid-loop after the parent target RP resource is created so you can pass `--target-resource-id <resourceId> --group-ids <groupId>`.)_
 

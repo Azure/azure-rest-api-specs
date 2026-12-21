@@ -660,6 +660,397 @@ export const REPORT_PORTAL_APP_JS = `(function () {
     }
   }
 
+  function getNormalizedSourceRefs(d) {
+    const refs =
+      Array.isArray(d.sourceRefs) && d.sourceRefs.length > 0
+        ? d.sourceRefs
+        : d.sourceLabel
+          ? [
+              {
+                role: "operation",
+                symbol: d.operationId,
+                sourceLabel: d.sourceLabel,
+                githubSourceUrl: d.githubSourceUrl,
+              },
+            ]
+          : [];
+    return refs.slice(0, 6);
+  }
+
+  function findDefaultSnippetIndex(refs) {
+    const idx = refs.findIndex(
+      (r) => r.snippet && Array.isArray(r.snippet.lines) && r.snippet.lines.length > 0,
+    );
+    return idx >= 0 ? idx : 0;
+  }
+
+  function renderSourceRefChipsHtml(d, groupId, activeIdx) {
+    const refs = getNormalizedSourceRefs(d);
+    if (refs.length === 0) {
+      return "";
+    }
+    const roleLabelMap = {
+      definition: "Type Definition",
+      property: "Property",
+      operation: "Operation",
+    };
+    const hasAnySnippet = refs.some(
+      (r) => r.snippet && Array.isArray(r.snippet.lines) && r.snippet.lines.length > 0,
+    );
+    const chipsHtml = refs
+      .map((ref, idx) => {
+        const role = ref.role || "operation";
+        const roleLabel = roleLabelMap[role] || role;
+        const url = safeHttpsUrl(ref.githubSourceUrl);
+        const isActive = hasAnySnippet && idx === activeIdx;
+        const hasSnippet = Boolean(
+          ref.snippet && Array.isArray(ref.snippet.lines) && ref.snippet.lines.length > 0,
+        );
+        const switchHtml = hasSnippet
+          ? \`<button type="button" class="source-ref-switch" data-snippet-group="\${esc(groupId)}" data-snippet-idx="\${idx}" aria-pressed="\${isActive ? "true" : "false"}" title="Display \${esc(roleLabel)} TypeSpec snippet"><span class="source-ref-role">\${esc(roleLabel)}</span><code>\${esc(ref.symbol || d.operationId)}</code></button>\`
+          : \`<span class="source-ref-label"><span class="source-ref-role">\${esc(roleLabel)}</span><code>\${esc(ref.symbol || d.operationId)}</code></span>\`;
+        const fileLinkHtml = ref.sourceLabel
+          ? url
+            ? \`<a class="source-ref-file-link" href="\${esc(url)}" target="_blank" rel="noopener noreferrer" title="Open \${esc(ref.sourceLabel)} on GitHub">\${esc(ref.sourceLabel)} ↗</a>\`
+            : \`<span class="source-ref-file-label">\${esc(ref.sourceLabel)}</span>\`
+          : "";
+        return \`<span class="source-ref-pill role-\${esc(role)}\${isActive ? " active" : ""}">\${switchHtml}\${fileLinkHtml}</span>\`;
+      })
+      .join("");
+    return \`<div class="source-refs-row">\${chipsHtml}</div>\`;
+  }
+
+  function renderSnippetInnerHtml(snippet) {
+    if (!snippet || !Array.isArray(snippet.lines) || snippet.lines.length === 0) {
+      return "";
+    }
+    const { startLine, highlightLine, lines } = snippet;
+    const rowsHtml = lines
+      .map((lineText, idx) => {
+        const lineNum = Number(startLine) + idx;
+        const isHl = lineNum === Number(highlightLine);
+        return \`<div class="tsp-snippet-line\${isHl ? " highlight" : ""}"><span class="tsp-snippet-ln">\${lineNum}</span><span>\${esc(lineText)}</span></div>\`;
+      })
+      .join("");
+    return \`<div class="tsp-snippet" aria-label="TypeSpec source excerpt">\${rowsHtml}</div>\`;
+  }
+
+  function renderTypeSpecSnippetHtml(d, groupId, activeIdx) {
+    const refs = getNormalizedSourceRefs(d);
+    const activeRef = refs[activeIdx];
+    const inner = renderSnippetInnerHtml(activeRef?.snippet);
+    if (!inner && !refs.some((r) => r.snippet && r.snippet.lines?.length > 0)) {
+      return "";
+    }
+    return \`<div class="tsp-snippet-slot" data-snippet-slot="\${esc(groupId)}">\${inner}</div>\`;
+  }
+
+  function bindSourceRefSwitchers(rootEl, groupMap) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll("[data-snippet-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const groupId = btn.getAttribute("data-snippet-group");
+        const idx = Number(btn.getAttribute("data-snippet-idx"));
+        const d = groupMap.get(groupId);
+        if (!d || !Number.isInteger(idx)) return;
+        const refs = getNormalizedSourceRefs(d);
+        const chosen = refs[idx];
+        const slot = rootEl.querySelector(\`[data-snippet-slot="\${CSS.escape(groupId)}"]\`);
+        if (slot) {
+          slot.innerHTML = renderSnippetInnerHtml(chosen?.snippet);
+        }
+        rootEl.querySelectorAll(\`[data-snippet-group="\${CSS.escape(groupId)}"]\`).forEach((b) => {
+          const isMatch = Number(b.getAttribute("data-snippet-idx")) === idx;
+          b.setAttribute("aria-pressed", isMatch ? "true" : "false");
+          const pill = b.closest(".source-ref-pill");
+          if (pill) {
+            pill.classList.toggle("active", isMatch);
+          }
+        });
+      });
+    });
+  }
+
+  function findOperationByIds(serviceId, operationId) {
+    const svc = state.bundle?.services?.find((s) => s.serviceId === serviceId);
+    return svc?.operations?.find((o) => o.operationId === operationId) || null;
+  }
+
+  function normalizeJsonPointerPath(rawPath) {
+    return String(rawPath || "")
+      .replace(/^\\$\\.?/, "")
+      .replace(/\\[(\\d+)\\]/g, ".$1")
+      .replace(/\\.+/g, ".")
+      .replace(/^\\.|\\.$/g, "");
+  }
+
+  function formatJsonLinesWithPaths(rootValue) {
+    const out = [];
+    const pushLine = (text, pathStr) => {
+      const normalized = normalizeJsonPointerPath(pathStr);
+      out.push({
+        lineNum: out.length + 1,
+        text,
+        path: normalized,
+        lowerPath: normalized.toLowerCase(),
+      });
+    };
+    const isSimple = (v) =>
+      v === null ||
+      typeof v !== "object" ||
+      (Array.isArray(v) ? v.length === 0 : Object.keys(v).length === 0);
+
+    const walk = (val, currentPath, indent, keyPrefix, trailingComma) => {
+      if (isSimple(val)) {
+        const serialized =
+          val === undefined ? "null" : Array.isArray(val) ? "[]" : typeof val === "object" && val !== null ? "{}" : JSON.stringify(val);
+        pushLine(\`\${indent}\${keyPrefix}\${serialized}\${trailingComma}\`, currentPath);
+        return;
+      }
+      if (Array.isArray(val)) {
+        pushLine(\`\${indent}\${keyPrefix}[\`, currentPath);
+        for (let i = 0; i < val.length; i++) {
+          const childPath = currentPath ? \`\${currentPath}.\${i}\` : String(i);
+          const comma = i < val.length - 1 ? "," : "";
+          walk(val[i], childPath, \`\${indent}  \`, "", comma);
+        }
+        pushLine(\`\${indent}]\${trailingComma}\`, "");
+        return;
+      }
+      const entries = Object.entries(val).filter(([, v]) => v !== undefined);
+      if (entries.length === 0) {
+        pushLine(\`\${indent}\${keyPrefix}{}\${trailingComma}\`, currentPath);
+        return;
+      }
+      pushLine(\`\${indent}\${keyPrefix}{\`, currentPath);
+      for (let i = 0; i < entries.length; i++) {
+        const [k, v] = entries[i];
+        const childPath = currentPath ? \`\${currentPath}.\${k}\` : k;
+        const comma = i < entries.length - 1 ? "," : "";
+        walk(v, childPath, \`\${indent}  \`, \`\${JSON.stringify(k)}: \`, comma);
+      }
+      pushLine(\`\${indent}}\${trailingComma}\`, "");
+    };
+
+    walk(rootValue, "", "", "", "");
+    return out;
+  }
+
+  function resolveDiscrepancyExampleTargets(d, exampleContent) {
+    if (!d || !exampleContent || typeof exampleContent !== "object") {
+      return [];
+    }
+    const responsesObj =
+      exampleContent.responses && typeof exampleContent.responses === "object"
+        ? exampleContent.responses
+        : {};
+    const availableStatuses = Object.keys(responsesObj);
+    const ev = d.evidence && typeof d.evidence === "object" ? d.evidence : {};
+
+    let statusCandidate =
+      ev.statusCode ?? ev.initialStatus ?? ev.actualStatusCode ?? ev.status ?? null;
+    if (statusCandidate === null || statusCandidate === undefined) {
+      const m =
+        String(d.specExpectation || "").match(/(?:HTTP|on)\\s+(\\d{3})\\b/i) ||
+        String(d.summary || "").match(/(?:HTTP|on)\\s+(\\d{3})\\b/i);
+      if (m) statusCandidate = m[1];
+    }
+    const statusStr = statusCandidate !== null && statusCandidate !== undefined ? String(statusCandidate) : null;
+    const targetStatuses =
+      statusStr && availableStatuses.includes(statusStr)
+        ? [statusStr]
+        : availableStatuses.length > 0
+          ? availableStatuses
+          : statusStr
+            ? [statusStr]
+            : [];
+
+    const paramsObj =
+      exampleContent.parameters && typeof exampleContent.parameters === "object"
+        ? exampleContent.parameters
+        : {};
+    const bodyParamKey = Object.keys(paramsObj).find(
+      (k) => paramsObj[k] && typeof paramsObj[k] === "object" && !Array.isArray(paramsObj[k]),
+    );
+
+    const targets = [];
+    const seen = new Set();
+    const addTarget = (pathStr, caseInsensitive = false) => {
+      const norm = normalizeJsonPointerPath(pathStr);
+      if (!norm) return;
+      const key = \`\${caseInsensitive ? norm.toLowerCase() : norm}::\${caseInsensitive}\`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      targets.push({ path: norm, lowerPath: norm.toLowerCase(), caseInsensitive });
+    };
+
+    const rule = d.ruleId;
+    if (rule === "SCHEMA-RESPONSE-DRIFT") {
+      const issues = Array.isArray(ev.issues) ? ev.issues : [];
+      if (issues.length > 0) {
+        for (const issue of issues) {
+          const rawP = normalizeJsonPointerPath(issue?.path);
+          if (!rawP) continue;
+          for (const st of targetStatuses) {
+            if (rawP === "response.body") {
+              addTarget(\`responses.\${st}.body\`);
+            } else if (rawP.startsWith("response.body.")) {
+              addTarget(\`responses.\${st}.body.\${rawP.slice("response.body.".length)}\`);
+            } else if (rawP === "response.headers") {
+              addTarget(\`responses.\${st}.headers\`);
+            } else if (rawP.startsWith("response.headers.")) {
+              addTarget(\`responses.\${st}.headers.\${rawP.slice("response.headers.".length)}\`, true);
+            } else if (rawP.startsWith("request.body.") && bodyParamKey) {
+              addTarget(\`parameters.\${bodyParamKey}.\${rawP.slice("request.body.".length)}\`);
+            } else {
+              addTarget(\`responses.\${st}.body.\${rawP}\`);
+            }
+          }
+        }
+      } else {
+        for (const st of targetStatuses) {
+          addTarget(\`responses.\${st}.body\`);
+        }
+      }
+    } else if (rule === "LRO-HEADER-DRIFT" || rule === "LRO-UNDECLARED") {
+      const pollingOrder = ["azure-asyncoperation", "operation-location", "location"];
+      const declaredLower = Array.isArray(ev.declaredHeaders)
+        ? ev.declaredHeaders.map((h) => String(h).toLowerCase())
+        : [];
+      for (const st of targetStatuses) {
+        const hdrs =
+          responsesObj[st] && typeof responsesObj[st].headers === "object" && responsesObj[st].headers
+            ? responsesObj[st].headers
+            : null;
+        let matchedAny = false;
+        if (hdrs) {
+          const lowerKeys = Object.keys(hdrs).map((k) => k.toLowerCase());
+          // Prioritize unexpected polling header first, then any present polling header.
+          const prioritized = [
+            ...pollingOrder.filter((h) => lowerKeys.includes(h) && !declaredLower.includes(h)),
+            ...pollingOrder.filter((h) => lowerKeys.includes(h)),
+          ];
+          for (const h of prioritized) {
+            addTarget(\`responses.\${st}.headers.\${h}\`, true);
+            matchedAny = true;
+            if (rule === "LRO-HEADER-DRIFT") break;
+          }
+          if (!matchedAny) {
+            addTarget(\`responses.\${st}.headers\`);
+            matchedAny = true;
+          }
+        }
+        if (rule === "LRO-UNDECLARED") {
+          const bodyObj = responsesObj[st]?.body;
+          if (bodyObj && typeof bodyObj === "object" && bodyObj.properties?.provisioningState !== undefined) {
+            addTarget(\`responses.\${st}.body.properties.provisioningState\`);
+            matchedAny = true;
+          }
+        }
+        if (!matchedAny) {
+          addTarget(\`responses.\${st}\`);
+        }
+      }
+    } else if (rule === "STATUS-CODE-DRIFT") {
+      for (const st of targetStatuses) {
+        addTarget(\`responses.\${st}\`);
+      }
+    } else if (rule === "PAGEABLE-CONTRACT-DRIFT") {
+      const itemName = ev.declaredPageable?.itemName || "value";
+      for (const st of targetStatuses) {
+        const bodyObj = responsesObj[st]?.body;
+        if (bodyObj && typeof bodyObj === "object" && "nextLink" in bodyObj) {
+          addTarget(\`responses.\${st}.body.nextLink\`);
+        } else if (bodyObj && typeof bodyObj === "object" && itemName in bodyObj) {
+          addTarget(\`responses.\${st}.body.\${itemName}\`);
+        } else {
+          addTarget(\`responses.\${st}.body\`);
+        }
+      }
+    } else if (rule === "PROVISIONING-STATE-DRIFT") {
+      for (const st of targetStatuses) {
+        addTarget(\`responses.\${st}.body.properties.provisioningState\`);
+      }
+    } else if (rule === "ROUNDTRIP-MUTABILITY-DRIFT") {
+      const dropped = Array.isArray(ev.droppedProperties) ? ev.droppedProperties : [];
+      for (const prop of dropped) {
+        if (bodyParamKey) {
+          addTarget(\`parameters.\${bodyParamKey}.\${prop}\`);
+        }
+        for (const st of targetStatuses) {
+          addTarget(\`responses.\${st}.body.\${prop}\`);
+        }
+      }
+    }
+
+    return targets;
+  }
+
+  function centerPinnedLineInCodeBox(codeBox, pinnedIdx = 0) {
+    if (!codeBox) return;
+    const pinnedEls = [...codeBox.querySelectorAll(".json-line.highlight")];
+    if (pinnedEls.length === 0) return;
+    const target = pinnedEls[pinnedIdx % pinnedEls.length];
+    const targetTop = Math.max(
+      0,
+      target.offsetTop - Math.round((codeBox.clientHeight - target.offsetHeight) / 2),
+    );
+    codeBox.scrollTop = targetTop;
+  }
+
+  function centerPinnedLinesInPanel(panelEl) {
+    if (!panelEl) return;
+    panelEl.querySelectorAll(".json-code-view.has-pinned").forEach((codeBox) => {
+      centerPinnedLineInCodeBox(codeBox, 0);
+    });
+  }
+
+  function renderInlineExamplesHtml(examples, discrepancy) {
+    return examples
+      .map((ex, exIdx) => {
+        const obsCodes =
+          Array.isArray(ex.observedStatusCodes) && ex.observedStatusCodes.length > 0
+            ? ex.observedStatusCodes.join(", ")
+            : "";
+        const oavBadge =
+          ex.oavComplete === false
+            ? \`<span class="badge badge-neutral">Wire-Subset\${obsCodes ? \` [\${esc(obsCodes)}]\` : ""}</span>\`
+            : obsCodes
+              ? \`<span class="badge badge-passed">OAV-Complete [\${esc(obsCodes)}]</span>\`
+              : "";
+        const lines = formatJsonLinesWithPaths(ex.content);
+        const targets = resolveDiscrepancyExampleTargets(discrepancy, ex.content);
+        const pinnedLines = [];
+        const rowsHtml = lines
+          .map((ln) => {
+            const isPinned =
+              ln.path.length > 0 &&
+              targets.some((t) =>
+                t.caseInsensitive ? ln.lowerPath === t.lowerPath : ln.path === t.path,
+              );
+            if (isPinned) {
+              pinnedLines.push({ lineNum: ln.lineNum, path: ln.path });
+            }
+            return \`<div class="json-line\${isPinned ? " highlight" : ""}" data-json-line="\${ln.lineNum}"><span class="json-ln">\${ln.lineNum}</span><span>\${esc(ln.text)}</span></div>\`;
+          })
+          .join("");
+        const pinSummary =
+          pinnedLines.length > 0
+            ? \`<button type="button" class="pin-jump-btn" data-pin-jump="\${exIdx}" data-pin-cursor="0" title="Center pinned discrepancy line in view">Pinned: L\${pinnedLines[0].lineNum}\${pinnedLines.length > 1 ? \` (+\${pinnedLines.length - 1})\` : ""} · <code>\${esc(pinnedLines[0].path)}</code></button>\`
+            : "";
+        return \`
+          <div class="disc-inline-example-item" data-example-item="\${exIdx}">
+            <div class="disc-inline-example-header">
+              <span>Redacted Live Example: <code>\${esc(ex.name)}.json</code></span>
+              <span class="disc-inline-example-badges">\${pinSummary}\${oavBadge}</span>
+            </div>
+            <div class="json-code-view\${pinnedLines.length > 0 ? " has-pinned" : ""}" aria-label="Redacted live example JSON">\${rowsHtml}</div>
+          </div>
+        \`;
+      })
+      .join("");
+  }
+
   function renderDiscrepancies(services) {
     const catSelect = document.getElementById("discCategoryFilter");
     const categoryFilter = catSelect ? catSelect.value : "all";
@@ -729,17 +1120,68 @@ export const REPORT_PORTAL_APP_JS = `(function () {
       return;
     }
 
+    const snippetGroupMap = new Map();
     container.innerHTML = pageMeta.pageItems
-      .map((d) => {
-        const srcUrl = safeHttpsUrl(d.githubSourceUrl);
-        const srcHtml = srcUrl
-          ? \`<a href="\${esc(srcUrl)}" target="_blank" rel="noopener noreferrer"><code>\${esc(d.sourceLabel)}</code> ↗</a>\`
-          : d.sourceLabel
-            ? \`<code>\${esc(d.sourceLabel)}</code>\`
-            : "";
+      .map((d, idx) => {
+        const groupId = \`disc-page-\${pageMeta.page}-\${idx}\`;
+        snippetGroupMap.set(groupId, d);
+        const refs = getNormalizedSourceRefs(d);
+        const defaultIdx = findDefaultSnippetIndex(refs);
+        const cat = d.category || "Inconsistency Between API Behavior and API Spec";
         const catBadge = d.category
           ? \`<span class="badge badge-category">\${esc(d.category)}</span>\`
           : "";
+        const sourceRefsHtml = renderSourceRefChipsHtml(d, groupId, defaultIdx);
+        const snippetHtml = renderTypeSpecSnippetHtml(d, groupId, defaultIdx);
+        const isInconsistency = cat === "Inconsistency Between API Behavior and API Spec";
+        const op = isInconsistency ? findOperationByIds(d.serviceId, d.operationId) : null;
+        const examples = op && Array.isArray(op.examples) ? op.examples : [];
+        let liveBoxHtml;
+        if (isInconsistency && examples.length > 0) {
+          liveBoxHtml = \`
+            <div
+              class="disc-box disc-box-interactive"
+              data-live-example-toggle="\${idx}"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              title="Click to show or hide redacted live example"
+            >
+              <div class="disc-box-header">
+                <span class="mini-metric-label">Actual Live Wire Behavior</span>
+                <span class="disc-live-toggle-hint" data-toggle-hint>Show redacted example ▾</span>
+              </div>
+              <div>\${esc(d.actualWireBehavior)}</div>
+              <div class="disc-inline-example hidden" data-live-example-panel>
+                \${renderInlineExamplesHtml(examples, d)}
+              </div>
+            </div>
+          \`;
+        } else if (isInconsistency && op) {
+          liveBoxHtml = \`
+            <div
+              class="disc-box disc-box-interactive"
+              data-disc-open-svc="\${esc(d.serviceId)}"
+              data-disc-open-op="\${esc(d.operationId)}"
+              role="button"
+              tabindex="0"
+              title="Open sanitized wire trace for this operation"
+            >
+              <div class="disc-box-header">
+                <span class="mini-metric-label">Actual Live Wire Behavior</span>
+                <span class="disc-live-toggle-hint">Inspect wire trace ↗</span>
+              </div>
+              <div>\${esc(d.actualWireBehavior)}</div>
+            </div>
+          \`;
+        } else {
+          liveBoxHtml = \`
+            <div class="disc-box">
+              <div class="mini-metric-label">Actual Live Wire Behavior</div>
+              <div>\${esc(d.actualWireBehavior)}</div>
+            </div>
+          \`;
+        }
         return \`
           <article class="disc-card \${esc(d.severity)}">
             <div class="disc-header">
@@ -747,26 +1189,96 @@ export const REPORT_PORTAL_APP_JS = `(function () {
                 <span class="badge badge-\${esc(d.severity)}">\${esc(String(d.severity).toUpperCase())}</span>
                 \${catBadge}
                 <strong><code>\${esc(d.ruleId)}</code></strong> —
-                <code>\${esc(d.operationId)}</code>
-                \${srcHtml ? \`(\${srcHtml})\` : ""}
+                <button type="button" class="op-link-btn" data-disc-open-svc="\${esc(d.serviceId)}" data-disc-open-op="\${esc(d.operationId)}" title="Inspect live wire exchanges and example"><code>\${esc(d.operationId)}</code></button>
               </div>
               <span class="version-tag">\${esc(d.providerNamespace)} @ \${esc(d.apiVersion)}</span>
             </div>
             <div><strong>\${esc(d.summary)}</strong></div>
+            \${sourceRefsHtml}
             <div class="disc-grid">
               <div class="disc-box">
                 <div class="mini-metric-label">TypeSpec Expectation</div>
                 <div>\${esc(d.specExpectation)}</div>
+                \${snippetHtml}
               </div>
-              <div class="disc-box">
-                <div class="mini-metric-label">Actual Live Wire Behavior</div>
-                <div>\${esc(d.actualWireBehavior)}</div>
-              </div>
+              \${liveBoxHtml}
             </div>
           </article>
         \`;
       })
       .join("");
+
+    bindSourceRefSwitchers(container, snippetGroupMap);
+
+    container.querySelectorAll("[data-live-example-toggle]").forEach((box) => {
+      const toggle = () => {
+        const panel = box.querySelector("[data-live-example-panel]");
+        const hint = box.querySelector("[data-toggle-hint]");
+        if (!panel) return;
+        const willExpand = panel.classList.contains("hidden");
+        panel.classList.toggle("hidden", !willExpand);
+        box.classList.toggle("expanded", willExpand);
+        box.setAttribute("aria-expanded", willExpand ? "true" : "false");
+        if (hint) {
+          hint.textContent = willExpand
+            ? "Hide redacted example ▴"
+            : "Show redacted example ▾";
+        }
+        if (willExpand) {
+          requestAnimationFrame(() => centerPinnedLinesInPanel(panel));
+        }
+      };
+      box.querySelectorAll("[data-pin-jump]").forEach((jumpBtn) => {
+        jumpBtn.addEventListener("click", (evt) => {
+          evt.stopPropagation();
+          const item = jumpBtn.closest("[data-example-item]");
+          const codeBox = item?.querySelector(".json-code-view");
+          if (!codeBox) return;
+          const pinnedCount = codeBox.querySelectorAll(".json-line.highlight").length;
+          if (pinnedCount === 0) return;
+          const cur = Number(jumpBtn.getAttribute("data-pin-cursor") || "0");
+          const next = pinnedCount > 1 ? (cur + 1) % pinnedCount : 0;
+          jumpBtn.setAttribute("data-pin-cursor", String(next));
+          centerPinnedLineInCodeBox(codeBox, next);
+        });
+      });
+      box.addEventListener("click", (evt) => {
+        if (evt.target instanceof Element && evt.target.closest("[data-live-example-panel]")) {
+          return;
+        }
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (sel && sel.toString().length > 0) {
+          return;
+        }
+        toggle();
+      });
+      box.addEventListener("keydown", (evt) => {
+        if (evt.target !== box) return;
+        if (evt.key === "Enter" || evt.key === " ") {
+          evt.preventDefault();
+          toggle();
+        }
+      });
+    });
+
+    container.querySelectorAll("[data-disc-open-op]").forEach((el) => {
+      const open = () => {
+        openOperationDrawer(
+          el.getAttribute("data-disc-open-svc"),
+          el.getAttribute("data-disc-open-op"),
+          el,
+        );
+      };
+      el.addEventListener("click", open);
+      if (el.tagName !== "BUTTON") {
+        el.addEventListener("keydown", (evt) => {
+          if (evt.key === "Enter" || evt.key === " ") {
+            evt.preventDefault();
+            open();
+          }
+        });
+      }
+    });
   }
 
   function setBackgroundInert(inert) {
@@ -868,20 +1380,27 @@ export const REPORT_PORTAL_APP_JS = `(function () {
             .join("")
         : '<p class="muted">No positive 2xx live example recorded for this operation.</p>';
 
+    const drawerSnippetGroupMap = new Map();
     const discHtml =
       opDiscrepancies.length > 0
         ? \`
           <h4>Detected Discrepancies (\${opDiscrepancies.length})</h4>
           \${opDiscrepancies
-            .map(
-              (d) => \`
+            .map((d, idx) => {
+              const groupId = \`drawer-disc-\${idx}\`;
+              drawerSnippetGroupMap.set(groupId, d);
+              const refs = getNormalizedSourceRefs(d);
+              const defaultIdx = findDefaultSnippetIndex(refs);
+              return \`
               <div class="disc-card \${esc(d.severity)}" style="margin-bottom:10px">
                 \${d.category ? \`<span class="badge badge-category">\${esc(d.category)}</span> \` : ""}
                 <strong><code>\${esc(d.ruleId)}</code></strong>: \${esc(d.summary)}
-                <div class="muted" style="margin-top:4px">Live: \${esc(d.actualWireBehavior)}</div>
+                \${renderSourceRefChipsHtml(d, groupId, defaultIdx)}
+                \${renderTypeSpecSnippetHtml(d, groupId, defaultIdx)}
+                <div class="muted" style="margin-top:6px">Live: \${esc(d.actualWireBehavior)}</div>
               </div>
-            \`,
-            )
+            \`;
+            })
             .join("")}
         \`
         : "";
@@ -943,6 +1462,8 @@ export const REPORT_PORTAL_APP_JS = `(function () {
       </div>
       \${exampleHtml}
     \`;
+
+    bindSourceRefSwitchers(document.getElementById("drawerBody"), drawerSnippetGroupMap);
 
     setBackgroundInert(true);
     document.getElementById("drawerBackdrop").classList.remove("hidden");

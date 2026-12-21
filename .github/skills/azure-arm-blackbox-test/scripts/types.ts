@@ -30,6 +30,19 @@ export interface TypeSpecSourceLocation {
   column: number;
 }
 
+export interface TypeSpecSourceSnippet {
+  startLine: number;
+  highlightLine: number;
+  lines: string[];
+}
+
+export interface TypeSpecSourceReference {
+  role: "definition" | "property" | "operation";
+  symbol: string;
+  location: TypeSpecSourceLocation;
+  snippet?: TypeSpecSourceSnippet;
+}
+
 export interface ExternalDependencyHint {
   propertyPath: string;
   providerNamespace?: string;
@@ -119,6 +132,16 @@ export interface ProviderLiveMetadata {
   resourceTypes: ProviderResourceTypeMetadata[];
   targetVersionSupportedOnArm: boolean;
   recommendedLocations: string[];
+}
+
+export interface ProviderRegistrationRecord {
+  providerNamespace: string;
+  initialState: string;
+  finalState: string;
+  action: "already_registered" | "waited_for_existing_registration" | "registered";
+  startedAt: string;
+  completedAt: string;
+  attemptCount: number;
 }
 
 export type OperationCoverageStatus =
@@ -248,6 +271,8 @@ export interface CoverageLedger {
   disposableResourceGroup?: DisposableResourceGroupState;
   mergedShardResourceGroups?: DisposableResourceGroupState[];
   providerLiveMetadata?: ProviderLiveMetadata;
+  providerAutoRegistrationEnabled?: boolean;
+  providerRegistrations?: ProviderRegistrationRecord[];
   externalDependencies: ExternalDependencyHint[];
   provisionedFixtures: ProvisionedFixture[];
   runtimeState?: LedgerRuntimeState;
@@ -311,6 +336,7 @@ export interface BehavioralDiscrepancy {
   severity: DiscrepancySeverity;
   operationId: string;
   sourceLocation?: TypeSpecSourceLocation;
+  relatedLocations?: TypeSpecSourceReference[];
   summary: string;
   specExpectation: string;
   actualWireBehavior: string;
@@ -322,6 +348,10 @@ export interface TypeSpecSchemaIssue {
   message: string;
   path: string;
   severity: "error" | "warning";
+  sourceLocation?: TypeSpecSourceLocation;
+  symbolName?: string;
+  propertyLocation?: TypeSpecSourceLocation;
+  propertySymbol?: string;
 }
 
 export interface ObservedLroBehavior {

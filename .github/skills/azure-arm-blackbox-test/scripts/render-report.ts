@@ -11,8 +11,12 @@ import {
 import { renderLocalHtmlReportBundle } from "./render-html-report.ts";
 import {
   API_QUALITY_CATEGORIES,
+  DISCREPANCY_RULES,
   type BehavioralDiscrepancy,
   type CoverageLedger,
+  type TypeSpecSourceLocation,
+  type TypeSpecSourceReference,
+  type TypeSpecSourceSnippet,
 } from "./types.ts";
 
 export interface BlackboxSummaryReport {
@@ -83,6 +87,183 @@ function formatSourceLoc(
   return `${rel}:${loc.line}`;
 }
 
+function scanCompleteOperationEndLine(
+  allLines: string[],
+  startScanLine: number,
+  maxEndLine: number,
+): { endLine: number; truncated: boolean } {
+  let depth = 0;
+  let inBlockComment = false;
+  let inTripleString = false;
+
+  for (let lineNum = startScanLine; lineNum <= maxEndLine; lineNum++) {
+    const line = allLines[lineNum - 1];
+    let inString = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      const next = i + 1 < line.length ? line[i + 1] : "";
+      const next2 = i + 2 < line.length ? line[i + 2] : "";
+
+      if (inBlockComment) {
+        if (ch === "*" && next === "/") {
+          inBlockComment = false;
+          i++;
+        }
+        continue;
+      }
+      if (inTripleString) {
+        if (ch === '"' && next === '"' && next2 === '"') {
+          inTripleString = false;
+          i += 2;
+        }
+        continue;
+      }
+      if (inString) {
+        if (ch === "\\") {
+          i++;
+        } else if (ch === '"') {
+          inString = false;
+        }
+        continue;
+      }
+
+      if (ch === "/" && next === "/") {
+        break;
+      }
+      if (ch === "/" && next === "*") {
+        inBlockComment = true;
+        i++;
+        continue;
+      }
+      if (ch === '"' && next === '"' && next2 === '"') {
+        inTripleString = true;
+        i += 2;
+        continue;
+      }
+      if (ch === '"') {
+        inString = true;
+        continue;
+      }
+      if (ch === "=" && next === ">") {
+        i++;
+        continue;
+      }
+      if (ch === "<" || ch === "(" || ch === "{" || ch === "[") {
+        depth++;
+      } else if (ch === ">" || ch === ")" || ch === "}" || ch === "]") {
+        depth = Math.max(0, depth - 1);
+      } else if (ch === ";" && depth === 0) {
+        return { endLine: lineNum, truncated: false };
+      }
+    }
+  }
+  return { endLine: maxEndLine, truncated: maxEndLine < allLines.length };
+}
+
+function readBoundedTypeSpecSnippet(
+  typespecProjectDir: string,
+  loc: TypeSpecSourceLocation | undefined,
+  fileLinesCache: Map<string, string[] | null>,
+  role: TypeSpecSourceReference["role"] = "definition",
+): TypeSpecSourceSnippet | undefined {
+  if (!loc || !loc.file || loc.line <= 0) {
+    return undefined;
+  }
+  const resolvedFile = path.resolve(loc.file);
+  const resolvedProject = path.resolve(typespecProjectDir);
+  const normFile = resolvedFile.replace(/\\/g, "/").toLowerCase();
+  const normProject = resolvedProject.replace(/\\/g, "/").toLowerCase();
+  // Only read .tsp source files inside the TypeSpec project (or specification/ tree) so arbitrary paths are never read.
+  if (
+    !normFile.endsWith(".tsp") ||
+    (!normFile.startsWith(`${normProject}/`) && !normFile.includes("/specification/"))
+  ) {
+    return undefined;
+  }
+
+  let allLines = fileLinesCache.get(resolvedFile);
+  if (allLines === undefined) {
+    try {
+      allLines = fs.existsSync(resolvedFile)
+        ? fs.readFileSync(resolvedFile, "utf8").split(/\r?\n/)
+        : null;
+    } catch {
+      allLines = null;
+    }
+    fileLinesCache.set(resolvedFile, allLines);
+  }
+  if (!allLines || loc.line > allLines.length) {
+    return undefined;
+  }
+
+  if (role === "operation") {
+    const MAX_OPERATION_SNIPPET_LINES = 40;
+    let startLine = loc.line;
+    let upBalance = 0;
+    for (let probe = loc.line - 1; probe >= Math.max(1, loc.line - 15); probe--) {
+      const trimmed = allLines[probe - 1].trim();
+      if (!trimmed || trimmed.endsWith(";") || trimmed.endsWith("{") || trimmed.endsWith("*/")) {
+        break;
+      }
+      if (upBalance > 0) {
+        startLine = probe;
+        for (const ch of trimmed) {
+          if (ch === ")" || ch === "}" || ch === "]") upBalance++;
+          else if (ch === "(" || ch === "{" || ch === "[") upBalance = Math.max(0, upBalance - 1);
+        }
+        continue;
+      }
+      if (trimmed.startsWith("@") || trimmed.startsWith("#")) {
+        startLine = probe;
+        continue;
+      }
+      if (trimmed === ")" || trimmed === "})" || trimmed === "])") {
+        startLine = probe;
+        for (const ch of trimmed) {
+          if (ch === ")" || ch === "}" || ch === "]") upBalance++;
+          else if (ch === "(" || ch === "{" || ch === "[") upBalance = Math.max(0, upBalance - 1);
+        }
+        continue;
+      }
+      break;
+    }
+    const maxEndLine = Math.min(allLines.length, startLine + MAX_OPERATION_SNIPPET_LINES - 1);
+    const { endLine, truncated } = scanCompleteOperationEndLine(allLines, loc.line, maxEndLine);
+    const lines = allLines.slice(startLine - 1, endLine);
+    if (truncated) {
+      lines.push("  // ... (truncated; click the .tsp link above for full declaration)");
+    }
+    return {
+      startLine,
+      highlightLine: loc.line,
+      lines,
+    };
+  }
+
+  // Show up to 5 focused lines centered around highlightLine (expanding upward to include enclosing union/model header if close).
+  let startLine = Math.max(1, loc.line - 2);
+  let endLine = Math.min(allLines.length, loc.line + 2);
+  for (let probe = loc.line - 1; probe >= Math.max(1, loc.line - 5); probe--) {
+    const trimmed = allLines[probe - 1].trim();
+    if (/^(?:union|enum|model|interface)\s+[A-Za-z0-9_]+/.test(trimmed)) {
+      startLine = probe;
+      break;
+    }
+  }
+  if (endLine - startLine > 6) {
+    endLine = Math.min(allLines.length, startLine + 6);
+    if (endLine < loc.line) {
+      startLine = Math.max(1, loc.line - 3);
+      endLine = Math.min(allLines.length, loc.line + 2);
+    }
+  }
+  return {
+    startLine,
+    highlightLine: loc.line,
+    lines: allLines.slice(startLine - 1, endLine),
+  };
+}
+
 export interface BuildSummaryReportOptions {
   emitHtml?: boolean;
   extraWorkDirs?: string[];
@@ -110,6 +291,12 @@ export async function buildSummaryReport(
     const contract = ledger.operations[trace.operationId];
     let recomputed: BehavioralDiscrepancy[] = [];
     if (contract && trace.exchanges[0]) {
+      const savedRespErrs = trace.responseSchemaErrors;
+      const needsRespLocationBackfill =
+        Array.isArray(savedRespErrs) &&
+        savedRespErrs.length > 0 &&
+        savedRespErrs.some((e) => !e.sourceLocation && !e.propertyLocation);
+
       const reqErrs =
         trace.requestSchemaErrors ??
         (
@@ -120,9 +307,9 @@ export async function buildSummaryReport(
             trace.exchanges[0],
           )
         ).requestErrors;
-      const respErrs =
-        trace.responseSchemaErrors ??
-        (
+      let respErrs = savedRespErrs;
+      if (!respErrs || needsRespLocationBackfill) {
+        const refreshed = (
           await runTypeSpecLiveValidation(
             ledger.typespecProjectDir,
             ledger.apiVersion,
@@ -130,6 +317,10 @@ export async function buildSummaryReport(
             trace.exchanges[0],
           )
         ).responseErrors;
+        if (refreshed.length > 0 || !respErrs) {
+          respErrs = refreshed;
+        }
+      }
       recomputed = analyzeBehavioralDiscrepancies({
         contract,
         expectError: trace.expectError,
@@ -137,20 +328,42 @@ export async function buildSummaryReport(
         observedLro: trace.observedLro,
         requestSchemaErrors: reqErrs,
         responseSchemaErrors: respErrs,
+        armBaseUrl: ledger.armBaseUrl,
       });
     }
-    for (const d of [...trace.discrepancies, ...recomputed]) {
+    // Use freshly recomputed rules as authoritative when the trace has a contract and initial exchange,
+    // retaining probe-time-only ROUNDTRIP-MUTABILITY-DRIFT (which requires runtime priorPutBody).
+    const traceDiscrepanciesForReport =
+      contract && trace.exchanges[0]
+        ? [
+            ...recomputed,
+            ...trace.discrepancies.filter(
+              (d) => d.ruleId === DISCREPANCY_RULES.ROUNDTRIP_MUTABILITY_DRIFT,
+            ),
+          ]
+        : trace.discrepancies;
+    for (const d of traceDiscrepanciesForReport) {
       if (!d.sourceLocation && contract?.sourceLocation) {
         d.sourceLocation = contract.sourceLocation;
       }
       d.category = d.category ?? classifyApiQualityCategory(d);
       const key = `${d.operationId}::${d.ruleId}::${d.summary}`;
-      if (!dedupedDiscrepancies.has(key)) {
+      const existing = dedupedDiscrepancies.get(key);
+      if (!existing) {
         dedupedDiscrepancies.set(key, d);
         perOpDiscrepancyCounts.set(
           d.operationId,
           (perOpDiscrepancyCounts.get(d.operationId) ?? 0) + 1,
         );
+      } else if (
+        (!existing.relatedLocations || existing.relatedLocations.length <= 1) &&
+        d.relatedLocations &&
+        d.relatedLocations.length > (existing.relatedLocations?.length ?? 0)
+      ) {
+        existing.relatedLocations = d.relatedLocations;
+        if (d.evidence?.issues) {
+          existing.evidence = { ...existing.evidence, issues: d.evidence.issues };
+        }
       }
     }
   }
@@ -167,6 +380,31 @@ export async function buildSummaryReport(
   }
   saveLedger(workDir, ledger);
   const discrepancies = [...dedupedDiscrepancies.values()];
+
+  const snippetFileCache = new Map<string, string[] | null>();
+  for (const d of discrepancies) {
+    if ((!d.relatedLocations || d.relatedLocations.length === 0) && d.sourceLocation) {
+      d.relatedLocations = [
+        {
+          role: "operation",
+          symbol: d.operationId,
+          location: d.sourceLocation,
+        },
+      ];
+    }
+    if (d.relatedLocations && d.relatedLocations.length > 0) {
+      for (const ref of d.relatedLocations) {
+        if (!ref.snippet) {
+          ref.snippet = readBoundedTypeSpecSnippet(
+            ledger.typespecProjectDir,
+            ref.location,
+            snippetFileCache,
+            ref.role,
+          );
+        }
+      }
+    }
+  }
 
   const byRule: Record<string, number> = {};
   const byCategory: Record<string, number> = {
@@ -378,11 +616,23 @@ function renderMarkdownReport(report: BlackboxSummaryReport): string {
             : "[INFO]";
       const locLabel = formatSourceLoc(report.typespecProjectDir, d.sourceLocation);
       const category = d.category ?? classifyApiQualityCategory(d);
+      const roleLabels: Record<TypeSpecSourceReference["role"], string> = {
+        definition: "Type Definition",
+        property: "Property",
+        operation: "Operation",
+      };
+      const provParts = (d.relatedLocations ?? []).map((ref) => {
+        const refLoc = formatSourceLoc(report.typespecProjectDir, ref.location);
+        return `**${roleLabels[ref.role]}**: \`${ref.symbol}\` (\`${refLoc ?? ref.location.file}\`)`;
+      });
       lines.push(
         `### ${badge} \`${d.ruleId}\` — \`${d.operationId}\`${locLabel ? ` (\`${locLabel}\`)` : ""}`,
       );
       lines.push("");
       lines.push(`- **Category**: ${category}`);
+      if (provParts.length > 0) {
+        lines.push(`- **TypeSpec Provenance**: ${provParts.join(" · ")}`);
+      }
       lines.push(`- **Summary**: ${d.summary}`);
       lines.push(`- **TypeSpec Expectation**: ${d.specExpectation}`);
       lines.push(`- **Actual Live Behavior**: ${d.actualWireBehavior}`);

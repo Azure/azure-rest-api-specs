@@ -38,7 +38,13 @@ import {
   type SanitizeContext,
 } from "./sanitize-example.ts";
 import { loadProjectedTypeSpecService } from "./typespec-loader.ts";
-import type { ApiQualityCategory, CoverageLedger, OperationContract } from "./types.ts";
+import type {
+  ApiQualityCategory,
+  CoverageLedger,
+  OperationContract,
+  TypeSpecSourceReference,
+  TypeSpecSourceSnippet,
+} from "./types.ts";
 
 export const LOCAL_HTML_REPORT_DIRNAME = "report-html";
 
@@ -108,6 +114,14 @@ export interface PortalOperationEntry {
   }>;
 }
 
+export interface PortalDiscrepancySourceRef {
+  role: TypeSpecSourceReference["role"];
+  symbol: string;
+  sourceLabel?: string;
+  githubSourceUrl?: string;
+  snippet?: TypeSpecSourceSnippet;
+}
+
 export interface PortalDiscrepancyEntry {
   serviceId: string;
   providerNamespace: string;
@@ -118,6 +132,7 @@ export interface PortalDiscrepancyEntry {
   operationId: string;
   sourceLabel?: string;
   githubSourceUrl?: string;
+  sourceRefs?: PortalDiscrepancySourceRef[];
   summary: string;
   specExpectation: string;
   actualWireBehavior: string;
@@ -580,6 +595,40 @@ function extractPathParamsFromUrl(
   return out;
 }
 
+function relativizeLocalFilePath(rawFile: string, typespecProjectDir: string): string {
+  const norm = rawFile.replace(/\\/g, "/");
+  const specIdx = norm.indexOf("/specification/");
+  if (specIdx >= 0) {
+    return norm.slice(specIdx + 1);
+  }
+  const normProject = typespecProjectDir.replace(/\\/g, "/").replace(/\/+$/, "");
+  if (normProject && norm.toLowerCase().startsWith(`${normProject.toLowerCase()}/`)) {
+    return norm.slice(normProject.length + 1);
+  }
+  if (/^[a-zA-Z]:\//.test(norm) || norm.startsWith("/")) {
+    return path.posix.basename(norm);
+  }
+  return norm;
+}
+
+function sanitizeEvidenceLocalPaths(value: unknown, typespecProjectDir: string): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => sanitizeEvidenceLocalPaths(item, typespecProjectDir));
+  }
+  if (!value || typeof value !== "object") {
+    return value;
+  }
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+    if (k === "file" && typeof v === "string") {
+      out[k] = relativizeLocalFilePath(v, typespecProjectDir);
+    } else {
+      out[k] = sanitizeEvidenceLocalPaths(v, typespecProjectDir);
+    }
+  }
+  return out;
+}
+
 function normalizeSourceInfo(
   rawFile: string | undefined,
   line: number | undefined,
@@ -943,6 +992,24 @@ async function aggregateServiceRunForHtml(
     const opCtx = buildOperationSanitizeContext(ledger, contract);
     const loc = d.sourceLocation ?? contract?.sourceLocation;
     const sourceInfo = normalizeSourceInfo(loc?.file, loc?.line);
+    const sourceRefs: PortalDiscrepancySourceRef[] = (d.relatedLocations ?? []).map((ref) => {
+      const refInfo = normalizeSourceInfo(ref.location.file, ref.location.line);
+      return {
+        role: ref.role,
+        symbol: ref.symbol,
+        sourceLabel: refInfo.sourceLabel,
+        githubSourceUrl: refInfo.githubSourceUrl,
+        ...(ref.snippet ? { snippet: ref.snippet } : {}),
+      };
+    });
+    if (sourceRefs.length === 0 && sourceInfo.sourceLabel) {
+      sourceRefs.push({
+        role: "operation",
+        symbol: d.operationId,
+        sourceLabel: sourceInfo.sourceLabel,
+        githubSourceUrl: sourceInfo.githubSourceUrl,
+      });
+    }
     return {
       serviceId,
       providerNamespace: ledger.providerNamespace,
@@ -953,10 +1020,14 @@ async function aggregateServiceRunForHtml(
       operationId: d.operationId,
       sourceLabel: sourceInfo.sourceLabel,
       githubSourceUrl: sourceInfo.githubSourceUrl,
+      ...(sourceRefs.length > 0 ? { sourceRefs } : {}),
       summary: String(sanitizePayload(d.summary, opCtx)),
       specExpectation: String(sanitizePayload(d.specExpectation, opCtx)),
       actualWireBehavior: String(sanitizePayload(d.actualWireBehavior, opCtx)),
-      evidence: sanitizePayload(d.evidence, opCtx) as Record<string, unknown>,
+      evidence: sanitizeEvidenceLocalPaths(
+        sanitizePayload(d.evidence, opCtx),
+        ledger.typespecProjectDir,
+      ) as Record<string, unknown>,
     };
   });
 

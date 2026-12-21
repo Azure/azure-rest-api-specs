@@ -39,8 +39,12 @@ import {
   type MetadataInfo,
 } from "@typespec/http";
 import { findHeaderCaseInsensitive, safeDecodeUriSegment } from "./auth-and-http.ts";
-import { resolveBodyParameterName, type LoadedTypeSpecService } from "./typespec-loader.ts";
-import type { TypeSpecSchemaIssue, WireHttpExchange } from "./types.ts";
+import {
+  extractTypeSpecSourceLocation,
+  resolveBodyParameterName,
+  type LoadedTypeSpecService,
+} from "./typespec-loader.ts";
+import type { TypeSpecSchemaIssue, TypeSpecSourceLocation, WireHttpExchange } from "./types.ts";
 
 const SECRET_DIAGNOSTIC_NAME_RE =
   /(password|secret|connectionstring|primarykey|secondarykey|accesskey|apikey|sastoken|sharedkey|clientsecret|privatekey|token)/i;
@@ -52,8 +56,32 @@ interface ValidationContext {
   isPatchImplicitOptional: boolean;
   strictEnumCase: boolean;
   inSecretSubtree?: boolean;
+  currentProperty?: {
+    symbol: string;
+    location?: TypeSpecSourceLocation;
+  };
   issues: TypeSpecSchemaIssue[];
   activePairs: Set<string>;
+}
+
+function recordValidationIssue(ctx: ValidationContext, issue: TypeSpecSchemaIssue): void {
+  const propLoc = issue.propertyLocation ?? ctx.currentProperty?.location;
+  const propSym = issue.propertySymbol ?? ctx.currentProperty?.symbol;
+  ctx.issues.push({
+    ...issue,
+    ...(issue.sourceLocation
+      ? { sourceLocation: issue.sourceLocation }
+      : propLoc
+        ? { sourceLocation: propLoc }
+        : {}),
+    ...(issue.symbolName
+      ? { symbolName: issue.symbolName }
+      : propSym
+        ? { symbolName: propSym }
+        : {}),
+    ...(propLoc ? { propertyLocation: propLoc } : {}),
+    ...(propSym ? { propertySymbol: propSym } : {}),
+  });
 }
 
 function formatDiagnosticSample(value: unknown, isSecretValue = false, maxLen = 60): string {
@@ -385,11 +413,13 @@ function validateEnumValue(
 ): void {
   const allowed = [...enumType.members.values()].map((m) => m.value ?? m.name);
   if (!allowed.includes(value as string | number)) {
-    ctx.issues.push({
+    recordValidationIssue(ctx, {
       code: "INVALID_ENUM_VALUE",
       message: `Value ${formatDiagnosticSample(value, ctx.inSecretSubtree)} is not a valid member of closed enum "${enumType.name}" ([${allowed.join(", ")}]) at ${jsonPath}.`,
       path: jsonPath,
       severity: "error",
+      sourceLocation: extractTypeSpecSourceLocation(enumType),
+      symbolName: enumType.name,
     });
   }
 }
@@ -404,7 +434,7 @@ function validateUnionValue(
   const allowsNull = variants.some((v) => isNullType(v.type));
   if (value === null) {
     if (!allowsNull) {
-      ctx.issues.push({
+      recordValidationIssue(ctx, {
         code: "UNEXPECTED_NULL",
         message: `Null is not permitted at ${jsonPath}.`,
         path: jsonPath,
@@ -422,9 +452,10 @@ function validateUnionValue(
 
   const [unionEnum] = getUnionAsEnum(unionType);
   if (unionEnum) {
-    const memberValues = [...unionEnum.flattenedMembers.values()].map((m) => m.value);
+    const members = [...unionEnum.flattenedMembers.values()];
+    const memberValues = members.map((m) => m.value);
     if (!unionEnum.nullable && value === null) {
-      ctx.issues.push({
+      recordValidationIssue(ctx, {
         code: "UNEXPECTED_NULL",
         message: `Null is not permitted at ${jsonPath}.`,
         path: jsonPath,
@@ -436,25 +467,40 @@ function validateUnionValue(
       return;
     }
     if (!unionEnum.open) {
-      ctx.issues.push({
+      recordValidationIssue(ctx, {
         code: "INVALID_UNION_ENUM_VALUE",
         message: `Value ${formatDiagnosticSample(value, ctx.inSecretSubtree)} is not in closed union "${unionType.name ?? "union"}" ([${memberValues.join(", ")}]) at ${jsonPath}.`,
         path: jsonPath,
         severity: "error",
+        sourceLocation: extractTypeSpecSourceLocation(unionType),
+        symbolName: unionType.name || undefined,
       });
       return;
     }
     // Open extensible union (e.g. `union Foo { string, Key: "Key" }`).
     if (typeof value === "string") {
-      const caseInsensitiveMatch = memberValues.find(
-        (m) => typeof m === "string" && m.toLowerCase() === value.toLowerCase() && m !== value,
+      const caseInsensitiveMember = members.find(
+        (m) =>
+          typeof m.value === "string" &&
+          m.value.toLowerCase() === value.toLowerCase() &&
+          m.value !== value,
       );
-      if (caseInsensitiveMatch !== undefined) {
-        ctx.issues.push({
+      if (caseInsensitiveMember !== undefined) {
+        const variantNode = caseInsensitiveMember.type;
+        const variantLoc =
+          extractTypeSpecSourceLocation(variantNode) ?? extractTypeSpecSourceLocation(unionType);
+        const variantName =
+          typeof variantNode.name === "string" && variantNode.name.length > 0
+            ? variantNode.name
+            : String(caseInsensitiveMember.value);
+        const variantSymbol = unionType.name ? `${unionType.name}.${variantName}` : variantName;
+        recordValidationIssue(ctx, {
           code: "UNION_CASE_MISMATCH",
-          message: `Value ${formatDiagnosticSample(value, ctx.inSecretSubtree)} differs in casing from declared TypeSpec union variant "${String(caseInsensitiveMatch)}" at ${jsonPath}.`,
+          message: `Value ${formatDiagnosticSample(value, ctx.inSecretSubtree)} differs in casing from declared TypeSpec union variant "${String(caseInsensitiveMember.value)}" at ${jsonPath}.`,
           path: jsonPath,
           severity: ctx.strictEnumCase ? "error" : "warning",
+          sourceLocation: variantLoc,
+          symbolName: variantSymbol,
         });
       }
       return;
@@ -618,6 +664,11 @@ function validateModelValue(
     const wireName = resolveEncodedName(ctx.program, prop, "application/json");
     knownWireProps.add(wireName);
 
+    const ownerName = prop.model?.name || effectiveModel.name || "Model";
+    const propProvenance = {
+      symbol: `${ownerName}.${prop.name}`,
+      location: extractTypeSpecSourceLocation(prop),
+    };
     const isOptional =
       ctx.isPatchImplicitOptional ||
       prop.optional ||
@@ -626,22 +677,31 @@ function validateModelValue(
 
     if (propVal === undefined) {
       if (!isOptional) {
-        ctx.issues.push({
+        recordValidationIssue(ctx, {
           code: "MISSING_REQUIRED_PROPERTY",
           message: `Missing required property "${wireName}" on model "${effectiveModel.name || "object"}" at ${jsonPath}.${wireName}.`,
           path: `${jsonPath}.${wireName}`,
           severity: "error",
+          sourceLocation: propProvenance.location,
+          symbolName: propProvenance.symbol,
+          propertyLocation: propProvenance.location,
+          propertySymbol: propProvenance.symbol,
         });
       }
       continue;
     }
 
+    const propBaseCtx: ValidationContext = {
+      ...ctx,
+      currentProperty: propProvenance,
+    };
+
     if (propVal === null) {
       // ARM services commonly serialize unset optional complex/string fields as null on wire.
       if (prop.type.kind === "Union") {
-        validateUnionValue(propVal, prop.type, `${jsonPath}.${wireName}`, ctx);
+        validateUnionValue(propVal, prop.type, `${jsonPath}.${wireName}`, propBaseCtx);
       } else if (!isOptional) {
-        ctx.issues.push({
+        recordValidationIssue(propBaseCtx, {
           code: "NULL_REQUIRED_PROPERTY",
           message: `Required property "${wireName}" is null at ${jsonPath}.${wireName}.`,
           path: `${jsonPath}.${wireName}`,
@@ -658,11 +718,24 @@ function validateModelValue(
       isSecret(ctx.program, prop.type) ||
       SECRET_DIAGNOSTIC_NAME_RE.test(wireName) ||
       SECRET_DIAGNOSTIC_NAME_RE.test(prop.name);
-    const propCtx = propSecret ? { ...ctx, inSecretSubtree: true } : ctx;
+    const propCtx = propSecret ? { ...propBaseCtx, inSecretSubtree: true } : propBaseCtx;
+    const beforeIssueCount = ctx.issues.length;
     validatePropertyLevelConstraints(propVal, prop, wireName, `${jsonPath}.${wireName}`, propCtx);
     const propEncode = getEncode(ctx.program, prop);
     const effectivePropType = propEncode ? propEncode.type : prop.type;
     validateValueAgainstType(propVal, effectivePropType, `${jsonPath}.${wireName}`, propCtx);
+    // Backfill property provenance on any child issue emitted without an explicit location (e.g. scalar/array/constraint checks).
+    for (let i = beforeIssueCount; i < ctx.issues.length; i++) {
+      const iss = ctx.issues[i];
+      if (!iss.sourceLocation && propProvenance.location) {
+        iss.sourceLocation = propProvenance.location;
+        iss.symbolName ??= propProvenance.symbol;
+      }
+      if (!iss.propertyLocation && propProvenance.location) {
+        iss.propertyLocation = propProvenance.location;
+        iss.propertySymbol ??= propProvenance.symbol;
+      }
+    }
   }
 
   if (effectiveModel.indexer) {

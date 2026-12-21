@@ -55,6 +55,7 @@ export async function runCli(argv: string[]): Promise<void> {
         "allowed-arm-origins": { type: "string" },
         "resource-filter": { type: "string", multiple: true },
         "check-live-provider": { type: "boolean", default: false },
+        "skip-provider-registration": { type: "boolean", default: false },
         reset: { type: "boolean", default: false },
       },
     });
@@ -77,6 +78,7 @@ export async function runCli(argv: string[]): Promise<void> {
         : undefined,
       resourceFilter: values["resource-filter"],
       checkLiveProvider: values["check-live-provider"],
+      skipProviderRegistration: values["skip-provider-registration"],
       reset: values.reset,
     });
     console.log(
@@ -100,6 +102,8 @@ export async function runCli(argv: string[]): Promise<void> {
                 recommendedLocations: ledger.providerLiveMetadata.recommendedLocations,
               }
             : undefined,
+          providerAutoRegistrationEnabled: ledger.providerAutoRegistrationEnabled,
+          providerRegistrations: ledger.providerRegistrations,
         },
         null,
         2,
@@ -306,6 +310,7 @@ export async function runCli(argv: string[]): Promise<void> {
         "api-version": { type: "string" },
         "body-json": { type: "string" },
         "body-file": { type: "string" },
+        "skip-provider-registration": { type: "boolean", default: false },
       },
     });
     if (!values["work-dir"] || !values.kind) {
@@ -330,6 +335,7 @@ export async function runCli(argv: string[]): Promise<void> {
       customResourcePath: values["resource-path"],
       customApiVersion: values["api-version"],
       customBody,
+      skipProviderRegistration: values["skip-provider-registration"],
     });
     console.log(JSON.stringify(fixture, null, 2));
     return;

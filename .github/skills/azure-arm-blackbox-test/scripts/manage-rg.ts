@@ -22,6 +22,11 @@ import {
   verifyLiveDisposableRgOwnership,
 } from "./auth-and-http.ts";
 import { getLedgerPath, loadLedger, saveLedger, updateLedgerAtomically } from "./ledger-store.ts";
+import {
+  ensureProviderRegistered,
+  resolveFixtureProviderNamespace,
+  upsertProviderRegistrationRecord,
+} from "./provider-registration.ts";
 import type { CoverageLedger, ExternalDependencyKind, ProvisionedFixture } from "./types.ts";
 
 const ARM_RESOURCES_API_VERSION = "2024-03-01";
@@ -635,6 +640,7 @@ export async function provisionExternalFixture(options: {
   pollIntervalMs?: number;
   maxPollAttempts?: number;
   bearerToken?: string;
+  skipProviderRegistration?: boolean;
 }): Promise<ProvisionedFixture> {
   const ledger = loadLedger(options.workDir);
   if (!ledger.subscriptionId || !ledger.disposableResourceGroup) {
@@ -658,6 +664,33 @@ export async function provisionExternalFixture(options: {
   const rg = ledger.disposableResourceGroup.name;
   const location = ledger.disposableResourceGroup.location;
   const rand = crypto.randomBytes(3).toString("hex");
+  const isCustomFixtureKind =
+    options.kind === "custom" ||
+    options.kind === "generic-arm-resource" ||
+    options.kind === "key-vault";
+  const fixtureProviderNamespace = resolveFixtureProviderNamespace(
+    options.kind,
+    options.customResourcePath,
+  );
+  if (
+    !isCustomFixtureKind &&
+    ledger.providerAutoRegistrationEnabled === true &&
+    !options.skipProviderRegistration &&
+    fixtureProviderNamespace
+  ) {
+    const registration = await ensureProviderRegistered({
+      subscriptionId: sub,
+      providerNamespace: fixtureProviderNamespace,
+      armBaseUrl: ledger.armBaseUrl,
+      armTokenResource: ledger.armTokenResource,
+      allowedArmOrigins: ledger.allowedArmOrigins,
+      bearerToken: options.bearerToken,
+    });
+    upsertProviderRegistrationRecord(ledger, registration);
+    updateLedgerAtomically(options.workDir, (locked) => {
+      upsertProviderRegistrationRecord(locked, registration);
+    });
+  }
   const token = getArmBearerToken({
     explicitToken: options.bearerToken,
     subscriptionId: sub,
@@ -786,6 +819,7 @@ export async function provisionExternalFixture(options: {
         kind: "vnet-subnet",
         pollIntervalMs: options.pollIntervalMs,
         bearerToken: options.bearerToken,
+        skipProviderRegistration: options.skipProviderRegistration,
       });
       // Reload ledger after recursive save.
     }
@@ -939,6 +973,29 @@ export async function provisionExternalFixture(options: {
       throw new Error(
         `Invalid --resource-path "${options.customResourcePath}": expected "providers/<Namespace>/<type>/<name>" or full path inside disposable RG "${rg}".`,
       );
+    }
+    if (ledger.providerAutoRegistrationEnabled === true && !options.skipProviderRegistration) {
+      const customProviderNamespace = resolveFixtureProviderNamespace(
+        options.kind,
+        fullResourcePath,
+      );
+      if (!customProviderNamespace) {
+        throw new Error(
+          `Unable to resolve provider namespace from custom fixture path "${fullResourcePath}".`,
+        );
+      }
+      const registration = await ensureProviderRegistered({
+        subscriptionId: sub,
+        providerNamespace: customProviderNamespace,
+        armBaseUrl: ledger.armBaseUrl,
+        armTokenResource: ledger.armTokenResource,
+        allowedArmOrigins: ledger.allowedArmOrigins,
+        bearerToken: options.bearerToken,
+      });
+      upsertProviderRegistrationRecord(ledger, registration);
+      updateLedgerAtomically(options.workDir, (locked) => {
+        upsertProviderRegistrationRecord(locked, registration);
+      });
     }
     const effectiveBody =
       options.customBody && typeof options.customBody === "object"
