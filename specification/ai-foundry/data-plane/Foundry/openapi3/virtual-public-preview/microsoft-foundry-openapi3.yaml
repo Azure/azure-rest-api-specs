@@ -99670,7 +99670,7 @@ components:
           format: float
           minimum: 0
           maximum: 50
-          description: Words needed before the speech takes the turn. Also the fallback when the classifier gives no verdict.
+          description: Minimum number of words needed to take the turn. The service rounds fractional values up to the next whole number. This threshold also applies when the classifier gives no verdict.
           default: 0
         turn_taking_classifier:
           anyOf:
@@ -102995,7 +102995,7 @@ components:
           format: float
           minimum: 0
           maximum: 50
-          description: Words needed before the speech takes the turn. Also the fallback when the classifier gives no verdict.
+          description: Minimum number of words needed to take the turn. The service rounds fractional values up to the next whole number. This threshold also applies when the classifier gives no verdict.
           default: 0
         turn_taking_classifier:
           anyOf:

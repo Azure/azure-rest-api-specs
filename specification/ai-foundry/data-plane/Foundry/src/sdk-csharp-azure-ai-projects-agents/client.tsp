@@ -357,6 +357,40 @@ namespace Azure.AI.Projects {
   @@alternateType(OpenAI.MCPTool.allowed_tools, OpenAI.MCPToolFilter | null);
   //@@alternateType(OpenAI.FileSearchTool.ranking_options, OpenAI.RankingOptions);
 
+  // Voice Agent turn detection
+  @@clientName(
+    VoiceAgentEndOfUtteranceDetectionModel.microsoft_decision_1_1,
+    exact("MicrosoftDecision1_1"),
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentSpeechStartRules.num_words,
+    "MinimumWordCount",
+    "csharp"
+  );
+  @@clientName(VoiceAgentTurnCriteria.turn, "TurnCondition", "csharp");
+  @@clientName(VoiceAgentTurnCriteria.not_turn, "NotTurnCondition", "csharp");
+  @@clientName(
+    VoiceAgentEndOfUtteranceCriteria.finished,
+    "FinishedCondition",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentEndOfUtteranceCriteria.not_finished,
+    "NotFinishedCondition",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentAssistantBackchannelCriteria.acknowledge,
+    "AcknowledgeCondition",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentAssistantBackchannelCriteria.stay_silent,
+    "StaySilentCondition",
+    "csharp"
+  );
+
   // Rename Time properties for compliance
   @@clientName(TelephonyCallSummary.duration_ms, "Duration", "csharp");
   @@clientName(TelephonyCallRecord.duration_ms, "Duration", "csharp");

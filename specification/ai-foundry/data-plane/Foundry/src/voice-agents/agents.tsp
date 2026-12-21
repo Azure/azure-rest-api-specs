@@ -1109,7 +1109,7 @@ model VoiceAgentSpeechStartDetection {
 
 @doc("Rules for speech that starts while the agent is not speaking.")
 model VoiceAgentSpeechStartRules {
-  @doc("Words needed before the speech takes the turn. Also the fallback when the classifier gives no verdict.")
+  @doc("Minimum number of words needed to take the turn. The service rounds fractional values up to the next whole number. This threshold also applies when the classifier gives no verdict.")
   @minValue(0)
   @maxValue(50)
   num_words?: float32 = 0;
