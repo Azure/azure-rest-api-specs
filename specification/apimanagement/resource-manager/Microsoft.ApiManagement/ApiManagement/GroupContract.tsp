@@ -185,6 +185,7 @@ interface GroupContracts {
   /**
    * Creates or Updates a group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createOrUpdate is GroupContractOps.CreateOrUpdateSync<
     GroupContract,
     Request = GroupCreateParameters,
@@ -319,6 +320,7 @@ interface GroupContracts {
   /**
    * Checks that user entity specified by identifier is associated with the group entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published group user HEAD check returns HTTP 404 when the association does not exist."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/groups/{groupId}/users/{userId}")
   checkEntityExists is GroupUserOps.ActionSync<
@@ -330,6 +332,7 @@ interface GroupContracts {
   /**
    * Add existing user to existing group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request and resource response contracts for backward compatibility."
   @put
   create is GroupContractOps.CreateOrUpdateSync<
     GroupContract,
@@ -435,6 +438,7 @@ interface WorkspaceGroup {
   /**
    * Creates or Updates a group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createOrUpdate is WorkspaceGroupOps.CreateOrUpdateSync<
     GroupContract,
     Request = GroupCreateParameters,
@@ -569,6 +573,7 @@ interface WorkspaceGroup {
   /**
    * Checks that user entity specified by identifier is associated with the group entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published workspace group user HEAD check returns HTTP 404 when the association does not exist."
   @head
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/workspaces/{workspaceId}/groups/{groupId}/users/{userId}")
   checkEntityExists is WorkspaceGroupUserOps.ActionSync<

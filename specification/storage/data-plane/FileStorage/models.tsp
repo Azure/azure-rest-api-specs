@@ -16,234 +16,311 @@ union StorageErrorCode {
   string,
 
   /** AccountAlreadyExists */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AccountAlreadyExists: "AccountAlreadyExists",
 
   /** AccountBeingCreated */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AccountBeingCreated: "AccountBeingCreated",
 
   /** AccountIsDisabled */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AccountIsDisabled: "AccountIsDisabled",
 
   /** AuthenticationFailed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AuthenticationFailed: "AuthenticationFailed",
 
   /** AuthorizationFailure */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AuthorizationFailure: "AuthorizationFailure",
 
   /** ConditionHeadersNotSupported */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ConditionHeadersNotSupported: "ConditionHeadersNotSupported",
 
   /** ConditionNotMet */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ConditionNotMet: "ConditionNotMet",
 
   /** EmptyMetadataKey */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   EmptyMetadataKey: "EmptyMetadataKey",
 
   /** FileShareProvisionedBandwidthDowngradeNotAllowed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   FileShareProvisionedBandwidthDowngradeNotAllowed: "FileShareProvisionedBandwidthDowngradeNotAllowed",
 
   /** FileShareProvisionedIopsDowngradeNotAllowed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   FileShareProvisionedIopsDowngradeNotAllowed: "FileShareProvisionedIopsDowngradeNotAllowed",
 
   /** InsufficientAccountPermissions */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InsufficientAccountPermissions: "InsufficientAccountPermissions",
 
   /** InternalError */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InternalError: "InternalError",
 
   /** InvalidAuthenticationInfo */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidAuthenticationInfo: "InvalidAuthenticationInfo",
 
   /** InvalidHeaderValue */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidHeaderValue: "InvalidHeaderValue",
 
   /** InvalidHttpVerb */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidHttpVerb: "InvalidHttpVerb",
 
   /** InvalidInput */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidInput: "InvalidInput",
 
   /** InvalidMd5 */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidMd5: "InvalidMd5",
 
   /** InvalidMetadata */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidMetadata: "InvalidMetadata",
 
   /** InvalidQueryParameterValue */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidQueryParameterValue: "InvalidQueryParameterValue",
 
   /** InvalidRange */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidRange: "InvalidRange",
 
   /** InvalidResourceName */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidResourceName: "InvalidResourceName",
 
   /** InvalidUri */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidUri: "InvalidUri",
 
   /** InvalidXmlDocument */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidXmlDocument: "InvalidXmlDocument",
 
   /** InvalidXmlNodeValue */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidXmlNodeValue: "InvalidXmlNodeValue",
 
   /** Md5Mismatch */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Md5Mismatch: "Md5Mismatch",
 
   /** MetadataTooLarge */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MetadataTooLarge: "MetadataTooLarge",
 
   /** MissingContentLengthHeader */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MissingContentLengthHeader: "MissingContentLengthHeader",
 
   /** MissingRequiredQueryParameter */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MissingRequiredQueryParameter: "MissingRequiredQueryParameter",
 
   /** MissingRequiredHeader */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MissingRequiredHeader: "MissingRequiredHeader",
 
   /** MissingRequiredXmlNode */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MissingRequiredXmlNode: "MissingRequiredXmlNode",
 
   /** MultipleConditionHeadersNotSupported */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MultipleConditionHeadersNotSupported: "MultipleConditionHeadersNotSupported",
 
   /** OperationTimedOut */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OperationTimedOut: "OperationTimedOut",
 
   /** OutOfRangeInput */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OutOfRangeInput: "OutOfRangeInput",
 
   /** OutOfRangeQueryParameterValue */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   OutOfRangeQueryParameterValue: "OutOfRangeQueryParameterValue",
 
   /** RequestBodyTooLarge */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RequestBodyTooLarge: "RequestBodyTooLarge",
 
   /** ResourceTypeMismatch */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ResourceTypeMismatch: "ResourceTypeMismatch",
 
   /** RequestUrlFailedToParse */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RequestUrlFailedToParse: "RequestUrlFailedToParse",
 
   /** ResourceAlreadyExists */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ResourceAlreadyExists: "ResourceAlreadyExists",
 
   /** ResourceNotFound */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ResourceNotFound: "ResourceNotFound",
 
   /** ServerBusy */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ServerBusy: "ServerBusy",
 
   /** UnsupportedHeader */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   UnsupportedHeader: "UnsupportedHeader",
 
   /** UnsupportedXmlNode */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   UnsupportedXmlNode: "UnsupportedXmlNode",
 
   /** UnsupportedQueryParameter */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   UnsupportedQueryParameter: "UnsupportedQueryParameter",
 
   /** UnsupportedHttpVerb */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   UnsupportedHttpVerb: "UnsupportedHttpVerb",
 
   /** CannotDeleteFileOrDirectory */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   CannotDeleteFileOrDirectory: "CannotDeleteFileOrDirectory",
 
   /** ClientCacheFlushDelay */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ClientCacheFlushDelay: "ClientCacheFlushDelay",
 
   /** DeletePending */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DeletePending: "DeletePending",
 
   /** DirectoryNotEmpty */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DirectoryNotEmpty: "DirectoryNotEmpty",
 
   /** FileLockConflict */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   FileLockConflict: "FileLockConflict",
 
   /** InvalidFileOrDirectoryPathName */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InvalidFileOrDirectoryPathName: "InvalidFileOrDirectoryPathName",
 
   /** ParentNotFound */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ParentNotFound: "ParentNotFound",
 
   /** ReadOnlyAttribute */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ReadOnlyAttribute: "ReadOnlyAttribute",
 
   /** ShareAlreadyExists */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ShareAlreadyExists: "ShareAlreadyExists",
 
   /** ShareBeingDeleted */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ShareBeingDeleted: "ShareBeingDeleted",
 
   /** ShareDisabled */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ShareDisabled: "ShareDisabled",
 
   /** ShareNotFound */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ShareNotFound: "ShareNotFound",
 
   /** SharingViolation */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SharingViolation: "SharingViolation",
 
   /** ShareSnapshotInProgress */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ShareSnapshotInProgress: "ShareSnapshotInProgress",
 
   /** ShareSnapshotCountExceeded */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ShareSnapshotCountExceeded: "ShareSnapshotCountExceeded",
 
   /** ShareSnapshotOperationNotSupported */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ShareSnapshotOperationNotSupported: "ShareSnapshotOperationNotSupported",
 
   /** ShareHasSnapshots */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ShareHasSnapshots: "ShareHasSnapshots",
 
   /** PreviousSnapshotNotFound */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PreviousSnapshotNotFound: "PreviousSnapshotNotFound",
 
   /** ContainerQuotaDowngradeNotAllowed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ContainerQuotaDowngradeNotAllowed: "ContainerQuotaDowngradeNotAllowed",
 
   /** AuthorizationSourceIPMismatch */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AuthorizationSourceIPMismatch: "AuthorizationSourceIPMismatch",
 
   /** AuthorizationProtocolMismatch */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AuthorizationProtocolMismatch: "AuthorizationProtocolMismatch",
 
   /** AuthorizationPermissionMismatch */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AuthorizationPermissionMismatch: "AuthorizationPermissionMismatch",
 
   /** AuthorizationServiceMismatch */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AuthorizationServiceMismatch: "AuthorizationServiceMismatch",
 
   /** AuthorizationResourceTypeMismatch */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AuthorizationResourceTypeMismatch: "AuthorizationResourceTypeMismatch",
 
   /** FeatureVersionMismatch */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   FeatureVersionMismatch: "FeatureVersionMismatch",
 
   /** ShareSnapshotNotFound */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ShareSnapshotNotFound: "ShareSnapshotNotFound",
 
   /** FileShareProvisionedIopsInvalid */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   FileShareProvisionedIopsInvalid: "FileShareProvisionedIopsInvalid",
 
   /** FileShareProvisionedBandwidthInvalid */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   FileShareProvisionedBandwidthInvalid: "FileShareProvisionedBandwidthInvalid",
 
   /** FileShareProvisionedStorageInvalid */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   FileShareProvisionedStorageInvalid: "FileShareProvisionedStorageInvalid",
 
   /** TotalSharesProvisionedCapacityExceedsAccountLimit */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   TotalSharesProvisionedCapacityExceedsAccountLimit: "TotalSharesProvisionedCapacityExceedsAccountLimit",
 
   /** TotalSharesProvisionedIopsExceedsAccountLimit */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   TotalSharesProvisionedIopsExceedsAccountLimit: "TotalSharesProvisionedIopsExceedsAccountLimit",
 
   /** TotalSharesProvisionedBandwidthExceedsAccountLimit */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   TotalSharesProvisionedBandwidthExceedsAccountLimit: "TotalSharesProvisionedBandwidthExceedsAccountLimit",
 
   /** TotalSharesCountExceedsAccountLimit */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   TotalSharesCountExceedsAccountLimit: "TotalSharesCountExceedsAccountLimit",
 }
 
@@ -252,15 +329,19 @@ union ShareAccessTier {
   string,
 
   /** TransactionOptimized */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   TransactionOptimized: "TransactionOptimized",
 
   /** Hot */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Hot: "Hot",
 
   /** Cool */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Cool: "Cool",
 
   /** Premium */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Premium: "Premium",
 }
 
@@ -269,6 +350,7 @@ union ShareTokenIntent {
   string,
 
   /** backup */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   backup: "backup",
 }
 
@@ -277,12 +359,15 @@ union NfsFileType {
   string,
 
   /** Regular */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Regular: "Regular",
 
   /** Directory */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Directory: "Directory",
 
   /** SymLink */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SymLink: "SymLink",
 }
 
@@ -291,9 +376,11 @@ union FilePropertySemantics {
   string,
 
   /** New */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   New: "New",
 
   /** Restore */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Restore: "Restore",
 }
 
@@ -301,12 +388,15 @@ union FilePropertySemantics {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum AccessRight {
   /** Read */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Read,
 
   /** Write */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Write,
 
   /** Delete */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Delete,
 }
 
@@ -314,9 +404,11 @@ enum AccessRight {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum LeaseStatusType {
   /** locked */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   locked,
 
   /** unlocked */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   unlocked,
 }
 
@@ -324,18 +416,23 @@ enum LeaseStatusType {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum LeaseStateType {
   /** available */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   available,
 
   /** leased */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   leased,
 
   /** expired */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   expired,
 
   /** breaking */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   breaking,
 
   /** broken */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   broken,
 }
 
@@ -346,9 +443,11 @@ enum LeaseStateType {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum LeaseDurationType {
   /** infinite */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   infinite,
 
   /** fixed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   fixed,
 }
 
@@ -356,12 +455,15 @@ enum LeaseDurationType {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum ShareRootSquash {
   /** NoRootSquash */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NoRootSquash,
 
   /** RootSquash */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RootSquash,
 
   /** AllSquash */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AllSquash,
 }
 
@@ -369,9 +471,11 @@ enum ShareRootSquash {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum FilePermissionFormat {
   /** Sddl */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Sddl,
 
   /** Binary */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Binary,
 }
 
@@ -379,30 +483,38 @@ enum FilePermissionFormat {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum ListFilesIncludeType {
   /** Timestamps */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Timestamps,
 
   /** Etag */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Etag,
 
   /** Attributes */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Attributes,
 
   /** PermissionKey */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PermissionKey,
 
   /** Permissions */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2027_03_07)
   Permissions,
 
   /** LinkCount */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2027_03_07)
   LinkCount,
 
   /** NfsAttributes */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2027_03_07)
   NfsAttributes,
 
   /** All */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @added(Versions.v2027_03_07)
   All,
 }
@@ -411,12 +523,15 @@ enum ListFilesIncludeType {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum ListSharesIncludeType {
   /** snapshots */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   snapshots,
 
   /** metadata */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   metadata,
 
   /** deleted */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   deleted,
 }
 
@@ -424,9 +539,11 @@ enum ListSharesIncludeType {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum PermissionCopyModeType {
   /** source */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   source,
 
   /** override */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   override,
 }
 
@@ -434,9 +551,11 @@ enum PermissionCopyModeType {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum ModeCopyMode {
   /** source */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   source,
 
   /** override */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   override,
 }
 
@@ -444,9 +563,11 @@ enum ModeCopyMode {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum OwnerCopyMode {
   /** source */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   source,
 
   /** override */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   override,
 }
 
@@ -454,9 +575,11 @@ enum OwnerCopyMode {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum DeleteSnapshotsOptionType {
   /** include */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   include,
 
   /** include-leased */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `include-leased`,
 }
 
@@ -464,9 +587,11 @@ enum DeleteSnapshotsOptionType {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum FileLastWrittenMode {
   /** Now */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Now,
 
   /** Preserve */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Preserve,
 }
 
