@@ -18,6 +18,16 @@ using Microsoft.Migrate;
   "ContainerAppsAssessmentConfig",
   "csharp"
 );
+@@clientName(
+  ContainerAppsAssessmentOptionsOutboundEdgeGroup.licensingProgram,
+  "licensingPrograms",
+  "csharp"
+);
+@@clientName(
+  ContainerAppsAssessmentOptionsOutboundEdgeGroup.sku,
+  "skus",
+  "csharp"
+);
 
 @@clientName(
   ContainerAppsOptionsOperations,
