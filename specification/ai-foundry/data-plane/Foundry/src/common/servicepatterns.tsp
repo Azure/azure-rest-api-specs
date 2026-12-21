@@ -121,6 +121,10 @@ namespace Azure.AI.Projects {
     a2a_agents_v1_preview: "A2AAgents=V1Preview",
     workflow_agents_v1_preview: "WorkflowAgents=V1Preview",
     external_agents_v1_preview: "ExternalAgents=V1Preview",
+
+    /** Opts in to the V1 preview of remote endpoints on external agent definitions. */
+    external_agents_remote_endpoint_v1_preview: "ExternalAgentsRemoteEndpoint=V1Preview",
+
     draft_agents_v1_preview: "DraftAgents=V1Preview",
     voice_agents_v1_preview: "VoiceAgents=V1Preview",
     digital_worker_v1_preview: "DigitalWorker=V1Preview",

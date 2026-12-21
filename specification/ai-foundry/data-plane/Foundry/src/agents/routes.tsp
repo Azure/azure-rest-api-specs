@@ -111,6 +111,7 @@ interface Agents {
   @route("/agents/{agent_name}")
   @sharedRoute
   @tag("Agents")
+  @extension("x-ms-foundry-meta", AllConditionalAgentDefinitionPreviews)
   @extension("x-ms-summary-override", "Update an agent")
   @extension(
     "x-ms-description-override",
@@ -142,7 +143,12 @@ interface Agents {
   @tag("Agents")
   @extension(
     "x-ms-foundry-meta",
-    #{ conditional_previews: #[AgentDefinitionOptInKeys.a2a_agents_v1_preview] }
+    #{
+      conditional_previews: #[
+        AgentDefinitionOptInKeys.a2a_agents_v1_preview,
+        AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
+      ],
+    }
   )
   updateAgentFromCode is FoundryDataPlaneOperation<
     {
