@@ -129,6 +129,8 @@ using Microsoft.Migrate;
   "ContainerAppsAssessmentManagementDetails",
   "csharp"
 );
+@@clientName(ManagementDetails.readinessSummary, "readinessCounts", "csharp");
+@@clientName(MigrationDetails.readinessSummary, "readinessCounts", "csharp");
 @@clientName(
   MoreInformation,
   "ContainerAppsAssessmentInformationLink",
@@ -145,6 +147,7 @@ using Microsoft.Migrate;
   "ContainerAppsAssessmentRecommendationResult",
   "csharp"
 );
+@@clientName(Recommendations.totalCost, "totalCosts", "csharp");
 @@clientName(
   SavingsDetailsCommon,
   "ContainerAppsAssessmentSavingsDetails",
@@ -163,6 +166,7 @@ using Microsoft.Migrate;
 @@clientName(CostDetailsCommon.costDetail, "costAmounts", "csharp");
 @@clientName(SavingsDetailsCommon.savingsDetail, "savingsAmounts", "csharp");
 @@clientName(SkuDetails, "ContainerAppsAssessmentSkuDetails", "csharp");
+@@clientName(SkuDetails.totalCost, "totalCosts", "csharp");
 @@clientName(SkuKind, "ContainerAppsAssessmentSkuKind", "csharp");
 @@clientName(SkuType, "ContainerAppsAssessmentSkuType", "csharp");
 @@clientName(SourceDetails, "ContainerAppsAssessmentSourceDetails", "csharp");
