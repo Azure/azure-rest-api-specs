@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Hybrid Connection for an App Service app.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @parentResource(Site)
 model RelayServiceConnectionEntity
   is Azure.ResourceManager.ProxyResource<RelayServiceConnectionEntityProperties> {
@@ -96,6 +97,7 @@ interface RelayServiceConnectionEntities {
   /**
    * Description for Deletes a relay service connection by its name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a relay service connection by its name.")
@@ -176,6 +178,7 @@ interface RelayServiceConnectionEntityOperationGroup {
   /**
    * Description for Deletes a relay service connection by its name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a relay service connection by its name.")

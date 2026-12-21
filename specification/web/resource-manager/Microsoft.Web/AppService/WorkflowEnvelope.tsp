@@ -78,6 +78,7 @@ interface WorkflowEnvelopes {
   /**
    * Get workflow information by its ID for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get workflow information by its ID for web site, or a deployment slot.")
   getInstanceWorkflowSlot is WorkflowEnvelopeOps.Read<
@@ -131,6 +132,7 @@ interface WorkflowEnvelopeOperationGroup {
   /**
    * Get workflow information by its ID for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get workflow information by its ID for web site, or a deployment slot.")
   getWorkflow is WorkflowEnvelopeOperationGroupOps.Read<

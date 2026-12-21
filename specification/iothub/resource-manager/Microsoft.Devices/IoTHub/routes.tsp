@@ -35,6 +35,7 @@ interface ResourceProviderCommonOperationGroup {
   /**
    * Get the number of free and paid iot hubs in the subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the number of iot hubs in the subscription")
   @tag("GET")

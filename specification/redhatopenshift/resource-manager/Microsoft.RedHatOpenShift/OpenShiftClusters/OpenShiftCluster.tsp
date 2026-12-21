@@ -48,6 +48,7 @@ interface OpenShiftClusters {
   /**
    * The operation returns properties of a OpenShift cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Creates or updates a OpenShift cluster with the specified subscription, resource group and resource name.")
   @patch(#{ implicitOptionality: false })

@@ -448,16 +448,19 @@ model Sku {
   /**
    * The type of Redis cache to deploy. Valid values: (Basic, Standard, Premium)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 
   /**
    * The SKU family to use. Valid values: (C, P). (C = Basic/Standard, P = Premium).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   family: SkuFamily;
 
   /**
    * The size of the Redis cache to deploy. Valid values: for C (Basic/Standard) family (0, 1, 2, 3, 4, 5, 6), for P (Premium) family (1, 2, 3, 4).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   capacity: int32;
 }
 
@@ -480,6 +483,7 @@ model RedisCommonProperties {
   /**
    * Specifies whether the non-ssl Redis server port (6379) is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableNonSslPort?: boolean = false;
 
   /**
@@ -521,6 +525,7 @@ model RedisCommonProperties {
   /**
    * Authentication to Redis through access keys is disabled when set as true. Default value is false.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   disableAccessKeyAuthentication?: boolean = false;
 
   /**

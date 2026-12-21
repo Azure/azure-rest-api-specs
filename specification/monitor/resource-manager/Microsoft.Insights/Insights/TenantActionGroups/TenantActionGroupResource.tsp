@@ -78,6 +78,7 @@ interface TenantActionGroupResources {
   /**
    * Get a tenant action group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is Extension.Read<
     Extension.ManagementGroup<"managementGroupId">,
@@ -91,6 +92,7 @@ interface TenantActionGroupResources {
   /**
    * Create a new tenant action group or update an existing one.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdate is Extension.CreateOrReplaceSync<
     Extension.ManagementGroup<"managementGroupId">,
@@ -104,6 +106,7 @@ interface TenantActionGroupResources {
   /**
    * Updates an existing tenant action group's tags. To update other fields use the CreateOrUpdate method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   update is Extension.CustomPatchSync<
@@ -119,6 +122,7 @@ interface TenantActionGroupResources {
   /**
    * Delete a tenant action group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is Extension.DeleteSync<
     Extension.ManagementGroup<"managementGroupId">,
@@ -161,6 +165,7 @@ op createNotificationsAtTenantActionGroupResourceLevel is Extension.ActionAsync<
 /**
  * Get the test notifications by the notification id
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
 @get
 @action("{notificationId}")

@@ -14,6 +14,7 @@ namespace PolicyInsightsApi;
 /**
  * List of available operations.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model OperationsListResults {
   /**
    * OData entity count; represents the number of operations returned.
@@ -60,21 +61,25 @@ union CreatedByType {
   /**
    * User
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   User: "User",
 
   /**
    * Application
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Application: "Application",
 
   /**
    * ManagedIdentity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ManagedIdentity: "ManagedIdentity",
 
   /**
    * Key
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Key: "Key",
 }
 
@@ -434,6 +439,7 @@ model RemediationPropertiesFailureThreshold {
 /**
  * Query results.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PolicyEventsQueryResults {
   /**
    * OData context string; used by OData clients to resolve type information based on metadata.
@@ -674,6 +680,7 @@ model ComponentEventDetails {
 /**
  * Query results.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PolicyStatesQueryResults {
   /**
    * OData context string; used by OData clients to resolve type information based on metadata.

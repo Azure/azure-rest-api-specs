@@ -50,6 +50,7 @@ interface SystemTopics {
   /**
    * Asynchronously updates a system topic with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @summary("Update a system topic.")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
