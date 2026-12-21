@@ -44,6 +44,21 @@ namespace CognitiveServicesClientCustomizations {
     /** Capacity aggregated within a data zone. */
     DataZone: "DataZone",
   }
+
+  /** The scope of a managed compute capacity reservation. */
+  @TypeSpec.Versioning.added(Versions.v2027_02_15_preview)
+  union ManagedComputeCapacityReservationScope {
+    string,
+
+    /** No data zone; used with `GlobalManagedCompute`. */
+    Global: "",
+
+    /** The US data zone; used with `DataZoneManagedCompute`. */
+    US: "US",
+
+    /** The EU data zone; used with `DataZoneManagedCompute`. */
+    EU: "EU",
+  }
 }
 
 @@clientName(
@@ -1523,6 +1538,11 @@ op regenerateKeyCustom(
 @@alternateType(
   ManagedComputeCapacityReservationAttachedDeployment.projectId,
   armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  ManagedComputeCapacityReservationProperties.scopeId,
+  CognitiveServicesClientCustomizations.ManagedComputeCapacityReservationScope,
   "csharp"
 );
 @@clientName(

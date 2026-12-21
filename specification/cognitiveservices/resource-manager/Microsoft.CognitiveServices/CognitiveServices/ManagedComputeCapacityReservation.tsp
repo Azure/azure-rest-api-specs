@@ -278,6 +278,7 @@ interface ManagedComputeCapacityReservations {
    * the backing capacity of running deployments, the operation fails with
    * `409 ReservationReleaseUnavailable` and the reservation remains intact.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "LRO POST with no response body requires 202+204 per Swagger LintDiff PostResponseCodes rule"
   release is ArmResourceActionAsync<
     ManagedComputeCapacityReservation,
     void,
