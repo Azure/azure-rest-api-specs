@@ -164,8 +164,12 @@ namespace Azure.AI.Projects {
   }
 
   // ---------------------------------------------------------------------------
-  // Live delegation results and persisted conversation items
+  // Live Responses tools saved on a voice agent
   // ---------------------------------------------------------------------------
+
+  // Do not spread OpenAI.MCPTool.allowed_tools: its C# override only accepts the filter object.
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Keep both Responses allowed_tools forms inline on Live tools."
+  alias LiveMcpAllowedTools = string[] | OpenAI.MCPToolFilter | null;
 
   // Keep the Responses approval choices without its unconditional default: the agent
   // service decides at connect time, after resolving the endpoint.
@@ -176,31 +180,36 @@ namespace Azure.AI.Projects {
     | "never"
     | null;
 
-  #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Complete the imported Live MCP tool shape."
-  @@copyProperties(
-    OpenAI.LiveMCPToolInputParam,
-    {
-      @doc("A unique label identifying the MCP server in tool calls and approval requests.")
-      @pattern("^[A-Za-z][A-Za-z0-9_-]*$")
-      @maxLength(128)
-      server_label: string,
+  @doc("A remote MCP server or Foundry IQ knowledge base. Specify a server URL, a project connection, or both. Inline credentials and headers are not supported on saved agents.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentLiveMcpTool {
+    @doc("Identifies an MCP server.")
+    type: "mcp";
 
-      ...PickProperties<OpenAI.MCPTool, "server_description" | "allowed_tools">,
+    @doc("A unique label identifying the MCP server in tool calls and approval requests.")
+    @pattern("^[A-Za-z][A-Za-z0-9_-]*$")
+    @maxLength(128)
+    server_label: string;
 
-      @doc("If omitted, the voice agent uses `never` for recognized Foundry IQ knowledge bases and `always` for other MCP servers. An explicit policy takes precedence.")
-      require_approval?: LiveMcpApprovalPolicy,
+    @doc("Optional description of the MCP server, used to provide more context.")
+    server_description?: string;
 
-      @doc("HTTPS endpoint, required unless the connection supplies it. Do not include credentials.")
-      server_url?: url,
+    @doc("Tool names or a filter restricting which tools the model can use.")
+    allowed_tools?: LiveMcpAllowedTools;
 
-      @doc("Foundry project connection name or ID. Resolved at agent session startup, not in client session updates.")
-      project_connection_id?: string,
-    }
-  );
+    @doc("If omitted, the voice agent uses `never` for recognized Foundry IQ knowledge bases and `always` for other MCP servers. An explicit policy takes precedence.")
+    require_approval?: LiveMcpApprovalPolicy;
+
+    @doc("HTTPS endpoint, required unless the connection supplies it. Do not include credentials.")
+    server_url?: url;
+
+    @doc("Foundry project connection name or ID. Resolved at agent session startup, not in client session updates.")
+    project_connection_id?: string;
+  }
 
   @doc("A pinned Foundry toolbox exposed to the Live Responses backend as a single remote MCP server.")
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
-  model LiveToolboxToolInputParam {
+  model VoiceAgentLiveToolboxTool {
     @doc("Identifies a Foundry toolbox reference.")
     type: "toolbox";
 
@@ -213,14 +222,15 @@ namespace Azure.AI.Projects {
     @pattern("^[1-9][0-9]{0,19}$")
     toolbox_version: string;
 
-    ...PickProperties<OpenAI.MCPTool, "allowed_tools">;
+    @doc("Tool names or a filter restricting which tools the model can use.")
+    allowed_tools?: LiveMcpAllowedTools;
 
     @doc("If omitted, the voice agent uses `never`. Set `always` or a per-tool policy to require approval for sensitive operations.")
     require_approval?: LiveMcpApprovalPolicy;
   }
 
-  // Keep the existing Live input union and add the agent-only toolbox reference. In particular,
-  // do not add it to LiveResponsesDelegationSettingsUpdateInputParam.tools.
+  // Only saved agents resolve project connections and toolboxes. Session updates
+  // keep the native OpenAI.LiveMCPToolInputParam and do not accept toolboxes.
   #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the anonymous union and existing SDK tool types of the imported Live property."
   #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Extend the imported anonymous Live tools union without changing client session updates."
   @@changePropertyType(
@@ -232,15 +242,19 @@ namespace Azure.AI.Projects {
       | OpenAI.LiveCodeInterpreterToolInputParam
       | OpenAI.LiveHostedShellToolInputParam
       | OpenAI.LiveImageGenerationToolInputParam
-      | OpenAI.LiveMCPToolInputParam
+      | VoiceAgentLiveMcpTool
       | OpenAI.LiveCustomToolInputParam
       | OpenAI.LiveNamespaceToolInputParam
       | OpenAI.LiveToolSearchToolInputParam
       | OpenAI.LiveProgrammaticToolInputParam
       | OpenAI.LiveComputerToolInputParam
       | OpenAI.LiveApplyPatchToolInputParam
-      | LiveToolboxToolInputParam)[]
+      | VoiceAgentLiveToolboxTool)[]
   );
+
+  // ---------------------------------------------------------------------------
+  // Live delegation results and persisted conversation items
+  // ---------------------------------------------------------------------------
 
   @doc("Persisted guidance accepted by Live. The service populates commentary, thinking, or both. Agent delegation section markers are removed before storage.")
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)

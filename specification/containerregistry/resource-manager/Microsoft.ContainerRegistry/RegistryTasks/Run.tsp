@@ -71,6 +71,7 @@ interface Runs {
   /**
    * Cancel an existing run.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Runs_Cancel POST response is HTTP 200 without a body."
   cancel is ArmResourceActionSync<Run, void, OkResponse>;
 }
 

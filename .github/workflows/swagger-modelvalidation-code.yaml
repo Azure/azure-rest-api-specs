@@ -34,7 +34,7 @@ jobs:
           echo "summary=$GITHUB_STEP_SUMMARY" >> "$GITHUB_OUTPUT"
           pnpm exec oav-runner examples
 
-      # Used by other workflows like set-status
+      # Used by Summarize Checks
       - name: Set job-summary artifact
         if: ${{ always() && steps.swagger-model-validation.outputs.summary }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

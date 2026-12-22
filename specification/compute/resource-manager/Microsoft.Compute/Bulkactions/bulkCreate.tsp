@@ -44,6 +44,7 @@ alias BulkCreateId = {
 
 alias BulkCreateDeleteInstancesParameter = {
   /** When true, deletes all virtual machines created by this BulkAction Operation. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing BulkCreateDeleteInstancesParameter.deleteInstances retains the deleteInstances query parameter for DELETE operations; preserve wire compatibility."
   @query
   deleteInstances?: boolean;
 };

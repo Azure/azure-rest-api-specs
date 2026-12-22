@@ -66,12 +66,14 @@ interface VirtualMachineExtensionImages {
   /**
    * Gets a virtual machine extension image.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/publishers/{publisherName}/artifacttypes/vmextension/types/{type}/versions/{version}")
   get is VirtualMachineExtensionImageOps.Read<VirtualMachineExtensionImage>;
 
   /**
    * Gets a list of virtual machine extension image types.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/publishers/{publisherName}/artifacttypes/vmextension/types")
   listTypes is VirtualMachineExtensionImageTypeOps.ListSinglePage<
     VirtualMachineExtensionImage,
@@ -81,6 +83,7 @@ interface VirtualMachineExtensionImages {
   /**
    * Gets a list of virtual machine extension image versions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/publishers/{publisherName}/artifacttypes/vmextension/types/{type}/versions")
   listVersions is VirtualMachineExtensionImageOps.ListSinglePage<
     VirtualMachineExtensionImage,

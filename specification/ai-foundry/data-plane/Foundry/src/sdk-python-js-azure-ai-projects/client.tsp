@@ -636,7 +636,7 @@ namespace Azure.AI.Projects {
   }
   /** A remote MCP server or Foundry IQ knowledge base. */
   model LiveMCPToolInputParam extends LiveResponsesToolInputParam {
-    ...OpenAI.LiveMCPToolInputParam;
+    ...VoiceAgentLiveMcpTool;
   }
   /** A custom tool for the delegated response. */
   model LiveCustomToolInputParam extends LiveResponsesToolInputParam {
@@ -663,18 +663,11 @@ namespace Azure.AI.Projects {
     ...OpenAI.LiveApplyPatchToolInputParam;
   }
   /** A pinned Foundry toolbox. Declare it on the agent, not in a session update. */
-  @clientName("LiveToolboxToolInputParam", "python")
-  model LiveToolboxToolVariant extends LiveResponsesToolInputParam {
-    ...LiveToolboxToolInputParam;
+  model LiveToolboxToolInputParam extends LiveResponsesToolInputParam {
+    ...VoiceAgentLiveToolboxTool;
   }
 }
 
-// Free the public Python name for the subtype, as for the Tool wrappers above.
-@@clientName(
-  LiveToolboxToolInputParam,
-  "LiveToolboxToolInputParamBase",
-  "python"
-);
 @@alternateType(
   OpenAI.LiveResponsesDelegationSettingsInputParam.tools,
   LiveResponsesToolInputParam[],

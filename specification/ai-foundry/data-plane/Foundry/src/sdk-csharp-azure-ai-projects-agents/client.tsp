@@ -82,6 +82,15 @@ namespace Azure.AI.Projects {
 
   @@clientName(JobStatus, "AgentsJobStatus");
 
+  // Qualify the generic remote endpoint names with their external-agent context in .NET.
+  @@clientName(RemoteEndpoint, "ExternalAgentRemoteEndpoint", "csharp");
+  @@clientName(A2ARemoteEndpoint, "A2AExternalAgentRemoteEndpoint", "csharp");
+  @@clientName(
+    RemoteEndpointProtocol,
+    "ExternalAgentRemoteEndpointProtocol",
+    "csharp"
+  );
+
   @@clientName(
     ContainerAppAgentDefinition,
     "ContainerApplicationAgentDefinition",
@@ -97,6 +106,7 @@ namespace Azure.AI.Projects {
   @@clientName(A2ATool.base_url, "BaseUri", "csharp");
   @@clientName(A2APreviewTool.base_url, "BaseUri", "csharp");
   @@clientName(OpenAI.MCPTool.server_url, "ServerUri", "csharp");
+  @@clientName(VoiceAgentLiveMcpTool.server_url, "ServerUri", "csharp");
   @@clientName(TelephonyBinding.incoming_call_url, "IncomingCallUri", "csharp");
   @@clientName(
     TelephonyBindingListItem.incoming_call_url,
@@ -250,8 +260,45 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(
+    VoiceAgentInlineSubagentConfig,
+    "VoiceAgentInlineSubagentConfiguration",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentDelegateSubagentConfig,
+    "VoiceAgentDelegateSubagentConfiguration",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentDefinition.subagent_config,
+    "SubagentConfiguration",
+    "csharp"
+  );
+  @@clientName(
     VoiceAgentAvatarVideoParams,
     "VoiceAgentAvatarVideoParameters",
+    "csharp"
+  );
+  @@clientName(VoiceAgentVoiceConfig, "VoiceAgentVoiceConfiguration", "csharp");
+  @@clientName(
+    VoiceAgentVoiceConfig.custom_lexicon_url,
+    "CustomLexiconUri",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentVoiceConfig.custom_text_normalization_url,
+    "CustomTextNormalizationUri",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentVoiceConfig.custom_text_normalization_url,
+    "CustomTextNormalizationUri",
+    "csharp"
+  );
+  @@clientName(VoiceAgentSystemTool.timeout_seconds, "Timeout", "csharp");
+  @@clientName(
+    VoiceAgentTransferRouting.ring_timeout_seconds,
+    "RingTimeout",
     "csharp"
   );
   @@clientName(OpenAI.InlineSkillParam, "InlineSkill", "csharp");
@@ -264,6 +311,7 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(VersionRefIndicator, "VersionReferenceIndicator", "csharp");
+  @@clientName(VersionIndicatorType.VersionRef, "VersionReference", "csharp");
   @@clientName(
     AgentOptimizationCandidatePromotionInfo,
     "AgentOptimizationCandidatePromotion",
@@ -290,6 +338,7 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(TelemetryEndpointAuth, "TelemetryEndpointAuthentication");
+  @@clientName(TelemetryEndpointKind.OTLP, "Otlp", "csharp");
   @@clientName(TelemetryEndpoint.auth, "Authentication");
   @@clientName(TelemetryEndpoint.data, "ExportedDataTypes");
   @@clientName(

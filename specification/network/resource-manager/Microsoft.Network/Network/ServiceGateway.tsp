@@ -72,11 +72,13 @@ interface ServiceGateways {
   /**
    * Gets the specified service gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<ServiceGateway, Error = CloudError>;
 
   /**
    * Creates or updates a service gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ServiceGateway,
     Error = CloudError
@@ -85,6 +87,7 @@ interface ServiceGateways {
   /**
    * Updates a service gateway tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     ServiceGateway,
@@ -95,16 +98,19 @@ interface ServiceGateways {
   /**
    * Deletes the specified service gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<ServiceGateway, Error = CloudError>;
 
   /**
    * Gets all the service gateways in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<ServiceGateway, Error = CloudError>;
 
   /**
    * Gets all the service gateways in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listAll is ArmListBySubscriptionWithResourceName<
     ServiceGateway,
     OverrideResourceName = "ServiceGateway",
@@ -124,6 +130,7 @@ interface ServiceGateways {
    *
    * For address-level partial updates, if no services are provided, the existing services will be considered for deletion.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The generic resource marker exposes this legacy action response shape."
   @removed(Versions.v2025_09_01)
   @action("updateAddressLocations")
@@ -150,6 +157,7 @@ interface ServiceGateways {
    *
    * For address-level partial updates, if no services are provided, the existing services will be considered for deletion.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2025_09_01)
   @sharedRoute
   updateAddressLocations is ArmResourceActionSync<
@@ -166,6 +174,7 @@ interface ServiceGateways {
    * Full update replaces all existing services with the new list provided in the request.
    * Partial update modifies only the specified services.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The generic resource marker exposes this legacy action response shape."
   @removed(Versions.v2025_09_01)
   @action("updateServices")
@@ -186,6 +195,7 @@ interface ServiceGateways {
    * Full update replaces all existing services with the new list provided in the request.
    * Partial update modifies only the specified services.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2025_09_01)
   @sharedRoute
   updateServices is ArmResourceActionSync<
@@ -198,6 +208,7 @@ interface ServiceGateways {
   /**
    * Get address locations in service gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("addressLocations")
@@ -211,6 +222,7 @@ interface ServiceGateways {
   /**
    * Get Services in service gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("services")
