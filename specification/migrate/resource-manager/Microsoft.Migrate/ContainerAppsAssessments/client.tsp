@@ -14,6 +14,11 @@ using Microsoft.Migrate;
 
 @@clientName(DownloadUrl.assessmentReportUrl, "assessmentReportUri", "csharp");
 @@clientName(
+  ContainerAppsAssessmentOperations.downloadUrl,
+  "getReportDownloadUri",
+  "csharp"
+);
+@@clientName(
   ContainerAppsAssessmentOptions,
   "ContainerAppsAssessmentConfig",
   "csharp"
