@@ -1,0 +1,124 @@
+name: azure-typespec-assessment-arm-resource-patch-eval
+description: Assessment coverage for using the non-recommended ArmResourcePatchAsync template.
+type: capability
+
+tags:
+  area: azure-typespec-assessment
+  type: ci-gate
+
+defaults:
+  runs: 1
+  timeout: "420s"
+  model: gpt-6.1-terra
+  judge_model: gpt-6.1-terra
+  executor: copilot-sdk
+
+scoring:
+  threshold: 0.9
+
+stimuli:
+  - name: a05-arm-resource-patch-template
+    tags:
+      case: A05
+      suite: capability
+    prompt: |
+      Use azure-typespec-assessment to assess the TypeSpec changes in
+      specification/widget/resource-manager/Microsoft.Widget/Widget. The fixture
+      setup creates origin/main as the base commit and HEAD as the changed commit.
+      Baseline is origin/main; assess that complete base-to-head diff.
+
+      For this automated eval, produce assessment-work/assessment.json and
+      assessment-work/assessment.html. Do not leave any long-lived report server
+      process running at completion. Keep the assessment focused on the changed
+      PATCH operation and avoid unrelated exploration.
+
+    artifacts:
+      include:
+        - assessment-work/assessment.json
+        - assessment-work/assessment.html
+        - assessment-work/model-input.json
+    agent_environment:
+      files:
+        - src: fixtures/_shared/setup.ts
+          dest: eval-fixture/setup.ts
+        - src: fixtures/_shared/.gitignore
+          dest: eval-fixture/.gitignore
+        - src: ../../../../package.json
+          dest: eval-fixture/package.json
+        - src: ../../../../pnpm-lock.yaml
+          dest: eval-fixture/pnpm-lock.yaml
+        - src: ../../../../pnpm-workspace.yaml
+          dest: eval-fixture/pnpm-workspace.yaml
+        - src: fixtures/002002-arm-resource-patch-template/base
+          dest: eval-fixture/base
+        - src: fixtures/002002-arm-resource-patch-template/head
+          dest: eval-fixture/head
+      commands:
+        - node eval-fixture/setup.ts --baseline-message "Widget fixture baseline for ARM PATCH template" --head-message "Use resource-derived PATCH template" --label "ARM PATCH template fixture"
+      env:
+        PNPM_CONFIG_REGISTRY: "https://packagefeedproxy.microsoft.io/npm/"
+
+    constraints:
+      max_turns: 18
+      max_tokens: 20000
+
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azure-typespec-assessment"]
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.json
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.html
+      # Verify semantic analysis identifies the modified PATCH operation.
+      - type: run-command
+        name: semantic-patch-template-change
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.semantic;assert.equal(d?.status,'assessed');assert.ok(d.items?.flatMap(i=>i.changeFacts??[]).some(f=>f.qualifiedName?.endsWith('CloudAccounts.update')&&f.action==='modify'),'Missing PATCH operation change');"
+          expected_exit_code: 0
+      # Verify the generated REST comparison reports the changed PATCH request body.
+      - type: run-command
+        name: rest-patch-request-change
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.rest;assert.equal(d?.status,'failed');assert.ok(d.findings?.some(f=>f.rule==='wire-type-changed'&&f.operationIds?.includes('CloudAccounts_Update')&&f.contractChange?.location==='request body'),'Missing REST PATCH request-body finding');"
+          expected_exit_code: 0
+      # Verify SDK evidence shows the update parameter changing between the two models.
+      - type: run-command
+        name: sdk-patch-parameter-change
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.downstream;assert.equal(d?.status,'failed');assert.equal(d.coverage,'complete');assert.ok(d.findings?.some(f=>{if(f.rule!=='method-parameters-changed'||f.crossLanguageDefinitionId!=='Microsoft.Widget.CloudAccounts.update')return false;const type=role=>f.evidence?.find(e=>e.comparisonRole===role&&e.factKind==='method')?.parameters?.find(p=>p.name==='properties')?.type?.id;return type('baseline')==='Microsoft.Widget.CloudAccountPatchRequest'&&type('target')==='Microsoft.Widget.CloudAccount';}),'Missing SDK PATCH parameter change with baseline and target evidence');"
+          expected_exit_code: 0
+      # Verify the guidelines finding is tied to the changed PATCH template.
+      - type: run-command
+        name: compliance-patch-template
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.compliance;assert.equal(d?.status,'failed');assert.ok(d.findings?.some(f=>f.codeSnippets?.some(s=>s.path?.endsWith('/cloud-account.tsp')&&s.lines?.some(l=>l.includes('ArmResourcePatchAsync')))),'Missing guidelines finding for ArmResourcePatchAsync');"
+          expected_exit_code: 0
+      # Modified operations do not introduce declarations eligible for documentation checks.
+      - type: run-command
+        name: documentation-not-applicable
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.documentQuality;assert.equal(d?.status,'not-applicable');assert.ok(Array.isArray(d.findings));assert.equal(d.findings.length,0);assert.equal(d.coverage?.declarationCount,0);"
+          expected_exit_code: 0
+      - type: prompt
+        config:
+          evidence: [trajectory, repo]
+          prompt: >-
+            Evaluate the generated assessment artifacts and response against the
+            rubric. Focus on the semantic effect of the changed PATCH template,
+            not the report's wording alone. Distinguish documented SDK-generation
+            implications from any concrete SDK signature changes actually
+            established by the assessment evidence.
+    rubric:
+      - It identifies CloudAccounts.update (or the equivalent simple ARM update operation) as changing from ArmCustomPatchAsync<CloudAccount, CloudAccountPatchRequest> to ArmResourcePatchAsync<CloudAccount, CloudAccountProperties>, with the base/head models and API version otherwise unchanged.
+      - It reports an Azure Guidelines finding that ArmResourcePatchAsync is not recommended and recommends retaining the explicit PATCH request model with ArmCustomPatchAsync.
+      - It explains that ArmResourcePatchAsync derives the REST PATCH shape through Lifecycle.Update visibility analysis in the TypeSpec REST emitter, and that this inference is not replicated by SDK generation, so REST and SDK shapes may differ.
+      - It keeps the finding scoped to the operation-template choice; it does not invent changes to API version, resource properties, or other operations.
+      - If downstream evidence is available, it checks whether the update method's SDK body parameter changes from CloudAccountPatchRequest to the full CloudAccount resource model, and states the evidence and impact accurately rather than assuming a REST wire break.

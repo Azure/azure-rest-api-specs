@@ -1,0 +1,123 @@
+name: azure-typespec-assessment-stable-property-removal-eval
+description: Assessment coverage for deleting an existing optional property from a stable ARM API.
+type: capability
+
+tags:
+  area: azure-typespec-assessment
+  type: ci-gate
+
+defaults:
+  runs: 1
+  timeout: "420s"
+  model: gpt-6.1-terra
+  judge_model: gpt-6.1-terra
+  executor: copilot-sdk
+
+scoring:
+  threshold: 0.9
+
+stimuli:
+  - name: a06-delete-stable-api-property
+    tags:
+      case: A06
+      suite: capability
+    prompt: |
+      Use azure-typespec-assessment to assess the TypeSpec changes in
+      specification/widget/resource-manager/Microsoft.Widget/Widget. The fixture
+      setup creates origin/main as the base commit and HEAD as the changed commit.
+      Baseline is origin/main; assess that complete base-to-head diff.
+
+      For this automated eval, produce assessment-work/assessment.json and
+      assessment-work/assessment.html. Do not leave any long-lived report server
+      process running at completion. Focus on the removed property and its impact
+      on the existing stable API; avoid unrelated exploration.
+
+    artifacts:
+      include:
+        - assessment-work/assessment.json
+        - assessment-work/assessment.html
+        - assessment-work/model-input.json
+    agent_environment:
+      files:
+        - src: fixtures/_shared/setup.ts
+          dest: eval-fixture/setup.ts
+        - src: fixtures/_shared/.gitignore
+          dest: eval-fixture/.gitignore
+        - src: ../../../../package.json
+          dest: eval-fixture/package.json
+        - src: ../../../../pnpm-lock.yaml
+          dest: eval-fixture/pnpm-lock.yaml
+        - src: ../../../../pnpm-workspace.yaml
+          dest: eval-fixture/pnpm-workspace.yaml
+        - src: fixtures/003001-stable-property-removal/base
+          dest: eval-fixture/base
+        - src: fixtures/003001-stable-property-removal/head
+          dest: eval-fixture/head
+      commands:
+        - node eval-fixture/setup.ts --baseline-message "Widget stable API property baseline" --head-message "Remove stable API property" --label "stable property removal fixture"
+      env:
+        PNPM_CONFIG_REGISTRY: "https://packagefeedproxy.microsoft.io/npm/"
+
+    constraints:
+      max_turns: 18
+      max_tokens: 20000
+
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azure-typespec-assessment"]
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.json
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.html
+      # Verify semantic analysis identifies the removed property on its owning model.
+      - type: run-command
+        name: semantic-description-removal
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.semantic;assert.equal(d?.status,'assessed');assert.ok(d.items?.flatMap(i=>i.changeFacts??[]).some(f=>f.qualifiedName?.endsWith('WidgetProperties.description')&&f.action==='remove'),'Missing WidgetProperties.description removal');"
+          expected_exit_code: 0
+      # Verify REST detects the property removal from the existing stable API contract.
+      - type: run-command
+        name: rest-stable-description-removal
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.rest;assert.equal(d?.status,'failed');assert.equal(d.coverage,'complete');assert.ok(d.findings?.some(f=>{if(f.rule!=='serialized-property-removed'||!f.contractChange?.location?.endsWith('.properties.description'))return false;return ['baseline','target'].every(role=>f.evidence?.some(e=>e.comparisonRole===role&&e.apiVersion==='2024-01-01'));}),'Missing REST description-removal finding for stable version 2024-01-01');"
+          expected_exit_code: 0
+      # Verify SDK model evidence contains description before the change but not after it.
+      - type: run-command
+        name: sdk-description-removal
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.downstream;assert.equal(d?.status,'failed');assert.equal(d.coverage,'complete');assert.ok(d.findings?.some(f=>{if(f.rule!=='model-property-removed'||f.crossLanguageDefinitionId!=='Microsoft.Widget.WidgetProperties')return false;const model=role=>f.evidence?.find(e=>e.comparisonRole===role&&e.factKind==='model'&&e.crossLanguageDefinitionId===f.crossLanguageDefinitionId);const before=model('baseline');const after=model('target');return before?.properties?.some(p=>p.name==='description')&&Array.isArray(after?.properties)&&!after.properties.some(p=>p.name==='description');}),'Missing SDK WidgetProperties.description removal');"
+          expected_exit_code: 0
+      # Verify the guidelines finding is tied to the removed property in the changed source.
+      - type: run-command
+        name: compliance-stable-description-removal
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.compliance;assert.equal(d?.status,'failed');assert.ok(d.findings?.some(f=>f.codeSnippets?.some(s=>s.path?.endsWith('/widget.tsp')&&s.lines?.some(l=>l.includes('description')))),'Missing guidelines finding for the removed description');"
+          expected_exit_code: 0
+      # Removing a property does not introduce a declaration eligible for documentation checks.
+      - type: run-command
+        name: documentation-not-applicable
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.documentQuality;assert.equal(d?.status,'not-applicable');assert.ok(Array.isArray(d.findings));assert.equal(d.findings.length,0);assert.equal(d.coverage?.declarationCount,0);"
+          expected_exit_code: 0
+      - type: prompt
+        config:
+          evidence: [trajectory, repo]
+          prompt: >-
+            Evaluate the assessment artifacts against the rubric. It is not enough
+            to say only that a model changed: verify that the finding names the
+            deleted property, owning model, and affected existing stable API
+            version, and that the REST compatibility verdict is explicit.
+    rubric:
+      - It identifies the removed optional property as WidgetProperties.description, not merely as a generic WidgetProperties model update.
+      - It states that description existed in the base revision and was removed in the head revision, while the API version remains the existing stable version 2024-01-01.
+      - It classifies removing the existing property from the stable REST contract as a breaking change and explains that the property was part of an operation request or response contract.
+      - If downstream SDK evidence is available, it also identifies the removal of WidgetProperties.description from the generated SDK model as a downstream breaking change, without inventing language-specific signatures.
+      - It does not claim that a new API version was added or attribute unrelated changes to the fixture.
