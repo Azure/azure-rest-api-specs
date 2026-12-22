@@ -84,6 +84,12 @@ export interface SecretCycleRule {
   repeatPath: string;
 }
 
+export interface BodyPropertySemanticHint {
+  documentation?: string;
+  documentedSecret?: boolean;
+  documentedNotReturned?: boolean;
+}
+
 export interface OperationContract {
   operationId: string;
   method: HttpMethod;
@@ -109,6 +115,8 @@ export interface OperationContract {
   writableBodyProperties: string[];
   readOnlyBodyProperties: string[];
   secretProperties: string[];
+  bodyPropertySemanticHints?: Record<string, BodyPropertySemanticHint>;
+  nonRoundTripBodyProperties?: string[];
   secretCycleRules?: SecretCycleRule[];
   secretConstraints?: Record<string, SecretStringConstraint>;
   secretResponseHeaders?: string[];

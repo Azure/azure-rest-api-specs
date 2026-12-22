@@ -9,6 +9,7 @@ import {
   classifyApiQualityCategory,
   runTypeSpecLiveValidation,
 } from "../scripts/analyze-behavior.ts";
+import { classifyDocumentedPropertySemantics } from "../scripts/documented-property-semantics.ts";
 import {
   assertSafeArmTarget,
   assertTrustedArmOrigin,
@@ -39,13 +40,14 @@ import {
   ensureProviderRegistered,
   resolveFixtureProviderNamespace,
 } from "../scripts/provider-registration.ts";
-import { buildSummaryReport } from "../scripts/render-report.ts";
+import { buildSummaryReport, summarizeOperationCoverage } from "../scripts/render-report.ts";
 import { sanitizePayload } from "../scripts/sanitize-example.ts";
 import {
   API_QUALITY_CATEGORIES,
   DISCREPANCY_RULES,
   type CoverageLedger,
   type OperationContract,
+  type OperationCoverageEntry,
 } from "../scripts/types.ts";
 
 const REAL_SUB_ID = "87654321-4321-4321-4321-210987654321";
@@ -324,6 +326,50 @@ describe("azure-arm-blackbox-test TypeSpec-native harness", () => {
         ctx,
       ),
     ).toThrow(/strictly confined/);
+  });
+
+  it("separates direct-attempt API coverage from clean conformance pass rate", () => {
+    const makeEntry = (
+      operationId: string,
+      status: OperationCoverageEntry["status"],
+      attempts: number,
+    ): OperationCoverageEntry => ({
+      operationId,
+      method: "GET",
+      pathTemplate: `/operations/${operationId}`,
+      phase: "read",
+      resourceType: "Microsoft.Mock/resources",
+      status,
+      attempts,
+      traceFiles: attempts > 0 ? [`${operationId}.json`] : [],
+      discrepancyCount: status === "passed_with_mismatch" ? 1 : 0,
+      generatedExamples: [],
+    });
+
+    const summary = summarizeOperationCoverage([
+      makeEntry("Clean", "passed", 1),
+      makeEntry("Mismatch", "passed_with_mismatch", 1),
+      makeEntry("Failed", "failed_service_error", 1),
+      makeEntry("BlockedAttempted", "blocked", 1),
+      makeEntry("BlockedUntested", "blocked", 0),
+      makeEntry("NegativeOnly", "pending", 1),
+      makeEntry("SkippedUntested", "skipped", 0),
+    ]);
+
+    expect(summary).toEqual({
+      totalOperations: 7,
+      testedOperations: 5,
+      untestedOperations: 2,
+      coveragePercent: 71.4,
+      passRatePercent: 20,
+      passedClean: 1,
+      passedWithMismatch: 1,
+      failedServiceError: 1,
+      blocked: 2,
+      pending: 2,
+    });
+    expect(summarizeOperationCoverage([]).coveragePercent).toBe(100);
+    expect(summarizeOperationCoverage([]).passRatePercent).toBe(0);
   });
 
   it("deterministically registers target providers and preserves read-only opt-out behavior", async () => {
@@ -1251,6 +1297,14 @@ model VaultProperties {
   @maxValue(86400)
   retentionSeconds?: int32;
   persistedFlag?: string;
+  /**
+   * The value of the secret. NOTE: 'value' will never be returned from the service.
+   */
+  value?: string;
+  /**
+   * The identifier of a secret resource. This is a reference, not secret material.
+   */
+  referenceValue?: string;
   primaryCred?: CredentialItem;
   secondaryCred?: CredentialItem;
   credList?: CredentialItem[];
@@ -1538,6 +1592,7 @@ interface PrivateConns {
               properties: {
                 retentionSeconds: 3600,
                 persistedFlag: "present-on-put",
+                referenceValue: "reference-visible",
                 primaryCred: { opaqueMaterial: "RAW_PRIMARY_SECRET" },
                 secondaryCred: { opaqueMaterial: "RAW_SECONDARY_SECRET" },
                 credList: [{ opaqueMaterial: "RAW_ARRAY_SECRET" }],
@@ -1563,6 +1618,7 @@ interface PrivateConns {
               properties: {
                 retentionSeconds: 3600,
                 // persistedFlag intentionally omitted on GET!
+                referenceValue: "reference-visible",
                 primaryCred: { opaqueMaterial: "RAW_PRIMARY_SECRET" },
                 secondaryCred: { opaqueMaterial: "RAW_SECONDARY_SECRET" },
                 credList: [{ opaqueMaterial: "RAW_ARRAY_SECRET" }],
@@ -1593,6 +1649,41 @@ interface PrivateConns {
       subscriptionId: REAL_SUB_ID,
       location: "eastus",
     });
+
+    expect(
+      classifyDocumentedPropertySemantics(
+        "The value of the secret. NOTE: 'value' will never be returned from the service.",
+      ),
+    ).toEqual({
+      documentation:
+        "The value of the secret. NOTE: 'value' will never be returned from the service.",
+      documentedSecret: true,
+      documentedNotReturned: true,
+    });
+    expect(
+      classifyDocumentedPropertySemantics(
+        "The identifier of a secret resource. This is a reference, not secret material.",
+      ),
+    ).toEqual({
+      documentation:
+        "The identifier of a secret resource. This is a reference, not secret material.",
+      documentedSecret: false,
+      documentedNotReturned: false,
+    });
+    const documentedPutContract = ledgerRawSnapshotForContract(workDir, "Vaults_CreateOrUpdate");
+    const documentedGetContract = ledgerRawSnapshotForContract(workDir, "Vaults_Get");
+    for (const contract of [documentedPutContract, documentedGetContract]) {
+      expect(contract.secretProperties).toContain("properties.value");
+      expect(contract.nonRoundTripBodyProperties ?? []).toContain("properties.value");
+      expect(contract.bodyPropertySemanticHints?.["properties.value"]).toEqual({
+        documentation:
+          "The value of the secret. NOTE: 'value' will never be returned from the service.",
+        documentedSecret: true,
+        documentedNotReturned: true,
+      });
+      expect(contract.secretProperties).not.toContain("properties.referenceValue");
+      expect(contract.nonRoundTripBodyProperties ?? []).not.toContain("properties.referenceValue");
+    }
 
     await createDisposableResourceGroup({ workDir, bearerToken: MOCK_TOKEN });
 
@@ -1633,7 +1724,10 @@ interface PrivateConns {
       negGet.trace.discrepancies.some((d) => d.ruleId === DISCREPANCY_RULES.ERROR_ENVELOPE_DRIFT),
     ).toBe(true);
     const reportAfterNeg = await buildSummaryReport(workDir);
-    expect(reportAfterNeg.report.coverageSummary.testedOperations).toBe(0);
+    expect(reportAfterNeg.report.coverageSummary.testedOperations).toBe(1);
+    expect(reportAfterNeg.report.coverageSummary.untestedOperations).toBe(6);
+    expect(reportAfterNeg.report.coverageSummary.coveragePercent).toBe(14.3);
+    expect(reportAfterNeg.report.coverageSummary.passRatePercent).toBe(0);
 
     // A TypeSpec-valid request rejected with 400 is retained as live evidence, then a later retry succeeds.
     const rejectedPut = await executeOperationProbe({
@@ -1647,6 +1741,8 @@ interface PrivateConns {
           properties: {
             retentionSeconds: 3600,
             persistedFlag: "rejected-before-create",
+            value: "REJECTED_DOCUMENTED_SECRET",
+            referenceValue: "reference-visible",
             primaryCred: { opaqueMaterial: "REJECTED_REQUEST_SECRET" },
             secondaryCred: { opaqueMaterial: "REJECTED_SECONDARY_SECRET" },
             credList: [{ opaqueMaterial: "REJECTED_ARRAY_SECRET" }],
@@ -1672,6 +1768,8 @@ interface PrivateConns {
           properties: {
             retentionSeconds: 10, // < @minValue(3600) on ModelProperty!
             persistedFlag: "present-on-put",
+            value: "DOCUMENTED_SECRET_VALUE",
+            referenceValue: "reference-visible",
             primaryCred: { opaqueMaterial: "REQ_PRIMARY_SECRET" },
             secondaryCred: { opaqueMaterial: "REQ_SECONDARY_SECRET" },
             credList: [{ opaqueMaterial: "REQ_ARRAY_SECRET" }],
@@ -1683,6 +1781,13 @@ interface PrivateConns {
     expect(putProbe.trace.requestSchemaErrors.some((e) => e.code === "MIN_VALUE_VIOLATION")).toBe(
       true,
     );
+    expect(
+      putProbe.trace.discrepancies.some(
+        (d) =>
+          d.ruleId === DISCREPANCY_RULES.ROUNDTRIP_MUTABILITY_DRIFT &&
+          (d.evidence.droppedProperties as string[] | undefined)?.includes("properties.value"),
+      ),
+    ).toBe(false);
 
     // Empty body on GET when TypeSpec requires Vault model triggers MISSING_REQUIRED_RESPONSE_BODY (#30/#31).
     emptyGetMode = true;
@@ -1703,11 +1808,10 @@ interface PrivateConns {
       bearerToken: MOCK_TOKEN,
       input: { operationId: "Vaults_Get" },
     });
-    expect(
-      okGet.trace.discrepancies.some(
-        (d) => d.ruleId === DISCREPANCY_RULES.ROUNDTRIP_MUTABILITY_DRIFT,
-      ),
-    ).toBe(true);
+    const roundTripDiscrepancy = okGet.trace.discrepancies.find(
+      (d) => d.ruleId === DISCREPANCY_RULES.ROUNDTRIP_MUTABILITY_DRIFT,
+    );
+    expect(roundTripDiscrepancy?.evidence.droppedProperties).toEqual(["properties.persistedFlag"]);
 
     // 3-page List traverses all 3 pages AND validates page 3's @minValue violation (#15–#18, #28).
     const listProbe = await executeOperationProbe({
@@ -1775,6 +1879,8 @@ interface PrivateConns {
     expect(putExText).not.toContain("RAW_PRIMARY_SECRET");
     expect(putExText).not.toContain("RAW_SECONDARY_SECRET");
     expect(putExText).not.toContain("RAW_ARRAY_SECRET");
+    expect(putExText).not.toContain("DOCUMENTED_SECRET_VALUE");
+    expect(putExText).toContain("reference-visible");
 
     const backupExArtifact = generated.find((g) => g.operationId === "Vaults_Backup")!;
     expect(backupExArtifact.schemaValid).toBe(true);
@@ -2069,11 +2175,34 @@ interface PrivateConns {
       }),
     ).rejects.toThrow(/Blocked private-endpoint fixture/);
 
+    const staleRoundTripTrace = structuredClone(okGet.trace);
+    staleRoundTripTrace.scenario = "stale-documented-secret";
+    staleRoundTripTrace.discrepancies.push({
+      ruleId: DISCREPANCY_RULES.ROUNDTRIP_MUTABILITY_DRIFT,
+      severity: "warning",
+      operationId: "Vaults_Get",
+      summary:
+        "Writable non-secret property(ies) [properties.value] sent in PUT were absent from the resource representation returned by the service.",
+      specExpectation:
+        'Writable properties without x-ms-mutability: ["create", "update"]-only/secret semantics should round-trip in GET/PUT responses.',
+      actualWireBehavior: "Properties omitted in response: [properties.value].",
+      evidence: { droppedProperties: ["properties.value"] },
+    });
+    saveProbeTrace(workDir, staleRoundTripTrace);
+
     // Verify Markdown backslash + pipe escaping in report (CodeQL #1).
     const ledgerRaw = JSON.parse(
       fs.readFileSync(path.join(workDir, "coverage-ledger.json"), "utf8"),
     ) as CoverageLedger;
     ledgerRaw.coverage.Vaults_Delete.blockerReason = "Path C:\\foo\\bar|injected";
+    for (const operationId of ["Vaults_CreateOrUpdate", "Vaults_Get"]) {
+      const contract = ledgerRaw.operations[operationId];
+      contract.secretProperties = contract.secretProperties.filter(
+        (path) => path !== "properties.value",
+      );
+      delete contract.bodyPropertySemanticHints;
+      delete contract.nonRoundTripBodyProperties;
+    }
     fs.writeFileSync(
       path.join(workDir, "coverage-ledger.json"),
       JSON.stringify(ledgerRaw, null, 2),
@@ -2082,8 +2211,44 @@ interface PrivateConns {
     const finalReport = await buildSummaryReport(workDir);
     const mdText = fs.readFileSync(finalReport.markdownPath, "utf8");
     expect(mdText).toContain("Path C:\\\\foo\\\\bar\\|injected");
-    // Vaults_Delete failed LRO -> only 6 of 7 operations positively covered!
-    expect(finalReport.report.coverageSummary.testedOperations).toBe(6);
+    const retainedRoundTrips = finalReport.report.discrepancies.filter(
+      (discrepancy) => discrepancy.ruleId === DISCREPANCY_RULES.ROUNDTRIP_MUTABILITY_DRIFT,
+    );
+    expect(
+      retainedRoundTrips.some((discrepancy) =>
+        (discrepancy.evidence.droppedProperties as string[] | undefined)?.includes(
+          "properties.value",
+        ),
+      ),
+    ).toBe(false);
+    expect(
+      retainedRoundTrips.some((discrepancy) =>
+        (discrepancy.evidence.droppedProperties as string[] | undefined)?.includes(
+          "properties.persistedFlag",
+        ),
+      ),
+    ).toBe(true);
+    const refreshedLedger = JSON.parse(
+      fs.readFileSync(path.join(workDir, "coverage-ledger.json"), "utf8"),
+    ) as CoverageLedger;
+    expect(refreshedLedger.operations.Vaults_Get.secretProperties).toContain("properties.value");
+    expect(refreshedLedger.operations.Vaults_Get.nonRoundTripBodyProperties ?? []).toContain(
+      "properties.value",
+    );
+    // Vaults_Delete failed LRO is still directly tested, so all 7 operations are covered.
+    expect(finalReport.report.coverageSummary.testedOperations).toBe(7);
+    expect(finalReport.report.coverageSummary.untestedOperations).toBe(0);
+    expect(finalReport.report.coverageSummary.coveragePercent).toBe(100);
+    expect(finalReport.report.coverageSummary.passRatePercent).toBe(
+      Number(
+        (
+          (finalReport.report.coverageSummary.passedClean /
+            finalReport.report.coverageSummary.testedOperations) *
+          100
+        ).toFixed(1),
+      ),
+    );
+    expect(mdText).toContain("- **API Pass Rate**:");
 
     // Local interactive HTML report bundle is generated with zero leaked secrets, pagination controls, and XSS-safe portal-data.js!
     expect(finalReport.htmlIndexPath).toBeTruthy();
@@ -2128,6 +2293,7 @@ interface PrivateConns {
     expect(appJsText).toContain("bindWireAttemptExplorer");
     expect(appJsText).toContain("Show live exchange");
     expect(appJsText).toContain("Generated Positive 2xx Examples");
+    expect(appJsText).toContain("API Pass Rate");
     execFileSync(process.execPath, [
       "--check",
       path.join(finalReport.htmlDir!, "assets", "app.js"),
@@ -2153,7 +2319,21 @@ interface PrivateConns {
     expect(portalDataText).not.toContain(tempRoot.replace(/\\/g, "/"));
     expect(portalDataText).not.toContain(tempRoot.replace(/\\/g, "\\\\"));
     const portalData = JSON.parse(portalDataText) as {
+      portfolioSummary: {
+        testedOperations: number;
+        untestedOperations: number;
+        passedCleanOperations: number;
+        apiCoveragePercent: number;
+        apiPassRatePercent: number;
+      };
       services: Array<{
+        apiCoverage: {
+          testedOperations: number;
+          untestedOperations: number;
+          passedClean: number;
+          coveragePercent: number;
+          passRatePercent: number;
+        };
         operations: Array<{
           operationId: string;
           wireAttempts: Array<{
@@ -2172,6 +2352,24 @@ interface PrivateConns {
         }>;
       }>;
     };
+    expect(portalData.portfolioSummary.testedOperations).toBe(
+      finalReport.report.coverageSummary.testedOperations,
+    );
+    expect(portalData.portfolioSummary.untestedOperations).toBe(
+      finalReport.report.coverageSummary.untestedOperations,
+    );
+    expect(portalData.portfolioSummary.passedCleanOperations).toBe(
+      finalReport.report.coverageSummary.passedClean,
+    );
+    expect(portalData.portfolioSummary.apiCoveragePercent).toBe(
+      finalReport.report.coverageSummary.coveragePercent,
+    );
+    expect(portalData.portfolioSummary.apiPassRatePercent).toBe(
+      finalReport.report.coverageSummary.passRatePercent,
+    );
+    expect(portalData.services[0].apiCoverage.passRatePercent).toBe(
+      finalReport.report.coverageSummary.passRatePercent,
+    );
     const portalVaultPut = portalData.services[0].operations.find(
       (operation) => operation.operationId === "Vaults_CreateOrUpdate",
     )!;
@@ -2272,6 +2470,9 @@ interface PrivateConns {
     expect(portalDataJs).not.toContain("REJECTED_REQUEST_SECRET");
     expect(portalDataJs).not.toContain("REJECTED_SECONDARY_SECRET");
     expect(portalDataJs).not.toContain("REJECTED_ARRAY_SECRET");
+    expect(portalDataJs).not.toContain("REJECTED_DOCUMENTED_SECRET");
+    expect(portalDataJs).not.toContain("DOCUMENTED_SECRET_VALUE");
+    expect(portalDataJs).toContain("reference-visible");
     expect(portalDataJs).not.toContain(REAL_SUB_ID);
   });
 

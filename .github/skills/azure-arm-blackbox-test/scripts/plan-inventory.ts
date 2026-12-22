@@ -40,6 +40,7 @@ import {
   validateAndNormalizeAllowedArmOrigins,
   validateAndNormalizeArmBaseUrl,
 } from "./auth-and-http.ts";
+import { classifyDocumentedPropertySemantics } from "./documented-property-semantics.ts";
 import {
   GENERATED_EXAMPLES_DIRNAME,
   getLedgerPath,
@@ -60,6 +61,7 @@ import {
 } from "./typespec-loader.ts";
 import type {
   ArmOperationScope,
+  BodyPropertySemanticHint,
   CoverageLedger,
   ExecutionDag,
   ExecutionDagEdge,
@@ -554,9 +556,11 @@ function typeSubtreeHasSecrets(program: Program, rootType: Type | undefined): bo
       } else {
         for (const prop of walkPropertiesInherited(t)) {
           const wireName = resolveEncodedName(program, prop, "application/json");
+          const documented = classifyDocumentedPropertySemantics(getDoc(program, prop));
           if (
             isSecret(program, prop) ||
             isSecret(program, prop.type) ||
+            documented.documentedSecret ||
             SECRET_PROPERTY_NAME_RE.test(wireName) ||
             SECRET_PROPERTY_NAME_RE.test(prop.name) ||
             check(prop.type)
@@ -607,6 +611,8 @@ function collectTypeSpecBodyMetadata(
     secrets: new Set<string>(),
     secretConstraints: new Map<string, SecretStringConstraint>(),
     cycleRules: new Map<string, SecretCycleRule>(),
+    semanticHints: new Map<string, BodyPropertySemanticHint>(),
+    nonRoundTrip: new Set<string>(),
     externalDeps: new Map<string, ExternalDependencyHint>(),
     intraRpCandidateTokens: new Set<string>(),
     minNonSecretDepth: new Map<Type, number>(),
@@ -618,6 +624,8 @@ function collectTypeSpecBodyMetadata(
   secrets: Set<string>;
   secretConstraints: Map<string, SecretStringConstraint>;
   cycleRules: Map<string, SecretCycleRule>;
+  semanticHints: Map<string, BodyPropertySemanticHint>;
+  nonRoundTrip: Set<string>;
   externalDeps: Map<string, ExternalDependencyHint>;
   intraRpCandidateTokens: Set<string>;
   minNonSecretDepth: Map<Type, number>;
@@ -687,6 +695,17 @@ function collectTypeSpecBodyMetadata(
       const readOnly = isReadonlyProperty(program, prop);
       const visibleInReq = metadataInfo.isPayloadProperty(prop, reqVisibility);
       const visibleInRead = metadataInfo.isPayloadProperty(prop, Visibility.Read);
+      const documented = classifyDocumentedPropertySemantics(getDoc(program, prop));
+      if (documented.documentation) {
+        result.semanticHints.set(propPath, {
+          documentation: documented.documentation,
+          ...(documented.documentedSecret ? { documentedSecret: true } : {}),
+          ...(documented.documentedNotReturned ? { documentedNotReturned: true } : {}),
+        });
+      }
+      if (documented.documentedNotReturned) {
+        result.nonRoundTrip.add(propPath);
+      }
 
       if (readOnly || (!visibleInReq && visibleInRead)) {
         result.readOnly.add(propPath);
@@ -708,6 +727,7 @@ function collectTypeSpecBodyMetadata(
       if (
         isSecret(program, prop) ||
         isSecret(program, prop.type) ||
+        documented.documentedSecret ||
         SECRET_PROPERTY_NAME_RE.test(wireName)
       ) {
         result.secrets.add(propPath);
@@ -719,7 +739,7 @@ function collectTypeSpecBodyMetadata(
       }
 
       const isPropRequired = !prop.optional && !metadataInfo.isOptional(prop, reqVisibility);
-      const doc = getDoc(program, prop) ?? "";
+      const doc = documented.documentation ?? "";
       const hasAncestorDep = [...result.externalDeps.keys()].some(
         (existingPath) =>
           propPath.startsWith(`${existingPath}.`) || propPath.startsWith(`${existingPath}[]`),
@@ -881,9 +901,11 @@ function collectTypeSpecResponseSecrets(
         const wireName = resolveEncodedName(program, prop, "application/json");
         const escapedWireName = escapeSecretPropertySegment(wireName);
         const propPath = prefix ? `${prefix}.${escapedWireName}` : escapedWireName;
+        const documented = classifyDocumentedPropertySemantics(getDoc(program, prop));
         if (
           isSecret(program, prop) ||
           isSecret(program, prop.type) ||
+          documented.documentedSecret ||
           SECRET_PROPERTY_NAME_RE.test(wireName)
         ) {
           secrets.add(propPath);
@@ -1485,6 +1507,50 @@ export async function fetchProviderLiveMetadata(options: {
   };
 }
 
+function inheritPutBodyMetadataForGets(operations: OperationContract[]): void {
+  for (const op of operations) {
+    if (op.method !== "GET" || op.pageable) {
+      continue;
+    }
+    const normalizedGetPath = op.pathTemplate.split("?")[0].replace(/\/+$/, "").toLowerCase();
+    const pairedPut =
+      operations.find(
+        (candidate) =>
+          candidate.method === "PUT" &&
+          candidate.pathTemplate.split("?")[0].replace(/\/+$/, "").toLowerCase() ===
+            normalizedGetPath,
+      ) ??
+      operations.find(
+        (candidate) =>
+          candidate.method === "PUT" &&
+          candidate.resourceType === op.resourceType &&
+          candidate.depth === op.depth,
+      );
+    if (!pairedPut) {
+      continue;
+    }
+    if (op.writableBodyProperties.length === 0) {
+      op.writableBodyProperties = [...pairedPut.writableBodyProperties];
+    }
+    if (op.readOnlyBodyProperties.length === 0) {
+      op.readOnlyBodyProperties = [...pairedPut.readOnlyBodyProperties];
+    }
+    op.secretProperties = [
+      ...new Set([...op.secretProperties, ...pairedPut.secretProperties]),
+    ].sort();
+    op.nonRoundTripBodyProperties = [
+      ...new Set([
+        ...(op.nonRoundTripBodyProperties ?? []),
+        ...(pairedPut.nonRoundTripBodyProperties ?? []),
+      ]),
+    ].sort();
+    op.bodyPropertySemanticHints = {
+      ...(pairedPut.bodyPropertySemanticHints ?? {}),
+      ...(op.bodyPropertySemanticHints ?? {}),
+    };
+  }
+}
+
 export async function discoverSpecInventory(
   options: DiscoverInventoryOptions,
 ): Promise<CoverageLedger> {
@@ -1605,6 +1671,8 @@ export async function discoverSpecInventory(
     }
     let writableBodyProperties: string[] = [];
     let readOnlyBodyProperties: string[] = [];
+    let nonRoundTripBodyProperties: string[] = [];
+    let bodyPropertySemanticHints: Record<string, BodyPropertySemanticHint> = {};
     const opExternalDeps: ExternalDependencyHint[] = [];
     const paramSpecs: OperationParameterSpec[] = [];
 
@@ -1670,6 +1738,10 @@ export async function discoverSpecInventory(
       );
       writableBodyProperties = [...bodyMeta.writable].sort();
       readOnlyBodyProperties = [...bodyMeta.readOnly].sort();
+      nonRoundTripBodyProperties = [...bodyMeta.nonRoundTrip].sort();
+      bodyPropertySemanticHints = Object.fromEntries(
+        [...bodyMeta.semanticHints.entries()].sort(([a], [b]) => a.localeCompare(b)),
+      );
       for (const s of bodyMeta.secrets) {
         secretProperties.add(s);
       }
@@ -1788,6 +1860,8 @@ export async function discoverSpecInventory(
       writableBodyProperties,
       readOnlyBodyProperties,
       secretProperties: [...secretProperties].sort(),
+      ...(Object.keys(bodyPropertySemanticHints).length > 0 ? { bodyPropertySemanticHints } : {}),
+      ...(nonRoundTripBodyProperties.length > 0 ? { nonRoundTripBodyProperties } : {}),
       ...(secretCycleRulesMap.size > 0
         ? { secretCycleRules: [...secretCycleRulesMap.values()] }
         : {}),
@@ -1909,33 +1983,7 @@ export async function discoverSpecInventory(
 
   // Pair resource GET operations with their sibling PUT contracts so post-create GET round-trip
   // mutability validation knows which properties were writable vs. read-only on PUT (#26 / #27).
-  for (const op of allOperations) {
-    if (op.method === "GET" && !op.pageable && op.writableBodyProperties.length === 0) {
-      const normalizedGetPath = op.pathTemplate.split("?")[0].replace(/\/+$/, "").toLowerCase();
-      const pairedPut =
-        allOperations.find(
-          (candidate) =>
-            candidate.method === "PUT" &&
-            candidate.pathTemplate.split("?")[0].replace(/\/+$/, "").toLowerCase() ===
-              normalizedGetPath,
-        ) ??
-        allOperations.find(
-          (candidate) =>
-            candidate.method === "PUT" &&
-            candidate.resourceType === op.resourceType &&
-            candidate.depth === op.depth,
-        );
-      if (pairedPut) {
-        op.writableBodyProperties = [...pairedPut.writableBodyProperties];
-        if (op.readOnlyBodyProperties.length === 0) {
-          op.readOnlyBodyProperties = [...pairedPut.readOnlyBodyProperties];
-        }
-        op.secretProperties = [
-          ...new Set([...op.secretProperties, ...pairedPut.secretProperties]),
-        ].sort();
-      }
-    }
-  }
+  inheritPutBodyMetadataForGets(allOperations);
 
   const depsByResourceType = new Map<string, Set<string>>();
   const activeResourceTypes = new Set(allOperations.map((o) => o.resourceType));
@@ -2065,6 +2113,105 @@ export async function discoverSpecInventory(
 
   saveLedger(options.workDir, ledger);
   return ledger;
+}
+
+function snapshotOperationPropertySemantics(operations: Record<string, OperationContract>): string {
+  return JSON.stringify(
+    Object.fromEntries(
+      Object.entries(operations).map(([operationId, contract]) => [
+        operationId,
+        {
+          secretProperties: contract.secretProperties,
+          bodyPropertySemanticHints: contract.bodyPropertySemanticHints,
+          nonRoundTripBodyProperties: contract.nonRoundTripBodyProperties,
+        },
+      ]),
+    ),
+  );
+}
+
+export async function refreshOperationDocumentedPropertySemantics(
+  ledger: CoverageLedger,
+): Promise<boolean> {
+  const before = snapshotOperationPropertySemantics(ledger.operations);
+  const service = await loadProjectedTypeSpecService(ledger.typespecProjectDir, ledger.apiVersion);
+  const metadataInfo = createMetadataInfo(service.program);
+
+  for (const httpOp of service.httpOperations) {
+    const operationId = resolveCanonicalOperationId(
+      service.tcgcContext,
+      service.program,
+      httpOp.operation,
+    );
+    const contract = ledger.operations[operationId];
+    if (!contract) {
+      continue;
+    }
+
+    const refreshedSecrets = new Set<string>();
+    const respSecrets = collectTypeSpecResponseSecrets(service.program, httpOp);
+    for (const secretPath of respSecrets.bodySecrets) {
+      refreshedSecrets.add(secretPath);
+    }
+    for (const parameter of httpOp.parameters.parameters) {
+      if (
+        isSecret(service.program, parameter.param) ||
+        isSecret(service.program, parameter.param.type) ||
+        SECRET_PROPERTY_NAME_RE.test(parameter.name)
+      ) {
+        refreshedSecrets.add(parameter.name);
+      }
+    }
+
+    const reqVisibility = resolveRequestVisibility(service.program, httpOp.operation, httpOp.verb);
+    const reqBody = httpOp.parameters.body;
+    if (reqBody && hasWireJsonBody(service.program, metadataInfo, reqBody.type, reqVisibility)) {
+      const bodyMeta = collectTypeSpecBodyMetadata(
+        service.program,
+        metadataInfo,
+        reqVisibility,
+        reqBody.type,
+        "",
+        0,
+        new Map<Type, string>(),
+        undefined,
+        reqBody.property ? !reqBody.property.optional : true,
+      );
+      for (const secretPath of bodyMeta.secrets) {
+        refreshedSecrets.add(secretPath);
+      }
+      const bodyParamName = resolveBodyParameterName(service.tcgcContext, reqBody.property);
+      if (
+        (reqBody.property ? isSecret(service.program, reqBody.property) : false) ||
+        isSecret(service.program, reqBody.type)
+      ) {
+        refreshedSecrets.add(bodyParamName);
+      }
+      contract.bodyPropertySemanticHints = Object.fromEntries(
+        [...bodyMeta.semanticHints.entries()].sort(([a], [b]) => a.localeCompare(b)),
+      );
+      contract.nonRoundTripBodyProperties = [...bodyMeta.nonRoundTrip].sort();
+      contract.secretConstraints = {
+        ...(contract.secretConstraints ?? {}),
+        ...Object.fromEntries(bodyMeta.secretConstraints),
+      };
+      contract.secretCycleRules = [
+        ...new Map(
+          [...(contract.secretCycleRules ?? []), ...bodyMeta.cycleRules.values()].map((rule) => [
+            `${rule.basePath}=>${rule.repeatPath}`,
+            rule,
+          ]),
+        ).values(),
+      ];
+    } else {
+      contract.bodyPropertySemanticHints = {};
+      contract.nonRoundTripBodyProperties = [];
+    }
+    contract.secretProperties = [...refreshedSecrets].sort();
+  }
+
+  inheritPutBodyMetadataForGets(Object.values(ledger.operations));
+  return before !== snapshotOperationPropertySemantics(ledger.operations);
 }
 
 export function partitionLedgerIntoShards(options: {

@@ -2,6 +2,8 @@
 
 Achieving 100% operation coverage on an ARM service requires executing operations in dependency order so that parent state, child state, cross-RP links, and soft-deleted tombstones exist at the exact moment their dependent operations run.
 
+Coverage and pass rate are separate: an operation is covered after any direct recorded live attempt, including expected-negative and non-2xx results; it passes only when the positive operation completes cleanly with no discrepancy. Dependency-blocked operations with zero direct attempts remain uncovered. The `pending === 0` completion gate is independent from both metrics.
+
 ## 1. Standard Topological Execution Sequence
 
 `discover` (`scripts/plan-inventory.ts`) orders operations into these phases:
@@ -72,3 +74,4 @@ Pass `--request-file <file.json>` to `cli.ts probe`. `pathOrUrl` is optional—w
 ```
 
 - **Use Exact TypeSpec Union/Enum Variant Casing**: Always populate request enum/union fields with the exact literal casing declared in the TypeSpec `union`/`enum` definition (for example `"Key"` from `union CompositionType`, never lowercase `'key'` from prose `@doc` comments), because ARM RPs often echo the caller's raw input casing in the initial `201` response before normalizing in the async worker.
+- **Read Body Property Documentation**: Before choosing request values, inspect the operation's `bodyPropertySemanticHints` in `coverage-ledger.json`. Explicit `documentedSecret` fields must remain synthetic/redacted, and `documentedNotReturned` fields may be sent when required but must not be expected in PUT/GET responses. TypeSpec decorators and wire types remain authoritative when prose conflicts.

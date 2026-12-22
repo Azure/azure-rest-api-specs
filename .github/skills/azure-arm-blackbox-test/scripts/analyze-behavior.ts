@@ -642,7 +642,8 @@ export function analyzeBehavioralDiscrepancies(
           propPath,
           contract.secretProperties,
           contract.secretCycleRules,
-        )
+        ) ||
+        isPathOrAncestorDeclaredSecret(propPath, contract.nonRoundTripBodyProperties ?? [])
       ) {
         continue;
       }

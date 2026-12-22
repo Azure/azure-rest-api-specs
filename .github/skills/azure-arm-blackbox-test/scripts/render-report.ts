@@ -8,12 +8,16 @@ import {
   loadLedger,
   saveLedger,
 } from "./ledger-store.ts";
+import { refreshOperationDocumentedPropertySemantics } from "./plan-inventory.ts";
 import { renderLocalHtmlReportBundle } from "./render-html-report.ts";
+import { isPathOrAncestorDeclaredSecret } from "./sanitize-example.ts";
 import {
   API_QUALITY_CATEGORIES,
   DISCREPANCY_RULES,
   type BehavioralDiscrepancy,
   type CoverageLedger,
+  type OperationContract,
+  type OperationCoverageEntry,
   type TypeSpecSourceLocation,
   type TypeSpecSourceReference,
   type TypeSpecSourceSnippet,
@@ -32,7 +36,9 @@ export interface BlackboxSummaryReport {
   coverageSummary: {
     totalOperations: number;
     testedOperations: number;
+    untestedOperations: number;
     coveragePercent: number;
+    passRatePercent: number;
     passedClean: number;
     passedWithMismatch: number;
     failedServiceError: number;
@@ -270,6 +276,74 @@ export interface BuildSummaryReportOptions {
   htmlOutputDir?: string;
 }
 
+function reconcileRetainedRoundTripDiscrepancy(
+  discrepancy: BehavioralDiscrepancy,
+  contract: OperationContract,
+): BehavioralDiscrepancy | undefined {
+  const droppedProperties = discrepancy.evidence?.droppedProperties;
+  if (!Array.isArray(droppedProperties)) {
+    return discrepancy;
+  }
+  const retained = droppedProperties.filter(
+    (path): path is string =>
+      typeof path === "string" &&
+      !isPathOrAncestorDeclaredSecret(path, contract.secretProperties, contract.secretCycleRules) &&
+      !isPathOrAncestorDeclaredSecret(path, contract.nonRoundTripBodyProperties ?? []),
+  );
+  if (retained.length === 0) {
+    return undefined;
+  }
+  if (retained.length === droppedProperties.length) {
+    return discrepancy;
+  }
+  return {
+    ...discrepancy,
+    summary: `Writable non-secret property(ies) [${retained.join(", ")}] sent in PUT were absent from the resource representation returned by the service.`,
+    actualWireBehavior: `Properties omitted in response: [${retained.join(", ")}].`,
+    evidence: {
+      ...discrepancy.evidence,
+      droppedProperties: retained,
+    },
+  };
+}
+
+export function summarizeOperationCoverage(
+  entries: OperationCoverageEntry[],
+): BlackboxSummaryReport["coverageSummary"] {
+  const totalOperations = entries.length;
+  const passedClean = entries.filter((entry) => entry.status === "passed").length;
+  const passedWithMismatch = entries.filter(
+    (entry) => entry.status === "passed_with_mismatch",
+  ).length;
+  const failedServiceError = entries.filter(
+    (entry) => entry.status === "failed_service_error",
+  ).length;
+  const blocked = entries.filter((entry) => entry.status === "blocked").length;
+  const pending = entries.filter(
+    (entry) => entry.status === "pending" || entry.status === "skipped",
+  ).length;
+  const testedOperations = entries.filter(
+    (entry) => entry.attempts > 0 || entry.traceFiles.length > 0,
+  ).length;
+  const untestedOperations = totalOperations - testedOperations;
+  const coveragePercent =
+    totalOperations === 0 ? 100 : Number(((testedOperations / totalOperations) * 100).toFixed(1));
+  const passRatePercent =
+    testedOperations === 0 ? 0 : Number(((passedClean / testedOperations) * 100).toFixed(1));
+  return {
+    totalOperations,
+    testedOperations,
+    untestedOperations,
+    coveragePercent,
+    passRatePercent,
+    passedClean,
+    passedWithMismatch,
+    failedServiceError,
+    blocked,
+    pending,
+  };
+}
+
 export async function buildSummaryReport(
   workDir: string,
   options?: BuildSummaryReportOptions,
@@ -282,6 +356,13 @@ export async function buildSummaryReport(
 }> {
   const { runTypeSpecLiveValidation } = await import("./analyze-behavior.ts");
   const ledger = loadLedger(workDir);
+  try {
+    if (await refreshOperationDocumentedPropertySemantics(ledger)) {
+      ledger.updatedAt = new Date().toISOString();
+    }
+  } catch {
+    // Preserve report generation when the original TypeSpec source tree is unavailable.
+  }
   const traces = loadAllProbeTraces(workDir);
 
   // Deduplicate discrepancies by (operationId, ruleId, summary), re-evaluating TypeSpec schema + behavioral rules across saved traces.
@@ -337,9 +418,13 @@ export async function buildSummaryReport(
       contract && trace.exchanges[0]
         ? [
             ...recomputed,
-            ...trace.discrepancies.filter(
-              (d) => d.ruleId === DISCREPANCY_RULES.ROUNDTRIP_MUTABILITY_DRIFT,
-            ),
+            ...trace.discrepancies.flatMap((d) => {
+              if (d.ruleId !== DISCREPANCY_RULES.ROUNDTRIP_MUTABILITY_DRIFT) {
+                return [];
+              }
+              const reconciled = reconcileRetainedRoundTripDiscrepancy(d, contract);
+              return reconciled ? [reconciled] : [];
+            }),
           ]
         : trace.discrepancies;
     for (const d of traceDiscrepanciesForReport) {
@@ -428,21 +513,7 @@ export async function buildSummaryReport(
   }
 
   const orderedEntries = ledger.executionOrder.map((opId) => ledger.coverage[opId]);
-  const totalOperations = orderedEntries.length;
-  const passedClean = orderedEntries.filter((e) => e.status === "passed").length;
-  const passedWithMismatch = orderedEntries.filter(
-    (e) => e.status === "passed_with_mismatch",
-  ).length;
-  const failedServiceError = orderedEntries.filter(
-    (e) => e.status === "failed_service_error",
-  ).length;
-  const blocked = orderedEntries.filter((e) => e.status === "blocked").length;
-  const pending = orderedEntries.filter(
-    (e) => e.status === "pending" || e.status === "skipped",
-  ).length;
-  const testedOperations = passedClean + passedWithMismatch;
-  const coveragePercent =
-    totalOperations === 0 ? 100 : Number(((testedOperations / totalOperations) * 100).toFixed(1));
+  const coverageSummary = summarizeOperationCoverage(orderedEntries);
 
   const examplesDir = path.join(workDir, GENERATED_EXAMPLES_DIRNAME, ledger.apiVersion);
   const generatedExampleFiles = fs.existsSync(examplesDir)
@@ -494,16 +565,7 @@ export async function buildSummaryReport(
     typespecProjectDir: ledger.typespecProjectDir,
     entrypointFile: ledger.entrypointFile,
     disposableResourceGroup: ledger.disposableResourceGroup,
-    coverageSummary: {
-      totalOperations,
-      testedOperations,
-      coveragePercent,
-      passedClean,
-      passedWithMismatch,
-      failedServiceError,
-      blocked,
-      pending,
-    },
+    coverageSummary,
     discrepancySummary: {
       total: discrepancies.length,
       blocking,
@@ -575,7 +637,10 @@ function renderMarkdownReport(report: BlackboxSummaryReport): string {
     `- **API Coverage**: **${report.coverageSummary.testedOperations} / ${report.coverageSummary.totalOperations} (${report.coverageSummary.coveragePercent}%)**`,
   );
   lines.push(
-    `  - Passed cleanly: ${report.coverageSummary.passedClean} | Passed with spec mismatch: ${report.coverageSummary.passedWithMismatch} | Service error: ${report.coverageSummary.failedServiceError} | Blocked: ${report.coverageSummary.blocked} | Untested: ${report.coverageSummary.pending}`,
+    `- **API Pass Rate**: **${report.coverageSummary.passedClean} / ${report.coverageSummary.testedOperations} (${report.coverageSummary.passRatePercent}%)**`,
+  );
+  lines.push(
+    `  - Passed with spec mismatch: ${report.coverageSummary.passedWithMismatch} | Service error: ${report.coverageSummary.failedServiceError} | Blocked: ${report.coverageSummary.blocked} | Pending/skipped: ${report.coverageSummary.pending} | Untested (zero attempts): ${report.coverageSummary.untestedOperations}`,
   );
   lines.push(
     `- **Behavioral Discrepancies**: **${report.discrepancySummary.total}** (Blocking: ${report.discrepancySummary.blocking}, Warning: ${report.discrepancySummary.warning}, Info: ${report.discrepancySummary.info})`,

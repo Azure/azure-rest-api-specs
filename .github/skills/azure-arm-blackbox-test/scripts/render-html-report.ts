@@ -207,7 +207,10 @@ export interface PortalDataBundle {
     totalServices: number;
     totalOperations: number;
     testedOperations: number;
+    untestedOperations: number;
     apiCoveragePercent: number;
+    passedCleanOperations: number;
+    apiPassRatePercent: number;
     parameterCoverage: ParameterCoverageStats;
     totalDiscrepancies: number;
     blockingDiscrepancies: number;
@@ -1328,6 +1331,8 @@ export async function renderLocalHtmlReportBundle(options: {
 
   const totalOperations = services.reduce((acc, s) => acc + s.apiCoverage.totalOperations, 0);
   const testedOperations = services.reduce((acc, s) => acc + s.apiCoverage.testedOperations, 0);
+  const untestedOperations = services.reduce((acc, s) => acc + s.apiCoverage.untestedOperations, 0);
+  const passedCleanOperations = services.reduce((acc, s) => acc + s.apiCoverage.passedClean, 0);
   const totalDiscrepancies = services.reduce((acc, s) => acc + s.discrepancySummary.total, 0);
   const blockingDiscrepancies = services.reduce((acc, s) => acc + s.discrepancySummary.blocking, 0);
   const warningDiscrepancies = services.reduce((acc, s) => acc + s.discrepancySummary.warning, 0);
@@ -1345,7 +1350,10 @@ export async function renderLocalHtmlReportBundle(options: {
       totalServices: services.length,
       totalOperations,
       testedOperations,
+      untestedOperations,
       apiCoveragePercent: pct(testedOperations, totalOperations),
+      passedCleanOperations,
+      apiPassRatePercent: testedOperations === 0 ? 0 : pct(passedCleanOperations, testedOperations),
       parameterCoverage: portfolioParamCoverage,
       totalDiscrepancies,
       blockingDiscrepancies,
