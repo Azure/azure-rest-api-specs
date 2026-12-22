@@ -18,6 +18,7 @@ namespace Microsoft.ContainerService;
 /**
  * The list of available upgrades for an agent pool.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AgentPoolUpgradeProfile resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(AgentPool)
 model AgentPoolUpgradeProfile is Azure.ResourceManager.ProxyResource<

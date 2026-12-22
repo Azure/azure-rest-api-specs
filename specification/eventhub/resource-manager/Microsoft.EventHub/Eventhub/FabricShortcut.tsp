@@ -159,6 +159,7 @@ union FabricShortcutStatus {
   Rejected: "Rejected",
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published FabricShortcut tracked resource does not expose a PATCH operation."
 @added(Versions.v2026_07_01_preview)
 @armResourceOperations
 interface FabricShortcuts {
