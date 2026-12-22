@@ -59,20 +59,12 @@ interface PersistentStorages {
   /**
    * Create or update a persistent storage.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<PersistentStorage>;
 
   /**
    * Delete a persistent storage.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  delete is ArmResourceDeleteWithoutOkAsync<
-    PersistentStorage,
-    Response =
-      | ArmDeleteAcceptedLroResponse
-      | ArmDeletedNoContentResponse
-      | ErrorResponse
-  >;
+  delete is ArmResourceDeleteWithoutOkAsync<PersistentStorage>;
 
   /**
    * List all persistent storages.
