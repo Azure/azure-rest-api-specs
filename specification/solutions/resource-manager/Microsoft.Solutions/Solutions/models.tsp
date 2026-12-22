@@ -665,6 +665,7 @@ model ApplicationJitAccessPolicy {
   /**
    * Whether the JIT access is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   jitAccessEnabled: boolean;
 
   /**
@@ -894,6 +895,7 @@ model Sku {
   /**
    * The SKU name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 
   /**
@@ -951,6 +953,7 @@ model Resource {
   /**
    * Resource location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**

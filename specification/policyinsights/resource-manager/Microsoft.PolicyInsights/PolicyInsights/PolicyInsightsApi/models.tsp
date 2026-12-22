@@ -14,6 +14,7 @@ namespace PolicyInsightsApi;
 /**
  * List of available operations.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model OperationsListResults {
   /**
    * OData entity count; represents the number of operations returned.
@@ -438,6 +439,7 @@ model RemediationPropertiesFailureThreshold {
 /**
  * Query results.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PolicyEventsQueryResults {
   /**
    * OData context string; used by OData clients to resolve type information based on metadata.
@@ -678,6 +680,7 @@ model ComponentEventDetails {
 /**
  * Query results.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PolicyStatesQueryResults {
   /**
    * OData context string; used by OData clients to resolve type information based on metadata.

@@ -13,6 +13,7 @@ namespace Microsoft.Devices;
 /**
  * The description of the provisioning service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ProvisioningServiceDescription resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-core/no-private-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @Azure.ResourceManager.Private.armResourceInternal(IotDpsPropertiesDescription)
@@ -94,6 +95,7 @@ alias GetOperationResultParameters = {
   asyncinfo: string = "true";
 };
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProvisioningServiceDescription tracked resource does not expose a PATCH/PUT operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 interface ProvisioningServiceDescriptionOperations {
   /**
@@ -130,6 +132,7 @@ interface ProvisioningServiceDescriptions {
   /**
    * Update an existing provisioning service's tags. to update other fields use the CreateOrUpdate method
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     ProvisioningServiceDescription,
@@ -141,6 +144,8 @@ interface ProvisioningServiceDescriptions {
   /**
    * Deletes the Provisioning Service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<

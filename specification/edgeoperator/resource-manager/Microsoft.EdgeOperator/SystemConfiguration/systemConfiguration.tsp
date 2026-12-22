@@ -124,6 +124,7 @@ model SystemConfigurationProperties {
  * have access to the Operator subscription and can therefore invoke the Microsoft.EdgeOperator APIs.
  * Requests scoped to any other subscription are rejected.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SystemConfiguration resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @singleton("default")
 model SystemConfiguration is ProxyResource<SystemConfigurationProperties> {

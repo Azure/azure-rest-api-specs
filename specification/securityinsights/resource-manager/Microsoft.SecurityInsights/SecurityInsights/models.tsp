@@ -4868,6 +4868,7 @@ model MetadataSource {
   /**
    * Source type of the content
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kind: SourceKind;
 
   /**
@@ -4908,6 +4909,7 @@ model MetadataSupport {
   /**
    * Type of support for content item
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   tier: SupportTier;
 
   /**
@@ -7312,6 +7314,7 @@ model SentinelOnboardingStateProperties {
 /**
  * List of the Sentinel onboarding states
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SentinelOnboardingStatesList {
   /**
    * Array of Sentinel onboarding states
@@ -8320,6 +8323,7 @@ model ThreatIntelligenceSortingCriteria {
 /**
  * List of all the threat intelligence metric fields (type/threat type/source).
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ThreatIntelligenceMetricsList {
   /**
    * Array of threat intelligence metric fields (type/threat type/source).
@@ -10965,6 +10969,7 @@ model ConnectorDefinitionsResourceProvider {
    * Required permissions for the connector resource provider that define in ResourceProviders.
    * For more information about the permissions see <see href="https://docs.microsoft.com/en-us/azure/role-based-access-control/role-definitions#actions-format">here</see>.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   requiredPermissions: ResourceProviderRequiredPermissions;
 }
 
@@ -10972,6 +10977,7 @@ model ConnectorDefinitionsResourceProvider {
  * Required permissions for the connector resource provider that define in ResourceProviders.
  * For more information about the permissions see <see href="https://docs.microsoft.com/en-us/azure/role-based-access-control/role-definitions#actions-format">here</see>.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 model ResourceProviderRequiredPermissions {
   /**
    * Gets or sets a value indicating whether the permission is read action (GET).

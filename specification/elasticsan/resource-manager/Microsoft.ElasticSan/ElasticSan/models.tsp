@@ -703,12 +703,14 @@ model ElasticSanUpdateProperties {
   /**
    * Base size of the Elastic San appliance in TiB.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @visibility(Lifecycle.Update)
   baseSizeTiB?: int64;
 
   /**
    * Extended size of the Elastic San appliance in TiB.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @visibility(Lifecycle.Update)
   extendedCapacitySizeTiB?: int64;
 
@@ -725,6 +727,7 @@ model ElasticSanUpdateProperties {
   /**
    * Total Provisioned IOPS of the Elastic San appliance. Supported only for ElasticSanVersion V2.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2026_05_01_preview)
   @visibility(Lifecycle.Update)
   totalIops?: int64;
@@ -732,6 +735,7 @@ model ElasticSanUpdateProperties {
   /**
    * Total Provisioned MBps Elastic San appliance. Supported only for ElasticSanVersion V2.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @added(Versions.v2026_05_01_preview)
   @visibility(Lifecycle.Update)
@@ -740,6 +744,7 @@ model ElasticSanUpdateProperties {
   /**
    * Total size of the Elastic San appliance in TB. Supported only for ElasticSanVersion V2.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2026_05_01_preview)
   @visibility(Lifecycle.Update)
   totalSizeTiB?: int64;
@@ -973,6 +978,7 @@ model VirtualNetworkRule {
   /**
    * The action of virtual network rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   action?: Action = Action.Allow;
 }
 
@@ -1029,6 +1035,7 @@ model VolumeGroupUpdateProperties {
   /**
    * A collection of rules governing the accessibility from specific network locations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @visibility(Lifecycle.Update)
   networkAcls?: NetworkRuleSet;
 
@@ -1040,6 +1047,7 @@ model VolumeGroupUpdateProperties {
   /**
    * Reserved IOPS allocated for this volume group, applicable for QualityOfService PerformanceCritical only.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2026_05_01_preview)
   @visibility(Lifecycle.Update)
   @minValue(0)
@@ -1048,6 +1056,7 @@ model VolumeGroupUpdateProperties {
   /**
    * Reserved MBps allocated for this volume group, applicable for QualityOfService PerformanceCritical only.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @added(Versions.v2026_05_01_preview)
   @visibility(Lifecycle.Update)

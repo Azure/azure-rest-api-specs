@@ -91,6 +91,7 @@ model Resources {
 
 @doc("Requests for capacity for the pool.")
 model Requests {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Requested capacity of the pool in GiB.")
   @minValue(1024)
   @maxValue(65536)
@@ -213,6 +214,7 @@ union ElasticSanSkuName {
 
 @doc("Ephemeral Disk Pool Properties")
 model EphemeralDisk {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The number of data copies. Default 3.")
   @minValue(1)
   @maxValue(3)

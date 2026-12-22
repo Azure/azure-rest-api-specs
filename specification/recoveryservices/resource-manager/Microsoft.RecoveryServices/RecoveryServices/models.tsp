@@ -1371,6 +1371,7 @@ model Sku {
   /**
    * Name of SKU is RS0 (Recovery Services 0th version) and the tier is standard tier. They do not have affect on backend storage redundancy or any other vault settings. To manage storage redundancy, use the backupstorageconfig
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 
   /**
@@ -1513,6 +1514,7 @@ model PatchTrackedResource extends Azure.ResourceManager.Foundations.Resource {
   /**
    * Resource location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -1764,6 +1766,7 @@ model DeletedVaultProperties {
 /**
  * DeletedVault information as returned by the resource provider.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedVault resource does not expose the standard ARM LIST operation."
 @added(Versions.v2025_08_01)
 @parentResource(ArmLocationResource<"Subscription">)
 model DeletedVault

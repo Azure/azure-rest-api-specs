@@ -74,6 +74,7 @@ interface ProcessModuleInfos {
   /**
    * Description for Get process information by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get process information by its ID for a specific scaled-out instance in a web site.")
   getInstanceProcessModule is ProcessModuleInfoOps.Read<
@@ -85,6 +86,7 @@ interface ProcessModuleInfos {
   /**
    * Description for List module information for a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List module information for a process by its ID for a specific scaled-out instance in a web site.")
   listInstanceProcessModules is ProcessModuleInfoOps.List<
@@ -130,6 +132,7 @@ interface ProcessModuleInfoOperationGroup {
   /**
    * Description for Get process information by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get process information by its ID for a specific scaled-out instance in a web site.")
   getProcessModule is ProcessModuleInfoOperationGroupOps.Read<
@@ -141,6 +144,7 @@ interface ProcessModuleInfoOperationGroup {
   /**
    * Description for List module information for a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List module information for a process by its ID for a specific scaled-out instance in a web site.")
   listProcessModules is ProcessModuleInfoOperationGroupOps.List<
@@ -198,6 +202,7 @@ interface InstanceProcessModuleSlotOperationGroup {
   /**
    * Description for Get process information by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get process information by its ID for a specific scaled-out instance in a web site.")
   getInstanceProcessModuleSlot is InstanceProcessModuleSlotOperationGroupOps.Read<
@@ -209,6 +214,7 @@ interface InstanceProcessModuleSlotOperationGroup {
   /**
    * Description for List module information for a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List module information for a process by its ID for a specific scaled-out instance in a web site.")
   @segment("modules")
@@ -261,6 +267,7 @@ interface ProcessModuleSlotOperationGroup {
   /**
    * Description for Get process information by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get process information by its ID for a specific scaled-out instance in a web site.")
   getProcessModuleSlot is ProcessModuleSlotOperationGroupOps.Read<
@@ -272,6 +279,7 @@ interface ProcessModuleSlotOperationGroup {
   /**
    * Description for List module information for a process by its ID for a specific scaled-out instance in a web site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List module information for a process by its ID for a specific scaled-out instance in a web site.")
   listProcessModulesSlot is ProcessModuleSlotOperationGroupOps.List<

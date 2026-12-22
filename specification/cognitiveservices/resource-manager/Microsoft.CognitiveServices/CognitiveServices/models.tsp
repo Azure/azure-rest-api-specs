@@ -2022,6 +2022,7 @@ model Sku {
   /**
    * The name of the SKU. Ex - P3. It is typically a letter+number code
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 
   /**
@@ -2128,6 +2129,7 @@ model AccountProperties {
   /**
    * Resource migration token.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "Preserve the historical migrationToken schema before November 2026; the replacement is a secret write-only property."
   @renamedFrom(Versions.v2026_11_01, "migrationToken")
   @removed(Versions.v2026_11_01)
@@ -2136,6 +2138,7 @@ model AccountProperties {
   /**
    * Resource migration token.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2026_11_01)
   @secret
   @visibility(Lifecycle.Create, Lifecycle.Update)
@@ -2714,6 +2717,7 @@ model Encryption {
   /**
    * Enumerates the possible value of keySource for Encryption
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keySource?: KeySource = KeySource.`Microsoft.KeyVault`;
 }
 
@@ -3186,6 +3190,7 @@ model ResourceSkuRestrictionInfo {
 /**
  * The list of cognitive services accounts operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AccountSkuListResult {
   /**
    * Gets the list of Cognitive Services accounts and their properties.
@@ -3970,6 +3975,7 @@ model CalculateModelCapacityResultEstimatedCapacity {
 /**
  * A list of private endpoint connections
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateEndpointConnectionListResult {
   /**
    * Array of private endpoint connections
@@ -3981,6 +3987,7 @@ model PrivateEndpointConnectionListResult {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourceListResult {
   /**
    * Array of private link resources
@@ -5338,6 +5345,7 @@ model ConnectionPropertiesV2 {
   /**
    * Authentication type of the connection target
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   authType: ConnectionAuthType;
 
   /**
@@ -7622,6 +7630,7 @@ model WorkbenchProperties {
   /**
    * ARM resource ID of the parent cluster that hosts this workbench.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @renamedFrom(Versions.v2026_09_15_preview, "targetClusterId")
   @added(Versions.v2026_03_15_preview)
   @removed(Versions.v2026_05_01)
@@ -7635,6 +7644,7 @@ model WorkbenchProperties {
   /**
    * Resource ID of the Foundry Compute or virtual cluster that hosts this workbench. Changing the cluster requires the workbench to be stopped.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2026_09_15_preview)
   @removed(Versions.v2026_11_01)
   @added(Versions.v2026_11_15_preview)
@@ -7643,6 +7653,7 @@ model WorkbenchProperties {
   /**
    * Container image URI (e.g., MCR or ACR image path) for the workbench.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @renamedFrom(Versions.v2026_09_15_preview, "imageLink")
   @added(Versions.v2026_03_15_preview)
   @removed(Versions.v2026_05_01)

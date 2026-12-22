@@ -504,6 +504,7 @@ model MetricNamespaceName {
 /**
  * The response to a metrics query.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model Response {
   /**
    * The integer value representing the relative cost of the query.

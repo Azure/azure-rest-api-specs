@@ -13,6 +13,7 @@ namespace Microsoft.Help;
 /**
  * Solution response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SolutionResource resource does not expose the standard ARM LIST operation."
 model SolutionResource
   is Azure.ResourceManager.ExtensionResource<SolutionResourceProperties> {
   ...ResourceNameParameter<
@@ -43,6 +44,7 @@ interface SolutionResources {
   /**
    * Update the requiredInputs or additional information needed to execute the solution
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })

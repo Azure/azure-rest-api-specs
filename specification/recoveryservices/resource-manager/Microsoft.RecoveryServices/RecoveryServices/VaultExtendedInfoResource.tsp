@@ -14,6 +14,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Vault extended information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published VaultExtendedInfoResource resource does not expose the standard ARM LIST operation."
 @singleton("vaultExtendedInfo")
 @parentResource(Vault)
 model VaultExtendedInfoResource
