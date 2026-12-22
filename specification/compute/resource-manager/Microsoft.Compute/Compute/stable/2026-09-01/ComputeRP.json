@@ -24136,6 +24136,7 @@
         },
         "protectedParameters": {
           "type": "array",
+          "format": "password",
           "description": "The parameters used by the script.",
           "items": {
             "$ref": "#/definitions/RunCommandInputParameter"
@@ -24146,7 +24147,8 @@
           "x-ms-mutability": [
             "update",
             "create"
-          ]
+          ],
+          "x-ms-secret": true
         },
         "asyncExecution": {
           "type": "boolean",

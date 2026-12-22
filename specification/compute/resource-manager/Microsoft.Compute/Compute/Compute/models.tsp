@@ -10254,6 +10254,7 @@ model VirtualMachineRunCommandProperties {
    */
   @added(Versions.v2026_09_01)
   @identifiers(#["name"])
+  @secret
   @visibility(Lifecycle.Create, Lifecycle.Update)
   protectedParameters?: RunCommandInputParameter[];
 
