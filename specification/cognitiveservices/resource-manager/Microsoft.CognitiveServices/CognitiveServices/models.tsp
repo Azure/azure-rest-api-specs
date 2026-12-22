@@ -6990,7 +6990,6 @@ model AdapterDeploymentProperties {
    * The managed compute deployment currently serving the adapter.
    * During re-targeting this remains the prior deployment until atomic cutover.
    */
-  @removed(Versions.v2026_11_01)
   @visibility(Lifecycle.Read)
   activeTargetDeploymentName?: string;
 
@@ -7014,7 +7013,6 @@ model AdapterDeploymentProperties {
   /**
    * Information about the most recently requested lifecycle operation.
    */
-  @removed(Versions.v2026_11_01)
   @visibility(Lifecycle.Read)
   lastOperation?: AdapterDeploymentLastOperation;
 }
@@ -7024,6 +7022,7 @@ model AdapterDeploymentProperties {
  */
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 union AdapterDeploymentOperationType {
   string,
 
@@ -7042,6 +7041,7 @@ union AdapterDeploymentOperationType {
  */
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 union AdapterDeploymentOperationState {
   string,
 
@@ -7063,6 +7063,7 @@ union AdapterDeploymentOperationState {
  */
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model AdapterDeploymentLastOperation {
   /**
    * The type of lifecycle operation.
