@@ -5848,14 +5848,39 @@ model InstanceProfile {
 }
 
 /**
- * Specifies the FlexProfile for a virtual machine. When set, Azure may deploy a compatible alternative VM size based on capacity and placement considerations, and the deployed size is returned in hardwareProfile.vmSize. See the properties.flexProfile description for the full usage rules, including how it interacts with hardwareProfile.vmSize.
+ * Specifies the FlexProfile for a virtual machine. With preferredVMSize, Azure may deploy a compatible alternative VM size based on capacity and placement considerations, and returns the deployed size in hardwareProfile.vmSize. With adaptivePlacementRecommendationId (minimum api-version: 2026-09-01), Azure deploys the size set in hardwareProfile.vmSize. See the properties.flexProfile description for the full usage rules, including how it interacts with hardwareProfile.vmSize.
  */
 @added(Versions.v2026_04_01)
 model FlexProfile {
   /**
-   * Specifies the preferred VM size, for example Standard_D4s_v5. Azure may deploy a compatible alternative size based on capacity and placement considerations. Supported VM families for FlexProfile may vary by region. The recommended way to get the list of available sizes is using these APIs: [List all available virtual machine sizes in a region](https://docs.microsoft.com/rest/api/compute/resourceskus/list), [List all available virtual machine sizes for resizing](https://docs.microsoft.com/rest/api/compute/virtualmachines/listavailablesizes).
+   * Specifies the preferred VM size, for example Standard_D4s_v5. Azure may deploy a compatible alternative size based on capacity and placement considerations. Supported VM families for FlexProfile may vary by region. The recommended way to get the list of available sizes is using these APIs: [List all available virtual machine sizes in a region](https://docs.microsoft.com/rest/api/compute/resourceskus/list), [List all available virtual machine sizes for resizing](https://docs.microsoft.com/rest/api/compute/virtualmachines/listavailablesizes). Set either preferredVMSize or adaptivePlacementRecommendationId (minimum api-version: 2026-09-01), not both.
    */
-  preferredVMSize: string;
+  @madeOptional(Versions.v2026_09_01)
+  preferredVMSize?: string;
+
+  /**
+   * [Preview Feature] Specifies the ID of the adaptive placement recommendation that the virtual machine follows, as a GUID. Azure deploys the size set in hardwareProfile.vmSize, which is required when the virtual machine is created, and reports in instanceView.flex whether the virtual machine qualifies for the placement benefit. Set either adaptivePlacementRecommendationId or preferredVMSize, not both. Supply the ID when creating the virtual machine; on an existing virtual machine, adding, changing or removing it requires the virtual machine to be Stopped (deallocated). Setting it to an empty string removes it. Minimum api-version: 2026-09-01.
+   */
+  @added(Versions.v2026_09_01)
+  adaptivePlacementRecommendationId?: string;
+}
+
+/**
+ * The instance view of a virtual machine's FlexProfile.
+ */
+@added(Versions.v2026_09_01)
+model FlexInstanceView {
+  /**
+   * The placement benefit eligibility status. The code is PlacementBenefitState/Eligible, PlacementBenefitState/NotEligible or PlacementBenefitState/Unknown, optionally followed by a reason code, for example PlacementBenefitState/NotEligible/DiscountExpired. Unknown means that eligibility couldn't be determined, and the virtual machine is treated as not eligible. Not returned until the first eligibility check completes.
+   */
+  @visibility(Lifecycle.Read)
+  status?: InstanceViewStatus;
+
+  /**
+   * The time when the placement benefit ends. Returned only while the status code is PlacementBenefitState/Eligible.
+   */
+  @visibility(Lifecycle.Read)
+  eligibleUntil?: utcDateTime;
 }
 
 /**
@@ -7118,7 +7143,7 @@ model VirtualMachineProperties {
   instanceProfile?: InstanceProfile;
 
   /**
-   * [Preview Feature] Specifies a FlexProfile for VM size. Azure may deploy a compatible alternative VM size based on capacity and placement considerations, and returns the deployed size in hardwareProfile.vmSize. A request that adds flexProfile must omit hardwareProfile.vmSize. For a virtual machine that uses FlexProfile, a hardwareProfile.vmSize equal to the deployed size is ignored, so a GET response can be sent back unchanged. A PATCH request that omits flexProfile keeps it. A PUT request that omits flexProfile and sets hardwareProfile.vmSize clears it. This property cannot exist along with a non-null properties.availabilitySet, properties.capacityReservation, properties.host, properties.hostGroup, properties.proximityPlacementGroup or properties.virtualMachineScaleSet.
+   * [Preview Feature] Specifies a FlexProfile for VM size, using exactly one of preferredVMSize or adaptivePlacementRecommendationId. With preferredVMSize, Azure may deploy a compatible alternative VM size based on capacity and placement considerations, and returns the deployed size in hardwareProfile.vmSize. A request that adds flexProfile with preferredVMSize must omit hardwareProfile.vmSize. With adaptivePlacementRecommendationId, Azure deploys the size set in hardwareProfile.vmSize. Changing hardwareProfile.vmSize or the zone later re-checks eligibility for the placement benefit, and moving the VM to another subscription removes it; instanceView.flex reports the result. A Spot VM can use either property but isn't eligible for the placement benefit. On an existing VM, adding, changing or removing adaptivePlacementRecommendationId requires the VM to be Stopped (deallocated). For a virtual machine that uses FlexProfile, a hardwareProfile.vmSize equal to the deployed size is ignored, so a GET response can be sent back unchanged. A PUT or PATCH request that omits flexProfile or one of its properties, or sets it to null, keeps it. Setting a property to an empty string removes it, so switching between preferredVMSize and adaptivePlacementRecommendationId sets one and empties the other. A PUT or PATCH request that removes the remaining property and sets hardwareProfile.vmSize clears flexProfile. This property cannot exist along with a non-null properties.availabilitySet, properties.capacityReservation, properties.host, properties.hostGroup, properties.proximityPlacementGroup or properties.virtualMachineScaleSet. Minimum api-version for adaptivePlacementRecommendationId and instanceView.flex: 2026-09-01.
    */
   @added(Versions.v2026_04_01)
   flexProfile?: FlexProfile;
@@ -7391,6 +7416,13 @@ model VirtualMachineInstanceView {
   @added(Versions.v2026_04_01)
   @visibility(Lifecycle.Read)
   capacityReservationType?: CapacityReservationType;
+
+  /**
+   * [Preview Feature] The FlexProfile instance view, which reports whether the virtual machine qualifies for the placement benefit. Returned only for a virtual machine with flexProfile. Minimum api-version: 2026-09-01.
+   */
+  @added(Versions.v2026_09_01)
+  @visibility(Lifecycle.Read)
+  flex?: FlexInstanceView;
 }
 
 /**

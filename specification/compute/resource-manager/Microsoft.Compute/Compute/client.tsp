@@ -1641,6 +1641,7 @@ model VMSizePropertiesWithAdditionalProperties {
   "csharp"
 );
 @@clientName(FlexProfile.preferredVMSize, "PreferredVmSize", "csharp");
+@@clientName(FlexInstanceView.eligibleUntil, "EligibilityEndsOn", "csharp");
 @@clientName(
   VirtualMachineExtensionImageProperties.vmScaleSetEnabled,
   "VirtualMachineScaleSetEnabled",
