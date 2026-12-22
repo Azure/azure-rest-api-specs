@@ -64,6 +64,7 @@ model Sku {
   /**
    * The name of the Azure Health Bot SKU
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 }
 
@@ -150,6 +151,7 @@ model KeyVaultProperties {
   /**
    * The name of the key vault key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keyName: string;
 
   /**
@@ -160,6 +162,7 @@ model KeyVaultProperties {
   /**
    * The Uri of the key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keyVaultUri: string;
 
   /**

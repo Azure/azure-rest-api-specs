@@ -14,6 +14,7 @@ namespace Microsoft.DataProtection;
 /**
  * Backup Vault Resource
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published BackupVaultResource resource does not expose the standard ARM LIST operation."
 model BackupVaultResource is Azure.ResourceManager.TrackedResource<
   BackupVault,
   false
@@ -83,6 +84,7 @@ interface BackupVaultResourceOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published BackupVaultResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface BackupVaultResources {
   /**
@@ -165,6 +167,7 @@ interface BackupVaultResources {
   /**
    * Gets the operation status for an operation over a BackupVault's context.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   operationStatusBackupVaultContextGet is BackupVaultResourceOps.Read<
@@ -252,6 +255,7 @@ interface BackupVaultOperationResultOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published BackupVaultResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface BackupVaultOperationResults {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."

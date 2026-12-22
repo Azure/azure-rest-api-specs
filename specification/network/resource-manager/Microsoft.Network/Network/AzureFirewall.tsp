@@ -16,6 +16,7 @@ namespace Microsoft.Network;
 /**
  * Azure Firewall resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.firewall)
 model AzureFirewall is ResourceInstance<AzureFirewallPropertiesFormat> {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-name-pattern" "The generic resource marker exposes this legacy resource name without a pattern."

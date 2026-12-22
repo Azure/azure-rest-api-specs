@@ -22,6 +22,7 @@ interface Skills {
   /**
    * Returns the skills available in the current project.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listSkills response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Skills.listSkills; renaming it would change the client API."
   @summary("List skills")
   @route("/skills")
@@ -108,6 +109,7 @@ interface Skills {
    */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Skills.listSkillVersions; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" ""
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listSkillVersions response contract for backward compatibility."
   @summary("List skill versions")
   @operationId("listSkillVersions")
   @get

@@ -60,6 +60,7 @@ interface Runbooks {
    * Create the runbook identified by runbook name.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @tag("Runbook")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/runbookoperations")
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
@@ -152,6 +153,7 @@ interface Runbooks {
   /**
    * Retrieve the runbook draft identified by runbook name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("RunbookDraft")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/runbookdraftoperations")
@@ -192,6 +194,7 @@ interface Runbooks {
   /**
    * Retrieve the content of runbook identified by runbook name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Runbook")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/runbookoperations")
@@ -257,6 +260,7 @@ interface Runbooks {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: creating a runbook test job uses the existing draft/testJob PUT path."
   @tag("TestJob")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/testjoboperations")

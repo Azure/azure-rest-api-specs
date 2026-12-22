@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * VirtualRouter Resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 model VirtualRouter is ResourceInstance<VirtualRouterPropertiesFormat> {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-name-pattern" "The generic resource marker exposes this legacy resource name without a pattern."
@@ -31,6 +32,7 @@ model VirtualRouter is ResourceInstance<VirtualRouterPropertiesFormat> {
   etag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published VirtualRouter tracked resource does not expose a PATCH operation."
 @featureFile(Features.virtualNetwork)
 @armResourceOperations
 interface VirtualRouters {

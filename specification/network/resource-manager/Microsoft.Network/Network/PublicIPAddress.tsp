@@ -74,12 +74,14 @@ alias PublicIPAddressSubscriptionOps = Azure.ResourceManager.Legacy.LegacyOperat
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published PublicIPAddress tracked resource does not expose a PATCH/PUT operation."
 @featureFile(Features.virtualNetwork)
 @armResourceOperations(#{ omitTags: true })
 interface PublicIPAddresses {
   /**
    * Get the specified public IP address in a cloud service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   getCloudServicePublicIPAddress is PublicIPAddressOps.Read<
@@ -98,6 +100,7 @@ interface PublicIPAddresses {
   /**
    * Gets information about all public IP addresses in a role instance IP configuration in a cloud service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method PublicIPAddresses.listCloudServiceRoleInstancePublicIPAddresses; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

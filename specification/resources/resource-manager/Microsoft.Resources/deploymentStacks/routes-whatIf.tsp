@@ -20,6 +20,7 @@ interface DeploymentStackWhatIfCommon<
   ResourceName extends valueof string = ""
 > {
   /** Gets the Deployment stack with the given name. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   get is Extension.Read<
     Scope,
     DeploymentStacksWhatIfResult,
@@ -34,6 +35,7 @@ interface DeploymentStackWhatIfCommon<
   >;
 
   /** Creates or updates a Deployment stack at the specified scope. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   createOrUpdate is Extension.CreateOrReplaceAsync<
     Scope,
     DeploymentStacksWhatIfResult,
@@ -41,6 +43,7 @@ interface DeploymentStackWhatIfCommon<
   >;
 
   /** Deletes a Deployment stack by name at the specified scope. When operation completes, status code 200 returned without content. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   delete is Extension.DeleteWithoutOkAsync<
     Scope,
     DeploymentStacksWhatIfResult,
@@ -60,18 +63,21 @@ interface DeploymentStackWhatIfCommon<
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStacksWhatIfResult tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @added(Versions.v2025_07_01)
 @tag("DeploymentStacksWhatIfResultsAtResourceGroup")
 interface DeploymentStacksWhatIfResultsAtResourceGroup
   extends DeploymentStackWhatIfCommon<Extension.ResourceGroup> {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStacksWhatIfResult tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @added(Versions.v2025_07_01)
 @tag("DeploymentStacksWhatIfResultsAtSubscription")
 interface DeploymentStacksWhatIfResultsAtSubscription
   extends DeploymentStackWhatIfCommon<Extension.Subscription> {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStacksWhatIfResult tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @added(Versions.v2025_07_01)
 @tag("DeploymentStacksWhatIfResultsAtManagementGroup")

@@ -121,6 +121,7 @@ model AgentPoolPatchProperties {
   /**
    * The configuration of administrator credentials for the control plane nodes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   administratorConfiguration?: NodePoolAdministratorConfigurationPatch;
 
   /**
@@ -185,6 +186,7 @@ model NodePoolAdministratorConfigurationPatch {
   /**
    * SshPublicKey represents the public key used to authenticate with a resource through SSH.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#["keyData"])
   sshPublicKeys?: SshPublicKey[];
 }

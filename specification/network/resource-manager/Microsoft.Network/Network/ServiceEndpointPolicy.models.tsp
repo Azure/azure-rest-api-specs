@@ -12,6 +12,7 @@ namespace Microsoft.Network;
 /**
  * Service End point policy resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.expressRoute)
 model ServiceEndpointPolicy
   is ResourceInstance<ServiceEndpointPolicyPropertiesFormat> {
