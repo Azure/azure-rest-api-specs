@@ -14225,7 +14225,11 @@
         },
         "capabilitySettings": {
           "$ref": "#/definitions/CapabilitySettings",
-          "description": "Reusable default agent capability settings inherited by child projects."
+          "description": "Reusable default agent capability settings inherited by child projects. Settable only at create time; account update requests must omit this property.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
         },
         "agentHostingConfigurations": {
           "type": "array",
@@ -14463,7 +14467,11 @@
         },
         "capabilitySettings": {
           "$ref": "#/definitions/CapabilitySettings",
-          "description": "Reusable default agent capability settings inherited by child projects."
+          "description": "Reusable default agent capability settings inherited by child projects. Settable only at create time; account update requests must omit this property.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
         },
         "agentHostingConfigurations": {
           "type": "array",
