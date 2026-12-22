@@ -23,6 +23,24 @@ model ResiliencyAgentConversationResource
   >;
 }
 
+/** Writable content for creating or replacing a resiliency agent conversation. */
+@added(Versions.v2027_01_01_preview)
+model ResiliencyAgentConversationCreateOrUpdateContent {
+  /** The writable properties of the conversation. */
+  properties?: ResiliencyAgentConversationCreateOrUpdateProperties;
+}
+
+/** Properties accepted when creating or replacing a resiliency agent conversation. */
+@added(Versions.v2027_01_01_preview)
+model ResiliencyAgentConversationCreateOrUpdateProperties {
+  ...ResiliencyAgentConversationUpdateProperties;
+
+  /** Seed items accepted on create or replace and omitted from resource reads. */
+  @maxItems(20)
+  @identifiers(#[])
+  items?: CreateOrUpdate<ResiliencyAgentConversationItem>[];
+}
+
 /** Properties of a resiliency agent conversation. */
 @added(Versions.v2027_01_01_preview)
 model ResiliencyAgentConversationProperties {
@@ -30,7 +48,6 @@ model ResiliencyAgentConversationProperties {
   ...ResiliencyAgentConversationUpdateProperties;
 
   /** The service-assigned identifier of the conversation. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "The Agent base type requires this service-assigned read-only identifier in the response even though it also appears in the resource path."
   @visibility(Lifecycle.Read)
   conversationId: string;
 

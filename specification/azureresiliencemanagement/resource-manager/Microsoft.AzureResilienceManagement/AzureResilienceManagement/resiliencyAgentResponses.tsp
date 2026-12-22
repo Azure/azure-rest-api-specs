@@ -26,7 +26,16 @@ interface ResiliencyAgentResponses {
   get is ArmResourceRead<ResiliencyAgentResponseResource>;
 
   /** Creates or replaces a resiliency agent response. */
-  createOrUpdate is ArmResourceCreateOrReplaceSync<ResiliencyAgentResponseResource>;
+  @autoRoute
+  @armResourceCreateOrUpdate(ResiliencyAgentResponseResource)
+  @put
+  createOrUpdate is Azure.ResourceManager.Foundations.ArmCreateOperation<
+    ResourceInstanceParameters<ResiliencyAgentResponseResource>,
+    ResiliencyAgentResponseCreateOrUpdateContent,
+    | ArmResourceUpdatedResponse<ResiliencyAgentResponseResource>
+    | ArmResourceCreatedSyncResponse<ResiliencyAgentResponseResource>,
+    Azure.ResourceManager.CommonTypes.ErrorResponse
+  >;
 
   /** Updates response metadata. */
   update is ArmCustomPatchSync<
