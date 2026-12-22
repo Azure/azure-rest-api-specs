@@ -10222,13 +10222,13 @@ model HubIPAddresses {
   /**
    * Public IP addresses associated with azure firewall.
    */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "The Network REST contract defines this property as 'publicIPs'; preserve the service-defined wire name."
   publicIPs?: HubPublicIPAddresses;
 
   /**
    * Private IP Address associated with azure firewall.
    */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "The Network REST contract defines this property as 'privateIPAddress'; preserve the service-defined wire name."
   privateIPAddress?: string;
 
   /**
