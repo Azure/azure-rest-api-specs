@@ -44,6 +44,7 @@ export const $linter = defineLinter({
         "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op": true,
         "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties": true,
         "@azure-tools/typespec-azure-resource-manager/no-query-in-post": true,
+        "@azure-tools/typespec-azure-resource-manager/resource-missing-list": true,
         "@azure-tools/typespec-azure-resource-manager/use-standard-error": true,
         "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata": true,
         "@azure-tools/typespec-client-generator-core/no-repeated-client-name": true,

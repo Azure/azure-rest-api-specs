@@ -16,6 +16,7 @@ namespace Microsoft.NetApp;
 /**
  * Volume group resource for create
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published VolumeGroupDetails resource does not expose the standard ARM LIST operation."
 @parentResource(NetAppAccount)
 model VolumeGroupDetails
   is Azure.ResourceManager.ProxyResource<VolumeGroupProperties> {

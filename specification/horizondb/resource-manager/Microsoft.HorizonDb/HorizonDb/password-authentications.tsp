@@ -16,6 +16,7 @@ union PasswordAuthenticationName {
   PasswordMethod: "passwordMethod",
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PasswordAuthentication resource does not expose the standard ARM LIST operation."
 @doc("The service-created PostgreSQL username-and-password authentication method for a HorizonDB cluster. This resource configures the authentication mechanism, including its enabled state and administrator login credentials; it is not a password-only resource.")
 @singleton("passwordMethod")
 @parentResource(Cluster)

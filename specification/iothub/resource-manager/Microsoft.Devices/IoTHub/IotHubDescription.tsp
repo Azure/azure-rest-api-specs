@@ -13,6 +13,7 @@ namespace Microsoft.Devices;
 /**
  * The description of the IoT hub.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published IotHubDescription resource does not expose the standard ARM LIST operation."
 model IotHubDescription
   is Azure.ResourceManager.TrackedResource<IotHubProperties> {
   ...ResourceNameParameter<

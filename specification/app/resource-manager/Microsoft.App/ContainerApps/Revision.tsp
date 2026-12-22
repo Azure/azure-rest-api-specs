@@ -15,6 +15,7 @@ namespace Microsoft.App;
 /**
  * Container App Revision.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Revision resource does not expose the standard ARM LIST operation."
 @parentResource(ContainerApp)
 model Revision is Azure.ResourceManager.ProxyResource<RevisionProperties> {
   ...ResourceNameParameter<

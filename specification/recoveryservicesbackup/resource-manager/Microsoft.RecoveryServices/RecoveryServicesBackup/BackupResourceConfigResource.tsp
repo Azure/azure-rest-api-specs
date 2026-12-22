@@ -12,6 +12,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * The resource storage details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published BackupResourceConfigResource resource does not expose the standard ARM LIST operation."
 @singleton("vaultstorageconfig")
 @parentResource(VaultResource)
 model BackupResourceConfigResource is ProxyResource<BackupResourceConfig> {

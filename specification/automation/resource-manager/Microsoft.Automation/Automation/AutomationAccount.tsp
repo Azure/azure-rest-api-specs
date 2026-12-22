@@ -13,6 +13,7 @@ namespace Microsoft.Automation;
 /**
  * Definition of the automation account type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AutomationAccount resource does not expose the standard ARM LIST operation."
 model AutomationAccount
   is Azure.ResourceManager.TrackedResource<AutomationAccountProperties> {
   ...ResourceNameParameter<

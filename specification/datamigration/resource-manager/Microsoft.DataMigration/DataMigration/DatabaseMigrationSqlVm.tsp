@@ -13,6 +13,7 @@ namespace Microsoft.DataMigration;
 /**
  * Database Migration Resource for SQL Virtual Machine.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DatabaseMigrationSqlVm resource does not expose the standard ARM LIST operation."
 model DatabaseMigrationSqlVm
   is Azure.ResourceManager.ProxyResource<DatabaseMigrationPropertiesSqlVm> {
   ...ResourceNameParameter<

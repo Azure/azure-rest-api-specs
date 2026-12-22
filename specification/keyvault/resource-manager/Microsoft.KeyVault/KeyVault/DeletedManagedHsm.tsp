@@ -11,6 +11,7 @@ using TypeSpec.OpenAPI;
 
 namespace Microsoft.KeyVault;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedManagedHsm resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @parentResource(SubscriptionLocationResource)
 model DeletedManagedHsm

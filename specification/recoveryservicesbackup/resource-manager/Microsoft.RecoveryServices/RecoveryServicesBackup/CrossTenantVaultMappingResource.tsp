@@ -24,6 +24,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Cross-tenant vault mapping resource for cross-tenant restore.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published CrossTenantVaultMapping resource does not expose the standard ARM LIST operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
