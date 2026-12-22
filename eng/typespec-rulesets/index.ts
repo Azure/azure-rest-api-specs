@@ -47,6 +47,7 @@ export const $linter = defineLinter({
         "@azure-tools/typespec-azure-resource-manager/use-standard-error": true,
         "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata": true,
         "@azure-tools/typespec-client-generator-core/no-repeated-client-name": true,
+        "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response": true,
       },
     },
     "client-sdk": {
