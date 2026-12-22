@@ -520,7 +520,9 @@ interface ManagedClusters {
     /**
      * How to rotate the certificates. Without a body, the defaults apply.
      */
-    @added(Versions.v2027_01_02_preview)
+    @renamedFrom(Versions.v2027_01_02_preview, "body")
+    @typeChangedFrom(Versions.v2027_01_02_preview, void)
+    @madeOptional(Versions.v2027_01_02_preview)
     @bodyRoot
     parameters?: RotateClusterCertificatesRequest,
   ):
