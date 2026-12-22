@@ -441,6 +441,7 @@ model Sku {
   /**
    * The SKU name of the container registry. Required for registry creation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 
   /**
@@ -481,6 +482,7 @@ model NetworkRuleSet {
   /**
    * The default action of allow or deny when no other rules match.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   defaultAction: DefaultAction = DefaultAction.Allow;
 
   /**
@@ -504,6 +506,7 @@ model IPRule {
   /**
    * The action of IP ACL rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   action?: Action = Action.Allow;
 
   /**
@@ -520,6 +523,7 @@ model VirtualNetworkRule {
   /**
    * The action of virtual network rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   action?: Action = Action.Allow;
 
   /**
@@ -576,6 +580,7 @@ model QuarantinePolicy {
   /**
    * The value that indicates whether the policy is enabled or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status?: PolicyStatus = PolicyStatus.disabled;
 }
 
@@ -586,11 +591,13 @@ model TrustPolicy {
   /**
    * The type of trust policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type?: TrustPolicyType = TrustPolicyType.Notary;
 
   /**
    * The value that indicates whether the policy is enabled or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status?: PolicyStatus = PolicyStatus.disabled;
 }
 
@@ -601,6 +608,7 @@ model RetentionPolicy {
   /**
    * The number of days to retain an untagged manifest after which it gets purged.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   days?: int32 = 7;
 
   /**
@@ -613,6 +621,7 @@ model RetentionPolicy {
   /**
    * The value that indicates whether the policy is enabled or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status?: PolicyStatus = PolicyStatus.disabled;
 }
 
@@ -623,6 +632,7 @@ model ExportPolicy {
   /**
    * The value that indicates whether the policy is enabled or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status?: ExportPolicyStatus = ExportPolicyStatus.enabled;
 }
 
@@ -634,6 +644,7 @@ model AzureADAuthenticationAsArmPolicy {
   /**
    * The value that indicates whether the policy is enabled or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status?: AzureADAuthenticationAsArmPolicyStatus = AzureADAuthenticationAsArmPolicyStatus.enabled;
 }
 
@@ -645,6 +656,7 @@ model SoftDeletePolicy {
   /**
    * The number of days after which a soft-deleted item is permanently deleted.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   retentionDays?: int32 = 7;
 
   /**
@@ -657,6 +669,7 @@ model SoftDeletePolicy {
   /**
    * The value that indicates whether the policy is enabled or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status?: PolicyStatus = PolicyStatus.disabled;
 }
 
@@ -792,6 +805,7 @@ model RegistryPropertiesUpdateParameters {
   /**
    * Whether to allow trusted Azure services to access a network restricted registry.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   networkRuleBypassOptions?: NetworkRuleBypassOptions = NetworkRuleBypassOptions.AzureServices;
 
   /**
@@ -807,6 +821,7 @@ model RegistryPropertiesUpdateParameters {
   /**
    * Determines whether registry artifacts are indexed for metadata search.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.vLatestPreview)
   metadataSearch?: MetadataSearch = MetadataSearch.Disabled;
 
@@ -893,6 +908,7 @@ model RegistryUsage {
 /**
  * The result of a request to get container registry quota usages.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RegistryUsageListResult {
   /**
    * The list of container registry quota usages.

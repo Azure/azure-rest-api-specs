@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * A virtual network appliance in a resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetworkAppliance)
 model VirtualNetworkAppliance
   is ResourceInstance<VirtualNetworkAppliancePropertiesFormat> {

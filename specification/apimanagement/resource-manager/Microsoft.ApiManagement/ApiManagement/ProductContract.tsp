@@ -14,6 +14,7 @@ namespace Microsoft.ApiManagement;
 /**
  * Product details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ProductContract resource does not expose the standard ARM LIST operation."
 @parentResource(ApiManagementServiceResource)
 model ProductContract
   is Azure.ResourceManager.ProxyResource<ProductContractProperties> {

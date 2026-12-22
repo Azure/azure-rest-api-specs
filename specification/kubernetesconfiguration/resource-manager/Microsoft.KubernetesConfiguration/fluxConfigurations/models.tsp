@@ -1321,12 +1321,14 @@ model OCIRepositoryPatchDefinition {
   /**
    * Specify whether to allow connecting to a non-TLS HTTP container registry.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   insecure?: boolean = false;
 
   /**
    * Specifies whether to use Workload Identity to authenticate with the OCI repository.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   useWorkloadIdentity?: boolean = false;
 

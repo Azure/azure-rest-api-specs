@@ -39,6 +39,7 @@ model ExportPipeline
   identity?: IdentityProperties;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ExportPipeline tracked resource does not expose a PATCH operation."
 @added(Versions.vLatestPreview)
 @armResourceOperations
 interface ExportPipelines {

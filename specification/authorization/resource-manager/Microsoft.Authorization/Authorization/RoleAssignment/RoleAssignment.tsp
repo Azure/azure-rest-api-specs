@@ -293,6 +293,7 @@ interface RoleAssignmentsByIdOperations {
   /**
    * Get a role assignment by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @tag("RoleAssignments")
   getById is RoleAssignmentByIdOps.Read<
     RoleAssignment,
@@ -309,6 +310,7 @@ interface RoleAssignmentsByIdOperations {
    * Create or update a role assignment by ID.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: role assignment creation accepts the complete role assignment ID as the PUT path."
   @tag("RoleAssignments")
   createById is RoleAssignmentByIdOps.CreateOrUpdateSync<
@@ -319,6 +321,7 @@ interface RoleAssignmentsByIdOperations {
   /**
    * Delete a role assignment by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   @tag("RoleAssignments")
   deleteById is RoleAssignmentByIdOps.DeleteSync<

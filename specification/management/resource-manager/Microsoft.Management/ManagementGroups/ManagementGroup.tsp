@@ -11,6 +11,7 @@ namespace Microsoft.Management;
 /**
  * The management group details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ManagementGroup resource does not expose the standard ARM LIST operation."
 model ManagementGroup
   is Azure.ResourceManager.ProxyResource<ManagementGroupProperties> {
   ...ResourceNameParameter<
@@ -164,6 +165,7 @@ interface ManagementGroups {
    * Gets all the hierarchy settings defined at the Management Group level. Settings can only be set on the root Management Group of the hierarchy.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @get
   @action("settings")

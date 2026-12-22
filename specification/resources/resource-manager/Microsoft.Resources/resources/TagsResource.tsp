@@ -13,6 +13,7 @@ namespace Microsoft.Resources;
 /**
  * Wrapper resource for tags API requests and responses.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published TagsResource resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-base-parameter" "For backward compatibility"
 @singleton("default")
 @extensionResource

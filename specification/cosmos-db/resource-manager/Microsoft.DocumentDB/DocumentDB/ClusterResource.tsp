@@ -15,6 +15,7 @@ namespace Microsoft.DocumentDB;
 /**
  * Representation of a managed Cassandra cluster.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ClusterResource resource does not expose the standard ARM LIST operation."
 model ClusterResource
   is Azure.ResourceManager.ProxyResource<ClusterResourceProperties> {
   ...ResourceNameParameter<
@@ -25,6 +26,7 @@ model ClusterResource
   >;
 
   /** The location of the resource group to which the resource belongs. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   location?: string;
 
@@ -49,6 +51,7 @@ alias DeallocateParameters = {
   `x-ms-force-deallocate`?: string;
 };
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ClusterResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ClusterResources {
   /**
@@ -71,6 +74,7 @@ interface ClusterResources {
   /**
    * Updates some of the properties of a managed Cassandra cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
@@ -266,6 +270,7 @@ interface ClusterResources {
   /**
    * Gets the CPU, memory, and disk usage statistics for each Cassandra node in a cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   status is ArmResourceActionSync<

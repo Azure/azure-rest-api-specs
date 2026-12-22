@@ -14,6 +14,7 @@ namespace DeploymentScriptsClient;
 /**
  * Script execution log object.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ScriptLog resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(DeploymentScript)
 model ScriptLog is ProxyResource<LogProperties> {

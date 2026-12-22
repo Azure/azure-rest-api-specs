@@ -137,6 +137,7 @@ model AccessRulePropertiesSubscriptionsItem {
   "go,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -175,6 +176,7 @@ op mongoDBResourcesCreateUpdateMongoRoleDefinitionCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
@@ -213,6 +215,7 @@ op mongoUserDefinitionCreateUpdateMongoUserDefinitionCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "override"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
@@ -248,6 +251,7 @@ op mongoDBResourcesDeleteMongoRoleDefinitionCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "override"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
@@ -283,6 +287,7 @@ op mongoDBResourcesDeleteMongoUserDefinitionCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "override"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
@@ -315,6 +320,7 @@ op mongoDBResourcesGetMongoRoleDefinitionCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "override"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
@@ -347,6 +353,7 @@ op mongoDBResourcesGetMongoUserDefinitionCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "override"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
@@ -386,6 +393,7 @@ op sqlResourcesCreateUpdateSqlRoleAssignmentCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "override"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
@@ -425,6 +433,7 @@ op sqlResourcesCreateUpdateSqlRoleDefinitionCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "override"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
@@ -460,6 +469,7 @@ op sqlResourcesDeleteSqlRoleAssignmentCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "override"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
@@ -495,6 +505,7 @@ op sqlResourcesDeleteSqlRoleDefinitionCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "override"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"
@@ -527,6 +538,7 @@ op sqlResourcesGetSqlRoleAssignmentCustomized(
   "go,java,python"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "override"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "override"

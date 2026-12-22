@@ -66,6 +66,7 @@ interface CsmDeploymentStatuses {
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-client-generator-core/no-get-lro" "Back compat: The published GET operation is marked as long-running with Legacy.markAsLro."
   @summary("Gets the deployment status for an app (or deployment slot, if specified).")
   @Azure.ClientGenerator.Core.Legacy.markAsLro
   getProductionSiteDeploymentStatus is CsmDeploymentStatusOps.Read<
@@ -131,6 +132,7 @@ interface CsmDeploymentStatusOperationGroup {
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-client-generator-core/no-get-lro" "Back compat: The published GET operation is marked as long-running with Legacy.markAsLro."
   @summary("Gets the deployment status for an app (or deployment slot, if specified).")
   @Azure.ClientGenerator.Core.Legacy.markAsLro
   getSlotSiteDeploymentStatusSlot is CsmDeploymentStatusOperationGroupOps.Read<

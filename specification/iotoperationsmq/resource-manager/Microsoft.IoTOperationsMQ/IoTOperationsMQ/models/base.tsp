@@ -80,24 +80,29 @@ model NodeTolerations {
 
 @doc("Cert Manager CA Cert properties")
 model CertManagerCertOptions {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Duration of CA cert.")
   duration: string = "720h";
 
   @doc("Cert Manager private key.")
   privateKey: CertManagerPrivateKey;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Renew before time of CA cert.")
   renewBefore: string = "240h";
 }
 
 @doc("Cert Manager private key properties")
 model CertManagerPrivateKey {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("algorithm for private key.")
   algorithm: string = "ECDSA";
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("cert-manager rotationPolicy.")
   rotationPolicy: string = "Always";
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("size of private key.")
   @minValue(0)
   @maxValue(65535)
@@ -106,6 +111,7 @@ model CertManagerPrivateKey {
 
 @doc("Cert-Manager issuerRef properties")
 model CertManagerIssuerRef {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("group of issuer.")
   group: string = "cert-manager.io";
 
@@ -118,9 +124,11 @@ model CertManagerIssuerRef {
 
 @doc("SANs for certificate.")
 model SanForCert {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("DNS SANs.")
   dns: string[] = #[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("IP address SANs.")
   ip: string[] = #[];
 }
@@ -141,6 +149,7 @@ model LocalBrokerConnectionSpec {
   @doc("The authentication methods for LocalBroker connection. NOTE - Enum only one method at a time is supported.")
   authentication?: LocalBrokerAuthenticationMethods;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The endpoint of local broker to connect to.")
   endpoint?: string = "aio-mq-dmqtt-frontend:1883";
 
@@ -156,9 +165,11 @@ model LocalBrokerAuthenticationMethods {
 
 @doc("Local Broker Kubernetes Authentication")
 model LocalBrokerKubernetesAuthentication {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Secret Path where SAT is mounted.")
   secretPath?: string = "/var/run/serviceaccount/localbroker";
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Token name where SAT is mounted on secret path.")
   serviceAccountTokenName?: string = "sat";
 }
@@ -174,6 +185,7 @@ model ManagedIdentityAuthentication {
 
 @doc("Mqtt Local Broker Connection TLS details")
 model LocalBrokerConnectionTls {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Tls Enabled on Local Broker Connection.")
   tlsEnabled?: boolean = false;
 

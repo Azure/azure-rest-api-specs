@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Swift Virtual Network Contract. This is used to enable the new Swift way of doing virtual network integration.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SwiftVirtualNetwork resource does not expose the standard ARM LIST operation."
 @singleton("virtualNetwork")
 @parentResource(Site)
 model SwiftVirtualNetwork
@@ -100,6 +101,7 @@ interface SwiftVirtualNetworks {
   /**
    * Description for Deletes a Swift Virtual Network connection from an app (or deployment slot).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a Swift Virtual Network connection from an app (or deployment slot).")
@@ -183,6 +185,7 @@ interface SwiftVirtualNetworkOperationGroup {
   /**
    * Description for Deletes a Swift Virtual Network connection from an app (or deployment slot).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a Swift Virtual Network connection from an app (or deployment slot).")

@@ -39,6 +39,7 @@ interface PrivateLinkResources {
   /**
    * Lists the private link resources for MySQL server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "deprecated" "Fixme: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   listByServer is ArmResourceListByParent<
