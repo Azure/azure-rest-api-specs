@@ -580,15 +580,14 @@ union StatusTypes {
   AwaitingConnection: "AwaitingConnection",
 
   /**
-   * Degraded
+   * The agent has limited functionality because one or more required health checks are failing.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
+  @added(Versions.v2026_12_01)
   Degraded: "Degraded",
 
   /**
-   * Expired
+   * The agent's authentication credential has expired.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Expired: "Expired",
 }
 
