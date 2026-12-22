@@ -374,7 +374,7 @@ union ServiceTier {
 /**
  * Text watermarking behavior for supported inference requests.
  */
-@added(Versions.v2026_11_15_preview)
+@added(Versions.v2026_09_15_preview)
 union TextWatermarkingMode {
   string,
 
@@ -384,7 +384,7 @@ union TextWatermarkingMode {
   Disabled: "Disabled",
 
   /**
-   * Each supported request controls whether text watermarking is applied.
+   * Text watermarking is applied only to supported requests that opt in with the `x-ms-oai-enable-text-watermark: true` request header; requests without the header are not watermarked.
    */
   RequestControlled: "RequestControlled",
 
@@ -4162,7 +4162,7 @@ model DeploymentProperties {
   /**
    * The text watermarking behavior for this deployment. When this property is not set, a subscription-level text watermarking policy may apply.
    */
-  @added(Versions.v2026_11_15_preview)
+  @added(Versions.v2026_09_15_preview)
   textWatermarking?: TextWatermarkingMode;
 }
 
