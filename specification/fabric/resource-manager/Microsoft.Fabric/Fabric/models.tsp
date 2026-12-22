@@ -22,8 +22,8 @@ model FabricCapacityProperties {
   state?: ResourceState;
 
   @doc("The capacity overage properties of the Fabric capacity resource.")
-  @added(Microsoft.Fabric.Versions.v2026_09_01_preview)
-  @madeRequired(Microsoft.Fabric.Versions.v2026_09_01_preview)
+  @added(Microsoft.Fabric.Versions.v2027_01_01)
+  @madeRequired(Microsoft.Fabric.Versions.v2027_01_01)
   overage: CapacityOverageProperties;
 
   @doc("The capacity administration")
@@ -50,7 +50,7 @@ union RpSkuTier {
 }
 
 @doc("The capacity overage properties of the Fabric capacity resource")
-@added(Microsoft.Fabric.Versions.v2026_09_01_preview)
+@added(Microsoft.Fabric.Versions.v2027_01_01)
 model CapacityOverageProperties {
   @doc("The capacity overage state for the Fabric capacity resource.")
   state?: CapacityOverageState;
@@ -61,7 +61,7 @@ model CapacityOverageProperties {
 }
 
 @doc("The capacity overage state for the Fabric capacity resource.")
-@added(Microsoft.Fabric.Versions.v2026_09_01_preview)
+@added(Microsoft.Fabric.Versions.v2027_01_01)
 union CapacityOverageState {
   @doc("Capacity overage is disabled.")
   Disabled: "Disabled",
