@@ -91,7 +91,7 @@
           {
             "name": "excludeEmptyReviews",
             "in": "query",
-            "description": "Skip reviews that have no content",
+            "description": "Skip reviews that have neither a title nor content",
             "required": false,
             "type": "boolean"
           },
@@ -240,7 +240,7 @@
         "nextLink": {
           "type": "string",
           "format": "uri",
-          "description": "Link to the next page of results. Absent on the last page."
+          "description": "Link to the next page of results, if available"
         }
       },
       "required": [
@@ -267,7 +267,7 @@
         "nextLink": {
           "type": "string",
           "format": "uri",
-          "description": "Link to the next page of results. Absent on the last page. The link already carries the original filters, sort order and continuation token."
+          "description": "Link to the next page of results, if available. The link already carries the original filters, sort order and continuation token."
         }
       },
       "required": [
@@ -307,11 +307,13 @@
         },
         "content": {
           "type": "string",
-          "description": "Comment text"
+          "description": "Comment text. Null for deleted comments.",
+          "x-nullable": true
         },
         "commenterName": {
           "type": "string",
-          "description": "Display name of the commenter"
+          "description": "Display name of the commenter. Null for deleted comments.",
+          "x-nullable": true
         },
         "isDeleted": {
           "type": "boolean",
