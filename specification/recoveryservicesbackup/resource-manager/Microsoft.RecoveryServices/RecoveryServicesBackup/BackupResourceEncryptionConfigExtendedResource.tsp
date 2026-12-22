@@ -71,6 +71,7 @@ interface BackupResourceEncryptionConfigs {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: vault encryption configuration uses the existing backupEncryptionConfigs/backupResourceEncryptionConfig singleton PUT path."
   update is Legacy.CreateOrReplaceSync<
     BackupResourceEncryptionConfigExtendedResource,

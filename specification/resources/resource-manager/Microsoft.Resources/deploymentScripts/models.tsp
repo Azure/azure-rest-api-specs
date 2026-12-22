@@ -219,6 +219,7 @@ model DeploymentScriptListResult {
 /**
  * Deployment script execution logs.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ScriptLogsList {
   /**
    * Deployment scripts logs.

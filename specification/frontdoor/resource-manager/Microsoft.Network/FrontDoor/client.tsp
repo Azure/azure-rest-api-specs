@@ -77,6 +77,7 @@ interface ProfilesOverrides {
   /**
    * override for Profiles.createOrUpdate
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -278,6 +279,7 @@ interface ProfilesOverrides {
 @@clientName(RuleGroupScope, "FrontDoorRuleGroupScope", "csharp");
 @@clientName(RuleScope, "FrontDoorRuleScope", "csharp");
 @@clientName(SensitivityType, "FrontDoorSensitivityType", "csharp");
+@@clientName(ParanoiaLevel, "FrontDoorParanoiaLevel", "csharp");
 @@clientName(LatencyMetric.endDateTimeUTC, "EndOn", "csharp");
 @@clientName(
   AggregationInterval,
@@ -300,6 +302,7 @@ interface ProfilesOverrides {
   "FrontDoorWebApplicationFirewallPolicyGroupByVariableName",
   "csharp"
 );
+@@clientName(VariableName.Ja4, "JA4", "csharp");
 @@clientName(
   GroupByVariable,
   "FrontDoorWebApplicationFirewallPolicyGroupByVariable",

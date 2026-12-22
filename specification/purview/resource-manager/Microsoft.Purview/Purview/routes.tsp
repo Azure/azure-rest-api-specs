@@ -45,6 +45,7 @@ interface DefaultAccountsOperationGroup {
   /**
    * Get the default account for the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the default account information set for the scope.")
   @autoRoute
@@ -149,6 +150,7 @@ interface UsagesOperationGroup {
   /**
    * Get the usage quota configuration
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the Usage quota configuration.")
   @autoRoute

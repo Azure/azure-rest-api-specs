@@ -30,19 +30,18 @@ model NetworkSecurityPerimeter
 
 @@doc(NetworkSecurityPerimeter.name, "The name of the resource");
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operations use CloudError for their error responses."
 @featureFile(Features.networkSecurityPerimeter)
 @armResourceOperations
 interface NetworkSecurityPerimeters {
   /**
    * Gets the specified network security perimeter by the name.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<NetworkSecurityPerimeter, Error = CloudError>;
 
   /**
    * Creates or updates a Network Security Perimeter.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     NetworkSecurityPerimeter,
     Error = CloudError
@@ -51,7 +50,6 @@ interface NetworkSecurityPerimeters {
   /**
    * Patch Tags for a Network Security Perimeter.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   patch is ArmCustomPatchSync<
     NetworkSecurityPerimeter,
@@ -62,7 +60,6 @@ interface NetworkSecurityPerimeters {
   /**
    * Deletes a network security perimeter.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -86,7 +83,6 @@ interface NetworkSecurityPerimeters {
   /**
    * List network security perimeters in a resource group.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     NetworkSecurityPerimeter,
     Parameters = {
@@ -110,7 +106,6 @@ interface NetworkSecurityPerimeters {
   /**
    * List all network security perimeters in a subscription.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ArmListBySubscriptionWithResourceName<
     NetworkSecurityPerimeter,
     OverrideResourceName = "NetworkSecurityPerimeter",

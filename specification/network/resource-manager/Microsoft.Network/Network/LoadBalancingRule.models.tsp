@@ -13,6 +13,7 @@ namespace Microsoft.Network;
 /**
  * A load balancing rule for a load balancer.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.loadBalancer)
 @parentResource(LoadBalancer)
 model LoadBalancingRule

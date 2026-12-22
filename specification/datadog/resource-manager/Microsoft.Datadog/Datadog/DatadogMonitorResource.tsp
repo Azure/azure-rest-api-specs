@@ -52,6 +52,7 @@ interface DatadogMonitorResources {
   /**
    * Update a monitor resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @summary("Update a monitor resource.")
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
