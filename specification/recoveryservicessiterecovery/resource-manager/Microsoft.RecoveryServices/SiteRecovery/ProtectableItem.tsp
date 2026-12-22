@@ -31,6 +31,7 @@ model ProtectableItem
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectableItem tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 @tag("ReplicationProtectableItems")
 interface ProtectableItems {

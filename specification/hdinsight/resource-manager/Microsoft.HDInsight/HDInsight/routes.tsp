@@ -103,6 +103,7 @@ interface LocationsOperationGroup {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Cluster tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface Configurations {
   /**
@@ -163,6 +164,7 @@ interface Configurations {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Cluster tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface Extensions {
   /**
@@ -392,6 +394,7 @@ interface Extensions {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Cluster tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface ScriptActions {
   /**

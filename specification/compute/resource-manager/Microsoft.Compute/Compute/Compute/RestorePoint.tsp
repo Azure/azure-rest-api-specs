@@ -15,6 +15,7 @@ namespace Compute;
 /**
  * Restore Point details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published RestorePoint resource does not expose the standard ARM LIST operation."
 @parentResource(RestorePointCollection)
 model RestorePoint
   is Azure.ResourceManager.ProxyResource<RestorePointProperties> {

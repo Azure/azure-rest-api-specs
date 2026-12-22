@@ -15,6 +15,7 @@ namespace Microsoft.CognitiveServices;
 /**
  * Cognitive Services account is an Azure resource representing the provisioned account, it's type, location and SKU.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Account resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Legacy usage decorator required for 'Account' to maintain SDK backward compatibility"
 model Account is Azure.ResourceManager.ProxyResource<AccountPropertiesRead> {
   ...ResourceNameParameter<
@@ -356,6 +357,7 @@ interface DeletedAccountOps
       ResourceName = "CognitiveServicesDeletedAccount"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Account tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface DeletedAccounts {
   /**
