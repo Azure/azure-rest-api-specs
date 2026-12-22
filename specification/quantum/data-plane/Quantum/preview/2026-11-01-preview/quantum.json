@@ -876,6 +876,103 @@
             "$ref": "./examples/JobStorage_GetArtifact.json"
           }
         }
+      },
+      "put": {
+        "operationId": "JobStorage_CreateOrReplaceArtifact",
+        "description": "Creates (201) or replaces (200) a supplemental artifact in any job state. Requires workspace job write permission.\nReturns 409 for custom or noncanonical containers, incompatible blobs, or job data references\nthat cannot be resolved or point to the upload destination.",
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "name": "subscriptionId",
+            "in": "path",
+            "description": "The Azure subscription ID.",
+            "required": true,
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36,
+            "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$",
+            "x-ms-parameter-location": "client"
+          },
+          {
+            "name": "resourceGroupName",
+            "in": "path",
+            "description": "Name of the Azure resource group.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90,
+            "pattern": "^[a-zA-Z][a-zA-Z0-9\\-_\\.]*$",
+            "x-ms-parameter-location": "client"
+          },
+          {
+            "name": "workspaceName",
+            "in": "path",
+            "description": "Name of the Azure Quantum workspace.",
+            "required": true,
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 50,
+            "pattern": "^[a-zA-Z][a-zA-Z0-9\\-_]*$",
+            "x-ms-parameter-location": "client"
+          },
+          {
+            "name": "jobId",
+            "in": "path",
+            "description": "Id of the job.",
+            "required": true,
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "description": "Only circuitDiagram is supported (case-sensitive).",
+            "required": true,
+            "type": "string",
+            "x-ms-client-name": "artifactId"
+          },
+          {
+            "name": "artifact",
+            "in": "formData",
+            "description": "Up to 4 MiB, stored unchanged. A nonblank filename is required but ignored for storage.\nCircuit visualization expects UTF-8 QDK JSON.",
+            "required": true,
+            "type": "file"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded."
+          },
+          "201": {
+            "description": "The request has succeeded and a new resource has been created as a result."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Azure.Core.Foundations.ErrorResponse"
+            },
+            "headers": {
+              "x-ms-error-code": {
+                "type": "string",
+                "description": "String error code indicating what went wrong."
+              }
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Replaces the circuit diagram for a completed job.": {
+            "$ref": "./examples/JobStorage_CreateOrReplaceArtifact_Replace.json"
+          },
+          "Uploads a circuit diagram after job submission.": {
+            "$ref": "./examples/JobStorage_CreateOrReplaceArtifact.json"
+          }
+        }
       }
     },
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Quantum/workspaces/{workspaceName}/providerStatus": {

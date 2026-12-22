@@ -55,4 +55,32 @@ interface JobStorage {
     JobArtifactContentResult,
     DefaultServiceTraits
   >;
+
+  /**
+   * Creates (201) or replaces (200) a supplemental artifact in any job state. Requires workspace job write permission.
+   * Returns 409 for custom or noncanonical containers, incompatible blobs, or job data references
+   * that cannot be resolved or point to the upload destination.
+   */
+  #suppress "@azure-tools/typespec-azure-core/byos" "The service resolves the artifact destination in the workspace's linked storage account. Callers cannot supply storage locations or credentials."
+  @put
+  createOrReplaceArtifact is Azure.Core.Foundations.ResourceOperation<
+    JobDetails,
+    {
+      /** Only circuitDiagram is supported (case-sensitive). */
+      @segment("artifacts")
+      @path("path")
+      artifactId: string;
+
+      /** Multipart media type with boundary. */
+      @header
+      contentType: "multipart/form-data";
+
+      /** The file to upload. */
+      @multipartBody
+      body: JobArtifactUpload;
+    },
+    CreatedResponse | OkResponse,
+    DefaultServiceTraits,
+    Azure.Core.Foundations.ErrorResponse
+  >;
 }
