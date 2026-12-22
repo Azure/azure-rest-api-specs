@@ -12,7 +12,7 @@ namespace Azure.AI.Projects.Beta.VoiceAgents {
   @@clientLocation(TelephonyCampaigns.listValidationErrors, Telephony);
 }
 
-/** Operations for managing voice-agent telephony calls and stored Realtime conversations. */
+/** Operations for managing voice-agent telephony calls and stored Realtime and Live conversations. */
 namespace Azure.AI.Projects.VoiceAgents {
   /** Operations for reading and deleting stored Realtime conversations and their audio. */
   interface Conversations {}
@@ -72,9 +72,8 @@ namespace Azure.AI.Projects.VoiceAgents {
     AgentEndpointConversations.getAgentConversationAudioContent,
     Conversations
   );
-}
 
-namespace Azure.AI.Projects.Beta.VoiceAgents {
+  /** Operations for reading and deleting stored Live conversations and their audio. */
   interface LiveConversations {}
   @@clientLocation(
     AgentEndpointLiveConversations.listLiveAgentConversations,

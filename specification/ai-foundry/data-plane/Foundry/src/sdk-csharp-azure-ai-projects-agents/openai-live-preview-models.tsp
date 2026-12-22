@@ -1,13 +1,14 @@
 import "@typespec/openapi";
-import "./agents.tsp";
+import "../voice-agents/agents.tsp";
 
 using TypeSpec.OpenAPI;
 using Azure.AI.Projects;
 
-// The native Live models below are exposed by the GPT Live voice-agent surface, which remains in preview, but
-// their upstream definitions cannot carry Foundry-specific preview metadata. Realtime models are generally available.
+// C# only: the Foundry Live voice-agent models are generally available, but the C# generator plugin
+// (azure-sdk-for-net sdk/ai/codegen) still treats the native OpenAI Live enums and decision models as
+// experimental. Keep the native Live models below experimental in C# until that plugin supports GA Live types.
 
-// Native Live types used by the preview voice-agent surface.
+// Native Live types used by the Live voice-agent surface.
 @@extension(
   OpenAI.DelegationType,
   "x-ms-foundry-meta",
