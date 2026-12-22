@@ -7,6 +7,7 @@ import "../agents-session-files/routes.tsp";
 import "../agents-session-compute/routes.tsp";
 import "../managed-blueprints/routes.tsp";
 import "../agents-optimization/routes.tsp";
+import "./openai-live-preview-models.tsp";
 
 using Azure.ClientGenerator.Core;
 using Azure.Core.Experimental;
@@ -28,6 +29,28 @@ namespace Azure.AI.Projects {
   @@alternateType(
     OpenAI.RealtimeTurnDetectionServerVad.silence_duration_ms,
     FoundryDurationMilliseconds,
+    "csharp"
+  );
+
+  // Customize the source properties spread into the Live delegation configurations.
+  @@alternateType(
+    OpenAI.LiveClientDelegationParam.acknowledgement_delay_ms,
+    FoundryDurationMilliseconds,
+    "csharp"
+  );
+  @@alternateType(
+    OpenAI.LiveResponsesDelegationParam.acknowledgement_delay_ms,
+    FoundryDurationMilliseconds,
+    "csharp"
+  );
+  @@clientName(
+    OpenAI.LiveClientDelegationParam.acknowledgement_delay_ms,
+    "AcknowledgementDelay",
+    "csharp"
+  );
+  @@clientName(
+    OpenAI.LiveResponsesDelegationParam.acknowledgement_delay_ms,
+    "AcknowledgementDelay",
     "csharp"
   );
 
@@ -123,6 +146,7 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(VoiceAgentAvatarVideoBackground.image_url, "ImageUri", "csharp");
+  @@clientName(VoiceAgentAvatarIceServer.urls, "Uris", "csharp");
   @@clientName(
     BrowserAutomationPreviewTool.browser_automation_preview,
     "ToolParameters",
@@ -425,6 +449,16 @@ namespace Azure.AI.Projects {
   @@clientName(
     VoiceGeneratedAudioItem.start_offset_ms,
     "StartOffset",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentLiveFoundryManagedAgentDelegationItem.offset_ms,
+    "Offset",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentLiveFoundryManagedAgentDelegationItem,
+    "VoiceAgentLiveFoundryManagedAgentDelegationConversationItem",
     "csharp"
   );
   @@clientName(AgentOptimizationJob.run_duration_ms, "RunDuration", "csharp");
