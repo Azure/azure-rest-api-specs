@@ -12,44 +12,73 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Conversations.listConversationItems,
   "x-oaiMeta",
   #{
-    name: "List items",
     group: "conversations",
     path: "list-items",
     examples: #{
       request: #{
         curl: """
-          curl "https://api.openai.com/v1/conversations/conv_123/items?limit=10" \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl "https://<foundry-resource>.services.ai.azure.com/openai/v1/conversations/conv_123/items?limit=10" \\
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const items = await client.conversations.items.list("conv_123", { limit: 10 });
           console.log(items.data);
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          page = client.conversations.items.list(
-              conversation_id="conv_123",
-          )
-          page = page.data[0]
-          print(page)
+          
+          items = client.conversations.items.list("conv_123", limit=10)
+          print(items.data)
+          
           """,
         csharp: """
           using System;
           using OpenAI.Conversations;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           OpenAIConversationClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           ConversationItemList items = client.ConversationItems.List(
               conversationId: "conv_123",
@@ -57,74 +86,6 @@ namespace Azure.AI.Projects;
           );
           Console.WriteLine(items.Data.Count);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          // Automatically fetches more pages as needed.
-          for await (const conversationItem of client.conversations.items.list('conv_123')) {
-            console.log(conversationItem);
-          }
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/conversations"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	page, err := client.Conversations.Items.List(
-          		context.TODO(),
-          		"conv_123",
-          		conversations.ItemListParams{},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", page)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.conversations.items.ItemListPage;
-          import com.openai.models.conversations.items.ItemListParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ItemListPage page = client.conversations().items().list("conv_123");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          page = openai.conversations.items.list("conv_123")
-          
-          puts(page)
           """,
       },
       response: """
@@ -161,15 +122,17 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Conversations.createConversationItems,
   "x-oaiMeta",
   #{
-    name: "Create items",
     group: "conversations",
     path: "create-item",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/conversations/conv_123/items \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/conversations/conv_123/items \\
             -H "Content-Type: application/json" \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -d '{
               "items": [
                 {
@@ -192,7 +155,16 @@ namespace Azure.AI.Projects;
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const items = await client.conversations.items.create(
             "conv_123",
@@ -215,30 +187,58 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          conversation_item_list = client.conversations.items.create(
-              conversation_id="conv_123",
-              items=[{
-                  "content": "string",
-                  "role": "user",
-                  "type": "message",
-              }],
+          
+          items = client.conversations.items.create(
+            "conv_123",
+            items=[
+              {
+                "type": "message",
+                "role": "user",
+                "content": [{"type": "input_text", "text": "Hello!"}],
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": [{"type": "input_text", "text": "How are you?"}],
+              }
+            ],
           )
-          print(conversation_item_list.first_id)
+          print(items.data)
+          
           """,
         csharp: """
           using System;
           using System.Collections.Generic;
           using OpenAI.Conversations;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           OpenAIConversationClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           ConversationItemList created = client.ConversationItems.Create(
               conversationId: "conv_123",
@@ -267,101 +267,6 @@ namespace Azure.AI.Projects;
           );
           Console.WriteLine(created.Data.Count);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const conversationItemList = await client.conversations.items.create('conv_123', {
-            items: [
-              {
-                content: 'string',
-                role: 'user',
-                type: 'message',
-              },
-            ],
-          });
-          
-          console.log(conversationItemList.first_id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/conversations"
-          	"github.com/openai/openai-go/option"
-          	"github.com/openai/openai-go/responses"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	conversationItemList, err := client.Conversations.Items.New(
-          		context.TODO(),
-          		"conv_123",
-          		conversations.ItemNewParams{
-          			Items: []responses.ResponseInputItemUnionParam{{
-          				OfMessage: &responses.EasyInputMessageParam{
-          					Content: responses.EasyInputMessageContentUnionParam{
-          						OfString: openai.String("string"),
-          					},
-          					Role: responses.EasyInputMessageRoleUser,
-          					Type: responses.EasyInputMessageTypeMessage,
-          				},
-          			}},
-          		},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", conversationItemList.FirstID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.conversations.items.ConversationItemList;
-          import com.openai.models.conversations.items.ItemCreateParams;
-          import com.openai.models.responses.EasyInputMessage;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ItemCreateParams params = ItemCreateParams.builder()
-                      .conversationId("conv_123")
-                      .addItem(EasyInputMessage.builder()
-                          .content("string")
-                          .role(EasyInputMessage.Role.USER)
-                          .type(EasyInputMessage.Type.MESSAGE)
-                          .build())
-                      .build();
-                  ConversationItemList conversationItemList = client.conversations().items().create(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          conversation_item_list = openai.conversations.items.create("conv_123", items: [{content: "string", role: :user, type: :message}])
-          
-          puts(conversation_item_list)
           """,
       },
       response: """
@@ -401,19 +306,30 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Conversations.deleteConversationItem,
   "x-oaiMeta",
   #{
-    name: "Delete an item",
     group: "conversations",
     path: "delete-item",
     examples: #{
       request: #{
         curl: """
-          curl -X DELETE https://api.openai.com/v1/conversations/conv_123/items/msg_abc \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X DELETE https://<foundry-resource>.services.ai.azure.com/openai/v1/conversations/conv_123/items/msg_abc \\
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const conversation = await client.conversations.items.delete(
             "conv_123",
@@ -423,25 +339,43 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          conversation = client.conversations.items.delete(
-              item_id="msg_abc",
-              conversation_id="conv_123",
-          )
-          print(conversation.id)
+          
+          conversation = client.conversations.items.delete("conv_123", "msg_abc")
+          print(conversation)
+          
           """,
         csharp: """
           using System;
           using OpenAI.Conversations;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           OpenAIConversationClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           Conversation conversation = client.ConversationItems.Delete(
               conversationId: "conv_123",
@@ -449,78 +383,6 @@ namespace Azure.AI.Projects;
           );
           Console.WriteLine(conversation.Id);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const conversation = await client.conversations.items.delete('msg_abc', {
-            conversation_id: 'conv_123',
-          });
-          
-          console.log(conversation.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	conversation, err := client.Conversations.Items.Delete(
-          		context.TODO(),
-          		"conv_123",
-          		"msg_abc",
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", conversation.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.conversations.Conversation;
-          import com.openai.models.conversations.items.ItemDeleteParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ItemDeleteParams params = ItemDeleteParams.builder()
-                      .conversationId("conv_123")
-                      .itemId("msg_abc")
-                      .build();
-                  Conversation conversation = client.conversations().items().delete(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          conversation = openai.conversations.items.delete("msg_abc", conversation_id: "conv_123")
-          
-          puts(conversation)
           """,
       },
       response: """
@@ -540,19 +402,30 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Conversations.getConversationItem,
   "x-oaiMeta",
   #{
-    name: "Retrieve an item",
     group: "conversations",
     path: "get-item",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/conversations/conv_123/items/msg_abc \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/conversations/conv_123/items/msg_abc \\
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const item = await client.conversations.items.retrieve(
             "conv_123",
@@ -562,25 +435,43 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          conversation_item = client.conversations.items.retrieve(
-              item_id="msg_abc",
-              conversation_id="conv_123",
-          )
-          print(conversation_item)
+          
+          item = client.conversations.items.retrieve("conv_123", "msg_abc")
+          print(item)
+          
           """,
         csharp: """
           using System;
           using OpenAI.Conversations;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           OpenAIConversationClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           ConversationItem item = client.ConversationItems.Get(
               conversationId: "conv_123",
@@ -588,80 +479,6 @@ namespace Azure.AI.Projects;
           );
           Console.WriteLine(item.Id);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const conversationItem = await client.conversations.items.retrieve('msg_abc', {
-            conversation_id: 'conv_123',
-          });
-          
-          console.log(conversationItem);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/conversations"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	conversationItem, err := client.Conversations.Items.Get(
-          		context.TODO(),
-          		"conv_123",
-          		"msg_abc",
-          		conversations.ItemGetParams{},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", conversationItem)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.conversations.items.ConversationItem;
-          import com.openai.models.conversations.items.ItemRetrieveParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ItemRetrieveParams params = ItemRetrieveParams.builder()
-                      .conversationId("conv_123")
-                      .itemId("msg_abc")
-                      .build();
-                  ConversationItem conversationItem = client.conversations().items().retrieve(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          conversation_item = openai.conversations.items.retrieve("msg_abc", conversation_id: "conv_123")
-          
-          puts(conversation_item)
           """,
       },
       response: """
@@ -684,15 +501,17 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Conversations.createConversation,
   "x-oaiMeta",
   #{
-    name: "Create a conversation",
     group: "conversations",
     path: "create",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/conversations \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/conversations \\
             -H "Content-Type: application/json" \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -d '{
               "metadata": {"topic": "demo"},
               "items": [
@@ -707,7 +526,16 @@ namespace Azure.AI.Projects;
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const conversation = await client.conversations.create({
             metadata: { topic: "demo" },
@@ -719,23 +547,49 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          conversation = client.conversations.create()
-          print(conversation.id)
+          
+          conversation = client.conversations.create(
+            metadata={"topic": "demo"},
+            items=[
+              {"type": "message", "role": "user", "content": "Hello!"}
+            ]
+          )
+          print(conversation)
+          
           """,
         csharp: """
           using System;
           using System.Collections.Generic;
           using OpenAI.Conversations;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           OpenAIConversationClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           Conversation conversation = client.CreateConversation(
               new CreateConversationOptions
@@ -757,69 +611,6 @@ namespace Azure.AI.Projects;
           Console.WriteLine(conversation.Id);
           
           """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const conversation = await client.conversations.create();
-          
-          console.log(conversation.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/conversations"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	conversation, err := client.Conversations.New(context.TODO(), conversations.ConversationNewParams{})
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", conversation.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.conversations.Conversation;
-          import com.openai.models.conversations.ConversationCreateParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  Conversation conversation = client.conversations().create();
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          conversation = openai.conversations.create
-          
-          puts(conversation)
-          """,
       },
       response: """
         {
@@ -838,109 +629,77 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Conversations.deleteConversation,
   "x-oaiMeta",
   #{
-    name: "Delete a conversation",
     group: "conversations",
     path: "delete",
     examples: #{
       request: #{
         curl: """
-          curl -X DELETE https://api.openai.com/v1/conversations/conv_123 \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl -X DELETE https://<foundry-resource>.services.ai.azure.com/openai/v1/conversations/conv_123 \\
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const deleted = await client.conversations.delete("conv_123");
           console.log(deleted);
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          conversation_deleted_resource = client.conversations.delete(
-              "conv_123",
-          )
-          print(conversation_deleted_resource.id)
+          
+          deleted = client.conversations.delete("conv_123")
+          print(deleted)
+          
           """,
         csharp: """
           using System;
           using OpenAI.Conversations;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           OpenAIConversationClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           DeletedConversation deleted = client.DeleteConversation("conv_123");
           Console.WriteLine(deleted.Id);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const conversationDeletedResource = await client.conversations.delete('conv_123');
-          
-          console.log(conversationDeletedResource.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	conversationDeletedResource, err := client.Conversations.Delete(context.TODO(), "conv_123")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", conversationDeletedResource.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.conversations.ConversationDeleteParams;
-          import com.openai.models.conversations.ConversationDeletedResource;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ConversationDeletedResource conversationDeletedResource = client.conversations().delete("conv_123");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          conversation_deleted_resource = openai.conversations.delete("conv_123")
-          
-          puts(conversation_deleted_resource)
           """,
       },
       response: """
@@ -959,109 +718,77 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Conversations.getConversation,
   "x-oaiMeta",
   #{
-    name: "Retrieve a conversation",
     group: "conversations",
     path: "retrieve",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/conversations/conv_123 \\
-            -H "Authorization: Bearer $OPENAI_API_KEY"
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/conversations/conv_123 \\
+            -H "Authorization: Bearer $AZURE_API_KEY"
           
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const conversation = await client.conversations.retrieve("conv_123");
           console.log(conversation);
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          conversation = client.conversations.retrieve(
-              "conv_123",
-          )
-          print(conversation.id)
+          
+          conversation = client.conversations.retrieve("conv_123")
+          print(conversation)
+          
           """,
         csharp: """
           using System;
           using OpenAI.Conversations;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           OpenAIConversationClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           Conversation conversation = client.GetConversation("conv_123");
           Console.WriteLine(conversation.Id);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const conversation = await client.conversations.retrieve('conv_123');
-          
-          console.log(conversation.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/option"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	conversation, err := client.Conversations.Get(context.TODO(), "conv_123")
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", conversation.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.models.conversations.Conversation;
-          import com.openai.models.conversations.ConversationRetrieveParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  Conversation conversation = client.conversations().retrieve("conv_123");
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          conversation = openai.conversations.retrieve("conv_123")
-          
-          puts(conversation)
           """,
       },
       response: """
@@ -1081,15 +808,17 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Conversations.updateConversation,
   "x-oaiMeta",
   #{
-    name: "Update a conversation",
     group: "conversations",
     path: "update",
     examples: #{
       request: #{
         curl: """
-          curl https://api.openai.com/v1/conversations/conv_123 \\
+          az login
+          AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+          
+          curl https://<foundry-resource>.services.ai.azure.com/openai/v1/conversations/conv_123 \\
             -H "Content-Type: application/json" \\
-            -H "Authorization: Bearer $OPENAI_API_KEY" \\
+            -H "Authorization: Bearer $AZURE_API_KEY" \\
             -d '{
               "metadata": {"topic": "project-x"}
             }'
@@ -1097,7 +826,16 @@ namespace Azure.AI.Projects;
           """,
         javascript: """
           import OpenAI from "openai";
-          const client = new OpenAI();
+          import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
+          const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          const tokenProvider = getBearerTokenProvider(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
+          
+          const openai = new OpenAI({
+              baseURL: endpoint,
+              apiKey: tokenProvider
+          });
           
           const updated = await client.conversations.update(
             "conv_123",
@@ -1107,28 +845,47 @@ namespace Azure.AI.Projects;
           
           """,
         python: """
-          import os
           from openai import OpenAI
+          from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+          endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+          token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
           
           client = OpenAI(
-              api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+              base_url=endpoint,
+              api_key=token_provider
           )
-          conversation = client.conversations.update(
-              conversation_id="conv_123",
-              metadata={
-                  "foo": "string"
-              },
+          
+          updated = client.conversations.update(
+            "conv_123",
+            metadata={"topic": "project-x"}
           )
-          print(conversation.id)
+          print(updated)
+          
           """,
         csharp: """
           using System;
           using System.Collections.Generic;
           using OpenAI.Conversations;
+          using Azure.Identity;
+          using OpenAI;
+          using System.ClientModel.Primitives;
+          
+          #pragma warning disable OPENAI001
+          
+          const string deploymentName = "<deployment-name>";
+          const string endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+          
+          BearerTokenPolicy tokenPolicy = new(
+              new DefaultAzureCredential(),
+              "https://ai.azure.com/.default");
           
           OpenAIConversationClient client = new(
-              apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-          );
+              model: deploymentName,
+              authenticationPolicy: tokenPolicy,
+              options: new OpenAIClientOptions()
+              {
+                  Endpoint = new Uri($"{endpoint}"),
+              });
           
           Conversation updated = client.UpdateConversation(
               conversationId: "conv_123",
@@ -1142,85 +899,6 @@ namespace Azure.AI.Projects;
           );
           Console.WriteLine(updated.Id);
           
-          """,
-        `node.js`: """
-          import OpenAI from 'openai';
-          
-          const client = new OpenAI({
-            apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-          });
-          
-          const conversation = await client.conversations.update('conv_123', { metadata: { foo: 'string' } });
-          
-          console.log(conversation.id);
-          """,
-        go: """
-          package main
-          
-          import (
-          	"context"
-          	"fmt"
-          
-          	"github.com/openai/openai-go"
-          	"github.com/openai/openai-go/conversations"
-          	"github.com/openai/openai-go/option"
-          	"github.com/openai/openai-go/shared"
-          )
-          
-          func main() {
-          	client := openai.NewClient(
-          		option.WithAPIKey("My API Key"),
-          	)
-          	conversation, err := client.Conversations.Update(
-          		context.TODO(),
-          		"conv_123",
-          		conversations.ConversationUpdateParams{
-          			Metadata: shared.Metadata{
-          				"foo": "string",
-          			},
-          		},
-          	)
-          	if err != nil {
-          		panic(err.Error())
-          	}
-          	fmt.Printf("%+v
-          ", conversation.ID)
-          }
-          
-          """,
-        java: """
-          package com.openai.example;
-          
-          import com.openai.client.OpenAIClient;
-          import com.openai.client.okhttp.OpenAIOkHttpClient;
-          import com.openai.core.JsonValue;
-          import com.openai.models.conversations.Conversation;
-          import com.openai.models.conversations.ConversationUpdateParams;
-          
-          public final class Main {
-              private Main() {}
-          
-              public static void main(String[] args) {
-                  OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-          
-                  ConversationUpdateParams params = ConversationUpdateParams.builder()
-                      .conversationId("conv_123")
-                      .metadata(ConversationUpdateParams.Metadata.builder()
-                          .putAdditionalProperty("foo", JsonValue.from("string"))
-                          .build())
-                      .build();
-                  Conversation conversation = client.conversations().update(params);
-              }
-          }
-          """,
-        ruby: """
-          require "openai"
-          
-          openai = OpenAI::Client.new(api_key: "My API Key")
-          
-          conversation = openai.conversations.update("conv_123", metadata: {foo: "string"})
-          
-          puts(conversation)
           """,
       },
       response: """

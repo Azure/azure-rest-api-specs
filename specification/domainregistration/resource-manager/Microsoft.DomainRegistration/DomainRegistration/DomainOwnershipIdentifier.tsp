@@ -36,6 +36,7 @@ interface DomainOwnershipIdentifiers {
   /**
    * Description for Get ownership identifier for domain
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get ownership identifier for domain")
   getOwnershipIdentifier is ArmResourceRead<
     DomainOwnershipIdentifier,
@@ -45,6 +46,7 @@ interface DomainOwnershipIdentifiers {
   /**
    * Description for Creates an ownership identifier for a domain or updates identifier details for an existing identifier
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates an ownership identifier for a domain or updates identifier details for an existing identifier")
   createOrUpdateOwnershipIdentifier is ArmResourceCreateOrReplaceSync<
@@ -56,6 +58,7 @@ interface DomainOwnershipIdentifiers {
   /**
    * Description for Creates an ownership identifier for a domain or updates identifier details for an existing identifier
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   @summary("Creates an ownership identifier for a domain or updates identifier details for an existing identifier")
   updateOwnershipIdentifier is ArmCustomPatchSync<
@@ -67,6 +70,7 @@ interface DomainOwnershipIdentifiers {
   /**
    * Description for Delete ownership identifier for domain
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete ownership identifier for domain")
   deleteOwnershipIdentifier is ArmResourceDeleteSync<
     DomainOwnershipIdentifier,
@@ -76,6 +80,7 @@ interface DomainOwnershipIdentifiers {
   /**
    * Description for Lists domain ownership identifiers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Lists domain ownership identifiers.")
   listOwnershipIdentifiers is ArmResourceListByParent<
     DomainOwnershipIdentifier,

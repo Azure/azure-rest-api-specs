@@ -57,11 +57,13 @@ interface PrivateEndpointConnections {
   /**
    * Get private endpoint connection properties
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   getPrivateEndpointConnection is PrivateEndpointConnectionsOps.Read<PrivateEndpointConnection>;
 
   /**
    * Create or update the status of a private endpoint connection with the specified name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   createOrUpdatePrivateEndpointConnection is PrivateEndpointConnectionsOps.CreateOrUpdateAsync<
     PrivateEndpointConnection,
     LroHeaders = ArmLroLocationHeader<FinalResult = PrivateEndpointConnection> &
@@ -71,6 +73,7 @@ interface PrivateEndpointConnections {
   /**
    * Delete private endpoint connection with the specified name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "The existing API returns 200, 202, and 204 for delete which differs from the standard ARM delete response codes. Keeping for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "The existing API returns the PrivateEndpointConnection resource in the 200 and 202 delete response bodies. Keeping for backward compatibility."
   deletePrivateEndpointConnection is PrivateEndpointConnectionsOps.DeleteWithoutOkAsync<
@@ -88,6 +91,7 @@ interface PrivateEndpointConnections {
   /**
    * List private endpoint connection properties
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   listPrivateEndpointConnections is PrivateEndpointConnectionsOps.ListSinglePage<
     PrivateEndpointConnection,
     Response = ArmResponse<PrivateEndpointConnectionsList>
