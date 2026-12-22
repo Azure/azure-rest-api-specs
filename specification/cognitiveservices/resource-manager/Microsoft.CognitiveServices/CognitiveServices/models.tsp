@@ -7205,8 +7205,10 @@ model ManagedComputeDeploymentProperties {
    * the deployment to. Applies only to `GlobalManagedCompute` and `DataZoneManagedCompute`. Set
    * only with PUT (create or replace), either at create or on an unattached deployment; once
    * attached it cannot be changed or cleared. The deployment must match the reservation's
-   * `acceleratorType`, `sku.name`, and `scopeId`, and only a `Succeeded` reservation can be
-   * attached. Errors: `404 ReservationNotFound`, `400 ReservationScopeMismatch`,
+   * `acceleratorType`, `sku.name`, and `scopeId`, and only a reservation with `provisioningState`
+   * `Succeeded` and `fulfillmentState` `Fulfilled` can be attached. Attaching enforces
+   * linked-resource authorization on the referenced reservation in addition to write access on
+   * the deployment. Errors: `404 ReservationNotFound`, `400 ReservationScopeMismatch`,
    * `409 ReservationNotReady`, `409 ReservationCapacityExceeded`, and
    * `409 ReservationPlacementUnavailable`.
    *
@@ -7230,8 +7232,11 @@ model ManagedComputeDeploymentProperties {
    * set, create, replace (PUT), and scale-out (PATCH) operations grow the reservation by the
    * missing accelerator count if the additional demand exceeds its free capacity. Setting
    * `growReservation` to `true` requires `properties.reservationId`; otherwise the request fails
-   * with `400 InvalidReservationOperation`. Defaults to `false`. Reset to `false` when `release`
-   * detaches the deployment.
+   * with `400 InvalidReservationOperation`. Because it can increase billed capacity, setting
+   * `growReservation` to `true` also requires
+   * `Microsoft.CognitiveServices/managedComputeCapacityReservations/write` on the referenced
+   * reservation. Defaults to `false`. Reset to `false` when the reservation is deleted with
+   * `keepDeployments=true` and the deployment is detached.
    */
   @added(Versions.v2027_02_15_preview)
   growReservation?: boolean = false;
@@ -8071,7 +8076,8 @@ model ManagedComputeUsage {
    * The accelerators held by fulfilled managed compute capacity reservations for this scope. Held
    * accelerators are included in `currentValue` whether or not they are used, so `currentValue`
    * equals `reservedLimit` plus the usage of standalone deployments; accelerators used by
-   * reservation-backed deployments are not counted again. Reservations in `Requested` hold no
+   * reservation-backed deployments are not counted again. Reservations whose `fulfillmentState`
+   * is `Requested` hold no
    * quota. Satisfies `0 <= reservedCurrentValue <= reservedLimit <= currentValue <= limit`.
    */
   @added(Versions.v2027_02_15_preview)

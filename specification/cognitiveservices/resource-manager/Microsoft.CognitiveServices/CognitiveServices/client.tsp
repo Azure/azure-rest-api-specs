@@ -1581,6 +1581,11 @@ op regenerateKeyCustom(
   "csharp"
 );
 @@clientName(
+  ManagedComputeCapacityReservationFulfillmentState,
+  "CognitiveServicesManagedComputeCapacityReservationFulfillmentState",
+  "csharp"
+);
+@@clientName(
   ManagedComputeCapacityReservationProvisioningDetails,
   "CognitiveServicesManagedComputeCapacityReservationProvisioningDetails",
   "csharp"

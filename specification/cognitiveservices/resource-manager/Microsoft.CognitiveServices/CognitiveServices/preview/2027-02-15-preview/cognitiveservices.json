@@ -13871,7 +13871,7 @@
         "tags": [
           "ManagedComputeCapacityReservations"
         ],
-        "description": "Creates or replaces a managed compute capacity reservation. Creation is a long-running operation that\nreturns `201 Created` with an `Azure-AsyncOperation` header. If matching capacity is\nunavailable, the asynchronous operation reaches `Succeeded` once the request is durably\nrecorded, and the final resource has `provisioningState` set to `Requested`; capacity\nfulfillment is then tracked through the resource's `provisioningState`, not the operation.",
+        "description": "Creates or replaces a managed compute capacity reservation. Creation is a long-running operation that\nreturns `201 Created` with an `Azure-AsyncOperation` header. If matching capacity is\nunavailable, the asynchronous operation reaches `Succeeded` once the request is durably\nrecorded, and the final resource has `provisioningState` set to `Succeeded` and\n`fulfillmentState` set to `Requested`. Capacity fulfillment is then tracked through the\nresource's `fulfillmentState` (`Requested` -> `Fulfilling` -> `Fulfilled`, or `Failed`), not\nthe operation.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -14027,7 +14027,7 @@
         "tags": [
           "ManagedComputeCapacityReservations"
         ],
-        "description": "Deletes the specified managed compute capacity reservation and releases its held capacity.\nDeleting a `Requested` reservation removes its pending request. Deletion fails with\n`409 ReservationInUse` while deployments are attached; use the `release` action to detach\nthem to standalone pay-as-you-go deployments and delete the reservation atomically.",
+        "description": "Deletes the specified managed compute capacity reservation and releases its held capacity.\nDeleting a reservation whose `fulfillmentState` is `Requested` removes its pending request.\nWhen `keepDeployments` is `false` or omitted, deletion fails with `409 ReservationInUse` while\ndeployments are attached.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -14045,6 +14045,13 @@
             "required": true,
             "type": "string",
             "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
+          },
+          {
+            "name": "keepDeployments",
+            "in": "query",
+            "description": "When `true`, atomically detaches the attached deployments as standalone pay-as-you-go\ndeployments (clearing `properties.reservationId` and resetting\n`properties.growReservation` to `false` on each), releases the reservation's unused\ncapacity and quota, and deletes the reservation. If the service cannot safely hand over the\nbacking capacity of running deployments, the operation fails with\n`409 ReservationReleaseUnavailable` and the reservation remains intact. When `false` or\nomitted, deletion fails with `409 ReservationInUse` while deployments are attached.",
+            "required": false,
+            "type": "boolean"
           }
         ],
         "responses": {
@@ -14080,73 +14087,9 @@
         "x-ms-examples": {
           "Delete a managed compute capacity reservation": {
             "$ref": "./examples/DeleteManagedComputeCapacityReservation.json"
-          }
-        },
-        "x-ms-long-running-operation-options": {
-          "final-state-via": "location"
-        },
-        "x-ms-long-running-operation": true
-      }
-    },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/{reservationName}/release": {
-      "post": {
-        "operationId": "ManagedComputeCapacityReservations_Release",
-        "tags": [
-          "ManagedComputeCapacityReservations"
-        ],
-        "description": "Atomically detaches the deployments attached to the specified managed compute capacity\nreservation, keeping them as standalone pay-as-you-go deployments, releases the reservation's\nunused capacity and quota, and deletes the reservation. If the service cannot safely hand over\nthe backing capacity of running deployments, the operation fails with\n`409 ReservationReleaseUnavailable` and the reservation remains intact. For each detached\ndeployment, `properties.reservationId` is cleared and `properties.growReservation` is reset to\n`false`.",
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
           },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
-          },
-          {
-            "name": "reservationName",
-            "in": "path",
-            "description": "The name of the managed compute capacity reservation.",
-            "required": true,
-            "type": "string",
-            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
-          }
-        ],
-        "responses": {
-          "202": {
-            "description": "Resource operation accepted.",
-            "headers": {
-              "Azure-AsyncOperation": {
-                "type": "string",
-                "format": "uri",
-                "description": "A link to the status monitor"
-              },
-              "Location": {
-                "type": "string",
-                "description": "The Location header contains the URL where the status of the long running operation can be checked."
-              },
-              "Retry-After": {
-                "type": "integer",
-                "format": "int32",
-                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
-              }
-            }
-          },
-          "204": {
-            "description": "Azure operation completed successfully."
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "../../../../../../common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Release a managed compute capacity reservation and keep its deployments": {
-            "$ref": "./examples/ReleaseManagedComputeCapacityReservation.json"
+          "Delete a managed compute capacity reservation and keep its deployments": {
+            "$ref": "./examples/DeleteManagedComputeCapacityReservationKeepDeployments.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -21965,6 +21908,42 @@
         "capacityAllocation"
       ]
     },
+    "ManagedComputeCapacityReservationFulfillmentState": {
+      "type": "string",
+      "description": "The capacity fulfillment state of a managed compute capacity reservation.",
+      "enum": [
+        "Requested",
+        "Fulfilling",
+        "Fulfilled",
+        "Failed"
+      ],
+      "x-ms-enum": {
+        "name": "ManagedComputeCapacityReservationFulfillmentState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Requested",
+            "value": "Requested",
+            "description": "The request is durably recorded and waiting for matching accelerator capacity."
+          },
+          {
+            "name": "Fulfilling",
+            "value": "Fulfilling",
+            "description": "Matching capacity has been assigned and is being committed."
+          },
+          {
+            "name": "Fulfilled",
+            "value": "Fulfilled",
+            "description": "Accelerator capacity is held and ready for deployment attachment."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Fulfillment failed, or `requestExpiresAt` was reached before capacity could be assigned. See\n`provisioningDetails.code`, for example `ReservationRequestExpired`."
+          }
+        ]
+      }
+    },
     "ManagedComputeCapacityReservationInfo": {
       "type": "object",
       "description": "Managed compute capacity reservation detail within a managed compute usage entry.",
@@ -22023,7 +22002,7 @@
       "properties": {
         "scopeId": {
           "type": "string",
-          "description": "The reservation scope: `\"\"` (empty) for `GlobalManagedCompute`, or the data zone (`US` or\n`EU`) for `DataZoneManagedCompute`. Required on create; immutable after creation.",
+          "description": "The reservation scope: `\"\"` (empty) for `GlobalManagedCompute`, or the data zone (`US` or\n`EU`) for `DataZoneManagedCompute`. Required on create, including `\"\"` for\n`GlobalManagedCompute`, to stay consistent with the existing managed compute quota and\ncapacities `ScopeId` contract (`\"\"` for Global, `US` or `EU` for data zones). Immutable after\ncreation.",
           "x-ms-mutability": [
             "read",
             "create"
@@ -22032,7 +22011,7 @@
         "requestExpiresAt": {
           "type": "string",
           "format": "date-time",
-          "description": "The deadline for fulfilling a reservation request that cannot be backed immediately. Must be\nin the future and no later than one year after creation; otherwise the request is rejected\nwith `400 InvalidRequestExpiration`. If omitted, the service applies the one-year maximum.\nIf the deadline is reached while the reservation is `Requested`, it moves to `Failed` with\n`provisioningDetails.code` set to `ReservationRequestExpired`. It does not expire a fulfilled\nreservation. Immutable after creation.",
+          "description": "The deadline for fulfilling a reservation request that cannot be backed immediately. Must be\nin the future and no later than one year after creation; otherwise the request is rejected\nwith `400 InvalidRequestExpiration`. If omitted, the service applies the one-year maximum.\nIf the deadline is reached while `properties.fulfillmentState` is `Requested`, the\nfulfillment state moves to `Failed` with `provisioningDetails.code` set to\n`ReservationRequestExpired`. It does not expire a `Fulfilled` reservation. Immutable after\ncreation.",
           "x-ms-mutability": [
             "read",
             "create"
@@ -22058,7 +22037,12 @@
         },
         "provisioningState": {
           "$ref": "#/definitions/ManagedComputeCapacityReservationProvisioningState",
-          "description": "The provisioning state of the reservation. If capacity is unavailable at create time, the\ncreate operation completes once the request is durably recorded in `Requested`; callers\npoll this property rather than the create operation. A `Requested` reservation moves through\n`Creating` to `Succeeded` when capacity is assigned, or to `Failed` when `requestExpiresAt` is\nreached.",
+          "description": "The provisioning state of the latest ARM operation on the reservation. It reaches the terminal\n`Succeeded` state once the create (PUT) long-running operation completes, including when\ncapacity is unavailable and the request is durably recorded with `fulfillmentState` set to\n`Requested`. Asynchronous capacity fulfillment is tracked by `fulfillmentState`.",
+          "readOnly": true
+        },
+        "fulfillmentState": {
+          "$ref": "#/definitions/ManagedComputeCapacityReservationFulfillmentState",
+          "description": "The capacity fulfillment state of the reservation, independent of the ARM operation tracked\nby `provisioningState`. Callers poll this property for asynchronous fulfillment:\n`Requested` -> `Fulfilling` -> `Fulfilled`, or `Failed`.",
           "readOnly": true
         },
         "provisioningDetails": {
@@ -22103,7 +22087,6 @@
         "Failed",
         "Canceled",
         "Accepted",
-        "Requested",
         "Creating",
         "Updating",
         "Deleting"
@@ -22131,11 +22114,6 @@
             "name": "Accepted",
             "value": "Accepted",
             "description": "The reservation request has been accepted."
-          },
-          {
-            "name": "Requested",
-            "value": "Requested",
-            "description": "The reservation request is waiting for capacity to be fulfilled."
           },
           {
             "name": "Creating",
@@ -22171,7 +22149,7 @@
         "capacity": {
           "type": "integer",
           "format": "int32",
-          "description": "The number of accelerators (GPUs) to hold. While the reservation is `Requested`, this is the\nrequested count; once fulfilled, it is the held and billed count. Delete the reservation\ninstead of resizing it to zero.",
+          "description": "The number of accelerators (GPUs) to hold. While `properties.fulfillmentState` is\n`Requested` or `Fulfilling`, this is the requested count; once `Fulfilled`, it is the held and\nbilled count. Delete the reservation\ninstead of resizing it to zero.",
           "minimum": 1
         }
       },
@@ -22414,7 +22392,7 @@
         "reservationId": {
           "type": "string",
           "format": "arm-id",
-          "description": "ARM resource ID of a fulfilled managed compute capacity reservation in the same subscription to attach\nthe deployment to. Applies only to `GlobalManagedCompute` and `DataZoneManagedCompute`. Set\nonly with PUT (create or replace), either at create or on an unattached deployment; once\nattached it cannot be changed or cleared. The deployment must match the reservation's\n`acceleratorType`, `sku.name`, and `scopeId`, and only a `Succeeded` reservation can be\nattached. Errors: `404 ReservationNotFound`, `400 ReservationScopeMismatch`,\n`409 ReservationNotReady`, `409 ReservationCapacityExceeded`, and\n`409 ReservationPlacementUnavailable`.\n\nScaling an attached deployment with PATCH consumes only the additional GPUs beyond its current\nallocation. If they exceed the reservation's `availableCapacity` and\n`properties.growReservation` is `true`, PATCH grows the reservation by the missing accelerator\ncount; if `properties.growReservation` is `false`, PATCH returns\n`409 ReservationCapacityExceeded` and neither the deployment nor the reservation changes. If\nper-instance placement is unavailable, it returns `409 ReservationPlacementUnavailable`.\nScaling in returns the released GPUs to the reservation.",
+          "description": "ARM resource ID of a fulfilled managed compute capacity reservation in the same subscription to attach\nthe deployment to. Applies only to `GlobalManagedCompute` and `DataZoneManagedCompute`. Set\nonly with PUT (create or replace), either at create or on an unattached deployment; once\nattached it cannot be changed or cleared. The deployment must match the reservation's\n`acceleratorType`, `sku.name`, and `scopeId`, and only a reservation with `provisioningState`\n`Succeeded` and `fulfillmentState` `Fulfilled` can be attached. Attaching enforces\nlinked-resource authorization on the referenced reservation in addition to write access on\nthe deployment. Errors: `404 ReservationNotFound`, `400 ReservationScopeMismatch`,\n`409 ReservationNotReady`, `409 ReservationCapacityExceeded`, and\n`409 ReservationPlacementUnavailable`.\n\nScaling an attached deployment with PATCH consumes only the additional GPUs beyond its current\nallocation. If they exceed the reservation's `availableCapacity` and\n`properties.growReservation` is `true`, PATCH grows the reservation by the missing accelerator\ncount; if `properties.growReservation` is `false`, PATCH returns\n`409 ReservationCapacityExceeded` and neither the deployment nor the reservation changes. If\nper-instance placement is unavailable, it returns `409 ReservationPlacementUnavailable`.\nScaling in returns the released GPUs to the reservation.",
           "x-ms-arm-id-details": {
             "allowedResources": [
               {
@@ -22425,7 +22403,7 @@
         },
         "growReservation": {
           "type": "boolean",
-          "description": "Whether the deployment may grow its reservation. When `true` and `properties.reservationId` is\nset, create, replace (PUT), and scale-out (PATCH) operations grow the reservation by the\nmissing accelerator count if the additional demand exceeds its free capacity. Setting\n`growReservation` to `true` requires `properties.reservationId`; otherwise the request fails\nwith `400 InvalidReservationOperation`. Defaults to `false`. Reset to `false` when `release`\ndetaches the deployment.",
+          "description": "Whether the deployment may grow its reservation. When `true` and `properties.reservationId` is\nset, create, replace (PUT), and scale-out (PATCH) operations grow the reservation by the\nmissing accelerator count if the additional demand exceeds its free capacity. Setting\n`growReservation` to `true` requires `properties.reservationId`; otherwise the request fails\nwith `400 InvalidReservationOperation`. Because it can increase billed capacity, setting\n`growReservation` to `true` also requires\n`Microsoft.CognitiveServices/managedComputeCapacityReservations/write` on the referenced\nreservation. Defaults to `false`. Reset to `false` when the reservation is deleted with\n`keepDeployments=true` and the deployment is detached.",
           "default": false
         }
       },
@@ -22520,7 +22498,7 @@
         "reservedLimit": {
           "type": "number",
           "format": "double",
-          "description": "The accelerators held by fulfilled managed compute capacity reservations for this scope. Held\naccelerators are included in `currentValue` whether or not they are used, so `currentValue`\nequals `reservedLimit` plus the usage of standalone deployments; accelerators used by\nreservation-backed deployments are not counted again. Reservations in `Requested` hold no\nquota. Satisfies `0 <= reservedCurrentValue <= reservedLimit <= currentValue <= limit`."
+          "description": "The accelerators held by fulfilled managed compute capacity reservations for this scope. Held\naccelerators are included in `currentValue` whether or not they are used, so `currentValue`\nequals `reservedLimit` plus the usage of standalone deployments; accelerators used by\nreservation-backed deployments are not counted again. Reservations whose `fulfillmentState`\nis `Requested` hold no\nquota. Satisfies `0 <= reservedCurrentValue <= reservedLimit <= currentValue <= limit`."
         },
         "reservedCurrentValue": {
           "type": "number",
