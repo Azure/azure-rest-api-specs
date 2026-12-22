@@ -581,6 +581,110 @@ namespace JavaScriptToolCompatibility {
 @@usage(VoiceAgentTransport, Usage.input | Usage.json);
 @@access(VoiceAgentTransport, Access.public);
 
+// typespec-ts otherwise switches on item.subProtocol while the public property is
+// sub_protocol, so serializing an agent through AgentDefinition drops its delegation.
+@@clientName(
+  VoiceAgentBaseDefinition.sub_protocol,
+  exact("sub_protocol"),
+  "javascript"
+);
+@@clientName(
+  VoiceAgentDefinition.sub_protocol,
+  exact("sub_protocol"),
+  "javascript"
+);
+@@clientName(
+  VoiceAgentLiveDefinition.sub_protocol,
+  exact("sub_protocol"),
+  "javascript"
+);
+
+// In Python the anonymous Live tool union reads every dictionary as its first member
+// (a function), overwriting the wire type. Dispatch on type instead. Spread the original
+// declarations so their parameters, filters and public model names stay in sync.
+namespace Azure.AI.Projects {
+  /** A tool for the Responses backend of a Live voice agent. */
+  @discriminator("type")
+  model LiveResponsesToolInputParam {
+    /** The tool kind used to select the concrete model. */
+    type: string;
+  }
+
+  /** A function the client executes on behalf of the delegated model. */
+  model LiveFunctionToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveFunctionToolInputParam;
+  }
+  /** Search the web for the delegated task. */
+  model LiveWebSearchToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveWebSearchToolInputParam;
+  }
+  /** Search files for the delegated task. */
+  model LiveFileSearchToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveFileSearchToolInputParam;
+  }
+  /** Run code in the delegated response. */
+  model LiveCodeInterpreterToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveCodeInterpreterToolInputParam;
+  }
+  /** A shell tool for the delegated response. */
+  model LiveHostedShellToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveHostedShellToolInputParam;
+  }
+  /** Generate images for the delegated task. */
+  model LiveImageGenerationToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveImageGenerationToolInputParam;
+  }
+  /** A remote MCP server or Foundry IQ knowledge base. */
+  model LiveMCPToolInputParam extends LiveResponsesToolInputParam {
+    ...VoiceAgentLiveMcpTool;
+  }
+  /** A custom tool for the delegated response. */
+  model LiveCustomToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveCustomToolInputParam;
+  }
+  /** A namespace grouping tools for the delegated model. */
+  model LiveNamespaceToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveNamespaceToolInputParam;
+  }
+  /** Discover tools for the delegated task. */
+  model LiveToolSearchToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveToolSearchToolInputParam;
+  }
+  /** Invoke tools programmatically in the delegated response. */
+  model LiveProgrammaticToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveProgrammaticToolInputParam;
+  }
+  /** Interact with a computer for the delegated task. */
+  model LiveComputerToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveComputerToolInputParam;
+  }
+  /** Apply a patch for the delegated task. */
+  model LiveApplyPatchToolInputParam extends LiveResponsesToolInputParam {
+    ...OpenAI.LiveApplyPatchToolInputParam;
+  }
+  /** A pinned Foundry toolbox. Declare it on the agent, not in a session update. */
+  model LiveToolboxToolInputParam extends LiveResponsesToolInputParam {
+    ...VoiceAgentLiveToolboxTool;
+  }
+}
+
+@@alternateType(
+  OpenAI.LiveResponsesDelegationSettingsInputParam.tools,
+  LiveResponsesToolInputParam[],
+  "python"
+);
+@@alternateType(
+  OpenAI.LiveResponsesDelegationSettingsUpdateInputParam.tools,
+  LiveResponsesToolInputParam[],
+  "python"
+);
+@@clientDoc(
+  OpenAI.LiveResponsesDelegationSettingsUpdateInputParam.tools,
+  "Only native tools can be sent in session updates. Configure project connections and toolboxes on the agent definition.",
+  DocumentationMode.append,
+  "python"
+);
+
 @@clientName(
   VoiceAgentCollectionStartArguments.timeout_seconds,
   "timeout",
