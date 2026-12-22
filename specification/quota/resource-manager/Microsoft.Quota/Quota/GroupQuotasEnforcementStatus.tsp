@@ -14,6 +14,7 @@ namespace Microsoft.Quota;
 /**
  * The GroupQuota Enforcement status for a Azure Location/Region.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published GroupQuotasEnforcementStatus resource does not expose the standard ARM LIST operation."
 @parentResource(GroupQuotasEntity)
 model GroupQuotasEnforcementStatus
   is Azure.ResourceManager.ProxyResource<GroupQuotasEnforcementStatusProperties> {

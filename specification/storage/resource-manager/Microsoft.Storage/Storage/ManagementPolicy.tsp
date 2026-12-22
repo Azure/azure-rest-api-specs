@@ -14,6 +14,7 @@ namespace Microsoft.Storage;
 /**
  * The Get Storage Account ManagementPolicies operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ManagementPolicy resource does not expose the standard ARM LIST operation."
 @parentResource(StorageAccount)
 @singleton
 model ManagementPolicy

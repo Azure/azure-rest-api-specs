@@ -12,6 +12,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * The resource storage details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published BackupResourceConfigResource resource does not expose the standard ARM LIST operation."
 @singleton("vaultstorageconfig")
 @parentResource(VaultResource)
 model BackupResourceConfigResource is ProxyResource<BackupResourceConfig> {
@@ -127,6 +128,7 @@ interface BackupResourceConfigOperationResultOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published BackupResourceConfigResource tracked resource does not expose a PATCH/PUT operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface BMSPrepareDataMoveOperationResult {
@@ -170,6 +172,7 @@ interface BackupResourceConfigOperationStatusOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published BackupResourceConfigResource tracked resource does not expose a PATCH/PUT operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface BackupResourceConfigOperationStatuses {

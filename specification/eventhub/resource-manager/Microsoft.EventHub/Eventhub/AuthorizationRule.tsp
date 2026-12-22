@@ -58,6 +58,7 @@ alias AuthorizationRuleOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published AuthorizationRule tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface AuthorizationRules {
   /**
@@ -154,6 +155,7 @@ alias DisasterRecoveryConfigOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published AuthorizationRule tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface DisasterRecoveryConfigs {
   /**
@@ -219,6 +221,7 @@ alias EventHubOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published AuthorizationRule tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface EventHubs {
   /**

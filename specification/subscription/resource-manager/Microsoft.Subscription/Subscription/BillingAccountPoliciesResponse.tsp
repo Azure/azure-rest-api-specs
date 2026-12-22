@@ -13,6 +13,7 @@ namespace Microsoft.Subscription;
 /**
  * Billing account policies information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published BillingAccountPoliciesResponse resource does not expose the standard ARM LIST operation."
 @singleton("default")
 model BillingAccountPoliciesResponse
   is Azure.ResourceManager.ProxyResource<BillingAccountPoliciesResponseProperties> {

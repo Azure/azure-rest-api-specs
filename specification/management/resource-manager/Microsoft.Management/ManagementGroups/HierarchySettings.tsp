@@ -12,6 +12,7 @@ namespace Microsoft.Management;
 /**
  * Settings defined at the Management Group scope.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published HierarchySettings resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(ManagementGroup)
 model HierarchySettings

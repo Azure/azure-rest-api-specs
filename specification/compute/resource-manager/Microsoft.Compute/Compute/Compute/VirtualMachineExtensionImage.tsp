@@ -61,6 +61,7 @@ interface VirtualMachineExtensionImageTypeOps
       }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published VirtualMachineExtensionImage tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface VirtualMachineExtensionImages {
   /**
