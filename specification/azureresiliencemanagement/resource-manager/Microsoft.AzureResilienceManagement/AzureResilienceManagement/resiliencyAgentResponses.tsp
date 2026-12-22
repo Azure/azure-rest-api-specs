@@ -13,12 +13,6 @@ using Azure.ResourceManager;
 
 namespace Microsoft.AzureResilienceManagement;
 
-/** Parameters supported by the response list operation. */
-@added(Versions.v2027_01_01_preview)
-model ResiliencyAgentResponseListParameters {
-  ...ResiliencyAgentItemListContinuationParameter;
-}
-
 @armResourceOperations
 @added(Versions.v2027_01_01_preview)
 interface ResiliencyAgentResponses {
@@ -38,10 +32,7 @@ interface ResiliencyAgentResponses {
   delete is ArmResourceDeleteSync<ResiliencyAgentResponseResource>;
 
   /** Lists responses belonging to a resiliency agent. */
-  listByResiliencyAgent is ArmResourceListByParent<
-    ResiliencyAgentResponseResource,
-    Parameters = ResiliencyAgentResponseListParameters
-  >;
+  listByResiliencyAgent is ArmResourceListByParent<ResiliencyAgentResponseResource>;
 
   /** Lists this response's input items followed by its output items. */
   @list

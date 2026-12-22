@@ -5247,9 +5247,6 @@
             "required": true,
             "type": "string",
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$"
-          },
-          {
-            "$ref": "#/parameters/ResiliencyAgentItemListContinuationParameter"
           }
         ],
         "responses": {
@@ -5944,9 +5941,6 @@
             "required": true,
             "type": "string",
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$"
-          },
-          {
-            "$ref": "#/parameters/ResiliencyAgentItemListContinuationParameter"
           }
         ],
         "responses": {
@@ -13905,16 +13899,6 @@
       "required": [
         "cached_tokens"
       ]
-    },
-    "ResiliencyAgentResponseListParameters": {
-      "type": "object",
-      "description": "Parameters supported by the response list operation.",
-      "properties": {
-        "skipToken": {
-          "type": "string",
-          "description": "The opaque continuation token from a previous page."
-        }
-      }
     },
     "ResiliencyAgentResponseOutputTokenDetails": {
       "type": "object",

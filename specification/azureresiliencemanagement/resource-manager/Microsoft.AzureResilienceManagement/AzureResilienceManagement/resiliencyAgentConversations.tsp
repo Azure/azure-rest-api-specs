@@ -28,10 +28,7 @@ interface ResiliencyAgentConversations {
   delete is ArmResourceDeleteSync<ResiliencyAgentConversationResource>;
 
   /** Lists conversations belonging to a resiliency agent. */
-  listByResiliencyAgent is ArmResourceListByParent<
-    ResiliencyAgentConversationResource,
-    Parameters = ResiliencyAgentItemListContinuationParameter
-  >;
+  listByResiliencyAgent is ArmResourceListByParent<ResiliencyAgentConversationResource>;
 
   /** Lists a conversation's items in chronological order. */
   @list
