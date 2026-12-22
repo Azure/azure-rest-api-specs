@@ -7,7 +7,7 @@ using TypeSpec.Versioning;
 @doc("Microsoft Mission Resource Provider management API.")
 namespace Microsoft.Mission;
 
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Read-only proxy resource (GET only); there is no provisioning lifecycle."
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Read-only proxy resource (GET and list only); entries are service-managed and have no provisioning lifecycle."
 @added(Microsoft.Mission.Versions.v2026_11_01_preview)
 @doc("Properties of a service that can be added to a service catalog.")
 model CatalogServiceProperties {

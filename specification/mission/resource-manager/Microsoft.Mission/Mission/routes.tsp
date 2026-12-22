@@ -320,9 +320,15 @@ interface ServiceCatalog {
   @patch
   update is ArmCustomPatchAsync<
     ServiceCatalogResource,
-    PatchModel = ServiceCatalogPatchModel
+    PatchModel = ServiceCatalogPatchModel,
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = ServiceCatalogResource> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
-  delete is ArmResourceDeleteWithoutOkAsync<ServiceCatalogResource>;
+  delete is ArmResourceDeleteWithoutOkAsync<
+    ServiceCatalogResource,
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = void> &
+      Azure.Core.Foundations.RetryAfterHeader
+  >;
   listByResourceGroup is ArmResourceListByParent<ServiceCatalogResource>;
   listBySubscription is ArmListBySubscription<ServiceCatalogResource>;
 }
@@ -334,7 +340,7 @@ interface CatalogServices {
   @doc("Gets a service that can be added to a service catalog.")
   get is ArmResourceRead<CatalogServiceResource>;
 
-  @doc("Lists the services that can be added to a service catalog.")
+  @doc("Lists the services that can be added to a service catalog. Returns the services offered in this cloud; the list doesn't depend on the calling subscription.")
   listBySubscription is ArmListBySubscription<CatalogServiceResource>;
 }
 

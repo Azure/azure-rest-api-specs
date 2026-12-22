@@ -471,7 +471,7 @@
         "tags": [
           "CatalogServices"
         ],
-        "description": "Lists the services that can be added to a service catalog.",
+        "description": "Lists the services that can be added to a service catalog. Returns the services offered in this cloud; the list doesn't depend on the calling subscription.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -3187,6 +3187,11 @@
           "202": {
             "description": "Resource update request accepted.",
             "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "format": "uri",
+                "description": "A link to the status monitor"
+              },
               "Location": {
                 "type": "string",
                 "description": "The Location header contains the URL where the status of the long running operation can be checked."
@@ -3244,6 +3249,11 @@
           "202": {
             "description": "Resource deletion accepted.",
             "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "format": "uri",
+                "description": "A link to the status monitor"
+              },
               "Location": {
                 "type": "string",
                 "description": "The Location header contains the URL where the status of the long running operation can be checked."
@@ -5220,7 +5230,7 @@
     },
     "CatalogServiceResource": {
       "type": "object",
-      "description": "A service that can be added to a service catalog. The resource name is the service name to use as services[].serviceName, e.g. keyVaultV2.",
+      "description": "A service that can be added to a service catalog. The resource name is the service name to use as services[].serviceName, e.g. keyVaultV2. Returns the services offered in this cloud; the list doesn't depend on the calling subscription.",
       "properties": {
         "properties": {
           "$ref": "#/definitions/CatalogServiceProperties",
@@ -7505,7 +7515,7 @@
         },
         "version": {
           "type": "string",
-          "description": "Version of the service. Omit to use the newest active version.",
+          "description": "Version of the service. If omitted on create or update, the newest active version is used, which upgrades an installed service.",
           "x-ms-mutability": [
             "read",
             "update",
@@ -7553,11 +7563,13 @@
       "properties": {
         "services": {
           "type": "array",
-          "description": "List of services in the service catalog.",
+          "description": "List of services in the service catalog. Each serviceName (case-insensitive) may appear at most once. On update (PUT or PATCH), only the listed services are installed or changed; services not listed remain installed, and omitting the property or sending an empty list leaves installed services unchanged.",
           "items": {
             "$ref": "#/definitions/ServiceCatalogItem"
           },
-          "x-ms-identifiers": []
+          "x-ms-identifiers": [
+            "serviceName"
+          ]
         }
       }
     },
@@ -7582,11 +7594,13 @@
         },
         "services": {
           "type": "array",
-          "description": "List of services in the service catalog.",
+          "description": "List of services in the service catalog. Each serviceName (case-insensitive) may appear at most once. On update (PUT or PATCH), only the listed services are installed or changed; services not listed remain installed, and omitting the property or sending an empty list leaves installed services unchanged.",
           "items": {
             "$ref": "#/definitions/ServiceCatalogItem"
           },
-          "x-ms-identifiers": []
+          "x-ms-identifiers": [
+            "serviceName"
+          ]
         }
       }
     },
@@ -8346,7 +8360,8 @@
         },
         "dnsServers": {
           "type": "array",
-          "description": "Ordered list of custom IPv4 DNS server addresses. Empty means Azure-provided DNS.",
+          "description": "Ordered list of up to 20 unique IPv4 DNS server addresses. An empty list, or omitting the property on PUT, uses Azure-provided DNS. On PATCH, omitting the property leaves the current setting unchanged.",
+          "maxItems": 20,
           "items": {
             "$ref": "#/definitions/Ipv4Address"
           }
@@ -8532,7 +8547,8 @@
         },
         "dnsServers": {
           "type": "array",
-          "description": "Ordered list of custom IPv4 DNS server addresses. Empty means Azure-provided DNS.",
+          "description": "Ordered list of up to 20 unique IPv4 DNS server addresses. An empty list, or omitting the property on PUT, uses Azure-provided DNS. On PATCH, omitting the property leaves the current setting unchanged.",
+          "maxItems": 20,
           "items": {
             "$ref": "#/definitions/Ipv4Address"
           }

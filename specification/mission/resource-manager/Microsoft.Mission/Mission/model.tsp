@@ -282,7 +282,7 @@ model ServiceCatalogResource is TrackedResource<ServiceCatalogProperties> {
 
 @added(Microsoft.Mission.Versions.v2026_11_01_preview)
 @subscriptionResource
-@doc("A service that can be added to a service catalog. The resource name is the service name to use as services[].serviceName, e.g. keyVaultV2.")
+@doc("A service that can be added to a service catalog. The resource name is the service name to use as services[].serviceName, e.g. keyVaultV2. Returns the services offered in this cloud; the list doesn't depend on the calling subscription.")
 model CatalogServiceResource is ProxyResource<CatalogServiceProperties> {
   @key("catalogServiceName")
   @segment("catalogServices")

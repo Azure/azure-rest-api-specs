@@ -21,7 +21,7 @@ model ServiceCatalogItem {
   @doc("Service name.")
   serviceName: string;
 
-  @doc("Version of the service. Omit to use the newest active version.")
+  @doc("Version of the service. If omitted on create or update, the newest active version is used, which upgrades an installed service.")
   @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
   version?: string;
 
@@ -49,16 +49,16 @@ model ServiceCatalogProperties {
   @visibility(Lifecycle.Read)
   managedOnBehalfOfConfiguration?: CommonTypes.ManagedOnBehalfOfConfiguration;
 
-  @doc("List of services in the service catalog.")
-  @identifiers(#[])
+  @doc("List of services in the service catalog. Each serviceName (case-insensitive) may appear at most once. On update (PUT or PATCH), only the listed services are installed or changed; services not listed remain installed, and omitting the property or sending an empty list leaves installed services unchanged.")
+  @identifiers(#["serviceName"])
   services?: ServiceCatalogItem[];
 }
 
 @added(Microsoft.Mission.Versions.v2026_11_01_preview)
 @doc("Service Catalog patchable Properties")
 model ServiceCatalogPatchProperties {
-  @doc("List of services in the service catalog.")
-  @identifiers(#[])
+  @doc("List of services in the service catalog. Each serviceName (case-insensitive) may appear at most once. On update (PUT or PATCH), only the listed services are installed or changed; services not listed remain installed, and omitting the property or sending an empty list leaves installed services unchanged.")
+  @identifiers(#["serviceName"])
   services?: ServiceCatalogItem[];
 }
 
