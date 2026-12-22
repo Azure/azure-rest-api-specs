@@ -385,7 +385,7 @@ scalar DurationInSeconds extends duration;
 );
 @@clientName(
   Anyscale.Platform.ComputeConfigSpecOption.cloudResourceNames,
-  "CloudResourceIds",
+  "ComputeResourceIds",
   "csharp"
 );
 @@clientName(
