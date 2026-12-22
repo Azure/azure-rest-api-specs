@@ -7211,12 +7211,12 @@ model ManagedComputeDeploymentProperties {
    * `409 ReservationPlacementUnavailable`.
    *
    * Scaling an attached deployment with PATCH consumes only the additional GPUs beyond its current
-   * allocation. If they exceed the reservation's `availableCapacity`, PATCH returns
-   * `409 ReservationCapacityExceeded` and neither the deployment nor the reservation changes (the
-   * same as PUT with `properties.growReservation` set to `false`); if per-instance placement is
-   * unavailable, it returns `409 ReservationPlacementUnavailable`. Scaling in returns the released
-   * GPUs to the reservation. To grow the reservation while scaling, use PUT with
-   * `properties.growReservation` set to `true`.
+   * allocation. If they exceed the reservation's `availableCapacity` and
+   * `properties.growReservation` is `true`, PATCH grows the reservation by the missing accelerator
+   * count; if `properties.growReservation` is `false`, PATCH returns
+   * `409 ReservationCapacityExceeded` and neither the deployment nor the reservation changes. If
+   * per-instance placement is unavailable, it returns `409 ReservationPlacementUnavailable`.
+   * Scaling in returns the released GPUs to the reservation.
    */
   @added(Versions.v2027_02_15_preview)
   reservationId?: Azure.Core.armResourceIdentifier<[
@@ -7226,10 +7226,11 @@ model ManagedComputeDeploymentProperties {
   ]>;
 
   /**
-   * Whether the deployment may grow its reservation. When `true` on create or update and
-   * `properties.reservationId` is set, grows the reservation by the missing accelerator count if
-   * the additional demand exceeds its free capacity. Requires `properties.reservationId`;
-   * otherwise the request fails with `400 InvalidReservationOperation`. Defaults to `false`.
+   * Whether the deployment may grow its reservation. When `true` and `properties.reservationId` is
+   * set, create, replace (PUT), and scale-out (PATCH) operations grow the reservation by the
+   * missing accelerator count if the additional demand exceeds its free capacity. Setting
+   * `growReservation` to `true` requires `properties.reservationId`; otherwise the request fails
+   * with `400 InvalidReservationOperation`. Defaults to `false`.
    */
   @added(Versions.v2027_02_15_preview)
   growReservation?: boolean = false;
