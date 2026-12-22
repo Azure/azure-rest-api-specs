@@ -78,6 +78,7 @@ alias OperationsTemplate = Azure.ResourceManager.Legacy.Operations<
 >;
 
 interface Operations {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Published ARM operations list uses the legacy CloudError payload."
   @Versioning.returnTypeChangedFrom(
     KeyVault.Versions.v2026_12_01,

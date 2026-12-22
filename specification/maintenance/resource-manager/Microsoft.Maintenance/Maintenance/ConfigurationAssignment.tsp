@@ -13,6 +13,7 @@ namespace Microsoft.Maintenance;
 /**
  * Configuration Assignment
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ConfigurationAssignment resource does not expose the standard ARM LIST operation."
 model ConfigurationAssignment
   is Azure.ResourceManager.ProxyResource<ConfigurationAssignmentProperties> {
   ...ResourceNameParameter<
@@ -82,6 +83,7 @@ interface ConfigurationAssignmentOps
       "MaintenanceConfigurationAssignment"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ConfigurationAssignment tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ConfigurationAssignments {
   /**
@@ -168,6 +170,7 @@ interface ConfigurationAssignmentOperationGroupOps
       "MaintenanceGroupConfigurationAssignment"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ConfigurationAssignment tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ConfigurationAssignmentOperationGroup {
   /**

@@ -15,6 +15,7 @@ namespace Microsoft.Web;
  * Hybrid Connection contract. This is used to configure a Hybrid Connection.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published HybridConnection resource does not expose the standard ARM LIST operation."
 @parentResource(AppServicePlan)
 model HybridConnection
   is Azure.ResourceManager.ProxyResource<HybridConnectionProperties> {
@@ -186,6 +187,7 @@ interface HybridConnectionOperationGroup {
   /**
    * Description for Removes a Hybrid Connection from this site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Removes a Hybrid Connection from this site.")
@@ -272,6 +274,7 @@ interface HybridConnectionSlotOperationGroup {
   /**
    * Description for Removes a Hybrid Connection from this site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Removes a Hybrid Connection from this site.")

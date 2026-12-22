@@ -31,6 +31,7 @@ model UpdateRun is Azure.ResourceManager.ProxyResource<UpdateRunProperties> {
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published UpdateRun tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface UpdateRuns {
   /**

@@ -60,6 +60,7 @@ model FabricAcceptedLroResponse<
   is ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = FinalResult> &
     Azure.Core.Foundations.RetryAfterHeader>;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Fabric tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @tag("ReplicationFabrics")
 interface Fabrics {

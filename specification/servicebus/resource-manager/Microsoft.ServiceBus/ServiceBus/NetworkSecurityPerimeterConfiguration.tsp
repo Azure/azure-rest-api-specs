@@ -32,6 +32,7 @@ model NetworkSecurityPerimeterConfiguration
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published NetworkSecurityPerimeterConfiguration tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface NetworkSecurityPerimeterConfigurations {
   /**

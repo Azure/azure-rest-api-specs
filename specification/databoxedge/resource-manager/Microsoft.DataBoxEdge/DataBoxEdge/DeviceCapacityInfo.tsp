@@ -14,6 +14,7 @@ namespace Microsoft.DataBoxEdge;
 /**
  * Object for Capturing DeviceCapacityInfo
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeviceCapacityInfo resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(DataBoxEdgeDevice)
 model DeviceCapacityInfo
