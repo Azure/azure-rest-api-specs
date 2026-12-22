@@ -97,6 +97,13 @@ using Microsoft.DevOpsInfrastructure;
 
 @@access(Pools.deleteResources, Access.internal, "python,java,javascript,go");
 
+@@clientDoc(
+  Pools.deleteResources,
+  "This operation is not supported. Azure Resource Manager rejects the request before it reaches the service. Use Purge instead.",
+  DocumentationMode.replace,
+  "csharp"
+);
+
 @@clientName(PurgeAgentsDetails, "DevOpsPoolPurgeContent", "csharp");
 
 @@clientName(ResourceStatus, "DevOpsResourceStatus", "csharp");
