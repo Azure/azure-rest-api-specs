@@ -136,6 +136,7 @@ using Microsoft.Migrate;
   "ContainerAppsAssessmentInformationLink",
   "csharp"
 );
+@@clientName(MigrationIssues.moreInformation, "informationLinks", "csharp");
 @@clientName(Percentile, "ContainerAppsAssessmentPercentile", "csharp");
 @@clientName(
   ProvisioningState,
