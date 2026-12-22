@@ -233,6 +233,10 @@ using Microsoft.Migrate;
   "csharp"
 );
 
+@@clientName(StrategyType.PaaSPreferred, "PaasPreferred", "csharp");
+@@clientName(MigrationPlatform.IaaS, "Iaas", "csharp");
+@@clientName(MigrationPlatform.PaaS, "Paas", "csharp");
+@@clientName(MigrationPlatform.SaaS, "Saas", "csharp");
 @@clientName(AssessmentSource.IIS, "Iis", "csharp");
 @@clientName(WebServerType.IIS, "Iis", "csharp");
 @@clientName(AssessmentSource.SAPInstance, "SapInstance", "csharp");
