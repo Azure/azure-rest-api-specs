@@ -14,6 +14,7 @@ namespace Microsoft.DataBoxEdge;
 /**
  * The network settings of a device.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published NetworkSettings resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(DataBoxEdgeDevice)
 model NetworkSettings
@@ -31,6 +32,7 @@ interface Devices {
   /**
    * Gets the network settings of the specified Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getNetworkSettings is ArmResourceRead<NetworkSettings, Error = CloudError>;
 }
 

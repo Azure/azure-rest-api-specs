@@ -32,18 +32,23 @@ model Job is Azure.ResourceManager.ProxyResource<JobProperties> {
 alias JobAcceptedLroResponse = ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = Job> &
   Azure.Core.Foundations.RetryAfterHeader>;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Job tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 @tag("ReplicationJobs")
 interface Jobs {
   /**
    * Get the details of an Azure Site Recovery job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the job details.")
   get is ArmResourceRead<Job, Error = never>;
 
   /**
    * Gets the list of Azure Site Recovery Jobs for the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of jobs.")
   list is ArmResourceListByParent<
     Job,
@@ -61,6 +66,8 @@ interface Jobs {
   /**
    * The operation to cancel an Azure Site Recovery job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Cancels the specified job.")
   cancel is ArmResourceActionAsyncBase<
@@ -74,6 +81,8 @@ interface Jobs {
   /**
    * The operation to restart an Azure Site Recovery job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Restarts the specified job.")
   restart is ArmResourceActionAsyncBase<
@@ -87,6 +96,8 @@ interface Jobs {
   /**
    * The operation to resume an Azure Site Recovery job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Resumes the specified job.")
   resume is ArmResourceActionAsyncBase<

@@ -62,6 +62,7 @@ interface Workbooks {
   /**
    * Get a single workbook by its resourceName.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook operation uses WorkbookError."
   get is WorkbookOps.Read<
     Workbook,
     Parameters = {
@@ -77,6 +78,7 @@ interface Workbooks {
   /**
    * Create a new workbook.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook operation uses WorkbookError."
   createOrUpdate is WorkbookOps.CreateOrUpdateSync<
     Workbook,
     Parameters = {
@@ -92,6 +94,8 @@ interface Workbooks {
   /**
    * Updates a workbook that has already been added.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook operation uses WorkbookError."
   @patch(#{ implicitOptionality: false })
   update is WorkbookOps.CustomPatchSync<
     Workbook,
@@ -113,11 +117,13 @@ interface Workbooks {
   /**
    * Delete a workbook.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook operation uses WorkbookError."
   delete is WorkbookOps.DeleteSync<Workbook>;
 
   /**
    * Get all Workbooks defined within a specified subscription and category.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook operation uses WorkbookError."
   listBySubscription is ArmListBySubscription<
     Workbook,
     Parameters = {
@@ -146,6 +152,7 @@ interface Workbooks {
   /**
    * Get the revisions for the workbook defined by its resourceName.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook operation uses WorkbookError."
   revisionsList is WorkbookOperationGroupOps.List<
     Workbook,
     Response = ArmResponse<WorkbooksListResult>
@@ -174,16 +181,19 @@ alias WorkbookOperationGroupOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ErrorType = WorkbookError
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Workbook tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface WorkbookOperationGroup {
   /**
    * Get a single workbook revision defined by its revisionId.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook operation uses WorkbookError."
   revisionGet is WorkbookOperationGroupOps.Read<Workbook>;
 
   /**
    * Get all Workbooks defined within a specified resource group and category.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook operation uses WorkbookError."
   listByResourceGroup is WorkbookOps.List<
     Workbook,
     Parameters = {

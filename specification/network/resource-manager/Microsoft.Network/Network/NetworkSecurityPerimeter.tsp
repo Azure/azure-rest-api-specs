@@ -30,6 +30,7 @@ model NetworkSecurityPerimeter
 
 @@doc(NetworkSecurityPerimeter.name, "The name of the resource");
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operations use CloudError for their error responses."
 @featureFile(Features.networkSecurityPerimeter)
 @armResourceOperations
 interface NetworkSecurityPerimeters {

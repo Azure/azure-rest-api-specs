@@ -13,6 +13,7 @@ namespace Microsoft.Web;
 /**
  * User credentials used for publishing activity.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published User resource does not expose the standard ARM LIST operation."
 @singleton("web")
 @tenantResource
 model User is Azure.ResourceManager.ProxyResource<UserProperties> {
@@ -36,6 +37,7 @@ interface Users {
   /**
    * Description for Gets publishing user
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("GetPublishingUser")
   @summary("Gets publishing user")
@@ -49,6 +51,7 @@ interface Users {
    * Description for Updates publishing user
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updatePublishingUser retains the existing App Service PUT path publishingUsers/web."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates publishing user")

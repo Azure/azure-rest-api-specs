@@ -19,12 +19,14 @@ interface NetworkInterfaceIPConfigurations {
   /**
    * Gets the specified network interface ip configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   get is ArmResourceRead<NetworkInterfaceIPConfiguration, Error = CloudError>;
 
   /**
    * Get all ip configurations in a network interface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   list is ArmResourceListByParent<
     NetworkInterfaceIPConfiguration,

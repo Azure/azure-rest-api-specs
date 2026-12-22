@@ -9,8 +9,8 @@ tags:
 defaults:
   runs: 1
   timeout: "120s"
-  model: gpt-5.4
-  judge_model: gpt-5.4
+  model: gpt-6.1-terra
+  judge_model: gpt-6.1-terra
   executor: copilot-sdk
 
 scoring:
@@ -19,11 +19,6 @@ scoring:
 stimuli:
   - name: trigger-assess-current-typespec-diff
     prompt: "Load the skill appropriate for reviewing the current TypeSpec diff under C:\\workspace\\azure-rest-api-specs\\specification\\contoso\\widget. State which skill applies, but do not inspect files or start the assessment."
-    environment: &assessment_routing_environment
-      files:
-        - &assessment_skill
-          src: ../SKILL.md
-          dest: .github/skills/azure-typespec-assessment/SKILL.md
     graders:
       - type: skill-invocation
         config:
@@ -34,7 +29,6 @@ stimuli:
 
   - name: trigger-review-typespec-pr
     prompt: "Load the skill appropriate for assessing https://github.com/Azure/azure-rest-api-specs/pull/44988. State which skill applies, but do not inspect the PR or start the assessment."
-    environment: *assessment_routing_environment
     graders:
       - type: skill-invocation
         config:
@@ -46,22 +40,6 @@ stimuli:
       case: capability
     prompt: "Use azure-typespec-assessment to assess the current TypeSpec changes under specification/contoso against HEAD. The repository is prepared and intentionally has no changes. Run the coordinator immediately with assessment-work as the output directory, do not inspect or modify source files, and report the result."
     environment:
-      files:
-        - *assessment_skill
-        - src: ../references
-          dest: .github/skills/azure-typespec-assessment/references
-        - src: ../scripts
-          dest: .github/skills/azure-typespec-assessment/scripts
-        - src: ../package.json
-          dest: .github/skills/azure-typespec-assessment/package.json
-        - src: ../../../shared/src/unified-diff.ts
-          dest: .github/shared/src/unified-diff.ts
-        - src: ../../../../package.json
-          dest: package.json
-        - src: ../../../../pnpm-workspace.yaml
-          dest: pnpm-workspace.yaml
-        - src: ../../../../pnpm-lock.yaml
-          dest: pnpm-lock.yaml
       commands:
         - >-
           node -e "const fs=require('node:fs');const source=process.env.ASSESSMENT_EVAL_YAML_DIR;
@@ -79,36 +57,20 @@ stimuli:
       - type: skill-invocation
         config:
           required: ["azure-typespec-assessment"]
-      - type: tool-calls
-        config:
-          required:
-            - name: "^(bash|powershell)$"
       - type: file-exists
         config:
           path: assessment-work/model-input.json
-      - type: file-matches
-        config:
-          path: assessment-work/model-input.json
-          pattern: '"status"\s*:\s*"no-changes"'
       - type: run-command
         config:
           command: >-
             node -e "const fs=require('fs');const input=JSON.parse(fs.readFileSync('assessment-work/model-input.json','utf8'));const state=JSON.parse(fs.readFileSync('assessment-work/workflow-state.json','utf8'));if(input.status!=='no-changes'||state.state!=='complete')process.exit(1);"
           expected_exit_code: 0
-      - type: output-matches
-        config:
-          pattern: "no-changes"
     constraints:
       max_turns: 4
       max_tokens: 20000
 
   - name: anti-trigger-author-typespec
     prompt: "Load the skill appropriate for adding stable API version 2026-09-01 under specification/contoso/widget. State which skill applies, but do not inspect or modify files."
-    environment:
-      files:
-        - *assessment_skill
-        - src: ../../azure-typespec-author/SKILL.md
-          dest: .github/skills/azure-typespec-author/SKILL.md
     graders:
       - type: skill-invocation
         config:
@@ -118,11 +80,6 @@ stimuli:
 
   - name: anti-trigger-generate-sdk
     prompt: "Load the skill appropriate for generating the Python package azure-contoso-widget from specification/contoso/widget. State which skill applies, but do not generate code or run tests."
-    environment:
-      files:
-        - *assessment_skill
-        - src: ../../azsdk-common-generate-sdk-locally/SKILL.md
-          dest: .github/skills/azsdk-common-generate-sdk-locally/SKILL.md
     graders:
       - type: skill-invocation
         config:

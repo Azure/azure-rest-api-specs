@@ -20,6 +20,7 @@ namespace Microsoft.Web;
  * This is a proxy-only configuration singleton following the established pattern
  * of other config sub-resources (authsettingsV2, azurestorageaccounts).
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published EgressConfig resource does not expose the standard ARM LIST operation."
 @added(Versions.v2026_09_01)
 @singleton("egress")
 @parentResource(Site)
@@ -277,6 +278,7 @@ interface EgressConfigs {
    * 400 Bad Request.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateEgressConfig retains the existing App Service PUT path sites/{name}/config/egress."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates or replaces the egress configuration for an app.")
   createOrUpdateEgressConfig is EgressConfigOps.CreateOrUpdateSync<
     EgressConfig,
@@ -292,6 +294,7 @@ interface EgressConfigs {
    * Gets the egress configuration stored for an app, including its connections.
    * Returns an empty configuration when none is stored.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the stored egress configuration for an app.")
   getEgressConfig is EgressConfigOps.Read<
     EgressConfig,
@@ -353,6 +356,7 @@ interface EgressConfigSlotConfigs {
    * 400 Bad Request.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateEgressConfigSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/egress."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates or replaces the egress configuration for a deployment slot.")
   createOrUpdateEgressConfigSlot is EgressConfigSlotOps.CreateOrUpdateSync<
     EgressConfig,
@@ -368,6 +372,7 @@ interface EgressConfigSlotConfigs {
    * Gets the egress configuration stored for a deployment slot, including its
    * connections. Returns an empty configuration when none is stored.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the stored egress configuration for a deployment slot.")
   getEgressConfigSlot is EgressConfigSlotOps.Read<
     EgressConfig,

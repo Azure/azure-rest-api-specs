@@ -13,6 +13,7 @@ namespace Microsoft.Maintenance;
 /**
  * Configuration Assignment
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ConfigurationAssignment resource does not expose the standard ARM LIST operation."
 model ConfigurationAssignment
   is Azure.ResourceManager.ProxyResource<ConfigurationAssignmentProperties> {
   ...ResourceNameParameter<
@@ -25,6 +26,7 @@ model ConfigurationAssignment
   /**
    * Location of the resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   location?: string;
 }
@@ -81,11 +83,13 @@ interface ConfigurationAssignmentOps
       "MaintenanceConfigurationAssignment"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ConfigurationAssignment tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ConfigurationAssignments {
   /**
    * Get configuration assignment for resource..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   getParent is ConfigurationAssignmentOps.Read<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -94,6 +98,7 @@ interface ConfigurationAssignments {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   createOrUpdateParent is ConfigurationAssignmentOps.CreateOrUpdateSync<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -102,6 +107,7 @@ interface ConfigurationAssignments {
   /**
    * Unregister configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   deleteParent is ConfigurationAssignmentOps.DeleteSync<
     ConfigurationAssignment,
@@ -114,6 +120,7 @@ interface ConfigurationAssignments {
   /**
    * List configurationAssignments for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   listParent is ConfigurationAssignmentOps.List<
     ConfigurationAssignment,
     Response = ArmResponse<ListConfigurationAssignmentsResult>,
@@ -163,11 +170,13 @@ interface ConfigurationAssignmentOperationGroupOps
       "MaintenanceGroupConfigurationAssignment"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ConfigurationAssignment tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ConfigurationAssignmentOperationGroup {
   /**
    * Get configuration assignment for resource..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   get is ConfigurationAssignmentOperationGroupOps.Read<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -176,6 +185,7 @@ interface ConfigurationAssignmentOperationGroup {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   createOrUpdate is ConfigurationAssignmentOperationGroupOps.CreateOrUpdateSync<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -184,6 +194,7 @@ interface ConfigurationAssignmentOperationGroup {
   /**
    * Unregister configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is ConfigurationAssignmentOperationGroupOps.DeleteSync<
     ConfigurationAssignment,
@@ -222,6 +233,8 @@ interface ConfigurationAssignmentsForSubscriptions {
   /**
    * Get configuration assignment for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   get is ConfigurationAssignmentsForSubscriptionOps.Read<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -230,6 +243,8 @@ interface ConfigurationAssignmentsForSubscriptions {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   createOrUpdate is ConfigurationAssignmentsForSubscriptionOps.CreateOrUpdateSync<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -238,6 +253,8 @@ interface ConfigurationAssignmentsForSubscriptions {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ConfigurationAssignmentsForSubscriptionOps.CustomPatchSync<
     ConfigurationAssignment,
@@ -248,6 +265,8 @@ interface ConfigurationAssignmentsForSubscriptions {
   /**
    * Unregister configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is ConfigurationAssignmentsForSubscriptionOps.DeleteSync<
     ConfigurationAssignment,
@@ -260,6 +279,7 @@ interface ConfigurationAssignmentsForSubscriptions {
   /**
    * [UNSUPPORTED] Get configuration assignment within a subscription. This API is not implemented yet.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   list is ConfigurationAssignmentsForSubscriptionOps.List<
     ConfigurationAssignment,
     Response = ArmResponse<ListConfigurationAssignmentsResult>,
@@ -295,6 +315,7 @@ interface ConfigurationAssignmentsForResourceGroup {
   /**
    * Get configuration assignment for resource..
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   get is ConfigurationAssignmentsForResourceGroupOps.Read<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -303,6 +324,7 @@ interface ConfigurationAssignmentsForResourceGroup {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   createOrUpdate is ConfigurationAssignmentsForResourceGroupOps.CreateOrUpdateSync<
     ConfigurationAssignment,
     ErrorType = MaintenanceError
@@ -311,6 +333,7 @@ interface ConfigurationAssignmentsForResourceGroup {
   /**
    * Register configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ConfigurationAssignmentsForResourceGroupOps.CustomPatchSync<
     ConfigurationAssignment,
@@ -321,6 +344,7 @@ interface ConfigurationAssignmentsForResourceGroup {
   /**
    * Unregister configuration for resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is ConfigurationAssignmentsForResourceGroupOps.DeleteSync<
     ConfigurationAssignment,

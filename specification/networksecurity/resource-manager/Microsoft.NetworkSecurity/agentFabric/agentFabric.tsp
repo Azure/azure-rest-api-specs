@@ -1786,6 +1786,7 @@ model ClusterAssociationUpdateProperties {
    * must match the immutable clusterResourceId already stored on the
    * association.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @madeOptional(Versions.v2026_11_01_preview)
   clusterResourceId?: Azure.Core.armResourceIdentifier<[
     {
@@ -1817,6 +1818,7 @@ model ClusterAssociationUpdate {
   ...Azure.ResourceManager.Foundations.ArmTagsProperty;
 
   /** The ClusterAssociation properties to update. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   properties: ClusterAssociationUpdateProperties;
 }
 

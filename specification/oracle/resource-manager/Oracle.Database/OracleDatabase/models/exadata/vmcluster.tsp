@@ -423,6 +423,7 @@ model CloudVmClusterProperties {
   @visibility(Lifecycle.Read)
   storageManagementType?: ExadataVmClusterStorageManagementType;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v20251201_preview)
   @doc("Indicates if the Accelerated Networking feature is enabled or disabled for provisioning an Exadata VM cluster. The default value is: false.")
   @visibility(Lifecycle.Create, Lifecycle.Read, Lifecycle.Update)

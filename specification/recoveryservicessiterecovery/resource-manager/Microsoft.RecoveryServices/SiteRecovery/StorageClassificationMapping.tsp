@@ -31,19 +31,25 @@ model StorageClassificationMapping
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published StorageClassificationMapping tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @tag("ReplicationStorageClassificationMappings")
 interface StorageClassificationMappings {
   /**
    * Gets the details of the specified storage classification mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the details of a storage classification mapping.")
   get is ArmResourceRead<StorageClassificationMapping, Error = never>;
 
   /**
    * The operation to create a storage classification mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @summary("Create storage classification mapping.")
   create is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     StorageClassificationMapping,
@@ -58,6 +64,8 @@ interface StorageClassificationMappings {
   /**
    * The operation to delete a storage classification mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a storage classification mapping.")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -68,6 +76,8 @@ interface StorageClassificationMappings {
   /**
    * Lists the storage classification mappings for the fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of storage classification mappings objects under a storage.")
   listByReplicationStorageClassifications is ArmResourceListByParent<
     StorageClassificationMapping,

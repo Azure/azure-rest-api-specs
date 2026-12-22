@@ -89,9 +89,11 @@ model ScopeMap {
 @doc("Concurrent publishing configuration.")
 @removed(Microsoft.Monitor.Versions.v2026_04_01)
 model ConcurrencyConfiguration {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Number of parallel workers processing the log queues.")
   workerCount?: int32 = 4;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Size of the queue for log batches.")
   batchQueueSize?: int32 = 100;
 }

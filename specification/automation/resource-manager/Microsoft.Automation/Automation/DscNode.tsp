@@ -15,6 +15,7 @@ namespace Microsoft.Automation;
 /**
  * Definition of a DscNode
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DscNode resource does not expose the standard ARM LIST operation."
 @parentResource(AutomationAccount)
 model DscNode is Azure.ResourceManager.ProxyResource<DscNodeProperties> {
   ...ResourceNameParameter<
@@ -115,6 +116,7 @@ interface DscNodes {
    * Retrieve the Dsc node report data by node id and report id.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("NodeReports")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/dscnodereportoperations")
   @get
@@ -135,6 +137,7 @@ interface DscNodes {
   /**
    * Retrieve the Dsc node reports by node id and report id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NodeReports")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/dscnodereportoperations")

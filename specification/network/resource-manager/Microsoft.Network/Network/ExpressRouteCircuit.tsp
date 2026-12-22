@@ -16,6 +16,7 @@ namespace Microsoft.Network;
 /**
  * ExpressRouteCircuit resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.expressRoute)
 model ExpressRouteCircuit
   is ResourceInstance<ExpressRouteCircuitPropertiesFormat> {
@@ -46,12 +47,14 @@ interface ExpressRouteCircuits {
   /**
    * Gets information about the specified express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuits")
   get is ArmResourceRead<ExpressRouteCircuit, Error = CloudError>;
 
   /**
    * Creates or updates an express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuits")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ExpressRouteCircuit,
@@ -61,6 +64,7 @@ interface ExpressRouteCircuits {
   /**
    * Updates an express route circuit tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuits")
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
@@ -72,6 +76,7 @@ interface ExpressRouteCircuits {
   /**
    * Deletes the specified express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ExpressRouteCircuits")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -86,12 +91,14 @@ interface ExpressRouteCircuits {
   /**
    * Gets all the express route circuits in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuits")
   list is ArmResourceListByParent<ExpressRouteCircuit, Error = CloudError>;
 
   /**
    * Gets all the express route circuits in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuits")
   listAll is ArmListBySubscriptionWithResourceName<
     ExpressRouteCircuit,
@@ -102,6 +109,8 @@ interface ExpressRouteCircuits {
   /**
    * Gets all the stats from an express route circuit in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuitStats")
   @get
   @action("stats")
@@ -115,6 +124,7 @@ interface ExpressRouteCircuits {
   /**
    * Retrieves the details of all the link failover tests performed on the express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuits")
   @action("getCircuitLinkFailoverAllTestsDetails")
   @added(Versions.v2025_07_01)
@@ -148,6 +158,7 @@ interface ExpressRouteCircuits {
   /**
    * Retrieves the details of a particular link failover test performed on the express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuits")
   @action("getCircuitLinkFailoverSingleTestDetails")
   @added(Versions.v2025_07_01)
@@ -188,6 +199,7 @@ interface ExpressRouteCircuits {
   /**
    * Starts link failover simulation on the express route circuit for the specified link type and test category.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuits")
   @action("startCircuitLinkFailoverTest")
   @added(Versions.v2025_07_01)
@@ -221,6 +233,7 @@ interface ExpressRouteCircuits {
   /**
    * Stops link failover simulation on the express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCircuits")
   @action("stopCircuitLinkFailoverTest")
   @added(Versions.v2025_07_01)

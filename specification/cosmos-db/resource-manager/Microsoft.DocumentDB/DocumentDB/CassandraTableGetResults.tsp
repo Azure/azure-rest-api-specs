@@ -40,6 +40,7 @@ model CassandraTableGetResults
   identity?: ManagedServiceIdentity;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published CassandraTableGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface CassandraTableGetResultsOperationGroup {
   /**
@@ -51,6 +52,7 @@ interface CassandraTableGetResultsOperationGroup {
    * Create or update an Azure Cosmos DB Cassandra Table
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createUpdateCassandraTable is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     CassandraTableGetResults,
     Request = CassandraTableCreateUpdateParameters,

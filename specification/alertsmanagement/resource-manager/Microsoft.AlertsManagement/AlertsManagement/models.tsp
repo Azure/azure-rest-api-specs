@@ -259,16 +259,19 @@ union SignalType {
   /**
    * Metric
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Metric: "Metric",
 
   /**
    * Log
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Log: "Log",
 
   /**
    * Unknown
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unknown: "Unknown",
 }
 
@@ -281,16 +284,19 @@ union AlertModificationType {
   /**
    * PropertyChange
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PropertyChange: "PropertyChange",
 
   /**
    * ActionsSuppressed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActionsSuppressed: "ActionsSuppressed",
 
   /**
    * ActionsTriggered
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActionsTriggered: "ActionsTriggered",
 }
 
@@ -313,6 +319,7 @@ union MetadataIdentifier {
   /**
    * MonitorServiceList
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MonitorServiceList: "MonitorServiceList",
 }
 
@@ -360,11 +367,13 @@ union Status {
   /**
    * Succeeded
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 }
 
@@ -377,16 +386,19 @@ union Type {
   /**
    * PrometheusInstantQuery
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PrometheusInstantQuery: "PrometheusInstantQuery",
 
   /**
    * PrometheusRangeQuery
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PrometheusRangeQuery: "PrometheusRangeQuery",
 
   /**
    * PrometheusEnrichmentItem
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PrometheusEnrichmentItem: "PrometheusEnrichmentItem",
 }
 
@@ -399,11 +411,13 @@ union RuleType {
   /**
    * AlertRule
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AlertRule: "AlertRule",
 
   /**
    * ActionRule
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActionRule: "ActionRule",
 }
 
@@ -416,31 +430,37 @@ union ResultStatus {
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /**
    * Inline
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Inline: "Inline",
 
   /**
    * Throttled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Throttled: "Throttled",
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 
   /**
    * ThrottledByAlertRule
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ThrottledByAlertRule: "ThrottledByAlertRule",
 
   /**
    * ThrottledBySubscription
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ThrottledBySubscription: "ThrottledBySubscription",
 }
 
@@ -466,31 +486,37 @@ enum AlertModificationEvent {
   /**
    * AlertCreated
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AlertCreated,
 
   /**
    * StateChange
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StateChange,
 
   /**
    * SeverityChange
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SeverityChange,
 
   /**
    * MonitorConditionChange
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MonitorConditionChange,
 
   /**
    * ActionsTriggered
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActionsTriggered,
 
   /**
    * ActionsSuppressed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActionsSuppressed,
 }
 
@@ -722,6 +748,7 @@ model ErrorResponseBody {
 /**
  * Alert Modification details
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model AlertModification extends ProxyResource {
   /**
@@ -861,6 +888,7 @@ model OperationDisplay {
 /**
  * alert meta data information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AlertsMetaData {
   /**
    * alert meta data property bag
@@ -882,6 +910,7 @@ model AlertsMetaDataProperties {
 /**
  * Summary of alerts based on the input filters and 'groupby' parameters.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model AlertsSummary extends ProxyResource {
   /**

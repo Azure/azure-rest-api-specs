@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * VpnSite Resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualWAN)
 model VpnSite
   is TrackedResourceWithSettableIdOptionalLocationInstance<VpnSiteProperties> {
@@ -38,11 +39,13 @@ interface VpnSites {
   /**
    * Retrieves the details of a VPN site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VpnSite, Error = CloudError>;
 
   /**
    * Creates a VpnSite resource if it doesn't exist else updates the existing VpnSite.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VpnSite,
     Error = CloudError
@@ -51,6 +54,7 @@ interface VpnSites {
   /**
    * Updates VpnSite tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VpnSites")
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
@@ -62,6 +66,7 @@ interface VpnSites {
   /**
    * Deletes a VpnSite.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     VpnSite,
@@ -75,6 +80,7 @@ interface VpnSites {
   /**
    * Lists all the vpnSites in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     VpnSite,
     Response = ArmResponse<ListVpnSitesResult>,
@@ -84,6 +90,7 @@ interface VpnSites {
   /**
    * Lists all the VpnSites in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscriptionWithResourceName<
     VpnSite,
     OverrideResourceName = "VpnSite",

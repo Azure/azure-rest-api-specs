@@ -40,6 +40,7 @@ model TableGetResults
   identity?: ManagedServiceIdentity;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published TableGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface TableGetResultsOperationGroup {
   /**
@@ -51,6 +52,7 @@ interface TableGetResultsOperationGroup {
    * Create or update an Azure Cosmos DB Table
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createUpdateTable is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     TableGetResults,
     Request = TableCreateUpdateParameters,
@@ -81,6 +83,7 @@ interface TableGetResultsOperationGroup {
   /**
    * Retrieves continuous backup information for a table.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   retrieveContinuousBackupInformation is ArmResourceActionAsync<
     TableGetResults,
     ContinuousBackupRestoreLocation,

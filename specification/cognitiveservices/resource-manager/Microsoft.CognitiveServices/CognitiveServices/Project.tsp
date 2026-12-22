@@ -99,6 +99,7 @@ interface Projects {
   /**
    * Updates a Cognitive Services Project
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "'create' returns no response body, matching existing service endpoint behavior"
   @tag("CognitiveServicesProjects")
   @patch(#{ implicitOptionality: false })

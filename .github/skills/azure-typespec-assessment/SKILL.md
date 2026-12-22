@@ -9,7 +9,7 @@ metadata:
 
 # Azure TypeSpec Assessment
 
-Assess only the user-selected TypeSpec scope, normally before a PR exists. Never modify the user's assessed source, branch, index, or working tree; isolated temporary sparse worktrees and artifacts are allowed only under the chosen work directory.
+Assess only the user-selected TypeSpec scope, normally before a PR exists. Never modify the user's assessed source, branch, index, or working tree; isolated temporary sparse worktrees and artifacts belong under the chosen work directory. Prepared dependency environments may also be reused from the coordinator-managed OS user cache.
 
 ## Before starting a local assessment
 
