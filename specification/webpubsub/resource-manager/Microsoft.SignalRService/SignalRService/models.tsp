@@ -1267,12 +1267,30 @@ model ChatSettings {
   /**
    * Enable or disable the chat feature.
    */
-  mode?: string;
+  @typeChangedFrom(Versions.v2026_01_01, string)
+  mode?: ChatMode;
 
   /**
    * Reference to the the persistent storage for perisisting chat states.
    */
   persistentStorage?: ResourceReference;
+}
+
+/**
+ * Whether the chat feature of a hub is enabled.
+ */
+union ChatMode {
+  string,
+
+  /**
+   * The chat feature is enabled.
+   */
+  Enabled: "Enabled",
+
+  /**
+   * The chat feature is disabled.
+   */
+  Disabled: "Disabled",
 }
 
 /**

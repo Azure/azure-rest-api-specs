@@ -3127,12 +3127,36 @@
         }
       }
     },
+    "ChatMode": {
+      "type": "string",
+      "description": "Whether the chat feature of a hub is enabled.",
+      "enum": [
+        "Enabled",
+        "Disabled"
+      ],
+      "x-ms-enum": {
+        "name": "ChatMode",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Enabled",
+            "value": "Enabled",
+            "description": "The chat feature is enabled."
+          },
+          {
+            "name": "Disabled",
+            "value": "Disabled",
+            "description": "The chat feature is disabled."
+          }
+        ]
+      }
+    },
     "ChatSettings": {
       "type": "object",
       "description": "Chat settings.",
       "properties": {
         "mode": {
-          "type": "string",
+          "$ref": "#/definitions/ChatMode",
           "description": "Enable or disable the chat feature."
         },
         "persistentStorage": {
