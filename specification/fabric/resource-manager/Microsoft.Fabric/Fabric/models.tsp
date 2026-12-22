@@ -146,7 +146,8 @@ model RpSkuEnumerationForNewResourceResult {
 
   @doc("Url for the next page.  Null if no more pages available")
   @nextLink
-  nextLink?: string;
+  @typeChangedFrom(Microsoft.Fabric.Versions.v2027_01_01, string)
+  nextLink?: url;
 }
 
 @doc("The SKU details")
@@ -176,7 +177,8 @@ model RpSkuEnumerationForExistingResourceResult {
 
   @doc("Url for the next page.  Null if no more pages available")
   @nextLink
-  nextLink?: string;
+  @typeChangedFrom(Microsoft.Fabric.Versions.v2027_01_01, string)
+  nextLink?: url;
 }
 
 @doc("An object that represents SKU details for existing resources")
