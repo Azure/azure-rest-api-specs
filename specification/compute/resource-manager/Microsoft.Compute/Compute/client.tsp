@@ -3116,3 +3116,10 @@ union ComputeUsageUnit {
   Azure.ClientGenerator.Core.Usage.input,
   "csharp"
 );
+
+#suppress "deprecated" "Preserve the GA C# VirtualMachineData.IsEnabled and VirtualMachinePatch.IsEnabled accessors"
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Preserve the GA C# VirtualMachineData.IsEnabled and VirtualMachinePatch.IsEnabled accessors"
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  VirtualMachineProperties.resiliencyProfile,
+  "csharp"
+);
