@@ -199,3 +199,15 @@ directive:
       Carried forward from package-2026-11-30-preview; see
       https://github.com/Azure/azure-rest-api-specs/pull/47089#discussion_r4209716799.
 ```
+
+```yaml $(tag) == 'package-2027-01-01-preview'
+suppressions:
+  - code: RepeatedPathInfo
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/{resiliencyAgentName}/conversations/{conversationId}"].put.parameters[4]
+    reason: The mandatory shared ARM schema contains properties.conversationId for responses only. It is read-only, not a PUT input.
+  - code: RepeatedPathInfo
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/{resiliencyAgentName}/responses/{responseId}"].put.parameters[4]
+    reason: The mandatory shared ARM schema contains properties.responseId for responses only. It is read-only, not a PUT input.
+```

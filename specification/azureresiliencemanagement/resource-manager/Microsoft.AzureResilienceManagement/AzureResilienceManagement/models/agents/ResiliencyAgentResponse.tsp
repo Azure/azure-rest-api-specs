@@ -23,13 +23,6 @@ model ResiliencyAgentResponseResource
   >;
 }
 
-/** Writable content for creating or replacing a resiliency agent response. */
-@added(Versions.v2027_01_01_preview)
-model ResiliencyAgentResponseCreateOrUpdateContent {
-  /** The writable properties of the response. */
-  properties?: CreateOrUpdate<ResiliencyAgentResponseProperties>;
-}
-
 /** Inputs and service-reported results for one response execution. */
 @added(Versions.v2027_01_01_preview)
 model ResiliencyAgentResponseProperties {
@@ -37,6 +30,7 @@ model ResiliencyAgentResponseProperties {
   ...ResiliencyAgentResponseUpdateProperties;
 
   /** The service-assigned identifier of the response. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "The Agent base type requires this service-assigned read-only identifier in the response even though it also appears in the resource path."
   @visibility(Lifecycle.Read)
   responseId: string;
 

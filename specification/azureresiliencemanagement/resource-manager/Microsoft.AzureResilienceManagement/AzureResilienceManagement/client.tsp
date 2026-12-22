@@ -370,3 +370,41 @@ model RecoveryConfigProfileUpdate {
   RecoveryConfigProfileUpdate,
   "javascript"
 );
+
+// Keep writable PUT payloads separate in JavaScript without changing the ARM resource schemas.
+/** Writable content for creating or replacing a resiliency agent conversation. */
+@added(Versions.v2027_01_01_preview)
+model ResiliencyAgentConversationCreateOrUpdateContent {
+  /** The writable properties of the conversation. */
+  properties?: ResiliencyAgentConversationCreateOrUpdateProperties;
+}
+
+/** Properties accepted when creating or replacing a resiliency agent conversation. */
+@added(Versions.v2027_01_01_preview)
+model ResiliencyAgentConversationCreateOrUpdateProperties {
+  ...ResiliencyAgentConversationUpdateProperties;
+
+  /** Seed items accepted on create or replace and omitted from resource reads. */
+  @maxItems(20)
+  @identifiers(#[])
+  items?: CreateOrUpdate<ResiliencyAgentConversationItem>[];
+}
+
+/** Writable content for creating or replacing a resiliency agent response. */
+@added(Versions.v2027_01_01_preview)
+model ResiliencyAgentResponseCreateOrUpdateContent {
+  /** The writable properties of the response. */
+  properties?: CreateOrUpdate<ResiliencyAgentResponseProperties>;
+}
+
+@@alternateType(
+  ResiliencyAgentConversations.createOrUpdate::parameters.resource,
+  ResiliencyAgentConversationCreateOrUpdateContent,
+  "javascript"
+);
+
+@@alternateType(
+  ResiliencyAgentResponses.createOrUpdate::parameters.resource,
+  ResiliencyAgentResponseCreateOrUpdateContent,
+  "javascript"
+);

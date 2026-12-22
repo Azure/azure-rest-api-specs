@@ -5368,7 +5368,7 @@
             "description": "Resource create parameters.",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/ResiliencyAgentConversationCreateOrUpdateContent"
+              "$ref": "#/definitions/ResiliencyAgentConversationResource"
             }
           }
         ],
@@ -6065,7 +6065,7 @@
             "description": "Resource create parameters.",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/ResiliencyAgentResponseCreateOrUpdateContent"
+              "$ref": "#/definitions/ResiliencyAgentResponseResource"
             }
           }
         ],
@@ -7596,43 +7596,6 @@
           }
         ]
       }
-    },
-    "CreateOrUpdateResiliencyAgentConversationItem": {
-      "type": "object",
-      "description": "A conversation item whose type-specific properties remain extensible.",
-      "properties": {
-        "type": {
-          "type": "string",
-          "description": "The item type discriminator used by the runtime."
-        }
-      },
-      "required": [
-        "type"
-      ],
-      "additionalProperties": {}
-    },
-    "CreateOrUpdateResiliencyAgentResponseProperties": {
-      "type": "object",
-      "description": "Inputs and service-reported results for one response execution.",
-      "properties": {
-        "metadata": {
-          "type": "object",
-          "description": "User-defined key-value metadata. In an update, omission leaves the metadata unchanged.",
-          "additionalProperties": {
-            "type": "string"
-          }
-        },
-        "conversation": {
-          "$ref": "#/definitions/ResiliencyAgentConversationReference",
-          "description": "The conversation associated with this execution, if any."
-        },
-        "input": {
-          "description": "Text or an array of up to 20 conversation items to process."
-        }
-      },
-      "required": [
-        "input"
-      ]
     },
     "CustomFaultDetails": {
       "type": "object",
@@ -13539,38 +13502,6 @@
         }
       ]
     },
-    "ResiliencyAgentConversationCreateOrUpdateContent": {
-      "type": "object",
-      "description": "Writable content for creating or replacing a resiliency agent conversation.",
-      "properties": {
-        "properties": {
-          "$ref": "#/definitions/ResiliencyAgentConversationCreateOrUpdateProperties",
-          "description": "The writable properties of the conversation."
-        }
-      }
-    },
-    "ResiliencyAgentConversationCreateOrUpdateProperties": {
-      "type": "object",
-      "description": "Properties accepted when creating or replacing a resiliency agent conversation.",
-      "properties": {
-        "metadata": {
-          "type": "object",
-          "description": "User-defined key-value metadata. In an update, omission leaves the metadata unchanged.",
-          "additionalProperties": {
-            "type": "string"
-          }
-        },
-        "items": {
-          "type": "array",
-          "description": "Seed items accepted on create or replace and omitted from resource reads.",
-          "maxItems": 20,
-          "items": {
-            "$ref": "#/definitions/CreateOrUpdateResiliencyAgentConversationItem"
-          },
-          "x-ms-identifiers": []
-        }
-      }
-    },
     "ResiliencyAgentConversationFileContentResult": {
       "type": "object",
       "description": "The content of a file in a resiliency agent conversation.",
@@ -13922,16 +13853,6 @@
         "agentIdentity": {
           "$ref": "#/definitions/AgentIdentity",
           "description": "The Microsoft Entra Agent ID (preview) associated with this agent. Callers can supply this identity."
-        }
-      }
-    },
-    "ResiliencyAgentResponseCreateOrUpdateContent": {
-      "type": "object",
-      "description": "Writable content for creating or replacing a resiliency agent response.",
-      "properties": {
-        "properties": {
-          "$ref": "#/definitions/CreateOrUpdateResiliencyAgentResponseProperties",
-          "description": "The writable properties of the response."
         }
       }
     },

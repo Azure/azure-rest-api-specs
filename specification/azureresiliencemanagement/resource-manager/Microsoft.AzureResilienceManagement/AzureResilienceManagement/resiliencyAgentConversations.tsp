@@ -1,5 +1,3 @@
-import "@typespec/http";
-import "@typespec/rest";
 import "@typespec/versioning";
 import "@azure-tools/typespec-azure-resource-manager";
 
@@ -7,8 +5,6 @@ import "./models/agents/ResiliencyAgentConversation.tsp";
 import "./models/agents/ResiliencyAgentItems.tsp";
 
 using Azure.ResourceManager;
-using TypeSpec.Http;
-using TypeSpec.Rest;
 using TypeSpec.Versioning;
 
 namespace Microsoft.AzureResilienceManagement;
@@ -20,16 +16,7 @@ interface ResiliencyAgentConversations {
   get is ArmResourceRead<ResiliencyAgentConversationResource>;
 
   /** Creates or replaces a conversation. */
-  @autoRoute
-  @armResourceCreateOrUpdate(ResiliencyAgentConversationResource)
-  @put
-  createOrUpdate is Azure.ResourceManager.Foundations.ArmCreateOperation<
-    ResourceInstanceParameters<ResiliencyAgentConversationResource>,
-    ResiliencyAgentConversationCreateOrUpdateContent,
-    | ArmResourceUpdatedResponse<ResiliencyAgentConversationResource>
-    | ArmResourceCreatedSyncResponse<ResiliencyAgentConversationResource>,
-    Azure.ResourceManager.CommonTypes.ErrorResponse
-  >;
+  createOrUpdate is ArmResourceCreateOrReplaceSync<ResiliencyAgentConversationResource>;
 
   /** Updates conversation metadata. */
   update is ArmCustomPatchSync<
