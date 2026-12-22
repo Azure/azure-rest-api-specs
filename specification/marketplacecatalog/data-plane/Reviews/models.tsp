@@ -38,7 +38,7 @@ model PagedReviewsResult {
   count: int32;
 
   @nextLink
-  @doc("Link to the next page of results. Absent on the last page. The link already carries the original filters, sort order and continuation token.")
+  @doc("Link to the next page of results, if available. The link already carries the original filters, sort order and continuation token.")
   nextLink?: url;
 }
 
@@ -52,7 +52,7 @@ model PagedCommentsResult {
   count: int32;
 
   @nextLink
-  @doc("Link to the next page of results. Absent on the last page.")
+  @doc("Link to the next page of results, if available")
   nextLink?: url;
 }
 
@@ -142,11 +142,13 @@ model ReviewCommentDto {
   @doc("Identifier of the review the comment belongs to")
   reviewId: string;
 
-  @doc("Comment text")
-  content: string;
+  #suppress "@azure-tools/typespec-azure-core/no-nullable" "The service returns null for deleted comments"
+  @doc("Comment text. Null for deleted comments.")
+  content: string | null;
 
-  @doc("Display name of the commenter")
-  commenterName?: string;
+  #suppress "@azure-tools/typespec-azure-core/no-nullable" "The service returns null for deleted comments"
+  @doc("Display name of the commenter. Null for deleted comments.")
+  commenterName?: string | null;
 
   @doc("Whether the comment has been deleted")
   isDeleted: boolean;

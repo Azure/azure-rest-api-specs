@@ -59,7 +59,7 @@ interface ProductReviews {
     @query
     excludeEmptyTitles?: boolean,
 
-    @doc("Skip reviews that have no content")
+    @doc("Skip reviews that have neither a title nor content")
     @query
     excludeEmptyReviews?: boolean,
 
