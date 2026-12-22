@@ -169,7 +169,7 @@ it.each([
       await writeFile(
         join(root, "emitter.mjs"),
         `export async function $onEmit({ program }) {
-  await program.host.writeFile(${JSON.stringify(join(folder, "generated.txt"))}, "new content\\n");
+  await program.host.writeFile(${JSON.stringify(join(folder, "generated.md"))}, "new content\\n");
 }
 `,
       );
@@ -182,7 +182,7 @@ it.each([
     expect(result.code).toBe(1);
     const output = stripVTControlCharacters(result.stderr);
     const code = command === "compile" ? "generated-files-changed" : "format-changed";
-    const file = command === "compile" ? "generated.txt" : "main.tsp";
+    const file = command === "compile" ? "generated.md" : "main.tsp";
     expect(output).toContain(`error tsv/${code}:`);
     expect(output).toContain(`\n  ${project}/${file}\n\ndiff --git`);
     expect(output).toContain(command === "compile" ? "\n+new content" : "\n+// Comment.");
@@ -255,7 +255,7 @@ it.each(["--all", "--changed"])(
         tspConfig.replace("emit:\n", "emit:\n  - ../../../../emitter.mjs\n"),
       );
     }
-    const output = join(root, "specification/service/generated.txt");
+    const output = join(root, "specification/service/generated.md");
     const missingDir = join(root, "specification/service/new");
     await writeFile(output, "old\n");
     await writeFile(
@@ -263,7 +263,7 @@ it.each(["--all", "--changed"])(
       `export async function $onEmit({ program }) {
   await program.host.mkdirp(${JSON.stringify(missingDir)});
   await program.host.writeFile(${JSON.stringify(output)}, "new\\n");
-  await program.host.writeFile(${JSON.stringify(join(missingDir, "output.txt"))}, "new\\n");
+  await program.host.writeFile(${JSON.stringify(join(missingDir, "output.md"))}, "new\\n");
 }
 `,
     );
@@ -283,7 +283,7 @@ it.each(["--all", "--changed"])(
     expect(fixed.code, fixed.stderr).toBe(1);
     expect(fixed.stderr).toContain("error tsv/generated-files-changed:");
     expect(await readFile(output, "utf8")).toBe("new\n");
-    expect(await readFile(join(missingDir, "output.txt"), "utf8")).toBe("new\n");
+    expect(await readFile(join(missingDir, "output.md"), "utf8")).toBe("new\n");
   },
   // Check and fix each start a batch plus two compiler processes.
   30_000,

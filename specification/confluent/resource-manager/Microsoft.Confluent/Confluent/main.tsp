@@ -77,12 +77,20 @@ enum Versions {
    * The 2026-10-21-preview API version adds monitors and rule sets for sending
    * Azure logs to Confluent.
    */
-  @Azure.Core.previewVersion
   @useDependency(LiftrBase.Versions.v3_preview)
   v2026_10_21_preview: "2026-10-21-preview",
+
+  /**
+   * The 2026-12-10-preview API version adds the SaaS resource ID to offer details.
+   */
+  @Azure.Core.previewVersion
+  @useDependency(LiftrBase.Versions.v3_preview)
+  v2026_12_10_preview: "2026-12-10-preview",
 }
 
 interface Operations {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-private-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"

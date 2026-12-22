@@ -171,4 +171,24 @@ describe("commentOrUpdate and IssueCommentsCache", () => {
     expect(await commentsCache.get()).toHaveLength(2);
     expect(github.rest.issues.listComments).toHaveBeenCalledTimes(2);
   });
+
+  it("removes a deleted comment from shared readers without refetching", async () => {
+    const github = createMockGithub();
+    const commentsCache = createIssueCommentsCache(github, "Azure", "specs", 42);
+    commentsCache.recordDeleted(1);
+    github.rest.issues.listComments.mockResolvedValue({
+      data: [
+        { id: 1, body: "Old review" },
+        { id: 2, body: "Other comment" },
+      ],
+    });
+    const comments = await commentsCache.get();
+
+    commentsCache.recordDeleted(1);
+    commentsCache.recordDeleted(1);
+
+    expect(await commentsCache.get()).toBe(comments);
+    expect(comments).toEqual([{ id: 2, body: "Other comment" }]);
+    expect(github.rest.issues.listComments).toHaveBeenCalledTimes(1);
+  });
 });

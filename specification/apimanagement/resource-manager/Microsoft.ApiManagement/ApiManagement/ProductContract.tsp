@@ -14,6 +14,7 @@ namespace Microsoft.ApiManagement;
 /**
  * Product details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ProductContract resource does not expose the standard ARM LIST operation."
 @parentResource(ApiManagementServiceResource)
 model ProductContract
   is Azure.ResourceManager.ProxyResource<ProductContractProperties> {
@@ -246,6 +247,7 @@ interface ProductContracts {
       /**
        * Delete existing subscriptions associated with the product or not.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProductContracts.delete.deleteSubscriptions retains the deleteSubscriptions query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteSubscriptions")
       deleteSubscriptions?: boolean;
     }
@@ -627,6 +629,7 @@ interface WorkspaceProduct {
       /**
        * Delete existing subscriptions associated with the product or not.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WorkspaceProduct.delete.deleteSubscriptions retains the deleteSubscriptions query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteSubscriptions")
       deleteSubscriptions?: boolean;
     }

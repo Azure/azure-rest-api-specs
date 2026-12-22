@@ -1,10 +1,11 @@
 import { existsSync } from "node:fs";
-import { writeFile } from "node:fs/promises";
 import { dirname, join, posix } from "node:path";
 import { getChangedFilesStatuses, tspconfig } from "../../../shared/src/changed-files.ts";
 import { generateTypeSpecMetadata } from "../../../shared/src/typespec-metadata.ts";
 import type { Core, GitHubScriptArgs, WebhookEvent } from "@azure-tools/github-core/github";
 import { loadFormatRules, validateAllNamespaces } from "./validate-format.ts";
+import { PackageNameResultsSchema, type ProjectNamespaceResult } from "./project-reviews.ts";
+import { writePackageNameResults } from "./prepare-analysis.ts";
 
 // ---------------------------------------------------------------------------
 // Metadata emitter language key mapping
@@ -189,22 +190,12 @@ export default async function detectNamespaces({ context, core }: GitHubScriptAr
   }
 
   if (changedTspconfigs.length === 0) {
-    core.info("No tspconfig.yaml changes detected, skipping");
-    return;
+    core.info("No tspconfig.yaml changes detected");
+  } else {
+    core.info(`Found tspconfig.yaml changes: ${changedTspconfigs.map((c) => c.file).join(", ")}`);
   }
 
-  core.info(`Found tspconfig.yaml changes: ${changedTspconfigs.map((c) => c.file).join(", ")}`);
-
-  const packageNamesFound: Record<string, string> = {};
-
-  const namespacesFound: Record<string, string> = {};
-
-  const allConfiguredPackageNames: Record<string, string> = {};
-
-  const allConfiguredNamespaces: Record<string, string> = {};
-  const changedProjectPaths = new Set<string>();
-  let isMgmt = false;
-  let isDataPlane = false;
+  const projects: ProjectNamespaceResult[] = [];
 
   for (const { file, basePath } of changedTspconfigs) {
     const tspConfigDir = dirname(join(cwd, file));
@@ -219,15 +210,6 @@ export default async function detectNamespaces({ context, core }: GitHubScriptAr
     core.info(`Running typespec-metadata emitter for: ${file}`);
 
     const prResult = await runMetadataEmitter(tspConfigDir, entrypoint, core);
-    if (prResult.isMgmt) isMgmt = true;
-    if (prResult.isDataPlane) isDataPlane = true;
-
-    // Track ALL configured package names from PR head (before filtering).
-    // Used by post-results.js to distinguish "configured but unchanged" from
-    // "not configured at all" when showing Tier 1 language approval table.
-    Object.assign(allConfiguredPackageNames, prResult.packageNames);
-    Object.assign(allConfiguredNamespaces, prResult.namespaces);
-
     // Compile base branch version for comparison (uses same emitter mechanism)
     const baseResult = basePath ? await compileBaseVersion(basePath, baseRefDir, core) : null;
 
@@ -239,55 +221,44 @@ export default async function detectNamespaces({ context, core }: GitHubScriptAr
       core,
     );
 
-    if (Object.keys(packageNames).length > 0) {
-      changedProjectPaths.add(posix.dirname(file));
-    }
-
-    Object.assign(packageNamesFound, packageNames);
-    Object.assign(namespacesFound, namespaces);
+    if (Object.keys(packageNames).length === 0) continue;
+    projects.push({
+      typespecPath: posix.dirname(file),
+      namespacesFound: packageNames,
+      namespaces,
+      allConfiguredPackageNames: prResult.packageNames,
+      allConfiguredNamespaces: prResult.namespaces,
+      formatResults: [],
+      isMgmt: prResult.isMgmt,
+      isDataPlane: prResult.isDataPlane,
+    });
   }
 
-  if (Object.keys(packageNamesFound).length === 0) {
+  if (projects.length === 0) {
     core.info("No package name changes detected after comparing with base branch");
-    return;
   }
 
-  // Validate package name formats against naming convention rules.
-  // Format validation only applies to management-plane package names. Data-plane package names
-  // follow language-specific conventions that vary too widely for regex-based rules.
-  const formatRules = await loadFormatRules(core);
+  if (projects.some((project) => project.isMgmt !== projects[0].isMgmt)) {
+    throw new Error(
+      "Mixed management-plane and data-plane package-name reviews are not supported. Split the changes into separate PRs.",
+    );
+  }
 
-  let formatResults: import("./validate-format.ts").FormatValidationResult[] = [];
-  if (formatRules && isMgmt) {
-    formatResults = validateAllNamespaces(packageNamesFound, formatRules);
-    for (const r of formatResults) {
-      if (!r.valid) {
-        core.warning(`Format validation failed for ${r.language}: ${r.error}`);
+  const formatRules = projects[0]?.isMgmt ? await loadFormatRules(core) : null;
+  for (const project of projects) {
+    if (!formatRules) break;
+    project.formatResults = validateAllNamespaces(project.namespacesFound, formatRules);
+    for (const result of project.formatResults) {
+      if (!result.valid) {
+        core.warning(`Format validation failed for ${result.language}: ${result.error}`);
       }
     }
   }
 
-  const typespecPaths = [...changedProjectPaths];
-  const results = {
-    typespecPath: typespecPaths.length === 1 ? typespecPaths[0] : null,
-    typespecPaths,
-    namespacesFound: packageNamesFound,
-    namespaces: namespacesFound,
-    allConfiguredPackageNames,
-    allConfiguredNamespaces,
-    formatResults,
-    isMgmt,
-    isDataPlane,
+  const results = PackageNameResultsSchema.parse({
+    projects,
     prNumber: payload.pull_request.number,
-    action: payload.action,
-  };
+  });
 
-  const runnerTemp = process.env.RUNNER_TEMP;
-  if (!runnerTemp) {
-    throw new Error("RUNNER_TEMP environment variable is required");
-  }
-  const resultsPath = join(runnerTemp, "package-name-results.json");
-  await writeFile(resultsPath, JSON.stringify(results, null, 2));
-  core.setOutput("results", "true");
-  core.setOutput("results_path", resultsPath);
+  await writePackageNameResults(core, results);
 }

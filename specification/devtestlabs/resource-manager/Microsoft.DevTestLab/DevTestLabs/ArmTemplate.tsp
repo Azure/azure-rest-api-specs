@@ -33,6 +33,7 @@ model ArmTemplate is Azure.ResourceManager.ProxyResource<
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ArmTemplate tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ArmTemplates {
   /**
@@ -44,6 +45,7 @@ interface ArmTemplates {
       /**
        * Specify the $expand query. Example: 'properties($select=displayName)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ArmTemplates.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }

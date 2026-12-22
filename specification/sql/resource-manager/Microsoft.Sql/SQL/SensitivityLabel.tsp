@@ -14,6 +14,7 @@ namespace Microsoft.Sql;
 /**
  * A sensitivity label.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SensitivityLabel resource does not expose the standard ARM LIST operation."
 @parentResource(DatabaseColumn)
 model SensitivityLabel
   is Azure.ResourceManager.ProxyResource<SensitivityLabelProperties> {

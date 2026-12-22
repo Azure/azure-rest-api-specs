@@ -116,17 +116,7 @@ For example:
        arm-types-dir: "{project-root}/../../../../common-types/resource-management"
    ```
 
-4. **Suppressions.yaml** - Update paths in suppressions:
-As GitHub recognize this refactor change as to add new API versions in the OpenAPI folder, in order to make sure the TypeSpec requirement check pass. we need to have a suppressions.yaml under serviceName folder
-and add suppression one by one like this
-```
-- tool: TypeSpecRequirement
-  path: ./preview/2022-01-01-preview/*.json
-  reason: Brownfield service not ready to migrate
-- tool: TypeSpecRequirement
-  path: ./stable/2025-01-01/*.json
-  reason: Brownfield service not ready to migrate
-```
+4. **TypeSpec Requirement** - The TypeSpec Requirement check cannot be suppressed. Move existing API versions with `git mv`, so Git detects them as renames, and keep each version identifier unchanged. Relocated existing versions are then exempt automatically. Do not add `TypeSpecRequirement` entries to `suppressions.yaml`; they are ignored.
 
 
 ## The impact to ongoing PRs

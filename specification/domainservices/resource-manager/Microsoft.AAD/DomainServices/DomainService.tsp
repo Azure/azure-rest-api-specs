@@ -45,12 +45,14 @@ interface DomainServices {
   /**
    * The Get Domain Service operation retrieves a json representation of the Domain Service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get Domain Service")
   get is ArmResourceRead<DomainService, Error = CloudError>;
 
   /**
    * The Create Domain Service operation creates a new domain service with the specified parameters. If the specific service already exists, then any patchable properties will be updated and any immutable properties will remain unchanged.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create or Update Domain Service (PUT Resource)")
@@ -73,6 +75,8 @@ interface DomainServices {
   /**
    * The Update Domain Service operation can be used to update the existing deployment. The update call only supports the properties listed in the PATCH body.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Update Domain Service (PATCH Resource)")
   @patch(#{ implicitOptionality: false })
@@ -91,6 +95,7 @@ interface DomainServices {
   /**
    * The Delete Domain Service operation deletes an existing Domain Service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Delete Domain Service (DELETE Resource)")
   delete is ArmResourceDeleteWithoutOkAsync<
     DomainService,
@@ -104,6 +109,7 @@ interface DomainServices {
   /**
    * The List Domain Services in Resource Group operation lists all the domain services available under the given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List Domain Services in Resource Group")
   listByResourceGroup is ArmResourceListByParent<
     DomainService,
@@ -114,6 +120,7 @@ interface DomainServices {
   /**
    * The List Domain Services in Subscription operation lists all the domain services available under the given subscription (and across all resource groups within that subscription).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List Domain Services in Subscription")
   list is ArmListBySubscription<
     DomainService,
@@ -124,6 +131,7 @@ interface DomainServices {
   /**
    * Unsuspend a suspended Domain Service resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Unsuspend Domain Service")
   unsuspend is ArmResourceActionSync<
     DomainService,

@@ -30,16 +30,19 @@ interface AzureMonitorPrivateLinkScopes {
   /**
    * Returns a Azure Monitor PrivateLinkScope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   get is ArmResourceRead<AzureMonitorPrivateLinkScope>;
 
   /**
    * Creates (or updates) a Azure Monitor PrivateLinkScope. Note: You cannot specify a different value for InstrumentationKey nor AppId in the Put operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   createOrUpdate is ArmResourceCreateOrReplaceSync<AzureMonitorPrivateLinkScope>;
 
   /**
    * Updates an existing PrivateLinkScope's tags. To update other fields use the CreateOrUpdate method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     AzureMonitorPrivateLinkScope,
@@ -49,11 +52,13 @@ interface AzureMonitorPrivateLinkScopes {
   /**
    * Deletes a Azure Monitor PrivateLinkScope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   delete is ArmResourceDeleteWithoutOkAsync<AzureMonitorPrivateLinkScope>;
 
   /**
    * Gets a list of Azure Monitor PrivateLinkScopes within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   listByResourceGroup is ArmResourceListByParent<AzureMonitorPrivateLinkScope>;
 
   /**

@@ -1,5 +1,5 @@
 import { SWAGGER_SUPPRESSION_TOOLS } from "@azure-tools/specs-shared/swagger-suppressions";
-import { getSuppressionsForTools } from "@azure-tools/suppressions";
+import { getSuppressionsForTools, isWholeToolSuppression } from "@azure-tools/suppressions";
 import { resolve } from "node:path";
 import { pathExists } from "./util.ts";
 
@@ -26,9 +26,7 @@ export async function getUnsuppressedSwaggers(
       [SWAGGER_SUPPRESSION_TOOLS.lintDiff, SWAGGER_SUPPRESSION_TOOLS.all],
       absoluteSwaggerPath,
     );
-    const isSuppressed = suppressions.some(
-      (suppression) => !suppression.rules?.length && !suppression.subRules?.length,
-    );
+    const isSuppressed = suppressions.some(isWholeToolSuppression);
 
     if (isSuppressed) {
       console.log(`Skipping suppressed Swagger file: ${swaggerPath}`);

@@ -14,6 +14,7 @@ namespace Microsoft.Sql;
 /**
  * Maintenance windows.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published MaintenanceWindows resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @singleton("current")
 @parentResource(Database)
@@ -53,6 +54,7 @@ interface MaintenanceWindowsOperationGroup {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: database maintenance settings use the existing maintenanceWindows/current singleton PUT path."
   @tag("MaintenanceWindows")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     MaintenanceWindows,

@@ -13,6 +13,7 @@ namespace Microsoft.KeyVault;
 /**
  * Deleted vault information with extended details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedVault resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @parentResource(SubscriptionLocationResource)
 model DeletedVault
@@ -30,11 +31,13 @@ interface DeletedVaults {
   /**
    * Gets the deleted Azure key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDeleted is ArmResourceRead<DeletedVault, Error = CloudError>;
 
   /**
    * Permanently deletes the specified vault. aka Purges the deleted Azure key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("purge")
   purgeDeleted is ArmResourceActionAsyncBase<
     DeletedVault,

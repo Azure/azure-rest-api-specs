@@ -102,6 +102,7 @@ interface VirtualEndpoints {
   /**
    * Updates a pair of virtual endpoints for a server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   @useFinalStateVia("azure-async-operation")
   update is ArmCustomPatchAsync<
