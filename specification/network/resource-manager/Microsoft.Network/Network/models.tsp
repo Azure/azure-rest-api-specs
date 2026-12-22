@@ -10234,14 +10234,14 @@ model HubIPAddresses {
   /**
    * Public IPv6 addresses associated with azure firewall. This field is optional.
    */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "The Network REST contract defines this property as 'publicIPv6s'; preserve the service-defined wire name."
   @added(Versions.v2026_07_01)
   publicIPv6s?: HubPublicIPAddresses;
 
   /**
    * Private IPv6 Address associated with azure firewall.
    */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "The Network REST contract defines this property as 'privateIPv6Address'; preserve the service-defined wire name."
   @added(Versions.v2026_07_01)
   privateIPv6Address?: string;
 }
