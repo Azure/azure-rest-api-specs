@@ -1,9 +1,7 @@
 import "@azure-tools/typespec-azure-core";
-import "@azure-tools/typespec-client-generator-core";
 import "@typespec/rest";
 import "./models.tsp";
 
-using Azure.ClientGenerator.Core;
 using TypeSpec.Http;
 
 namespace WebPubSubService {
@@ -114,14 +112,12 @@ namespace WebPubSubService {
       /**
        * Roles that the connection with the generated token will have.
        */
-      @clientName("roles", "javascript")
       @query(#{ explode: true })
       role?: string[];
 
       /**
        * The expire time of the generated token.
        */
-      @clientName("expirationTimeInMinutes", "javascript")
       @minValue(1)
       @query
       minutesToExpire?: int32 = 60;
@@ -129,7 +125,6 @@ namespace WebPubSubService {
       /**
        * Groups that the connection will join when it connects.
        */
-      @clientName("groups", "javascript")
       @query(#{ explode: true })
       group?: string[];
 
@@ -190,7 +185,6 @@ namespace WebPubSubService {
       /**
        * Excluded connection Ids.
        */
-      @clientName("excludedConnections", "javascript")
       @query(#{ explode: true })
       excluded?: string[];
 
@@ -454,7 +448,6 @@ namespace WebPubSubService {
       /**
        * Excluded connection Ids
        */
-      @clientName("excludedConnections", "javascript")
       @query(#{ explode: true })
       excluded?: string[];
 
@@ -513,7 +506,6 @@ namespace WebPubSubService {
       group: string;
 
       /** The maximum number of connections to include in a single response. It should be between 1 and 200. */
-      @clientName("maxPageSize", "javascript")
       @maxValue(200)
       @minValue(1)
       @query
