@@ -1,3 +1,4 @@
+import "@typespec/http";
 import "@typespec/rest";
 import "@typespec/versioning";
 import "@azure-tools/typespec-azure-resource-manager";
@@ -5,10 +6,29 @@ import "@azure-tools/typespec-azure-resource-manager";
 import "./ResiliencyAgentConversation.tsp";
 
 using Azure.ResourceManager;
+using TypeSpec.Http;
 using TypeSpec.Rest;
 using TypeSpec.Versioning;
 
 namespace Microsoft.AzureResilienceManagement;
+
+/** The entity tag returned when reading or writing a conversation file. */
+@added(Versions.v2027_01_01_preview)
+model ResiliencyAgentConversationFileEtagHeader {
+  /** The current opaque entity tag. */
+  @header("ETag")
+  eTag: string;
+}
+
+/** The content of a file in a resiliency agent conversation. */
+@added(Versions.v2027_01_01_preview)
+model ResiliencyAgentConversationFileContentResult {
+  /** UTF-8 text or base64-encoded binary content, depending on the MIME type. */
+  content: string;
+
+  /** The MIME type of the returned content. */
+  mimeType?: string;
+}
 
 /** A file scoped to one resiliency agent conversation. */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "The file contract exposes the standard optional ARM etag envelope property for optimistic concurrency."

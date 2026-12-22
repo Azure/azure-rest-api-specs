@@ -1,4 +1,3 @@
-import "@typespec/http";
 import "@typespec/rest";
 import "@typespec/versioning";
 import "@azure-tools/typespec-azure-resource-manager";
@@ -7,29 +6,10 @@ import "./models/agents/ResiliencyAgentConversationFile.tsp";
 
 using Azure.ResourceManager;
 using Azure.ResourceManager.CommonTypes;
-using TypeSpec.Http;
 using TypeSpec.Rest;
 using TypeSpec.Versioning;
 
 namespace Microsoft.AzureResilienceManagement;
-
-/** The entity tag returned when reading or writing a conversation file. */
-@added(Versions.v2027_01_01_preview)
-model ResiliencyAgentConversationFileEtagHeader {
-  /** The current opaque entity tag. */
-  @header("ETag")
-  eTag: string;
-}
-
-/** The content of a file in a resiliency agent conversation. */
-@added(Versions.v2027_01_01_preview)
-model ResiliencyAgentConversationFileContentResult {
-  /** UTF-8 text or base64-encoded binary content, depending on the MIME type. */
-  content: string;
-
-  /** The MIME type of the returned content. */
-  mimeType?: string;
-}
 
 @armResourceOperations
 @added(Versions.v2027_01_01_preview)
