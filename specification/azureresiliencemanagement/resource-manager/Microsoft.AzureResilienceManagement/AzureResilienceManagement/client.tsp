@@ -404,6 +404,9 @@ model RecoveryConfigProfileUpdate {
 );
 
 // Include multi-level discriminated database workload configs for C# generation.
+// Workaround for https://github.com/Azure/typespec-azure/issues/6491.
+// Remove after upgrading to TCGC that discovers the database hierarchy without explicit usage.
+// Related SDK discriminator workarounds: https://github.com/microsoft/typespec/issues/12905.
 @@usage(DatabaseRecoveryConfig, Usage.input | Usage.output, "csharp");
 @@usage(
   SqlDatabaseInAzureVmRecoveryConfig,
