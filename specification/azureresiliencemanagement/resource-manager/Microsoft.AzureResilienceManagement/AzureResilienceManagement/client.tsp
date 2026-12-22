@@ -289,7 +289,7 @@ using TypeSpec.Versioning;
 );
 @@clientName(
   UnifiedResilienceItemGoalRequirement.required,
-  "IsZonalResiliencyRequired",
+  "IsRequired",
   "csharp"
 );
 
@@ -405,7 +405,7 @@ model RecoveryConfigProfileUpdate {
 
 // Include multi-level discriminated database workload configs for C# generation.
 // Workaround for https://github.com/Azure/typespec-azure/issues/6491.
-// Remove after upgrading to TCGC that discovers the database hierarchy without explicit usage.
+// Remove after upgrading to a client generator core that discovers the database hierarchy without explicit usage.
 // Related SDK discriminator workarounds: https://github.com/microsoft/typespec/issues/12905.
 @@usage(DatabaseRecoveryConfig, Usage.input | Usage.output, "csharp");
 @@usage(
@@ -419,7 +419,7 @@ model RecoveryConfigProfileUpdate {
 
 // C#-scoped naming adjustments for 2026-11-30-preview recovery config profile types.
 @@clientName(RecoveryType.CreateNewVM, "CreateNewVm", "csharp");
-@@clientName(CopyOptions, "FileShareCopyOption", "csharp");
+@@clientName(CopyOptions, "FileShareRecoveryCopyOption", "csharp");
 @@clientName(FileShareRecoveryConfig.copyOptions, "CopyOption", "csharp");
 @@clientName(OverwriteOptions, "DatabaseOverwriteOption", "csharp");
 @@clientName(RecoveryPointPolicy.backupType, "backupTypes", "csharp");
