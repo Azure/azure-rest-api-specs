@@ -6520,6 +6520,15 @@
             "minLength": 1,
             "maxLength": 63,
             "pattern": "^[a-zA-Z0-9]$|^[a-zA-Z0-9][-_a-zA-Z0-9]{0,61}[a-zA-Z0-9]$"
+          },
+          {
+            "name": "parameters",
+            "in": "body",
+            "description": "How to rotate the certificates. Without a body, the defaults apply.",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/RotateClusterCertificatesRequest"
+            }
           }
         ],
         "responses": {
@@ -6550,6 +6559,9 @@
         "x-ms-examples": {
           "Rotate Cluster Certificates": {
             "$ref": "./examples/ManagedClustersRotateClusterCertificates.json"
+          },
+          "Rotate Cluster Certificates with the rolling strategy": {
+            "$ref": "./examples/ManagedClustersRotateClusterCertificates_Rolling.json"
           }
         },
         "x-ms-long-running-operation-options": {
@@ -17931,6 +17943,40 @@
             "name": "ReadOnly",
             "value": "ReadOnly",
             "description": "Only \\*\\/read RBAC permissions allowed on the managed node resource group"
+          }
+        ]
+      }
+    },
+    "RotateClusterCertificatesRequest": {
+      "type": "object",
+      "description": "The request body of rotateClusterCertificates.",
+      "properties": {
+        "rotateStrategy": {
+          "$ref": "#/definitions/RotateStrategy",
+          "description": "How the cluster CA is rotated. The default is Recreate."
+        }
+      }
+    },
+    "RotateStrategy": {
+      "type": "string",
+      "description": "How rotateClusterCertificates rotates the cluster CA.",
+      "enum": [
+        "Rolling",
+        "Recreate"
+      ],
+      "x-ms-enum": {
+        "name": "RotateStrategy",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Rolling",
+            "value": "Rolling",
+            "description": "Keep the old cluster CA trusted until every node trusts the new one, then remove it. Requires the RollingCaRotationPreview preview feature."
+          },
+          {
+            "name": "Recreate",
+            "value": "Recreate",
+            "description": "Replace the cluster CA at once and restart the control plane and nodes with only the new CA trusted. This is the default."
           }
         ]
       }

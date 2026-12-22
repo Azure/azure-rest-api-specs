@@ -69,6 +69,35 @@ model AgentPoolAvailableVersionsPropertiesAgentPoolVersionsItem {
 }
 
 /**
+ * The request body of rotateClusterCertificates.
+ */
+@added(Versions.v2027_01_02_preview)
+model RotateClusterCertificatesRequest {
+  /**
+   * How the cluster CA is rotated. The default is Recreate.
+   */
+  rotateStrategy?: RotateStrategy;
+}
+
+/**
+ * How rotateClusterCertificates rotates the cluster CA.
+ */
+@added(Versions.v2027_01_02_preview)
+union RotateStrategy {
+  string,
+
+  /**
+   * Keep the old cluster CA trusted until every node trusts the new one, then remove it. Requires the RollingCaRotationPreview preview feature.
+   */
+  Rolling: "Rolling",
+
+  /**
+   * Replace the cluster CA at once and restart the control plane and nodes with only the new CA trusted. This is the default.
+   */
+  Recreate: "Recreate",
+}
+
+/**
  * A run command request
  */
 model RunCommandRequest {
@@ -481,13 +510,29 @@ interface ManagedClusters {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Keeping both 202 and 204 responses for passing the lintdiff validator. See https://github.com/Azure/azure-openapi-validator/issues/809"
   @tag("ManagedClusters")
   @summary("Rotates the certificates of a managed cluster.")
-  rotateClusterCertificates is ArmResourceActionAsync<
-    ManagedCluster,
-    void,
-    NoContentResponse,
-    LroHeaders = ArmLroLocationHeader<FinalResult = void> &
-      Azure.Core.Foundations.RetryAfterHeader
-  >;
+  @returnsDoc("Azure operation completed successfully.")
+  @autoRoute
+  @armResourceAction(ManagedCluster)
+  @post
+  rotateClusterCertificates(
+    ...ResourceInstanceParameters<ManagedCluster>,
+
+    /**
+     * How to rotate the certificates. Without a body, the defaults apply.
+     */
+    @renamedFrom(Versions.v2027_01_02_preview, "body")
+    @typeChangedFrom(Versions.v2027_01_02_preview, void)
+    @madeOptional(Versions.v2027_01_02_preview)
+    @bodyRoot
+    parameters?: RotateClusterCertificatesRequest,
+  ):
+    | ArmAcceptedLroResponse<
+        "Resource operation accepted.",
+        ArmLroLocationHeader<FinalResult = void> &
+          Azure.Core.Foundations.RetryAfterHeader
+      >
+    | NoContentResponse
+    | ErrorResponse;
 
   /**
    * Aborts the currently running operation on the managed cluster. The Managed Cluster will be moved to a Canceling state and eventually to a Canceled state when cancellation finishes. If the operation completes before cancellation can take place, a 409 error code is returned.
