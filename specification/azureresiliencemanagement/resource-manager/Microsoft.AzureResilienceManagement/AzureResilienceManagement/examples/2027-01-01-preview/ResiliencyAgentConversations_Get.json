@@ -1,0 +1,36 @@
+{
+  "title": "Get a resiliency agent conversation",
+  "operationId": "ResiliencyAgentConversations_Get",
+  "parameters": {
+    "subscriptionId": "12345678-1234-1234-1234-123456789012",
+    "resourceGroupName": "MyResourceGroup",
+    "api-version": "2027-01-01-preview",
+    "resiliencyAgentName": "contoso-resiliency-agent",
+    "conversationId": "conv-zone-review-001"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/MyResourceGroup/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/contoso-resiliency-agent/conversations/conv-zone-review-001",
+        "name": "conv-zone-review-001",
+        "type": "Microsoft.AzureResilienceManagement/resiliencyAgents/conversations",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "metadata": {
+            "topic": "zone-redundancy-review"
+          },
+          "createdAt": 1796119200,
+          "conversationId": "conv-zone-review-001"
+        },
+        "systemData": {
+          "createdBy": "admin@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-12-01T10:00:00.000Z",
+          "lastModifiedBy": "admin@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-12-01T10:00:00.000Z"
+        }
+      }
+    }
+  }
+}

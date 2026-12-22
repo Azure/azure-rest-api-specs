@@ -1,0 +1,45 @@
+{
+  "title": "List items in a resiliency agent conversation",
+  "operationId": "ResiliencyAgentConversations_ListItems",
+  "parameters": {
+    "subscriptionId": "12345678-1234-1234-1234-123456789012",
+    "resourceGroupName": "MyResourceGroup",
+    "api-version": "2027-01-01-preview",
+    "resiliencyAgentName": "contoso-resiliency-agent",
+    "conversationId": "conv-zone-review-001"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "msg-001",
+            "type": "message",
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Which production resources are not zone redundant?"
+              }
+            ],
+            "status": "completed"
+          },
+          {
+            "id": "msg-002",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Two production resources are deployed to a single zone: sql-prod-01 and vm-app-03.",
+                "annotations": []
+              }
+            ],
+            "status": "completed"
+          }
+        ],
+        "nextLink": "https://management.azure.com/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/MyResourceGroup/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/contoso-resiliency-agent/conversations/conv-zone-review-001/listItems?api-version=2027-01-01-preview&$skipToken=page2"
+      }
+    }
+  }
+}

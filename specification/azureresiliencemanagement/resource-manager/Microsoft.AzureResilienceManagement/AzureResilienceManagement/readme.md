@@ -31,6 +31,15 @@ openapi-subtype: rpaas
 tag: package-2026-10-01
 ```
 
+### Tag: package-2027-01-01-preview
+
+These settings apply only when `--tag=package-2027-01-01-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-2027-01-01-preview'
+input-file:
+  - preview/2027-01-01-preview/openapi.json
+```
+
 ### Tag: package-2026-12-31-preview
 
 These settings apply only when `--tag=package-2026-12-31-preview` is specified on the command line.
@@ -179,7 +188,7 @@ directive:
       https://github.com/Azure/azure-rest-api-specs/pull/47089#discussion_r4209716799.
 ```
 
-```yaml $(tag) == 'package-2026-12-31-preview'
+```yaml $(tag) == 'package-2026-12-31-preview' || $(tag) == 'package-2027-01-01-preview'
 directive:
   - suppress: GuidUsage
     from: openapi.json
@@ -189,4 +198,50 @@ directive:
       These are Azure subscription identifiers, which are GUIDs.
       Carried forward from package-2026-11-30-preview; see
       https://github.com/Azure/azure-rest-api-specs/pull/47089#discussion_r4209716799.
+```
+
+```yaml $(tag) == 'package-2027-01-01-preview'
+suppressions:
+  - code: RepeatedPathInfo
+    from: openapi.json
+    where:
+      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/{resiliencyAgentName}/conversations/{conversationId}"].put.parameters[4]
+      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/{resiliencyAgentName}/responses/{responseId}"].put.parameters[4]
+    reason: The service returns conversationId and responseId as read-only runtime identifiers. The PUT examples omit these properties from the request bodies, but the OpenAPI v2 operations reuse the response schemas, so the validator treats them as request fields.
+  - code: ParametersInPost
+    from: openapi.json
+    where:
+      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/{resiliencyAgentName}/conversations/{conversationId}/listItems"].post.parameters
+      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureResilienceManagement/resiliencyAgents/{resiliencyAgentName}/responses/{responseId}/listItems"].post.parameters
+    reason: The listItems actions are pageable POST operations whose opaque $skipToken remains in the query string. To continue, the client repeats the bodyless POST at the returned nextLink.
+  - code: AvoidAdditionalProperties
+    from: openapi.json
+    where:
+      - $.definitions.ResiliencyAgentConversationProperties.properties.metadata
+      - $.definitions.ResiliencyAgentConversationUpdateProperties.properties.metadata
+      - $.definitions.ResiliencyAgentResponseProperties.properties.metadata
+      - $.definitions.ResiliencyAgentResponseUpdateProperties.properties.metadata
+    reason: Conversation and response metadata are OpenAI-aligned string-to-string dictionaries, so fixed property names cannot represent the user-defined keys allowed by the wire contract.
+  - code: AvoidAdditionalProperties
+    from: openapi.json
+    where: $.definitions.ResiliencyAgentConversationItem
+    reason: Conversation item properties remain intentionally dynamic in this preview to support OpenAI-aligned item shapes. The schema models the common type discriminator and optional service-assigned id.
+  - code: DefinitionsPropertiesNamesCamelCase
+    from: openapi.json
+    where:
+      - $.definitions.ResiliencyAgentResponseProperties.properties.incomplete_details
+      - $.definitions.ResiliencyAgentResponseUsage.properties.input_tokens
+      - $.definitions.ResiliencyAgentResponseUsage.properties.input_tokens_details
+      - $.definitions.ResiliencyAgentResponseUsage.properties.output_tokens
+      - $.definitions.ResiliencyAgentResponseUsage.properties.output_tokens_details
+      - $.definitions.ResiliencyAgentResponseUsage.properties.total_tokens
+      - $.definitions.ResiliencyAgentResponseInputTokenDetails.properties.cached_tokens
+      - $.definitions.ResiliencyAgentResponseOutputTokenDetails.properties.reasoning_tokens
+    reason: These response and usage fields preserve their established OpenAI wire names. TypeSpec emits camelCase x-ms-client-name values so generated Azure SDK properties remain idiomatic without changing the service payload.
+  - code: PatchBodyParametersSchema
+    from: openapi.json
+    where:
+      - $.paths["/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}"].patch.parameters[3].schema.properties.properties
+      - $.paths["/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryConfigProfiles/{recoveryConfigProfileName}"].patch.parameters[4].schema.properties.properties
+    reason: The existing recovery plan and recovery configuration profile PATCH contracts use resiliencyType and workloadType, respectively, to select the request subtype.
 ```
