@@ -32,10 +32,7 @@ model JobSubmission {
 /** A single-file artifact upload. */
 @added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
 model JobArtifactUpload {
-  /**
-   * Up to 4 MiB, stored unchanged. A nonblank filename is required but ignored for storage.
-   * Circuit visualization expects UTF-8 QDK JSON.
-   */
+  /** File up to 4 MiB, stored unchanged. A nonblank filename is required. */
   artifact: HttpPart<TypeSpec.Http.File>;
 }
 

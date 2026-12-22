@@ -879,7 +879,7 @@
       },
       "put": {
         "operationId": "JobStorage_CreateOrReplaceArtifact",
-        "description": "Creates (201) or replaces (200) a supplemental artifact in any job state. Requires workspace job write permission.\nReturns 409 for custom or noncanonical containers, incompatible blobs, or job data references\nthat cannot be resolved or point to the upload destination.",
+        "description": "Creates (201) or replaces (200) an artifact in any job state.\nUnsafe or incompatible destinations return 409.",
         "consumes": [
           "multipart/form-data"
         ],
@@ -932,7 +932,7 @@
           {
             "name": "path",
             "in": "path",
-            "description": "Only circuitDiagram is supported (case-sensitive).",
+            "description": "Only circuitDiagram (case-sensitive).",
             "required": true,
             "type": "string",
             "x-ms-client-name": "artifactId"
@@ -940,7 +940,7 @@
           {
             "name": "artifact",
             "in": "formData",
-            "description": "Up to 4 MiB, stored unchanged. A nonblank filename is required but ignored for storage.\nCircuit visualization expects UTF-8 QDK JSON.",
+            "description": "File up to 4 MiB, stored unchanged. A nonblank filename is required.",
             "required": true,
             "type": "file"
           }
