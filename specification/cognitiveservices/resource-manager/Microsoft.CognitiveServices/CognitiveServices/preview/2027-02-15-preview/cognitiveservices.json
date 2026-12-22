@@ -14094,7 +14094,7 @@
         "tags": [
           "ManagedComputeCapacityReservations"
         ],
-        "description": "Atomically detaches the deployments attached to the specified managed compute capacity\nreservation, keeping them as standalone pay-as-you-go deployments, releases the reservation's\nunused capacity and quota, and deletes the reservation. If the service cannot safely hand over\nthe backing capacity of running deployments, the operation fails with\n`409 ReservationReleaseUnavailable` and the reservation remains intact.",
+        "description": "Atomically detaches the deployments attached to the specified managed compute capacity\nreservation, keeping them as standalone pay-as-you-go deployments, releases the reservation's\nunused capacity and quota, and deletes the reservation. If the service cannot safely hand over\nthe backing capacity of running deployments, the operation fails with\n`409 ReservationReleaseUnavailable` and the reservation remains intact. For each detached\ndeployment, `properties.reservationId` is cleared and `properties.growReservation` is reset to\n`false`.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -22425,7 +22425,7 @@
         },
         "growReservation": {
           "type": "boolean",
-          "description": "Whether the deployment may grow its reservation. When `true` and `properties.reservationId` is\nset, create, replace (PUT), and scale-out (PATCH) operations grow the reservation by the\nmissing accelerator count if the additional demand exceeds its free capacity. Setting\n`growReservation` to `true` requires `properties.reservationId`; otherwise the request fails\nwith `400 InvalidReservationOperation`. Defaults to `false`.",
+          "description": "Whether the deployment may grow its reservation. When `true` and `properties.reservationId` is\nset, create, replace (PUT), and scale-out (PATCH) operations grow the reservation by the\nmissing accelerator count if the additional demand exceeds its free capacity. Setting\n`growReservation` to `true` requires `properties.reservationId`; otherwise the request fails\nwith `400 InvalidReservationOperation`. Defaults to `false`. Reset to `false` when `release`\ndetaches the deployment.",
           "default": false
         }
       },

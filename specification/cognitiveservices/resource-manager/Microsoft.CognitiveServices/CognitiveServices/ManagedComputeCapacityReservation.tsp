@@ -276,7 +276,9 @@ interface ManagedComputeCapacityReservations {
    * reservation, keeping them as standalone pay-as-you-go deployments, releases the reservation's
    * unused capacity and quota, and deletes the reservation. If the service cannot safely hand over
    * the backing capacity of running deployments, the operation fails with
-   * `409 ReservationReleaseUnavailable` and the reservation remains intact.
+   * `409 ReservationReleaseUnavailable` and the reservation remains intact. For each detached
+   * deployment, `properties.reservationId` is cleared and `properties.growReservation` is reset to
+   * `false`.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "LRO POST with no response body requires 202+204 per Swagger LintDiff PostResponseCodes rule"
   release is ArmResourceActionAsync<

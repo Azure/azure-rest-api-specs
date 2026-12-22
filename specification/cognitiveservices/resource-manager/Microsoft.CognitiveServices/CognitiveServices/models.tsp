@@ -7230,7 +7230,8 @@ model ManagedComputeDeploymentProperties {
    * set, create, replace (PUT), and scale-out (PATCH) operations grow the reservation by the
    * missing accelerator count if the additional demand exceeds its free capacity. Setting
    * `growReservation` to `true` requires `properties.reservationId`; otherwise the request fails
-   * with `400 InvalidReservationOperation`. Defaults to `false`.
+   * with `400 InvalidReservationOperation`. Defaults to `false`. Reset to `false` when `release`
+   * detaches the deployment.
    */
   @added(Versions.v2027_02_15_preview)
   growReservation?: boolean = false;
