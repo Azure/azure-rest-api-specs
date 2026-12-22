@@ -1058,3 +1058,164 @@ a:hover {
   color: var(--muted);
   user-select: none;
 }
+
+.wire-attempt-explorer {
+  margin-bottom: 20px;
+}
+
+.wire-selector-label {
+  margin: 10px 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wire-selector-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.wire-selector-btn {
+  padding: 5px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.wire-selector-btn:hover,
+.wire-selector-btn:focus-visible {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.wire-selector-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.12);
+}
+
+.wire-exchange-detail {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.wire-exchange-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.http-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.http-status-success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.http-status-redirect {
+  color: #854d0e;
+  background: #fef9c3;
+}
+
+.http-status-error {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.wire-target-url {
+  display: block;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.wire-failure-reason {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  border-left: 3px solid #ef4444;
+  border-radius: 5px;
+  background: #fff1f2;
+  color: #881337;
+  font-size: 12px;
+}
+
+.wire-body-grid,
+.wire-header-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wire-body-panel {
+  min-width: 0;
+}
+
+.wire-body-panel h5 {
+  margin: 6px 0;
+  font-size: 12px;
+}
+
+.wire-empty {
+  min-height: 48px;
+  padding: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.wire-header-grid {
+  margin-top: 10px;
+}
+
+.wire-headers {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-subtle);
+}
+
+.wire-headers summary {
+  padding: 8px 10px;
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wire-headers[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.wire-headers .json-code-view {
+  max-height: 260px;
+  border-radius: 0 0 7px 7px;
+}
+
+@media (max-width: 900px) {
+  .wire-body-grid,
+  .wire-header-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

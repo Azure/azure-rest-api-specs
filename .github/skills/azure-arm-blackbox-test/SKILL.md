@@ -180,4 +180,6 @@ node .github/skills/azure-arm-blackbox-test/scripts/cli.ts generate-examples \
      --work-dir <work-dir>
    ```
 
+   The dashboard keeps generated positive 2xx examples separate from sanitized live evidence. Discrepancy cards link to the exact recorded exchange when available, and operation details expose sanitized request/response payloads for successful and non-2xx attempts.
+
 3. Consult [references/behavioral-discrepancy-rules.md](references/behavioral-discrepancy-rules.md) to summarize the API coverage percentage, parameter coverage, detected TypeSpec-vs-service behavioral discrepancies (with `.tsp:line` citations), generated real-life examples, and the path to `<work-dir>/report-html/index.html`. Do not modify `.tsp` files.

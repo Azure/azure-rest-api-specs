@@ -955,6 +955,19 @@ export const REPORT_PORTAL_APP_JS = `(function () {
       for (const st of targetStatuses) {
         addTarget(\`responses.\${st}\`);
       }
+    } else if (rule === "SCHEMA-REQUEST-REJECTED" || rule === "ERROR-ENVELOPE-DRIFT") {
+      for (const st of targetStatuses) {
+        const bodyObj = responsesObj[st]?.body;
+        if (bodyObj && typeof bodyObj === "object" && bodyObj.error?.code !== undefined) {
+          addTarget(\`responses.\${st}.body.error.code\`);
+        } else {
+          addTarget(\`responses.\${st}.body\`);
+        }
+      }
+    } else if (rule === "LRO-FINAL-STATE-DRIFT") {
+      for (const st of targetStatuses) {
+        addTarget(\`responses.\${st}.body\`);
+      }
     } else if (rule === "PAGEABLE-CONTRACT-DRIFT") {
       const itemName = ev.declaredPageable?.itemName || "value";
       for (const st of targetStatuses) {
@@ -1051,6 +1064,270 @@ export const REPORT_PORTAL_APP_JS = `(function () {
       .join("");
   }
 
+  function resolveDiscrepancyWireTargets(discrepancy, exchange, section) {
+    if (!discrepancy || !exchange) return [];
+    const status = String(exchange.response?.status ?? "");
+    const syntheticExample = {
+      parameters: {
+        body: exchange.request?.body,
+      },
+      responses: {
+        [status]: {
+          headers: exchange.response?.headers || {},
+          body: exchange.response?.body,
+        },
+      },
+    };
+    const targets = resolveDiscrepancyExampleTargets(discrepancy, syntheticExample);
+    const prefixes =
+      section === "request-body"
+        ? ["parameters.body"]
+        : section === "response-body"
+          ? [\`responses.\${status}.body\`]
+          : section === "response-headers"
+            ? [\`responses.\${status}.headers\`]
+            : [];
+    const mapped = [];
+    for (const target of targets) {
+      for (const prefix of prefixes) {
+        if (target.path === prefix) {
+          mapped.push({ ...target, path: "", lowerPath: "" });
+        } else if (target.path.startsWith(\`\${prefix}.\`)) {
+          const path = target.path.slice(prefix.length + 1);
+          mapped.push({ ...target, path, lowerPath: path.toLowerCase() });
+        }
+      }
+    }
+    return mapped;
+  }
+
+  function renderJsonPayloadHtml(value, targets, ariaLabel) {
+    if (value === undefined || value === null || value === "") {
+      return '<div class="wire-empty">No body returned.</div>';
+    }
+    const lines = formatJsonLinesWithPaths(value);
+    let pinnedCount = 0;
+    const rows = lines
+      .map((ln) => {
+        const isPinned =
+          ln.path.length > 0 &&
+          (targets || []).some((target) =>
+            target.caseInsensitive
+              ? ln.lowerPath === target.lowerPath
+              : ln.path === target.path,
+          );
+        if (isPinned) pinnedCount++;
+        return \`<div class="json-line\${isPinned ? " highlight" : ""}" data-json-line="\${ln.lineNum}"><span class="json-ln">\${ln.lineNum}</span><span>\${esc(ln.text)}</span></div>\`;
+      })
+      .join("");
+    return \`<div class="json-code-view\${pinnedCount > 0 ? " has-pinned" : ""}" aria-label="\${esc(ariaLabel)}">\${rows}</div>\`;
+  }
+
+  function renderHeadersDetailsHtml(title, headers, targets, prefix) {
+    const headerObj = headers && typeof headers === "object" ? headers : {};
+    const count = Object.keys(headerObj).length;
+    return \`
+      <details class="wire-headers">
+        <summary>\${esc(title)} (\${count})</summary>
+        \${renderJsonPayloadHtml(headerObj, targets || [], \`\${prefix} \${title}\`)}
+      </details>
+    \`;
+  }
+
+  function renderLiveExchangeDetailHtml(attempt, exchange, discrepancy, prefix) {
+    if (!attempt || !exchange) {
+      return '<div class="muted">No correlated live exchange is available.</div>';
+    }
+    const status = Number(exchange.response?.status) || 0;
+    const statusClass = status >= 400 ? "error" : status >= 300 ? "redirect" : "success";
+    const requestTargets = resolveDiscrepancyWireTargets(
+      discrepancy,
+      exchange,
+      "request-body",
+    );
+    const responseTargets = resolveDiscrepancyWireTargets(
+      discrepancy,
+      exchange,
+      "response-body",
+    );
+    const responseHeaderTargets = resolveDiscrepancyWireTargets(
+      discrepancy,
+      exchange,
+      "response-headers",
+    );
+    const responseBody =
+      exchange.response?.body !== undefined
+        ? exchange.response.body
+        : exchange.response?.rawTextSnippet;
+    return \`
+      <div class="wire-exchange-detail" data-wire-detail="\${esc(prefix)}">
+        <div class="wire-exchange-meta">
+          <span class="badge badge-neutral">Attempt \${Number(attempt.sequence)}</span>
+          <span class="badge badge-neutral">\${esc(attempt.scenario || "default")}</span>
+          <span class="badge badge-neutral">\${esc(exchange.step)}</span>
+          <span class="verb verb-\${esc(exchange.request?.method || "")}">\${esc(exchange.request?.method || "")}</span>
+          <span class="http-status http-status-\${statusClass}">HTTP \${status}</span>
+          <span class="muted">\${Number(exchange.durationMs) || 0} ms</span>
+        </div>
+        <code class="route-code wire-target-url">\${esc(exchange.request?.sanitizedUrl || "")}</code>
+        \${attempt.failureReason ? \`<div class="wire-failure-reason"><strong>Probe result:</strong> \${esc(attempt.failureReason)}</div>\` : ""}
+        <div class="wire-body-grid">
+          <section class="wire-body-panel">
+            <h5>Request Body</h5>
+            \${renderJsonPayloadHtml(exchange.request?.body, requestTargets, "Sanitized request body")}
+          </section>
+          <section class="wire-body-panel">
+            <h5>Response Body</h5>
+            \${renderJsonPayloadHtml(responseBody, responseTargets, "Sanitized response body")}
+          </section>
+        </div>
+        <div class="wire-header-grid">
+          \${renderHeadersDetailsHtml("Request Headers", exchange.request?.headers, [], "Sanitized")}
+          \${renderHeadersDetailsHtml("Response Headers", exchange.response?.headers, responseHeaderTargets, "Sanitized")}
+        </div>
+      </div>
+    \`;
+  }
+
+  function findWireEvidence(op, discrepancy) {
+    const ref = Array.isArray(discrepancy?.wireEvidenceRefs)
+      ? discrepancy.wireEvidenceRefs[0]
+      : null;
+    if (!ref || !Array.isArray(op?.wireAttempts)) return null;
+    const attempt = op.wireAttempts.find((item) => item.attemptId === ref.attemptId);
+    const exchange = attempt?.exchanges?.[Number(ref.exchangeIndex)];
+    return attempt && exchange ? { attempt, exchange, ref } : null;
+  }
+
+  function getDefaultWireSelection(op, requestedRef) {
+    const attempts = Array.isArray(op?.wireAttempts) ? op.wireAttempts : [];
+    if (attempts.length === 0) return null;
+    let attempt = requestedRef
+      ? attempts.find((item) => item.attemptId === requestedRef.attemptId)
+      : null;
+    if (!attempt && op.status === "failed_service_error") {
+      attempt = [...attempts]
+        .reverse()
+        .find((item) => item.exchanges.some((exchange) => Number(exchange.response?.status) >= 400));
+    }
+    attempt = attempt || attempts[attempts.length - 1];
+    let exchangeIndex =
+      requestedRef && attempt.attemptId === requestedRef.attemptId
+        ? Number(requestedRef.exchangeIndex)
+        : 0;
+    if (op.status === "failed_service_error" && !requestedRef) {
+      const failedExchangeIndex = attempt.exchanges.findIndex(
+        (exchange) => Number(exchange.response?.status) >= 400,
+      );
+      if (failedExchangeIndex >= 0) {
+        exchangeIndex = failedExchangeIndex;
+      }
+    }
+    if (!Number.isInteger(exchangeIndex) || exchangeIndex < 0 || !attempt.exchanges[exchangeIndex]) {
+      exchangeIndex = 0;
+    }
+    return { attemptId: attempt.attemptId, exchangeIndex };
+  }
+
+  function renderWireAttemptExplorerHtml(op, requestedRef) {
+    const attempts = Array.isArray(op?.wireAttempts) ? op.wireAttempts : [];
+    if (attempts.length === 0) {
+      return '<p class="muted">No live request/response payload was recorded for this operation.</p>';
+    }
+    const selected = getDefaultWireSelection(op, requestedRef);
+    return \`
+      <div class="wire-attempt-explorer" data-wire-explorer>
+        <div class="wire-selector-label">Attempts</div>
+        <div class="wire-selector-row" role="tablist" aria-label="Probe attempts">
+          \${attempts
+            .map((attempt) => {
+              const lastStatus = attempt.exchanges[attempt.exchanges.length - 1]?.response?.status;
+              const active = selected?.attemptId === attempt.attemptId;
+              return \`
+                <button type="button" class="wire-selector-btn\${active ? " active" : ""}" data-wire-attempt-select="\${esc(attempt.attemptId)}" aria-selected="\${active ? "true" : "false"}">
+                  #\${Number(attempt.sequence)} · \${esc(attempt.scenario || "default")}\${lastStatus ? \` · HTTP \${Number(lastStatus)}\` : ""}
+                </button>
+              \`;
+            })
+            .join("")}
+        </div>
+        \${attempts
+          .map((attempt) => {
+            const attemptActive = selected?.attemptId === attempt.attemptId;
+            const selectedExchange =
+              attemptActive && selected ? selected.exchangeIndex : 0;
+            return \`
+              <div class="wire-attempt-panel\${attemptActive ? "" : " hidden"}" data-wire-attempt-panel="\${esc(attempt.attemptId)}">
+                <div class="wire-selector-label">Exchange steps</div>
+                <div class="wire-selector-row" role="tablist" aria-label="HTTP exchange steps">
+                  \${attempt.exchanges
+                    .map((exchange, exchangeIndex) => {
+                      const active = selectedExchange === exchangeIndex;
+                      return \`
+                        <button type="button" class="wire-selector-btn\${active ? " active" : ""}" data-wire-exchange-select="\${exchangeIndex}" aria-selected="\${active ? "true" : "false"}">
+                          \${esc(exchange.step)} · HTTP \${Number(exchange.response?.status) || 0}
+                        </button>
+                      \`;
+                    })
+                    .join("")}
+                </div>
+                \${attempt.exchanges
+                  .map(
+                    (exchange, exchangeIndex) => \`
+                      <div class="wire-exchange-panel\${selectedExchange === exchangeIndex ? "" : " hidden"}" data-wire-exchange-panel="\${exchangeIndex}">
+                        \${renderLiveExchangeDetailHtml(attempt, exchange, null, \`\${attempt.attemptId}-\${exchangeIndex}\`)}
+                      </div>
+                    \`,
+                  )
+                  .join("")}
+              </div>
+            \`;
+          })
+          .join("")}
+      </div>
+    \`;
+  }
+
+  function bindWireAttemptExplorer(container) {
+    if (!container) return;
+    container.querySelectorAll("[data-wire-explorer]").forEach((explorer) => {
+      explorer.querySelectorAll("[data-wire-attempt-select]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const attemptId = button.getAttribute("data-wire-attempt-select");
+          explorer.querySelectorAll("[data-wire-attempt-select]").forEach((item) => {
+            const active = item === button;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          explorer.querySelectorAll("[data-wire-attempt-panel]").forEach((panel) => {
+            panel.classList.toggle(
+              "hidden",
+              panel.getAttribute("data-wire-attempt-panel") !== attemptId,
+            );
+          });
+        });
+      });
+      explorer.querySelectorAll("[data-wire-attempt-panel]").forEach((attemptPanel) => {
+        attemptPanel.querySelectorAll("[data-wire-exchange-select]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const exchangeIndex = button.getAttribute("data-wire-exchange-select");
+            attemptPanel.querySelectorAll("[data-wire-exchange-select]").forEach((item) => {
+              const active = item === button;
+              item.classList.toggle("active", active);
+              item.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            attemptPanel.querySelectorAll("[data-wire-exchange-panel]").forEach((panel) => {
+              panel.classList.toggle(
+                "hidden",
+                panel.getAttribute("data-wire-exchange-panel") !== exchangeIndex,
+              );
+            });
+          });
+        });
+      });
+    });
+  }
+
   function renderDiscrepancies(services) {
     const catSelect = document.getElementById("discCategoryFilter");
     const categoryFilter = catSelect ? catSelect.value : "all";
@@ -1127,37 +1404,40 @@ export const REPORT_PORTAL_APP_JS = `(function () {
         snippetGroupMap.set(groupId, d);
         const refs = getNormalizedSourceRefs(d);
         const defaultIdx = findDefaultSnippetIndex(refs);
-        const cat = d.category || "Inconsistency Between API Behavior and API Spec";
         const catBadge = d.category
           ? \`<span class="badge badge-category">\${esc(d.category)}</span>\`
           : "";
         const sourceRefsHtml = renderSourceRefChipsHtml(d, groupId, defaultIdx);
         const snippetHtml = renderTypeSpecSnippetHtml(d, groupId, defaultIdx);
-        const isInconsistency = cat === "Inconsistency Between API Behavior and API Spec";
-        const op = isInconsistency ? findOperationByIds(d.serviceId, d.operationId) : null;
-        const examples = op && Array.isArray(op.examples) ? op.examples : [];
+        const op = findOperationByIds(d.serviceId, d.operationId);
+        const liveEvidence = findWireEvidence(op, d);
         let liveBoxHtml;
-        if (isInconsistency && examples.length > 0) {
+        if (liveEvidence) {
           liveBoxHtml = \`
             <div
               class="disc-box disc-box-interactive"
-              data-live-example-toggle="\${idx}"
+              data-live-exchange-toggle="\${idx}"
               role="button"
               tabindex="0"
               aria-expanded="false"
-              title="Click to show or hide redacted live example"
+              title="Click to show or hide the sanitized live exchange"
             >
               <div class="disc-box-header">
                 <span class="mini-metric-label">Actual Live Wire Behavior</span>
-                <span class="disc-live-toggle-hint" data-toggle-hint>Show redacted example ▾</span>
+                <span class="disc-live-toggle-hint" data-toggle-hint>Show live exchange ▾</span>
               </div>
               <div>\${esc(d.actualWireBehavior)}</div>
-              <div class="disc-inline-example hidden" data-live-example-panel>
-                \${renderInlineExamplesHtml(examples, d)}
+              <div class="disc-inline-example hidden" data-live-exchange-panel>
+                \${renderLiveExchangeDetailHtml(
+                  liveEvidence.attempt,
+                  liveEvidence.exchange,
+                  d,
+                  \`disc-\${pageMeta.page}-\${idx}\`,
+                )}
               </div>
             </div>
           \`;
-        } else if (isInconsistency && op) {
+        } else if (op) {
           liveBoxHtml = \`
             <div
               class="disc-box disc-box-interactive"
@@ -1169,7 +1449,7 @@ export const REPORT_PORTAL_APP_JS = `(function () {
             >
               <div class="disc-box-header">
                 <span class="mini-metric-label">Actual Live Wire Behavior</span>
-                <span class="disc-live-toggle-hint">Inspect wire trace ↗</span>
+                <span class="disc-live-toggle-hint">Inspect operation attempts ↗</span>
               </div>
               <div>\${esc(d.actualWireBehavior)}</div>
             </div>
@@ -1189,7 +1469,7 @@ export const REPORT_PORTAL_APP_JS = `(function () {
                 <span class="badge badge-\${esc(d.severity)}">\${esc(String(d.severity).toUpperCase())}</span>
                 \${catBadge}
                 <strong><code>\${esc(d.ruleId)}</code></strong> —
-                <button type="button" class="op-link-btn" data-disc-open-svc="\${esc(d.serviceId)}" data-disc-open-op="\${esc(d.operationId)}" title="Inspect live wire exchanges and example"><code>\${esc(d.operationId)}</code></button>
+                <button type="button" class="op-link-btn" data-disc-open-svc="\${esc(d.serviceId)}" data-disc-open-op="\${esc(d.operationId)}"\${liveEvidence ? \` data-disc-open-attempt="\${esc(liveEvidence.ref.attemptId)}" data-disc-open-exchange="\${Number(liveEvidence.ref.exchangeIndex)}"\` : ""} title="Inspect live wire attempts and generated examples"><code>\${esc(d.operationId)}</code></button>
               </div>
               <span class="version-tag">\${esc(d.providerNamespace)} @ \${esc(d.apiVersion)}</span>
             </div>
@@ -1210,9 +1490,9 @@ export const REPORT_PORTAL_APP_JS = `(function () {
 
     bindSourceRefSwitchers(container, snippetGroupMap);
 
-    container.querySelectorAll("[data-live-example-toggle]").forEach((box) => {
+    container.querySelectorAll("[data-live-exchange-toggle]").forEach((box) => {
       const toggle = () => {
-        const panel = box.querySelector("[data-live-example-panel]");
+        const panel = box.querySelector("[data-live-exchange-panel]");
         const hint = box.querySelector("[data-toggle-hint]");
         if (!panel) return;
         const willExpand = panel.classList.contains("hidden");
@@ -1220,9 +1500,7 @@ export const REPORT_PORTAL_APP_JS = `(function () {
         box.classList.toggle("expanded", willExpand);
         box.setAttribute("aria-expanded", willExpand ? "true" : "false");
         if (hint) {
-          hint.textContent = willExpand
-            ? "Hide redacted example ▴"
-            : "Show redacted example ▾";
+          hint.textContent = willExpand ? "Hide live exchange ▴" : "Show live exchange ▾";
         }
         if (willExpand) {
           requestAnimationFrame(() => centerPinnedLinesInPanel(panel));
@@ -1243,7 +1521,7 @@ export const REPORT_PORTAL_APP_JS = `(function () {
         });
       });
       box.addEventListener("click", (evt) => {
-        if (evt.target instanceof Element && evt.target.closest("[data-live-example-panel]")) {
+        if (evt.target instanceof Element && evt.target.closest("[data-live-exchange-panel]")) {
           return;
         }
         const sel = window.getSelection ? window.getSelection() : null;
@@ -1267,6 +1545,12 @@ export const REPORT_PORTAL_APP_JS = `(function () {
           el.getAttribute("data-disc-open-svc"),
           el.getAttribute("data-disc-open-op"),
           el,
+          el.getAttribute("data-disc-open-attempt")
+            ? {
+                attemptId: el.getAttribute("data-disc-open-attempt"),
+                exchangeIndex: Number(el.getAttribute("data-disc-open-exchange") || "0"),
+              }
+            : null,
         );
       };
       el.addEventListener("click", open);
@@ -1305,7 +1589,7 @@ export const REPORT_PORTAL_APP_JS = `(function () {
     return [...drawer.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
   }
 
-  function openOperationDrawer(serviceId, operationId, triggerEl) {
+  function openOperationDrawer(serviceId, operationId, triggerEl, requestedRef = null) {
     const svc = state.bundle.services.find((s) => s.serviceId === serviceId);
     const op = svc?.operations.find((o) => o.operationId === operationId);
     if (!svc || !op) return;
@@ -1352,6 +1636,7 @@ export const REPORT_PORTAL_APP_JS = `(function () {
           </div>
         \`
         : "";
+    const wireExplorerHtml = renderWireAttemptExplorerHtml(op, requestedRef);
 
     const exampleHtml =
       op.examples.length > 0
@@ -1373,12 +1658,12 @@ export const REPORT_PORTAL_APP_JS = `(function () {
                     ? \`<span class="badge badge-passed">OAV-Complete [\${esc(obsCodes)}]</span>\`
                     : "";
               return \`
-                <h4>Sanitized Live Example: <code>\${esc(ex.name)}.json</code> \${oavBadge}</h4>
+                <h4>Generated Positive 2xx Example: <code>\${esc(ex.name)}.json</code> \${oavBadge}</h4>
                 <pre class="code-pre">\${esc(JSON.stringify(ex.content, null, 2))}</pre>
               \`;
             })
             .join("")
-        : '<p class="muted">No positive 2xx live example recorded for this operation.</p>';
+        : '<p class="muted">No positive 2xx generated example recorded for this operation.</p>';
 
     const drawerSnippetGroupMap = new Map();
     const discHtml =
@@ -1429,6 +1714,8 @@ export const REPORT_PORTAL_APP_JS = `(function () {
       \${op.blockerReason ? \`<div class="disc-card blocking" style="margin-bottom:14px"><strong>Blocker:</strong> \${esc(op.blockerReason)}</div>\` : ""}
       \${discHtml}
       \${wireHtml}
+      <h4>Sanitized Live Request / Response Attempts</h4>
+      \${wireExplorerHtml}
       <h4>Parameters &amp; Request Body Properties (\${op.parameters.length})</h4>
       <div class="table-wrap" style="margin-bottom:18px">
         <table class="data-table">
@@ -1460,10 +1747,12 @@ export const REPORT_PORTAL_APP_JS = `(function () {
           </tbody>
         </table>
       </div>
+      <h4>Generated Positive 2xx Examples</h4>
       \${exampleHtml}
     \`;
 
     bindSourceRefSwitchers(document.getElementById("drawerBody"), drawerSnippetGroupMap);
+    bindWireAttemptExplorer(document.getElementById("drawerBody"));
 
     setBackgroundInert(true);
     document.getElementById("drawerBackdrop").classList.remove("hidden");
@@ -1553,7 +1842,7 @@ export const REPORT_PORTAL_APP_JS = `(function () {
         .slice(
           0,
           19,
-        )} UTC · Click any operation row to inspect wire exchanges, parameters & sanitized live examples\`;
+        )} UTC · Click any operation row to inspect sanitized live attempts, parameters & generated examples\`;
 
       document.getElementById("loadingState").classList.add("hidden");
       document.getElementById("dashboardContent").classList.remove("hidden");

@@ -38,12 +38,16 @@ import {
   type SanitizeContext,
 } from "./sanitize-example.ts";
 import { loadProjectedTypeSpecService } from "./typespec-loader.ts";
-import type {
-  ApiQualityCategory,
-  CoverageLedger,
-  OperationContract,
-  TypeSpecSourceReference,
-  TypeSpecSourceSnippet,
+import {
+  DISCREPANCY_RULES,
+  type ApiQualityCategory,
+  type BehavioralDiscrepancy,
+  type CoverageLedger,
+  type OperationContract,
+  type ProbeTrace,
+  type TypeSpecSourceReference,
+  type TypeSpecSourceSnippet,
+  type WireHttpExchange,
 } from "./types.ts";
 
 export const LOCAL_HTML_REPORT_DIRNAME = "report-html";
@@ -79,6 +83,40 @@ export interface PortalWireStepSummary {
   sanitizedUrl: string;
 }
 
+export interface PortalWireExchangeDetail {
+  step: string;
+  timestamp: string;
+  durationMs: number;
+  request: {
+    method: string;
+    sanitizedUrl: string;
+    headers: Record<string, unknown>;
+    body?: unknown;
+  };
+  response: {
+    status: number;
+    headers: Record<string, unknown>;
+    body?: unknown;
+    rawTextSnippet?: unknown;
+  };
+}
+
+export interface PortalWireAttemptDetail {
+  attemptId: string;
+  sequence: number;
+  scenario: string;
+  expectError: boolean;
+  probeSucceeded?: boolean;
+  failureReason?: string;
+  exchanges: PortalWireExchangeDetail[];
+}
+
+export interface PortalWireEvidenceRef {
+  attemptId: string;
+  exchangeIndex: number;
+  step: string;
+}
+
 export interface PortalOperationEntry {
   operationId: string;
   method: string;
@@ -104,6 +142,7 @@ export interface PortalOperationEntry {
   parameterStats: ParameterCoverageStats;
   parameters: ParameterCoverageItem[];
   wireSteps: PortalWireStepSummary[];
+  wireAttempts: PortalWireAttemptDetail[];
   examples: Array<{
     name: string;
     content: unknown;
@@ -137,6 +176,7 @@ export interface PortalDiscrepancyEntry {
   specExpectation: string;
   actualWireBehavior: string;
   evidence: Record<string, unknown>;
+  wireEvidenceRefs?: PortalWireEvidenceRef[];
 }
 
 export interface PortalServiceEntry {
@@ -691,6 +731,200 @@ function formatPreSanitizedPreview(val: unknown, isSecretField: boolean): string
   return rawStr.length > 72 ? `${rawStr.slice(0, 69)}...` : rawStr;
 }
 
+function sanitizeWireUrl(url: string, opCtx: SanitizeContext): string {
+  const sanitizedFullUrl = String(sanitizePayload(url, opCtx));
+  try {
+    const parsed = new URL(sanitizedFullUrl);
+    return `${parsed.pathname}${parsed.search}`.replace(/%3Credacted%3E/gi, "<redacted>");
+  } catch {
+    return sanitizedFullUrl;
+  }
+}
+
+function getPortalAttemptId(trace: ProbeTrace): string {
+  return `attempt-${trace.sequence}`;
+}
+
+function sanitizeWireExchange(
+  exchange: WireHttpExchange,
+  opCtx: SanitizeContext,
+): PortalWireExchangeDetail {
+  return {
+    step: exchange.step,
+    timestamp: exchange.timestamp,
+    durationMs: exchange.durationMs,
+    request: {
+      method: exchange.request.method,
+      sanitizedUrl: sanitizeWireUrl(exchange.request.url, opCtx),
+      headers: sanitizePayload(exchange.request.headers, opCtx) as Record<string, unknown>,
+      ...(exchange.request.body !== undefined
+        ? { body: sanitizePayload(exchange.request.body, opCtx) }
+        : {}),
+    },
+    response: {
+      status: exchange.response.status,
+      headers: sanitizePayload(exchange.response.headers, opCtx) as Record<string, unknown>,
+      ...(exchange.response.body !== undefined
+        ? { body: sanitizePayload(exchange.response.body, opCtx) }
+        : {}),
+      ...(exchange.response.rawTextSnippet !== undefined
+        ? { rawTextSnippet: sanitizePayload(exchange.response.rawTextSnippet, opCtx) }
+        : {}),
+    },
+  };
+}
+
+function sanitizeWireAttempt(trace: ProbeTrace, opCtx: SanitizeContext): PortalWireAttemptDetail {
+  return {
+    attemptId: getPortalAttemptId(trace),
+    sequence: trace.sequence,
+    scenario: String(sanitizePayload(trace.scenario, opCtx)),
+    expectError: trace.expectError,
+    probeSucceeded: trace.probeSucceeded,
+    ...(trace.failureReason
+      ? { failureReason: String(sanitizePayload(trace.failureReason, opCtx)) }
+      : {}),
+    exchanges: trace.exchanges.map((exchange) => sanitizeWireExchange(exchange, opCtx)),
+  };
+}
+
+function getNumericEvidenceStatuses(evidence: Record<string, unknown>): Set<number> {
+  const statuses = new Set<number>();
+  for (const key of ["status", "statusCode", "initialStatus", "terminalStatus"]) {
+    const value = evidence[key];
+    if (typeof value === "number" && Number.isFinite(value)) {
+      statuses.add(value);
+    } else if (typeof value === "string" && /^\d{3}$/.test(value)) {
+      statuses.add(Number(value));
+    }
+  }
+  const issues = evidence.issues;
+  if (Array.isArray(issues)) {
+    for (const issue of issues) {
+      if (!issue || typeof issue !== "object") continue;
+      const status = (issue as Record<string, unknown>).statusCode;
+      if (typeof status === "number" && Number.isFinite(status)) {
+        statuses.add(status);
+      }
+    }
+  }
+  return statuses;
+}
+
+function getEvidenceErrorCode(evidence: Record<string, unknown>): string | undefined {
+  const errorBody = evidence.errorBody;
+  if (!errorBody || typeof errorBody !== "object") {
+    return undefined;
+  }
+  const error = (errorBody as Record<string, unknown>).error;
+  if (!error || typeof error !== "object") {
+    return undefined;
+  }
+  const code = (error as Record<string, unknown>).code;
+  return typeof code === "string" && code.length > 0 ? code : undefined;
+}
+
+function getResponseErrorCode(exchange: WireHttpExchange): string | undefined {
+  const body = exchange.response.body;
+  if (!body || typeof body !== "object") {
+    return undefined;
+  }
+  const error = (body as Record<string, unknown>).error;
+  if (!error || typeof error !== "object") {
+    return undefined;
+  }
+  const code = (error as Record<string, unknown>).code;
+  return typeof code === "string" && code.length > 0 ? code : undefined;
+}
+
+function getPreferredEvidenceSteps(discrepancy: BehavioralDiscrepancy): string[] {
+  if (discrepancy.ruleId === DISCREPANCY_RULES.PAGEABLE_CONTRACT_DRIFT) {
+    const pageIndex = discrepancy.evidence.pageIndex;
+    return typeof pageIndex === "number" && pageIndex > 1
+      ? ["next-page"]
+      : ["initial", "next-page"];
+  }
+  if (
+    discrepancy.ruleId === DISCREPANCY_RULES.LRO_FINAL_STATE_DRIFT ||
+    discrepancy.ruleId === DISCREPANCY_RULES.PROVISIONING_STATE_DRIFT
+  ) {
+    return ["final-get", "poll", "initial"];
+  }
+  if (discrepancy.ruleId === DISCREPANCY_RULES.ROUNDTRIP_MUTABILITY_DRIFT) {
+    return ["final-get", "initial"];
+  }
+  return ["initial"];
+}
+
+function findWireEvidenceRefs(
+  discrepancy: BehavioralDiscrepancy,
+  operationTraces: ProbeTrace[],
+): PortalWireEvidenceRef[] {
+  const statuses = getNumericEvidenceStatuses(discrepancy.evidence);
+  const errorCode = getEvidenceErrorCode(discrepancy.evidence);
+  const preferredSteps = getPreferredEvidenceSteps(discrepancy);
+  const candidates: Array<{
+    trace: ProbeTrace;
+    exchange: WireHttpExchange;
+    exchangeIndex: number;
+    score: number;
+  }> = [];
+
+  for (const trace of operationTraces) {
+    const traceHasRule = trace.discrepancies.some((item) => {
+      if (item.ruleId !== discrepancy.ruleId) {
+        return false;
+      }
+      if (item.summary === discrepancy.summary) {
+        return true;
+      }
+      const itemStatuses = getNumericEvidenceStatuses(item.evidence);
+      if (statuses.size > 0 && [...itemStatuses].some((status) => statuses.has(status))) {
+        return true;
+      }
+      const itemErrorCode = getEvidenceErrorCode(item.evidence);
+      return Boolean(errorCode && itemErrorCode === errorCode);
+    });
+    for (let exchangeIndex = 0; exchangeIndex < trace.exchanges.length; exchangeIndex++) {
+      const exchange = trace.exchanges[exchangeIndex];
+      const statusMatches = statuses.size === 0 || statuses.has(exchange.response.status);
+      const exchangeErrorCode = getResponseErrorCode(exchange);
+      const errorCodeMatches = !errorCode || exchangeErrorCode === errorCode;
+      const preferredStepIndex = preferredSteps.indexOf(exchange.step);
+      if (!traceHasRule && statuses.size === 0 && !errorCode) {
+        continue;
+      }
+      if (!statusMatches || !errorCodeMatches) {
+        continue;
+      }
+      candidates.push({
+        trace,
+        exchange,
+        exchangeIndex,
+        score:
+          (traceHasRule ? 100 : 0) +
+          (statuses.has(exchange.response.status) ? 40 : 0) +
+          (errorCode && exchangeErrorCode === errorCode ? 60 : 0) +
+          (preferredStepIndex >= 0 ? 20 - preferredStepIndex : 0) +
+          trace.sequence / 100_000,
+      });
+    }
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+  const best = candidates[0];
+  if (!best) {
+    return [];
+  }
+  return [
+    {
+      attemptId: getPortalAttemptId(best.trace),
+      exchangeIndex: best.exchangeIndex,
+      step: best.exchange.step,
+    },
+  ];
+}
+
 function serializeSafeJsonForInlineScript(data: unknown): string {
   return JSON.stringify(data, null, 2)
     .replace(/</g, "\\u003c")
@@ -931,26 +1165,19 @@ async function aggregateServiceRunForHtml(
     const latestPositiveTrace =
       positiveOrAttemptedTraces[positiveOrAttemptedTraces.length - 1] ??
       opTraces[opTraces.length - 1];
+    const wireAttempts = opTraces.map((trace) => sanitizeWireAttempt(trace, opCtx));
     const sourceInfo = normalizeSourceInfo(
       contract.sourceLocation?.file,
       contract.sourceLocation?.line,
     );
 
     const wireSteps: PortalWireStepSummary[] = (latestPositiveTrace?.exchanges ?? []).map((ex) => {
-      const sanitizedFullUrl = String(sanitizePayload(ex.request.url, opCtx));
-      let displayUrl = sanitizedFullUrl;
-      try {
-        const u = new URL(sanitizedFullUrl);
-        displayUrl = `${u.pathname}${u.search}`.replace(/%3Credacted%3E/gi, "<redacted>");
-      } catch {
-        // Keep sanitized URL string if non-standard.
-      }
       return {
         step: ex.step,
         method: ex.request.method,
         status: ex.response.status,
         durationMs: ex.durationMs,
-        sanitizedUrl: displayUrl,
+        sanitizedUrl: sanitizeWireUrl(ex.request.url, opCtx),
       };
     });
 
@@ -983,6 +1210,7 @@ async function aggregateServiceRunForHtml(
       parameterStats: summarizeParamStats(paramItems),
       parameters: paramItems,
       wireSteps,
+      wireAttempts,
       examples: examplesByOp.get(opId) ?? [],
     });
   }
@@ -1028,6 +1256,14 @@ async function aggregateServiceRunForHtml(
         sanitizePayload(d.evidence, opCtx),
         ledger.typespecProjectDir,
       ) as Record<string, unknown>,
+      ...(contract
+        ? {
+            wireEvidenceRefs: findWireEvidenceRefs(
+              d,
+              traces.filter((trace) => trace.operationId === d.operationId),
+            ),
+          }
+        : {}),
     };
   });
 

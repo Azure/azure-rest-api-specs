@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import * as crypto from "node:crypto";
 import * as fs from "node:fs";
 import * as http from "node:http";
@@ -1315,6 +1316,7 @@ interface PrivateConns {
     let baseUrl = "";
     let createdVaultName = "";
     let emptyGetMode = false;
+    let rejectNextVaultPut = true;
     const failDeleteLro = true;
     let slowFixtureMode = true;
     const v2RgStore = new Map<string, Record<string, unknown>>();
@@ -1511,6 +1513,19 @@ interface PrivateConns {
           return;
         }
         if (method === "PUT") {
+          if (rejectNextVaultPut) {
+            rejectNextVaultPut = false;
+            res.writeHead(400, { "Content-Type": "application/json" });
+            res.end(
+              JSON.stringify({
+                error: {
+                  code: "PolicyRejected",
+                  message: "The valid request was rejected by an undocumented live policy.",
+                },
+              }),
+            );
+            return;
+          }
           createdVaultName = vName;
           res.writeHead(200, { "Content-Type": "application/json" });
           // PUT echoes persistedFlag, whereas subsequent GET drops it (#26/#27)!
@@ -1619,6 +1634,32 @@ interface PrivateConns {
     ).toBe(true);
     const reportAfterNeg = await buildSummaryReport(workDir);
     expect(reportAfterNeg.report.coverageSummary.testedOperations).toBe(0);
+
+    // A TypeSpec-valid request rejected with 400 is retained as live evidence, then a later retry succeeds.
+    const rejectedPut = await executeOperationProbe({
+      workDir,
+      bearerToken: MOCK_TOKEN,
+      input: {
+        operationId: "Vaults_CreateOrUpdate",
+        scenario: "policy-rejected",
+        body: {
+          location: "eastus",
+          properties: {
+            retentionSeconds: 3600,
+            persistedFlag: "rejected-before-create",
+            primaryCred: { opaqueMaterial: "REJECTED_REQUEST_SECRET" },
+            secondaryCred: { opaqueMaterial: "REJECTED_SECONDARY_SECRET" },
+            credList: [{ opaqueMaterial: "REJECTED_ARRAY_SECRET" }],
+          },
+        },
+      },
+    });
+    expect(rejectedPut.trace.probeSucceeded).toBe(false);
+    expect(
+      rejectedPut.trace.discrepancies.some(
+        (d) => d.ruleId === DISCREPANCY_RULES.SCHEMA_REQUEST_REJECTED,
+      ),
+    ).toBe(true);
 
     // PUT without pathOrUrl auto-interpolates pathTemplate; out-of-range @minValue(3600) on property is caught (#28/#29)!
     const putProbe = await executeOperationProbe({
@@ -2067,6 +2108,10 @@ interface PrivateConns {
     expect(stylesText).toContain(".json-line.highlight");
     expect(stylesText).toContain(".pin-jump-btn");
     expect(stylesText).toContain(".tsp-snippet");
+    expect(stylesText).toContain(".wire-body-grid");
+    expect(stylesText).toContain(".wire-selector-btn");
+    expect(stylesText).toContain(".http-status-error");
+    expect(stylesText).toContain("@media (max-width: 900px)");
     const appJsText = fs.readFileSync(path.join(finalReport.htmlDir!, "assets", "app.js"), "utf8");
     expect(appJsText).toContain("renderPaginationBar");
     expect(appJsText).toContain("paginateItems");
@@ -2079,6 +2124,14 @@ interface PrivateConns {
     expect(appJsText).toContain("formatJsonLinesWithPaths");
     expect(appJsText).toContain("resolveDiscrepancyExampleTargets");
     expect(appJsText).toContain("centerPinnedLineInCodeBox");
+    expect(appJsText).toContain("renderLiveExchangeDetailHtml");
+    expect(appJsText).toContain("bindWireAttemptExplorer");
+    expect(appJsText).toContain("Show live exchange");
+    expect(appJsText).toContain("Generated Positive 2xx Examples");
+    execFileSync(process.execPath, [
+      "--check",
+      path.join(finalReport.htmlDir!, "assets", "app.js"),
+    ]);
 
     // Verify symbol-level AST provenance on SCHEMA-RESPONSE-DRIFT (every ref has a snippet, and operation ref contains complete declaration)!
     const listSchemaDisc = finalReport.report.discrepancies.find(
@@ -2099,6 +2152,53 @@ interface PrivateConns {
     );
     expect(portalDataText).not.toContain(tempRoot.replace(/\\/g, "/"));
     expect(portalDataText).not.toContain(tempRoot.replace(/\\/g, "\\\\"));
+    const portalData = JSON.parse(portalDataText) as {
+      services: Array<{
+        operations: Array<{
+          operationId: string;
+          wireAttempts: Array<{
+            attemptId: string;
+            scenario: string;
+            exchanges: Array<{
+              request: { body?: unknown };
+              response: { status: number; body?: unknown };
+            }>;
+          }>;
+        }>;
+        discrepancies: Array<{
+          operationId: string;
+          ruleId: string;
+          wireEvidenceRefs?: Array<{ attemptId: string; exchangeIndex: number; step: string }>;
+        }>;
+      }>;
+    };
+    const portalVaultPut = portalData.services[0].operations.find(
+      (operation) => operation.operationId === "Vaults_CreateOrUpdate",
+    )!;
+    expect(portalVaultPut.wireAttempts.length).toBe(2);
+    const rejectedPortalAttempt = portalVaultPut.wireAttempts.find(
+      (attempt) => attempt.scenario === "policy-rejected",
+    )!;
+    expect(rejectedPortalAttempt.exchanges[0].response.status).toBe(400);
+    expect(JSON.stringify(rejectedPortalAttempt.exchanges[0].response.body)).toContain(
+      "PolicyRejected",
+    );
+    expect(JSON.stringify(rejectedPortalAttempt.exchanges[0].request.body)).not.toContain(
+      "REJECTED_REQUEST_SECRET",
+    );
+    expect(JSON.stringify(rejectedPortalAttempt.exchanges[0].request.body)).toContain("<redacted>");
+    const requestRejectedPortalDisc = portalData.services[0].discrepancies.find(
+      (discrepancy) =>
+        discrepancy.operationId === "Vaults_CreateOrUpdate" &&
+        discrepancy.ruleId === DISCREPANCY_RULES.SCHEMA_REQUEST_REJECTED,
+    )!;
+    expect(requestRejectedPortalDisc.wireEvidenceRefs).toEqual([
+      {
+        attemptId: rejectedPortalAttempt.attemptId,
+        exchangeIndex: 0,
+        step: "initial",
+      },
+    ]);
     expect(mdText).toContain("- **TypeSpec Provenance**:");
 
     // Verify API Quality Category classification & byCategory breakdown across all doc categories!
@@ -2169,6 +2269,9 @@ interface PrivateConns {
     expect(portalDataJs).not.toContain("REQ_PRIMARY_SECRET");
     expect(portalDataJs).not.toContain("RAW_PRIMARY_SECRET");
     expect(portalDataJs).not.toContain("TOP_SECRET_HEADER_MATERIAL");
+    expect(portalDataJs).not.toContain("REJECTED_REQUEST_SECRET");
+    expect(portalDataJs).not.toContain("REJECTED_SECONDARY_SECRET");
+    expect(portalDataJs).not.toContain("REJECTED_ARRAY_SECRET");
     expect(portalDataJs).not.toContain(REAL_SUB_ID);
   });
 
