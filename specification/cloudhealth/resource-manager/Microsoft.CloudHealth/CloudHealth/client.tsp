@@ -64,7 +64,7 @@ using Microsoft.CloudHealth;
 @@clientName(EntityCoordinates, "HealthModelEntityCoordinates", "csharp");
 @@clientName(
   EntityCoordinatesUpdate,
-  "HealthModelEntityCoordinatesContent",
+  "HealthModelEntityCoordinatesPatch",
   "csharp"
 );
 @@clientName(EntityImpact, "HealthModelEntityImpact", "csharp");
@@ -89,7 +89,7 @@ using Microsoft.CloudHealth;
 @@clientName(AggregationType, "HealthStateAggregationType", "csharp");
 @@clientName(AggregationUnit, "HealthStateAggregationUnit", "csharp");
 @@clientName(IconDefinition, "HealthModelEntityIcon", "csharp");
-@@clientName(IconDefinitionUpdate, "HealthModelEntityIconContent", "csharp");
+@@clientName(IconDefinitionUpdate, "HealthModelEntityIconPatch", "csharp");
 @@clientName(RefreshInterval, "EntitySignalRefreshInterval", "csharp");
 @@clientName(RefreshInterval.PT1M, "OneMinute", "csharp");
 @@clientName(RefreshInterval.PT5M, "FiveMinutes", "csharp");
