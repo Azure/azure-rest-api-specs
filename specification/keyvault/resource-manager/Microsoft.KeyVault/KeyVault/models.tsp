@@ -1890,7 +1890,10 @@ model MhsmNetworkRuleSet {
   defaultAction?: NetworkRuleAction;
 
   /**
-   * The public network IP address type for the managed HSM pool. If omitted when creating a pool, the default is IPv4. If omitted when updating/patching a pool, the existing value is preserved.
+   * The public network IP address type for the managed HSM pool.
+   * If omitted when creating a pool, the default is IPv4.
+   * If omitted from a PUT request that updates an existing pool, the existing value is preserved; it is not reset to IPv4.
+   * If omitted from a PATCH request, the existing value is preserved.
    */
   @Versioning.added(KeyVault.Versions.v2026_12_01)
   publicNetworkIpAddressType?: MhsmPublicNetworkIpAddressType;
@@ -1921,12 +1924,12 @@ union MhsmPublicNetworkIpAddressType {
   string,
 
   /**
-   * Only IPv4 addresses are supported.
+   * The public endpoint of the managed HSM pool is reachable over IPv4 only.
    */
   IPv4: "IPv4",
 
   /**
-   * Both IPv4 and IPv6 addresses are supported.
+   * The public endpoint of the managed HSM pool is reachable over both IPv4 and IPv6. This does not enable IPv6 firewall rules; ipRules accepts IPv4 addresses and ranges only.
    */
   DualStack: "DualStack",
 }
@@ -2238,17 +2241,8 @@ model CheckMhsmNameAvailabilityParameters {
   /**
    * The managed hsm name.
    */
-  @Versioning.typeChangedFrom(KeyVault.Versions.v2026_12_01, string)
-  name: ManagedHsmCheckName;
+  name: string;
 }
-
-/**
- * The managed hsm name to check for availability.
- */
-@Versioning.added(KeyVault.Versions.v2026_12_01)
-@maxLength(24)
-@pattern("^[A-Za-z]([A-Za-z0-9]|\\-[A-Za-z0-9])+$")
-scalar ManagedHsmCheckName extends string;
 
 /**
  * The CheckMhsmNameAvailability operation response.
@@ -2662,7 +2656,7 @@ model OperationListResult {
    * The URL to get the next set of operations.
    */
   @nextLink
-  nextLink?: string;
+  nextLink?: url;
 }
 /**
  * List of private endpoint connections associated with a managed HSM Pools

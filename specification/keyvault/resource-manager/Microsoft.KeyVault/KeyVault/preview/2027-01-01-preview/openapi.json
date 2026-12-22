@@ -3205,7 +3205,7 @@
       "description": "The parameters used to check the availability of the managed hsm name.",
       "properties": {
         "name": {
-          "$ref": "#/definitions/ManagedHsmCheckName",
+          "type": "string",
           "description": "The managed hsm name."
         }
       },
@@ -4102,7 +4102,7 @@
         },
         "publicNetworkIpAddressType": {
           "$ref": "#/definitions/MhsmPublicNetworkIpAddressType",
-          "description": "The public network IP address type for the managed HSM pool. If omitted when creating a pool, the default is IPv4. If omitted when updating/patching a pool, the existing value is preserved."
+          "description": "The public network IP address type for the managed HSM pool.\nIf omitted when creating a pool, the default is IPv4.\nIf omitted from a PUT request that updates an existing pool, the existing value is preserved; it is not reset to IPv4.\nIf omitted from a PATCH request, the existing value is preserved."
         },
         "ipRules": {
           "type": "array",
@@ -4431,12 +4431,6 @@
           "description": "The type of action."
         }
       }
-    },
-    "ManagedHsmCheckName": {
-      "type": "string",
-      "description": "The managed hsm name to check for availability.",
-      "maxLength": 24,
-      "pattern": "^[A-Za-z]([A-Za-z0-9]|\\-[A-Za-z0-9])+$"
     },
     "ManagedHsmError": {
       "type": "object",
@@ -5012,12 +5006,12 @@
           {
             "name": "IPv4",
             "value": "IPv4",
-            "description": "Only IPv4 addresses are supported."
+            "description": "The public endpoint of the managed HSM pool is reachable over IPv4 only."
           },
           {
             "name": "DualStack",
             "value": "DualStack",
-            "description": "Both IPv4 and IPv6 addresses are supported."
+            "description": "The public endpoint of the managed HSM pool is reachable over both IPv4 and IPv6. This does not enable IPv6 firewall rules; ipRules accepts IPv4 addresses and ranges only."
           }
         ]
       }
@@ -5162,6 +5156,7 @@
         },
         "nextLink": {
           "type": "string",
+          "format": "uri",
           "description": "The URL to get the next set of operations."
         }
       },
