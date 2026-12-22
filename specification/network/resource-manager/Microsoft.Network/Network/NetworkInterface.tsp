@@ -44,6 +44,7 @@ alias NetworkInterfaceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published NetworkInterface tracked resource does not expose a PATCH/PUT operation."
 @featureFile(Features.virtualNetwork)
 @armResourceOperations
 interface NetworkInterfaces {

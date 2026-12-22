@@ -39,6 +39,7 @@ model ProtectedItemResource is ProxyResource<ProtectedItem> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectedItemResource tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ProtectedItems {
   /**
@@ -175,6 +176,7 @@ interface ProtectedItemOperationStatusOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectedItemResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ProtectedItemOperationStatuses {
   /**
@@ -225,6 +227,7 @@ interface ProtectedItemOperationResultOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectedItemResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ProtectedItemOperationResults {
   /**

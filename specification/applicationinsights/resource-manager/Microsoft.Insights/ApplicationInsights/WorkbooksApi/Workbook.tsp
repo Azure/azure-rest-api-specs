@@ -181,6 +181,7 @@ alias WorkbookOperationGroupOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ErrorType = WorkbookError
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Workbook tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface WorkbookOperationGroup {
   /**

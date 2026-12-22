@@ -35,6 +35,7 @@ model ProtectionContainerResource is ProxyResource<ProtectionContainer> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectionContainerResource tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ProtectionContainers {
   /**
@@ -149,6 +150,7 @@ interface ProtectionContainerOperationResultOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectionContainerResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ProtectionContainerOperationResults {
   /**

@@ -38,6 +38,7 @@ model RecoveryPointResource is ProxyResource<RecoveryPoint> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RecoveryPointResource tracked resource does not expose a PUT operation."
 @armResourceOperations
 interface RecoveryPoints {
   /**

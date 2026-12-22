@@ -58,6 +58,7 @@ alias SoftwareUpdateConfigurationRunIdParameter = {
   softwareUpdateConfigurationRunId: string;
 };
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published AutomationAccount tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface AutomationAccounts {
   /**

@@ -357,6 +357,7 @@ interface DeletedAccountOps
       ResourceName = "CognitiveServicesDeletedAccount"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Account tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface DeletedAccounts {
   /**

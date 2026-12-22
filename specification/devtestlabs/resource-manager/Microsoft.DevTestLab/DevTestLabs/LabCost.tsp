@@ -32,6 +32,7 @@ model LabCost is Azure.ResourceManager.ProxyResource<LabCostProperties, false> {
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published LabCost tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "For backward compatibility"
 @armResourceOperations
 interface Costs {

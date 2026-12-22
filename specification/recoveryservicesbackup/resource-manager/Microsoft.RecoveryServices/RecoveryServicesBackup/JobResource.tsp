@@ -35,6 +35,7 @@ model JobResource is ProxyResource<Job> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published JobResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface JobDetails {
   /**
@@ -107,6 +108,7 @@ interface JobOperationResultsOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published JobResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface JobOperationResults {
   /**

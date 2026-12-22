@@ -95,6 +95,7 @@ alias GetOperationResultParameters = {
   asyncinfo: string = "true";
 };
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProvisioningServiceDescription tracked resource does not expose a PATCH/PUT operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 interface ProvisioningServiceDescriptionOperations {
   /**

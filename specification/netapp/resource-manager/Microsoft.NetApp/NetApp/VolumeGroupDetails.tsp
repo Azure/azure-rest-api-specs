@@ -203,6 +203,7 @@ model VolumeGroupVolumeProperties {
   properties: VolumeProperties;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published VolumeGroupDetails tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface VolumeGroups {
   /**

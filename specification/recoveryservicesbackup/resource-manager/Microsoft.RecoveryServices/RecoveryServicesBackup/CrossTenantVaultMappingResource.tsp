@@ -281,6 +281,7 @@ interface BackupProtectedItemsFromCrossTenantVault {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectedItemResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -354,6 +355,7 @@ interface CrossTenantVaultRecoveryPoints {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RecoveryPointResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -500,6 +502,7 @@ alias RecoveryPointOperationResultsFromCrossTenantVaultOps = Azure.ResourceManag
   ResourceName = "RecoveryPointOperationResultsFromCrossTenantVault"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RecoveryPointResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -623,6 +626,7 @@ alias ProtectedItemOperationResultsFromCrossTenantVaultOps = Azure.ResourceManag
   ResourceName = "ProtectedItemOperationResultsFromCrossTenantVault"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectedItemResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -729,6 +733,7 @@ interface BackupJobsFromCrossTenantVault {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published JobResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -790,6 +795,7 @@ interface BackupChildJobsFromCrossTenantVault {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published JobResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
