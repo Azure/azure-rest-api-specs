@@ -22425,12 +22425,8 @@
         },
         "growReservation": {
           "type": "boolean",
-          "description": "Write-only create or update flag; omitted from read responses. When `true` and\n`properties.reservationId` is set, grows the reservation by the missing accelerator count if\nthe additional demand exceeds its free capacity. Requires `properties.reservationId`;\notherwise the request fails with `400 InvalidReservationOperation`. Defaults to `false`.",
-          "default": false,
-          "x-ms-mutability": [
-            "update",
-            "create"
-          ]
+          "description": "Whether the deployment may grow its reservation. When `true` on create or update and\n`properties.reservationId` is set, grows the reservation by the missing accelerator count if\nthe additional demand exceeds its free capacity. Requires `properties.reservationId`;\notherwise the request fails with `400 InvalidReservationOperation`. Defaults to `false`.",
+          "default": false
         }
       },
       "required": [

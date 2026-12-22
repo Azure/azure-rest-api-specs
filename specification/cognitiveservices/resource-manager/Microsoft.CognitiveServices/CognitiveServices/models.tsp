@@ -7226,13 +7226,12 @@ model ManagedComputeDeploymentProperties {
   ]>;
 
   /**
-   * Write-only create or update flag; omitted from read responses. When `true` and
+   * Whether the deployment may grow its reservation. When `true` on create or update and
    * `properties.reservationId` is set, grows the reservation by the missing accelerator count if
    * the additional demand exceeds its free capacity. Requires `properties.reservationId`;
    * otherwise the request fails with `400 InvalidReservationOperation`. Defaults to `false`.
    */
   @added(Versions.v2027_02_15_preview)
-  @visibility(Lifecycle.Create, Lifecycle.Update)
   growReservation?: boolean = false;
 }
 

@@ -47,7 +47,7 @@ namespace CognitiveServicesClientCustomizations {
 
   /** The scope of a managed compute capacity reservation. */
   @TypeSpec.Versioning.added(Versions.v2027_02_15_preview)
-  union ManagedComputeCapacityReservationScope {
+  union CognitiveServicesManagedComputeCapacityReservationScope {
     string,
 
     /** No data zone; used with `GlobalManagedCompute`. */
@@ -1542,7 +1542,72 @@ op regenerateKeyCustom(
 );
 @@alternateType(
   ManagedComputeCapacityReservationProperties.scopeId,
-  CognitiveServicesClientCustomizations.ManagedComputeCapacityReservationScope,
+  CognitiveServicesClientCustomizations.CognitiveServicesManagedComputeCapacityReservationScope,
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservation,
+  "CognitiveServicesManagedComputeCapacityReservation",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationProperties,
+  "CognitiveServicesManagedComputeCapacityReservationProperties",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationSku,
+  "CognitiveServicesManagedComputeCapacityReservationSku",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationSkuName,
+  "CognitiveServicesManagedComputeCapacityReservationSkuName",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationDeploymentTypeProperties,
+  "CognitiveServicesManagedComputeCapacityReservationDeploymentTypeProperties",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationCapacityAllocation,
+  "CognitiveServicesManagedComputeCapacityReservationCapacityAllocation",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationProvisioningState,
+  "CognitiveServicesManagedComputeCapacityReservationProvisioningState",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationProvisioningDetails,
+  "CognitiveServicesManagedComputeCapacityReservationProvisioningDetails",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationAttachedDeployment,
+  "CognitiveServicesManagedComputeCapacityReservationAttachedDeployment",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationUpdate,
+  "CognitiveServicesManagedComputeCapacityReservationPatch",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationProperties.scopeId,
+  "Scope",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeCapacityReservationInfo,
+  "CognitiveServicesManagedComputeCapacityReservationUsage",
+  "csharp"
+);
+@@clientName(
+  ManagedComputeDeploymentProperties.growReservation,
+  "IsReservationGrowthAllowed",
   "csharp"
 );
 @@clientName(
