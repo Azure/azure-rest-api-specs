@@ -39,6 +39,13 @@ using Microsoft.ContainerService;
 );
 @@clientName(BootstrapNodeConfig, "AgentPoolBootstrapNodeConfig", "csharp");
 
+// .NET SDK naming: request bodies use the "Content" suffix.
+@@clientName(
+  RotateClusterCertificatesRequest,
+  "ManagedClusterRotateCertificatesContent",
+  "csharp"
+);
+
 // .NET SDK naming: add RP/service context prefix for IntelliSense clarity.
 // AllowedSubject belongs to IdentityBinding (referenced only by
 // IdentityBindingProperties.allowedSubjects), so it takes the IdentityBinding
