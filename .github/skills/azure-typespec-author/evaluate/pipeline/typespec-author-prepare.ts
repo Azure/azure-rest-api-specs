@@ -22,12 +22,63 @@ type McpServerEnvironment = {
 type BenchmarkConfig = {
   dir: string;
   environments: Record<string, SkillEnvironment>;
+  params?: Record<string, unknown>;
   [key: string]: unknown;
 };
 
 type VallyConfigModule = {
   loadProjectConfig(startDir: string): Promise<BenchmarkConfig>;
+  loadEvalWithParams(
+    file: string,
+    options: { suiteParams?: Record<string, unknown> },
+  ): Promise<{ spec: { tags?: EvalTags; stimuli: EvalStimulus[] } }>;
+  filterStimuli(
+    stimuli: EvalStimulus[],
+    tags: EvalTags | undefined,
+    filter: { mode: string[] },
+  ): { matched: EvalStimulus[] };
 };
+
+type EvalTags = Record<string, string | string[]>;
+type EvalStimulus = { tags?: EvalTags };
+
+export async function filterEvalArgs(evalRoot: string, mode: string, evalArgs: string) {
+  if (!["forced", "trigger", "no-skill"].includes(mode)) {
+    throw new Error("Benchmark mode must be forced, trigger or no-skill.");
+  }
+  const tokens = evalArgs.trim().split(/\s+/);
+  if (
+    tokens.length === 0 ||
+    tokens.length % 2 !== 0 ||
+    tokens.some((token, index) =>
+      index % 2 === 0
+        ? token !== "-e"
+        : !/^evals\/[a-zA-Z0-9._/-]+\.eval\.yaml$/.test(token) || token.split("/").includes(".."),
+    )
+  ) {
+    throw new Error("Expected evalArgs as pairs of -e and relative evals/*.eval.yaml paths.");
+  }
+
+  const vally = (await import(
+    pathToFileURL(requireEval.resolve("@microsoft/vally")).href
+  )) as VallyConfigModule;
+  const selected: string[] = [];
+  for (let index = 1; index < tokens.length; index += 2) {
+    const file = tokens[index];
+    const evalPath = path.resolve(evalRoot, file);
+    const config = await vally.loadProjectConfig(path.dirname(evalPath));
+    const { spec } = await vally.loadEvalWithParams(evalPath, { suiteParams: config.params });
+    if (vally.filterStimuli(spec.stimuli, spec.tags, { mode: [mode] }).matched.length > 0) {
+      selected.push("-e", file);
+    } else {
+      console.log(`Skipping ${file}: no stimuli match mode=${mode}.`);
+    }
+  }
+  if (selected.length === 0) {
+    throw new Error(`No eval files in this shard have stimuli matching mode=${mode}.`);
+  }
+  return selected.join(" ");
+}
 
 export function configureSkillEnvironments(
   environments: Record<string, SkillEnvironment>,
@@ -131,12 +182,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         "eval-root": { type: "string" },
         mode: { type: "string" },
         "skill-root": { type: "string" },
+        "filter-evals": { type: "boolean" },
       },
     });
     if (values.prepare && values["eval-root"] && values.mode && values["skill-root"]) {
       await prepareBenchmark(values["eval-root"], values.mode, values["skill-root"]);
+    } else if (values["filter-evals"] && values["eval-root"] && values.mode) {
+      const selected = await filterEvalArgs(
+        values["eval-root"],
+        values.mode,
+        process.env.EVAL_ARGS ?? "",
+      );
+      console.log(`##vso[task.setvariable variable=evalArgs]${selected}`);
     } else {
-      throw new Error("Use --prepare --eval-root --mode --skill-root.");
+      throw new Error(
+        "Use --prepare --eval-root --mode --skill-root or --filter-evals --eval-root --mode.",
+      );
     }
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));

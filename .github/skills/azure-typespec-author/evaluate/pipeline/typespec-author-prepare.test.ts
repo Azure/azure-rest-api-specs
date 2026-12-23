@@ -6,7 +6,11 @@ import path from "node:path";
 import { test } from "node:test";
 import { z } from "zod";
 
-import { configureSkillEnvironments, prepareBenchmark } from "./typespec-author-prepare.ts";
+import {
+  configureSkillEnvironments,
+  filterEvalArgs,
+  prepareBenchmark,
+} from "./typespec-author-prepare.ts";
 
 const preparedConfigSchema = z
   .object({
@@ -94,6 +98,93 @@ function fixture(t: { after: (fn: () => void) => void }, naming = true, required
   createMcpBinary(root, "mock");
   return { root, evalRoot, environments, stage: path.join(root, "runtime", "skills") };
 }
+
+void test("filters files using Vally mode tags, including inherited and overridden tags", async (t) => {
+  const { evalRoot } = fixture(t);
+  fs.writeFileSync(path.join(evalRoot, ".vally.yaml"), "{}");
+  fs.mkdirSync(path.join(evalRoot, "evals"));
+  const writeEval = (name: string, tags: object, stimuli: object[]) =>
+    fs.writeFileSync(
+      path.join(evalRoot, "evals", `${name}.eval.yaml`),
+      JSON.stringify({ name, type: "capability", tags, stimuli }),
+    );
+  const stimulus = (name: string, tags?: object) => ({ name, prompt: "Test", tags });
+  writeEval("inherited", { mode: ["forced", "no-skill"] }, [stimulus("inherited")]);
+  writeEval("override", { mode: "forced" }, [stimulus("override", { mode: "trigger" })]);
+  writeEval("mixed", {}, [
+    stimulus("forced", { mode: "forced" }),
+    stimulus("trigger", { mode: "trigger" }),
+  ]);
+  const args = "-e evals/inherited.eval.yaml -e evals/override.eval.yaml -e evals/mixed.eval.yaml";
+  assert.equal(
+    await filterEvalArgs(evalRoot, "forced", args),
+    "-e evals/inherited.eval.yaml -e evals/mixed.eval.yaml",
+  );
+  assert.equal(
+    await filterEvalArgs(evalRoot, "trigger", args),
+    "-e evals/override.eval.yaml -e evals/mixed.eval.yaml",
+  );
+  assert.equal(await filterEvalArgs(evalRoot, "no-skill", args), "-e evals/inherited.eval.yaml");
+});
+
+void test("rejects malformed, missing, and empty mode selections", async (t) => {
+  const { evalRoot } = fixture(t);
+  fs.writeFileSync(path.join(evalRoot, ".vally.yaml"), "{}");
+  fs.mkdirSync(path.join(evalRoot, "evals"));
+  fs.writeFileSync(
+    path.join(evalRoot, "evals", "trigger.eval.yaml"),
+    JSON.stringify({
+      name: "trigger",
+      type: "capability",
+      stimuli: [{ name: "trigger", prompt: "Test", tags: { mode: "trigger" } }],
+    }),
+  );
+  await assert.rejects(filterEvalArgs(evalRoot, "forced", ""), /Expected evalArgs/);
+  await assert.rejects(
+    filterEvalArgs(evalRoot, "forced", "-e ../other.eval.yaml"),
+    /Expected evalArgs/,
+  );
+  await assert.rejects(
+    filterEvalArgs(evalRoot, "invalid", "-e evals/trigger.eval.yaml"),
+    /Benchmark mode/,
+  );
+  await assert.rejects(filterEvalArgs(evalRoot, "forced", "-e evals/missing.eval.yaml"), /ENOENT/);
+  await assert.rejects(
+    filterEvalArgs(evalRoot, "forced", "-e evals/trigger.eval.yaml"),
+    /No eval files in this shard/,
+  );
+});
+
+void test("filter CLI sets evalArgs for subsequent pipeline steps", (t) => {
+  const { evalRoot } = fixture(t);
+  fs.writeFileSync(path.join(evalRoot, ".vally.yaml"), "{}");
+  fs.mkdirSync(path.join(evalRoot, "evals"));
+  fs.writeFileSync(
+    path.join(evalRoot, "evals", "selected.eval.yaml"),
+    JSON.stringify({
+      name: "selected",
+      type: "capability",
+      stimuli: [{ name: "selected", prompt: "Test", tags: { mode: "forced" } }],
+    }),
+  );
+  const output = execFileSync(
+    process.execPath,
+    [
+      "--experimental-strip-types",
+      path.join(import.meta.dirname, "typespec-author-prepare.ts"),
+      "--filter-evals",
+      "--eval-root",
+      evalRoot,
+      "--mode",
+      "forced",
+    ],
+    { env: { ...process.env, EVAL_ARGS: "-e evals/selected.eval.yaml" }, encoding: "utf8" },
+  );
+  assert.match(
+    output,
+    /^##vso\[task\.setvariable variable=evalArgs\]-e evals\/selected\.eval\.yaml$/m,
+  );
+});
 
 void test("mounts declared definitions and references, never evaluators or fixture dependencies", (t) => {
   const { root, evalRoot, environments, stage } = fixture(t);
