@@ -49810,8 +49810,7 @@
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. Defaults to `0`.",
-            "default": 0
+            "description": "The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. If omitted, the service chooses a default. The service can reject `0` or values above a maximum for some memory stores, such as those without a Search connection."
           }
         },
         "description": "Memory store options."
@@ -49897,7 +49896,7 @@
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire."
+            "description": "The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. The service can reject `0` or values above a maximum for some memory stores, such as those without a Search connection."
           }
         },
         "description": "Mutable memory store options. Omitted properties remain unchanged."

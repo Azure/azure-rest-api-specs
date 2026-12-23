@@ -113,10 +113,10 @@ model MemoryStoreOptions {
   @doc("Whether to enable procedural memory extraction and storage. Defaults to `true`.")
   procedure_enabled?: boolean = true;
 
-  @doc("The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. Defaults to `0`.")
+  @doc("The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. If omitted, the service chooses a default. The service can reject `0` or values above a maximum for some memory stores, such as those without a Search connection.")
   @encode(DurationKnownEncoding.seconds, int32)
   @minValue(duration.fromISO("PT0S"))
-  default_ttl_seconds?: duration = duration.fromISO("PT0S");
+  default_ttl_seconds?: duration;
 }
 
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
@@ -135,7 +135,7 @@ model MemoryStoreUpdateOptions {
   @doc("Whether to enable procedural memory extraction and storage.")
   procedure_enabled?: boolean;
 
-  @doc("The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire.")
+  @doc("The default time-to-live for memories in seconds. A value of `0` indicates that memories do not expire. The service can reject `0` or values above a maximum for some memory stores, such as those without a Search connection.")
   @encode(DurationKnownEncoding.seconds, int32)
   @minValue(duration.fromISO("PT0S"))
   default_ttl_seconds?: duration;
