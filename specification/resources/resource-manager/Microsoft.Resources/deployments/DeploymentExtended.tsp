@@ -55,6 +55,7 @@ interface DeploymentExtendedScopeOps
       #{ useStaticRoute: true }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentExtended tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface Deployments {
   /**
@@ -73,6 +74,7 @@ interface Deployments {
    * Checks whether the deployment exists.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @tag("Deployments")
   checkExistenceAtScope is Extension.CheckExistence<
     Extension.ScopeParameter,
@@ -154,6 +156,7 @@ interface Deployments {
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @tag("Deployments")
@@ -249,6 +252,7 @@ interface DeploymentExtendedTenantOps
       #{ useStaticRoute: true }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentExtended tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface DeploymentsExtendedTenant {
   /**
@@ -267,6 +271,7 @@ interface DeploymentsExtendedTenant {
    * Checks whether the deployment exists.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @tag("Deployments")
   checkExistenceAtTenantScope is Extension.CheckExistence<
     Extension.Tenant,
@@ -323,6 +328,7 @@ interface DeploymentsExtendedTenant {
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @tag("Deployments")
@@ -463,6 +469,7 @@ interface DeploymentExtendedManagementGroupOps
       #{ useStaticRoute: true }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentExtended tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface DeploymentExtendedManagementGroup {
   /**
@@ -481,6 +488,7 @@ interface DeploymentExtendedManagementGroup {
    * Checks whether the deployment exists.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @tag("Deployments")
   checkExistenceAtManagementGroupScope is Extension.CheckExistence<
     Extension.ManagementGroup<"groupId">,
@@ -562,6 +570,7 @@ interface DeploymentExtendedManagementGroup {
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @tag("Deployments")
@@ -671,6 +680,7 @@ interface DeploymentExtendedSubscriptionOps
       #{ useStaticRoute: true }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentExtended tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface DeploymentExtendedSubscriptionGroup {
   /**
@@ -689,6 +699,7 @@ interface DeploymentExtendedSubscriptionGroup {
    * Checks whether the deployment exists.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @tag("Deployments")
   checkExistenceAtSubscriptionScope is Extension.CheckExistence<
     Extension.Subscription,
@@ -770,6 +781,7 @@ interface DeploymentExtendedSubscriptionGroup {
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "For backward compatibility"
   @tag("Deployments")
@@ -887,6 +899,7 @@ alias DeploymentExtendedResourceGroupOps = Azure.ResourceManager.Legacy.LegacyOp
   CloudError
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentExtended tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ omitTags: true })
 interface DeploymentExtendedOperationGroup {
   /**
@@ -900,6 +913,7 @@ interface DeploymentExtendedOperationGroup {
   /**
    * Checks whether the deployment exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @tag("Deployments")
   checkExistence is DeploymentExtendedResourceGroupOps.CheckExistence<DeploymentExtended>;
@@ -969,6 +983,7 @@ interface DeploymentExtendedOperationGroup {
    * Validates whether the specified template is syntactically correct and will be accepted by Azure Resource Manager..
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment operations use the resourcegroups path segment."
   @tag("Deployments")

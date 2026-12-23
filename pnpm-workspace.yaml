@@ -10,6 +10,10 @@ packages:
   - "eng/tools/*"
   - "libs/*"
 
+autoDedupe: true
+lockfile:
+  includeResolutionSettings: true
+
 minimumReleaseAge: 10080 # 7 days
 minimumReleaseAgeExclude:
   - "@typespec/*"
@@ -46,14 +50,14 @@ catalog:
   "@azure-tools/openapi-tools-common": ^1.2.2
   "@azure-tools/spec-gen-sdk": ~0.9.11
   "@azure-tools/typespec-autorest": 0.75.0
-  "@azure-tools/typespec-azure-core": 0.75.0
-  "@azure-tools/typespec-azure-examples": 0.3.0
+  "@azure-tools/typespec-azure-core": 0.75.1
+  "@azure-tools/typespec-azure-examples": 0.3.1
   "@azure-tools/typespec-azure-portal-core": 0.75.0
-  "@azure-tools/typespec-azure-resource-manager": 0.75.0
-  "@azure-tools/typespec-azure-rulesets-original": npm:@azure-tools/typespec-azure-rulesets@0.75.0
+  "@azure-tools/typespec-azure-resource-manager": 0.75.1
+  "@azure-tools/typespec-azure-rulesets-original": npm:@azure-tools/typespec-azure-rulesets@0.75.1
   "@azure-tools/typespec-breaking-change": 0.2.0
   "@azure-tools/typespec-client-generator-cli": 0.33.1
-  "@azure-tools/typespec-client-generator-core": 0.75.1
+  "@azure-tools/typespec-client-generator-core": 0.75.2
   "@azure-tools/typespec-liftr-base": 0.14.0
   "@azure-tools/typespec-metadata": 0.4.3
   "@azure/avocado": 0.12.1
@@ -106,13 +110,13 @@ catalog:
   memfs: ^4.80.1
   minimatch: ^11.0.9
   oav: 4.0.4
-  oxfmt: ^0.82.0
+  oxfmt: ^0.83.0
   oxlint: ^1.96.0
   oxlint-tsgolint: ^7.0.2009
   package-directory: ^8.2.0
   pathe: ^2.0.3
   picocolors: ^1.1.1
-  prettier: 3.10.2
+  prettier: 3.10.3
   semver: ^7.8.6
   simple-git: ^4.1.0
   tinybench: ^6.2.5

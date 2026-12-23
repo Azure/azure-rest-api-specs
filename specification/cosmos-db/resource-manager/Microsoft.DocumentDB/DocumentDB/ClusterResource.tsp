@@ -15,6 +15,7 @@ namespace Microsoft.DocumentDB;
 /**
  * Representation of a managed Cassandra cluster.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ClusterResource resource does not expose the standard ARM LIST operation."
 model ClusterResource
   is Azure.ResourceManager.ProxyResource<ClusterResourceProperties> {
   ...ResourceNameParameter<
@@ -50,6 +51,7 @@ alias DeallocateParameters = {
   `x-ms-force-deallocate`?: string;
 };
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ClusterResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ClusterResources {
   /**
@@ -72,6 +74,7 @@ interface ClusterResources {
   /**
    * Updates some of the properties of a managed Cassandra cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })

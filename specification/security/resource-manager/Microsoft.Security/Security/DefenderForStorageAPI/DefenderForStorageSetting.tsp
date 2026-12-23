@@ -32,6 +32,7 @@ model DefenderForStorageSetting
 /**
  * Describes the state of a malware scan operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published MalwareScan resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-base-parameter" "The legacy malware scan operation templates supply the resourceId scope and settingName parent explicitly. Retain those parameters instead of the inherited resourceUri parameter to preserve existing URLs and SDK parameter names."
 @extensionResource
 model MalwareScan

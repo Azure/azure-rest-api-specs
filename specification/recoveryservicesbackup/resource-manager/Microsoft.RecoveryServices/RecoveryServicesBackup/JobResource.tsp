@@ -12,6 +12,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Defines workload agnostic properties for a job.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published JobResource resource does not expose the standard ARM LIST operation."
 @parentResource(VaultResource)
 model JobResource is ProxyResource<Job> {
   ...ResourceNameParameter<
@@ -34,6 +35,7 @@ model JobResource is ProxyResource<Job> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published JobResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface JobDetails {
   /**
@@ -106,11 +108,13 @@ interface JobOperationResultsOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published JobResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface JobOperationResults {
   /**
    * Fetches the result of any operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 204 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get

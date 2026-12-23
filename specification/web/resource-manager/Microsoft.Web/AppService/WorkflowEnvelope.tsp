@@ -72,12 +72,14 @@ interface WorkflowEnvelopeOps
       ResourceName = "SiteSlotWorkflow"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published WorkflowEnvelope tracked resource does not expose a PATCH/PUT operation."
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
 interface WorkflowEnvelopes {
   /**
    * Get workflow information by its ID for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get workflow information by its ID for web site, or a deployment slot.")
   getInstanceWorkflowSlot is WorkflowEnvelopeOps.Read<
@@ -125,12 +127,14 @@ interface WorkflowEnvelopeOperationGroupOps
       ResourceName = "SiteWorkflow"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published WorkflowEnvelope tracked resource does not expose a PATCH/PUT operation."
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
 interface WorkflowEnvelopeOperationGroup {
   /**
    * Get workflow information by its ID for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Get workflow information by its ID for web site, or a deployment slot.")
   getWorkflow is WorkflowEnvelopeOperationGroupOps.Read<

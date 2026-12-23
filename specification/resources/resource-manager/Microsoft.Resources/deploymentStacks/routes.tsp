@@ -37,6 +37,7 @@ interface DeploymentStackCommonOps<
 
   /** Runs preflight validation on the Deployment stack template at the specified scope to verify its acceptance to Azure Resource Manager. */
   #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Deployment stack validation returns 400 for validation failures at all supported scopes."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Back compat. There's a 400 response for validation failures."
   @added(Versions.v2024_03_01)
   @action("validate")
@@ -84,16 +85,19 @@ interface DeploymentStackCommonOps<
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStack tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @tag("DeploymentStacksAtResourceGroup")
 interface DeploymentStacksAtResourceGroup
   extends DeploymentStackCommonOps<Extension.ResourceGroup> {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStack tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @tag("DeploymentStacksAtSubscription")
 interface DeploymentStacksAtSubscription
   extends DeploymentStackCommonOps<Extension.Subscription> {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStack tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @tag("DeploymentStacksAtManagementGroup")
 interface DeploymentStacksAtManagementGroup

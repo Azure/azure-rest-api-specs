@@ -17,6 +17,7 @@ namespace Microsoft.Network;
  * ExpressRoute gateway resource.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ExpressRouteGateway resource does not expose the standard ARM LIST operation."
 @featureFile(Features.virtualWAN)
 model ExpressRouteGateway is ResourceInstance<ExpressRouteGatewayProperties> {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-name-pattern" "The generic resource marker exposes this legacy resource name without a pattern."

@@ -14,6 +14,7 @@ namespace Microsoft.Billing;
 /**
  * A policy at customer scope.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published CustomerPolicy resource does not expose the standard ARM LIST operation."
 @tenantResource
 @parentResource(Customer)
 model CustomerPolicy

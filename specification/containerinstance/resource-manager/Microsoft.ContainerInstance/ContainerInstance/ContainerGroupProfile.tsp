@@ -147,6 +147,7 @@ alias CGProfileOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ResourceName = "ContainerGroupProfileRevision"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ContainerGroupProfile tracked resource does not expose a PATCH/PUT operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "For backward compatibility"
 @armResourceOperations(#{ omitTags: true })
 interface CGProfile {
