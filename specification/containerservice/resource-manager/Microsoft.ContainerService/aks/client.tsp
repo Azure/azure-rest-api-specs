@@ -1730,6 +1730,11 @@ namespace Azure.ResourceManager.Models {
   "ManagedClusterControlPlaneScalingSize",
   "csharp"
 );
+@@clientName(
+  ManagedClusterControlPlaneScalingProfile.scalingSize,
+  "ControlPlaneScalingSize",
+  "csharp"
+);
 @@clientName(HardEvictionThreshold, "KubeletHardEvictionThreshold", "csharp");
 @@clientName(KubeReserved, "KubeletReservedResources", "csharp");
 @@clientName(

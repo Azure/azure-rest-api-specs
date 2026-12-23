@@ -14,6 +14,7 @@ namespace Microsoft.Storage;
 /**
  * The ImmutabilityPolicy property of a blob container, including Id, resource name, resource type, Etag.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ImmutabilityPolicy resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(BlobContainer)
 model ImmutabilityPolicy is Azure.ResourceManager.ProxyResource<

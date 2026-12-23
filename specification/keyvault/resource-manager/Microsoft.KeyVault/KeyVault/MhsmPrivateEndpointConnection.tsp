@@ -52,6 +52,7 @@ model MhsmPrivateEndpointConnection
   tags?: Record<string>;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published MhsmPrivateEndpointConnection tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface MhsmPrivateEndpointConnections {
   /**

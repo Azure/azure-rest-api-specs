@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Function information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published FunctionEnvelope resource does not expose the standard ARM LIST operation."
 @parentResource(Site)
 model FunctionEnvelope
   is Azure.ResourceManager.ProxyResource<FunctionEnvelopeProperties> {

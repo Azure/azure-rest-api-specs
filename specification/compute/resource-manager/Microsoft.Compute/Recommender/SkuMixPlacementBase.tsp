@@ -18,6 +18,7 @@ namespace Microsoft.Compute;
 /**
  * Contains metadata of the SkuMixPlacement scoring resource
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SkuMixPlacementBase resource does not expose the standard ARM LIST operation."
 @added(Versions.v2026_05_05_preview)
 @removed(Versions.v2026_12_05)
 @singleton("recommendations")
