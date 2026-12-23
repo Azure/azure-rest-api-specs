@@ -8,6 +8,7 @@ import "@typespec/openapi";
 import "./aksroutes.tsp";
 import "./AKSApiVersions.tsp";
 import "./back-compatible.tsp";
+import "./client.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.Rest;
