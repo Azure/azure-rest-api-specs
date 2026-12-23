@@ -467,35 +467,6 @@ model CreatorProperties {
    * The consumed storage unit size in bytes for the creator resource.
    */
   consumedStorageUnitSizeInBytes?: int32;
-
-  error?: ErrorResponse;
-}
-
-/**
- * An error response from the storage resource provider.
- */
-#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
-@error
-model ErrorResponse {
-  /**
-   * Azure Storage Resource Provider error response body.
-   */
-  error?: ErrorResponseBody;
-}
-
-/**
- * Error response body contract.
- */
-model ErrorResponseBody {
-  /**
-   * An identifier for the error. Codes are invariant and are intended to be consumed programmatically.
-   */
-  code?: string;
-
-  /**
-   * A message describing the error, intended to be suitable for display in a user interface.
-   */
-  message?: string;
 }
 
 /**

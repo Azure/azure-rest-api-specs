@@ -58,5 +58,5 @@ interface OperationStatusOperationGroup {
     operationId: string,
   ):
     | ArmResponse<Azure.ResourceManager.CommonTypes.OperationStatusResult>
-    | Azure.ResourceManager.CommonTypes.ErrorResponse;
+    | ErrorResponse;
 }
