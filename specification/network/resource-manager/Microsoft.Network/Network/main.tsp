@@ -268,6 +268,7 @@ enum Features {
   authenticationPolicy,
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
 @featureFile(Features.networkingOperations)
 @armResourceOperations(#{ omitTags: true })
 interface Operations

@@ -14,6 +14,7 @@ using TypeSpec.OpenAPI;
 
 namespace Microsoft.ProviderHub;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ResourceTypeRegistration resource does not expose the standard ARM LIST operation."
 @parentResource(ProviderRegistration)
 model ResourceTypeRegistration
   is Azure.ResourceManager.ProxyResource<ResourceTypeRegistrationProperties> {

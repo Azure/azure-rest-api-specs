@@ -75,6 +75,7 @@ alias JitNetworkAccessPolicyInitiateTypeAlias = {
   jitNetworkAccessPolicyInitiateType: JitNetworkAccessPolicyInitiateType;
 };
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published JitNetworkAccessPolicy tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations(#{ allowStaticRoutes: true })
 @tag("JitNetworkAccessPolicies")

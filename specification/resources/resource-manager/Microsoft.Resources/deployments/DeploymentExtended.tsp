@@ -55,6 +55,7 @@ interface DeploymentExtendedScopeOps
       #{ useStaticRoute: true }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentExtended tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface Deployments {
   /**
@@ -251,6 +252,7 @@ interface DeploymentExtendedTenantOps
       #{ useStaticRoute: true }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentExtended tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface DeploymentsExtendedTenant {
   /**
@@ -467,6 +469,7 @@ interface DeploymentExtendedManagementGroupOps
       #{ useStaticRoute: true }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentExtended tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface DeploymentExtendedManagementGroup {
   /**
@@ -677,6 +680,7 @@ interface DeploymentExtendedSubscriptionOps
       #{ useStaticRoute: true }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentExtended tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface DeploymentExtendedSubscriptionGroup {
   /**
@@ -895,6 +899,7 @@ alias DeploymentExtendedResourceGroupOps = Azure.ResourceManager.Legacy.LegacyOp
   CloudError
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentExtended tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ omitTags: true })
 interface DeploymentExtendedOperationGroup {
   /**
