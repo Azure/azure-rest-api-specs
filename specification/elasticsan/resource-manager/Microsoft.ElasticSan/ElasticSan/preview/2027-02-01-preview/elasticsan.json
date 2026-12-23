@@ -4260,6 +4260,12 @@
           "$ref": "#/definitions/ProvisioningStates",
           "description": "State of the operation on the resource.",
           "readOnly": true
+        },
+        "maxShares": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The maximum number of compute instances that can concurrently attach to the volume.",
+          "minimum": 0
         }
       },
       "required": [
@@ -4297,6 +4303,12 @@
         "cloneDetails": {
           "$ref": "#/definitions/CloneDetails",
           "description": "Clone details for the volume. Set replicaType to Full to promote a Thin clone; repeating the clone's current replicaType is accepted and changes nothing, and Thin on a Full clone is rejected. A promotion must be the only change in the request: sizeGiB and managedBy cannot change at the same time."
+        },
+        "maxShares": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The maximum number of compute instances that can concurrently attach to the volume.",
+          "minimum": 0
         }
       }
     }

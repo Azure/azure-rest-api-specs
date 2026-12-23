@@ -1221,6 +1221,13 @@ model VolumeProperties {
    */
   @visibility(Lifecycle.Read)
   provisioningState?: ProvisioningStates;
+
+  /**
+   * The maximum number of compute instances that can concurrently attach to the volume.
+   */
+  @added(Versions.v2027_02_01_preview)
+  @minValue(0)
+  maxShares?: int32;
 }
 
 /**
@@ -1345,6 +1352,13 @@ model VolumeUpdateProperties {
    */
   @added(Versions.v2027_02_01_preview)
   cloneDetails?: CloneDetails;
+
+  /**
+   * The maximum number of compute instances that can concurrently attach to the volume.
+   */
+  @added(Versions.v2027_02_01_preview)
+  @minValue(0)
+  maxShares?: int32;
 }
 
 /**
