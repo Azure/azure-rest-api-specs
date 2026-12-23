@@ -1,20 +1,14 @@
 suppressions:
+  azure-sdk-for-python:
+    - package: azure-mgmt-network
+      breaking-changes:
+        - Deleted or renamed method `NetworkSecurityPerimetersOperations.create_or_update`
+        - Deleted or renamed model `ProxyResourceVirtualNetworkApplianceCapabilityProperties`
+        - Model `VirtualNetworkApplianceCapability` changed type of property `properties` from `VirtualNetworkApplianceCapabilityProperties` to `Optional[VirtualNetworkApplianceCapabilityProperties]`
   azure-sdk-for-go:
     - package: sdk/resourcemanager/network/armnetwork
       breaking-changes:
-        - Type of `ManagedRuleSetRuleGroup.Rules` has been changed from `[]*string` to `[]*int32`
-        - Type of `HubVirtualNetworkConnectionProperties.EnableOnlyIPv6Peering` has been changed from `*EnableOnlyIPv6PeeringState` to `*bool`
-        - Enum `EnableOnlyIPv6PeeringState` has been removed
-        - Field `Etag` of struct `AdminRuleCollection` has been removed
-        - Field `Etag` of struct `AdminRule` has been removed
-        - Field `Etag` of struct `BaseAdminRule` has been removed
-        - Field `Etag` of struct `DefaultAdminRule` has been removed
-        - Field `Etag` of struct `SecurityAdminConfiguration` has been removed
-        - Function `*ConnectionMonitorsClient.BeginQuery` has been removed
-        - Function `*ConnectionMonitorsClient.BeginStart` has been removed
-        - Type of `LoadBalancerHealthPerRulePerBackendAddress.NetworkInterfaceIPConfigurationID` has been changed from `*InterfaceIPConfiguration` to `*string`
-        - "`ApplicationGatewayWafRuleSensitivityTypesNone` from enum `ApplicationGatewayWafRuleSensitivityTypes` has been removed"
-        - "`SensitivityTypeNone` from enum `SensitivityType` has been removed"
+        - "Operation `*SecurityPerimetersClient.CreateOrUpdate` has been changed to LRO, use `*SecurityPerimetersClient.BeginCreateOrUpdate` instead."
   azure-sdk-for-js:
     - package: "@azure/arm-network"
       breaking-changes:
