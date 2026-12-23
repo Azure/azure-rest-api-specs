@@ -21908,6 +21908,25 @@
         "capacityAllocation"
       ]
     },
+    "ManagedComputeCapacityReservationFulfillmentDetails": {
+      "type": "object",
+      "description": "Details about the latest capacity fulfillment status change on a managed compute capacity reservation.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "A machine-readable code describing the fulfillment status."
+        },
+        "message": {
+          "type": "string",
+          "description": "A human-readable message describing the fulfillment status."
+        },
+        "lastUpdatedTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The time of the last fulfillment status update."
+        }
+      }
+    },
     "ManagedComputeCapacityReservationFulfillmentState": {
       "type": "string",
       "description": "The capacity fulfillment state of a managed compute capacity reservation.",
@@ -21939,7 +21958,7 @@
           {
             "name": "Failed",
             "value": "Failed",
-            "description": "Fulfillment failed, or `requestExpiresAt` was reached before capacity could be assigned. See\n`provisioningDetails.code`, for example `ReservationRequestExpired`."
+            "description": "Fulfillment failed, or `requestExpiresAt` was reached before capacity could be assigned. See\n`fulfillmentDetails.code`, for example `ReservationRequestExpired`."
           }
         ]
       }
@@ -22011,7 +22030,7 @@
         "requestExpiresAt": {
           "type": "string",
           "format": "date-time",
-          "description": "The deadline for fulfilling a reservation request that cannot be backed immediately. Must be\nin the future and no later than one year after creation; otherwise the request is rejected\nwith `400 InvalidRequestExpiration`. If omitted, the service applies the one-year maximum.\nIf the deadline is reached while `properties.fulfillmentState` is `Requested`, the\nfulfillment state moves to `Failed` with `provisioningDetails.code` set to\n`ReservationRequestExpired`. It does not expire a `Fulfilled` reservation. Immutable after\ncreation.",
+          "description": "The deadline for fulfilling a reservation request that cannot be backed immediately. Must be\nin the future and no later than one year after creation; otherwise the request is rejected\nwith `400 InvalidRequestExpiration`. If omitted, the service applies the one-year maximum.\nIf the deadline is reached while `properties.fulfillmentState` is `Requested`, the\nfulfillment state moves to `Failed` with `fulfillmentDetails.code` set to\n`ReservationRequestExpired`. It does not expire a `Fulfilled` reservation. Immutable after\ncreation.",
           "x-ms-mutability": [
             "read",
             "create"
@@ -22045,9 +22064,14 @@
           "description": "The capacity fulfillment state of the reservation, independent of the ARM operation tracked\nby `provisioningState`. Callers poll this property for asynchronous fulfillment:\n`Requested` -> `Fulfilling` -> `Fulfilled`, or `Failed`.",
           "readOnly": true
         },
+        "fulfillmentDetails": {
+          "$ref": "#/definitions/ManagedComputeCapacityReservationFulfillmentDetails",
+          "description": "Details about the latest capacity fulfillment status change on the reservation.",
+          "readOnly": true
+        },
         "provisioningDetails": {
           "$ref": "#/definitions/ManagedComputeCapacityReservationProvisioningDetails",
-          "description": "Details about the latest provisioning operation on the reservation.",
+          "description": "Details about the latest ARM provisioning operation (create, update, or delete) on the\nreservation. Capacity fulfillment status is reported in `fulfillmentDetails`.",
           "readOnly": true
         },
         "deploymentTypeProperties": {

@@ -81,7 +81,7 @@ model ManagedComputeCapacityReservationProperties {
    * in the future and no later than one year after creation; otherwise the request is rejected
    * with `400 InvalidRequestExpiration`. If omitted, the service applies the one-year maximum.
    * If the deadline is reached while `properties.fulfillmentState` is `Requested`, the
-   * fulfillment state moves to `Failed` with `provisioningDetails.code` set to
+   * fulfillment state moves to `Failed` with `fulfillmentDetails.code` set to
    * `ReservationRequestExpired`. It does not expire a `Fulfilled` reservation. Immutable after
    * creation.
    */
@@ -121,7 +121,14 @@ model ManagedComputeCapacityReservationProperties {
   @visibility(Lifecycle.Read)
   fulfillmentState?: ManagedComputeCapacityReservationFulfillmentState;
 
-  /** Details about the latest provisioning operation on the reservation. */
+  /** Details about the latest capacity fulfillment status change on the reservation. */
+  @visibility(Lifecycle.Read)
+  fulfillmentDetails?: ManagedComputeCapacityReservationFulfillmentDetails;
+
+  /**
+   * Details about the latest ARM provisioning operation (create, update, or delete) on the
+   * reservation. Capacity fulfillment status is reported in `fulfillmentDetails`.
+   */
   @visibility(Lifecycle.Read)
   provisioningDetails?: ManagedComputeCapacityReservationProvisioningDetails;
 
@@ -196,7 +203,7 @@ union ManagedComputeCapacityReservationFulfillmentState {
 
   /**
    * Fulfillment failed, or `requestExpiresAt` was reached before capacity could be assigned. See
-   * `provisioningDetails.code`, for example `ReservationRequestExpired`.
+   * `fulfillmentDetails.code`, for example `ReservationRequestExpired`.
    */
   Failed: "Failed",
 }
@@ -212,6 +219,19 @@ model ManagedComputeCapacityReservationProvisioningDetails {
 
   /** The time of the last provisioning operation. */
   lastOperationTimestamp?: utcDateTime;
+}
+
+/** Details about the latest capacity fulfillment status change on a managed compute capacity reservation. */
+@added(Versions.v2027_02_15_preview)
+model ManagedComputeCapacityReservationFulfillmentDetails {
+  /** A machine-readable code describing the fulfillment status. */
+  code?: string;
+
+  /** A human-readable message describing the fulfillment status. */
+  message?: string;
+
+  /** The time of the last fulfillment status update. */
+  lastUpdatedTimestamp?: utcDateTime;
 }
 
 /** A managed compute deployment attached to a reservation. */
