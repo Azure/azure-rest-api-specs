@@ -49,9 +49,9 @@ model ServiceCatalogProperties {
   @visibility(Lifecycle.Read)
   managedOnBehalfOfConfiguration?: CommonTypes.ManagedOnBehalfOfConfiguration;
 
-  @doc("Services in the service catalog. Each serviceName (case-insensitive) may appear at most once. On create, omitting services installs every offered service at its newest active version, and an empty list creates an empty catalog. On update, a PUT must include services, and a PUT or PATCH that sends services must list every installed service; a request that omits an installed service is rejected with 400 Bad Request, so services are never removed implicitly. To keep an installed service unchanged, list it with its installed version.")
+  @doc("Services to keep installed in the service catalog. Each serviceName (case-insensitive) may appear at most once; an empty list means an empty catalog. On update, the list must include every installed service; a request that omits an installed service is rejected with 400 Bad Request, so services are never removed implicitly. To keep an installed service unchanged, list it with its installed version.")
   @identifiers(#["serviceName"])
-  services?: ServiceCatalogItem[];
+  services: ServiceCatalogItem[];
 }
 
 @added(Microsoft.Mission.Versions.v2026_11_01_preview)

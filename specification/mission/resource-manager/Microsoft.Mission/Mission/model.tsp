@@ -271,7 +271,10 @@ model DedicatedHubResource is TrackedResource<DedicatedHubProperties> {
 
 @added(Microsoft.Mission.Versions.v2026_11_01_preview)
 @doc("ServiceCatalog Model Resource")
-model ServiceCatalogResource is TrackedResource<ServiceCatalogProperties> {
+model ServiceCatalogResource is TrackedResource<
+  ServiceCatalogProperties,
+  false
+> {
   @key("serviceCatalogName")
   @segment("serviceCatalogs")
   @pattern("^[a-zA-Z][a-zA-Z0-9-]*[a-zA-Z0-9]$")
