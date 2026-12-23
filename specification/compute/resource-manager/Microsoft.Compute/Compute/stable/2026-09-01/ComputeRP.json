@@ -19516,6 +19516,11 @@
         "addProxyAgentExtension": {
           "type": "boolean",
           "description": "Specify whether to implicitly install the ProxyAgent Extension. This option is currently applicable only for Linux Os."
+        },
+        "guestProxyAgentSettings": {
+          "type": "object",
+          "description": "Specifies settings for the Guest Proxy Agent as a set of name/value pairs. Supported settings: 'enableSoftAudit' (boolean) specifies whether the Guest Proxy Agent runs in soft audit mode; 'localProxyPort' (integer between 1 and 65535) specifies the local port that the Guest Proxy Agent listens on. Additional settings may be supported over time; each supported setting is validated by the service.",
+          "additionalProperties": {}
         }
       }
     },

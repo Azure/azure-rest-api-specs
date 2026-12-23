@@ -3426,6 +3426,13 @@ model ProxyAgentSettings {
    */
   @added(Versions.v2025_04_01)
   addProxyAgentExtension?: boolean;
+
+  /**
+   * Specifies settings for the Guest Proxy Agent as a set of name/value pairs. Supported settings: 'enableSoftAudit' (boolean) specifies whether the Guest Proxy Agent runs in soft audit mode; 'localProxyPort' (integer between 1 and 65535) specifies the local port that the Guest Proxy Agent listens on. Additional settings may be supported over time; each supported setting is validated by the service.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Intentionally extensible settings bag for the Guest Proxy Agent so new agent settings can be onboarded without a new API version or SDK release. The service validates each supported setting; supported settings are documented in the property description."
+  @added(Versions.v2026_09_01)
+  guestProxyAgentSettings?: Record<unknown>;
 }
 
 /**

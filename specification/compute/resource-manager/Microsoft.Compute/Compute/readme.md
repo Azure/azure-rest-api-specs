@@ -356,6 +356,10 @@ suppressions:
     reason: usedReservedCountBySubscription is a read-only response projection of the RP's internal map of used reserved capacity count keyed by the consuming subscription id (GUID). The map shape reflects an established contract between CRP and its downstream consumers, which key directly on the subscription id; converting it to an array would break those existing contracts and require coordinated breaking changes across all consumers. Narrow exception for this single read-only property, approved by the ARM team and owned by the Compute service team.
     from: ComputeRP.json
     where: $.definitions.CapacityReservationUtilization.properties.usedReservedCountBySubscription
+  - code: AvoidAdditionalProperties
+    reason: guestProxyAgentSettings is an intentionally extensible settings bag for the Guest Proxy Agent, so new agent settings can be onboarded without a new API version or SDK release. The Compute service validates each supported setting, and the supported settings and their value types are documented in the property description. Owned by the Compute service team.
+    from: ComputeRP.json
+    where: $.definitions.ProxyAgentSettings.properties.guestProxyAgentSettings
   - code: GetCollectionOnlyHasValueAndNextLink
     from: GalleryRP.json
     reason: Existing issue from last version.
