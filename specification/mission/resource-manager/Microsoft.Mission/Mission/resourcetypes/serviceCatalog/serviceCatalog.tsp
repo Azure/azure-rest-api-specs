@@ -21,7 +21,7 @@ model ServiceCatalogItem {
   @doc("Service name.")
   serviceName: string;
 
-  @doc("Version of the service. If omitted on create or update, the newest active version is used, which upgrades an installed service.")
+  @doc("Version of the service. If omitted, the newest active version is used, which upgrades an installed service. To keep an installed service unchanged, specify its installed version.")
   @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
   version?: string;
 
@@ -49,7 +49,7 @@ model ServiceCatalogProperties {
   @visibility(Lifecycle.Read)
   managedOnBehalfOfConfiguration?: CommonTypes.ManagedOnBehalfOfConfiguration;
 
-  @doc("List of services in the service catalog. Each serviceName (case-insensitive) may appear at most once. On update (PUT or PATCH), only the listed services are installed or changed; services not listed remain installed, and omitting the property or sending an empty list leaves installed services unchanged.")
+  @doc("Services in the service catalog. Each serviceName (case-insensitive) may appear at most once. On create, omitting services installs every offered service at its newest active version, and an empty list creates an empty catalog. On update, a PUT must include services, and a PUT or PATCH that sends services must list every installed service; a request that omits an installed service is rejected with 400 Bad Request, so services are never removed implicitly. To keep an installed service unchanged, list it with its installed version.")
   @identifiers(#["serviceName"])
   services?: ServiceCatalogItem[];
 }
@@ -57,7 +57,7 @@ model ServiceCatalogProperties {
 @added(Microsoft.Mission.Versions.v2026_11_01_preview)
 @doc("Service Catalog patchable Properties")
 model ServiceCatalogPatchProperties {
-  @doc("List of services in the service catalog. Each serviceName (case-insensitive) may appear at most once. On update (PUT or PATCH), only the listed services are installed or changed; services not listed remain installed, and omitting the property or sending an empty list leaves installed services unchanged.")
+  @doc("Services to install or update. Each serviceName (case-insensitive) may appear at most once. When sent, the list must include every installed service; a request that omits an installed service is rejected with 400 Bad Request. To keep an installed service unchanged, list it with its installed version. Omitting services leaves the installed services unchanged.")
   @identifiers(#["serviceName"])
   services?: ServiceCatalogItem[];
 }

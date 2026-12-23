@@ -321,6 +321,7 @@ model VirtualEnclaveBaseModel {
   @added(Microsoft.Mission.Versions.v2026_11_01_preview)
   @doc("Ordered list of up to 20 unique IPv4 DNS server addresses. An empty list, or omitting the property on PUT, uses Azure-provided DNS. On PATCH, omitting the property leaves the current setting unchanged.")
   @maxItems(20)
+  @uniqueItems
   dnsServers?: Ipv4Address[];
 }
 
