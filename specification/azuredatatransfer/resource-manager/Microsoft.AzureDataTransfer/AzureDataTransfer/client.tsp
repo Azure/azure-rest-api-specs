@@ -132,6 +132,8 @@ using Microsoft.AzureDataTransfer;
 // PascalCase acronyms in enum members
 @@clientName(ApiMode.SDK, "Sdk", "csharp");
 @@clientName(AuthenticationType.JWT, "Jwt", "csharp");
+@@clientName(DataClassType.API, "Api", "csharp");
+@@clientName(DataClass.ApiSDK, "ApiSdk", "csharp");
 @@clientName(FlowType.API, "Api", "csharp");
 @@clientName(FlowType.MissionOpaqueXML, "MissionOpaqueXml", "csharp");
 @@clientName(StreamProtocol.UDP, "Udp", "csharp");
