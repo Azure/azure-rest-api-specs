@@ -2,6 +2,7 @@ import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
 import "@typespec/openapi";
 import "@typespec/rest";
+import "@typespec/versioning";
 import "./models.tsp";
 import "./shared-models.tsp";
 
@@ -9,8 +10,16 @@ using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Microsoft.Network;
+
+/** The accepted and completed responses of a P2S VPN gateway migration action. */
+alias P2sVpnGatewayMigrationResponse =
+  | NoContentResponse
+  | ArmAcceptedLroResponse<LroHeaders = ArmCombinedLroHeaders<FinalResult = void> &
+      Azure.Core.Foundations.RetryAfterHeader>;
+
 /**
  * P2SVpnGateway Resource.
  */
@@ -172,6 +181,62 @@ interface P2SVpnGateways {
       | ArmAcceptedLroResponse<LroHeaders = Azure.Core.Foundations.RetryAfterHeader &
           ArmLroLocationHeader<FinalResult = void>>,
     OverrideErrorType = CloudError
+  >;
+
+  /**
+   * Prepares the P2S VPN gateway for the requested migration.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The service completes migration actions with bodyless 204, as required by OpenAPI PostResponseCodes for no-content LROs; this TypeSpec rule only allows 202/200/default."
+  @added(Versions.v2026_07_01)
+  @action("prepareMigration")
+  invokePrepareMigration is ArmResourceActionAsyncBase<
+    P2SVpnGateway,
+    Request = P2sVpnGatewayMigrationParameters,
+    Response = P2sVpnGatewayMigrationResponse,
+    BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<P2SVpnGateway>,
+    Error = CloudError
+  >;
+
+  /**
+   * Executes a previously prepared migration of the P2S VPN gateway.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The service completes migration actions with bodyless 204, as required by OpenAPI PostResponseCodes for no-content LROs; this TypeSpec rule only allows 202/200/default."
+  @added(Versions.v2026_07_01)
+  @action("executeMigration")
+  invokeExecuteMigration is ArmResourceActionAsyncBase<
+    P2SVpnGateway,
+    Request = void,
+    Response = P2sVpnGatewayMigrationResponse,
+    BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<P2SVpnGateway>,
+    Error = CloudError
+  >;
+
+  /**
+   * Commits an executed migration of the P2S VPN gateway.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The service completes migration actions with bodyless 204, as required by OpenAPI PostResponseCodes for no-content LROs; this TypeSpec rule only allows 202/200/default."
+  @added(Versions.v2026_07_01)
+  @action("commitMigration")
+  invokeCommitMigration is ArmResourceActionAsyncBase<
+    P2SVpnGateway,
+    Request = void,
+    Response = P2sVpnGatewayMigrationResponse,
+    BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<P2SVpnGateway>,
+    Error = CloudError
+  >;
+
+  /**
+   * Aborts an uncommitted migration of the P2S VPN gateway.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The service completes migration actions with bodyless 204, as required by OpenAPI PostResponseCodes for no-content LROs; this TypeSpec rule only allows 202/200/default."
+  @added(Versions.v2026_07_01)
+  @action("abortMigration")
+  invokeAbortMigration is ArmResourceActionAsyncBase<
+    P2SVpnGateway,
+    Request = void,
+    Response = P2sVpnGatewayMigrationResponse,
+    BaseParameters = Azure.ResourceManager.Foundations.DefaultBaseParameters<P2SVpnGateway>,
+    Error = CloudError
   >;
 }
 
