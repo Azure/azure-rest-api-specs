@@ -1731,7 +1731,7 @@ interface Entities {
 
   @added(Versions.v2026_12_01_preview)
   @doc("Update an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted or null properties are unchanged. Canvas position and icon properties merge recursively; a supplied tags dictionary replaces the stored dictionary. Signal groups, signal aggregation groups, and alerts remain PUT-only.")
-  update is ArmCustomPatchAsync<Entity, EntityUpdate>;
+  update is ArmCustomPatchSync<Entity, EntityUpdate>;
 
   delete is ArmResourceDeleteWithoutOkAsync<Entity>;
 

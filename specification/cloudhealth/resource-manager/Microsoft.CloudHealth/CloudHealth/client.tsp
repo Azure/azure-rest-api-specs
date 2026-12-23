@@ -60,6 +60,7 @@ using Microsoft.CloudHealth;
   "csharp"
 );
 @@clientName(Entity, "HealthModelEntity", "csharp");
+@@clientName(Entities.update, "updateProperties", "csharp");
 @@clientName(EntityProperties, "HealthModelEntityProperties", "csharp");
 @@clientName(EntityCoordinates, "HealthModelEntityCoordinates", "csharp");
 @@clientName(
