@@ -504,3 +504,12 @@ model RecoveryConfigProfileUpdate {
 @@clientName(OverwriteOptions, "DatabaseOverwriteOption", "csharp");
 @@clientName(RecoveryPointPolicy.backupType, "backupTypes", "csharp");
 @@clientName(TargetResourceSpec, "TargetResourceSpecification", "csharp");
+
+// These selectors are service-validated GUIDs, not ARM resource IDs. Without
+// alternate types, the string schemas expose unrestricted strings in C#.
+@@alternateType(RecoveryResourcesInput.recoveryResourceId, uuid, "csharp");
+@@alternateType(RecoveryGroupsInput.recoveryGroupId, uuid, "csharp");
+@@alternateType(RecoveryResourceGuid, uuid, "csharp");
+
+// Keep the service's pointInTime wire name while using the SDK timestamp suffix.
+@@clientName(RecoveryResourcesInput.pointInTime, "RecoveryPointOn", "csharp");
