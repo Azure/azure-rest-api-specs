@@ -201,7 +201,7 @@ model TranslationInput {
   @doc("Number of speakers in the video, if not provided, it will be auto-detected from the video file.")
   speakerCount?: int32;
 
-  @doc("Deprecated. Lip sync is not supported; only false or omitted is accepted, and setting it to true returns a 400 Bad Request error.")
+  @doc("Deprecated. Video translation no longer supports lip sync. Omit this property or set it to false. Setting it to true returns HTTP 400 Bad Request.")
   @added(ApiVersions.v2025_05_20)
   enableLipSync?: boolean;
 
