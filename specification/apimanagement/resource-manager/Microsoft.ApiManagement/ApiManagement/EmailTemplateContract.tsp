@@ -59,6 +59,7 @@ interface EmailTemplateContracts {
   /**
    * Updates an Email Template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrReplaceSync<
     EmailTemplateContract,
     Request = EmailTemplateUpdateParameters,

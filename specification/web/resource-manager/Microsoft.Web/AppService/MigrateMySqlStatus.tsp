@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * MySQL migration status.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published MigrateMySqlStatus resource does not expose the standard ARM LIST operation."
 @singleton("status")
 @parentResource(Site)
 model MigrateMySqlStatus
@@ -63,6 +64,7 @@ interface MigrateMySqlStatuses {
   /**
    * Description for Returns the status of MySql in app migration, if one is active, and whether or not MySql in app is enabled
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns the status of MySql in app migration, if one is active, and whether or not MySql in app is enabled")
   getMigrateMySqlStatus is MigrateMySqlStatusOps.Read<
     MigrateMySqlStatus,
@@ -106,6 +108,7 @@ interface MigrateMySqlStatusOperationGroup {
   /**
    * Description for Returns the status of MySql in app migration, if one is active, and whether or not MySql in app is enabled
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns the status of MySql in app migration, if one is active, and whether or not MySql in app is enabled")
   getMigrateMySqlStatusSlot is MigrateMySqlStatusOperationGroupOps.Read<
     MigrateMySqlStatus,

@@ -16,6 +16,7 @@ namespace Nginx.NginxPlus;
 /**
  * Nginx Deployment Waf Policy
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published NginxDeploymentWafPolicy resource does not expose the standard ARM LIST operation."
 @parentResource(NginxDeployment)
 model NginxDeploymentWafPolicy
   is Azure.ResourceManager.ProxyResource<NginxDeploymentWafPolicyProperties> {
@@ -38,8 +39,7 @@ interface NginxDeploymentWafPolicies {
    * Create or update the Nginx Waf Policy for given Nginx deployment
    */
   @Azure.Core.useFinalStateVia("azure-async-operation")
-  create is Azure.ResourceManager.Legacy.Extension.CreateOrUpdateAsync<
-    Extension.ResourceGroup,
+  create is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     NginxDeploymentWafPolicy,
     LroHeaders = ArmAsyncOperationHeader<FinalResult = NginxDeploymentWafPolicy> &
       ArmLroLocationHeader<FinalResult = NginxDeploymentWafPolicy> &

@@ -252,6 +252,7 @@ model OptionBLayer3ConfigurationPatchProperties
   @added(Versions.v2024_06_15_preview)
   bmpConfiguration?: NniBmpPatchProperties;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "This is a valid resource name."
   @doc("OptionB Layer3 prefix limit configuration.")
   @added(Versions.v2024_06_15_preview)
@@ -325,6 +326,7 @@ model NpbStaticRouteConfigurationPatch {
   @doc("BFD Configuration properties.")
   bfdConfiguration?: BfdPatchConfiguration;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of IPv4 Routes.")
   @Azure.ResourceManager.identifiers(#["prefix"])
   @minItems(1)
@@ -337,6 +339,7 @@ model NpbStaticRouteConfigurationPatch {
   @added(Versions.v2025_07_15)
   ipv4Routes?: StaticRoutePatchProperties[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of IPv6 Routes.")
   @minItems(1)
   @Azure.ResourceManager.identifiers(#["prefix"])

@@ -63,6 +63,7 @@ interface CsmPublishingCredentialsPoliciesEntities {
   /**
    * Description for Returns whether FTP is allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns whether FTP is allowed on the site or not.")
   getFtpAllowed is CsmPublishingCredentialsPoliciesEntityOps.Read<
     CsmPublishingCredentialsPoliciesEntity,
@@ -72,6 +73,8 @@ interface CsmPublishingCredentialsPoliciesEntities {
   /**
    * Description for Updates whether FTP is allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateFtpAllowed retains the existing App Service PUT path sites/{name}/basicPublishingCredentialsPolicies/ftp."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates whether FTP is allowed on the site or not.")
   updateFtpAllowed is CsmPublishingCredentialsPoliciesEntityOps.CreateOrUpdateSync<
@@ -83,6 +86,7 @@ interface CsmPublishingCredentialsPoliciesEntities {
   /**
    * Description for Returns whether Scm basic auth is allowed and whether Ftp is allowed for a given site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns whether Scm basic auth is allowed and whether Ftp is allowed for a given site.")
   @segment("basicPublishingCredentialsPolicies")
   listBasicPublishingCredentialsPolicies is CsmPublishingCredentialsPoliciesEntityOps.List<
@@ -122,6 +126,8 @@ interface CsmPublishingCredentialsPoliciesEntityOperationGroup {
   /**
    * Description for Returns whether Scm basic auth is allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns whether Scm basic auth is allowed on the site or not.")
   getScmAllowed is CsmPublishingCredentialsPoliciesEntityOperationGroupOps.Read<
     CsmPublishingCredentialsPoliciesEntity,
@@ -131,6 +137,9 @@ interface CsmPublishingCredentialsPoliciesEntityOperationGroup {
   /**
    * Description for Updates whether user publishing credentials are allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateScmAllowed retains the existing App Service PUT path sites/{name}/basicPublishingCredentialsPolicies/scm."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates whether user publishing credentials are allowed on the site or not.")
   updateScmAllowed is CsmPublishingCredentialsPoliciesEntityOperationGroupOps.CreateOrUpdateSync<
@@ -176,6 +185,7 @@ interface CsmPublishingCredentialsPoliciesEntityFtpAllowedSlot {
   /**
    * Description for Returns whether FTP is allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns whether FTP is allowed on the site or not.")
   getFtpAllowedSlot is FtpAllowedSlotOps.Read<
     CsmPublishingCredentialsPoliciesEntity,
@@ -185,6 +195,8 @@ interface CsmPublishingCredentialsPoliciesEntityFtpAllowedSlot {
   /**
    * Description for Updates whether FTP is allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateFtpAllowedSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/basicPublishingCredentialsPolicies/ftp."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates whether FTP is allowed on the site or not.")
   updateFtpAllowedSlot is FtpAllowedSlotOps.CreateOrUpdateSync<
@@ -196,6 +208,7 @@ interface CsmPublishingCredentialsPoliciesEntityFtpAllowedSlot {
   /**
    * Description for Returns whether Scm basic auth is allowed and whether Ftp is allowed for a given site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns whether Scm basic auth is allowed and whether Ftp is allowed for a given site.")
   @segment("basicPublishingCredentialsPolicies")
   listBasicPublishingCredentialsPoliciesSlot is FtpAllowedSlotOps.List<
@@ -242,6 +255,8 @@ interface CsmPublishingCredentialsPoliciesEntityScmAllowedSlot {
   /**
    * Description for Returns whether Scm basic auth is allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns whether Scm basic auth is allowed on the site or not.")
   getScmAllowedSlot is ScmAllowedSlotOps.Read<
     CsmPublishingCredentialsPoliciesEntity,
@@ -251,6 +266,9 @@ interface CsmPublishingCredentialsPoliciesEntityScmAllowedSlot {
   /**
    * Description for Updates whether user publishing credentials are allowed on the site or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateScmAllowedSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/basicPublishingCredentialsPolicies/scm."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates whether user publishing credentials are allowed on the site or not.")
   updateScmAllowedSlot is ScmAllowedSlotOps.CreateOrUpdateSync<

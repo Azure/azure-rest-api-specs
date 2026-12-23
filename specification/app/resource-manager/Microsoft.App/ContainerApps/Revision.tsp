@@ -15,6 +15,7 @@ namespace Microsoft.App;
 /**
  * Container App Revision.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Revision resource does not expose the standard ARM LIST operation."
 @parentResource(ContainerApp)
 model Revision is Azure.ResourceManager.ProxyResource<RevisionProperties> {
   ...ResourceNameParameter<
@@ -30,12 +31,14 @@ interface ContainerAppsRevisions {
   /**
    * Get a revision of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a revision of a Container App.")
   getRevision is ArmResourceRead<Revision, Error = DefaultErrorResponse>;
 
   /**
    * Get the Revisions for a given Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the Revisions for a given Container App.")
   listRevisions is ArmResourceListByParent<
     Revision,
@@ -53,6 +56,8 @@ interface ContainerAppsRevisions {
   /**
    * Activates a revision for a Container App
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published activate revision operation returns HTTP 200 without a response body."
   @action("activate")
   @summary("Activates a revision for a Container App")
   activateRevision is ArmResourceActionSync<
@@ -65,6 +70,8 @@ interface ContainerAppsRevisions {
   /**
    * Deactivates a revision for a Container App
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published deactivate revision operation returns HTTP 200 without a response body."
   @action("deactivate")
   @summary("Deactivates a revision for a Container App")
   deactivateRevision is ArmResourceActionSync<
@@ -77,6 +84,8 @@ interface ContainerAppsRevisions {
   /**
    * Restarts a revision for a Container App
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published restart revision operation returns HTTP 200 without a response body."
   @action("restart")
   @summary("Restarts a revision for a Container App")
   restartRevision is ArmResourceActionSync<
@@ -126,6 +135,7 @@ interface FunctionsExtension {
   /**
    * Proxies a Functions host call to the function app backed by the container app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @action("invoke")
   @summary("Proxies a Functions host call to the function app backed by the container app.")
   invokeFunctionsHost is FunctionExtensionOps.ActionSync<

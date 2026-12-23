@@ -32,6 +32,7 @@ interface RoleManagementPolicyAssignments {
   /**
    * Get the specified role management policy assignment for a resource scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleManagementPolicyAssignments")
   get is Extension.Read<
     Extension.ScopeParameter,
@@ -42,6 +43,7 @@ interface RoleManagementPolicyAssignments {
   /**
    * Create a role management policy assignment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("roleManagementPolicyAssignments")
   create is Extension.CreateOrReplaceSync<
@@ -54,6 +56,7 @@ interface RoleManagementPolicyAssignments {
   /**
    * Delete a role management policy assignment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleManagementPolicyAssignments")
   delete is Extension.DeleteSync<
     Extension.ScopeParameter,
@@ -64,6 +67,7 @@ interface RoleManagementPolicyAssignments {
   /**
    * Gets role management assignment policies for a resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleManagementPolicyAssignments")
   listForScope is Extension.ListByTarget<
     Extension.ScopeParameter,

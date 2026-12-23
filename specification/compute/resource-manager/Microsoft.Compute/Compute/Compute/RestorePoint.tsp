@@ -15,6 +15,7 @@ namespace Compute;
 /**
  * Restore Point details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published RestorePoint resource does not expose the standard ARM LIST operation."
 @parentResource(RestorePointCollection)
 model RestorePoint
   is Azure.ResourceManager.ProxyResource<RestorePointProperties> {
@@ -31,12 +32,14 @@ interface RestorePoints {
   /**
    * The operation to get the restore point.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     RestorePoint,
     Parameters = {
       /**
        * The expand expression to apply on the operation. 'InstanceView' retrieves information about the run-time state of a restore point.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing RestorePoints.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: RestorePointExpandOptions;
     }
@@ -45,6 +48,7 @@ interface RestorePoints {
   /**
    * The operation to create the restore point. Updating properties of an existing restore point is not allowed
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes"
   create is ComputeResourceCreateOrReplaceAsync<
     RestorePoint,
@@ -58,6 +62,7 @@ interface RestorePoints {
   /**
    * The operation to delete the restore point.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"

@@ -48,6 +48,8 @@ interface JitRequestDefinitions {
   /**
    * Gets the JIT request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 404 response."
   get is ArmResourceRead<
     JitRequestDefinition,
     Response = ArmResponse<JitRequestDefinition> | NotFoundResponse
@@ -79,6 +81,7 @@ interface JitRequestDefinitions {
   /**
    * Lists all JIT requests within the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("jitRequests_ListByResourceGroup")
   listByResourceGroup is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<JitRequestDefinition>;
@@ -86,6 +89,7 @@ interface JitRequestDefinitions {
   /**
    * Lists all JIT requests within the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("jitRequests_ListBySubscription")
   listBySubscription is Azure.ResourceManager.Legacy.ArmListSinglePageBySubscription<JitRequestDefinition>;

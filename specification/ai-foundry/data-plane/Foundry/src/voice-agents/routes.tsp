@@ -39,10 +39,11 @@ model VoiceGeneratedAudioItem {
 interface VoiceAgentWebSocket {
   /**
    * Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`
-   * headers. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`
-   * opt-in is required only when the agent's definition uses a preview feature, such as Handoff (inline subagents),
-   * SIP transfer destinations, or post-call delivery. Supply it through either the `Foundry-Features` header or the
-   * `foundry_features` query parameter.
+   * headers. The only negotiated subprotocol is `realtime`. The `VoiceAgents=V1Preview` opt-in is required when
+   * connecting with a client secret or when the agent's definition uses a preview feature, such as Handoff
+   * (inline subagents), SIP transfer destinations, or post-call delivery. Send it in the `Foundry-Features`
+   * header, or use the existing `foundry_features` query parameter if the client cannot set headers.
+   * If both are present, the header takes precedence.
    *
    * Handshake failures are evaluated in the following order, independent of the requested `transport`:
    *
@@ -57,17 +58,25 @@ interface VoiceAgentWebSocket {
    * 3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)
    *    or hosted-agent voice agents; those requests fail with `400 Bad Request`.
    *
-   * Authentication: send a Microsoft Entra token, or a client secret from `createVoiceClientSecret`. A browser
-   * that cannot set headers sends the client secret as the WebSocket subprotocol `authorization.bearer.<value>`
-   * alongside `realtime`, or, as for a Microsoft Entra token, as the `authorization=Bearer%20<value>` query
-   * parameter. A client secret is an opaque bearer credential for this agent and the user who created it; it is
-   * single-use and must be presented before its `expires_at`. Everything else about the connection is unchanged:
-   * the same query parameters, session options, events and WebRTC signaling as with a Microsoft Entra token.
-   * Client-secret failures are returned before the `101 Switching Protocols` upgrade: `401` with
-   * `invalid_voice_credential` when the secret is malformed, expired, already used or issued for another agent;
-   * `403` with `user_delegation_unavailable` when the user's delegation can no longer be used; `404` with
-   * `voice_credentials_disabled` when client secrets are not enabled for the region or subscription; and `503`
-   * with `voice_credential_unavailable` for a transient failure, in which case the secret is not consumed.
+   * Authentication: send a Microsoft Entra token or a client secret from `createVoiceClientSecret`. Send the
+   * secret in one place only: the `Authorization: Bearer <value>` header, the WebSocket subprotocol
+   * `authorization.bearer.<value>` alongside `realtime`, or, if neither can be set, the
+   * `authorization=Bearer%20<value>` query parameter. Prefer the header or subprotocol because URLs can appear
+   * in logs.
+   *
+   * A client secret is single-use, is scoped to the project, agent, and issuing user, and must be redeemed
+   * within 60 seconds of issuance and before its `expires_at` deadline. The deadline does not limit the
+   * connected session's lifetime. Existing connection options, events, and WebRTC signaling still apply.
+   * For agents that require caller-supplied isolation headers, client-secret sessions do not persist
+   * conversations. Client secrets are not accepted on the native GPT Live session route.
+   *
+   * Credential failures occur before the `101 Switching Protocols` upgrade. An invalid, expired, already used,
+   * or mis-scoped secret results in `401` (`invalid_voice_credential`); the gateway can return it without a
+   * body, and browser WebSockets report only a failed handshake. `403` (`user_delegation_unavailable`) means
+   * the user needs to sign in again. `404` (`voice_credentials_disabled`) means client secrets are unavailable
+   * for the region or subscription. On `429`, honor `Retry-After` when provided. On `503`
+   * (`voice_credential_unavailable`), retry with backoff. A timeout during redemption can consume the secret;
+   * if a retry returns `401`, request a new secret.
    */
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "A successful WebSocket 101 protocol switch has no HTTP entity body; messages begin as WebSocket frames after the upgrade."
   @summary("Connect to a voice agent")
@@ -83,8 +92,8 @@ interface VoiceAgentWebSocket {
 
       /**
        * A query alternative to the `Foundry-Features` header for clients that cannot set headers during a
-       * WebSocket handshake. Set this to `VoiceAgents=V1Preview`. Either this query parameter or the header is
-       * required when the agent uses a preview feature.
+       * WebSocket handshake. Set this to `VoiceAgents=V1Preview` when connecting with a client secret or when
+       * the agent uses a preview feature. If the header is also present, the header takes precedence.
        */
       @query("foundry_features")
       foundry_features_query?: AgentDefinitionOptInKeys.voice_agents_v1_preview;
@@ -92,8 +101,8 @@ interface VoiceAgentWebSocket {
       /**
        * Selects the connection transport. Omit or send `websocket` for the default, where signaling and audio are
        * exchanged as JSON events over this WebSocket. Send `webrtc` to negotiate a WebRTC connection: the WebSocket
-       * then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and the data
-       * channel are peer-to-peer.
+       * then carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and JSON event
+       * messages are exchanged peer-to-peer over the WebRTC data channel.
        */
       @query transport?: VoiceAgentTransport;
 
@@ -116,16 +125,22 @@ interface VoiceAgentWebSocket {
       @query agent_version_override?: string;
 
       /**
-       * The requested WebSocket subprotocol. Omit this header or request `realtime`. A browser that presents a client
-       * secret also lists `authorization.bearer.<value>`; that entry carries the credential only and is never
-       * negotiated.
+       * The comma-separated list of requested WebSocket subprotocols. Omit this header or request `realtime`.
+       * A browser that presents a client secret also lists `authorization.bearer.<value>`. That entry carries
+       * the credential only and is never negotiated.
        */
       @header("Sec-WebSocket-Protocol")
-      websocket_subprotocol?: VoiceAgentWebSocketSubprotocol;
+      websocket_subprotocol?: string;
     },
     VoiceAgentWebSocketUpgradeResponse
   >;
 }
+
+alias VoiceClientSecretResponse = VoiceClientSecret & {
+  /** Prevents caches from storing the client secret. */
+  @header("Cache-Control")
+  cache_control: "no-store";
+};
 
 /** Single-use client secrets that let an untrusted client, such as a browser, connect to a voice agent. */
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "An action on the agent's voice endpoint that issues a credential; it does not match a standard resource operation template."
@@ -137,12 +152,26 @@ interface VoiceAgentClientSecrets {
    * this voice agent, without receiving the caller's Microsoft Entra access token. Call it from a trusted backend
    * with a delegated user token: application and managed-identity tokens are rejected with `403` and
    * `user_delegation_required`, and a user whose delegation can no longer be used receives `403` with
-   * `user_delegation_unavailable`. The secret is bound to this project, this agent and the calling user; the agent
-   * version, transport and session options are chosen when connecting with `connectVoiceAgent`. Responses carry
-   * `Cache-Control: no-store`. Returns `404` with `voice_credentials_disabled` when client secrets are not enabled
-   * for the region or subscription.
+   * `user_delegation_unavailable`. API keys cannot create client secrets. Send the preview opt-in in the
+   * `Foundry-Features` header; the connection's query alias does not apply to issuance.
+   *
+   * The secret is bound to the project, agent, and calling user, not to an agent version, transport, or
+   * session configuration. Redeem it once with `connectVoiceAgent` before its `expires_at` deadline.
+   * Returns `404` (`voice_credentials_disabled`) when client secrets are unavailable for the region or
+   * subscription. On `429`, honor `Retry-After` when provided. On `503`
+   * (`voice_credential_unavailable`), retry with backoff. Failed issuance does not create a secret.
    */
   @summary("Create a voice agent client secret")
+  @opExample(
+    #{
+      returnType: #{
+        cache_control: "no-store",
+        value: "<opaque-client-secret>",
+        expires_at: utcDateTime.fromISO("2026-01-01T00:01:00Z"),
+      },
+    },
+    #{ title: "Issue a single-use client secret" }
+  )
   @post
   @route("/agents/{agent_name}/endpoint/protocols/voice/client_secrets")
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
@@ -155,7 +184,7 @@ interface VoiceAgentClientSecrets {
       /** The request. It has no properties. */
       @body body: CreateVoiceClientSecretRequest;
     },
-    VoiceClientSecret
+    VoiceClientSecretResponse
   >;
 }
 
@@ -224,6 +253,8 @@ interface AgentEndpointConversations {
    * Conversations are present when the session's effective `store` setting is `true`, whether inherited from the
    * agent definition or enabled by the WebSocket session override.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversations response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversations; renaming it would change the client API."
   @summary("List voice agent conversations")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations")
@@ -242,6 +273,7 @@ interface AgentEndpointConversations {
    * Retrieves a single conversation recorded for the specified voice agent endpoint by its id.
    * Returns `404` when the conversation was not persisted (`store = false`) or does not exist.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversation; renaming it would change the client API."
   @summary("Get a voice agent conversation")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}")
@@ -260,6 +292,7 @@ interface AgentEndpointConversations {
    * Deletes a conversation and all of its stored data — responses, items, and any audio (cascade). This is
    * the customer's explicit data-deletion control for voice conversations.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.deleteAgentConversation; renaming it would change the client API."
   @summary("Delete a voice agent conversation")
   @delete
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}")
@@ -279,6 +312,8 @@ interface AgentEndpointConversations {
    * conversation. The per-response `output` projection may be omitted here; use the response-items route
    * for the canonical paged output. Returns `404` when the conversation was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversationResponses response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversationResponses; renaming it would change the client API."
   @summary("List responses in a voice agent conversation")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/responses")
@@ -300,6 +335,7 @@ interface AgentEndpointConversations {
    * Retrieves a single response from the specified conversation by its id, including its `output` items,
    * `usage`, and status. Returns `404` when the conversation or response was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationResponse; renaming it would change the client API."
   @summary("Get a voice agent conversation response")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/responses/{response_id}")
@@ -323,6 +359,8 @@ interface AgentEndpointConversations {
    * tool outputs — use the conversation items route instead. Returns `404` when the conversation or
    * response was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversationResponseItems response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversationResponseItems; renaming it would change the client API."
   @summary("List items produced by a voice agent conversation response")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/responses/{response_id}/items")
@@ -348,6 +386,8 @@ interface AgentEndpointConversations {
    * assistant output, and client-created tool outputs (transcripts + tool events). Returns `404` when the
    * conversation was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversationItems response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversationItems; renaming it would change the client API."
   @summary("List items in a voice agent conversation")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items")
@@ -372,6 +412,7 @@ interface AgentEndpointConversations {
    * `/items/{item_id}/audio/content`. Returns `404` when the conversation or item was not persisted
    * (`store = false`).
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationItem; renaming it would change the client API."
   @summary("Get a voice agent conversation item")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items/{item_id}")
@@ -397,6 +438,7 @@ interface AgentEndpointConversations {
    * Requires the conversation to have persisted audio (`store = true`); returns `404` when the conversation,
    * item, or its audio was not persisted.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationAudioItem; renaming it would change the client API."
   @summary("Get a voice agent conversation item's audio metadata")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items/{item_id}/audio")
@@ -421,6 +463,7 @@ interface AgentEndpointConversations {
    * returned by the item's `/audio` metadata route — so this route returns `409 Conflict` for BYOS recordings.
    * Returns `404` when the conversation, item, or its audio was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationAudioItemContent; renaming it would change the client API."
   @summary("Stream a voice agent conversation item's audio")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items/{item_id}/audio/content")
@@ -444,6 +487,7 @@ interface AgentEndpointConversations {
    * than the listener heard, including when the response ends as cancelled. Returns `404` when the conversation or
    * item was not persisted, or when no generated audio exists beyond the heard segment.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationGeneratedAudioItem; renaming it would change the client API."
   @summary("Get a voice agent conversation item's generated audio metadata")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items/{item_id}/audio/generated")
@@ -469,6 +513,7 @@ interface AgentEndpointConversations {
    * Returns `404` when the conversation or item was not persisted, or when no generated audio exists beyond the
    * heard segment.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationGeneratedAudioItemContent; renaming it would change the client API."
   @summary("Stream a voice agent conversation item's generated audio")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/items/{item_id}/audio/generated/content")
@@ -498,6 +543,7 @@ interface AgentEndpointConversations {
    * For a `completed` conversation, metadata is available subject to the existing BYOS behavior. Requires the
    * conversation to have persisted audio (`store = true`); otherwise returns `404`.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationAudio; renaming it would change the client API."
   @summary("Get a voice agent conversation's merged recording metadata")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/audio")
@@ -523,6 +569,7 @@ interface AgentEndpointConversations {
    * For a `completed` conversation, content is available subject to the existing BYOS behavior. A conversation
    * without persisted audio (`store = false`) returns `404`.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.getAgentConversationAudioContent; renaming it would change the client API."
   @summary("Stream a voice agent conversation's merged recording")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/conversations/{conversation_id}/audio/content")
@@ -544,6 +591,7 @@ interface AgentEndpointConversations {
 @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
 interface AgentEndpointLiveConversations {
   /** Lists stored Live conversations for this agent, including sessions stored via an override. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listLiveAgentConversations response contract for backward compatibility."
   @summary("List Live voice agent conversations")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations")
@@ -595,6 +643,7 @@ interface AgentEndpointLiveConversations {
   >;
 
   /** Lists stored speech and delegation items in order; cursors use item IDs. Returns 404 if the conversation is absent or not stored. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listLiveAgentConversationItems response contract for backward compatibility."
   @summary("List items in a Live voice agent conversation")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items")
@@ -722,6 +771,7 @@ alias TelephonyCallListTimeQueryParameters = {
 @tag("Agent Telephony")
 interface AgentTelephony {
   /** Creates a telephony binding for the voice agent named in the path. Creating a SIP binding requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.createTelephonyBinding; renaming it would change the client API."
   @summary("Create an agent telephony binding")
   @parameterVisibility(Lifecycle.Create)
   @post
@@ -742,6 +792,8 @@ interface AgentTelephony {
   >;
 
   /** Returns the telephony bindings owned by the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listTelephonyBindings response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.listTelephonyBindings; renaming it would change the client API."
   @summary("List agent telephony bindings")
   @get
   @list
@@ -761,6 +813,7 @@ interface AgentTelephony {
   >;
 
   /** Retrieves a telephony binding owned by the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.getTelephonyBinding; renaming it would change the client API."
   @summary("Get an agent telephony binding")
   @get
   @route("/agents/{agent_name}/telephony/bindings/{binding_id}")
@@ -777,6 +830,7 @@ interface AgentTelephony {
   >;
 
   /** Updates a telephony binding owned by the voice agent named in the path. Updating a SIP binding requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.updateTelephonyBinding; renaming it would change the client API."
   @summary("Update an agent telephony binding")
   @patch
   @route("/agents/{agent_name}/telephony/bindings/{binding_id}")
@@ -802,6 +856,7 @@ interface AgentTelephony {
   >;
 
   /** Deletes a telephony binding owned by the voice agent named in the path. Deleting a SIP binding requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.deleteTelephonyBinding; renaming it would change the client API."
   @summary("Delete an agent telephony binding")
   @delete
   @route("/agents/{agent_name}/telephony/bindings/{binding_id}")
@@ -821,6 +876,8 @@ interface AgentTelephony {
   >;
 
   /** Returns the durable inbound call history for the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listTelephonyCalls response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.listTelephonyCalls; renaming it would change the client API."
   @summary("List agent telephony calls")
   @get
   @list
@@ -844,6 +901,7 @@ interface AgentTelephony {
   >;
 
   /** Retrieves a durable inbound call record owned by the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.getTelephonyCall; renaming it would change the client API."
   @summary("Get an agent telephony call")
   @get
   @route("/agents/{agent_name}/telephony/calls/{call_id}")
@@ -860,6 +918,7 @@ interface AgentTelephony {
   >;
 
   /** Transfers an active inbound call to a configured target for the voice agent named in the path. Transferring a SIP call requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.transferTelephonyCall; renaming it would change the client API."
   @summary("Transfer an active agent telephony call")
   @post
   @route("/agents/{agent_name}/telephony/calls/{call_id}:transfer")
@@ -879,6 +938,7 @@ interface AgentTelephony {
   >;
 
   /** Ends an active inbound call owned by the voice agent named in the path. Ending a SIP call requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.endTelephonyCall; renaming it would change the client API."
   @summary("End an active agent telephony call")
   @post
   @route("/agents/{agent_name}/telephony/calls/{call_id}:end")
@@ -896,6 +956,7 @@ interface AgentTelephony {
   >;
 
   /** Returns all transfer targets configured for the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.getTelephonyTransferTargets; renaming it would change the client API."
   @summary("Get agent telephony transfer targets")
   @get
   @route("/agents/{agent_name}/telephony/transfer_targets")
@@ -909,6 +970,7 @@ interface AgentTelephony {
   >;
 
   /** Replaces all transfer targets configured for the voice agent named in the path. Configuring a SIP destination requires the `VoiceAgents=V1Preview` opt-in. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.replaceTelephonyTransferTargets; renaming it would change the client API."
   @summary("Replace agent telephony transfer targets")
   @put
   @route("/agents/{agent_name}/telephony/transfer_targets")
@@ -925,6 +987,7 @@ interface AgentTelephony {
     TelephonyTransferTargetsResponse
   >;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.createTelephonyCallJob; renaming it would change the client API."
   @doc("Creates one durable outbound CallJob. Each attempt pins the Agent endpoint's execution version for validation and its voice session. A call job over a `SipOutbound` connection requires the `VoiceAgents=V1Preview` opt-in.")
   @summary("Create an outbound telephony call job")
   @parameterVisibility(Lifecycle.Create)
@@ -950,6 +1013,8 @@ interface AgentTelephony {
     TelephonyCallJobAcceptedResponse
   >;
 
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listTelephonyCallJobs response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.listTelephonyCallJobs; renaming it would change the client API."
   @doc("Lists current direct/Campaign jobs, excluding deleted or superseded rounds. Pages are live. Campaign cursors survive boundary deletion/cancel, not replacement/name reuse (400 invalid_cursor).")
   @summary("List outbound telephony call jobs")
   @get
@@ -974,6 +1039,7 @@ interface AgentTelephony {
     AgentsPagedResult<TelephonyCallJob>
   >;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.deleteTelephonyCallJob; renaming it would change the client API."
   @doc("Deletes a terminal, reconciled job (otherwise 409), without cancelling calls or removing Campaign outcomes/call history. Later GET returns 404; repeated DELETE returns 204. Deleting a SIP call job requires the `VoiceAgents=V1Preview` opt-in.")
   @summary("Delete an outbound telephony call job")
   @delete
@@ -995,6 +1061,7 @@ interface AgentTelephony {
   >;
 
   /** Retrieves a durable direct or campaign-created outbound call job. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.getTelephonyCallJob; renaming it would change the client API."
   @summary("Get an outbound telephony call job")
   @get
   @route("/agents/{agent_name}/telephony_call_jobs/{call_job_id}")
@@ -1013,6 +1080,7 @@ interface AgentTelephony {
     TelephonyCallJobResponse
   >;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.cancelTelephonyCallJob; renaming it would change the client API."
   @doc("Cancels future attempts using If-Match; completion may be asynchronous. New cancellation after connection returns 409 and lets the active call finish. Cancelling a SIP call job requires the `VoiceAgents=V1Preview` opt-in.")
   @summary("Cancel an outbound telephony call job")
   @post

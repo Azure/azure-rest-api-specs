@@ -31,11 +31,13 @@ interface FileServiceUsageOperationGroup {
   /**
    * Gets the usage of file service in storage account including account limits, file share limits and constants used in recommendations and bursting formula.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getServiceUsage is ArmResourceRead<FileServiceUsage, Error = CloudError>;
 
   /**
    * Gets the usages of file service in storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listServiceUsages is ArmResourceListByParent<
     FileServiceUsage,
     Parameters = {

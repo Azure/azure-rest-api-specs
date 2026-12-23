@@ -27,7 +27,7 @@ model TableRoleDefinitionResource
   >;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface TableRoleDefinitionResources {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB Table Role Definition with the given Id.

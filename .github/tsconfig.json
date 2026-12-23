@@ -1,7 +1,6 @@
 {
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "lib": ["es2024"],
     "checkJs": true,
     "incremental": false,
     "noUnusedLocals": false,
@@ -10,5 +9,5 @@
     "noFallthroughCasesInSwitch": false
   },
   "include": ["**/*.ts", "../vitest.config.mts"],
-  "exclude": ["coverage", "shared/coverage"]
+  "exclude": ["coverage", "packages", "shared/coverage"]
 }

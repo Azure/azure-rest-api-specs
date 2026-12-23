@@ -13,6 +13,7 @@ namespace Microsoft.DevTestLab;
 /**
  * A cost item.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published LabCost resource does not expose the standard ARM LIST operation."
 @parentResource(Lab)
 model LabCost is Azure.ResourceManager.ProxyResource<LabCostProperties, false> {
   ...ResourceNameParameter<
@@ -31,6 +32,7 @@ model LabCost is Azure.ResourceManager.ProxyResource<LabCostProperties, false> {
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published LabCost tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "For backward compatibility"
 @armResourceOperations
 interface Costs {
@@ -45,6 +47,7 @@ interface Costs {
       /**
        * Specify the $expand query. Example: 'properties($expand=labCostDetails)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Costs.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }

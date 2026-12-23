@@ -14,6 +14,7 @@ namespace Microsoft.ApiManagement;
 /**
  * Delegation settings for a developer portal.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PortalDelegationSettings resource does not expose the standard ARM LIST operation."
 @singleton("delegation")
 @parentResource(ApiManagementServiceResource)
 model PortalDelegationSettings
@@ -63,6 +64,7 @@ interface DelegationSettings {
    * Create or Update Delegation settings.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: delegation settings use the existing portalsettings/delegation singleton PUT path."
   #deprecated "deprecated"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     PortalDelegationSettings,
@@ -81,6 +83,7 @@ interface DelegationSettings {
    * Update Delegation settings.
    */
   #deprecated "deprecated"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     PortalDelegationSettings,

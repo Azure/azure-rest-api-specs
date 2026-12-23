@@ -14,6 +14,7 @@ using Common;
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 namespace SecuritySolutionsAPI;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SecuritySolution resource does not expose the standard ARM LIST operation."
 @parentResource(ArmLocationResource)
 model SecuritySolution
   is Azure.ResourceManager.ProxyResource<SecuritySolutionProperties> {
@@ -32,6 +33,7 @@ model SecuritySolution
   location: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SecuritySolution tracked resource does not expose a PATCH/PUT operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 @tag("SecuritySolutions")
@@ -39,6 +41,7 @@ interface SecuritySolutions {
   /**
    * Gets a specific Security Solution.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<SecuritySolution, Error = CloudError>;
 }
 

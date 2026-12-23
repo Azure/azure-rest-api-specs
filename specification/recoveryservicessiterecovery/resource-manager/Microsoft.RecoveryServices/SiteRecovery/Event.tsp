@@ -29,18 +29,23 @@ model Event is Azure.ResourceManager.ProxyResource<EventProperties> {
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Event tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 @tag("ReplicationEvents")
 interface Events {
   /**
    * The operation to get the details of an Azure Site recovery event.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Get the details of an Azure Site recovery event.")
   get is ArmResourceRead<Event, Error = never>;
 
   /**
    * Gets the list of Azure Site Recovery events for the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of Azure Site Recovery events.")
   list is ArmResourceListByParent<
     Event,

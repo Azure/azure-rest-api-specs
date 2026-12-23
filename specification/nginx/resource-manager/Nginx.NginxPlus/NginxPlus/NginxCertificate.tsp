@@ -31,6 +31,7 @@ model NginxCertificate
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published NginxCertificate tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface NginxCertificates {
   /**
@@ -41,8 +42,7 @@ interface NginxCertificates {
   /**
    * Create or update the NGINX certificates for given NGINX deployment
    */
-  createOrUpdate is Azure.ResourceManager.Legacy.Extension.CreateOrUpdateAsync<
-    Extension.ResourceGroup,
+  createOrUpdate is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     NginxCertificate,
     OptionalRequestBody = true
   >;

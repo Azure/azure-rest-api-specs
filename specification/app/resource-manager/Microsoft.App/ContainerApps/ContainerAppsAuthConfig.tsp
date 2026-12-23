@@ -13,6 +13,7 @@ namespace Microsoft.App;
 /**
  * Configuration settings for the Azure ContainerApp Service Authentication / Authorization feature.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AuthConfig resource does not expose the standard ARM LIST operation."
 @parentResource(ContainerApp)
 model AuthConfig is Azure.ResourceManager.ProxyResource<AuthConfigProperties> {
   ...ResourceNameParameter<
@@ -28,12 +29,14 @@ interface ContainerAppsAuthConfigs {
   /**
    * Get a AuthConfig of a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a AuthConfig of a Container App.")
   get is ArmResourceRead<AuthConfig, Error = DefaultErrorResponse>;
 
   /**
    * Create or update the AuthConfig for a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create or update the AuthConfig for a Container App.")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -45,12 +48,14 @@ interface ContainerAppsAuthConfigs {
   /**
    * Delete a Container App AuthConfig.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a Container App AuthConfig.")
   delete is ArmResourceDeleteSync<AuthConfig, Error = DefaultErrorResponse>;
 
   /**
    * Get the Container App AuthConfigs in a given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @get
   @list
   @action("authConfigs")

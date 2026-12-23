@@ -1658,14 +1658,14 @@ namespace Azure.AI.Projects {
   @clientName("CreateVoiceClientSecretContent", "csharp")
   model CreateVoiceClientSecretRequest {}
 
-  @doc("A single-use client secret for connecting to a voice agent. It contains no access token.")
+  @doc("A single-use client secret for the issuing user and the specified Foundry project and voice agent. It does not expose a Microsoft Entra access token.")
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceClientSecret {
     @doc("The opaque client secret. Present it once when connecting with `connectVoiceAgent`.")
     @secret
     value: string;
 
-    @doc("The time after which the client secret can no longer be used to connect, in Unix seconds.")
+    @doc("The redemption deadline in Unix seconds, no more than 60 seconds after issuance. It does not limit the connected session's lifetime.")
     @encode("unixTimestamp", int64)
     expires_at: utcDateTime;
   }
