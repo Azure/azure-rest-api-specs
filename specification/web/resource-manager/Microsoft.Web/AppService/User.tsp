@@ -13,6 +13,7 @@ namespace Microsoft.Web;
 /**
  * User credentials used for publishing activity.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published User resource does not expose the standard ARM LIST operation."
 @singleton("web")
 @tenantResource
 model User is Azure.ResourceManager.ProxyResource<UserProperties> {

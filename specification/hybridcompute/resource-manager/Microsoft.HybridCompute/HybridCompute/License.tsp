@@ -45,6 +45,7 @@ interface Licenses {
   /**
    * The operation to update a license.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @tag("licenses")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<

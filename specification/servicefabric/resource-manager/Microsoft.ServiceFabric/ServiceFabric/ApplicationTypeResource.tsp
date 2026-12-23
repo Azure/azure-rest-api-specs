@@ -46,6 +46,7 @@ model ApplicationTypeResource
   etag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ApplicationTypeResource tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ omitTags: true })
 interface ApplicationTypeResources {
   /**

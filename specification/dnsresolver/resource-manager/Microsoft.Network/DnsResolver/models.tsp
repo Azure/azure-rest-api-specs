@@ -317,6 +317,7 @@ model DnsForwardingRulesetPatch {
   /**
    * The reference to the DNS resolver outbound endpoints that are used to route DNS queries matching the forwarding rules in the ruleset to the target DNS servers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   dnsResolverOutboundEndpoints?: SubResource[];
 
   /**
@@ -372,6 +373,7 @@ model TargetDnsServer {
   /**
    * DNS server port.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   port?: int32 = 53;
 }
 
@@ -406,6 +408,7 @@ model ForwardingRulePatchProperties {
   /**
    * The state of forwarding rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   forwardingRuleState?: ForwardingRuleState = ForwardingRuleState.Enabled;
 }
 

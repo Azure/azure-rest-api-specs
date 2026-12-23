@@ -13,6 +13,7 @@ namespace Microsoft.Purview;
 /**
  * Paged list of operation resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model OperationList {
   /** Total item count. */
   count?: int64;
@@ -688,6 +689,7 @@ model AccountProperties {
   /**
    * Gets or sets the state of managed eventhub. If enabled managed eventhub will be created, if disabled the managed eventhub will be removed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   managedEventHubState?: ManagedEventHubState = ManagedEventHubState.NotSpecified;
 
   /**
@@ -705,6 +707,7 @@ model AccountProperties {
   /**
    * Gets or sets the public network access for managed resources.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   managedResourcesPublicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.NotSpecified;
 
   /**
@@ -728,6 +731,7 @@ model AccountProperties {
   /**
    * Gets or sets the public network access.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
@@ -1245,6 +1249,7 @@ model AccessKeys {
 /**
  * Payload to get and set the default account in the given scope
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DefaultAccountPayload {
   /**
    * The name of the account that is set as the default.

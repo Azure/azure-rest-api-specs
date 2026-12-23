@@ -13,6 +13,7 @@ namespace Microsoft.ApiManagement;
 /**
  * Deleted API Management Service information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedServiceContract resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @parentResource(SubscriptionLocationResource)
 model DeletedServiceContract
@@ -32,11 +33,13 @@ model DeletedServiceContract
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeletedServiceContract tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface DeletedServiceContracts {
   /**
    * Get soft-deleted Api Management Service by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   getByName is ArmResourceRead<
     DeletedServiceContract,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters
@@ -45,6 +48,7 @@ interface DeletedServiceContracts {
   /**
    * Purges Api Management Service (deletes it with no option to undelete).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   purge is ArmResourceDeleteWithoutOkAsync<

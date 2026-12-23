@@ -14,6 +14,7 @@ namespace Microsoft.DataBoxEdge;
 /**
  * Details about ongoing updates and availability of updates on the device.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published UpdateSummary resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(DataBoxEdgeDevice)
 model UpdateSummary

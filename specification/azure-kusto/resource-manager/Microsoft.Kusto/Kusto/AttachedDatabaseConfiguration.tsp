@@ -31,6 +31,7 @@ model AttachedDatabaseConfiguration
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published AttachedDatabaseConfiguration tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface AttachedDatabaseConfigurations {
   /**

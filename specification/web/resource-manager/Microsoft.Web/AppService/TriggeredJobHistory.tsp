@@ -74,6 +74,7 @@ interface TriggeredJobHistories {
   /**
    * Description for Gets a triggered web job's history by its ID for an app, , or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets a triggered web job's history by its ID for an app, , or a deployment slot.")
   getTriggeredWebJobHistorySlot is TriggeredJobHistoryOps.Read<
@@ -85,6 +86,7 @@ interface TriggeredJobHistories {
   /**
    * Description for List a triggered web job's history for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List a triggered web job's history for an app, or a deployment slot.")
   listTriggeredWebJobHistorySlot is TriggeredJobHistoryOps.List<
@@ -132,6 +134,7 @@ interface TriggeredJobHistoryOperationGroup {
   /**
    * Description for Gets a triggered web job's history by its ID for an app, , or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets a triggered web job's history by its ID for an app, , or a deployment slot.")
   getTriggeredWebJobHistory is TriggeredJobHistoryOperationGroupOps.Read<
@@ -143,6 +146,7 @@ interface TriggeredJobHistoryOperationGroup {
   /**
    * Description for List a triggered web job's history for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("List a triggered web job's history for an app, or a deployment slot.")
   listTriggeredWebJobHistory is TriggeredJobHistoryOperationGroupOps.List<

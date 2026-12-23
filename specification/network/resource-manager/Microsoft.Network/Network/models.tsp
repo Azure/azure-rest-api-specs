@@ -8010,6 +8010,12 @@ model ApplicationGatewayProbePropertiesFormat {
   host?: string;
 
   /**
+   * Server name indication for TLS protocol probe.
+   */
+  @added(Versions.v2026_07_01)
+  serverNameIndication?: string;
+
+  /**
    * Relative path of probe. Valid path starts from '/'. Probe is sent to <Protocol>://<host>:<port><path>.
    */
   path?: string;
@@ -8053,6 +8059,12 @@ model ApplicationGatewayProbePropertiesFormat {
    * Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false.
    */
   enableProbeProxyProtocolHeader?: boolean;
+
+  /**
+   * Whether to pick server name indication from the backend settings for Tls protocol. Default value is true.
+   */
+  @added(Versions.v2026_07_01)
+  pickServerNameIndicationFromBackendSettings?: boolean;
 
   /**
    * The provisioning state of the probe resource.
@@ -8303,6 +8315,25 @@ model ApplicationGatewayBackendSettingsPropertiesFormat {
    */
   #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
   enableL4ClientIpPreservation?: boolean;
+
+  /**
+   * Whether to pick server name indication from the backend server name for Tls protocol. Default value is false.
+   */
+  @added(Versions.v2026_07_01)
+  pickServerNameIndicationFromBackendAddress?: boolean;
+
+  /**
+   * Verify or skip both chain and expiry validations of the certificate on the backend server. Default is set to true.
+   */
+  @added(Versions.v2026_07_01)
+  validateCertChainAndExpiry?: boolean;
+
+  /**
+   * When enabled, verifies if the Common Name of the certificate provided by the backend server matches the Server Name Indication (SNI) value. Default value is true.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "Kept as 'validateSNI' for parity with the identically-named property on ApplicationGatewayBackendHttpSettingsPropertiesFormat to avoid customer confusion"
+  @added(Versions.v2026_07_01)
+  validateSNI?: boolean;
 
   /**
    * The provisioning state of the backend HTTP settings resource.
@@ -9955,6 +9986,12 @@ model ApplicationGatewayOnDemandProbe {
   host?: string;
 
   /**
+   * Server name indication for TLS protocol probe.
+   */
+  @added(Versions.v2026_07_01)
+  serverNameIndication?: string;
+
+  /**
    * Relative path of probe. Valid path starts from '/'. Probe is sent to <Protocol>://<host>:<port><path>.
    */
   path?: string;
@@ -9973,6 +10010,12 @@ model ApplicationGatewayOnDemandProbe {
    * Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false.
    */
   enableProbeProxyProtocolHeader?: boolean;
+
+  /**
+   * Whether to pick server name indication from the backend settings for Tls protocol. Default value is true.
+   */
+  @added(Versions.v2026_07_01)
+  pickServerNameIndicationFromBackendSettings?: boolean;
 
   /**
    * Criterion for classifying a healthy probe response.
@@ -10113,6 +10156,7 @@ model ErrorDetails {
 /**
  * Response for ApplicationGatewayAvailableWafRuleSets API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.applicationGateway)
 model ApplicationGatewayAvailableWafRuleSetsResult {
   /**
@@ -10989,14 +11033,28 @@ model HubIPAddresses {
   /**
    * Public IP addresses associated with azure firewall.
    */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "The Network REST contract defines this property as 'publicIPs'; preserve the service-defined wire name."
   publicIPs?: HubPublicIPAddresses;
 
   /**
    * Private IP Address associated with azure firewall.
    */
-  #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "The Network REST contract defines this property as 'privateIPAddress'; preserve the service-defined wire name."
   privateIPAddress?: string;
+
+  /**
+   * Public IPv6 addresses associated with azure firewall. This field is optional.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "The Network REST contract defines this property as 'publicIPv6s'; preserve the service-defined wire name."
+  @added(Versions.v2026_07_01)
+  publicIPv6s?: HubPublicIPAddresses;
+
+  /**
+   * Private IPv6 Address associated with azure firewall.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "The Network REST contract defines this property as 'privateIPv6Address'; preserve the service-defined wire name."
+  @added(Versions.v2026_07_01)
+  privateIPv6Address?: string;
 }
 
 /**
@@ -11672,6 +11730,7 @@ model BastionSessionState {
 /**
  * Response for the CheckDnsNameAvailability API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualNetwork)
 model DnsNameAvailabilityResult {
   /**
@@ -11695,6 +11754,7 @@ model SwapResourceProperties {
 /**
  * SwapResource List with single entry to represent slot type on the specified cloud service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualNetwork)
 model SwapResourceListResult {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -12586,6 +12646,7 @@ model AdvertisedPublicPrefixProperties {
 /**
  * Contains stats associated with the peering.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.expressRoute)
 model ExpressRouteCircuitStats {
   /**
@@ -14929,6 +14990,7 @@ model SignatureOverridesFilterValuesResponse {
 /**
  * Describes an object containing an array with a single item
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.firewallPolicy)
 model SignaturesOverridesList {
   /**
@@ -16419,6 +16481,7 @@ model WritableResource {
   /**
    * Resource ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "The generic resource marker exposes this legacy resource envelope property."
   id?: string;
 
@@ -16430,6 +16493,7 @@ model WritableResource {
   /**
    * Resource type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "The generic resource marker exposes this legacy resource envelope property."
   type?: string;
 }
@@ -17251,6 +17315,24 @@ model ContainerNetworkInterfaceIpConfigurationPropertiesFormat {
 }
 
 /**
+ * The creation mode of a network security perimeter.
+ */
+@added(Versions.v2026_07_01)
+union NspCreateMode {
+  string,
+
+  /**
+   * Creates a default/primary network security perimeter.
+   */
+  Default: "Default",
+
+  /**
+   * Creates a network security perimeter linked to a primary perimeter in another region.
+   */
+  GeoLinkedPerimeter: "GeoLinkedPerimeter",
+}
+
+/**
  * Properties of network security perimeter.
  */
 @featureFile(Features.networkSecurityPerimeter)
@@ -17266,6 +17348,20 @@ model NetworkSecurityPerimeterProperties {
    */
   @visibility(Lifecycle.Read)
   perimeterGuid?: string;
+
+  /**
+   * The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.
+   */
+  @added(Versions.v2026_07_01)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  createMode?: NspCreateMode;
+
+  /**
+   * The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created. Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself be a geo-linked perimeter. This property cannot be changed after creation. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}"
+   */
+  @added(Versions.v2026_07_01)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  remotePerimeterId?: string;
 }
 
 /**
@@ -21521,6 +21617,7 @@ model BGPCommunity {
   /**
    * The value of the bgp community. For more information: https://docs.microsoft.com/en-us/azure/expressroute/expressroute-routing.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   communityValue?: string;
 
   /**
@@ -21542,6 +21639,7 @@ model BGPCommunity {
 /**
  * Response for the ListServiceTags API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualNetwork)
 model ServiceTagsListResult {
   /**
@@ -21775,6 +21873,7 @@ model UnprepareNetworkPoliciesRequest {
 /**
  * Response for CheckIPAddressAvailability API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @featureFile(Features.virtualNetwork)
 model IPAddressAvailabilityResult {
@@ -24101,6 +24200,7 @@ model CertificateAuthentication {
 /**
  * Response for GetConnectionSharedKey API service call.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @featureFile(Features.networkGateway)
 model ConnectionSharedKey extends SubResource {
@@ -24580,6 +24680,7 @@ model GetVpnSitesConfigurationRequest {
 /**
  * Collection of SecurityProviders.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualWAN)
 model VirtualWanSecurityProviders {
   /**
@@ -26149,6 +26250,7 @@ model ListVirtualHubRouteTableV2sResult
 /**
  * List of ExpressRoute gateways.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualWAN)
 model ExpressRouteGatewayList {
   /**
@@ -26307,6 +26409,7 @@ model VirtualHubId {
 /**
  * ExpressRouteConnection list.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @featureFile(Features.virtualWAN)
 model ExpressRouteConnectionList {
   /**

@@ -1685,6 +1685,7 @@ model DevBoxDefinitionUpdateProperties {
   @doc("Image reference information.")
   imageReference?: ImageReference;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The SKU for Dev Boxes created using this definition.")
   sku?: Azure.ResourceManager.CommonTypes.Sku;
 
@@ -2116,6 +2117,7 @@ model PoolDevBoxDefinition {
   @doc("Image reference information.")
   imageReference?: ImageReference;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The SKU for Dev Boxes created from the Pool.")
   sku?: Azure.ResourceManager.CommonTypes.Sku;
 

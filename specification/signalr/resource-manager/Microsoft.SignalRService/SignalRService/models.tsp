@@ -497,6 +497,7 @@ model ResourceSku {
    *
    * Allowed values: Standard_S1, Free_F1, Premium_P1, Premium_P2
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 
   /**
@@ -650,6 +651,7 @@ model SignalRProperties {
    * When it's Enabled, network ACLs still apply.
    * When it's Disabled, public network access is always disabled no matter what you set in network ACLs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "TODO: Check if this is a secret and add @secret or update reason"
   publicNetworkAccess?: string = "Enabled";
 
@@ -658,6 +660,7 @@ model SignalRProperties {
    * Enable or disable local auth with AccessKey
    * When set as true, connection with AccessKey=xxx won't work.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   disableLocalAuth?: boolean = false;
 
   /**
@@ -665,6 +668,7 @@ model SignalRProperties {
    * Enable or disable aad auth
    * When set as true, connection with AuthType=aad won't work.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   disableAadAuth?: boolean = false;
 
   /**
@@ -672,6 +676,7 @@ model SignalRProperties {
    * When it's Disabled, new connections will not be routed to this endpoint, however existing connections will not be affected.
    * This property is replica specific. Disable the regional endpoint without replica is not allowed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   regionEndpointEnabled?: string = "Enabled";
 
   /**
@@ -679,6 +684,7 @@ model SignalRProperties {
    * When it's true, the data plane of the resource is shutdown.
    * When it's false, the data plane of the resource is started.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   resourceStopped?: string = "false";
 
   /**
@@ -789,6 +795,7 @@ model SignalRTlsSettings {
   /**
    * Request client certificate during TLS handshake if enabled. Not supported for free tier. Any input will be ignored for free tier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   clientCertEnabled?: boolean = false;
 }
 
@@ -831,6 +838,7 @@ model LiveTraceConfiguration {
    * Available values: true, false.
    * Case insensitive.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enabled?: string = "false";
 
   /**
@@ -914,6 +922,7 @@ model ServerlessSettings {
    * and they want to keep the same client connection alive during this session.
    * The service considers the client disconnected if it hasn't received a message (including keep-alive) in this interval.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(120)
   @minValue(1)
   connectionTimeoutInSeconds?: int32 = 30;
@@ -1427,6 +1436,7 @@ model ReplicaProperties {
    * Enable or disable the regional endpoint. Default to "Enabled".
    * When it's Disabled, new connections will not be routed to this endpoint, however existing connections will not be affected.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   regionEndpointEnabled?: string = "Enabled";
 
   /**
@@ -1434,6 +1444,7 @@ model ReplicaProperties {
    * When it's true, the data plane of the resource is shutdown.
    * When it's false, the data plane of the resource is started.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   resourceStopped?: string = "false";
 }
 

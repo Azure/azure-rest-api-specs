@@ -449,6 +449,7 @@ enum CaptureIdentityType {
 /**
  * The response of the List Available Clusters operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AvailableClustersList {
   /**
    * The count of readily available and pre-provisioned Event Hubs Clusters per region.
@@ -541,6 +542,7 @@ model ClusterSku {
   /**
    * Name of this SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: ClusterSkuName;
 
   /**
@@ -692,6 +694,7 @@ model Resource {
 /**
  * The response of the List Namespace IDs operation
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "The model name preserves the original casing from the OpenAPI specification for backward compatibility."
 model EHNamespaceIdListResult {
   /**
@@ -719,6 +722,7 @@ model Sku {
   /**
    * Name of this SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 
   /**
@@ -838,6 +842,7 @@ model EHNamespaceProperties {
   /**
    * This determines if traffic is allowed over public network. By default it is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
@@ -904,6 +909,7 @@ model Encryption {
   /**
    * Enumerates the possible value of keySource for Encryption
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keySource?: "Microsoft.KeyVault" = "Microsoft.KeyVault";
 
   /**
@@ -1127,6 +1133,7 @@ model PrivateLinkResourceProperties {
 /**
  * Result of the List NetworkSecurityPerimeterConfiguration operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model NetworkSecurityPerimeterConfigurationList {
   /**
    * A collection of NetworkSecurityPerimeterConfigurations
