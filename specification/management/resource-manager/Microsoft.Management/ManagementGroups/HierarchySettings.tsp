@@ -12,6 +12,7 @@ namespace Microsoft.Management;
 /**
  * Settings defined at the Management Group scope.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published HierarchySettings resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(ManagementGroup)
 model HierarchySettings
@@ -39,6 +40,7 @@ interface HierarchySettingsOperationGroup {
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createOrUpdate is Azure.ResourceManager.Legacy.Extension.CreateOrReplaceSync<
     Extension.Tenant,
     HierarchySettings,

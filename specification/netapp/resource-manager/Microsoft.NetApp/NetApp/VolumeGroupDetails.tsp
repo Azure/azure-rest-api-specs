@@ -16,6 +16,7 @@ namespace Microsoft.NetApp;
 /**
  * Volume group resource for create
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published VolumeGroupDetails resource does not expose the standard ARM LIST operation."
 @parentResource(NetAppAccount)
 model VolumeGroupDetails
   is Azure.ResourceManager.ProxyResource<VolumeGroupProperties> {
@@ -136,6 +137,8 @@ union ApplicationType {
    * Custom application type allows min 2 and max 12 data volumes in a volume group.
    */
   @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_15_preview)
   CUSTOM: "CUSTOM",
 }
 
@@ -200,6 +203,7 @@ model VolumeGroupVolumeProperties {
   properties: VolumeProperties;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published VolumeGroupDetails tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface VolumeGroups {
   /**

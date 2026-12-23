@@ -206,6 +206,7 @@ model SchedulerTime {
   /**
    * The minute element of the time. Allowed values are 0 and 30. If not specified, its value defaults to 0.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   minute?: Minute = 0;
 }
 
@@ -555,6 +556,7 @@ model Time {
   /**
    * The minute element of the time. Allowed values are 0 and 30. If not specified, its value defaults to 0.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   minute?: Minute = 0;
 }
 

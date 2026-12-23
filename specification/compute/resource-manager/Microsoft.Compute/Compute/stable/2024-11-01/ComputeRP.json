@@ -2611,6 +2611,17 @@
             "description": "Resource 'CapacityReservationGroup' create operation succeeded",
             "schema": {
               "$ref": "#/definitions/CapacityReservationGroup"
+            },
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "description": "A link to the status monitor"
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
             }
           },
           "default": {
@@ -2624,7 +2635,12 @@
           "Create or update a capacity reservation group.": {
             "$ref": "./examples/capacityReservationExamples/CapacityReservationGroup_CreateOrUpdate.json"
           }
-        }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "azure-async-operation",
+          "final-state-schema": "#/definitions/CapacityReservationGroup"
+        },
+        "x-ms-long-running-operation": true
       },
       "patch": {
         "operationId": "CapacityReservationGroups_Update",
@@ -2666,6 +2682,20 @@
               "$ref": "#/definitions/CapacityReservationGroup"
             }
           },
+          "202": {
+            "description": "Resource update request accepted.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -2680,7 +2710,12 @@
           "CapacityReservationGroup_Update_MinimumSet_Gen": {
             "$ref": "./examples/capacityReservationExamples/CapacityReservationGroup_Update_MinimumSet_Gen.json"
           }
-        }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location",
+          "final-state-schema": "#/definitions/CapacityReservationGroup"
+        },
+        "x-ms-long-running-operation": true
       },
       "delete": {
         "operationId": "CapacityReservationGroups_Delete",
@@ -8100,7 +8135,7 @@
         "tags": [
           "VirtualMachineScaleSetVMs"
         ],
-        "description": "Attach and detach data disks to/from a virtual machine in a VM scale set.",
+        "description": "[Preview Feature] Attach and detach data disks to/from a virtual machine in a VM scale set.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -10369,7 +10404,7 @@
         "tags": [
           "VirtualMachines"
         ],
-        "description": "Attach and detach data disks to/from the virtual machine.",
+        "description": "[Preview Feature] Attach and detach data disks to/from the virtual machine.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
@@ -12661,7 +12696,10 @@
           "description": "A list of references to all virtual machines in the availability set.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "proximityPlacementGroup": {
           "$ref": "../../common-types/v1/common.json#/definitions/SubResource",
@@ -12965,7 +13003,10 @@
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResourceReadOnly"
           },
-          "readOnly": true
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "virtualMachinesAssociated": {
           "type": "array",
@@ -12973,7 +13014,10 @@
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResourceReadOnly"
           },
-          "readOnly": true
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "instanceView": {
           "$ref": "#/definitions/CapacityReservationGroupInstanceView",
@@ -12983,8 +13027,62 @@
         "sharingProfile": {
           "$ref": "#/definitions/ResourceSharingProfile",
           "description": "Specifies the settings to enable sharing across subscriptions for the capacity reservation group resource. The capacity reservation group resource can be shared only across subscriptions belonging to the same Microsoft Entra ID tenant. Sharing across tenants is not supported. Block capacity reservation does not support sharing across subscriptions. **Note:** Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details."
+        },
+        "provisioningState": {
+          "$ref": "#/definitions/CapacityReservationGroupProvisioningState",
+          "description": "The provisioning state, which only appears in the response.",
+          "readOnly": true
         }
       }
+    },
+    "CapacityReservationGroupProvisioningState": {
+      "type": "string",
+      "description": "The provisioning state of the capacity reservation group.",
+      "enum": [
+        "Succeeded",
+        "Failed",
+        "Canceled",
+        "Creating",
+        "Updating",
+        "Deleting"
+      ],
+      "x-ms-enum": {
+        "name": "CapacityReservationGroupProvisioningState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "Resource has been created."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Resource creation failed."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "Resource creation was canceled."
+          },
+          {
+            "name": "Creating",
+            "value": "Creating",
+            "description": "The capacity reservation group is being created."
+          },
+          {
+            "name": "Updating",
+            "value": "Updating",
+            "description": "The capacity reservation group is being updated."
+          },
+          {
+            "name": "Deleting",
+            "value": "Deleting",
+            "description": "The capacity reservation group is being deleted."
+          }
+        ]
+      },
+      "readOnly": true
     },
     "CapacityReservationGroupUpdate": {
       "type": "object",
@@ -13104,7 +13202,10 @@
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResourceReadOnly"
           },
-          "readOnly": true
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "provisioningTime": {
           "type": "string",
@@ -13166,7 +13267,10 @@
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResourceReadOnly"
           },
-          "readOnly": true
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "id"
+          ]
         }
       }
     },
@@ -13570,7 +13674,10 @@
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResourceReadOnly"
           },
-          "readOnly": true
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "instanceView": {
           "$ref": "#/definitions/DedicatedHostGroupInstanceView",
@@ -13720,7 +13827,10 @@
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResourceReadOnly"
           },
-          "readOnly": true
+          "readOnly": true,
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "licenseType": {
           "$ref": "#/definitions/DedicatedHostLicenseTypes",
@@ -16366,7 +16476,10 @@
           "description": "Specifies an array of subscription resource IDs that the resource is shared with, in the form '/subscriptions/{subscriptionId}'. Refer to the sharingProfile property of the containing resource for the supported scenarios and the minimum api-version.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         }
       }
     },
@@ -17524,7 +17637,9 @@
       "properties": {
         "privateKey": {
           "type": "string",
-          "description": "Private key portion of the key pair used to authenticate to a virtual machine through ssh. The private key is returned in RFC3447 format and should be treated as a secret."
+          "format": "password",
+          "description": "Private key portion of the key pair used to authenticate to a virtual machine through ssh. The private key is returned in RFC3447 format and should be treated as a secret.",
+          "x-ms-secret": true
         },
         "publicKey": {
           "type": "string",
@@ -19252,21 +19367,30 @@
           "description": "Specifies an array of references to application security group.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "applicationGatewayBackendAddressPools": {
           "type": "array",
           "description": "Specifies an array of references to backend address pools of application gateways. A virtual machine can reference backend address pools of multiple application gateways. Multiple virtual machines cannot use the same application gateway.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "loadBalancerBackendAddressPools": {
           "type": "array",
           "description": "Specifies an array of references to backend address pools of load balancers. A virtual machine can reference backend address pools of one public and one internal load balancer. [Multiple virtual machines cannot use the same basic sku load balancer].",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         }
       }
     },
@@ -20040,28 +20164,40 @@
           "description": "Specifies an array of references to backend address pools of application gateways. A scale set can reference backend address pools of multiple application gateways. Multiple scale sets cannot use the same application gateway.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "applicationSecurityGroups": {
           "type": "array",
           "description": "Specifies an array of references to application security group.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "loadBalancerBackendAddressPools": {
           "type": "array",
           "description": "Specifies an array of references to backend address pools of load balancers. A scale set can reference backend address pools of one public and one internal load balancer. Multiple scale sets cannot use the same basic sku load balancer.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "loadBalancerInboundNatPools": {
           "type": "array",
           "description": "Specifies an array of references to inbound Nat pools of the load balancers. A scale set can reference inbound nat pools of one public and one internal load balancer. Multiple scale sets cannot use the same basic sku load balancer.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         }
       }
     },
@@ -20894,28 +21030,40 @@
           "description": "The application gateway backend address pools.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "applicationSecurityGroups": {
           "type": "array",
           "description": "Specifies an array of references to application security group.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "loadBalancerBackendAddressPools": {
           "type": "array",
           "description": "The load balancer backend address pools.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         },
         "loadBalancerInboundNatPools": {
           "type": "array",
           "description": "The load balancer inbound nat pools.",
           "items": {
             "$ref": "../../common-types/v1/common.json#/definitions/SubResource"
-          }
+          },
+          "x-ms-identifiers": [
+            "id"
+          ]
         }
       }
     },

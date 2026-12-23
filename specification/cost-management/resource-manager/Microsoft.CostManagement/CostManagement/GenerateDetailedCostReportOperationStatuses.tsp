@@ -13,6 +13,7 @@ namespace Microsoft.CostManagement;
 /**
  * The status of the long running operation for cost detailed report.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published GenerateDetailedCostReportOperationStatuses resource does not expose the standard ARM LIST operation."
 model GenerateDetailedCostReportOperationStatuses
   is Azure.ResourceManager.ExtensionResource<DownloadURL> {
   ...ResourceNameParameter<
@@ -52,6 +53,7 @@ interface GenerateDetailedCostReportOperationStatus {
   /**
    * Get the status of the specified operation. This link is provided in the GenerateDetailedCostReport creation request response header.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is Extension.Read<
     Extension.ScopeParameter,
     GenerateDetailedCostReportOperationStatuses,

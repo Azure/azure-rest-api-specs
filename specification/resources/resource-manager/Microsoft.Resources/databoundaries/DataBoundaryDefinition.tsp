@@ -13,6 +13,7 @@ namespace Microsoft.Resources;
 /**
  * A data boundary definition.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DataBoundaryDefinition resource does not expose the standard ARM LIST operation."
 @tenantResource
 model DataBoundaryDefinition
   is Azure.ResourceManager.ProxyResource<DataBoundaryProperties> {

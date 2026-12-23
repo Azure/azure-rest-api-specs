@@ -32,6 +32,7 @@ model Update is Azure.ResourceManager.ProxyResource<UpdateProperties> {
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Update tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface Updates {
   /**

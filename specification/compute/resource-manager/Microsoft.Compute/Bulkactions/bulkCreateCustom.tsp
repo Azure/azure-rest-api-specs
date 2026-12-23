@@ -45,6 +45,7 @@ alias BulkCreateCustomId = {
 
 alias BulkCreateCustomDeleteInstancesParameter = {
   /** When true, deletes all virtual machines created by this BulkAction Operation. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing BulkCreateCustomDeleteInstancesParameter.deleteInstances retains the deleteInstances query parameter for DELETE operations; preserve wire compatibility."
   @query
   deleteInstances?: boolean;
 };
@@ -324,6 +325,7 @@ model BulkCreateCustomListResult {
 // Routes: BulkCreateCustom interface
 // ============================================================
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published LocationBasedBulkCreateCustom tracked resource does not expose a PATCH operation."
 @added(Versions.`2026-07-06-preview`)
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface BulkCreateCustom {

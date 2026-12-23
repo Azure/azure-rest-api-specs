@@ -16,12 +16,14 @@ namespace Microsoft.Network;
 @featureFile(Features.expressRoute)
 @armResourceOperations(#{ omitTags: true })
 interface ServiceEndpointPolicyDefinitions {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("serviceEndpointPolicyDefinitions")
   get is ArmResourceRead<ServiceEndpointPolicyDefinition, Error = CloudError>;
 
   /**
    * Creates or updates a service endpoint policy definition in the specified service endpoint policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("serviceEndpointPolicyDefinitions")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ServiceEndpointPolicyDefinition,
@@ -31,6 +33,7 @@ interface ServiceEndpointPolicyDefinitions {
   /**
    * Deletes the specified ServiceEndpoint policy definitions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ServiceEndpointPolicyDefinitions")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -45,6 +48,7 @@ interface ServiceEndpointPolicyDefinitions {
   /**
    * Gets all service endpoint policy definitions in a service end point policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ServiceEndpointPolicyDefinitions")
   listByResourceGroup is ArmResourceListByParent<
     ServiceEndpointPolicyDefinition,

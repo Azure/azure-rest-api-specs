@@ -14,6 +14,7 @@ namespace Microsoft.DataBoxEdge;
 /**
  * A device job.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Job resource does not expose the standard ARM LIST operation."
 @parentResource(DataBoxEdgeDevice)
 model Job is Azure.ResourceManager.ProxyResource<JobProperties> {
   ...ResourceNameParameter<
@@ -89,6 +90,7 @@ interface Jobs {
   /**
    * Gets the details of a specified job on a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets the details of a specified job on a Data Box Edge/Data Box Gateway device.")
   get is JobOps.Read<Job, OverrideErrorType = CloudError>;
 }
@@ -120,6 +122,7 @@ interface OperationsStatus {
   /**
    * Gets the details of a specified job on a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets the details of a specified job on a Data Box Edge/Data Box Gateway device.")
   get is OperationsStatusOps.Read<Job, OverrideErrorType = CloudError>;
 }

@@ -14,6 +14,7 @@ namespace Microsoft.ApiManagement;
 /**
  * Sign-Up settings for a developer portal.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PortalSignupSettings resource does not expose the standard ARM LIST operation."
 @singleton("signup")
 @parentResource(ApiManagementServiceResource)
 model PortalSignupSettings
@@ -64,6 +65,7 @@ interface SignUpSettings {
    */
   #deprecated "deprecated"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: sign-up settings use the existing portalsettings/signup singleton PUT path."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     PortalSignupSettings,
     Parameters = {
@@ -81,6 +83,7 @@ interface SignUpSettings {
    * Update Sign-Up settings.
    */
   #deprecated "deprecated"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     PortalSignupSettings,
