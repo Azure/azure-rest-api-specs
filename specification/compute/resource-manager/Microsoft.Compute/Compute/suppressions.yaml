@@ -191,3 +191,13 @@
     Responsibility: Compute service team.
   paths:
     - stable/2026-04-01/ComputeRP.json
+
+- tool: AvoidAdditionalProperties
+  reason: >
+    guestProxyAgentSettings (ProxyAgentSettings) is an intentionally extensible settings bag for
+    the Guest Proxy Agent, so new agent settings can be onboarded without a new API version or
+    SDK release. The Compute service validates each supported setting, and the supported settings
+    and their value types are documented in the property description.
+    Responsibility: Compute service team.
+  paths:
+    - stable/2026-09-01/ComputeRP.json
