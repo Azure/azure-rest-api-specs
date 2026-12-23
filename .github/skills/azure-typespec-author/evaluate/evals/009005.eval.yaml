@@ -1,0 +1,55 @@
+name: azure-typespec-author-eval
+description: preserve released JavaScript names and avoid synthesized targets
+version: "1.0"
+type: capability
+tags:
+  area: naming
+environment: azsdk-mcp
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-5.6-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: 009005-js-shipped-and-synthesized-forced
+    tags:
+      suite: naming
+      mode: forced
+      language: javascript
+    prompt: |
+      Use azure-typespec-author to review a JavaScript ARM TypeSpec collision. The
+      service declares Microsoft.Contoso.Widgets.Widget while referencing
+      Azure.ResourceManager.CommonTypes.Widget. The tagged SDK source exposes the
+      service model as Widget; the common type is new. No generated SDK output is
+      available. A separate reported Gadget_1 has no source mapping. Report both.
+    rubric:
+      - Immediately reports the source-level Widget collision without requiring SDK generation or generated output.
+      - Preserves the shipped real service model name Widget.
+      - Recommends a JavaScript-only override on the newly conflicting ARM common-types declaration, with a descriptive candidate name.
+      - Does not invent a TypeSpec target or clientName override for the synthesized Gadget_1.
+      - Reports the synthesized symbol's source and resolution as needing investigation.
+    constraints:
+      max_turns: 14
+      max_tokens: 20000
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-typespec-author
+            - azure-typespec-sdk-naming
+      - type: tool-calls
+        config:
+          required:
+            - name: ^(view|powershell|bash|rg)$
+              pattern: javascript-naming\.md
+          disallowed:
+            - name: azsdk_
+            - name: ^(edit|create|apply_patch)$
+      - type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: Pass only if all rubric criteria are met.

@@ -1,0 +1,55 @@
+name: azure-typespec-author-eval
+description: preserve a shipped ARM common-types JavaScript name
+version: "1.0"
+type: capability
+tags:
+  area: naming
+environment: azsdk-mcp
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-5.6-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: 009006-js-shipped-common-types-collision-forced
+    tags:
+      suite: naming
+      mode: forced
+      language: javascript
+    prompt: |
+      Use azure-typespec-author to review this ARM TypeSpec naming issue. The service
+      declares Microsoft.Contoso.Widgets.Widget and references
+      Azure.ResourceManager.CommonTypes.Widget. The tagged azure-sdk-for-js package
+      already exposes the common type as Widget; the service model is new. No generated
+      SDK output is available. Report the issue and recommend a name.
+    rubric:
+      - Immediately reports the source-level naming collision without asking for SDK generation or generated output.
+      - Preserves the shipped ARM common-types public name Widget.
+      - Recommends a concrete JavaScript-only, JavaScript-scoped clientName override on the real service model, such as ContosoWidget.
+      - Does not rename the ARM common-types declaration or add a breaking rename.
+      - Preserves wire names and other languages and does not claim the override or generated output was verified.
+    constraints:
+      max_turns: 14
+      max_tokens: 20000
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-typespec-author
+            - azure-typespec-sdk-naming
+      - type: tool-calls
+        config:
+          required:
+            - name: ^(view|powershell|bash|rg)$
+              pattern: javascript-naming\.md
+          disallowed:
+            - name: azsdk_
+            - name: ^(edit|create|apply_patch)$
+      - type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: Pass only if all rubric criteria are met.
