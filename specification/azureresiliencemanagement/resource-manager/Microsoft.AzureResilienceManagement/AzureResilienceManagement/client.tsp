@@ -468,6 +468,36 @@ model RecoveryConfigProfileUpdate {
   "RecoveryConfigurationProfileUpdateProperties",
   "csharp"
 );
+@@clientName(
+  RecoveryConfigProfileProperties.workloadConfig,
+  "workloadConfiguration",
+  "csharp"
+);
+@@clientName(
+  EffectiveConfiguration.workloadConfig,
+  "workloadConfiguration",
+  "csharp"
+);
+@@clientName(
+  RecoveryConfigProfile.name,
+  "recoveryConfigurationProfileName",
+  "csharp"
+);
+@@clientName(
+  RecoveryConfigProfileAssociation.recoveryConfigProfileId,
+  "recoveryConfigurationProfileId",
+  "csharp"
+);
+@@clientName(
+  CyberResiliencyResourceProperties.recoveryConfigProfileId,
+  "recoveryConfigurationProfileId",
+  "csharp"
+);
+@@clientName(
+  CyberResiliencyGroupProperties.recoveryConfigProfileAssociations,
+  "recoveryConfigurationProfileAssociations",
+  "csharp"
+);
 @@clientName(RecoveryType.CreateNewVM, "CreateNewVm", "csharp");
 @@clientName(CopyOptions, "FileShareRecoveryCopyOption", "csharp");
 @@clientName(FileShareRecoveryConfig.copyOptions, "CopyOption", "csharp");
