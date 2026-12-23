@@ -1,11 +1,12 @@
 {
-  "operationId": "ManagedComputeCapacityReservations_Release",
-  "title": "Release a managed compute capacity reservation and keep its deployments",
+  "operationId": "ManagedComputeCapacityReservations_Delete",
+  "title": "Delete a managed compute capacity reservation and keep its deployments",
   "parameters": {
     "api-version": "2027-02-15-preview",
     "subscriptionId": "00000000-0000-0000-0000-000000000000",
     "resourceGroupName": "myRG",
-    "reservationName": "h100-prod"
+    "reservationName": "h100-prod",
+    "keepDeployments": true
   },
   "responses": {
     "202": {

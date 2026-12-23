@@ -42,8 +42,9 @@ model ManagedComputeCapacityReservationSku {
   name: ManagedComputeCapacityReservationSkuName;
 
   /**
-   * The number of accelerators (GPUs) to hold. While the reservation is `Requested`, this is the
-   * requested count; once fulfilled, it is the held and billed count. Delete the reservation
+   * The number of accelerators (GPUs) to hold. While `properties.fulfillmentState` is
+   * `Requested` or `Fulfilling`, this is the requested count; once `Fulfilled`, it is the held and
+   * billed count. Delete the reservation
    * instead of resizing it to zero.
    */
   @minValue(1)
@@ -67,7 +68,10 @@ union ManagedComputeCapacityReservationSkuName {
 model ManagedComputeCapacityReservationProperties {
   /**
    * The reservation scope: `""` (empty) for `GlobalManagedCompute`, or the data zone (`US` or
-   * `EU`) for `DataZoneManagedCompute`. Required on create; immutable after creation.
+   * `EU`) for `DataZoneManagedCompute`. Required on create, including `""` for
+   * `GlobalManagedCompute`, to stay consistent with the existing managed compute quota and
+   * capacities `ScopeId` contract (`""` for Global, `US` or `EU` for data zones). Immutable after
+   * creation.
    */
   @visibility(Lifecycle.Read, Lifecycle.Create)
   scopeId: string;
@@ -76,9 +80,10 @@ model ManagedComputeCapacityReservationProperties {
    * The deadline for fulfilling a reservation request that cannot be backed immediately. Must be
    * in the future and no later than one year after creation; otherwise the request is rejected
    * with `400 InvalidRequestExpiration`. If omitted, the service applies the one-year maximum.
-   * If the deadline is reached while the reservation is `Requested`, it moves to `Failed` with
-   * `provisioningDetails.code` set to `ReservationRequestExpired`. It does not expire a fulfilled
-   * reservation. Immutable after creation.
+   * If the deadline is reached while `properties.fulfillmentState` is `Requested`, the
+   * fulfillment state moves to `Failed` with `fulfillmentDetails.code` set to
+   * `ReservationRequestExpired`. It does not expire a `Fulfilled` reservation. Immutable after
+   * creation.
    */
   @visibility(Lifecycle.Read, Lifecycle.Create)
   requestExpiresAt?: utcDateTime;
@@ -100,16 +105,30 @@ model ManagedComputeCapacityReservationProperties {
   targetCapacity?: int32;
 
   /**
-   * The provisioning state of the reservation. If capacity is unavailable at create time, the
-   * create operation completes once the request is durably recorded in `Requested`; callers
-   * poll this property rather than the create operation. A `Requested` reservation moves through
-   * `Creating` to `Succeeded` when capacity is assigned, or to `Failed` when `requestExpiresAt` is
-   * reached.
+   * The provisioning state of the latest ARM operation on the reservation. It reaches the terminal
+   * `Succeeded` state once the create (PUT) long-running operation completes, including when
+   * capacity is unavailable and the request is durably recorded with `fulfillmentState` set to
+   * `Requested`. Asynchronous capacity fulfillment is tracked by `fulfillmentState`.
    */
   @visibility(Lifecycle.Read)
   provisioningState?: ManagedComputeCapacityReservationProvisioningState;
 
-  /** Details about the latest provisioning operation on the reservation. */
+  /**
+   * The capacity fulfillment state of the reservation, independent of the ARM operation tracked
+   * by `provisioningState`. Callers poll this property for asynchronous fulfillment:
+   * `Requested` -> `Fulfilling` -> `Fulfilled`, or `Failed`.
+   */
+  @visibility(Lifecycle.Read)
+  fulfillmentState?: ManagedComputeCapacityReservationFulfillmentState;
+
+  /** Details about the latest capacity fulfillment status change on the reservation. */
+  @visibility(Lifecycle.Read)
+  fulfillmentDetails?: ManagedComputeCapacityReservationFulfillmentDetails;
+
+  /**
+   * Details about the latest ARM provisioning operation (create, update, or delete) on the
+   * reservation. Capacity fulfillment status is reported in `fulfillmentDetails`.
+   */
   @visibility(Lifecycle.Read)
   provisioningDetails?: ManagedComputeCapacityReservationProvisioningDetails;
 
@@ -158,9 +177,6 @@ union ManagedComputeCapacityReservationProvisioningState {
   /** The reservation request has been accepted. */
   Accepted: "Accepted",
 
-  /** The reservation request is waiting for capacity to be fulfilled. */
-  Requested: "Requested",
-
   /** The reservation is being created. */
   Creating: "Creating",
 
@@ -169,6 +185,27 @@ union ManagedComputeCapacityReservationProvisioningState {
 
   /** The reservation is being deleted. */
   Deleting: "Deleting",
+}
+
+/** The capacity fulfillment state of a managed compute capacity reservation. */
+@added(Versions.v2027_02_15_preview)
+union ManagedComputeCapacityReservationFulfillmentState {
+  string,
+
+  /** The request is durably recorded and waiting for matching accelerator capacity. */
+  Requested: "Requested",
+
+  /** Matching capacity has been assigned and is being committed. */
+  Fulfilling: "Fulfilling",
+
+  /** Accelerator capacity is held and ready for deployment attachment. */
+  Fulfilled: "Fulfilled",
+
+  /**
+   * Fulfillment failed, or `requestExpiresAt` was reached before capacity could be assigned. See
+   * `fulfillmentDetails.code`, for example `ReservationRequestExpired`.
+   */
+  Failed: "Failed",
 }
 
 /** Details about the latest provisioning operation on a managed compute capacity reservation. */
@@ -182,6 +219,19 @@ model ManagedComputeCapacityReservationProvisioningDetails {
 
   /** The time of the last provisioning operation. */
   lastOperationTimestamp?: utcDateTime;
+}
+
+/** Details about the latest capacity fulfillment status change on a managed compute capacity reservation. */
+@added(Versions.v2027_02_15_preview)
+model ManagedComputeCapacityReservationFulfillmentDetails {
+  /** A machine-readable code describing the fulfillment status. */
+  code?: string;
+
+  /** A human-readable message describing the fulfillment status. */
+  message?: string;
+
+  /** The time of the last fulfillment status update. */
+  lastUpdatedTimestamp?: utcDateTime;
 }
 
 /** A managed compute deployment attached to a reservation. */
@@ -235,8 +285,10 @@ interface ManagedComputeCapacityReservations {
    * Creates or replaces a managed compute capacity reservation. Creation is a long-running operation that
    * returns `201 Created` with an `Azure-AsyncOperation` header. If matching capacity is
    * unavailable, the asynchronous operation reaches `Succeeded` once the request is durably
-   * recorded, and the final resource has `provisioningState` set to `Requested`; capacity
-   * fulfillment is then tracked through the resource's `provisioningState`, not the operation.
+   * recorded, and the final resource has `provisioningState` set to `Succeeded` and
+   * `fulfillmentState` set to `Requested`. Capacity fulfillment is then tracked through the
+   * resource's `fulfillmentState` (`Requested` -> `Fulfilling` -> `Fulfilled`, or `Failed`), not
+   * the operation.
    */
   createOrUpdate is ArmResourceCreateOrReplaceAsync<ManagedComputeCapacityReservation>;
 
@@ -261,28 +313,26 @@ interface ManagedComputeCapacityReservations {
 
   /**
    * Deletes the specified managed compute capacity reservation and releases its held capacity.
-   * Deleting a `Requested` reservation removes its pending request. Deletion fails with
-   * `409 ReservationInUse` while deployments are attached; use the `release` action to detach
-   * them to standalone pay-as-you-go deployments and delete the reservation atomically.
+   * Deleting a reservation whose `fulfillmentState` is `Requested` removes its pending request.
+   * When `keepDeployments` is `false` or omitted, deletion fails with `409 ReservationInUse` while
+   * deployments are attached.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Matches the live resource provider: DELETE with keepDeployments=true atomically detaches attached deployments as standalone pay-as-you-go deployments and deletes the reservation."
   delete is ArmResourceDeleteWithoutOkAsync<
     ManagedComputeCapacityReservation,
-    LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, void> &
-      Azure.Core.Foundations.RetryAfterHeader
-  >;
-
-  /**
-   * Atomically detaches the deployments attached to the specified managed compute capacity
-   * reservation, keeping them as standalone pay-as-you-go deployments, releases the reservation's
-   * unused capacity and quota, and deletes the reservation. If the service cannot safely hand over
-   * the backing capacity of running deployments, the operation fails with
-   * `409 ReservationReleaseUnavailable` and the reservation remains intact.
-   */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "LRO POST with no response body requires 202+204 per Swagger LintDiff PostResponseCodes rule"
-  release is ArmResourceActionAsync<
-    ManagedComputeCapacityReservation,
-    void,
-    void,
+    Parameters = {
+      /**
+       * When `true`, atomically detaches the attached deployments as standalone pay-as-you-go
+       * deployments (clearing `properties.reservationId` and resetting
+       * `properties.growReservation` to `false` on each), releases the reservation's unused
+       * capacity and quota, and deletes the reservation. If the service cannot safely hand over the
+       * backing capacity of running deployments, the operation fails with
+       * `409 ReservationReleaseUnavailable` and the reservation remains intact. When `false` or
+       * omitted, deletion fails with `409 ReservationInUse` while deployments are attached.
+       */
+      @query
+      keepDeployments?: boolean;
+    },
     LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, void> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
