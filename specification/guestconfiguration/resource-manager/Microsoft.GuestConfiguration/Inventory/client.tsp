@@ -52,6 +52,11 @@ using Azure.ClientGenerator.Core;
   "csharp"
 );
 @@clientName(
+  Microsoft.GuestConfiguration.FirmwareResource.name,
+  "firmwareName",
+  "csharp"
+);
+@@clientName(
   Microsoft.GuestConfiguration.FirmwareResourceProperties,
   "GuestConfigurationInventoryFirmwareProperties",
   "csharp"
