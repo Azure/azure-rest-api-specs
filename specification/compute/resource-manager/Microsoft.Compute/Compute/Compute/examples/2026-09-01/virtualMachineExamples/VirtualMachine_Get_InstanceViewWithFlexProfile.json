@@ -1,0 +1,68 @@
+{
+  "title": "Get the instance view of a VM with a FlexProfile in manual mode",
+  "operationId": "VirtualMachines_InstanceView",
+  "parameters": {
+    "subscriptionId": "{subscription-id}",
+    "resourceGroupName": "myResourceGroup",
+    "vmName": "myVM",
+    "api-version": "2026-09-01"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "computerName": "myVM",
+        "osName": "ubuntu",
+        "osVersion": "20.04",
+        "vmAgent": {
+          "vmAgentVersion": "2.13.1.1",
+          "statuses": [
+            {
+              "code": "ProvisioningState/succeeded",
+              "level": "Info",
+              "displayStatus": "Ready",
+              "message": "Guest Agent is running",
+              "time": "2026-11-06T12:05:00+00:00"
+            }
+          ]
+        },
+        "disks": [
+          {
+            "name": "myVM_OsDisk_1",
+            "statuses": [
+              {
+                "code": "ProvisioningState/succeeded",
+                "level": "Info",
+                "displayStatus": "Provisioning succeeded",
+                "time": "2026-11-06T11:59:30+00:00"
+              }
+            ]
+          }
+        ],
+        "hyperVGeneration": "V2",
+        "statuses": [
+          {
+            "code": "ProvisioningState/succeeded",
+            "level": "Info",
+            "displayStatus": "Provisioning succeeded",
+            "time": "2026-11-06T12:00:00+00:00"
+          },
+          {
+            "code": "PowerState/running",
+            "level": "Info",
+            "displayStatus": "VM running"
+          }
+        ],
+        "flex": {
+          "status": {
+            "code": "PlacementBenefitState/Eligible",
+            "level": "Info",
+            "displayStatus": "Placement benefit eligible",
+            "message": "This VM of size Standard_D4s_v5 qualifies for the placement benefit until 2026-12-06T11:30:00Z.",
+            "time": "2026-11-06T12:00:00+00:00"
+          },
+          "eligibleUntil": "2026-12-06T11:30:00Z"
+        }
+      }
+    }
+  }
+}
