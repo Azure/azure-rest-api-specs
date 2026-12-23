@@ -11743,6 +11743,13 @@ model ExpressRouteCircuitPeeringPropertiesFormat {
   ipv6PeeringConfig?: Ipv6ExpressRouteCircuitPeeringConfig;
 
   /**
+   * The private peering configurations for the ports in attachedPorts. If omitted, the service automatically allocates subnet pairs for each attached port. Supply per-port address prefixes to override automatic allocation.
+   */
+  @added(Versions.v2026_07_01)
+  @identifiers(#["attachedPortId"])
+  peeringConfigurations?: ExpressRouteCircuitPeeringConfiguration[];
+
+  /**
    * The ExpressRoute connection.
    */
   expressRouteConnection?: ExpressRouteConnectionId;
@@ -12082,6 +12089,13 @@ model ExpressRouteCircuitPropertiesFormat {
   expressRouteLag?: SubResource;
 
   /**
+   * The ExpressRoute direct ports or LAG resources attached to the circuit. Ports can be added after the circuit is connected to virtual networks. To remove a port, omit it from this list in a create or update request. GET responses also include the existing port referenced by expressRoutePort in this list.
+   */
+  @added(Versions.v2026_07_01)
+  @identifiers(#["id"])
+  attachedPorts?: ExpressRouteCircuitAttachedPort[];
+
+  /**
    * The bandwidth of the circuit when the circuit is provisioned on an ExpressRoutePort resource.
    */
   bandwidthInGbps?: float32;
@@ -12144,6 +12158,92 @@ model ExpressRouteCircuitPropertiesFormat {
    * Flag denoting rate-limiting status of the ExpressRoute direct-port circuit.
    */
   enableDirectPortRateLimit?: boolean;
+}
+
+/**
+ * An ExpressRoute direct port or LAG resource attached to an elastic ExpressRoute circuit.
+ */
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "The model belongs to the existing ExpressRoute feature."
+@Azure.ResourceManager.Legacy.feature(Features.expressRoute)
+@added(Versions.v2026_07_01)
+model ExpressRouteCircuitAttachedPort {
+  /**
+   * The resource ID of the ExpressRoute direct port or LAG resource.
+   */
+  id: armResourceIdentifier;
+
+  /**
+   * The optional authorization key used to attach the port to the circuit.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "The service contract returns attached-port authorization keys in circuit responses, consistent with the existing circuit-level authorizationKey contract."
+  authorizationKey?: string;
+
+  /**
+   * The peering location of the attached port. Ports in different peering locations provide site resiliency.
+   */
+  @visibility(Lifecycle.Read)
+  peeringLocation?: string;
+}
+
+/**
+ * The private peering configuration for a port attached to an elastic ExpressRoute circuit.
+ */
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "The model belongs to the existing ExpressRoute feature."
+@Azure.ResourceManager.Legacy.feature(Features.expressRoute)
+@added(Versions.v2026_07_01)
+model ExpressRouteCircuitPeeringConfiguration {
+  /**
+   * The resource ID of the attached ExpressRoute direct port or LAG resource.
+   */
+  attachedPortId: armResourceIdentifier;
+
+  /**
+   * The primary IPv4 peering subnet in CIDR notation. If omitted, the service automatically allocates an APIPA subnet.
+   */
+  primaryPeerAddressPrefix?: string;
+
+  /**
+   * The secondary IPv4 peering subnet in CIDR notation. If omitted, the service automatically allocates an APIPA subnet.
+   */
+  secondaryPeerAddressPrefix?: string;
+
+  /**
+   * The primary IPv6 peering subnet in CIDR notation. If omitted and IPv6 peering is enabled, the service automatically allocates a subnet.
+   */
+  primaryIpv6PeerAddressPrefix?: string;
+
+  /**
+   * The secondary IPv6 peering subnet in CIDR notation. If omitted and IPv6 peering is enabled, the service automatically allocates a subnet.
+   */
+  secondaryIpv6PeerAddressPrefix?: string;
+
+  /**
+   * The status of peering configuration for this port. Removing a port from attachedPorts sets this status to Deprovisioning. The configuration is removed on successful completion, or retained with Failed status if removal fails.
+   */
+  @visibility(Lifecycle.Read)
+  status?: ExpressRouteCircuitPeeringConfigurationStatus;
+}
+
+/**
+ * The status of a private peering configuration for an attached ExpressRoute port.
+ */
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "The union belongs to the existing ExpressRoute feature."
+@Azure.ResourceManager.Legacy.feature(Features.expressRoute)
+@added(Versions.v2026_07_01)
+union ExpressRouteCircuitPeeringConfigurationStatus {
+  string,
+
+  /** The peering configuration is being provisioned. */
+  Provisioning: "Provisioning",
+
+  /** The peering configuration has been provisioned. */
+  Provisioned: "Provisioned",
+
+  /** The peering configuration is being deprovisioned. */
+  Deprovisioning: "Deprovisioning",
+
+  /** Provisioning or deprovisioning the peering configuration failed. */
+  Failed: "Failed",
 }
 
 /**
