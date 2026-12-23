@@ -529,3 +529,23 @@ op WebPubSubSharedPrivateLinkResourcesDeleteCustomized(
   WebPubSubSharedPrivateLinkResourcesDeleteCustomized,
   "go,python,javascript"
 );
+@@clientName(
+  Microsoft.SignalRService.ClientConnectionCountRuleDiscriminator,
+  "WebPubSubClientConnectionCountRuleKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SignalRService.ClientTrafficControlRuleDiscriminator,
+  "WebPubSubClientTrafficControlRuleKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SignalRService.EventListenerEndpointDiscriminator,
+  "WebPubSubEventListenerEndpointKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SignalRService.EventListenerFilterDiscriminator,
+  "WebPubSubEventListenerFilterKind",
+  "csharp"
+);

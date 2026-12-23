@@ -1643,3 +1643,28 @@ namespace Azure.ResourceManager.Models {
   }
 }
 @@clientName(CreatedByType, "IdentityType", "javascript");
+@@clientName(
+  Microsoft.Cdn.CertificateSourceParametersType,
+  "CertificateSourcePropertiesType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.Cdn.DeliveryRuleActionParametersType,
+  "DeliveryRuleActionPropertiesType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.Cdn.DeliveryRuleConditionParametersType,
+  "DeliveryRuleConditionPropertiesType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.Cdn.MtlsScenarioType,
+  "FrontDoorMtlsScenarioType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.Cdn.SecurityPolicyType,
+  "CdnSecurityPolicyType",
+  "csharp"
+);

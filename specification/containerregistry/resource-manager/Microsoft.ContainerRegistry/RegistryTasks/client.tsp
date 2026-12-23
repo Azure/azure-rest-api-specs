@@ -300,3 +300,8 @@ using Microsoft.ContainerRegistry;
 
 // C# enum member rename: identifiers cannot start with a digit
 @@clientName(Architecture.`386`, "X386", "csharp");
+@@clientName(
+  Microsoft.ContainerRegistry.StepType,
+  "ContainerRegistryTaskStepType",
+  "csharp"
+);

@@ -881,3 +881,19 @@ using Microsoft.AzureStackHCI;
   DeploymentMode | null,
   "csharp"
 );
+@@clientName(Microsoft.AzureStackHCI.DeviceKind, "HciEdgeDeviceKind", "csharp");
+@@clientName(
+  Microsoft.AzureStackHCI.DiskJobType,
+  "EdgeMachineDiskJobType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.AzureStackHCI.NetworkAdapterJobType,
+  "EdgeMachineNetworkAdapterJobType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.AzureStackHCI.PrivilegedJobType,
+  "EdgeMachineDiskPrivilegedJobType",
+  "csharp"
+);

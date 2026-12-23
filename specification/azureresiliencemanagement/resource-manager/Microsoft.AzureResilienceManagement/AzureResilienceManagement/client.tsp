@@ -504,3 +504,18 @@ model RecoveryConfigProfileUpdate {
 @@clientName(OverwriteOptions, "DatabaseOverwriteOption", "csharp");
 @@clientName(RecoveryPointPolicy.backupType, "backupTypes", "csharp");
 @@clientName(TargetResourceSpec, "TargetResourceSpecification", "csharp");
+@@clientName(
+  Microsoft.AzureResilienceManagement.DrillType,
+  "ResilienceDrillType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.AzureResilienceManagement.JobResourceType,
+  "ResilienceManagementJobResourceType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.AzureResilienceManagement.JobType,
+  "ResilienceManagementJobType",
+  "csharp"
+);

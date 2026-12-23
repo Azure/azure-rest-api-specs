@@ -2605,3 +2605,34 @@ model JitNetworkAccessPolicyCreate {
   "AuditLogIngestion",
   "csharp"
 );
+@@clientName(Common.ActionType, "SecurityAutomationActionType", "csharp");
+@@clientName(
+  SubAssessmentsAPI.AssessedResourceType,
+  "SecuritySubAssessmentResourceType",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.AuthenticationType,
+  "SecurityConnectorAuthenticationType",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.EnvironmentType,
+  "SecurityConnectorEnvironmentType",
+  "csharp"
+);
+@@clientName(
+  SecurityConnectorsAPI.OfferingType,
+  "SecurityCenterCloudOfferingType",
+  "csharp"
+);
+@@clientName(
+  AlertsAPI.ResourceIdentifierType,
+  "SecurityAlertResourceIdentifierType",
+  "csharp"
+);
+@@clientName(
+  AutomationsAPI.SourceType,
+  "SecurityNotificationSourceType",
+  "csharp"
+);

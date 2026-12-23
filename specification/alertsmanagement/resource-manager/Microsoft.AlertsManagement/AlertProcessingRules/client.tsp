@@ -72,3 +72,13 @@ using Microsoft.AlertsManagement;
 @@alternateType(Recurrence.endTime, plainTime, "csharp");
 @@clientName(Recurrence.startTime, "startOn", "csharp");
 @@clientName(Recurrence.endTime, "endOn", "csharp");
+@@clientName(
+  Microsoft.AlertsManagement.ActionType,
+  "AlertProcessingRuleActionType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.AlertsManagement.RecurrenceType,
+  "AlertProcessingRuleRecurrenceType",
+  "csharp"
+);

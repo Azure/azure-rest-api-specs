@@ -1310,7 +1310,7 @@ using Azure.ClientGenerator.Core.Legacy;
   "LastUpdatedOn",
   "csharp"
 );
-@@clientName(TIObjectKind, "TiObjectKind", "csharp");
+@@clientName(TIObjectKind, "ThreatIntelligenceObjectKind", "csharp");
 @@clientName(
   TiTaxiiCheckRequirements,
   "ThreatIntelligenceTaxiiCheckRequirements",
@@ -1666,4 +1666,34 @@ using Azure.ClientGenerator.Core.Legacy;
   ThreatIntelligenceIndicatorOperationGroup.queryIndicators,
   "listQueryIndicators",
   "javascript"
+);
+@@clientName(
+  Microsoft.SecurityInsights.ActionType,
+  "SecurityInsightsAutomationRuleActionType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SecurityInsights.CcpAuthType,
+  "CcpAuthenticationType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SecurityInsights.ConditionType,
+  "SecurityInsightsAutomationRuleConditionType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SecurityInsights.EntityQueryKind,
+  "SecurityInsightsEntityQueryKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SecurityInsights.SettingKind,
+  "SecurityInsightsSettingKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SecurityInsights.ThreatIntelligenceResourceInnerKind,
+  "ThreatIntelligenceResourceKind",
+  "csharp"
 );
