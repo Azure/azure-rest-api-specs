@@ -511,5 +511,10 @@ model RecoveryConfigProfileUpdate {
 @@alternateType(RecoveryGroupsInput.recoveryGroupId, uuid, "csharp");
 @@alternateType(RecoveryResourceGuid, uuid, "csharp");
 
+// Each model selects one resource or group; the service's plural Input names
+// otherwise make C# collections of selectors read as collections of collections.
+@@clientName(RecoveryResourcesInput, "RecoveryResourceSelection", "csharp");
+@@clientName(RecoveryGroupsInput, "RecoveryGroupSelection", "csharp");
+
 // Keep the service's pointInTime wire name while using the SDK timestamp suffix.
 @@clientName(RecoveryResourcesInput.pointInTime, "RecoveryPointOn", "csharp");
