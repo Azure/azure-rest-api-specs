@@ -4,6 +4,7 @@ import "@azure-tools/typespec-azure-core";
 import "@typespec/versioning";
 import "@azure-tools/typespec-azure-resource-manager";
 import "@typespec/openapi";
+import "./client.tsp";
 
 // Sql Supported API Versions.
 import "./SqlApiVersions.tsp";
