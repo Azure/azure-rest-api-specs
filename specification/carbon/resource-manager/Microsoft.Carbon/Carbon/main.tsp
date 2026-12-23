@@ -127,7 +127,7 @@ model QueryFilter {
   @doc("List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'.")
   resourceTypeList?: string[];
 
-  @doc("List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names.")
+  @doc("List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional.")
   locationList?: string[];
 
   @doc("List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes.")
@@ -284,7 +284,7 @@ model BillingAccountQueryFilter {
   @doc("List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'.")
   resourceTypeList?: string[];
 
-  @doc("List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names.")
+  @doc("List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional.")
   locationList?: string[];
 
   @doc("List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes.")
