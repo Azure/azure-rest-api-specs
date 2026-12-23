@@ -65,27 +65,33 @@ namespace Microsoft.Migrate {
 }
 
 // C# client naming customizations.
-@@clientName(ArtifactUploadUrlRequest, "ArtifactUploadUrlContent", "csharp");
-@@clientName(ArtifactUploadUrlResponse, "ArtifactUploadUrlResult", "csharp");
+// The Waves operation group otherwise collides with the package namespace and
+// the C# generator escapes the namespace segment to _Waves.
+@@clientName(Waves, "MigrateWaves", "csharp");
+
+// Keep artifact model names consistent with their Uri operations and properties;
+// the service's Url wire terminology must not leak into these C# type names.
+@@clientName(ArtifactUploadUrlRequest, "ArtifactUploadUriContent", "csharp");
+@@clientName(ArtifactUploadUrlResponse, "ArtifactUploadUriResult", "csharp");
 @@clientName(ArtifactUploadUrlResponse.uploadUrl, "uploadUri", "csharp");
 @@clientName(
   ArtifactDownloadUrlRequest,
-  "ArtifactDownloadUrlContent",
+  "ArtifactDownloadUriContent",
   "csharp"
 );
 @@clientName(
   ArtifactDirectoryDownloadUrlRequest,
-  "ArtifactDirectoryDownloadUrlContent",
+  "ArtifactDirectoryDownloadUriContent",
   "csharp"
 );
 @@clientName(
   ArtifactFileDownloadUrlRequest,
-  "ArtifactFileDownloadUrlContent",
+  "ArtifactFileDownloadUriContent",
   "csharp"
 );
 @@clientName(
   ArtifactDownloadUrlResponse,
-  "ArtifactDownloadUrlResult",
+  "ArtifactDownloadUriResult",
   "csharp"
 );
 @@clientName(ArtifactDownloadUrlResponse.downloadUrl, "downloadUri", "csharp");
@@ -122,5 +128,86 @@ namespace Microsoft.Migrate {
   "RunbookExecutionActionContent",
   "csharp"
 );
+
+// EntityTagProperty declares a string; use the SDK ETag scalar without changing
+// the service's eTag JSON member or its optional/read-only visibility.
+@@alternateType(
+  Azure.ResourceManager.EntityTagProperty.eTag,
+  Azure.Core.eTag,
+  "csharp"
+);
+
+// These fields are documented ARM resource references, not opaque IDs. Retain
+// their string wire representation while exposing ARM identifier navigation.
+@@alternateType(
+  CreateWavesFromPlanRequest.assessmentArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  GenerateWavePlanRequest.assessmentArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  GenerateWavePlanResponse.assessmentArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  FetchSasUriRequest.assessmentArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  GetWavePlansRequest.assessmentArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  ImportWavePlanRequest.assessmentArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  WavePlanListItemBase.assessmentArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  WavePlanListItem.assessmentArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  ImportWavePlanResponse.assessmentArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(ArtifactProperties.artifactId, armResourceIdentifier, "csharp");
+@@alternateType(
+  MigrationEntityProperties.partnerResourceArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  MigrationEntityProperties.targetAzureResourceArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  MigrationEntityProperties.oldAssessedEntityArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  MigrationEntityProperties.assessedEntityArmId,
+  armResourceIdentifier,
+  "csharp"
+);
+
+// This action extends ResourceGroupResource, where GetSummary would hide the
+// fact that only Azure Migrate project tasks are summarized.
+@@clientName(Tasks.getSummary, "getMigrateTaskSummary", "csharp");
 
 @@alternateType(Tasks.create::parameters.resource, TaskCreate, "javascript");
