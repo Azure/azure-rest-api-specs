@@ -89,12 +89,14 @@ interface WorkflowRunActionRepetitionDefinitionOps
       ResourceName = "WorkflowRunActionRepetition"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published WorkflowRunActionRepetitionDefinition tracked resource does not expose a PATCH/PUT operation."
 @tag("WorkflowRunActions")
 @armResourceOperations(#{ omitTags: true })
 interface WorkflowRunActionRepetitionDefinitions {
   /**
    * Get a workflow run action repetition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is WorkflowRunActionRepetitionDefinitionOps.Read<
     WorkflowRunActionRepetitionDefinition,
     OverrideErrorType = ErrorResponse
@@ -103,6 +105,7 @@ interface WorkflowRunActionRepetitionDefinitions {
   /**
    * Get all of a workflow run action repetitions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is WorkflowRunActionRepetitionDefinitionOps.List<
     WorkflowRunActionRepetitionDefinition,
     Response = ArmResponse<WorkflowRunActionRepetitionDefinitionCollection>,
@@ -112,6 +115,7 @@ interface WorkflowRunActionRepetitionDefinitions {
   /**
    * Lists a workflow run expression trace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   listExpressionTraces is WorkflowRunActionRepetitionDefinitionOps.ActionSync<
     WorkflowRunActionRepetitionDefinition,
@@ -181,12 +185,14 @@ interface WorkflowRunActionScopeRepetitionOps
       ResourceName = "WorkflowRunActionScopeRepetition"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published WorkflowRunActionRepetitionDefinition tracked resource does not expose a PATCH/PUT operation."
 @tag("WorkflowRunActions")
 @armResourceOperations(#{ omitTags: true })
 interface WorkflowRunActionScopeRepetitions {
   /**
    * Get a workflow run action scoped repetition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is WorkflowRunActionScopeRepetitionOps.Read<
     WorkflowRunActionRepetitionDefinition,
     OverrideErrorType = ErrorResponse
@@ -195,6 +201,7 @@ interface WorkflowRunActionScopeRepetitions {
   /**
    * List the workflow run action scoped repetitions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is WorkflowRunActionScopeRepetitionOps.List<
     WorkflowRunActionRepetitionDefinition,
     Response = ArmResponse<WorkflowRunActionRepetitionDefinitionCollection>,

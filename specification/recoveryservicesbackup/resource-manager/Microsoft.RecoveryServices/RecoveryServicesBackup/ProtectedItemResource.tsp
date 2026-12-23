@@ -15,6 +15,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Base class for backup items.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ProtectedItemResource resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/beyond-nesting-levels" "Backward compatibility with existing API structure."
 @parentResource(ProtectionContainerResource)
 model ProtectedItemResource is ProxyResource<ProtectedItem> {
@@ -38,6 +39,7 @@ model ProtectedItemResource is ProxyResource<ProtectedItem> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectedItemResource tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ProtectedItems {
   /**
@@ -50,6 +52,7 @@ interface ProtectedItems {
       /**
        * OData filter options.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ProtectedItems.get.$filter retains the $filter query parameter for GET operations; preserve wire compatibility."
       @query("$filter")
       $filter?: string;
     }
@@ -173,6 +176,7 @@ interface ProtectedItemOperationStatusOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectedItemResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ProtectedItemOperationStatuses {
   /**
@@ -180,6 +184,7 @@ interface ProtectedItemOperationStatuses {
    * or failed. You can refer to the OperationStatus enum for all the possible states of the operation. Some operations
    * create jobs. This method returns the list of jobs associated with the operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   get is ProtectedItemOperationStatusOps.Read<
     ProtectedItemResource,
     Response = ArmResponse<OperationStatus>
@@ -222,11 +227,13 @@ interface ProtectedItemOperationResultOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectedItemResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ProtectedItemOperationResults {
   /**
    * Fetches the result of any operation on the backup item.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 204 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   get is ProtectedItemOperationResultOps.Read<
     ProtectedItemResource,

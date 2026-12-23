@@ -35,6 +35,7 @@ model ManagedHsm is Azure.ResourceManager.ProxyResource<ManagedHsmProperties> {
   identity?: CommonTypes.ManagedServiceIdentity;
 
   /** The geo-location where the resource lives */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   location?: azureLocation;
 
@@ -49,6 +50,8 @@ interface ManagedHsms {
   /**
    * Gets the specified managed HSM Pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   get is ArmResourceRead<
     ManagedHsm,
     Response = ArmResponse<ManagedHsm> | ArmNoContentResponse,
@@ -58,6 +61,7 @@ interface ManagedHsms {
   /**
    * Create or update a managed HSM Pool in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -75,6 +79,8 @@ interface ManagedHsms {
   /**
    * Update a managed HSM Pool in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -93,6 +99,7 @@ interface ManagedHsms {
   /**
    * Deletes the specified managed HSM Pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     ManagedHsm,
@@ -106,6 +113,7 @@ interface ManagedHsms {
   /**
    * The List operation gets information about the managed HSM Pools associated with the subscription and within the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     ManagedHsm,
     Parameters = {
@@ -121,6 +129,7 @@ interface ManagedHsms {
   /**
    * The List operation gets information about the managed HSM Pools associated with the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   listBySubscription is ArmListBySubscription<
     ManagedHsm,
     Parameters = {
@@ -136,6 +145,8 @@ interface ManagedHsms {
   /**
    * Gets the private link resources supported for the managed hsm pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
   @action("privateLinkResources")
@@ -149,6 +160,7 @@ interface ManagedHsms {
   /**
    * The List operation gets information about the regions associated with the managed HSM Pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   @get
   @action("regions")
   @list

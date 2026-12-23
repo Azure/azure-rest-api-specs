@@ -14,6 +14,7 @@ namespace Microsoft.DataBoxEdge;
 /**
  * The remote support settings of a device.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DiagnosticRemoteSupportSettings resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(DataBoxEdgeDevice)
 model DiagnosticRemoteSupportSettings is Azure.ResourceManager.ProxyResource<
@@ -34,6 +35,7 @@ interface DiagnosticRemoteSupportSettingsOperationGroup {
   /**
    * Gets the diagnostic remote support settings of the specified Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDiagnosticRemoteSupportSettings is ArmResourceRead<
     DiagnosticRemoteSupportSettings,
     Error = CloudError
@@ -42,6 +44,7 @@ interface DiagnosticRemoteSupportSettingsOperationGroup {
   /**
    * Updates the diagnostic remote support settings on a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   updateDiagnosticRemoteSupportSettings is ArmResourceCreateOrReplaceAsync<
     DiagnosticRemoteSupportSettings,

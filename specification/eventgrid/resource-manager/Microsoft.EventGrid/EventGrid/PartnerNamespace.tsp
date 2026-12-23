@@ -48,6 +48,7 @@ interface PartnerNamespaces {
   /**
    * Asynchronously updates a partner namespace with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Update a partner namespace.")
   @patch(#{ implicitOptionality: false })

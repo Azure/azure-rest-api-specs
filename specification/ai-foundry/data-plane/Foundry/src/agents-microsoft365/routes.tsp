@@ -20,6 +20,7 @@ interface Microsoft365Publishing {
    * Publishes a Foundry agent to Microsoft 365 / Microsoft Teams and returns the published title and
    * Teams app ids.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.publishAgentToMicrosoft365; renaming it would change the client API."
   @summary("Publish an agent to Microsoft 365")
   @post
   @route("/agents/{agent_name}/microsoft365/publish")
@@ -31,6 +32,29 @@ interface Microsoft365Publishing {
       ...Microsoft365PublishRequest;
     },
     Microsoft365PublishResponse
+  >;
+
+  /**
+   * Unpublishes a Foundry agent from Microsoft 365 / Microsoft Teams.
+   *
+   * Tenant-scoped agent unpublishing is not supported. Requests to unpublish a Tenant publication fail with
+   * `400 Bad Request` and root error code `TenantScopedAgentUnpublishingNotSupported`.
+   * The caller must be authorized to unpublish the agent in its Foundry project.
+   * Authorization to the Foundry agent and authorization to remove the Microsoft 365 title are separate checks.
+   * In legacy delegated-user cleanup flows, if the published title is owned by a delegated publisher, the caller must
+   * also be authorized to remove that title. This is a conditional legacy ownership requirement, not a universal
+   * requirement for all unpublish operations.
+   */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Agents.unpublishAgentFromMicrosoft365; renaming it would change the client API."
+  @summary("Unpublish an agent from Microsoft 365")
+  @post
+  @route("/agents/{agent_name}/microsoft365/unpublish")
+  unpublishAgentFromMicrosoft365 is FoundryDataPlaneOperation<
+    {
+      /** The name of the agent to unpublish. */
+      @path agent_name: string;
+    },
+    NoContentResponse
   >;
 
   /**

@@ -31,12 +31,15 @@ model ExpressRouteProviderPort
   etag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ExpressRouteProviderPort tracked resource does not expose a PATCH/PUT operation."
 @featureFile(Features.expressRoute)
 @armResourceOperations
 interface ExpressRouteProviderPorts {
   /**
    * Retrieves detail of a provider port.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("ExpressRouteProviderPort")
   expressRouteProviderPort is ArmResourceRead<
@@ -48,6 +51,8 @@ interface ExpressRouteProviderPorts {
   /**
    * Retrieves all the ExpressRouteProviderPorts in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Legacy.ArmListSinglePageByParent<
     ExpressRouteProviderPort,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

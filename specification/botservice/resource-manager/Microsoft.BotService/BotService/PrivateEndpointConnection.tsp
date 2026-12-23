@@ -30,11 +30,13 @@ interface PrivateEndpointConnections {
   /**
    * Gets the specified private endpoint connection associated with the Bot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   get is ArmResourceRead<PrivateEndpointConnection, Error = Error>;
 
   /**
    * Update the state of specified private endpoint connection associated with the Bot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is ArmResourceCreateOrReplaceSync<
     PrivateEndpointConnection,
@@ -45,11 +47,13 @@ interface PrivateEndpointConnections {
   /**
    * Deletes the specified private endpoint connection associated with the Bot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   delete is ArmResourceDeleteSync<PrivateEndpointConnection, Error = Error>;
 
   /**
    * List all the private endpoint connections associated with the Bot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   list is ArmResourceListByParent<
     PrivateEndpointConnection,
     Response = ArmResponse<PrivateEndpointConnectionListResult>,

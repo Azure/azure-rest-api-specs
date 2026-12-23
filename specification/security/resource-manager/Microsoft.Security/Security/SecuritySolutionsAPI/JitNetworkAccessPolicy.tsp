@@ -75,6 +75,7 @@ alias JitNetworkAccessPolicyInitiateTypeAlias = {
   jitNetworkAccessPolicyInitiateType: JitNetworkAccessPolicyInitiateType;
 };
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published JitNetworkAccessPolicy tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations(#{ allowStaticRoutes: true })
 @tag("JitNetworkAccessPolicies")
@@ -82,11 +83,13 @@ interface JitNetworkAccessPolicies {
   /**
    * Policies for protecting resources using Just-in-Time access control for the subscription, location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<JitNetworkAccessPolicy, Error = CloudError>;
 
   /**
    * Create a policy for protecting resources using Just-in-Time access control
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     JitNetworkAccessPolicy,
@@ -97,11 +100,13 @@ interface JitNetworkAccessPolicies {
   /**
    * Delete a Just-in-Time access control policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<JitNetworkAccessPolicy, Error = CloudError>;
 
   /**
    * Policies for protecting resources using Just-in-Time access control for the subscription, location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroupAndRegion is ArmResourceListByParent<
     JitNetworkAccessPolicy,
     Response = ArmResponse<JitNetworkAccessPoliciesList>,
@@ -111,6 +116,7 @@ interface JitNetworkAccessPolicies {
   /**
    * Policies for protecting resources using Just-in-Time access control for the subscription, location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByRegion is Azure.ResourceManager.Extension.ListByTarget<
     Azure.ResourceManager.Extension.Subscription,
     JitNetworkAccessPolicy,
@@ -121,6 +127,7 @@ interface JitNetworkAccessPolicies {
   /**
    * Initiate a JIT access from a specific Just-in-Time policy configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Security/locations/{ascLocation}/jitNetworkAccessPolicies/{jitNetworkAccessPolicyName}/{jitNetworkAccessPolicyInitiateType}")

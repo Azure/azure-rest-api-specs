@@ -30,6 +30,7 @@ model RestorableDroppedManagedDatabase
 }
 
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RestorableDroppedManagedDatabase tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 @Azure.ResourceManager.Legacy.feature(
   Features.RestorableDroppedManagedDatabases

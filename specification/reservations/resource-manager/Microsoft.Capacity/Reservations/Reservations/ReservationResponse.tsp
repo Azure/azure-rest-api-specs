@@ -49,11 +49,14 @@ model ReservationResponse
   kind?: "Microsoft.Compute";
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ReservationResponse tracked resource does not expose a PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface ReservationResponses {
   /**
    * Get specific `Reservation` details.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Get `Reservation` details.")
   @tag("Reservation")
   get is ArmResourceRead<
@@ -63,6 +66,7 @@ interface ReservationResponses {
       /**
        * Supported value of this query is renewProperties
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ReservationResponses.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -72,6 +76,8 @@ interface ReservationResponses {
   /**
    * Updates the applied scopes of the `Reservation`.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Updates a `Reservation`.")
   @tag("Reservation")
   @tag("ApplyScope")
@@ -89,6 +95,7 @@ interface ReservationResponses {
   /**
    * List `Reservation`s within a single `ReservationOrder`.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Get `Reservation`s in a given reservation Order")
   @tag("Reservation")
   list is ArmResourceListByParent<
@@ -102,6 +109,7 @@ interface ReservationResponses {
    * Check whether the scopes from request is valid for `Reservation`.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" ""
   @summary("Get Available Scopes for `Reservation`.")
   @tag("Reservation, AvailableScopes")
@@ -119,6 +127,8 @@ interface ReservationResponses {
   /**
    * Archiving a `Reservation` moves it to `Archived` state.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Reservation_Archive POST response is HTTP 200 without a body."
   @summary("Archive a `Reservation`.")
   @tag("Reservation, Archive")
   archive is ArmResourceActionSync<
@@ -133,6 +143,8 @@ interface ReservationResponses {
    * Restores a `Reservation` to the state it was before archiving.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Reservation_Unarchive POST response is HTTP 200 without a body."
   @summary("Unarchive a `Reservation`.")
   @tag("Reservation, Unarchive")
   unarchive is ArmResourceActionSync<
@@ -146,6 +158,7 @@ interface ReservationResponses {
   /**
    * List of all the revisions for the `Reservation`.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @summary("Get `Reservation` revisions.")
   @tag("Reservation")
   @list

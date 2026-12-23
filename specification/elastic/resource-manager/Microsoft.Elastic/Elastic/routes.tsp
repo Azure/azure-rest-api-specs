@@ -16,6 +16,7 @@ interface ElasticVersionsOperationGroup {
   /**
    * Retrieve a list of all available Elastic versions for a specified region, helping you choose the best version for your deployment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @summary("Retrieve a list of all available Elastic versions for a specified region, helping you choose the best version for your deployment.")
   @autoRoute
   @get
@@ -40,6 +41,7 @@ interface OrganizationsOperationGroup {
   /**
    * Fetch the User API Key from the internal database, if it was generated and stored during the creation of the Elasticsearch Organization.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @summary("Fetch the User API Key from the internal database, if it was generated and stored during the creation of the Elasticsearch Organization.")
   @autoRoute
   @action("getOrganizationApiKey")
@@ -56,6 +58,7 @@ interface OrganizationsOperationGroup {
   /**
    * Retrieve mapping details between the Elastic Organization and Azure Subscription for the logged-in user.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   @summary("Retrieve mapping details between the Elastic Organization and Azure Subscription for the logged-in user.")
   @autoRoute
   @action("getElasticOrganizationToAzureSubscriptionMapping")

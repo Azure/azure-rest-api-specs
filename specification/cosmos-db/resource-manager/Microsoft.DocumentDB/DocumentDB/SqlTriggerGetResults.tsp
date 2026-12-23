@@ -41,7 +41,8 @@ model SqlTriggerGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SqlTriggerGetResults tracked resource does not expose a PATCH operation."
+@armResourceOperations
 interface SqlTriggerGetResultsOperationGroup {
   /**
    * Gets the SQL trigger under an existing Azure Cosmos DB database account.
@@ -52,6 +53,7 @@ interface SqlTriggerGetResultsOperationGroup {
    * Create or update an Azure Cosmos DB SQL trigger
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createUpdateSqlTrigger is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     SqlTriggerGetResults,
     Request = SqlTriggerCreateUpdateParameters,

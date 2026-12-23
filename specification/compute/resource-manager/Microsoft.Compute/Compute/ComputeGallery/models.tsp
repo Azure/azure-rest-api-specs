@@ -692,11 +692,13 @@ model GalleryImageProperties {
   /**
    * This property allows you to specify the type of the OS that is included in the disk when creating a VM from a managed image. Possible values are: **Windows,** **Linux.**
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   osType: OperatingSystemTypes;
 
   /**
    * This property allows the user to specify whether the virtual machines created under this image are 'Generalized' or 'Specialized'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   osState: OperatingSystemStateTypes;
 
   /**
@@ -713,6 +715,7 @@ model GalleryImageProperties {
   /**
    * This is the gallery image definition identifier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   identifier: GalleryImageIdentifier;
 
   /**
@@ -760,16 +763,19 @@ model GalleryImageIdentifier {
   /**
    * The name of the gallery image definition publisher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publisher: string;
 
   /**
    * The name of the gallery image definition offer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   offer: string;
 
   /**
    * The name of the gallery image definition SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sku: string;
 }
 
@@ -1000,6 +1006,7 @@ model GalleryImageVersionProperties {
   /**
    * This is the storage profile of a Gallery Image Version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   storageProfile: GalleryImageVersionStorageProfile;
 
   /**
@@ -1662,6 +1669,7 @@ model GalleryApplicationProperties {
   /**
    * This property allows you to specify the supported type of the OS that application is built for. Possible values are: **Windows,** **Linux.**
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   supportedOSType: OperatingSystemTypes;
 
   /**
@@ -1747,6 +1755,7 @@ model GalleryApplicationVersionProperties {
   /**
    * The publishing profile of a gallery image version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publishingProfile: GalleryApplicationVersionPublishingProfile;
 
   /**
@@ -1776,6 +1785,7 @@ model GalleryApplicationVersionPublishingProfile
   /**
    * The source image from which the Image Version is going to be created.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   source: UserArtifactSource;
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "For backward compatibility"
@@ -1811,6 +1821,7 @@ model UserArtifactSource {
   /**
    * Required. The mediaLink of the artifact, must be a readable storage page blob.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   mediaLink: string;
 
   /**
@@ -1824,11 +1835,13 @@ model UserArtifactManage {
   /**
    * Required. The path and arguments to install the gallery application. This is limited to 4096 characters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   install: string;
 
   /**
    * Required. The path and arguments to remove the gallery application. This is limited to 4096 characters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   remove: string;
 
   /**
@@ -1881,6 +1894,7 @@ model GalleryApplicationVersionUpdate extends UpdateResourceDefinition {
 /**
  * The List Galleries operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model GalleryList is Azure.Core.Page<Gallery> {
   /**
    * The security profile of a gallery image version
@@ -2002,6 +2016,7 @@ model GalleryScriptProperties {
   /**
    * This property allows you to specify the supported type of the OS that application is built for. Possible values are: **Windows,** **Linux.**
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   supportedOSType: OperatingSystemTypes;
 
   /**
@@ -2033,6 +2048,7 @@ model GalleryScriptVersionProperties {
   /**
    * The publishing profile of a gallery image version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publishingProfile: GalleryScriptVersionPublishingProfile;
 
   /**
@@ -2063,6 +2079,7 @@ model GalleryScriptVersionPublishingProfile
   /**
    * The source script from which the Script Version is going to be created.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   source: ScriptSource;
 }
 
@@ -2083,6 +2100,7 @@ model ScriptSource {
   /**
    * Required. The link of the source script, it must be a readable storage blob with SAS URI or publicly accessible URI or managed identity enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   scriptLink: string;
 
   /**
@@ -2189,11 +2207,13 @@ model GalleryInVMAccessControlProfileProperties
   /**
    * This property allows you to specify the OS type of the VMs/VMSS for which this profile can be used against. Possible values are: 'Windows' or 'Linux'
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   osType: OperatingSystemTypes;
 
   /**
    * This property allows you to specify the Endpoint type for which this profile is defining the access control for. Possible values are: 'WireServer' or 'IMDS'
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   applicableHostEndpoint: EndpointTypes;
 }
 
@@ -2229,11 +2249,13 @@ model GalleryInVMAccessControlProfileVersionProperties
   /**
    * This property allows you to specify whether the access control rules are in Audit mode, in Enforce mode or Disabled. Possible values are: 'Audit', 'Enforce' or 'Disabled'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   mode: AccessControlRulesMode;
 
   /**
    * This property allows you to specify if the requests will be allowed to access the host endpoints. Possible values are: 'Allow', 'Deny'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   defaultAccess: EndpointAccess;
 
   /**

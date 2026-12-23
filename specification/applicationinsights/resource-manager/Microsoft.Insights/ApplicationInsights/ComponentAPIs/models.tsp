@@ -384,6 +384,7 @@ model ApplicationInsightsComponentExportRequest {
 /**
  * An Application Insights component billing features
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApplicationInsightsComponentBillingFeatures {
   /**
    * An Application Insights component daily data volume cap
@@ -444,6 +445,7 @@ model ApplicationInsightsComponentDataVolumeCap {
 /**
  * An Application Insights component daily data volume cap status
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApplicationInsightsComponentQuotaStatus {
   /**
    * The Application ID for the Application Insights component.
@@ -470,6 +472,7 @@ model ApplicationInsightsComponentQuotaStatus {
 /**
  * An Application Insights component feature capabilities
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApplicationInsightsComponentFeatureCapabilities {
   /**
    * Whether allow to use continuous export feature.
@@ -587,6 +590,7 @@ model ApplicationInsightsComponentFeatureCapabilities {
 /**
  * An Application Insights component available features.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApplicationInsightsComponentAvailableFeatures {
   /**
    * A list of Application Insights component feature.
@@ -822,6 +826,7 @@ model WorkItemConfigurationsListResult {
 /**
  * Work item configuration associated with an application insights resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model WorkItemConfiguration {
   /**
    * Connector identifier where work item is created
@@ -888,18 +893,21 @@ model WorkItemCreateConfiguration {
   /**
    * Serialized JSON object for detailed properties
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   ConnectorDataConfiguration?: string;
 
   /**
    * Boolean indicating validate only
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   ValidateOnly?: boolean;
 
   /**
    * Custom work item properties
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   WorkItemProperties?: Record<string>;

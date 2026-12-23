@@ -13,6 +13,7 @@ namespace Microsoft.Help;
 /**
  * Troubleshooter response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published TroubleshooterResource resource does not expose the standard ARM LIST operation."
 model TroubleshooterResource
   is Azure.ResourceManager.ExtensionResource<TroubleshooterInstanceProperties> {
   ...ResourceNameParameter<
@@ -43,6 +44,7 @@ interface TroubleshooterResources {
   /**
    * Uses ‘stepId’ and ‘responses’ as the trigger to continue the troubleshooting steps for the respective troubleshooter resource name. <br/>Continue API is used to provide inputs that are required for the specific troubleshooter to progress into the next step in the process. This API is used after the Troubleshooter has been created using the Create API.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Continue returns 204 with an optional Location header and no LRO extension."
   continue is Extension.ActionSync<
     Extension.ScopeParameter,
     TroubleshooterResource,
@@ -56,6 +58,7 @@ interface TroubleshooterResources {
   /**
    * Ends the troubleshooter action
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: End returns 204 with an optional Location header and no LRO extension."
   end is Extension.ActionSync<
     Extension.ScopeParameter,
     TroubleshooterResource,
@@ -68,6 +71,7 @@ interface TroubleshooterResources {
   /**
    * Restarts the troubleshooter API using applicable troubleshooter resource name as the input.<br/> It returns new resource name which should be used in subsequent request. The old resource name is obsolete after this API is invoked.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Restart returns 200 with an optional Location header and no LRO extension."
   restart is Extension.ActionSync<
     Extension.ScopeParameter,
     TroubleshooterResource,

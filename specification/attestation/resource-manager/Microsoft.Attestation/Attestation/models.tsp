@@ -409,17 +409,20 @@ model AttestationServicePatchSpecificParams {
   /**
    * Controls whether traffic from the public network is allowed to access the Attestation Provider APIs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccessType = PublicNetworkAccessType.Enabled;
 
   /**
    * The setting that controls whether authentication is enabled or disabled for TPM Attestation REST APIs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   tpmAttestationAuthentication?: TpmAttestationAuthenticationType = TpmAttestationAuthenticationType.Enabled;
 }
 
 /**
  * Attestation Providers List.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AttestationProviderListResult {
   /**
    * The system metadata relating to this resource
@@ -437,6 +440,7 @@ model AttestationProviderListResult {
 /**
  * List of supported operations.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model OperationList {
   /**
    * The system metadata relating to this resource

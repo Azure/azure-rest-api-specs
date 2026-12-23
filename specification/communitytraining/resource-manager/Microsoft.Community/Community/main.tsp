@@ -64,6 +64,7 @@ model IdentityConfigurationProperties {
   @doc("The identity type of the Community Training Resource")
   identityType: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)
   @doc("To indicate whether the Community Training Resource has Teams enabled")
   teamsEnabled?: boolean = false;

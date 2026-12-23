@@ -29,12 +29,14 @@ interface AccessConnectors {
   /**
    * Gets an Azure Databricks Access Connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("AccessConnector")
   get is ArmResourceRead<AccessConnector, Error = ErrorResponse>;
 
   /**
    * Creates or updates Azure Databricks Access Connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("AccessConnector")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     AccessConnector,
@@ -46,6 +48,7 @@ interface AccessConnectors {
   /**
    * Updates an Azure Databricks Access Connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("AccessConnector")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -57,6 +60,7 @@ interface AccessConnectors {
   /**
    * Deletes the Azure Databricks Access Connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   @tag("AccessConnector")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -71,6 +75,7 @@ interface AccessConnectors {
   /**
    * Gets all the Azure Databricks Access Connectors within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("AccessConnector")
   listByResourceGroup is ArmResourceListByParent<
     AccessConnector,
@@ -80,6 +85,7 @@ interface AccessConnectors {
   /**
    * Gets all the Azure Databricks Access Connectors within a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("AccessConnector")
   listBySubscription is ArmListBySubscription<
     AccessConnector,

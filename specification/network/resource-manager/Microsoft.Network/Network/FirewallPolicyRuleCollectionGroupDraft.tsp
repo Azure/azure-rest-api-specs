@@ -15,6 +15,8 @@ namespace Microsoft.Network;
 /**
  * Rule Collection Group resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published FirewallPolicyRuleCollectionGroupDraft resource does not expose the standard ARM LIST operation."
 @featureFile(Features.firewallPolicy)
 @singleton("default")
 @parentResource(FirewallPolicyRuleCollectionGroup)
@@ -37,6 +39,7 @@ interface FirewallPolicyRuleCollectionGroupDrafts {
   /**
    * Get Rule Collection Group Draft.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     FirewallPolicyRuleCollectionGroupDraft,
     Error = CloudError
@@ -45,6 +48,7 @@ interface FirewallPolicyRuleCollectionGroupDrafts {
   /**
    * Create or Update Rule Collection Group Draft.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     FirewallPolicyRuleCollectionGroupDraft,
     Error = CloudError
@@ -53,6 +57,7 @@ interface FirewallPolicyRuleCollectionGroupDrafts {
   /**
    * Delete Rule Collection Group Draft.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<
     FirewallPolicyRuleCollectionGroupDraft,
     Error = CloudError

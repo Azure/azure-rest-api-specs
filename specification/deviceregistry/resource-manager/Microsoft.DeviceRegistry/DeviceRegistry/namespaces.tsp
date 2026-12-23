@@ -421,6 +421,7 @@ union InboundCallerIdentityType {
 @added(Versions.v2026_11_01)
 @doc("The identity the ADR namespace uses for outbound calls. If this property is null and the namespace has a system-assigned identity enabled, the namespace defaults to using the system-assigned identity for outbound calls.")
 model OutboundIdentity {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The identity type.")
   type: OutboundIdentityType;
 

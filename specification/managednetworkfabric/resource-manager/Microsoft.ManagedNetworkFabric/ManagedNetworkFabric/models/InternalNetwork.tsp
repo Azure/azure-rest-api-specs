@@ -315,6 +315,7 @@ model InternalNetworkPatchProperties {
   @minValue(64)
   mtu?: int32;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "This is a valid resource name."
   @doc("List of Connected IPv4 Subnets.")
   @Azure.ResourceManager.identifiers(#["prefix"])
@@ -329,6 +330,7 @@ model InternalNetworkPatchProperties {
   @added(Versions.v2025_07_15)
   connectedIPv4Subnets?: ConnectedSubnetPatch[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "This is a valid resource name."
   @doc("List of connected IPv6 Subnets.")
   @Azure.ResourceManager.identifiers(#["prefix"])
@@ -604,6 +606,7 @@ model InternalNetworkBmpProperties {
 @doc("Internal Network BMP Configuration")
 @added(Versions.v2024_06_15_preview)
 model InternalNetworkBmpPatchProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"
   @doc("BMP Collector Address.")
   @added(Versions.v2024_06_15_preview)

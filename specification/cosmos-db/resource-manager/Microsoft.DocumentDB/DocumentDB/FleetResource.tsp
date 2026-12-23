@@ -28,22 +28,26 @@ interface FleetResources {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB fleet under a subscription
    */
+  @tag("FleetResources")
   get is ArmResourceRead<FleetResource>;
 
   /**
    * Creates an Azure Cosmos DB fleet under a subscription.
    */
+  @tag("FleetResources")
   create is ArmResourceCreateOrReplaceSync<FleetResource>;
 
   /**
    * Updates the properties of an existing Azure Cosmos DB Fleet.
    */
+  @tag("FleetResources")
   update is ArmCustomPatchSync<FleetResource, FleetResourceUpdate>;
 
   /**
    * Deletes an existing Azure Cosmos DB Fleet.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @tag("FleetResources")
   @Azure.Core.useFinalStateVia("azure-async-operation")
   delete is ArmResourceDeleteWithoutOkAsync<
     FleetResource,
@@ -62,6 +66,7 @@ interface FleetResources {
   /**
    * Lists all the fleets under the subscription.
    */
+  @tag("FleetResources")
   list is ArmListBySubscription<FleetResource, Response = FleetListResult>;
 }
 

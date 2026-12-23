@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Hybrid Connection limits contract. This is used to return the plan limits of Hybrid Connections.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published HybridConnectionLimits resource does not expose the standard ARM LIST operation."
 @singleton("limit")
 @parentResource(AppServicePlan)
 model HybridConnectionLimits
@@ -38,6 +39,7 @@ interface HybridConnectionLimitsOperationGroup {
   /**
    * Description for Get the maximum number of Hybrid Connections allowed in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the maximum number of Hybrid Connections allowed in an App Service plan.")
   getHybridConnectionPlanLimit is ArmResourceRead<
     HybridConnectionLimits,

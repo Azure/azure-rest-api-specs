@@ -14,6 +14,7 @@ namespace Microsoft.Sql;
 /**
  * A recoverable managed database resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SqlAgentConfiguration resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @singleton("current")
 @parentResource(ManagedInstance)
@@ -44,6 +45,7 @@ interface SqlAgentConfigurations {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: SQL agent configuration uses the existing sqlAgent/current singleton PUT path."
   @tag("SqlAgent")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     SqlAgentConfiguration,

@@ -21,6 +21,7 @@ interface SecureScoreControlsOperationGroup {
   /**
    * Get all security controls within a scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
   @list
@@ -45,6 +46,7 @@ interface SecureScoreControlDefinitionsOperationGroup {
   /**
    * List the available security controls, their assessments, and the max score
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
   @list
@@ -56,6 +58,7 @@ interface SecureScoreControlDefinitionsOperationGroup {
   /**
    * For a specified subscription, list the available security controls, their assessments, and the max score
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
   @list
