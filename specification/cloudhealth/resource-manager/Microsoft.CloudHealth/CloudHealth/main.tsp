@@ -528,7 +528,7 @@ model EntityProperties {
 }
 
 @added(Versions.v2026_12_01_preview)
-@doc("Updates an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted or null properties preserve their stored values. Canvas position and icon properties merge recursively. A supplied tags dictionary replaces the stored dictionary; an empty dictionary clears it. Signal groups, signal aggregation groups, and alerts can only be changed through PUT. Use PUT for removals that cannot be represented by this update.")
+@doc("Updates an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted properties preserve their stored values. Explicit null values are not accepted. Canvas position and icon properties merge recursively. A supplied tags dictionary replaces the stored dictionary; an empty dictionary clears it. Signal groups, signal aggregation groups, and alerts can only be changed through PUT. Use PUT for removals that cannot be represented by this update.")
 model EntityUpdate is Azure.ResourceManager.Foundations.ResourceUpdateModel<
   Entity,
   EntityPatchProperties
@@ -1730,7 +1730,7 @@ interface Entities {
   createOrUpdate is ArmResourceCreateOrReplaceAsync<Entity>;
 
   @added(Versions.v2026_12_01_preview)
-  @doc("Update an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted or null properties are unchanged. Canvas position and icon properties merge recursively; a supplied tags dictionary replaces the stored dictionary. Signal groups, signal aggregation groups, and alerts remain PUT-only.")
+  @doc("Update an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted properties are unchanged. Explicit null values are not accepted. Canvas position and icon properties merge recursively; a supplied tags dictionary replaces the stored dictionary. Signal groups, signal aggregation groups, and alerts remain PUT-only.")
   update is ArmCustomPatchSync<Entity, EntityUpdate>;
 
   delete is ArmResourceDeleteWithoutOkAsync<Entity>;

@@ -1152,7 +1152,7 @@
         "tags": [
           "Entities"
         ],
-        "description": "Update an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted or null properties are unchanged. Canvas position and icon properties merge recursively; a supplied tags dictionary replaces the stored dictionary. Signal groups, signal aggregation groups, and alerts remain PUT-only.",
+        "description": "Update an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted properties are unchanged. Explicit null values are not accepted. Canvas position and icon properties merge recursively; a supplied tags dictionary replaces the stored dictionary. Signal groups, signal aggregation groups, and alerts remain PUT-only.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
@@ -1204,11 +1204,11 @@
           }
         },
         "x-ms-examples": {
+          "Clear entity tags without changing other metadata": {
+            "$ref": "./examples/Entities_Update_ClearTags.json"
+          },
           "Merge entity coordinates and icon properties and replace tags": {
             "$ref": "./examples/Entities_Update_Metadata.json"
-          },
-          "Preserve null metadata properties and clear tags": {
-            "$ref": "./examples/Entities_Update_NullAndEmptyCollections.json"
           },
           "Update only an entity display name": {
             "$ref": "./examples/Entities_Update_DisplayName.json"
@@ -3364,7 +3364,7 @@
     },
     "EntityUpdate": {
       "type": "object",
-      "description": "Updates an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted or null properties preserve their stored values. Canvas position and icon properties merge recursively. A supplied tags dictionary replaces the stored dictionary; an empty dictionary clears it. Signal groups, signal aggregation groups, and alerts can only be changed through PUT. Use PUT for removals that cannot be represented by this update.",
+      "description": "Updates an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted properties preserve their stored values. Explicit null values are not accepted. Canvas position and icon properties merge recursively. A supplied tags dictionary replaces the stored dictionary; an empty dictionary clears it. Signal groups, signal aggregation groups, and alerts can only be changed through PUT. Use PUT for removals that cannot be represented by this update.",
       "properties": {
         "properties": {
           "$ref": "#/definitions/EntityUpdateProperties",
