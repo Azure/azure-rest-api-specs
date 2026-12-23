@@ -17,29 +17,29 @@ options:
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
     examples-dir: "{project-root}/examples"
   "@azure-typespec/http-client-csharp-mgmt":
-    namespace: "Azure.ResourceManager.Migrate"
+    namespace: "Azure.ResourceManager.Migrate.AssessmentProjects"
     emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
   "@azure-tools/typespec-python":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-migrate"
-    namespace: "azure.mgmt.migrate"
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-migrateassessmentprojects"
+    namespace: "azure.mgmt.migrateassessmentprojects"
     generate-test: true
     generate-sample: true
     flavor: "azure"
   "@azure-tools/typespec-java":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-migrate"
-    namespace: "com.azure.resourcemanager.migrate"
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-migrate-assessmentprojects"
+    namespace: "com.azure.resourcemanager.migrate.assessmentprojects"
     service-name: "migrate"
     flavor: azure
   "@azure-tools/typespec-ts":
-    emitter-output-dir: "{output-dir}/{service-dir}/arm-migrate"
+    emitter-output-dir: "{output-dir}/{service-dir}/arm-migrateassessmentprojects"
     flavor: azure
     experimental-extensible-enums: true
     package-details:
-      name: "@azure/arm-migrate"
+      name: "@azure/arm-migrateassessmentprojects"
   "@azure-tools/typespec-go":
     service-dir: "sdk/resourcemanager/migrate"
-    emitter-output-dir: "{output-dir}/{service-dir}/armmigrate"
-    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armmigrate"
+    emitter-output-dir: "{output-dir}/{service-dir}/armmigrateassessmentprojects"
+    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armmigrateassessmentprojects"
     fix-const-stuttering: true
     flavor: "azure"
     generate-samples: true
