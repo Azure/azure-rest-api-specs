@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtempDisposable, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
@@ -186,63 +186,62 @@ async function analyzeProject(
   findings: BreakingChangeFinding[];
   markdown: string;
 }> {
-  const outputDir = await mkdtemp(join(tmpdir(), "typespec-breaking-change-"));
-  try {
-    const jsonPath = join(outputDir, "report.json");
-    const markdownPath = join(outputDir, "report.md");
-    console.log(`::group::${specPath}`);
-    const result = await runCli(repoRoot, cliPath, [
-      join(repoRoot, specPath),
-      "--base-ref",
-      baseRevision,
-      "--json-output",
-      jsonPath,
-      "--markdown-output",
-      markdownPath,
-      "--omit-title",
-    ]);
-    console.log("::endgroup::");
+  await using outputDirectory = await mkdtempDisposable(
+    join(tmpdir(), "typespec-breaking-change-"),
+  );
+  const outputDir = outputDirectory.path;
+  const jsonPath = join(outputDir, "report.json");
+  const markdownPath = join(outputDir, "report.md");
+  console.log(`::group::${specPath}`);
+  const result = await runCli(repoRoot, cliPath, [
+    join(repoRoot, specPath),
+    "--base-ref",
+    baseRevision,
+    "--json-output",
+    jsonPath,
+    "--markdown-output",
+    markdownPath,
+    "--omit-title",
+  ]);
+  console.log("::endgroup::");
 
-    // Exit 0: no unjustified errors; 1: unjustified errors; anything else: analysis failure.
-    const cliReport =
-      result.exitCode === 0 || result.exitCode === 1
-        ? await readFile(jsonPath, "utf8")
-            .then((text) => JSON.parse(text) as CliReport)
-            .catch(() => undefined)
-        : undefined;
-    if (cliReport && Array.isArray(cliReport.findings)) {
-      const markdown = await readFile(markdownPath, "utf8").catch(() => "");
-      return {
-        project: {
-          specPath,
-          status: "analyzed",
-          comparisonsPerformed: cliReport.counts?.comparisonsPerformed,
-          noComparisonReason: cliReport.noComparisonReason,
-        },
-        findings: toReportFindings(specPath, cliReport, repoRoot),
-        markdown,
-      };
-    }
-
-    const outputLines = `${result.stderr}\n${result.stdout}`
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean);
-    const failureLine =
-      outputLines.find((line) => line.startsWith("Analysis failed:")) ??
-      // Spawn errors, timeouts, and a missing CLI package have no exit code.
-      (result.exitCode === undefined ? result.error?.message.split("\n")[0] : undefined) ??
-      outputLines.find((line) => /error/i.test(line)) ??
-      `Exited with code ${result.exitCode}`;
-    const error = failureLine.slice(0, MAX_ERROR_LENGTH);
+  // Exit 0: no unjustified errors; 1: unjustified errors; anything else: analysis failure.
+  const cliReport =
+    result.exitCode === 0 || result.exitCode === 1
+      ? await readFile(jsonPath, "utf8")
+          .then((text) => JSON.parse(text) as CliReport)
+          .catch(() => undefined)
+      : undefined;
+  if (cliReport && Array.isArray(cliReport.findings)) {
+    const markdown = await readFile(markdownPath, "utf8").catch(() => "");
     return {
-      project: { specPath, status: "failed", error },
-      findings: [],
-      markdown: `Analysis failed: ${error}`,
+      project: {
+        specPath,
+        status: "analyzed",
+        comparisonsPerformed: cliReport.counts?.comparisonsPerformed,
+        noComparisonReason: cliReport.noComparisonReason,
+      },
+      findings: toReportFindings(specPath, cliReport, repoRoot),
+      markdown,
     };
-  } finally {
-    await rm(outputDir, { recursive: true, force: true });
   }
+
+  const outputLines = `${result.stderr}\n${result.stdout}`
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const failureLine =
+    outputLines.find((line) => line.startsWith("Analysis failed:")) ??
+    // Spawn errors, timeouts, and a missing CLI package have no exit code.
+    (result.exitCode === undefined ? result.error?.message.split("\n")[0] : undefined) ??
+    outputLines.find((line) => /error/i.test(line)) ??
+    `Exited with code ${result.exitCode}`;
+  const error = failureLine.slice(0, MAX_ERROR_LENGTH);
+  return {
+    project: { specPath, status: "failed", error },
+    findings: [],
+    markdown: `Analysis failed: ${error}`,
+  };
 }
 
 export async function analyze({

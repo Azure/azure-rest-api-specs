@@ -37,3 +37,11 @@ suppressions:
         - Type of parameter networkInterfaceIPConfigurationId of interface LoadBalancerHealthPerRulePerBackendAddress is changed from NetworkInterfaceIPConfiguration to string
         # The exported intermediate interface is removed; VirtualNetworkApplianceCapability retains the equivalent ArmProxyResource shape with properties declared directly.
         - Removed Interface ProxyResourceVirtualNetworkApplianceCapabilityProperties
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-network
+      breaking-changes:
+        - "`models.ProxyResourceVirtualNetworkApplianceCapabilityProperties` was removed"
+        - "`models.Nat64Capability`: `withProperties(models.VirtualNetworkApplianceCapabilityProperties)` was removed"
+        - "`models.PLGatewayFastpathCapability`: `withProperties(models.VirtualNetworkApplianceCapabilityProperties)` was removed"
+        - "`models.PLGatewayCapability`: `withProperties(models.VirtualNetworkApplianceCapabilityProperties)` was removed"
+        - "`models.PLIPForwardersCapability`: `withProperties(models.VirtualNetworkApplianceCapabilityProperties)` was removed"
