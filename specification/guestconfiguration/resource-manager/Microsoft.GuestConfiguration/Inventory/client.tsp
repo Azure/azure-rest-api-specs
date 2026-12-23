@@ -38,12 +38,27 @@ using Azure.ClientGenerator.Core;
 );
 @@clientName(
   Microsoft.GuestConfiguration.DeviceInfo,
-  "GuestConfigurationInventoryDeviceInfo",
+  "GuestConfigurationInventoryDeviceInformation",
   "csharp"
 );
 @@clientName(
   Microsoft.GuestConfiguration.DeviceInfoProperties,
-  "GuestConfigurationInventoryDeviceInfoProperties",
+  "GuestConfigurationInventoryDeviceInformationProperties",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.DeviceInfo.name,
+  "deviceInformationName",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.VmDeviceInfos,
+  "VmDeviceInformation",
+  "csharp"
+);
+@@clientName(
+  Microsoft.GuestConfiguration.ArcDeviceInfos,
+  "ArcDeviceInformation",
   "csharp"
 );
 @@clientName(
