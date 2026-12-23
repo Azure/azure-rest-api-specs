@@ -34,6 +34,7 @@ interface CredentialResources {
   /**
    * Gets a credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("credentials")
   get is ArmResourceRead<
     CredentialResource,
@@ -52,6 +53,7 @@ interface CredentialResources {
   /**
    * Creates or updates a credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("credentials")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -71,12 +73,14 @@ interface CredentialResources {
   /**
    * Deletes a credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("credentials")
   delete is ArmResourceDeleteSync<CredentialResource, Error = CloudError>;
 
   /**
    * List credentials.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("credentials")
   listByFactory is ArmResourceListByParent<
     CredentialResource,

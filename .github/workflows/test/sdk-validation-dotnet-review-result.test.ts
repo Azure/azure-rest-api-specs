@@ -107,12 +107,19 @@ describe("validateSdkReviewResult", () => {
 describe("parseSdkReviewSafeOutput", () => {
   it("extracts one bounded review result", () => {
     const result = createResult();
+    const remediationResult = { schemaVersion: 1 };
     expect(
       parseSdkReviewSafeOutput({
-        items: [{ type: "publish_sdk_review", result: JSON.stringify(result) }],
+        items: [
+          {
+            type: "publish_sdk_review",
+            result: JSON.stringify(result),
+            remediation_result: JSON.stringify(remediationResult),
+          },
+        ],
         errors: [],
       }),
-    ).toEqual(result);
+    ).toEqual({ result, remediationResult });
   });
 
   it("rejects missing or duplicate review submissions", () => {
@@ -120,8 +127,8 @@ describe("parseSdkReviewSafeOutput", () => {
     expect(() =>
       parseSdkReviewSafeOutput({
         items: [
-          { type: "publish_sdk_review", result: "{}" },
-          { type: "publish_sdk_review", result: "{}" },
+          { type: "publish_sdk_review", result: "{}", remediation_result: "{}" },
+          { type: "publish_sdk_review", result: "{}", remediation_result: "{}" },
         ],
         errors: [],
       }),
@@ -131,15 +138,27 @@ describe("parseSdkReviewSafeOutput", () => {
   it("rejects malformed or oversized JSON", () => {
     expect(() =>
       parseSdkReviewSafeOutput({
-        items: [{ type: "publish_sdk_review", result: "{" }],
+        items: [{ type: "publish_sdk_review", result: "{", remediation_result: "{}" }],
         errors: [],
       }),
     ).toThrow("valid JSON");
     expect(() =>
       parseSdkReviewSafeOutput({
-        items: [{ type: "publish_sdk_review", result: `"${"x".repeat(64 * 1024)}"` }],
+        items: [
+          {
+            type: "publish_sdk_review",
+            result: `"${"x".repeat(64 * 1024)}"`,
+            remediation_result: "{}",
+          },
+        ],
         errors: [],
       }),
     ).toThrow("exceeds");
+    expect(() =>
+      parseSdkReviewSafeOutput({
+        items: [{ type: "publish_sdk_review", result: "{}", remediation_result: "{" }],
+        errors: [],
+      }),
+    ).toThrow("valid JSON");
   });
 });

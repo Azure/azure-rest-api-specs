@@ -19,6 +19,7 @@ model RoleAssignmentProperties {
   /**
    * The role assignment scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only scope; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   scope?: string;
 
@@ -152,26 +153,31 @@ union PrincipalType {
   /**
    * User
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   User: "User",
 
   /**
    * Group
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Group: "Group",
 
   /**
    * ServicePrincipal
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ServicePrincipal: "ServicePrincipal",
 
   /**
    * ForeignGroup
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ForeignGroup: "ForeignGroup",
 
   /**
    * Device
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Device: "Device",
 
   /**

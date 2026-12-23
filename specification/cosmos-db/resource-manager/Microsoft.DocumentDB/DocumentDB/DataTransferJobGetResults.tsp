@@ -34,17 +34,20 @@ model DataTransferJobGetResults
 @added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface DataTransferJobs {
   /**
    * Get a Data Transfer Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<DataTransferJobGetResults, Error = CloudError>;
 
   /**
    * Creates a Data Transfer Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   create is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
     DataTransferJobGetResults,
     Request = CreateJobRequest,
@@ -55,6 +58,7 @@ interface DataTransferJobs {
   /**
    * Get a list of Data Transfer jobs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByDatabaseAccount is ArmResourceListByParent<
     DataTransferJobGetResults,
     Response = ArmResponse<DataTransferJobFeedResults>,
@@ -64,6 +68,7 @@ interface DataTransferJobs {
   /**
    * Pause a Data Transfer Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   pause is ArmResourceActionSync<
     DataTransferJobGetResults,
     void,
@@ -74,6 +79,7 @@ interface DataTransferJobs {
   /**
    * Resumes a Data Transfer Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   resume is ArmResourceActionSync<
     DataTransferJobGetResults,
     void,
@@ -84,6 +90,7 @@ interface DataTransferJobs {
   /**
    * Cancels a Data Transfer Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   cancel is ArmResourceActionSync<
     DataTransferJobGetResults,
     void,
@@ -94,6 +101,7 @@ interface DataTransferJobs {
   /**
    * Completes a Data Transfer Online Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   complete is ArmResourceActionSync<
     DataTransferJobGetResults,
     void,

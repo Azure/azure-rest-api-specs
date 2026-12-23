@@ -64,6 +64,7 @@ interface MaintenanceConfigurations {
   /**
    * Get Public Maintenance Configuration record
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   get is MaintenanceConfigurationOps.Read<
     MaintenanceConfiguration,
     ErrorType = MaintenanceError
@@ -72,6 +73,7 @@ interface MaintenanceConfigurations {
   /**
    * Get Public Maintenance Configuration records
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   list is Extension.ListByTarget<
     Extension.Subscription,
     MaintenanceConfiguration,
@@ -108,6 +110,7 @@ interface MaintenanceConfigurationOperationGroup {
   /**
    * Get Configuration record
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   get is MaintenanceConfigurationOperationGroupOps.Read<
     MaintenanceConfiguration,
     ErrorType = MaintenanceError
@@ -116,6 +119,7 @@ interface MaintenanceConfigurationOperationGroup {
   /**
    * Create or Update configuration record
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   createOrUpdate is MaintenanceConfigurationOperationGroupOps.CreateOrUpdateSync<
     MaintenanceConfiguration,
     ErrorType = MaintenanceError
@@ -124,6 +128,7 @@ interface MaintenanceConfigurationOperationGroup {
   /**
    * Patch configuration record
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   @patch(#{ implicitOptionality: false })
   update is MaintenanceConfigurationOperationGroupOps.CustomPatchSync<
     MaintenanceConfiguration,
@@ -134,6 +139,7 @@ interface MaintenanceConfigurationOperationGroup {
   /**
    * Delete Configuration record
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is MaintenanceConfigurationOperationGroupOps.DeleteSync<
     MaintenanceConfiguration,
@@ -146,6 +152,7 @@ interface MaintenanceConfigurationOperationGroup {
   /**
    * Get Configuration records within a subscription and resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   @segment("maintenanceConfigurations")
   list is Extension.ListByTarget<
     Extension.ResourceGroup,
@@ -157,6 +164,7 @@ interface MaintenanceConfigurationOperationGroup {
   /**
    * Get Configuration records within a subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses MaintenanceError for its error response."
   @segment("maintenanceConfigurations")
   maintenanceConfigurationsList is Extension.ListByTarget<
     Extension.Subscription,

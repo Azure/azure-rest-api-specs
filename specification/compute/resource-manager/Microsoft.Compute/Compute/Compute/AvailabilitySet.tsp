@@ -35,11 +35,13 @@ interface AvailabilitySets {
   /**
    * Retrieves information about an availability set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<AvailabilitySet>;
 
   /**
    * Create or update an availability set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes"
   createOrUpdate is ComputeResourceCreateOrReplaceSync<
     AvailabilitySet,
@@ -49,18 +51,21 @@ interface AvailabilitySets {
   /**
    * Update an availability set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchSync<AvailabilitySet, AvailabilitySetUpdate>;
 
   /**
    * Delete an availability set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
   delete is ComputeResourceDeleteSync<AvailabilitySet>;
 
   /**
    * Lists all availability sets in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeResourceListByParent<
     AvailabilitySet,
     Response = AvailabilitySetListResult
@@ -69,6 +74,7 @@ interface AvailabilitySets {
   /**
    * Lists all availability sets in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ComputeListBySubscription<
     AvailabilitySet,
     Parameters = {
@@ -84,6 +90,7 @@ interface AvailabilitySets {
   /**
    * Lists all available virtual machine sizes that can be used to create a new virtual machine in an existing availability set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @get
   @action("vmSizes")
@@ -97,6 +104,7 @@ interface AvailabilitySets {
   /**
    * Start migration operation on an Availability Set to move its Virtual Machines to a Virtual Machine Scale Set. This should be followed by a migrate operation on each Virtual Machine that triggers a downtime on the Virtual Machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   startMigrationToVirtualMachineScaleSet is ArmResourceActionSync<
     AvailabilitySet,
     MigrateToVirtualMachineScaleSetInput,
@@ -107,6 +115,7 @@ interface AvailabilitySets {
   /**
    * Cancel the migration operation on an Availability Set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   cancelMigrationToVirtualMachineScaleSet is ArmResourceActionSync<
     AvailabilitySet,
     void,
@@ -117,6 +126,7 @@ interface AvailabilitySets {
   /**
    * Validates that the Virtual Machines in the Availability Set can be migrated to the provided Virtual Machine Scale Set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   validateMigrationToVirtualMachineScaleSet is ArmResourceActionSync<
     AvailabilitySet,
     MigrateToVirtualMachineScaleSetInput,
@@ -127,6 +137,7 @@ interface AvailabilitySets {
   /**
    * Create a new Flexible Virtual Machine Scale Set and migrate all the Virtual Machines in the Availability Set. This does not trigger a downtime on the Virtual Machines.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   convertToVirtualMachineScaleSet is ArmResourceActionAsyncBase<
     AvailabilitySet,
     Request = ConvertToVirtualMachineScaleSetInput,

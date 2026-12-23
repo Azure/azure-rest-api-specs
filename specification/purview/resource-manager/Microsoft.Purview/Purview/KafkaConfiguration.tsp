@@ -30,12 +30,14 @@ interface KafkaConfigurations {
   /**
    * Gets the kafka configuration for the account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the kafka configuration.")
   get is ArmResourceRead<KafkaConfiguration, Error = ErrorResponseModel>;
 
   /**
    * Create or update Kafka Configuration
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Create or update the kafka configuration.")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     KafkaConfiguration,
@@ -45,6 +47,7 @@ interface KafkaConfigurations {
   /**
    * Deletes a KafkaConfiguration resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Deletes the kafka configuration on the account.")
   delete is ArmResourceDeleteSync<
     KafkaConfiguration,
@@ -54,6 +57,7 @@ interface KafkaConfigurations {
   /**
    * Lists the Kafka configurations in the Account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the list of Kafka configurations for the account.")
   listByAccount is ArmResourceListByParent<
     KafkaConfiguration,
