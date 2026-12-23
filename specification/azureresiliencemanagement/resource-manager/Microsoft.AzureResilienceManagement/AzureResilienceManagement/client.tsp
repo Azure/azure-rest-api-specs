@@ -460,7 +460,7 @@ model RecoveryConfigProfileUpdate {
 @@clientName(RecoveryConfigProfiles, "RecoveryConfigurationProfiles", "csharp");
 @@clientName(
   RecoveryConfigProfileUpdate,
-  "RecoveryConfigurationProfileUpdate",
+  "RecoveryConfigurationProfilePatch",
   "csharp"
 );
 @@clientName(
