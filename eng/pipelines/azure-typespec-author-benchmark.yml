@@ -47,8 +47,6 @@ extends:
     createDashboardBundle: true
     publishDashboardResults: ${{ parameters.publishDashboardResults }}
     vallyRoot: .github/skills/azure-typespec-author/evaluate
-    evalGlobs:
-      - "evals/*.eval.yaml"
     mcpSetupTemplate: /eng/pipelines/templates/steps/eval-mcp-setup.yml
     TestType: ${{ parameters.McpKind }}
     vallyArguments:
