@@ -21,8 +21,6 @@
             "assetId": "azureml://registries/private-registry/models/my-model/versions/8"
           }
         },
-        "compute": "Cpu",
-        "runtime": "OnnxGenai",
         "workloadType": "Generative",
         "replicas": 1
       }
@@ -48,8 +46,6 @@
               "assetId": "azureml://registries/private-registry/models/my-model/versions/8"
             }
           },
-          "compute": "Cpu",
-          "runtime": "OnnxGenai",
           "workloadType": "Generative",
           "replicas": 1,
           "status": {
@@ -59,7 +55,9 @@
             "resolvedModel": {
               "name": "my-model",
               "assetId": "azureml://registries/private-registry/models/my-model/versions/8"
-            }
+            },
+            "effectiveCompute": "Cpu",
+            "effectiveRuntime": "OnnxGenai"
           }
         }
       }
@@ -86,8 +84,6 @@
               "assetId": "azureml://registries/private-registry/models/my-model/versions/8"
             }
           },
-          "compute": "Cpu",
-          "runtime": "OnnxGenai",
           "workloadType": "Generative",
           "replicas": 1,
           "provisioningState": "Accepted"

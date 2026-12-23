@@ -1034,8 +1034,58 @@
       "description": "Inference endpoint configuration.",
       "properties": {
         "exposure": {
+          "type": "string",
+          "description": "Where the endpoint is reachable from.",
+          "default": "Internal",
+          "enum": [
+            "Internal",
+            "External",
+            "None"
+          ],
+          "x-ms-enum": {
+            "name": "EndpointExposure",
+            "modelAsString": true,
+            "values": [
+              {
+                "name": "Internal",
+                "value": "Internal",
+                "description": "Reachable only from within the cluster."
+              },
+              {
+                "name": "External",
+                "value": "External",
+                "description": "Reachable from outside the cluster."
+              },
+              {
+                "name": "None",
+                "value": "None",
+                "description": "Not exposed."
+              }
+            ]
+          }
+        },
+        "host": {
+          "type": "string",
+          "description": "Hostname the endpoint is served on.",
+          "maxLength": 253
+        },
+        "path": {
+          "type": "string",
+          "description": "URL path override for the endpoint. If omitted, the endpoint is served under the deployment name and this property stays unset."
+        },
+        "rewritePath": {
+          "type": "string",
+          "description": "Path that incoming requests are rewritten to."
+        }
+      }
+    },
+    "EndpointConfigUpdate": {
+      "type": "object",
+      "description": "Changes to the inference endpoint configuration.",
+      "properties": {
+        "exposure": {
           "$ref": "#/definitions/EndpointExposure",
-          "description": "Where the endpoint is reachable from. Defaults to `Internal`."
+          "description": "Where the endpoint is reachable from."
         },
         "host": {
           "type": "string",
@@ -1407,7 +1457,7 @@
         },
         "compute": {
           "$ref": "#/definitions/ComputeType",
-          "description": "Compute type. Derived from the model for catalog and registered models; if set, it must match the model. Can be changed with PUT. When the model changes and `compute` is left unchanged, it is derived from the new model."
+          "description": "Compute type. Required when it cannot be derived from the model; if set, it must match the model. Returned only when set; the compute type in use is in `status.effectiveCompute`."
         },
         "workloadType": {
           "type": "string",
@@ -1440,7 +1490,7 @@
         },
         "runtime": {
           "$ref": "#/definitions/RuntimeType",
-          "description": "Inference runtime. Derived from the model for catalog and registered models; if set, it must match the model. Can be changed with PUT. When the model changes and `runtime` is left unchanged, it is derived from the new model."
+          "description": "Inference runtime. Required when it cannot be derived from the model; if set, it must match the model. Returned only when set; the runtime in use is in `status.effectiveRuntime`."
         },
         "displayName": {
           "type": "string",
@@ -1529,6 +1579,14 @@
           "$ref": "#/definitions/ResolvedModel",
           "description": "The model currently serving. Can differ from `properties.model` after a failed update."
         },
+        "effectiveCompute": {
+          "$ref": "#/definitions/ComputeType",
+          "description": "Compute type in use."
+        },
+        "effectiveRuntime": {
+          "$ref": "#/definitions/RuntimeType",
+          "description": "Inference runtime in use."
+        },
         "lastObservedAt": {
           "type": "string",
           "format": "date-time",
@@ -1593,7 +1651,7 @@
           }
         },
         "endpoint": {
-          "$ref": "#/definitions/EndpointConfig",
+          "$ref": "#/definitions/EndpointConfigUpdate",
           "description": "Inference endpoint configuration."
         }
       }

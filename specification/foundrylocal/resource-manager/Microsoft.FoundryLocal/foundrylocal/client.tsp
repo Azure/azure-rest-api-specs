@@ -53,6 +53,7 @@ using Microsoft.FoundryLocal;
   "csharp"
 );
 @@clientName(EndpointConfig, "EndpointConfiguration", "csharp");
+@@clientName(EndpointConfigUpdate, "EndpointConfigurationUpdate", "csharp");
 @@clientName(
   VllmConfig.modelCacheStorageGi,
   "modelCacheStorageInGiB",

@@ -26,8 +26,6 @@
             "capacity": 100
           }
         },
-        "compute": "Cpu",
-        "runtime": "Maas",
         "workloadType": "Generative",
         "replicas": 1
       }
@@ -58,14 +56,14 @@
               "capacity": 100
             }
           },
-          "compute": "Cpu",
-          "runtime": "Maas",
           "workloadType": "Generative",
           "replicas": 1,
           "status": {
             "phase": "Running",
             "endpointUrl": "https://inference.contoso.com/maas-model",
-            "readyReplicas": 1
+            "readyReplicas": 1,
+            "effectiveCompute": "Cpu",
+            "effectiveRuntime": "Maas"
           }
         }
       }
@@ -98,8 +96,6 @@
               "capacity": 100
             }
           },
-          "compute": "Cpu",
-          "runtime": "Maas",
           "workloadType": "Generative",
           "replicas": 1
         }

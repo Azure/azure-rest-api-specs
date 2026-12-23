@@ -145,6 +145,12 @@ model ModelDeploymentStatus {
   @doc("The model currently serving. Can differ from `properties.model` after a failed update.")
   resolvedModel?: ResolvedModel;
 
+  @doc("Compute type in use.")
+  effectiveCompute?: ComputeType;
+
+  @doc("Inference runtime in use.")
+  effectiveRuntime?: RuntimeType;
+
   @doc("Time the status was last updated.")
   lastObservedAt?: utcDateTime;
 }
@@ -303,9 +309,21 @@ union EndpointExposure {
 
 @doc("Inference endpoint configuration.")
 model EndpointConfig {
-  @doc("Where the endpoint is reachable from. Defaults to `Internal`.")
+  @doc("Where the endpoint is reachable from.")
+  exposure?: EndpointExposure = EndpointExposure.Internal;
+
+  ...EndpointRouting;
+}
+
+@doc("Changes to the inference endpoint configuration.")
+model EndpointConfigUpdate {
+  @doc("Where the endpoint is reachable from.")
   exposure?: EndpointExposure;
 
+  ...EndpointRouting;
+}
+
+alias EndpointRouting = {
   @doc("Hostname the endpoint is served on.")
   @maxLength(253)
   host?: string;
@@ -315,7 +333,7 @@ model EndpointConfig {
 
   @doc("Path that incoming requests are rewritten to.")
   rewritePath?: string;
-}
+};
 
 // ----------------------------------------------------------------------------
 // Model (discriminated union)
@@ -478,14 +496,14 @@ model ModelDeploymentProperties {
   @doc("The model to serve. Can be changed with PUT after creation, but not to or from a `Maas` model.")
   `model`: DeploymentModel;
 
-  @doc("Compute type. Derived from the model for catalog and registered models; if set, it must match the model. Can be changed with PUT. When the model changes and `compute` is left unchanged, it is derived from the new model.")
+  @doc("Compute type. Required when it cannot be derived from the model; if set, it must match the model. Returned only when set; the compute type in use is in `status.effectiveCompute`.")
   compute?: ComputeType;
 
   @doc("Inference workload type. Defaults to `Generative`. Cannot be changed after creation.")
   @visibility(Lifecycle.Read, Lifecycle.Create)
   workloadType?: WorkloadType = WorkloadType.Generative;
 
-  @doc("Inference runtime. Derived from the model for catalog and registered models; if set, it must match the model. Can be changed with PUT. When the model changes and `runtime` is left unchanged, it is derived from the new model.")
+  @doc("Inference runtime. Required when it cannot be derived from the model; if set, it must match the model. Returned only when set; the runtime in use is in `status.effectiveRuntime`.")
   runtime?: RuntimeType;
 
   @doc("Human-readable deployment name.")
@@ -569,7 +587,7 @@ model ModelDeploymentUpdateProperties {
   nodeSelector?: Record<string>;
 
   @doc("Inference endpoint configuration.")
-  endpoint?: EndpointConfig;
+  endpoint?: EndpointConfigUpdate;
 }
 
 @armResourceOperations

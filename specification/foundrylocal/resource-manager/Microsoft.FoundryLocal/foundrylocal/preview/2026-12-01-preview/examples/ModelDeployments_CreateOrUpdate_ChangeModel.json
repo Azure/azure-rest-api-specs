@@ -18,9 +18,7 @@
           "kind": "Catalog",
           "assetId": "azureml://registries/azureml/models/phi-4/versions/2"
         },
-        "compute": "Gpu",
         "workloadType": "Generative",
-        "runtime": "OnnxGenai",
         "replicas": 1
       }
     }
@@ -42,9 +40,7 @@
             "kind": "Catalog",
             "assetId": "azureml://registries/azureml/models/phi-4/versions/2"
           },
-          "compute": "Gpu",
           "workloadType": "Generative",
-          "runtime": "OnnxGenai",
           "replicas": 1,
           "status": {
             "phase": "Updating",
@@ -65,7 +61,9 @@
               "variant": "gpu-fp16",
               "assetId": "azureml://registries/azureml/models/phi-4/versions/1"
             },
-            "lastObservedAt": "2026-05-20T01:00:00Z"
+            "lastObservedAt": "2026-05-20T01:00:00Z",
+            "effectiveCompute": "Gpu",
+            "effectiveRuntime": "OnnxGenai"
           }
         },
         "systemData": {
@@ -97,9 +95,7 @@
             "kind": "Catalog",
             "assetId": "azureml://registries/azureml/models/phi-4/versions/2"
           },
-          "compute": "Gpu",
           "workloadType": "Generative",
-          "runtime": "OnnxGenai",
           "replicas": 1,
           "provisioningState": "Accepted"
         }
