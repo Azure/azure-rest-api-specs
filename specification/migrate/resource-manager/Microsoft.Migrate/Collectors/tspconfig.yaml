@@ -17,29 +17,29 @@ options:
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
     examples-dir: "{project-root}/examples"
   "@azure-typespec/http-client-csharp-mgmt":
-    namespace: "Azure.ResourceManager.Migrate"
+    namespace: "Azure.ResourceManager.Migrate.Collectors"
     emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
   "@azure-tools/typespec-python":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-migrate"
-    namespace: "azure.mgmt.migrate"
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-migratecollectors"
+    namespace: "azure.mgmt.migratecollectors"
     generate-test: true
     generate-sample: true
     flavor: "azure"
   "@azure-tools/typespec-java":
-    emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-migrate"
-    namespace: "com.azure.resourcemanager.migrate"
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-resourcemanager-migrate-collectors"
+    namespace: "com.azure.resourcemanager.migrate.collectors"
     service-name: "migrate"
     flavor: azure
   "@azure-tools/typespec-ts":
-    emitter-output-dir: "{output-dir}/{service-dir}/arm-migrate"
+    emitter-output-dir: "{output-dir}/{service-dir}/arm-migratecollectors"
     flavor: azure
     experimental-extensible-enums: true
     package-details:
-      name: "@azure/arm-migrate"
+      name: "@azure/arm-migratecollectors"
   "@azure-tools/typespec-go":
     service-dir: "sdk/resourcemanager/migrate"
-    emitter-output-dir: "{output-dir}/{service-dir}/armmigrate"
-    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armmigrate"
+    emitter-output-dir: "{output-dir}/{service-dir}/armmigratecollectors"
+    module: "github.com/Azure/azure-sdk-for-go/{service-dir}/armmigratecollectors"
     fix-const-stuttering: true
     flavor: "azure"
     generate-samples: true

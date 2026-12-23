@@ -4,3 +4,25 @@ suppressions:
       breaking-changes:
         - Type of `StorageTaskAssignmentClientListOptions.Maxpagesize` has been changed from `*string` to `*int32`
         - Type of `StorageTasksReportClientListOptions.Maxpagesize` has been changed from `*string` to `*int32`
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-storageactions
+      breaking-changes:
+        - "`models.StorageTask$DefinitionStages`: `withIdentity(models.ManagedServiceIdentity)` was removed in stage 3"
+        - "`models.StorageTask$DefinitionStages`: `withProperties(models.StorageTaskProperties)` was removed in stage 4"
+        - "`models.OperationDisplay`: `validate()` was removed"
+        - "`models.IfCondition`: `validate()` was removed"
+        - "`models.StorageTaskUpdateProperties`: `validate()` was removed"
+        - "`models.StorageTaskAction`: `validate()` was removed"
+        - "`models.StorageTaskPreviewActionIfCondition`: `validate()` was removed"
+        - "`models.StorageTaskPreviewKeyValueProperties`: `validate()` was removed"
+        - "`models.StorageTaskOperation`: `validate()` was removed"
+        - "`models.StorageTaskPreviewActionCondition`: `validate()` was removed"
+        - "`models.StorageTaskPreviewContainerProperties`: `validate()` was removed"
+        - "`models.StorageTaskPreviewActionProperties`: `validate()` was removed"
+        - "`models.StorageTaskUpdateParameters`: `validate()` was removed"
+        - "`models.StorageTaskPreviewBlobProperties`: `validate()` was removed"
+        - "`models.ElseCondition`: `validate()` was removed"
+        - "`models.UserAssignedIdentity`: `validate()` was removed"
+        - "`models.StorageTaskReportProperties`: `validate()` was removed"
+        - "`models.StorageTaskProperties`: `validate()` was removed"
+        - "`models.ManagedServiceIdentity`: `validate()` was removed"
