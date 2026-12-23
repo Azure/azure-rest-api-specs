@@ -1,4 +1,10 @@
 suppressions:
+  azure-sdk-for-python:
+    - package: azure-mgmt-network
+      breaking-changes:
+        - Deleted or renamed method `NetworkSecurityPerimetersOperations.create_or_update`
+        - Deleted or renamed model `ProxyResourceVirtualNetworkApplianceCapabilityProperties`
+        - Model `VirtualNetworkApplianceCapability` changed type of property `properties` from `VirtualNetworkApplianceCapabilityProperties` to `Optional[VirtualNetworkApplianceCapabilityProperties]`
   azure-sdk-for-go:
     - package: sdk/resourcemanager/network/armnetwork
       breaking-changes:
