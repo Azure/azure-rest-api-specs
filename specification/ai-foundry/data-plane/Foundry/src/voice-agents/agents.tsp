@@ -490,9 +490,6 @@ model VoiceAgentSubagent {
   @doc("A description of the subagent's capabilities, used by the voice agent to decide whether to forward a query.")
   agent_capabilities: string;
 
-  @doc("Whether to enable the client event bridge for this subagent's consultations. Defaults to `true` when omitted. Set to `false` to disable the bridge.")
-  enable_client_event_bridge?: boolean = true;
-
   @doc("Policy for acknowledging forwarded requests and filling gaps while waiting for this subagent's response.")
   response_policy?: VoiceAgentSubagentResponsePolicy;
 
@@ -501,6 +498,9 @@ model VoiceAgentSubagent {
   @minValue(duration.fromISO("PT5S"))
   @maxValue(duration.fromISO("PT20M"))
   invoke_timeout_seconds?: duration;
+
+  @doc("Whether to enable the client event bridge for this subagent's consultations. Defaults to `true` when omitted. Set to `false` to disable the bridge.")
+  enable_client_event_bridge?: boolean = true;
 }
 
 @doc("Policy for delivering responses while a voice agent waits for a subagent.")
