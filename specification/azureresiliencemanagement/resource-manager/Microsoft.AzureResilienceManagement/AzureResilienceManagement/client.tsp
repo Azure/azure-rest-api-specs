@@ -418,6 +418,56 @@ model RecoveryConfigProfileUpdate {
 @@usage(OracleInAzureVmRecoveryConfig, Usage.input | Usage.output, "csharp");
 
 // C#-scoped naming adjustments for 2026-11-30-preview recovery config profile types.
+@@clientName(WorkloadConfig, "WorkloadConfiguration", "csharp");
+@@clientName(VmRecoveryConfig, "VmRecoveryConfiguration", "csharp");
+@@clientName(
+  FileShareRecoveryConfig,
+  "FileShareRecoveryConfiguration",
+  "csharp"
+);
+@@clientName(DatabaseRecoveryConfig, "DatabaseRecoveryConfiguration", "csharp");
+@@clientName(
+  SqlDatabaseInAzureVmRecoveryConfig,
+  "SqlDatabaseInAzureVmRecoveryConfiguration",
+  "csharp"
+);
+@@clientName(
+  SapHanaInAzureVmRecoveryConfig,
+  "SapHanaInAzureVmRecoveryConfiguration",
+  "csharp"
+);
+@@clientName(
+  SapAseInAzureVmRecoveryConfig,
+  "SapAseInAzureVmRecoveryConfiguration",
+  "csharp"
+);
+@@clientName(
+  OracleInAzureVmRecoveryConfig,
+  "OracleInAzureVmRecoveryConfiguration",
+  "csharp"
+);
+@@clientName(RecoveryConfigProfile, "RecoveryConfigurationProfile", "csharp");
+@@clientName(
+  RecoveryConfigProfileProperties,
+  "RecoveryConfigurationProfileProperties",
+  "csharp"
+);
+@@clientName(
+  RecoveryConfigProfileAssociation,
+  "RecoveryConfigurationProfileAssociation",
+  "csharp"
+);
+@@clientName(RecoveryConfigProfiles, "RecoveryConfigurationProfiles", "csharp");
+@@clientName(
+  RecoveryConfigProfileUpdate,
+  "RecoveryConfigurationProfileUpdate",
+  "csharp"
+);
+@@clientName(
+  RecoveryConfigProfileUpdateProperties,
+  "RecoveryConfigurationProfileUpdateProperties",
+  "csharp"
+);
 @@clientName(RecoveryType.CreateNewVM, "CreateNewVm", "csharp");
 @@clientName(CopyOptions, "FileShareRecoveryCopyOption", "csharp");
 @@clientName(FileShareRecoveryConfig.copyOptions, "CopyOption", "csharp");
