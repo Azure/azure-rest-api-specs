@@ -118565,7 +118565,7 @@
             "$ref": "#/components/schemas/OpenAI.RealtimeServerEvent"
           }
         ],
-        "description": "The `session.subagent.response.event` server event. Responses events contain only supported types and projected public fields. For opted-in Invocations specialists, `response.invocation.delta` carries opaque agent-defined application data; transcription events continue to feed speech output. Wait for `session.subagent.completed` before submitting a new invocation."
+        "description": "The `session.subagent.response.event` server event. Responses events contain only supported types and projected public fields. For Invocations specialists with the client event bridge enabled, `response.invocation.delta` carries opaque agent-defined application data; transcription events continue to feed speech output. Wait for `session.subagent.completed` before submitting a new invocation."
       },
       "VoiceAgentServerEventSessionSubagentStarted": {
         "type": "object",
