@@ -6,7 +6,7 @@ export function mentionsNumber(doc: string, value: number): boolean {
   ]);
   if (Number.isInteger(value)) forms.add(`${value}.0`);
   for (const form of forms) {
-    const escaped = form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const escaped = RegExp.escape(form);
     if (new RegExp(`(?<![\\d.,])${escaped}(?![\\d]|[.,]\\d)`).test(doc)) return true;
   }
   // A zero bound is commonly documented in words, such as "a positive number".
