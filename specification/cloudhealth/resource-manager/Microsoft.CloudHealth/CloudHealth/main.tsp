@@ -97,7 +97,7 @@ model HealthModelProperties {
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   @added(Versions.v2026_12_01_preview)
-  @doc("IP addresses or CIDR ranges allowed to reach the data plane. An absent, null, or empty list allows all public IPs; the list is ignored when `publicNetworkAccess` is `Disabled`. On PUT an omitted list becomes empty.")
+  @doc("IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. An empty array allows all public IPs. On PUT an omitted list defaults to empty. Supplied values must be non-null.")
   @maxItems(100)
   dataPlaneIpAllowList?: ipAddressOrRange[] = #[];
 }
@@ -109,7 +109,7 @@ alias HealthModelPatchProperties = {
   publicNetworkAccess?: PublicNetworkAccess;
 
   @added(Versions.v2026_12_01_preview)
-  @doc("IP addresses or CIDR ranges allowed to reach the data plane. An absent, null, or empty list allows all public IPs; the list is ignored when `publicNetworkAccess` is `Disabled`. PATCH replaces the list wholesale rather than merging: omitting it or sending null preserves the stored list, an empty array clears it.")
+  @doc("IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. Omitting the property preserves the stored list. A supplied array replaces the stored list; an empty array clears it and allows all public IPs. Supplied values must be non-null.")
   @maxItems(100)
   dataPlaneIpAllowList?: ipAddressOrRange[];
 };
