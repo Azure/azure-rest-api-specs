@@ -291,4 +291,10 @@ namespace Microsoft.Migrate {
 @@clientName(FetchSasUriRequest, "WavePlanUploadUriContent", "csharp");
 @@clientName(FetchSasUriResponse, "WavePlanUploadUriResult", "csharp");
 
+// June's versioned SAS fields are strings; August already models them as url.
+// Without a C# alternate type the June projection exposes string SasUri members
+// and factory parameters instead of Uri, despite their address-valued contract.
+@@alternateType(FetchSasUriResponse.oldSasUri, url, "csharp");
+@@alternateType(CreateWavesFromPlanResponse.oldSasUri, url, "csharp");
+
 @@alternateType(Tasks.create::parameters.resource, TaskCreate, "javascript");
