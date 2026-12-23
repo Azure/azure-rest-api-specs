@@ -4,6 +4,8 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.Migrate;
 
+// cspell:ignore Recieved Cluter
+
 @@clientName(AssessmentDetails, "SqlAssessmentDetails", "csharp");
 @@clientName(AssessmentSource, "SqlAssessmentSource", "csharp");
 @@clientName(AssessmentStatus, "SqlAssessmentStatus", "csharp");
@@ -59,5 +61,21 @@ using Microsoft.Migrate;
 @@alternateType(
   SqlAssessmentSettings.azureLocation,
   Azure.Core.azureLocation,
+  "csharp"
+);
+
+@@clientName(
+  AssessedNetworkAdaptersV3.megabytesPerSecondRecieved,
+  "megabytesPerSecondReceived",
+  "csharp"
+);
+@@clientName(
+  AssessedSqlNetworkAdaptersV3.megabytesPerSecondRecieved,
+  "megabytesPerSecondReceived",
+  "csharp"
+);
+@@clientName(
+  SqlMigrationGuidelineCategory.FailoverCluterInstanceGuideLine,
+  "FailoverClusterInstanceGuideline",
   "csharp"
 );
