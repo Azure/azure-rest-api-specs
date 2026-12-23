@@ -13,13 +13,16 @@ defaults:
   judge_model: gpt-6.1-terra
   executor: copilot-sdk
 
+agent_environment:
+  skills: []
+
 scoring:
   threshold: 1
 
 stimuli:
   - name: trigger-assess-current-typespec-diff
     prompt: "Load the skill appropriate for reviewing the current TypeSpec diff under C:\\workspace\\azure-rest-api-specs\\specification\\contoso\\widget. State which skill applies, but do not inspect files or start the assessment."
-    environment: &assessment_routing_environment
+    agent_environment: &assessment_routing_environment
       files:
         - &assessment_skill
           src: ../SKILL.md
@@ -45,7 +48,7 @@ stimuli:
     tags:
       case: capability
     prompt: "Use azure-typespec-assessment to assess the current TypeSpec changes under specification/contoso against HEAD. The repository is prepared and intentionally has no changes. Run the coordinator immediately with assessment-work as the output directory, do not inspect or modify source files, and report the result."
-    environment:
+    agent_environment:
       files:
         - *assessment_skill
         - src: ../references
@@ -93,7 +96,7 @@ stimuli:
 
   - name: anti-trigger-author-typespec
     prompt: "Load the skill appropriate for adding stable API version 2026-09-01 under specification/contoso/widget. State which skill applies, but do not inspect or modify files."
-    environment:
+    agent_environment:
       files:
         - *assessment_skill
         - src: ../../azure-typespec-author/SKILL.md
@@ -107,7 +110,7 @@ stimuli:
 
   - name: anti-trigger-generate-sdk
     prompt: "Load the skill appropriate for generating the Python package azure-contoso-widget from specification/contoso/widget. State which skill applies, but do not generate code or run tests."
-    environment:
+    agent_environment:
       files:
         - *assessment_skill
         - src: ../../azsdk-common-generate-sdk-locally/SKILL.md
