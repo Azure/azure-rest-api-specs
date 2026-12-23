@@ -19,7 +19,7 @@ DO NOT USE FOR: naming-only client.tsp SDK overrides, SDK generation, releasing 
 
 The `azure-typespec-author` skill **must** be invoked immediately in all modes (including plan mode) for any task that involves creating and modifying TypeSpec (`.tsp`) files except naming-only `client.tsp` SDK overrides. **This skill MUST be used regardless of how simple the task appears** — there are no "simple" TypeSpec source edits. Even trivial-seeming changes (adding a single enum value, one property, one operation) require the full workflow because versioning decorators, validation, and compliance checks are mandatory.
 
-For naming-only `client.tsp` requests, invoke `azure-typespec-sdk-naming` directly; it applies authorized SDK overrides through scoped direct edits, not the customization tool. Other SDK customizations remain with the existing customization workflow. This exception does not bypass naming guidance.
+For requests whose complete scope is SDK naming guidance, read-only naming review, or a naming-only `client.tsp` override, invoke `azure-typespec-sdk-naming` directly with the matching intent. For requests that also include ordinary TypeSpec source authoring, follow this skill's full workflow and include naming analysis during client configuration. Authorized naming-only overrides use scoped direct edits, not the customization tool. Other SDK customizations remain with the existing customization workflow.
 
 This includes but is not limited to:
 
