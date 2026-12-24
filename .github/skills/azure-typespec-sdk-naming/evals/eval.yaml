@@ -357,6 +357,47 @@ stimuli:
         config:
           pattern: '"WidgetId"\s*:\s*"WidgetId"'
 
+  - name: go-new-emitter-audits-unchanged-surface
+    tags:
+      case: go-emitter-onboarding
+    prompt: |
+      Invoke azure-typespec-sdk-naming in guidance mode for an existing ARM TypeSpec
+      project that newly enables the Go emitter. The current diff adds only the Go
+      emitter configuration; it does not change these existing declarations:
+      `model Arg` is documented as Azure Resource Graph, and `WaveProperties.arg`
+      references that model and is also documented as Azure Resource Graph.
+      No Go SDK has shipped, and there are no existing Go clientName overrides or
+      collisions. client.tsp is loaded by the generation entrypoint, and both
+      declarations are targetable. Use bundled references only; do not inspect a
+      repository, edit files, compile, or generate an SDK.
+      Audit the complete SDK-visible Go naming surface described above. Return JSON
+      with a "findings" array containing every required correction, where each item
+      has "target" and "proposedName", "decorators" containing the required augment
+      decorator strings, and booleans "wireNamesChanged" and "generatedNamesVerified".
+    constraints: *bounded
+    graders:
+      - *namingLoaded
+      - *planningTools
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"Arg")(?=[^{}]*"proposedName"\s*:\s*"ARG")[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"WaveProperties\.arg")(?=[^{}]*"proposedName"\s*:\s*"ARG")[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(Arg,\s*\\"ARG\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(WaveProperties\.arg,\s*\\"ARG\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '"wireNamesChanged"\s*:\s*false'
+      - *unverified
+      - type: output-not-matches
+        config:
+          pattern: "@encodedName"
+
   - name: csharp-arm-domain-model-and-method-options
     tags:
       case: body-role

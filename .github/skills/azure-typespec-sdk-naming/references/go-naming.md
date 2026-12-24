@@ -10,6 +10,8 @@ Use the TypeSpec diff to identify candidate additions, but do not assume a newly
 
 Preserve shipped Go names and their overrides, including names shipped in preview releases. Allow casing corrections for names confirmed unshipped, even when their TypeSpec declarations already exist. Preview or stable API status alone does not establish whether a Go name has shipped. Use supplied release evidence; if it is missing or conflicting, block only the affected naming decision rather than guessing.
 
+When Go is newly enabled for an existing TypeSpec project, review the complete SDK-visible surface as new Go naming candidates rather than limiting the audit to declarations changed in the current diff. Existing TypeSpec declarations do not establish that their Go names have shipped.
+
 ## Follow Related Names
 
 For each new or confirmed-unshipped name, inspect related models, operations, properties, parameters, and enum/union members in the TypeSpec project. Use existing `clientName` overrides that apply to Go before the declaration's spelling.
@@ -35,5 +37,7 @@ This profile covers acronym casing only. Do not borrow C# transformations such a
 ## Use Go-Scoped Overrides
 
 When an unshipped name needs different Go casing, propose a `clientName` override with scope `go`, for example `@@clientName(ControllerType.CiscoAci, "CiscoACI", "go");`. Target real TypeSpec declarations; do not invent targets for synthesized names.
+
+Review model/type and property/member names independently. If both require the same acronym correction, use separate Go-scoped overrides for each TypeSpec target, for example `@@clientName(Arg, "ARG", "go");` and `@@clientName(WaveProperties.arg, "ARG", "go");`.
 
 Do not rename the TypeSpec declaration just to change its Go spelling. Preserve other-language customizations, and skip overrides that merely repeat an unchanged name. Report the TypeSpec target, proposed Go name, and supporting declaration or override. Keep proposed names separate from verified generated names.
