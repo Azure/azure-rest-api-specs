@@ -42,6 +42,16 @@ alias MemoryOperationIdHeader = {
   operation_id?: Azure.Core.uuid;
 };
 
+alias MemoryItemCreateOperationIdHeader = {
+  @doc("""
+    A client-generated unique ID that identifies this request across retries. A retry with the same ID
+    returns the item the first attempt created, for as long as that item exists; reusing the ID with
+    different content or kind returns 409 Conflict. If omitted, a retry creates another item.
+    """)
+  @header("Operation-Id")
+  operation_id?: Azure.Core.uuid;
+};
+
 @doc("Usage statistics of a memory store operation.")
 model MemoryTokenUsage {
   @doc("The number of model input tokens. This count includes cached input tokens but excludes embedding tokens.")
@@ -313,6 +323,7 @@ model CreateMemoryItemRequest {
 
 alias CreateMemoryItemParameters = {
   ...MemoryStoreScopeParameters;
+  ...MemoryItemCreateOperationIdHeader;
 
   @body
   body: CreateMemoryItemRequest;

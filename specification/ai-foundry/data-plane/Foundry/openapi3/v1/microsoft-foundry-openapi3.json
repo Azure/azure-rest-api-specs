@@ -18244,6 +18244,15 @@
             }
           },
           {
+            "name": "Operation-Id",
+            "in": "header",
+            "required": false,
+            "description": "A client-generated unique ID that identifies this request across retries. A retry with the same ID\nreturns the item the first attempt created, for as long as that item exists; reusing the ID with\ndifferent content or kind returns 409 Conflict. If omitted, a retry creates another item.",
+            "schema": {
+              "$ref": "#/components/schemas/Azure.Core.uuid"
+            }
+          },
+          {
             "name": "api-version",
             "in": "query",
             "required": true,
