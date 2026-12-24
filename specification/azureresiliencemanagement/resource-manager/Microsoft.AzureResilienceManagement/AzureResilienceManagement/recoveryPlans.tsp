@@ -514,7 +514,11 @@ interface RecoveryPlanActions {
     RecoveryPlanActionBaseResponse,
     ServiceGroupAndRequestHeadersParameters,
     OptionalRequestBody = true,
-    LroHeaders = ArmCombinedLroHeaders<FinalResult = RecoveryPlanActionBaseResponse> &
+    // Preserve the published string header schema; the default polling scalar adds a URI constraint.
+    LroHeaders = ArmCombinedLroHeaders<
+      FinalResult = RecoveryPlanActionBaseResponse,
+      PollingUrlValue = string
+    > &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
@@ -523,14 +527,18 @@ interface RecoveryPlanActions {
   @post
   @doc("Starts a restore job for the selected included recovery resources. Omitted request content selects all included resources using policy defaults. Recovery point selections and policy overrides apply only to this request and do not modify saved profiles.")
   // Keep the action's acknowledgement as the logical result instead of the
-  // void result implied by an unparameterized ArmLroLocationHeader.
+  // void result implied by a bare ArmLroLocationHeader.
   restore is ArmResourceActionAsync<
     RecoveryPlan,
     RecoveryPlanRestoreContent,
     RecoveryPlanActionBaseResponse,
     ServiceGroupAndRequestHeadersParameters,
     OptionalRequestBody = true,
-    LroHeaders = ArmCombinedLroHeaders<FinalResult = RecoveryPlanActionBaseResponse> &
+    // Preserve the published string header schema; the default polling scalar adds a URI constraint.
+    LroHeaders = ArmCombinedLroHeaders<
+      FinalResult = RecoveryPlanActionBaseResponse,
+      PollingUrlValue = string
+    > &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
@@ -546,7 +554,11 @@ interface RecoveryPlanActions {
     FetchRecoveryPointsResult,
     ServiceGroupAndRequestHeadersParameters,
     OptionalRequestBody = true,
-    LroHeaders = ArmCombinedLroHeaders<FinalResult = FetchRecoveryPointsResult> &
+    // Preserve the published string header schema; the default polling scalar adds a URI constraint.
+    LroHeaders = ArmCombinedLroHeaders<
+      FinalResult = FetchRecoveryPointsResult,
+      PollingUrlValue = string
+    > &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 

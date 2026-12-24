@@ -518,7 +518,7 @@ model RecoveryConfigProfileUpdate {
   "csharp"
 );
 // Result identifiers correlate with the typed request selectors and must not
-// revert to unvalidated strings merely because they occur in a response.
+// revert to plain strings merely because they occur in a response.
 @@alternateType(RecoveryPointDetails.recoveryResourceId, uuid, "csharp");
 @@alternateType(RecoveryPointDetails.recoveryGroupId, uuid, "csharp");
 
