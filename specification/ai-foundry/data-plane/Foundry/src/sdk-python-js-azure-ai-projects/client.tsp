@@ -760,13 +760,6 @@ namespace JavaScriptToolCompatibility {
 @@clientName(ListScopesParameters.name, "memoryStoreName");
 @@clientName(GetMemoryStoreIngestionParameters.operation_id, "operationId");
 @@clientName(MemoryStoreSearchResponse, "MemoryStoreSearchResult", "python");
-@@clientName(DeleteMemoryStoreResponse, "DeleteMemoryStoreResult", "python");
-@@clientName(DeleteMemoryItemResponse, "DeleteMemoryItemResult", "python");
-@@clientName(
-  DeleteMemoryStoreScopeResponse,
-  "DeleteMemoryStoreScopeResult",
-  "python"
-);
 // For Python and JS, Memory Stores ingestion and search operations are the only Foundry operations that
 // define OpenAI.InputItem as inputs. This pulls in ~100 OpenAI classes related to input items. We want the
 // Foundry SDK to be free of those, therefore for the time being we define input item as a generic dictionary.

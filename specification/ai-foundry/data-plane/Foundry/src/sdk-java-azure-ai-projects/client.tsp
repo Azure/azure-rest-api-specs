@@ -418,7 +418,6 @@ model ListAgentInsightRunsOptions {
 @@clientName(ModelPendingUploadResponse, "ModelPendingUploadResult");
 @@clientName(DispatchRoutineResponse, "DispatchRoutineResult");
 @@clientName(MemoryStoreSearchResponse, "MemoryStoreSearchResult");
-@@clientName(DeleteMemoryStoreResponse, "DeleteMemoryStoreResult");
 @@clientName(ContinuousEvaluationRuleAction.evalId, "evaluationId");
 @@clientName(EvaluatorDefinition.init_parameters, "initializationParameters");
 @@clientName(

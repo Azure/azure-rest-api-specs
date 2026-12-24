@@ -60,7 +60,7 @@ interface MemoryStores {
     AgentsPagedResult<MemoryStore>
   >;
 
-  /** Deletes the specified memory store. */
+  /** Deletes the specified memory store and all its memories. Succeeds if the memory store does not exist. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "C# and Java name this method MemoryStores.deleteMemoryStore, including the resource noun as other Foundry C# and Java clients do; Python and JS use the short name."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Delete a memory store")
@@ -69,7 +69,7 @@ interface MemoryStores {
   @route("/memory_stores/{name}")
   deleteMemoryStore is FoundryDataPlaneOperation<
     DeleteMemoryStoreParameters,
-    DeleteMemoryStoreResponse
+    NoContentResponse
   >;
 
   /** Lists scopes in a memory store. */
@@ -86,7 +86,7 @@ interface MemoryStores {
     AgentsPagedResult<MemoryStoreScope>
   >;
 
-  /** Deletes a scope and its memories, invalidating its operation chains. Succeeds if the scope does not exist. */
+  /** Deletes a scope and its memories, invalidating its operation chains. Succeeds if the scope does not exist; returns 404 if the memory store does not exist. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Delete a scope")
   @operationId("deleteMemoryStoreScope")
@@ -94,7 +94,7 @@ interface MemoryStores {
   @route("/memory_stores/{name}:delete_scope")
   deleteScope is FoundryDataPlaneOperation<
     MemoryStoreDeleteScopeParameters,
-    DeleteMemoryStoreScopeResponse
+    NoContentResponse
   >;
 
   /** Creates a memory item in a scope. Creates the scope if it does not exist. */
@@ -143,7 +143,7 @@ interface MemoryStores {
     AgentsPagedResult<MemoryItem>
   >;
 
-  /** Deletes the specified memory item from a scope. */
+  /** Deletes the specified memory item from a scope. Succeeds if the item or scope does not exist; returns 404 if the memory store does not exist. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
   @summary("Delete a memory item")
   @operationId("deleteMemoryItem")
@@ -151,7 +151,7 @@ interface MemoryStores {
   @route("/memory_stores/{name}/items/{memory_id}")
   deleteMemoryItem is FoundryDataPlaneOperation<
     DeleteMemoryItemParameters,
-    DeleteMemoryItemResponse
+    NoContentResponse
   >;
 
   /** Searches a scope for memories relevant to the conversation input. Creates the scope if it does not exist. */

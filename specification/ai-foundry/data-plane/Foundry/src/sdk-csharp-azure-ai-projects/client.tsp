@@ -193,13 +193,6 @@ namespace Azure.AI.Projects;
 @@clientName(CreateMemoryItemRequest, "CreateMemoryItemContent", "csharp");
 @@clientName(UpdateMemoryItemRequest, "UpdateMemoryItemContent", "csharp");
 @@clientName(MemoryStoreSearchResponse, "MemoryStoreSearchResult", "csharp");
-@@clientName(DeleteMemoryStoreResponse, "MemoryStoreDeletionResult", "csharp");
-@@clientName(
-  DeleteMemoryStoreScopeResponse,
-  "MemoryStoreScopeDeletionResult",
-  "csharp"
-);
-@@clientName(DeleteMemoryItemResponse, "MemoryItemDeletionResult", "csharp");
 @@clientName(MemoryTokenUsage.input_tokens, "InputTokenCount", "csharp");
 @@clientName(
   MemoryTokenUsage.cached_input_tokens,
@@ -225,9 +218,6 @@ namespace Azure.AI.Projects;
   "operationId",
   "csharp"
 );
-
-@@clientName(DeleteMemoryItemResponse.deleted, "IsDeleted", "csharp");
-@@clientName(DeleteMemoryStoreResponse.deleted, "IsDeleted", "csharp");
 
 @@clientName(
   MemoryTool.ingestion_delay_seconds,
@@ -263,7 +253,6 @@ namespace Azure.AI.Projects;
   "csharp"
 );
 
-@@clientName(DeleteMemoryStoreScopeResponse.deleted, "IsDeleted", "csharp");
 // --------------------------------------------------------------------------------
 // Schedules sub‐client
 // --------------------------------------------------------------------------------

@@ -17978,7 +17978,7 @@
       "delete": {
         "operationId": "deleteMemoryStore",
         "summary": "Delete a memory store",
-        "description": "Deletes the specified memory store.",
+        "description": "Deletes the specified memory store and all its memories. Succeeds if the memory store does not exist.",
         "parameters": [
           {
             "name": "name",
@@ -18001,15 +18001,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeleteMemoryStoreResponse"
-                }
-              }
-            }
+          "204": {
+            "description": "There is no content to send for this request, but the headers may be useful."
           },
           "4XX": {
             "description": "Client error",
@@ -18630,7 +18623,7 @@
       "delete": {
         "operationId": "deleteMemoryItem",
         "summary": "Delete a memory item",
-        "description": "Deletes the specified memory item from a scope.",
+        "description": "Deletes the specified memory item from a scope. Succeeds if the item or scope does not exist; returns 404 if the memory store does not exist.",
         "parameters": [
           {
             "name": "name",
@@ -18671,15 +18664,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeleteMemoryItemResponse"
-                }
-              }
-            }
+          "204": {
+            "description": "There is no content to send for this request, but the headers may be useful."
           },
           "4XX": {
             "description": "Client error",
@@ -18844,7 +18830,7 @@
       "post": {
         "operationId": "deleteMemoryStoreScope",
         "summary": "Delete a scope",
-        "description": "Deletes a scope and its memories, invalidating its operation chains. Succeeds if the scope does not exist.",
+        "description": "Deletes a scope and its memories, invalidating its operation chains. Succeeds if the scope does not exist; returns 404 if the memory store does not exist.",
         "parameters": [
           {
             "name": "name",
@@ -18876,15 +18862,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "The request has succeeded.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DeleteMemoryStoreScopeResponse"
-                }
-              }
-            }
+          "204": {
+            "description": "There is no content to send for this request, but the headers may be useful."
           },
           "4XX": {
             "description": "Client error",
@@ -43857,59 +43836,6 @@
           }
         },
         "description": "The result of deleting an evaluation run."
-      },
-      "DeleteMemoryItemResponse": {
-        "type": "object",
-        "required": [
-          "memory_id",
-          "deleted"
-        ],
-        "properties": {
-          "memory_id": {
-            "type": "string",
-            "description": "The unique ID of the deleted memory item."
-          },
-          "deleted": {
-            "type": "boolean",
-            "description": "Whether the memory item was successfully deleted."
-          }
-        },
-        "description": "Response for deleting a memory item from a memory store."
-      },
-      "DeleteMemoryStoreResponse": {
-        "type": "object",
-        "required": [
-          "name",
-          "deleted"
-        ],
-        "properties": {
-          "name": {
-            "$ref": "#/components/schemas/MemoryStoreName",
-            "description": "The name of the memory store."
-          },
-          "deleted": {
-            "type": "boolean",
-            "description": "Whether the memory store was successfully deleted."
-          }
-        }
-      },
-      "DeleteMemoryStoreScopeResponse": {
-        "type": "object",
-        "required": [
-          "scope",
-          "deleted"
-        ],
-        "properties": {
-          "scope": {
-            "$ref": "#/components/schemas/MemoryScope",
-            "description": "The deleted scope."
-          },
-          "deleted": {
-            "type": "boolean",
-            "description": "Whether the deletion operation was successful."
-          }
-        },
-        "description": "Response for deleting a scope."
       },
       "DeleteResponseResult": {
         "type": "object",

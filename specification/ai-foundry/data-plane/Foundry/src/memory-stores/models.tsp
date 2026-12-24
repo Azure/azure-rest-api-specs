@@ -221,15 +221,6 @@ alias ListMemoryStoresParameters = {
   ...CommonPageQueryParameters;
 };
 
-#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
-model DeleteMemoryStoreResponse {
-  @doc("The name of the memory store.")
-  name: MemoryStoreName;
-
-  @doc("Whether the memory store was successfully deleted.")
-  deleted: boolean;
-}
-
 alias DeleteMemoryStoreParameters = {
   @doc("The name of the memory store to delete.")
   @path
@@ -262,16 +253,6 @@ alias ListScopesParameters = {
   ...PageAfterQueryParameter;
   ...PageBeforeQueryParameter;
 };
-
-#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
-@doc("Response for deleting a scope.")
-model DeleteMemoryStoreScopeResponse {
-  @doc("The deleted scope.")
-  scope: MemoryScope;
-
-  @doc("Whether the deletion operation was successful.")
-  deleted: boolean;
-}
 
 alias MemoryStoreDeleteScopeParameters = {
   ...MemoryStoreScopeParameters;
@@ -364,16 +345,6 @@ alias ListMemoryItemsParameters = {
 
   ...CommonPageQueryParameters;
 };
-
-#suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for API contract consistency"
-@doc("Response for deleting a memory item from a memory store.")
-model DeleteMemoryItemResponse {
-  @doc("The unique ID of the deleted memory item.")
-  memory_id: string;
-
-  @doc("Whether the memory item was successfully deleted.")
-  deleted: boolean;
-}
 
 alias DeleteMemoryItemParameters = {
   ...MemoryStoreScopeParameters;
