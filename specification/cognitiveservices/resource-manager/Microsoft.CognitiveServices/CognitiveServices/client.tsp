@@ -391,6 +391,14 @@ op regenerateKeyCustom(
   "CognitiveServicesConnection",
   "csharp"
 );
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Name constraints for provisioning"
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Name constraints for provisioning"
+@@clientOption(
+  ConnectionPropertiesV2BasicResource,
+  "resource-name-constraint",
+  #{ pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{2,32}$" },
+  "csharp"
+);
 // Keep public SDK types while credential visibility excludes ordinary reads.
 @@alternateType(AccountWrite, Account);
 @@alternateType(AccountPropertiesRead, AccountProperties);
@@ -1541,3 +1549,98 @@ op regenerateKeyCustom(
   "ManagedIdentityReference",
   "csharp"
 );
+
+// C# naming and type alignment for the 2026-11-15-preview models
+@@clientName(AttachedAksClusterCapability.aiManager, "AIManager", "csharp");
+@@clientName(AttachedAksClusterCapability.kuberay, "KubeRay", "csharp");
+@@clientName(
+  AttachedAksClusterAiManagerStatus,
+  "AttachedAksClusterAIManagerStatus",
+  "csharp"
+);
+@@clientName(AttachedAksClusterStatus.aiManager, "AIManager", "csharp");
+@@alternateType(AttachedAksClusterIdentityStatus.clientId, uuid, "csharp");
+@@alternateType(AttachedAksClusterIdentityStatus.principalId, uuid, "csharp");
+@@alternateType(AttachedAksClusterIdentityStatus.tenantId, uuid, "csharp");
+@@alternateType(
+  AttachedAksClusterAccountIdentityStatus.principalId,
+  uuid,
+  "csharp"
+);
+@@alternateType(
+  AttachedAksClusterAccountIdentityStatus.tenantId,
+  uuid,
+  "csharp"
+);
+@@alternateType(
+  AttachedAksClusterConnectorRegistration.connectorClientId,
+  uuid,
+  "csharp"
+);
+@@alternateType(
+  AttachedAksClusterConnectorRegistration.connectorTenantId,
+  uuid,
+  "csharp"
+);
+@@alternateType(
+  AttachedAksClusterConnectorRegistration.projectLocation,
+  azureLocation,
+  "csharp"
+);
+@@alternateType(
+  AttachedAksClusterListProperties.projectLocation,
+  azureLocation,
+  "csharp"
+);
+@@alternateType(
+  AttachedAksClusterProjectBinding.workloadIdentityClientId,
+  uuid,
+  "csharp"
+);
+@@clientName(ToolControlType.a2a, "A2A", "csharp");
+@@clientName(ToolControlType.a2a_preview, "A2APreview", "csharp");
+@@clientName(ToolControlType.azure_ai_search, "AzureAISearch", "csharp");
+@@clientName(ToolControlType.openapi, "OpenApi", "csharp");
+@@clientName(
+  ToolControlType.fabric_dataagent_preview,
+  "FabricDataAgentPreview",
+  "csharp"
+);
+@@clientName(
+  ToolControlType.sharepoint_grounding_preview,
+  "SharePointGroundingPreview",
+  "csharp"
+);
+@@clientName(ToolControlType.work_iq_preview, "WorkIQPreview", "csharp");
+@@clientName(ToolControlType.fabric_iq_preview, "FabricIQPreview", "csharp");
+@@clientName(ToolControlType.web_iq_preview, "WebIQPreview", "csharp");
+@@clientName(CostControlNotification.enabled, "IsEnabled", "csharp");
+@@alternateType(
+  ManagedComputeDeploymentProperties.computeId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(ArcDeploymentProperties.inferenceEndpoint, url, "csharp");
+@@alternateType(WorkbenchProperties.webEndpoint, url, "csharp");
+@@alternateType(
+  ContainerInstanceComputeProperties.idleTimeBeforeShutdown,
+  duration,
+  "csharp"
+);
+@@alternateType(WorkbenchProperties.idleTimeBeforeShutdown, duration, "csharp");
+@@alternateType(
+  WorkbenchUpdateProperties.idleTimeBeforeShutdown,
+  duration,
+  "csharp"
+);
+@@clientName(
+  RaiAcsModerationBindingExtension.harmConfigs,
+  "HarmConfigurations",
+  "csharp"
+);
+@@clientName(
+  RaiAcsHarmConfiguration.harmConfigId,
+  "HarmConfigurationId",
+  "csharp"
+);
+@@clientName(RaiPolicyFormat.ACS, "Acs", "csharp");
