@@ -881,3 +881,113 @@ using Microsoft.AzureStackHCI;
   DeploymentMode | null,
   "csharp"
 );
+
+// ==================== 2027-01-01 Capacity, GPU, and CVM C# API naming & typing ====================
+@@clientName(CapacitySetting, "HciClusterCapacitySetting", "csharp");
+@@clientName(
+  GpuCreatePartitionJobProperties,
+  "HciGpuCreatePartitionJobProperties",
+  "csharp"
+);
+@@clientName(StorageProfile, "EdgeMachineStorageProfile", "csharp");
+@@clientName(PartitionDetails, "GpuPartition", "csharp");
+@@clientName(WorkloadDetails, "GpuWorkloadDetails", "csharp");
+
+@@clientName(GpuMode.GPUP, "GpuP", "csharp");
+@@clientName(GpuMode.DDA, "Dda", "csharp");
+@@clientName(HciJobType.ConfigureCVM, "ConfigureCvm", "csharp");
+@@clientName(ClusterNodeState.NodeUp, "Up", "csharp");
+@@clientName(ClusterNodeState.NodeDown, "Down", "csharp");
+@@clientName(ClusterNodeState.NodePaused, "Paused", "csharp");
+@@clientName(ClusterNodeState.NodeJoining, "Joining", "csharp");
+
+@@clientName(CapacityCpuSnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(CapacityGpuSnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(CapacityMemorySnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(CapacityNetworkingSnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(CapacitySettingProperties.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(CapacityStorageSnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(ReportedCapacitySnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(EdgeMachineGpuJobProperties.startTimeUtc, "StartsOn", "csharp");
+@@clientName(EdgeMachineGpuJobProperties.endTimeUtc, "EndsOn", "csharp");
+
+@@clientName(EdgeMachineGpuProperties.assignable, "IsAssignable", "csharp");
+@@clientName(
+  EdgeMachineGpuProperties.partitionable,
+  "IsPartitionable",
+  "csharp"
+);
+
+@@alternateType(CapacityGpuGroup.mode, GpuMode, "csharp");
+@@clientName(
+  GpuPartitionDetails.partitionSizeMb,
+  "PartitionSizeInMB",
+  "csharp"
+);
+@@clientName(
+  GpuPartitionDetails.validPartitionCount,
+  "ValidPartitionCounts",
+  "csharp"
+);
+
+/** C#-only helper scalar for 32-bit integers encoded as decimal strings on the wire. */
+@encode(string)
+scalar int32AsString extends int32;
+
+/** C#-only helper scalar for 64-bit integers encoded as decimal strings on the wire. */
+@encode(string)
+scalar int64AsString extends int64;
+
+@@alternateType(CapacityGpuGroup.partitionSizeInMB, int32AsString, "csharp");
+@@alternateType(
+  CapacityGpuGroup.totalAssignableGpuCount,
+  int32AsString,
+  "csharp"
+);
+@@alternateType(
+  CapacityGpuGroup.reservedAssignableGpuCount,
+  int32AsString,
+  "csharp"
+);
+@@alternateType(
+  CapacityGpuGroup.consumedAssignableGpuCount,
+  int32AsString,
+  "csharp"
+);
+@@alternateType(
+  CapacityGpuGroup.totalPartitionableGpuCount,
+  int32AsString,
+  "csharp"
+);
+@@alternateType(
+  CapacityGpuGroup.reservedPartitionableGpuCount,
+  int32AsString,
+  "csharp"
+);
+@@alternateType(
+  CapacityGpuGroup.consumedPartitionableGpuCount,
+  int32AsString,
+  "csharp"
+);
+@@alternateType(CapacityVolumeSnapshot.sizeInBytes, int64AsString, "csharp");
+@@alternateType(
+  CapacityVolumeSnapshot.sizeRemainingInBytes,
+  int64AsString,
+  "csharp"
+);
+@@alternateType(
+  CapacityVolumeSnapshot.sizeConsumedInBytes,
+  int64AsString,
+  "csharp"
+);
+@@alternateType(GpuPartitionDetails.partitionSizeMb, int32AsString, "csharp");
+@@alternateType(
+  GpuPartitionDetails.validPartitionCount,
+  int32AsString[],
+  "csharp"
+);
+@@alternateType(
+  EdgeMachineGpuProperties.totalMemoryInBytes,
+  int64AsString,
+  "csharp"
+);
