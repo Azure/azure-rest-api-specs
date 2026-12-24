@@ -55,4 +55,31 @@ interface JobStorage {
     JobArtifactContentResult,
     DefaultServiceTraits
   >;
+
+  /**
+   * Creates (201) or replaces (200) an artifact in any job state.
+   * Unsafe or incompatible destinations return 409.
+   */
+  #suppress "@azure-tools/typespec-azure-core/byos" "The service selects the destination in linked workspace storage."
+  @put
+  createOrReplaceArtifact is Azure.Core.Foundations.ResourceOperation<
+    JobDetails,
+    {
+      /** Only circuitDiagram (case-sensitive). */
+      @segment("artifacts")
+      @path("path")
+      artifactId: string;
+
+      /** Multipart content type. */
+      @header
+      contentType: "multipart/form-data";
+
+      /** The upload. */
+      @multipartBody
+      body: JobArtifactUpload;
+    },
+    CreatedResponse | OkResponse,
+    DefaultServiceTraits,
+    Azure.Core.Foundations.ErrorResponse
+  >;
 }
