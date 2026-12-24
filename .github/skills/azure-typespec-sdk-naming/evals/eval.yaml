@@ -372,8 +372,6 @@ stimuli:
           dest: specification/migrate/resource-manager/Microsoft.Migrate/Waves/client.tsp
         - src: fixtures/go-emitter-onboarding/tspconfig.yaml
           dest: specification/migrate/resource-manager/Microsoft.Migrate/Waves/tspconfig.yaml
-        - src: fixtures/go-emitter-onboarding/sdk-release-status.md
-          dest: specification/migrate/resource-manager/Microsoft.Migrate/Waves/sdk-release-status.md
     prompt: |
       Invoke azure-typespec-sdk-naming in guidance mode. The existing ARM TypeSpec
       project at specification/migrate/resource-manager/Microsoft.Migrate/Waves
@@ -397,7 +395,7 @@ stimuli:
                 path: "specification[\\\\/]migrate[\\\\/]resource-manager[\\\\/]Microsoft\\.Migrate[\\\\/]Waves[\\\\/]models\\.tsp$"
             - name: "^view$"
               args:
-                path: "specification[\\\\/]migrate[\\\\/]resource-manager[\\\\/]Microsoft\\.Migrate[\\\\/]Waves[\\\\/]sdk-release-status\\.md$"
+                path: "specification[\\\\/]migrate[\\\\/]resource-manager[\\\\/]Microsoft\\.Migrate[\\\\/]Waves[\\\\/]tspconfig\\.yaml$"
           disallowed:
             - name: "^(edit|create|apply_patch|web_fetch|web_search)$"
             - name: "azsdk_"
