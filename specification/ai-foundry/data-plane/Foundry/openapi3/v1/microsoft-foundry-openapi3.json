@@ -3856,7 +3856,8 @@
             "required": false,
             "description": "Selects the connection transport. Omit or send `websocket` for the default, where signaling and audio are\nexchanged as JSON events over this WebSocket. Send `webrtc` to negotiate a WebRTC connection: the WebSocket\nthen carries only SDP signaling (`rtc.call.sdp.create` / `rtc.call.sdp.created`) while media and JSON event\nmessages are exchanged peer-to-peer over the WebRTC data channel.",
             "schema": {
-              "$ref": "#/components/schemas/VoiceAgentTransport"
+              "$ref": "#/components/schemas/VoiceAgentTransport",
+              "default": "websocket"
             },
             "explode": false
           },
@@ -5286,18 +5287,6 @@
         "description": "Lists stored Live conversations for this agent, including sessions stored via an override.",
         "parameters": [
           {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "VoiceAgents=V1Preview"
-              ]
-            }
-          },
-          {
             "name": "agent_name",
             "in": "path",
             "required": true,
@@ -5419,12 +5408,7 @@
         },
         "tags": [
           "Agent Live Conversations"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}": {
@@ -5433,18 +5417,6 @@
         "summary": "Get a Live voice agent conversation",
         "description": "Gets a stored Live conversation; fetch items separately. Returns 404 if absent or not stored.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "VoiceAgents=V1Preview"
-              ]
-            }
-          },
           {
             "name": "agent_name",
             "in": "path",
@@ -5508,30 +5480,13 @@
         },
         "tags": [
           "Agent Live Conversations"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "delete": {
         "operationId": "AgentEndpointLiveConversations_deleteLiveAgentConversation",
         "summary": "Delete a Live voice agent conversation",
         "description": "Deletes the stored conversation and its items/audio, without closing the Live session.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "VoiceAgents=V1Preview"
-              ]
-            }
-          },
           {
             "name": "agent_name",
             "in": "path",
@@ -5588,12 +5543,7 @@
         },
         "tags": [
           "Agent Live Conversations"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/audio": {
@@ -5602,18 +5552,6 @@
         "summary": "Get a Live conversation's merged recording metadata",
         "description": "Gets merged stereo recording metadata (user left, assistant right). BYOS uses unsigned blob_uri. Returns 404 for no audio, or 409 recording_not_ready/recording_unavailable for pending/failed finalization; pending responses may include Retry-After.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "VoiceAgents=V1Preview"
-              ]
-            }
-          },
           {
             "name": "agent_name",
             "in": "path",
@@ -5677,12 +5615,7 @@
         },
         "tags": [
           "Agent Live Conversations"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/audio/content": {
@@ -5691,18 +5624,6 @@
         "summary": "Stream a Live conversation's merged recording",
         "description": "Streams the merged stereo WAV. BYOS returns 409; use blob_uri. Returns 404 for no audio, or 409 recording_not_ready/recording_unavailable for pending/failed finalization.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "VoiceAgents=V1Preview"
-              ]
-            }
-          },
           {
             "name": "agent_name",
             "in": "path",
@@ -5766,12 +5687,7 @@
         },
         "tags": [
           "Agent Live Conversations"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items": {
@@ -5780,18 +5696,6 @@
         "summary": "List items in a Live voice agent conversation",
         "description": "Lists stored speech and delegation items in order; cursors use item IDs. Returns 404 if the conversation is absent or not stored.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "VoiceAgents=V1Preview"
-              ]
-            }
-          },
           {
             "name": "agent_name",
             "in": "path",
@@ -5923,12 +5827,7 @@
         },
         "tags": [
           "Agent Live Conversations"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}": {
@@ -5937,18 +5836,6 @@
         "summary": "Get a Live voice agent conversation item",
         "description": "Gets a stored item by ID. Returns 404 if the item or conversation is absent.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "VoiceAgents=V1Preview"
-              ]
-            }
-          },
           {
             "name": "agent_name",
             "in": "path",
@@ -6021,12 +5908,7 @@
         },
         "tags": [
           "Agent Live Conversations"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}/audio": {
@@ -6035,18 +5917,6 @@
         "summary": "Get a Live conversation item's audio metadata",
         "description": "Gets captured speech-audio metadata. BYOS uses unsigned blob_uri. Returns 404 for missing audio, conversations not stored, or delegation items.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "VoiceAgents=V1Preview"
-              ]
-            }
-          },
           {
             "name": "agent_name",
             "in": "path",
@@ -6119,12 +5989,7 @@
         },
         "tags": [
           "Agent Live Conversations"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items/{item_id}/audio/content": {
@@ -6133,18 +5998,6 @@
         "summary": "Stream a Live conversation item's audio",
         "description": "Streams captured speech as WAV. BYOS returns 409; use blob_uri. Returns 404 for missing audio, conversations not stored, or delegation items.",
         "parameters": [
-          {
-            "name": "Foundry-Features",
-            "in": "header",
-            "required": true,
-            "description": "A feature flag opt-in required when using preview operations or modifying persisted preview resources.",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "VoiceAgents=V1Preview"
-              ]
-            }
-          },
           {
             "name": "agent_name",
             "in": "path",
@@ -6217,19 +6070,14 @@
         },
         "tags": [
           "Agent Live Conversations"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       }
     },
     "/agents/{agent_name}/endpoint/protocols/voice/live/sessions": {
       "get": {
         "operationId": "VoiceAgentLiveWebSocket_connectLiveVoiceAgent",
         "summary": "Connect to a GPT Live voice agent",
-        "description": "Opens a Live session. Foundry sends session.start; clients wait for session.started.\nDo not negotiate the realtime WebSocket subprotocol on this route.\nsession.update changes backend settings, not the Foundry delegation target.\nFoundry translates validated [thinking]/[commentary] sections into session.thinking.append/\nsession.commentary.append; permitted backend events use response.event.\nCredentials and private reasoning are not forwarded.\nresponse.item.create and response.create are Responses-delegation-only commands.",
+        "description": "Opens a Live session from the agent definition; clients wait for session.started.\nWith transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.\nWith an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with\nsession.avatar.connect before any other event, and session.started follows once the avatar is connected.\nDo not negotiate the realtime WebSocket subprotocol on this route.\nsession.update changes backend settings, not the Foundry delegation target.\nFoundry translates validated [thinking]/[commentary] sections into session.thinking.append/\nsession.commentary.append; permitted backend events use response.event.\nCredentials and private reasoning are not forwarded.\nresponse.item.create and response.create are Responses-delegation-only commands.\nThe `VoiceAgents=V1Preview` opt-in is required only when the agent's definition uses a preview feature: an\navatar, or input noise reduction or echo cancellation.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -6256,7 +6104,7 @@
             "name": "foundry_features",
             "in": "query",
             "required": false,
-            "description": "Query alternative to the Foundry-Features opt-in header.",
+            "description": "Query alternative to the Foundry-Features opt-in header, required when the agent uses a preview feature.",
             "schema": {
               "type": "string",
               "enum": [
@@ -6292,6 +6140,27 @@
             "description": "Overrides Foundry conversation and audio persistence for this session.",
             "schema": {
               "type": "boolean"
+            },
+            "explode": false
+          },
+          {
+            "name": "video",
+            "in": "query",
+            "required": false,
+            "description": "Send `false` to turn video input off for this session. If omitted, the session uses the agent's\n`video.input.enabled`. This parameter cannot turn video on: with `true`, an agent whose setting is off fails the\nhandshake with `400` and code `video_not_enabled`. Any other value, or a repeated parameter, also fails with `400`.",
+            "schema": {
+              "type": "boolean"
+            },
+            "explode": false
+          },
+          {
+            "name": "transport",
+            "in": "query",
+            "required": false,
+            "description": "Selects how audio is exchanged. With `webrtc`, audio is WebRTC media and this WebSocket carries the SDP\nexchange and all other Live events: send one `rtc.call.sdp.create` as the first message, with an offer that has\nno data channel, and has video only when video input is on for the session. A failed negotiation sends an\n`error` with code `webrtc_negotiation_failed`; `sdp_offer` lists the codes for video that the session cannot take.",
+            "schema": {
+              "$ref": "#/components/schemas/VoiceAgentTransport",
+              "default": "websocket"
             },
             "explode": false
           },
@@ -6333,7 +6202,12 @@
         },
         "tags": [
           "Voice Agent Live WebSocket"
-        ]
+        ],
+        "x-ms-foundry-meta": {
+          "conditional_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
       }
     },
     "/agents/{agent_name}/endpoint/protocols/voice_conversation_engine": {
@@ -39707,6 +39581,33 @@
           "session.avatar.connect",
           "rtc.call.sdp.create"
         ]
+      },
+      "Azure.AI.ProjectsInternal.VoiceAgentLiveClientEventTypeExtension": {
+        "type": "string",
+        "enum": [
+          "rtc.call.sdp.create",
+          "session.avatar.connect"
+        ],
+        "x-ms-foundry-meta": {
+          "conditional_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "Azure.AI.ProjectsInternal.VoiceAgentLiveServerEventTypeExtension": {
+        "type": "string",
+        "enum": [
+          "rtc.call.sdp.created",
+          "session.avatar.configured",
+          "session.avatar.connecting",
+          "session.avatar.switch_to_speaking",
+          "session.avatar.switch_to_idle"
+        ],
+        "x-ms-foundry-meta": {
+          "conditional_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
       },
       "Azure.AI.ProjectsInternal.VoiceAgentServerEventTypeExtension": {
         "type": "string",
@@ -75431,12 +75332,7 @@
             "description": "The nested Responses event type. Required when type is 'response.event'; forbidden for other event types."
           }
         },
-        "description": "A Live server event selector for the WebRTC frontend data channel.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A Live server event selector for the WebRTC frontend data channel."
       },
       "OpenAI.LiveAllowedToolsChoiceParam": {
         "type": "object",
@@ -75510,11 +75406,6 @@
               }
             ]
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveApplyPatchToolInputParam": {
@@ -75531,11 +75422,6 @@
             "x-stainless-const": true,
             "default": "apply_patch"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveAudioFormat": {
@@ -75556,12 +75442,7 @@
             "audio/pcma": "#/components/schemas/OpenAI.LiveSessionAudioFormatPCMAParam"
           }
         },
-        "description": "Audio encoding and sample rate for audio sent and received over a Live WebSocket connection. WebRTC and SIP negotiate their media format separately.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Audio encoding and sample rate for audio sent and received over a Live WebSocket connection. WebRTC and SIP negotiate their media format separately."
       },
       "OpenAI.LiveAudioFormatType": {
         "anyOf": [
@@ -75576,12 +75457,7 @@
               "audio/pcma"
             ]
           }
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveCallableToolAllowedCaller": {
         "type": "string",
@@ -75601,12 +75477,7 @@
             "description": "Client and server event permissions for the WebRTC frontend data channel."
           }
         },
-        "description": "Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband connections are unaffected.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband connections are unaffected."
       },
       "OpenAI.LiveClientEvent": {
         "type": "object",
@@ -75621,6 +75492,7 @@
         "discriminator": {
           "propertyName": "type",
           "mapping": {
+            "session.avatar.connect": "#/components/schemas/VoiceAgentLiveClientEventSessionAvatarConnect",
             "session.start": "#/components/schemas/OpenAI.LiveSessionStartEvent",
             "session.update": "#/components/schemas/OpenAI.LiveClientEventLiveSessionUpdateParam",
             "session.input_audio.append": "#/components/schemas/OpenAI.LiveClientEventLiveInputAudioAppendEvent",
@@ -75635,15 +75507,11 @@
             "decision.item.delete": "#/components/schemas/OpenAI.LiveClientEventLiveDecisionItemDeleteParam",
             "response.item.create": "#/components/schemas/OpenAI.LiveClientEventLiveResponseItemCreateParam",
             "response.create": "#/components/schemas/OpenAI.LiveClientEventLiveResponseCreateParam",
-            "session.close": "#/components/schemas/OpenAI.LiveClientEventLiveSessionCloseParam"
+            "session.close": "#/components/schemas/OpenAI.LiveClientEventLiveSessionCloseParam",
+            "rtc.call.sdp.create": "#/components/schemas/VoiceAgentLiveClientEventRtcCallSdpCreate"
           }
         },
-        "description": "Client events for Live. Initialize a primary WebSocket with session.start and wait for session.started. WebRTC creation already starts the session. Audio append is primary WebSocket-only. See the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) before writing frontend instructions and delegation policies.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Client events for Live. Initialize a primary WebSocket with session.start and wait for session.started. WebRTC creation already starts the session. Audio append is primary WebSocket-only. See the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) before writing frontend instructions and delegation policies."
       },
       "OpenAI.LiveClientEventLiveCommentaryAppendParam": {
         "type": "object",
@@ -75692,12 +75560,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Provide context the Live model can communicate to the user, optionally for an existing client delegation. Rejected while an audio fixture is active.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Provide context the Live model can communicate to the user, optionally for an existing client delegation. Rejected while an audio fixture is active."
       },
       "OpenAI.LiveClientEventLiveDecisionCreateParam": {
         "type": "object",
@@ -75725,12 +75588,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Evaluate the configured questions using the current conversation and Decision inputs. Reusing an event_id is rejected for the lifetime of the session.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Evaluate the configured questions using the current conversation and Decision inputs. Reusing an event_id is rejected for the lifetime of the session."
       },
       "OpenAI.LiveClientEventLiveDecisionItemCreateParam": {
         "type": "object",
@@ -75766,12 +75624,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Append an input item for future decisions without starting an evaluation or changing Live voice context.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Append an input item for future decisions without starting an evaluation or changing Live voice context."
       },
       "OpenAI.LiveClientEventLiveDecisionItemDeleteParam": {
         "type": "object",
@@ -75808,12 +75661,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Delete an input item from future decisions without starting an evaluation or changing Live voice context.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Delete an input item from future decisions without starting an evaluation or changing Live voice context."
       },
       "OpenAI.LiveClientEventLiveInputAudioAppendEvent": {
         "type": "object",
@@ -75852,12 +75700,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Send audio to a Live session over its primary WebSocket. WebRTC and SIP sessions send audio over their media transport.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Send audio to a Live session over its primary WebSocket. WebRTC and SIP sessions send audio over their media transport."
       },
       "OpenAI.LiveClientEventLiveInputAudioMuteParam": {
         "type": "object",
@@ -75890,12 +75733,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Mute audio input to the Live model without closing the session. The server acknowledges with `session.input_audio.muted`.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Mute audio input to the Live model without closing the session. The server acknowledges with `session.input_audio.muted`."
       },
       "OpenAI.LiveClientEventLiveInputAudioUnmuteParam": {
         "type": "object",
@@ -75928,12 +75766,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Resume audio input to a Live model after muting it. The server acknowledges with `session.input_audio.unmuted`. An active audio fixture still pauses inference until playback finishes.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Resume audio input to a Live model after muting it. The server acknowledges with `session.input_audio.unmuted`. An active audio fixture still pauses inference until playback finishes."
       },
       "OpenAI.LiveClientEventLiveInstructionsAppendParam": {
         "type": "object",
@@ -75982,12 +75815,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Append developer instructions to the Live conversation while it is running, optionally associating them with an existing client delegation. Rejected while an audio fixture is active. These instructions remain in conversation history through compaction and are included in future backend delegations. For external audio, describe content already delivered so the assistant does not repeat it.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Append developer instructions to the Live conversation while it is running, optionally associating them with an existing client delegation. Rejected while an audio fixture is active. These instructions remain in conversation history through compaction and are included in future backend delegations. For external audio, describe content already delivered so the assistant does not repeat it."
       },
       "OpenAI.LiveClientEventLiveOutputAudioFixturePlayParam": {
         "type": "object",
@@ -76026,12 +75854,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Play one complete audio fixture through the session output. Send this event over the primary WebSocket or a server sideband. Audio must be raw mono PCM16 little-endian at 24 kHz, regardless of the session audio format, and at most 30 seconds. The entire payload is validated before model speech is interrupted and input is muted. Only one fixture can be active. fixture.playing acknowledges acceptance and fixture.played reports server mixer drain. These notifications are not exact transport-media boundaries. Input arriving during playback is dropped and not replayed.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Play one complete audio fixture through the session output. Send this event over the primary WebSocket or a server sideband. Audio must be raw mono PCM16 little-endian at 24 kHz, regardless of the session audio format, and at most 30 seconds. The entire payload is validated before model speech is interrupted and input is muted. Only one fixture can be active. fixture.playing acknowledges acceptance and fixture.played reports server mixer drain. These notifications are not exact transport-media boundaries. Input arriving during playback is dropped and not replayed."
       },
       "OpenAI.LiveClientEventLiveResponseCreateParam": {
         "type": "object",
@@ -76064,12 +75887,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Request a response from the Live session’s Responses backend, or continue a delegated response waiting for tool results. Requires Responses delegation.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Request a response from the Live session’s Responses backend, or continue a delegated response waiting for tool results. Requires Responses delegation."
       },
       "OpenAI.LiveClientEventLiveResponseItemCreateParam": {
         "type": "object",
@@ -76107,12 +75925,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Add an input item to the Live session’s Responses backend. Requires Responses delegation; use `response.create` to request a response.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Add an input item to the Live session’s Responses backend. Requires Responses delegation; use `response.create` to request a response."
       },
       "OpenAI.LiveClientEventLiveSessionCloseParam": {
         "type": "object",
@@ -76145,12 +75958,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Request that the Live session close. The terminal `session.closed` event contains the close reason and final usage.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Request that the Live session close. The terminal `session.closed` event contains the close reason and final usage."
       },
       "OpenAI.LiveClientEventLiveSessionUpdateParam": {
         "type": "object",
@@ -76188,12 +75996,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Update the delegation settings or transcript triggers of an active Live session. The server acknowledges accepted changes with `session.updated`.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Update the delegation settings or transcript triggers of an active Live session. The server acknowledges accepted changes with `session.updated`."
       },
       "OpenAI.LiveClientEventLiveThinkingAppendParam": {
         "type": "object",
@@ -76242,12 +76045,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Provide silent reasoning or progress context to the Live model, optionally for an existing client delegation. Rejected while an audio fixture is active.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Provide silent reasoning or progress context to the Live model, optionally for an existing client delegation. Rejected while an audio fixture is active."
       },
       "OpenAI.LiveClientEventType": {
         "anyOf": [
@@ -76273,13 +76071,11 @@
               "response.create",
               "session.close"
             ]
+          },
+          {
+            "$ref": "#/components/schemas/Azure.AI.ProjectsInternal.VoiceAgentLiveClientEventTypeExtension"
           }
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveCodeInterpreterToolInputParam": {
         "type": "object",
@@ -76295,11 +76091,6 @@
             "x-stainless-const": true,
             "default": "code_interpreter"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveComputerToolInputParam": {
@@ -76316,11 +76107,6 @@
             "x-stainless-const": true,
             "default": "computer"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveContainerMemoryLimit": {
@@ -76330,12 +76116,7 @@
           "4g",
           "16g",
           "64g"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveContainerNetworkPolicyDisabledParam": {
         "type": "object",
@@ -76352,11 +76133,6 @@
             "x-stainless-const": true,
             "default": "disabled"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveContainerReferenceParam": {
@@ -76379,11 +76155,6 @@
             "type": "string",
             "description": "The ID of the referenced container."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveContextWindowUsage": {
@@ -76397,12 +76168,7 @@
             "description": "The latest active context token count divided by the Live model context limit. Can decrease after compaction and may lag between measured audio frames."
           }
         },
-        "description": "The latest measured context-window usage of the Live model. This is separate from billing usage and delegated Responses token usage.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The latest measured context-window usage of the Live model. This is separate from billing usage and delegated Responses token usage."
       },
       "OpenAI.LiveCustomToolInputParam": {
         "type": "object",
@@ -76418,11 +76184,6 @@
             "x-stainless-const": true,
             "default": "custom"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveCustomVoiceParam": {
@@ -76436,11 +76197,6 @@
             "minLength": 1,
             "maxLength": 128
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveDataChannelConfigParam": {
@@ -76483,12 +76239,7 @@
             "default": "all"
           }
         },
-        "description": "Control which Live events an untrusted WebRTC frontend can send and receive over its data channel. These restrictions do not apply to trusted sideband connections.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Control which Live events an untrusted WebRTC frontend can send and receive over its data channel. These restrictions do not apply to trusted sideband connections."
       },
       "OpenAI.LiveDecisionChoiceParam": {
         "type": "object",
@@ -76586,11 +76337,6 @@
             "$ref": "#/components/schemas/OpenAI.DecisionResponse",
             "description": "The native Decision API response, including its model, ordered answers, and token usage."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveDecisionCustomToolCallOutputParam": {
@@ -76903,11 +76649,6 @@
               }
             ]
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveDecisionInputItemParam": {
@@ -76930,12 +76671,7 @@
             "custom_tool_call_output": "#/components/schemas/OpenAI.LiveDecisionCustomToolCallOutputParam"
           }
         },
-        "x-oai-default-discriminator-value": "message",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "x-oai-default-discriminator-value": "message"
       },
       "OpenAI.LiveDecisionInputItemParamMessage": {
         "type": "object",
@@ -77023,11 +76759,6 @@
             "maxLength": 10485760,
             "description": "The text input to the model."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveDecisionJsonObject": {
@@ -77131,12 +76862,7 @@
             "description": "Native Decision API questions evaluated together, in order."
           }
         },
-        "description": "Questions evaluated using the current transcript and the session's shared Decision items.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Questions evaluated using the current transcript and the session's shared Decision items."
       },
       "OpenAI.LiveDecisionScoreLevelParam": {
         "type": "object",
@@ -77482,12 +77208,7 @@
             "custom_tool_call_output": "#/components/schemas/OpenAI.LiveDecisionStoredCustomToolCallOutputParam"
           }
         },
-        "x-oai-default-discriminator-value": "message",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "x-oai-default-discriminator-value": "message"
       },
       "OpenAI.LiveDecisionStoredInputItemParamMessage": {
         "type": "object",
@@ -77552,11 +77273,6 @@
             "$ref": "#/components/schemas/OpenAI.LiveDecisionQuestionsInputParam",
             "description": "Questions evaluated using the current transcript and the session's shared Decision items."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveDecisionsDelegationUpdateParam": {
@@ -77586,12 +77302,7 @@
           {
             "$ref": "#/components/schemas/OpenAI.LiveSessionUpdateParamsDelegation"
           }
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveDecisionsSettingsInputParam": {
         "type": "object",
@@ -77613,11 +77324,6 @@
             "type": "string",
             "minLength": 1
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveDecisionsSettingsUpdateParam": {
@@ -77636,11 +77342,6 @@
             "maxItems": 64,
             "description": "Native Decision API questions evaluated together, in order."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveDelegationReasoningInputParam": {
@@ -77667,12 +77368,7 @@
             ]
           }
         },
-        "description": "Reasoning options for Responses requests made on behalf of the Live session.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Reasoning options for Responses requests made on behalf of the Live session."
       },
       "OpenAI.LiveDelegationTextInputParam": {
         "type": "object",
@@ -77688,12 +77384,7 @@
             ]
           }
         },
-        "description": "Text generation options for the Live session’s Responses backend.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Text generation options for the Live session’s Responses backend."
       },
       "OpenAI.LiveDetailEnum": {
         "type": "string",
@@ -77702,12 +77393,7 @@
           "high",
           "auto",
           "original"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveFileSearchToolInputParam": {
         "type": "object",
@@ -77723,11 +77409,6 @@
             "x-stainless-const": true,
             "default": "file_search"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveFunctionCallItemStatus": {
@@ -77758,11 +77439,6 @@
             "type": "string",
             "description": "The name of the function tool to call."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveFunctionToolInputParam": {
@@ -77817,12 +77493,7 @@
             ]
           }
         },
-        "description": "A function tool available to the Responses backend when the Live model delegates a task.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A function tool available to the Responses backend when the Live model delegates a task."
       },
       "OpenAI.LiveHostedShellContainerAutoParam": {
         "type": "object",
@@ -77895,11 +77566,6 @@
               }
             ]
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveHostedShellNetworkPolicyAllowlistParam": {
@@ -77926,11 +77592,6 @@
             "minItems": 1,
             "description": "A list of allowed domains when type is `allowlist`."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveHostedShellToolInputParam": {
@@ -77964,12 +77625,7 @@
             ]
           }
         },
-        "description": "A Responses shell tool. Use a hosted container or return local shell results with response.item.create. Domain secrets are not supported.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A Responses shell tool. Use a hosted container or return local shell results with response.item.create. Domain secrets are not supported."
       },
       "OpenAI.LiveImageGenerationToolInputParam": {
         "type": "object",
@@ -77985,11 +77641,6 @@
             "x-stainless-const": true,
             "default": "image_generation"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveInitialAssistantMessageItemParam": {
@@ -78058,12 +77709,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveInitialItem"
           }
         ],
-        "description": "An assistant message included in the initial text history of a Live session.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "An assistant message included in the initial text history of a Live session."
       },
       "OpenAI.LiveInitialDeveloperMessageItemParam": {
         "type": "object",
@@ -78124,12 +77770,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveInitialItem"
           }
         ],
-        "description": "A developer message included in the initial text history of a Live session.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A developer message included in the initial text history of a Live session."
       },
       "OpenAI.LiveInitialInputTextContentPartParam": {
         "type": "object",
@@ -78151,12 +77792,7 @@
             "description": "The message text to include in the Live session’s initial conversation history."
           }
         },
-        "description": "Text supplied in a developer or user message when starting a Live session.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Text supplied in a developer or user message when starting a Live session."
       },
       "OpenAI.LiveInitialItem": {
         "type": "object",
@@ -78176,12 +77812,7 @@
             "assistant": "#/components/schemas/OpenAI.LiveInitialAssistantMessageItemParam"
           }
         },
-        "description": "A developer, user, or assistant message supplied as text history before the Live session starts.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A developer, user, or assistant message supplied as text history before the Live session starts."
       },
       "OpenAI.LiveInitialItemType": {
         "anyOf": [
@@ -78196,24 +77827,14 @@
               "assistant"
             ]
           }
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveInitialMessageStatus": {
         "type": "string",
         "enum": [
           "incomplete",
           "completed"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveInitialOutputTextContentPartParam": {
         "type": "object",
@@ -78236,12 +77857,7 @@
             "description": "The message text to include in the Live session’s initial conversation history."
           }
         },
-        "description": "Assistant output text supplied as conversation history when starting a Live session.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Assistant output text supplied as conversation history when starting a Live session."
       },
       "OpenAI.LiveInitialSessionAudioOutputParam": {
         "type": "object",
@@ -78301,12 +77917,7 @@
             "description": "The voice used for Live speech, as a built-in voice name or a custom voice object containing its ID. Defaults to `marin` and cannot change after startup."
           }
         },
-        "description": "Settings for speech generated by the Live model. Choose the voice before starting the session.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Settings for speech generated by the Live model. Choose the voice before starting the session."
       },
       "OpenAI.LiveInitialSessionAudioParam": {
         "type": "object",
@@ -78320,12 +77931,7 @@
             "description": "The voice used for speech generated by the Live model."
           }
         },
-        "description": "Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup."
       },
       "OpenAI.LiveInitialTextContentPartParam": {
         "type": "object",
@@ -78347,12 +77953,7 @@
             "description": "The message text to include in the Live session’s initial conversation history."
           }
         },
-        "description": "Assistant text supplied as conversation history when starting a Live session.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Assistant text supplied as conversation history when starting a Live session."
       },
       "OpenAI.LiveInitialUserMessageItemParam": {
         "type": "object",
@@ -78413,12 +78014,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveInitialItem"
           }
         ],
-        "description": "A user message included in the initial text history of a Live session.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A user message included in the initial text history of a Live session."
       },
       "OpenAI.LiveInlineSkillParam": {
         "type": "object",
@@ -78450,11 +78046,6 @@
             "$ref": "#/components/schemas/OpenAI.LiveInlineSkillSourceParam",
             "description": "Inline skill payload"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveInlineSkillSourceParam": {
@@ -78490,12 +78081,7 @@
             "description": "Base64-encoded skill zip bundle."
           }
         },
-        "description": "Inline skill payload",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Inline skill payload"
       },
       "OpenAI.LiveInputAudioAppend": {
         "type": "object",
@@ -78522,12 +78108,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Input audio received from the primary transport and reflected to a Live sideband connection before model-input muting.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Input audio received from the primary transport and reflected to a Live sideband connection before model-input muting."
       },
       "OpenAI.LiveLiveError": {
         "type": "object",
@@ -78558,12 +78139,7 @@
             "description": "The event_id of the client command that caused the error, when supplied."
           }
         },
-        "description": "Details of an error encountered by the Live session, including the affected parameter or client command when available.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Details of an error encountered by the Live session, including the affected parameter or client command when available."
       },
       "OpenAI.LiveLocalEnvironmentParam": {
         "type": "object",
@@ -78593,11 +78169,6 @@
               }
             ]
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveLocalSkillParam": {
@@ -78620,11 +78191,6 @@
             "type": "string",
             "description": "The path to the directory containing the skill."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveMCPRequireApprovalApiEnum": {
@@ -78689,11 +78255,6 @@
               }
             ]
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveMCPToolFilterParam": {
@@ -78837,11 +78398,6 @@
               }
             ]
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveMCPToolInputParamReadOrCreateOrUpdateOrDeleteOrQueryItem": {
@@ -78982,11 +78538,6 @@
               }
             ]
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveNamespaceToolInputParam": {
@@ -79003,11 +78554,6 @@
             "x-stainless-const": true,
             "default": "namespace"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveOutputAudioDelta": {
@@ -79043,12 +78589,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "An audio chunk generated by the Live model. Decode and play primary WebSocket chunks in delivery order using the configured session audio format. Sideband connections receive reflected output audio with timestamps.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "An audio chunk generated by the Live model. Decode and play primary WebSocket chunks in delivery order using the configured session audio format. Sideband connections receive reflected output audio with timestamps."
       },
       "OpenAI.LiveProgrammaticToolInputParam": {
         "type": "object",
@@ -79064,11 +78605,6 @@
             "x-stainless-const": true,
             "default": "programmatic_tool_calling"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveReasoningEffort": {
@@ -79080,12 +78616,7 @@
           "medium",
           "high",
           "xhigh"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveReasoningSummary": {
         "type": "string",
@@ -79093,12 +78624,7 @@
           "concise",
           "detailed",
           "auto"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveResponsesDelegationSettingsInputParam": {
         "type": "object",
@@ -79265,12 +78791,7 @@
             ]
           }
         },
-        "description": "Model, prompt, and tool settings for tasks delegated by the Live session to a Responses backend.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Model, prompt, and tool settings for tasks delegated by the Live session to a Responses backend."
       },
       "OpenAI.LiveResponsesDelegationSettingsInputParamReadOrCreateOrUpdateOrDeleteOrQuery": {
         "type": "object",
@@ -79437,12 +78958,7 @@
             ]
           }
         },
-        "description": "Model, prompt, and tool settings for tasks delegated by the Live session to a Responses backend.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Model, prompt, and tool settings for tasks delegated by the Live session to a Responses backend."
       },
       "OpenAI.LiveResponsesDelegationSettingsUpdateInputParam": {
         "type": "object",
@@ -79606,12 +79122,7 @@
             ]
           }
         },
-        "description": "Updates to the Responses backend of an existing Live session. Omitted settings retain their current values.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Updates to the Responses backend of an existing Live session. Omitted settings retain their current values."
       },
       "OpenAI.LiveResponsesDelegationUpdateParam": {
         "type": "object",
@@ -79643,12 +79154,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveSessionUpdateParamsDelegation"
           }
         ],
-        "description": "Update the Responses backend for an existing Live session without changing delegation ownership.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Update the Responses backend for an existing Live session without changing delegation ownership."
       },
       "OpenAI.LiveResponsesServiceTier": {
         "type": "string",
@@ -79659,12 +79165,7 @@
           "flex",
           "priority",
           "ultrafast"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveServerEvent": {
         "type": "object",
@@ -79679,6 +79180,10 @@
         "discriminator": {
           "propertyName": "type",
           "mapping": {
+            "session.avatar.configured": "#/components/schemas/VoiceAgentLiveServerEventSessionAvatarConfigured",
+            "session.avatar.connecting": "#/components/schemas/VoiceAgentLiveServerEventSessionAvatarConnecting",
+            "session.avatar.switch_to_speaking": "#/components/schemas/VoiceAgentLiveServerEventSessionAvatarSwitchToSpeaking",
+            "session.avatar.switch_to_idle": "#/components/schemas/VoiceAgentLiveServerEventSessionAvatarSwitchToIdle",
             "session.input_audio.append": "#/components/schemas/OpenAI.LiveInputAudioAppend",
             "session.output_audio.delta": "#/components/schemas/OpenAI.LiveOutputAudioDelta",
             "session.started": "#/components/schemas/OpenAI.LiveServerEventLiveSessionStarted",
@@ -79707,15 +79212,11 @@
             "transport.dtmf.sent": "#/components/schemas/OpenAI.LiveServerEventLiveTransportDtmfSent",
             "transport.ringing": "#/components/schemas/OpenAI.LiveServerEventLiveTransportRinging",
             "transport.answered": "#/components/schemas/OpenAI.LiveServerEventLiveTransportAnswered",
-            "transport.failed": "#/components/schemas/OpenAI.LiveServerEventLiveTransportFailed"
+            "transport.failed": "#/components/schemas/OpenAI.LiveServerEventLiveTransportFailed",
+            "rtc.call.sdp.created": "#/components/schemas/VoiceAgentLiveServerEventRtcCallSdpCreated"
           }
         },
-        "description": "An event sent by the Live API on a primary WebSocket or sideband connection.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "An event sent by the Live API on a primary WebSocket or sideband connection."
       },
       "OpenAI.LiveServerEventLiveCommentaryAppended": {
         "type": "object",
@@ -79757,12 +79258,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Returned when a session.commentary.append command is accepted into the Live session timeline. Acknowledges the added commentary without guaranteeing exact wording or completed audio playback.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Returned when a session.commentary.append command is accepted into the Live session timeline. Acknowledges the added commentary without guaranteeing exact wording or completed audio playback."
       },
       "OpenAI.LiveServerEventLiveDecisionEvent": {
         "type": "object",
@@ -79841,12 +79337,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "A Decision API event for a Live delegation or transcript trigger. For a trigger, source_event_id identifies the transcript delta that caused this evaluation.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A Decision API event for a Live delegation or transcript trigger. For a trigger, source_event_id identifies the transcript delta that caused this evaluation."
       },
       "OpenAI.LiveServerEventLiveDecisionItemCreated": {
         "type": "object",
@@ -79881,12 +79372,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "An input item was appended for future decisions.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "An input item was appended for future decisions."
       },
       "OpenAI.LiveServerEventLiveDecisionItemDeleted": {
         "type": "object",
@@ -79921,12 +79407,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "An input item was removed from future decisions.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "An input item was removed from future decisions."
       },
       "OpenAI.LiveServerEventLiveDelegationCreated": {
         "type": "object",
@@ -79968,12 +79449,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Returned when the Live model delegates work to your application, Responses, or Decisions. Contains delegation metadata and the position on the session timeline where the work was delegated.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Returned when the Live model delegates work to your application, Responses, or Decisions. Contains delegation metadata and the position on the session timeline where the work was delegated."
       },
       "OpenAI.LiveServerEventLiveErrorEvent": {
         "type": "object",
@@ -80010,12 +79486,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Reports an error in the Live session, such as an invalid client command. Use error.client_event_id, when present, to identify the command that caused the error.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Reports an error in the Live session, such as an invalid client command. Use error.client_event_id, when present, to identify the command that caused the error."
       },
       "OpenAI.LiveServerEventLiveInfoEvent": {
         "type": "object",
@@ -80057,12 +79528,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "An informational notice about the Live session, such as the event permissions applied to a frontend data channel.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "An informational notice about the Live session, such as the event permissions applied to a frontend data channel."
       },
       "OpenAI.LiveServerEventLiveInputAudioMuted": {
         "type": "object",
@@ -80094,12 +79560,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Acknowledges a session.input_audio.mute command. An independent input mute sends silence to the model and preserves sideband audio reflection. Fixture playback does not emit this event.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Acknowledges a session.input_audio.mute command. An independent input mute sends silence to the model and preserves sideband audio reflection. Fixture playback does not emit this event."
       },
       "OpenAI.LiveServerEventLiveInputAudioUnmuted": {
         "type": "object",
@@ -80131,12 +79592,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Acknowledges a session.input_audio.unmute command, removing the independent input mute. An active audio fixture still pauses inference until playback finishes. Fixture playback does not emit this event.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Acknowledges a session.input_audio.unmute command, removing the independent input mute. An active audio fixture still pauses inference until playback finishes. Fixture playback does not emit this event."
       },
       "OpenAI.LiveServerEventLiveInputTranscriptDelta": {
         "type": "object",
@@ -80183,12 +79639,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "A transcript fragment for user input audio in the Live session. Accumulate fragments in delivery order; these events do not define complete turns or include a transcript-done event.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A transcript fragment for user input audio in the Live session. Accumulate fragments in delivery order; these events do not define complete turns or include a transcript-done event."
       },
       "OpenAI.LiveServerEventLiveInstructionsAppended": {
         "type": "object",
@@ -80230,12 +79681,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Returned when a session.instructions.append command is accepted into the Live session timeline. Acknowledges the appended instructions without guaranteeing that the model has acted on them.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Returned when a session.instructions.append command is accepted into the Live session timeline. Acknowledges the appended instructions without guaranteeing that the model has acted on them."
       },
       "OpenAI.LiveServerEventLiveOutputAudioFixturePlayed": {
         "type": "object",
@@ -80266,12 +79712,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "The complete audio fixture has drained from the server mixer and normal inference has resumed. Transport buffers may still contain audio; this event does not prove listener-side completion. The optional client_event_id echoes the play command. This event is not emitted for canceled or failed playback.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The complete audio fixture has drained from the server mixer and normal inference has resumed. Transport buffers may still contain audio; this event does not prove listener-side completion. The optional client_event_id echoes the play command. This event is not emitted for canceled or failed playback."
       },
       "OpenAI.LiveServerEventLiveOutputAudioFixturePlaying": {
         "type": "object",
@@ -80302,12 +79743,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "The existing playback path has accepted the validated audio fixture. This acknowledgment does not identify when the listener receives the first sample. The optional client_event_id echoes the play command.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The existing playback path has accepted the validated audio fixture. This acknowledgment does not identify when the listener receives the first sample. The optional client_event_id echoes the play command."
       },
       "OpenAI.LiveServerEventLiveOutputTranscriptDelta": {
         "type": "object",
@@ -80354,12 +79790,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "A transcript fragment for assistant output audio in the Live session. Accumulate fragments in delivery order; these events do not define complete turns or include a transcript-done event.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A transcript fragment for assistant output audio in the Live session. Accumulate fragments in delivery order; these events do not define complete turns or include a transcript-done event."
       },
       "OpenAI.LiveServerEventLiveResponseEvent": {
         "type": "object",
@@ -80407,12 +79838,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "A streaming Responses API event from a backend delegated to by the Live session. Use the outer delegation_id to associate the nested stream with its Live delegation.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A streaming Responses API event from a backend delegated to by the Live session. Use the outer delegation_id to associate the nested stream with its Live delegation."
       },
       "OpenAI.LiveServerEventLiveSessionClosed": {
         "type": "object",
@@ -80466,12 +79892,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and cumulative audio usage. A connection closing without this event does not confirm successful finalization.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and cumulative audio usage. A connection closing without this event does not confirm successful finalization."
       },
       "OpenAI.LiveServerEventLiveSessionPaused": {
         "type": "object",
@@ -80573,12 +79994,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Returned when a Live session has started. Contains the resolved session configuration, including server defaults.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Returned when a Live session has started. Contains the resolved session configuration, including server defaults."
       },
       "OpenAI.LiveServerEventLiveSessionUpdated": {
         "type": "object",
@@ -80614,12 +80030,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Returned when a Live session update is accepted. Contains the resolved session configuration after the update.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Returned when a Live session update is accepted. Contains the resolved session configuration after the update."
       },
       "OpenAI.LiveServerEventLiveSessionUsageUpdated": {
         "type": "object",
@@ -80660,12 +80071,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Reports cumulative Live audio usage and, when available, the most recent context-window usage. Delegated Responses token usage is reported separately in response.event events.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Reports cumulative Live audio usage and, when available, the most recent context-window usage. Delegated Responses token usage is reported separately in response.event events."
       },
       "OpenAI.LiveServerEventLiveThinkingAppended": {
         "type": "object",
@@ -80707,12 +80113,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "Returned when a session.thinking.append command is accepted into the Live session timeline. Acknowledges the added reasoning context without guaranteeing any spoken output.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Returned when a session.thinking.append command is accepted into the Live session timeline. Acknowledges the added reasoning context without guaranteeing any spoken output."
       },
       "OpenAI.LiveServerEventLiveTransportAnswered": {
         "type": "object",
@@ -80743,12 +80144,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "The outbound SIP provider leg answered and media is established. Delivered only to sideband observers.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The outbound SIP provider leg answered and media is established. Delivered only to sideband observers."
       },
       "OpenAI.LiveServerEventLiveTransportDtmfReceived": {
         "type": "object",
@@ -80781,12 +80177,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "A SIP DTMF keypress received from the caller. Delivered only to sideband observers.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A SIP DTMF keypress received from the caller. Delivered only to sideband observers."
       },
       "OpenAI.LiveServerEventLiveTransportDtmfSent": {
         "type": "object",
@@ -80823,12 +80214,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "A SIP DTMF keypress successfully sent to the SIP trunk. Delivered only to sideband observers; this is not a client command.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A SIP DTMF keypress successfully sent to the SIP trunk. Delivered only to sideband observers; this is not a client command."
       },
       "OpenAI.LiveServerEventLiveTransportFailed": {
         "type": "object",
@@ -80863,12 +80249,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "An asynchronous outbound SIP setup failure. Delivered only to sideband observers.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "An asynchronous outbound SIP setup failure. Delivered only to sideband observers."
       },
       "OpenAI.LiveServerEventLiveTransportRinging": {
         "type": "object",
@@ -80899,12 +80280,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
           }
         ],
-        "description": "The outbound SIP provider leg is ringing or providing early media. Delivered only to sideband observers.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The outbound SIP provider leg is ringing or providing early media. Delivered only to sideband observers."
       },
       "OpenAI.LiveServerEventType": {
         "anyOf": [
@@ -80944,13 +80320,11 @@
               "transport.answered",
               "transport.failed"
             ]
+          },
+          {
+            "$ref": "#/components/schemas/Azure.AI.ProjectsInternal.VoiceAgentLiveServerEventTypeExtension"
           }
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveSessionAudioFormatPCMAParam": {
         "type": "object",
@@ -80979,12 +80353,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveAudioFormat"
           }
         ],
-        "description": "Raw, mono G.711 A-law audio for a Live WebSocket connection.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Raw, mono G.711 A-law audio for a Live WebSocket connection."
       },
       "OpenAI.LiveSessionAudioFormatPCMParam": {
         "type": "object",
@@ -81015,12 +80384,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveAudioFormat"
           }
         ],
-        "description": "Raw, mono 16-bit little-endian PCM audio for a Live WebSocket connection.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Raw, mono 16-bit little-endian PCM audio for a Live WebSocket connection."
       },
       "OpenAI.LiveSessionAudioFormatPCMUParam": {
         "type": "object",
@@ -81049,12 +80413,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveAudioFormat"
           }
         ],
-        "description": "Raw, mono G.711 μ-law audio for a Live WebSocket connection.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Raw, mono G.711 μ-law audio for a Live WebSocket connection."
       },
       "OpenAI.LiveSessionCreateParams": {
         "type": "object",
@@ -81124,12 +80483,7 @@
             "description": "Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband connections are unaffected."
           }
         },
-        "description": "Initial configuration for a Live session, including its model, conversation instructions, audio, and delegated task handling.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Initial configuration for a Live session, including its model, conversation instructions, audio, and delegated task handling."
       },
       "OpenAI.LiveSessionCreateParamsDelegation": {
         "type": "object",
@@ -81295,12 +80649,7 @@
             "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
           }
         ],
-        "description": "Start a Live session on a primary WebSocket. Send this event before other commands and wait for `session.started`.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Start a Live session on a primary WebSocket. Send this event before other commands and wait for `session.started`."
       },
       "OpenAI.LiveSessionUpdateParams": {
         "type": "object",
@@ -81324,12 +80673,7 @@
             "description": "At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update, omit triggers to keep the current configuration, send a list to replace it, or send an empty list to disable triggers."
           }
         },
-        "description": "Changes to an active Live session's delegation settings and transcript triggers.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Changes to an active Live session's delegation settings and transcript triggers."
       },
       "OpenAI.LiveSessionUpdateParamsDelegation": {
         "type": "object",
@@ -81414,12 +80758,7 @@
             "description": "Billable time attributed to paused inference at the configured rate, rounded down to whole seconds."
           }
         },
-        "description": "Cumulative billable duration for a Live session. Eligible WebRTC sessions also report the active and paused breakdown. Do not sum values across usage events.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Cumulative billable duration for a Live session. Eligible WebRTC sessions also report the active and paused breakdown. Do not sum values across usage events."
       },
       "OpenAI.LiveSkillReferenceParam": {
         "type": "object",
@@ -81453,11 +80792,6 @@
               }
             ]
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveSpecificApplyPatchParam": {
@@ -81477,12 +80811,7 @@
           }
         },
         "description": "Forces the model to call the apply_patch tool when executing a tool call.",
-        "title": "Specific apply patch tool choice",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "title": "Specific apply patch tool choice"
       },
       "OpenAI.LiveSpecificCodeInterpreterParam": {
         "type": "object",
@@ -81499,11 +80828,6 @@
             "x-stainless-const": true,
             "default": "code_interpreter"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveSpecificComputerParam": {
@@ -81521,11 +80845,6 @@
             "x-stainless-const": true,
             "default": "computer"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveSpecificCustomToolParam": {
@@ -81548,11 +80867,6 @@
             "type": "string",
             "description": "The name of the custom tool to call."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveSpecificFileSearchParam": {
@@ -81570,11 +80884,6 @@
             "x-stainless-const": true,
             "default": "file_search"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveSpecificFunctionShellParam": {
@@ -81594,12 +80903,7 @@
           }
         },
         "description": "Forces the model to call the shell tool when a tool call is required.",
-        "title": "Specific shell tool choice",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "title": "Specific shell tool choice"
       },
       "OpenAI.LiveSpecificImageGenParam": {
         "type": "object",
@@ -81616,11 +80920,6 @@
             "x-stainless-const": true,
             "default": "image_generation"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveSpecificProgrammaticToolCallingParam": {
@@ -81638,11 +80937,6 @@
             "x-stainless-const": true,
             "default": "programmatic_tool_calling"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveSpecificWebSearchParam": {
@@ -81660,11 +80954,6 @@
             "x-stainless-const": true,
             "default": "web_search"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveSpecificWebSearchPreviewParam": {
@@ -81682,11 +80971,6 @@
             "x-stainless-const": true,
             "default": "web_search_preview"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveTextVerbosity": {
@@ -81695,12 +80979,7 @@
           "low",
           "medium",
           "high"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveToolChoiceEnum": {
         "type": "string",
@@ -81708,12 +80987,7 @@
           "auto",
           "none",
           "required"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveToolChoiceValueEnum": {
         "type": "string",
@@ -81721,12 +80995,7 @@
           "none",
           "auto",
           "required"
-        ],
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        ]
       },
       "OpenAI.LiveToolSearchToolInputParam": {
         "type": "object",
@@ -81742,11 +81011,6 @@
             "x-stainless-const": true,
             "default": "tool_search"
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveTransportCallError": {
@@ -81776,11 +81040,6 @@
             "type": "string",
             "description": "The parameter related to the error, if any. Empty when no parameter applies."
           }
-        },
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
         }
       },
       "OpenAI.LiveWebSearchToolInputParam": {
@@ -81799,12 +81058,7 @@
             "default": "web_search"
           }
         },
-        "description": "A web search tool available to the Live session’s Responses backend.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A web search tool available to the Live session’s Responses backend."
       },
       "OpenAI.LocalEnvironmentResource": {
         "type": "object",
@@ -83104,12 +82358,7 @@
             ]
           }
         ],
-        "description": "The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter."
       },
       "OpenAI.Moderation": {
         "type": "object",
@@ -114587,6 +113836,62 @@
         ],
         "description": "Switches supported conversation language settings."
       },
+      "VoiceAgentLiveAudioConfig": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "$ref": "#/components/schemas/OpenAI.LiveAudioFormat",
+            "description": "Audio encoding and sample rate for audio sent and received over a Live WebSocket connection. WebRTC and SIP negotiate their media format separately."
+          },
+          "output": {
+            "$ref": "#/components/schemas/OpenAI.LiveInitialSessionAudioOutputParam",
+            "description": "The voice used for speech generated by the Live model."
+          },
+          "input": {
+            "$ref": "#/components/schemas/VoiceAgentLiveAudioInputConfig",
+            "description": "Input noise reduction and echo cancellation. They are in preview and require `VoiceAgents=V1Preview`.",
+            "x-ms-foundry-meta": {
+              "required_previews": [
+                "VoiceAgents=V1Preview"
+              ]
+            }
+          }
+        },
+        "description": "Live audio settings: the native startup audio format and voice, plus input processing that the voice service applies."
+      },
+      "VoiceAgentLiveAudioInputConfig": {
+        "type": "object",
+        "properties": {
+          "noise_reduction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VoiceAgentNoiseReduction"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Input noise reduction. Live supports `azure_deep_noise_suppression`. Set to null to disable."
+          },
+          "echo_cancellation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VoiceAgentEchoCancellation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Server-side echo cancellation. Set to null to disable. A `transport=webrtc` call carries one audio channel, so it\nuses the server reference even when `reference_source` is `client`."
+          }
+        },
+        "description": "Input processing for a Live voice agent, with the realtime voice-agent field types.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
       "VoiceAgentLiveClientDelegation": {
         "type": "object",
         "required": [
@@ -114611,12 +113916,7 @@
             "$ref": "#/components/schemas/VoiceAgentLiveDelegation"
           }
         ],
-        "description": "Delegates work to the application using native client delegation.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Delegates work to the application using native client delegation."
       },
       "VoiceAgentLiveClientDelegationConversationItem": {
         "type": "object",
@@ -114644,18 +113944,87 @@
             "$ref": "#/components/schemas/VoiceAgentLiveDelegationConversationItem"
           }
         ],
-        "description": "Results supplied by the application for client delegation.",
+        "description": "Results supplied by the application for client delegation."
+      },
+      "VoiceAgentLiveClientEvent": {
+        "$ref": "#/components/schemas/OpenAI.LiveClientEvent",
+        "description": "A client event sent over a GPT Live voice-agent WebSocket.",
+        "x-ms-foundry-meta": {
+          "conditional_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveClientEventRtcCallSdpCreate": {
+        "type": "object",
+        "required": [
+          "type",
+          "sdp_offer"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "rtc.call.sdp.create"
+            ],
+            "description": "The event type. Always `rtc.call.sdp.create`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "An optional client-generated event identifier."
+          },
+          "sdp_offer": {
+            "type": "string",
+            "description": "The complete SDP offer, sent after ICE gathering. It must contain audio and no data channel. When video input is\non for the session, it may also contain one video section, which must be send-only and include H.264. An invalid\noffer fails with code `webrtc_negotiation_failed`. If the session cannot take video, an offer with any video\nsection, whatever its direction, instead gets an `error` with type `invalid_request_error`, param `sdp_offer` and\nthe first of these codes that applies. The WebSocket then closes without starting a session.\n- `video_not_enabled`: video input is off for the session, as it always is for a managed model.\n- `video_store_conflict`: the session's effective `store` is `true`.\n- `video_model_not_supported`: the deployment's model has no video input."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
+          }
+        ],
+        "description": "The `rtc.call.sdp.create` Live client event. With `transport=webrtc`, send it once, as the first message.\nFoundry creates the session from the agent definition and uses only this offer."
+      },
+      "VoiceAgentLiveClientEventSessionAvatarConnect": {
+        "type": "object",
+        "required": [
+          "type",
+          "client_sdp"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.avatar.connect"
+            ],
+            "description": "The event type. Always `session.avatar.connect`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "An optional client-generated event identifier."
+          },
+          "client_sdp": {
+            "type": "string",
+            "description": "The client's SDP offer for avatar media negotiation."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveClientEvent"
+          }
+        ],
+        "description": "The `session.avatar.connect` Live client event: the offer of the avatar's peer connection. For an agent with an\navatar, send it once, in answer to `session.avatar.configured` and before any other event.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "VoiceAgents=V1Preview"
           ]
         }
       },
-      "VoiceAgentLiveClientEvent": {
-        "$ref": "#/components/schemas/OpenAI.LiveClientEvent",
-        "description": "A client event sent over a GPT Live voice-agent WebSocket.",
+      "VoiceAgentLiveClientEventTypeExtensions": {
+        "$ref": "#/components/schemas/Azure.AI.ProjectsInternal.VoiceAgentLiveClientEventTypeExtension",
+        "description": "Foundry members added to the native Live client-event discriminator.",
         "x-ms-foundry-meta": {
-          "required_previews": [
+          "conditional_previews": [
             "VoiceAgents=V1Preview"
           ]
         }
@@ -114708,12 +114077,7 @@
             "description": "Cumulative Live audio usage, excluding delegated-model tokens. May be absent after abnormal close."
           }
         },
-        "description": "A Live session persisted when effective store is true. Uses voice-conversation lifecycle and retention; items are retrieved separately.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A Live session persisted when effective store is true. Uses voice-conversation lifecycle and retention; items are retrieved separately."
       },
       "VoiceAgentLiveConversationItem": {
         "type": "object",
@@ -114739,12 +114103,7 @@
             "delegation": "#/components/schemas/VoiceAgentLiveDelegationConversationItem"
           }
         },
-        "description": "A stored speech segment or delegation. Speech segments are not native turns or proof of playback; delegation results are separate from spoken transcripts.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A stored speech segment or delegation. Speech segments are not native turns or proof of playback; delegation results are separate from spoken transcripts."
       },
       "VoiceAgentLiveConversationItemType": {
         "anyOf": [
@@ -114760,12 +114119,7 @@
             ]
           }
         ],
-        "description": "The kind of a persisted Live conversation item.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The kind of a persisted Live conversation item."
       },
       "VoiceAgentLiveDefinition": {
         "type": "object",
@@ -114783,28 +114137,38 @@
             "description": "Selects the Live protocol."
           },
           "model_type": {
-            "type": "string",
-            "enum": [
-              "self_deployed"
-            ],
-            "description": "Uses a Foundry model deployment."
+            "$ref": "#/components/schemas/VoiceModelType",
+            "description": "How the GPT Live model is served. `managed` uses a GPT Live model that the voice service hosts. `self_deployed`\nuses the project's own GPT Live deployment."
           },
           "model": {
             "type": "string",
             "minLength": 1,
-            "description": "The GPT Live deployment name."
+            "description": "The managed GPT Live model name for `managed`, or the GPT Live deployment name for `self_deployed`."
           },
           "greeting": {
             "$ref": "#/components/schemas/VoiceAgentTemplateGreetingConfig",
             "description": "Template-only startup greeting, rendered with session structured inputs. Foundry-only; not sent in native Live settings."
           },
           "audio": {
-            "$ref": "#/components/schemas/OpenAI.LiveInitialSessionAudioParam",
-            "description": "Startup audio formats and output voice."
+            "$ref": "#/components/schemas/VoiceAgentLiveAudioConfig",
+            "description": "Startup audio formats and output voice, plus input noise reduction and echo cancellation. With `transport=webrtc`, SDP negotiates the media format and `format` is not used."
+          },
+          "video": {
+            "$ref": "#/components/schemas/VoiceAgentLiveVideoConfig",
+            "description": "Optional video settings. Video input is off by default."
           },
           "delegation": {
             "$ref": "#/components/schemas/VoiceAgentLiveDelegation",
-            "description": "Delegation settings. Omit for client mode. responses.model is a backend deployment name in the Live resource, not a model catalog ID."
+            "description": "Delegation settings. Omit for client mode. For `self_deployed`, responses.model is a backend deployment name in the\nLive resource, not a model catalog ID. For `managed`, responses.model is one of the managed model's Responses\ndelegation models."
+          },
+          "avatar": {
+            "$ref": "#/components/schemas/VoiceAgentAvatarConfig",
+            "description": "Optional avatar configuration. The avatar is in preview and requires `VoiceAgents=V1Preview`.",
+            "x-ms-foundry-meta": {
+              "required_previews": [
+                "VoiceAgents=V1Preview"
+              ]
+            }
           }
         },
         "allOf": [
@@ -114812,12 +114176,7 @@
             "$ref": "#/components/schemas/VoiceAgentBaseDefinition"
           }
         ],
-        "description": "The Live voice agent definition. Its configuration (model, instructions, audio, and delegation) drives a\nmanaged speech-to-speech experience using a Foundry GPT Live deployment. Establish Live voice sessions through\n`GET /agents/{agent_name}/endpoint/protocols/voice/live/sessions`. Every create or update produces a new immutable version.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "The Live voice agent definition. Its configuration (model, instructions, audio, and delegation) drives a\nmanaged speech-to-speech experience using a GPT Live model. Establish Live voice sessions through\n`GET /agents/{agent_name}/endpoint/protocols/voice/live/sessions`. Every create or update produces a new immutable version."
       },
       "VoiceAgentLiveDelegation": {
         "type": "object",
@@ -114838,12 +114197,7 @@
             "foundry_managed_agent": "#/components/schemas/VoiceAgentLiveManagedAgentDelegation"
           }
         },
-        "description": "Who handles delegated work for a Live voice agent.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Who handles delegated work for a Live voice agent."
       },
       "VoiceAgentLiveDelegationConversationItem": {
         "type": "object",
@@ -114885,12 +114239,7 @@
             "$ref": "#/components/schemas/VoiceAgentLiveConversationItem"
           }
         ],
-        "description": "A stored delegation using native fields with Foundry-specific targets. Its id is the native delegation ID.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A stored delegation using native fields with Foundry-specific targets. Its id is the native delegation ID."
       },
       "VoiceAgentLiveDelegationItem": {
         "type": "object",
@@ -114922,12 +114271,7 @@
             "description": "Where the work is handled. foundry_managed_agent sessions report foundry_managed_agent; GPT Live itself uses client."
           }
         },
-        "description": "Live delegation trigger metadata reported to Foundry clients. This object contains metadata, not the task text.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Live delegation trigger metadata reported to Foundry clients. This object contains metadata, not the task text."
       },
       "VoiceAgentLiveDelegationResultItem": {
         "type": "object",
@@ -114941,12 +114285,7 @@
             "description": "Background context, not private reasoning or a request to speak."
           }
         },
-        "description": "Persisted guidance accepted by Live. The service populates commentary, thinking, or both. Agent delegation section markers are removed before storage.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Persisted guidance accepted by Live. The service populates commentary, thinking, or both. Agent delegation section markers are removed before storage."
       },
       "VoiceAgentLiveDelegationStatus": {
         "anyOf": [
@@ -114964,12 +114303,7 @@
             ]
           }
         ],
-        "description": "Persisted delegation outcome, not speech or playback status.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Persisted delegation outcome, not speech or playback status."
       },
       "VoiceAgentLiveDelegationTarget": {
         "anyOf": [
@@ -114985,12 +114319,7 @@
             ]
           }
         ],
-        "description": "Delegation owner. Foundry agent targets use native client delegation upstream.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Delegation owner. Foundry agent targets use native client delegation upstream."
       },
       "VoiceAgentLiveDelegationType": {
         "type": "string",
@@ -114999,12 +114328,7 @@
           "responses",
           "foundry_managed_agent"
         ],
-        "description": "Supported owners of work delegated by a Live voice agent.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Supported owners of work delegated by a Live voice agent."
       },
       "VoiceAgentLiveFoundryManagedAgentDelegationItem": {
         "type": "object",
@@ -115060,12 +114384,7 @@
             "$ref": "#/components/schemas/VoiceAgentLiveDelegationConversationItem"
           }
         ],
-        "description": "Stored prompt-agent delegation state and accepted results.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Stored prompt-agent delegation state and accepted results."
       },
       "VoiceAgentLiveInputConversationItem": {
         "type": "object",
@@ -115093,12 +114412,7 @@
             "$ref": "#/components/schemas/VoiceAgentLiveConversationItem"
           }
         ],
-        "description": "A stored user speech segment.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A stored user speech segment."
       },
       "VoiceAgentLiveManagedAgentDelegation": {
         "type": "object",
@@ -115128,12 +114442,7 @@
             "$ref": "#/components/schemas/VoiceAgentLiveDelegation"
           }
         ],
-        "description": "Delegates to a same-project prompt agent using native client delegation. Requires [thinking] and/or [commentary] output sections.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Delegates to a same-project prompt agent using native client delegation. Requires [thinking] and/or [commentary] output sections."
       },
       "VoiceAgentLiveOutputConversationItem": {
         "type": "object",
@@ -115161,12 +114470,7 @@
             "$ref": "#/components/schemas/VoiceAgentLiveConversationItem"
           }
         ],
-        "description": "A stored assistant speech segment.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "A stored assistant speech segment."
       },
       "VoiceAgentLiveResponsesDelegation": {
         "type": "object",
@@ -115197,12 +114501,7 @@
             "$ref": "#/components/schemas/VoiceAgentLiveDelegation"
           }
         ],
-        "description": "Delegates work to a Responses backend using native Responses settings.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Delegates work to a Responses backend using native Responses settings."
       },
       "VoiceAgentLiveResponsesDelegationConversationItem": {
         "type": "object",
@@ -115226,18 +114525,199 @@
             "$ref": "#/components/schemas/VoiceAgentLiveDelegationConversationItem"
           }
         ],
-        "description": "Stored Responses delegation output, separate from Live speech.",
+        "description": "Stored Responses delegation output, separate from Live speech."
+      },
+      "VoiceAgentLiveServerEvent": {
+        "$ref": "#/components/schemas/OpenAI.LiveServerEvent",
+        "description": "A server event received over a GPT Live voice-agent WebSocket.",
+        "x-ms-foundry-meta": {
+          "conditional_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveServerEventRtcCallSdpCreated": {
+        "type": "object",
+        "required": [
+          "type",
+          "event_id",
+          "sdp_answer"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "rtc.call.sdp.created"
+            ],
+            "description": "The event type. Always `rtc.call.sdp.created`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The server-generated event identifier."
+          },
+          "sdp_answer": {
+            "type": "string",
+            "description": "The SDP answer. Apply it as the peer connection's remote description."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "The Live session ID, the same as `session.id` in the following `session.started`."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
+          }
+        ],
+        "description": "The `rtc.call.sdp.created` Live server event: the SDP answer for a `transport=webrtc` session. `session.started` follows."
+      },
+      "VoiceAgentLiveServerEventSessionAvatarConfigured": {
+        "type": "object",
+        "required": [
+          "type",
+          "event_id",
+          "avatar"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.avatar.configured"
+            ],
+            "description": "The event type. Always `session.avatar.configured`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The server-generated event identifier."
+          },
+          "avatar": {
+            "$ref": "#/components/schemas/VoiceAgentSessionAvatarConfig",
+            "description": "The session's avatar settings as the voice service applies them, including the ICE servers for the avatar's peer connection."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
+          }
+        ],
+        "description": "The `session.avatar.configured` Live server event, the first event of a session with an avatar (after\n`rtc.call.sdp.created` with `transport=webrtc`). Answer it with `session.avatar.connect`; `session.avatar.connecting`\nfollows, and `session.started` once the avatar is connected.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "VoiceAgents=V1Preview"
           ]
         }
       },
-      "VoiceAgentLiveServerEvent": {
-        "$ref": "#/components/schemas/OpenAI.LiveServerEvent",
-        "description": "A server event received over a GPT Live voice-agent WebSocket.",
+      "VoiceAgentLiveServerEventSessionAvatarConnecting": {
+        "type": "object",
+        "required": [
+          "type",
+          "event_id",
+          "server_sdp"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.avatar.connecting"
+            ],
+            "description": "The event type. Always `session.avatar.connecting`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The server-generated event identifier."
+          },
+          "server_sdp": {
+            "type": "string",
+            "description": "The server's SDP answer for avatar media negotiation."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
+          }
+        ],
+        "description": "The `session.avatar.connecting` Live server event: the answer for the avatar's peer connection.",
         "x-ms-foundry-meta": {
           "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveServerEventSessionAvatarSwitchToIdle": {
+        "type": "object",
+        "required": [
+          "type",
+          "event_id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.avatar.switch_to_idle"
+            ],
+            "description": "The event type. Always `session.avatar.switch_to_idle`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The server-generated event identifier."
+          },
+          "turn_id": {
+            "type": "string",
+            "description": "The avatar's speaking turn."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
+          }
+        ],
+        "description": "The `session.avatar.switch_to_idle` Live server event: the avatar stopped speaking.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveServerEventSessionAvatarSwitchToSpeaking": {
+        "type": "object",
+        "required": [
+          "type",
+          "event_id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.avatar.switch_to_speaking"
+            ],
+            "description": "The event type. Always `session.avatar.switch_to_speaking`."
+          },
+          "event_id": {
+            "type": "string",
+            "description": "The server-generated event identifier."
+          },
+          "turn_id": {
+            "type": "string",
+            "description": "The avatar's speaking turn."
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OpenAI.LiveServerEvent"
+          }
+        ],
+        "description": "The `session.avatar.switch_to_speaking` Live server event: the avatar started speaking.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveServerEventTypeExtensions": {
+        "$ref": "#/components/schemas/Azure.AI.ProjectsInternal.VoiceAgentLiveServerEventTypeExtension",
+        "description": "Foundry members added to the native Live server-event discriminator.",
+        "x-ms-foundry-meta": {
+          "conditional_previews": [
             "VoiceAgents=V1Preview"
           ]
         }
@@ -115282,10 +114762,6 @@
             "maxItems": 128,
             "description": "Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default)."
           },
-          "audio": {
-            "$ref": "#/components/schemas/OpenAI.LiveInitialSessionAudioParam",
-            "description": "Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup."
-          },
           "triggers": {
             "type": "array",
             "items": {
@@ -115319,6 +114795,10 @@
             "x-stainless-const": true,
             "default": "active"
           },
+          "audio": {
+            "$ref": "#/components/schemas/VoiceAgentLiveAudioConfig",
+            "description": "Startup audio settings, including the input noise reduction and echo cancellation that the voice service applies."
+          },
           "delegation": {
             "anyOf": [
               {
@@ -115329,14 +114809,39 @@
               }
             ],
             "description": "Delegation owner. foundry_managed_agent sessions report the pinned target, including the resolved agent_version."
+          },
+          "avatar": {
+            "$ref": "#/components/schemas/VoiceAgentSessionAvatarConfig",
+            "description": "The session's avatar settings as the voice service applies them, when the agent has an avatar.",
+            "x-ms-foundry-meta": {
+              "required_previews": [
+                "VoiceAgents=V1Preview"
+              ]
+            }
           }
         },
-        "description": "Live session resource reported to Foundry clients. GPT Live runs native client delegation for foundry_managed_agent sessions; Foundry reports the effective owner.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Live session resource reported to Foundry clients. GPT Live runs native client delegation for foundry_managed_agent sessions; Foundry reports the effective owner."
+      },
+      "VoiceAgentLiveVideoConfig": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/VoiceAgentLiveVideoInputConfig",
+            "description": "The video that callers send, such as a camera or a shared screen."
+          }
+        },
+        "description": "Live video settings."
+      },
+      "VoiceAgentLiveVideoInputConfig": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether callers may send video to the GPT Live model. A session can turn it off with the `video` query parameter,\nbut cannot turn it on. `true` requires `model_type` `self_deployed` and `responses` delegation, and cannot be\ncombined with input noise reduction, echo cancellation or an avatar; the service rejects such a definition with\n`400`. A session whose effective `store` is `true` cannot take video.",
+            "default": false
+          }
+        },
+        "description": "Video input for a Live voice agent, sent as WebRTC media with `transport=webrtc`."
       },
       "VoiceAgentLlmGeneratedGreetingConfig": {
         "type": "object",
@@ -117871,12 +117376,7 @@
           "realtime",
           "live"
         ],
-        "description": "Voice protocol; realtime includes cascaded models.",
-        "x-ms-foundry-meta": {
-          "conditional_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Voice protocol; realtime includes cascaded models."
       },
       "VoiceAgentSubagent": {
         "type": "object",
