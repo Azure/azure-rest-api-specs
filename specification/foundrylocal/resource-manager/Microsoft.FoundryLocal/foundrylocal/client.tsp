@@ -4,6 +4,14 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.FoundryLocal;
 
+namespace Microsoft.FoundryLocal {
+  // Kubernetes tolerationSeconds uses whole integer seconds, not an ISO duration.
+  // This C# alternate preserves that int32 wire encoding while exposing TimeSpan
+  // so callers do not have to infer the unit from a raw integer property.
+  @encode(DurationKnownEncoding.seconds, int32)
+  scalar TolerationDuration extends duration;
+}
+
 @@clientName(Microsoft.FoundryLocal, "FoundryLocalMgmtClient", "python");
 
 // The service's generic ModelsService name otherwise creates ambiguous extension
@@ -75,3 +83,9 @@ using Microsoft.FoundryLocal;
 );
 @@clientName(EppConfig.enabled, "isEppEnabled", "csharp");
 @@clientName(ModelDeploymentStatus.endpointUrl, "endpointUri", "csharp");
+
+// The service's numeric seconds schema otherwise generates int? instead of a
+// semantic duration; only C# uses this alternate, leaving the REST API unchanged.
+@@alternateType(Toleration.tolerationSeconds, TolerationDuration, "csharp");
+// Remove the integer unit suffix because the C# TimeSpan already carries its unit.
+@@clientName(Toleration.tolerationSeconds, "tolerationDuration", "csharp");
