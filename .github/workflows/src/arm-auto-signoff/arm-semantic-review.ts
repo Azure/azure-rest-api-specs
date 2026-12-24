@@ -60,6 +60,7 @@ export type SemanticReviewCompletion =
 export const SemanticReviewIncompleteReason = Object.freeze({
   None: "none",
   CriticUnavailable: "critic-unavailable",
+  CriticVerificationFailed: "critic-verification-failed",
   RequiredEvidenceUnavailable: "required-evidence-unavailable",
   ToolFailure: "tool-failure",
   StaleSha: "stale-sha",
@@ -75,7 +76,35 @@ export type SemanticReviewResult = {
   reviewScope: SemanticReviewScope;
   completion: SemanticReviewCompletion;
   incompleteReason: SemanticReviewIncompleteReason;
+  /** Final Critic header payload without HTML delimiters; checked against runtime evidence. */
+  criticVerdict: string;
 };
+
+export const CRITIC_UNAVAILABLE = "unavailable";
+
+/** Parses the protocol's closed verdict vocabulary, not arbitrary reviewer prose. */
+export function parseCriticVerdict(marker: string) {
+  const match =
+    /^critic-verdict: finding=(pass|warn|fail|invalidated) \| graph=(pass|warn|fail-fabrication|na) \| reconciliation=(pass|warn|fail|na) \| coverage=(approve|request-expansion|needs-discussion) \| iteration=([1-3]) \| pr=([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+#[1-9]\d*)$/.exec(
+      marker,
+    );
+  if (!match) {
+    throw new Error("Missing or malformed final ARM Critic verdict");
+  }
+  const [, finding, graph, reconciliation, coverage, iteration, target] = match;
+  return { finding, graph, reconciliation, coverage, iteration: Number(iteration), target };
+}
+
+export function isSuccessfulCriticVerdict(marker: string): boolean {
+  if (marker === CRITIC_UNAVAILABLE) return false;
+  const verdict = parseCriticVerdict(marker);
+  return (
+    (verdict.finding === "pass" || verdict.finding === "warn") &&
+    verdict.graph !== "fail-fabrication" &&
+    (verdict.reconciliation === "pass" || verdict.reconciliation === "warn") &&
+    verdict.coverage === "approve"
+  );
+}
 
 /** The fields of a commit status (`repos.listCommitStatusesForRef`) that this feature reads. */
 export type CommitStatus = {
@@ -142,6 +171,7 @@ export function parseSemanticReviewResult(agentOutput: unknown): SemanticReviewR
   if (
     result.incomplete_reason !== SemanticReviewIncompleteReason.None &&
     result.incomplete_reason !== SemanticReviewIncompleteReason.CriticUnavailable &&
+    result.incomplete_reason !== SemanticReviewIncompleteReason.CriticVerificationFailed &&
     result.incomplete_reason !== SemanticReviewIncompleteReason.RequiredEvidenceUnavailable &&
     result.incomplete_reason !== SemanticReviewIncompleteReason.ToolFailure &&
     result.incomplete_reason !== SemanticReviewIncompleteReason.StaleSha &&
@@ -150,6 +180,12 @@ export function parseSemanticReviewResult(agentOutput: unknown): SemanticReviewR
     throw new Error(
       `Invalid ARM semantic review incomplete reason: '${String(result.incomplete_reason)}'`,
     );
+  }
+  if (typeof result.critic_verdict !== "string") {
+    throw new Error("Missing or malformed final ARM Critic verdict");
+  }
+  if (result.critic_verdict !== CRITIC_UNAVAILABLE) {
+    parseCriticVerdict(result.critic_verdict);
   }
   // A complete review must not carry a failure reason, or it could be read as a pass.
   if (
@@ -167,13 +203,14 @@ export function parseSemanticReviewResult(agentOutput: unknown): SemanticReviewR
     reviewScope: result.scope,
     completion: result.completeness,
     incompleteReason: result.incomplete_reason,
+    criticVerdict: result.critic_verdict,
   };
 }
 
 /**
  * Maps a validated result to the commit status to publish. The first matching rule wins:
- * incomplete, then scoped, then Blocking findings, then Passed. `success` is only reachable for
- * a full, complete review with no Blocking findings.
+ * incomplete or unsuccessful Critic, then scoped, then Blocking findings, then Passed.
+ * The caller must independently verify a successful Critic claim before publishing completion.
  *
  * @param result A result returned by `parseSemanticReviewResult`.
  * @returns The state and description to publish.
@@ -186,6 +223,12 @@ export function evaluateSemanticReview(result: SemanticReviewResult): EvaluatedS
     return {
       state: CommitStatusState.ERROR,
       description: `${REVIEW_INCOMPLETE_DESCRIPTION_PREFIX}${result.incompleteReason}`,
+    };
+  }
+  if (!isSuccessfulCriticVerdict(result.criticVerdict)) {
+    return {
+      state: CommitStatusState.ERROR,
+      description: `${REVIEW_INCOMPLETE_DESCRIPTION_PREFIX}${SemanticReviewIncompleteReason.CriticVerificationFailed}`,
     };
   }
   if (result.reviewScope === SemanticReviewScope.Scoped) {
