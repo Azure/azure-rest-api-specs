@@ -1,0 +1,1 @@
+namespace Microsoft.Migrate.Waves;

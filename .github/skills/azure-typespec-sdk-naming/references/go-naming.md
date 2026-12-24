@@ -10,7 +10,7 @@ Use the TypeSpec diff to identify candidate additions, but do not assume a newly
 
 Preserve shipped Go names and their overrides, including names shipped in preview releases. Allow casing corrections for names confirmed unshipped, even when their TypeSpec declarations already exist. Preview or stable API status alone does not establish whether a Go name has shipped. Use supplied release evidence; if it is missing or conflicting, block only the affected naming decision rather than guessing.
 
-When Go is newly enabled for an existing TypeSpec project, review the complete SDK-visible surface as new Go naming candidates rather than limiting the audit to declarations changed in the current diff. Existing TypeSpec declarations do not establish that their Go names have shipped.
+When Go is newly enabled for an existing TypeSpec project, set the audit scope to the complete SDK-visible surface rather than limiting it to declarations changed in the current diff. Existing TypeSpec declarations do not establish that their Go names have shipped.
 
 ## Follow Related Names
 
