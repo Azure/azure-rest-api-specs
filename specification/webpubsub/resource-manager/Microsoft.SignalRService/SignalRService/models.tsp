@@ -1270,18 +1270,9 @@ model ChatSettings {
   @typeChangedFrom(Versions.v2026_01_01, string)
   mode?: ChatMode;
 
-  // cspell:ignore perisisting
-  /**
-   * Reference to the the persistent storage for perisisting chat states.
-   */
-  @removed(Versions.v2026_01_01)
-  @renamedFrom(Versions.v2026_01_01, "persistentStorage")
-  persistentStoragePreview?: ResourceReference;
-
   /**
    * Reference to the persistent storage used to persist chat state. Its 'id' must be a 'Microsoft.SignalRService/webPubSub/persistentStorages' resource ID under the same parent Web PubSub resource. Required when 'mode' is 'Enabled' and must be omitted when 'mode' is 'Disabled'.
    */
-  @added(Versions.v2026_01_01)
   persistentStorage?: ResourceReference;
 }
 
