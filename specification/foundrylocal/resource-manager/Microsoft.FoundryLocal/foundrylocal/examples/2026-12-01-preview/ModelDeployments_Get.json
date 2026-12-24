@@ -1,0 +1,65 @@
+{
+  "operationId": "ModelDeployments_Get",
+  "title": "Get a ModelDeployment",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg1",
+    "modelsServiceName": "edge",
+    "modelDeploymentName": "phi-4-deployment",
+    "api-version": "2026-12-01-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.FoundryLocal/modelsServices/edge/modelDeployments/phi-4-deployment",
+        "name": "phi-4-deployment",
+        "type": "Microsoft.FoundryLocal/modelsServices/modelDeployments",
+        "location": "eastus2",
+        "extendedLocation": {
+          "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+          "type": "CustomLocation"
+        },
+        "properties": {
+          "provisioningState": "Succeeded",
+          "model": {
+            "kind": "Catalog",
+            "assetId": "azureml://registries/azureml/models/phi-4/versions/1"
+          },
+          "workloadType": "Generative",
+          "replicas": 1,
+          "status": {
+            "phase": "Running",
+            "message": "Deployment is healthy and serving traffic.",
+            "endpointUrl": "https://phi-4-deployment.contoso.com/invoke",
+            "readyReplicas": 1,
+            "conditions": [
+              {
+                "type": "Available",
+                "status": "True",
+                "reason": "AllReplicasReady",
+                "message": "1/1 replicas ready",
+                "lastTransitionTime": "2026-05-20T00:01:30Z"
+              }
+            ],
+            "resolvedModel": {
+              "name": "phi-4",
+              "variant": "gpu-fp16",
+              "assetId": "azureml://registries/azureml/models/phi-4/versions/1"
+            },
+            "lastObservedAt": "2026-05-20T00:01:30Z",
+            "effectiveCompute": "Gpu",
+            "effectiveRuntime": "OnnxGenai"
+          }
+        },
+        "systemData": {
+          "createdBy": "user@example.com",
+          "createdByType": "User",
+          "createdAt": "2026-05-20T00:00:00.000Z",
+          "lastModifiedBy": "user@example.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-05-20T00:00:00.000Z"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "operationId": "ModelDeployments_CreateOrUpdate",
+  "title": "Change the version of a registered custom model",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg1",
+    "modelsServiceName": "edge",
+    "modelDeploymentName": "registered-model",
+    "api-version": "2026-12-01-preview",
+    "resource": {
+      "location": "eastus2",
+      "extendedLocation": {
+        "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+        "type": "CustomLocation"
+      },
+      "properties": {
+        "model": {
+          "kind": "Custom",
+          "source": {
+            "kind": "AzureML",
+            "assetId": "azureml://registries/private-registry/models/my-model/versions/8"
+          }
+        },
+        "workloadType": "Generative",
+        "replicas": 1
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.FoundryLocal/modelsServices/edge/modelDeployments/registered-model",
+        "name": "registered-model",
+        "type": "Microsoft.FoundryLocal/modelsServices/modelDeployments",
+        "location": "eastus2",
+        "extendedLocation": {
+          "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+          "type": "CustomLocation"
+        },
+        "properties": {
+          "provisioningState": "Succeeded",
+          "model": {
+            "kind": "Custom",
+            "source": {
+              "kind": "AzureML",
+              "assetId": "azureml://registries/private-registry/models/my-model/versions/8"
+            }
+          },
+          "workloadType": "Generative",
+          "replicas": 1,
+          "status": {
+            "phase": "Running",
+            "endpointUrl": "https://inference.contoso.com/registered-model",
+            "readyReplicas": 1,
+            "resolvedModel": {
+              "name": "my-model",
+              "assetId": "azureml://registries/private-registry/models/my-model/versions/8"
+            },
+            "effectiveCompute": "Cpu",
+            "effectiveRuntime": "OnnxGenai"
+          }
+        }
+      }
+    },
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.FoundryLocal/locations/eastus2/operationStatuses/operationId?api-version=2026-12-01-preview",
+        "Retry-After": 10
+      },
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.FoundryLocal/modelsServices/edge/modelDeployments/registered-model",
+        "name": "registered-model",
+        "type": "Microsoft.FoundryLocal/modelsServices/modelDeployments",
+        "location": "eastus2",
+        "extendedLocation": {
+          "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+          "type": "CustomLocation"
+        },
+        "properties": {
+          "model": {
+            "kind": "Custom",
+            "source": {
+              "kind": "AzureML",
+              "assetId": "azureml://registries/private-registry/models/my-model/versions/8"
+            }
+          },
+          "workloadType": "Generative",
+          "replicas": 1,
+          "provisioningState": "Accepted"
+        }
+      }
+    }
+  }
+}
