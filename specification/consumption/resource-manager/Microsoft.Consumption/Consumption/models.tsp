@@ -841,6 +841,7 @@ model ForecastSpend {
 /**
  * A resource listing all tags.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model TagsResult extends Azure.ResourceManager.Foundations.ProxyResource {
   /**
@@ -895,6 +896,7 @@ model Tag {
 /**
  * Result of listing charge summary.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ChargesListResult {
   /**
    * The list of charge summary
@@ -923,6 +925,7 @@ model ChargeSummary extends Azure.ResourceManager.Foundations.ProxyResource {
 /**
  * A balance resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model Balance extends Azure.ResourceManager.Foundations.Resource {
   /**
@@ -1365,6 +1368,7 @@ model ResourceAttributes {
 /**
  * Reservation recommendation details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model ReservationRecommendationDetailsModel
   extends Azure.ResourceManager.Foundations.Resource {
@@ -2220,6 +2224,7 @@ model OperationDisplay {
 /**
  * A management group aggregated cost resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model ManagementGroupAggregatedCostResult
   extends Azure.ResourceManager.Foundations.Resource {
@@ -4309,6 +4314,7 @@ model MarketplacesListResult {
 /**
  * Result of listing reservation recommendations.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReservationRecommendationsListResult {
   /**
    * The list of reservation recommendations.

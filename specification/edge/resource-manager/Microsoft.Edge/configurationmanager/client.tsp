@@ -19,10 +19,35 @@ using Microsoft.Edge;
   "EdgeConfigTemplateProperties",
   "csharp"
 );
+@@clientName(
+  ConfigTemplates.unLinkFromHierarchies,
+  "UnlinkFromHierarchies",
+  "csharp"
+);
+@@clientName(
+  ConfigTemplateMetadataProperties.unLinkedHierarchies,
+  "UnlinkedHierarchies",
+  "csharp"
+);
+@@clientName(
+  ConfigTemplateMetadataUpdateProperties,
+  "ConfigTemplateMetadataPatchProperties",
+  "csharp"
+);
+@@clientName(
+  ConfigTemplateMetadataUpdateProperties.unLinkedHierarchies,
+  "UnlinkedHierarchies",
+  "csharp"
+);
 @@clientName(ConfigTemplateVersion, "EdgeConfigTemplateVersion", "csharp");
 @@clientName(
   ConfigTemplateVersionProperties,
   "EdgeConfigTemplateVersionProperties",
+  "csharp"
+);
+@@clientName(
+  ConfigTemplateVersionProperties.configurations,
+  "ConfigurationsData",
   "csharp"
 );
 @@clientName(Context, "EdgeContext", "csharp");
@@ -38,6 +63,7 @@ using Microsoft.Edge;
 @@clientName(DynamicSchemaProperties, "EdgeDynamicSchemaProperties", "csharp");
 @@clientName(DynamicSchemaVersion, "EdgeDynamicSchemaVersion", "csharp");
 @@clientName(SchemaVersionProperties, "EdgeSchemaVersionProperties", "csharp");
+@@clientName(SchemaVersionProperties.value, "ValueData", "csharp");
 @@clientName(Execution, "EdgeExecution", "csharp");
 @@clientName(ExecutionProperties, "EdgeExecutionProperties", "csharp");
 @@clientName(Instance, "EdgeDeploymentInstance", "csharp");
@@ -75,16 +101,41 @@ using Microsoft.Edge;
   "IsExternalValidationEnabled",
   "csharp"
 );
+@@clientName(
+  SolutionTemplateUpdateProperties.enableExternalValidation,
+  "IsExternalValidationEnabled",
+  "csharp"
+);
 @@clientName(SolutionTemplateVersion, "EdgeSolutionTemplateVersion", "csharp");
 @@clientName(
   SolutionTemplateVersionProperties,
   "EdgeSolutionTemplateVersionProperties",
   "csharp"
 );
+@@clientName(
+  SolutionTemplateVersionProperties.configurations,
+  "ConfigurationsData",
+  "csharp"
+);
+@@clientName(
+  SolutionTemplateVersionProperties.internalState,
+  "ValidationState",
+  "csharp"
+);
 @@clientName(SolutionVersion, "EdgeSolutionVersion", "csharp");
 @@clientName(
   SolutionVersionProperties,
   "EdgeSolutionVersionProperties",
+  "csharp"
+);
+@@clientName(
+  SolutionVersionProperties.configuration,
+  "ConfigurationData",
+  "csharp"
+);
+@@clientName(
+  SolutionVersionProperties.targetLevelConfiguration,
+  "TargetLevelConfigurationData",
   "csharp"
 );
 @@clientName(Target, "EdgeTarget", "csharp");
@@ -99,14 +150,27 @@ using Microsoft.Edge;
 );
 @@clientName(ActiveState, "InstanceActiveState", "csharp");
 @@clientName(Capability, "ContextCapability", "csharp");
+@@clientName(CMStages, "SolutionVersionStageName", "csharp");
 @@clientName(ComponentStatus, "TargetComponentStatus", "csharp");
 @@clientName(ConfigurationModel, "EdgeSchemaConfigurationModelType", "csharp");
+@@clientName(ConfigurationState, "SolutionConfigurationState", "csharp");
 @@clientName(ConfigurationType, "EdgeSchemaConfigurationType", "csharp");
 @@clientName(DeploymentStatus, "EdgeDeploymentStatus", "csharp");
 @@clientName(ErrorAction, "TaskErrorAction", "csharp");
 @@clientName(ErrorActionMode, "TaskErrorActionModeType", "csharp");
 @@clientName(ExecutionStatus, "EdgeExecutionStatus", "csharp");
 @@clientName(Hierarchy, "ContextHierarchy", "csharp");
+@@clientName(
+  HierarchyMetadata,
+  "EdgeConfigTemplateHierarchyMetadata",
+  "csharp"
+);
+@@clientName(
+  HierarchySelector,
+  "EdgeConfigTemplateHierarchySelector",
+  "csharp"
+);
+@@clientName(InternalState, "SolutionTemplateVersionValidationState", "csharp");
 @@clientName(JobParameterBase, "EdgeJobContent", "csharp");
 @@clientName(JobStatus, "EdgeJobStatus", "csharp");
 @@clientName(JobStep, "EdgeJobStep", "csharp");
@@ -132,15 +196,28 @@ using Microsoft.Edge;
   "csharp"
 );
 @@clientName(
+  SolutionDeploymentUpdateProperties,
+  "SolutionDeploymentPatchProperties",
+  "csharp"
+);
+@@clientName(
+  SolutionTemplateMetadataUpdate,
+  "SolutionTemplateMetadataPatch",
+  "csharp"
+);
+@@clientName(
   SolutionTemplateVersionWithUpdateType,
   "EdgeSolutionTemplateVersionWithUpdateType",
   "csharp"
 );
 @@clientName(SolutionUpdateProperties, "EdgeSolutionPatchProperties", "csharp");
+@@clientName(StageMap, "SolutionVersionStage", "csharp");
 @@clientName(StageSpec, "EdgeWorkflowStageSpec", "csharp");
 @@clientName(TaskSpec, "EdgeWorkflowTaskSpec", "csharp");
 @@clientName(StageStatus, "EdgeExecutionStageStatus", "csharp");
 @@clientName(State, "SolutionInstanceState", "csharp");
+@@clientName(StateCategory, "SolutionVersionStageState", "csharp");
+@@clientName(TargetMetadata, "SolutionDeploymentTargetMetadata", "csharp");
 @@clientName(TargetSnapshot, "EdgeTargetSnapshot", "csharp");
 @@clientName(TargetStatus, "EdgeTargetStatus", "csharp");
 @@clientName(UpdateType, "EdgeUpdateType", "csharp");
@@ -149,6 +226,11 @@ using Microsoft.Edge;
 @@clientName(
   BulkPublishSolutionParameter,
   "BulkPublishSolutionContent",
+  "csharp"
+);
+@@clientName(
+  BulkReviewSolutionParameter,
+  "BulkReviewSolutionContent",
   "csharp"
 );
 @@clientName(InstallSolutionParameter, "InstallSolutionContent", "csharp");
@@ -179,6 +261,8 @@ using Microsoft.Edge;
 @@clientName(SolutionVersionParameter, "EdgeSolutionVersionContent", "csharp");
 @@clientName(VersionParameter, "EdgeVersionContent", "csharp");
 @@clientName(DeployJobParameter, "DeployJobContent", "csharp");
+@@clientName(PublishJobParameter, "PublishJobContent", "csharp");
+@@clientName(UninstallJobParameter, "UninstallJobContent", "csharp");
 
 @@alternateType(EntityTagProperty.eTag, eTag, "csharp");
 @@alternateType(

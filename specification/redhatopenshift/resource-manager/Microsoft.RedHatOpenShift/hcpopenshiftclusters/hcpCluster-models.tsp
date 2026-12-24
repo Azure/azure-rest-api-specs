@@ -1541,6 +1541,7 @@ model TokenClaimValidationRule {
   /** This configures the type of the validation rule.
    * It defaults to "RequiredClaim"
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type?: TokenValidationRuleType = TokenValidationRuleType.RequiredClaim;
 
   /** The required claim rule to be applied. */

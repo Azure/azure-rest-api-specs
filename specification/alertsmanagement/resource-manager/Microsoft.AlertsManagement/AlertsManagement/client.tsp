@@ -212,46 +212,55 @@ enum ServiceAlertModificationEvent {
   /**
    * AlertCreated
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AlertCreated,
 
   /**
    * StateChange
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StateChange,
 
   /**
    * MonitorConditionChange
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MonitorConditionChange,
 
   /**
    * SeverityChange
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SeverityChange,
 
   /**
    * ActionRuleTriggered
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActionRuleTriggered,
 
   /**
    * ActionRuleSuppressed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActionRuleSuppressed,
 
   /**
    * ActionsTriggered
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActionsTriggered,
 
   /**
    * ActionsSuppressed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActionsSuppressed,
 
   /**
    * ActionsFailed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ActionsFailed,
 }
 

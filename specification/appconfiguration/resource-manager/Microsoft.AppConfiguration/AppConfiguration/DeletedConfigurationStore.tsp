@@ -13,6 +13,7 @@ namespace Microsoft.AppConfiguration;
 /**
  * Deleted configuration store information with extended details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedConfigurationStore resource does not expose the standard ARM LIST operation."
 @parentResource(SubscriptionLocationResource)
 model DeletedConfigurationStore
   is Azure.ResourceManager.ProxyResource<DeletedConfigurationStoreProperties> {

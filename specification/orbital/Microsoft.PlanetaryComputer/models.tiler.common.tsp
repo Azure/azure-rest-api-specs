@@ -343,6 +343,7 @@ model TilerInfoGeoJsonFeature {
   /**
    * Properties
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   properties: Record<TilerInfo>;
 
   /**
@@ -380,6 +381,7 @@ model TilerAssetGeoJson {
   /**
    * Assets
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   assets: Record<StacAsset>;
 }
 
@@ -392,6 +394,7 @@ model TileJsonMetadata {
   /**
    * TileJson
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   #suppress "@azure-tools/typespec-azure-core/property-name-conflict" ""
   @encodedName("application/json", "tilejson")
   tileJson?: string = "2.2.0";
@@ -409,6 +412,7 @@ model TileJsonMetadata {
   /**
    * Version
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   version?: string = "1.0.0";
 
   /**
@@ -463,6 +467,7 @@ model TileJsonMetadata {
   /**
    * Bounds
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   bounds?: float32[] = #[-180, -90, 180, 90];
 
   /**

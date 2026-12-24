@@ -15,6 +15,7 @@ namespace Microsoft.Management;
 /**
  * The serviceGroup details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ServiceGroup resource does not expose the standard ARM LIST operation."
 @tenantResource
 model ServiceGroup
   is Azure.ResourceManager.ProxyResource<ServiceGroupProperties> {

@@ -46,6 +46,7 @@ model Assignment is Azure.ResourceManager.ProxyResource<AssignmentProperties> {
   etag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Assignment tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface Assignments {
   /**

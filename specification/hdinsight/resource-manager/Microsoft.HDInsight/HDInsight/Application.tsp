@@ -14,6 +14,7 @@ namespace Microsoft.HDInsight;
 /**
  * The HDInsight cluster application
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Application resource does not expose the standard ARM LIST operation."
 @parentResource(Cluster)
 model Application
   is Azure.ResourceManager.ProxyResource<ApplicationProperties> {
@@ -85,6 +86,7 @@ interface Applications {
   /**
    * Gets the async operation status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getAzureAsyncOperationStatus is ArmResourceRead<
     Application,

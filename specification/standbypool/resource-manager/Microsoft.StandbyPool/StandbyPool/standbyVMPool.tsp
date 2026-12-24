@@ -97,6 +97,7 @@ model VmStateDistribution {
 @added(Microsoft.StandbyPool.Versions.`2023-12-01-preview`)
 @doc("Details of the elasticity profile.")
 model StandbyVirtualMachinePoolElasticityProfile {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Specifies the maximum number of virtual machines in the standby virtual machine pool.")
   @minValue(0)
   @maxValue(2000)
@@ -104,6 +105,7 @@ model StandbyVirtualMachinePoolElasticityProfile {
   @renamedFrom(Microsoft.StandbyPool.Versions.`2025-10-01`, "maxReadyCapacity")
   oldMaxReadyCapacity: int64;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Microsoft.StandbyPool.Versions.`2025-10-01`)
   @doc("Specifies the maximum number of virtual machines in the standby virtual machine pool.")
   @minValue(0)
