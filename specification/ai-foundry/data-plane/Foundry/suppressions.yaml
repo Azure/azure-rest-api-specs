@@ -19,18 +19,6 @@
 
 - tool: TypeSpecValidation
   reason: >
-    This entrypoint is the Python-only tested preview projection. Java and
-    TypeScript use separate Foundry entrypoints; declaring emitters here would
-    incorrectly expose Python compatibility models to other languages.
-  rules: [SdkTspConfigValidation]
-  sub-rules:
-    - options.@azure-tools/typespec-java.emitter-output-dir
-    - options.@azure-tools/typespec-ts.package-details.name
-  paths:
-    - src/sdk-python-azure-ai-finetuningsessions/tspconfig.yaml
-
-- tool: TypeSpecValidation
-  reason: >
     Existing voice-agent system-tool regression test from the target branch,
     pending relocation with the other Foundry emitter tooling.
   rules: [DisallowedFileTypes]

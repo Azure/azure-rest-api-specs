@@ -91,7 +91,7 @@ PR policies, including SDK API-version pin checks, run separately through
 [Spec Change Policies](../spec-change-policies/README.md). TSV validates project
 correctness; it does not enforce policies based on versions added by a PR.
 
-### Experimental unused-suppression audit
+### Unused-suppression audit
 
 Use `--check-unused-suppressions` to fail on supported project-specific
 `suppressions.yaml` exemptions that no longer hide a failure:
@@ -102,7 +102,8 @@ pnpm tsv --all --check-unused-suppressions
 pnpm tsv --changed --check-unused-suppressions
 ```
 
-The audit is opt-in and is not enabled in CI.
+Both TSV workflows enable the audit in CI. Local runs opt in with
+`--check-unused-suppressions`.
 
 The audit evaluates suppressed `FolderStructure`, `EmitAutorest`, `ServiceYaml`,
 and `ClientTspImport` checks without applying fixes. It also evaluates suppressed
