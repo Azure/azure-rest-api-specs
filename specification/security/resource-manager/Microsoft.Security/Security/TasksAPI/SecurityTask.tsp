@@ -183,7 +183,8 @@ interface Tasks {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getResourceGroupLevelTask is TaskOps.Read<
     SecurityTask,
-    OverrideErrorType = CloudError
+    OverrideErrorType = CloudError,
+    OverrideResourceName = "LocationsTasksResourceGroup"
   >;
 
   /**
