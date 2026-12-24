@@ -129,7 +129,7 @@ interface VoiceAgentLiveWebSocket {
    * Credentials and private reasoning are not forwarded.
    * response.item.create and response.create are Responses-delegation-only commands.
    * The `VoiceAgents=V1Preview` opt-in is required only when the agent's definition uses a preview feature: an
-   * avatar, input noise reduction or echo cancellation, or video input.
+   * avatar, or input noise reduction or echo cancellation.
    */
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "The successful WebSocket 101 upgrade has no HTTP entity body."
   @summary("Connect to a GPT Live voice agent")

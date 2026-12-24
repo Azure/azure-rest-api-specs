@@ -232,8 +232,7 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
   @doc("Startup audio formats and output voice, plus input noise reduction and echo cancellation. With `transport=webrtc`, SDP negotiates the media format and `format` is not used.")
   audio?: VoiceAgentLiveAudioConfig;
 
-  @doc("Optional video settings. Video input is off by default. Turning it on is in preview and requires `VoiceAgents=V1Preview`.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @doc("Optional video settings. Video input is off by default.")
   video?: VoiceAgentLiveVideoConfig;
 
   @doc("""
@@ -271,14 +270,12 @@ model VoiceAgentLiveAudioInputConfig {
 }
 
 @doc("Live video settings.")
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveVideoConfig {
   @doc("The video that callers send, such as a camera or a shared screen.")
   input?: VoiceAgentLiveVideoInputConfig;
 }
 
 @doc("Video input for a Live voice agent, sent as WebRTC media with `transport=webrtc`.")
-@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
 model VoiceAgentLiveVideoInputConfig {
   @doc("""
     Whether callers may send video to the GPT Live model. A session can turn it off with the `video` query parameter,

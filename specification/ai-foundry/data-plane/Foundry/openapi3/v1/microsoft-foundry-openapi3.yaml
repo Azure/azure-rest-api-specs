@@ -4184,7 +4184,7 @@ paths:
         Credentials and private reasoning are not forwarded.
         response.item.create and response.create are Responses-delegation-only commands.
         The `VoiceAgents=V1Preview` opt-in is required only when the agent's definition uses a preview feature: an
-        avatar, input noise reduction or echo cancellation, or video input.
+        avatar, or input noise reduction or echo cancellation.
       parameters:
         - name: Foundry-Features
           in: header
@@ -91442,10 +91442,7 @@ components:
           description: Startup audio formats and output voice, plus input noise reduction and echo cancellation. With `transport=webrtc`, SDP negotiates the media format and `format` is not used.
         video:
           $ref: '#/components/schemas/VoiceAgentLiveVideoConfig'
-          description: Optional video settings. Video input is off by default. Turning it on is in preview and requires `VoiceAgents=V1Preview`.
-          x-ms-foundry-meta:
-            required_previews:
-              - VoiceAgents=V1Preview
+          description: Optional video settings. Video input is off by default.
         delegation:
           $ref: '#/components/schemas/VoiceAgentLiveDelegation'
           description: |-
@@ -91905,9 +91902,6 @@ components:
           $ref: '#/components/schemas/VoiceAgentLiveVideoInputConfig'
           description: The video that callers send, such as a camera or a shared screen.
       description: Live video settings.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLiveVideoInputConfig:
       type: object
       properties:
@@ -91920,9 +91914,6 @@ components:
             `400`. A session whose effective `store` is `true` cannot take video.
           default: false
       description: Video input for a Live voice agent, sent as WebRTC media with `transport=webrtc`.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentLlmGeneratedGreetingConfig:
       type: object
       required:

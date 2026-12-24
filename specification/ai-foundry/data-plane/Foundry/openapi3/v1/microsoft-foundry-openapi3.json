@@ -6077,7 +6077,7 @@
       "get": {
         "operationId": "VoiceAgentLiveWebSocket_connectLiveVoiceAgent",
         "summary": "Connect to a GPT Live voice agent",
-        "description": "Opens a Live session from the agent definition; clients wait for session.started.\nWith transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.\nWith an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with\nsession.avatar.connect before any other event, and session.started follows once the avatar is connected.\nDo not negotiate the realtime WebSocket subprotocol on this route.\nsession.update changes backend settings, not the Foundry delegation target.\nFoundry translates validated [thinking]/[commentary] sections into session.thinking.append/\nsession.commentary.append; permitted backend events use response.event.\nCredentials and private reasoning are not forwarded.\nresponse.item.create and response.create are Responses-delegation-only commands.\nThe `VoiceAgents=V1Preview` opt-in is required only when the agent's definition uses a preview feature: an\navatar, input noise reduction or echo cancellation, or video input.",
+        "description": "Opens a Live session from the agent definition; clients wait for session.started.\nWith transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.\nWith an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with\nsession.avatar.connect before any other event, and session.started follows once the avatar is connected.\nDo not negotiate the realtime WebSocket subprotocol on this route.\nsession.update changes backend settings, not the Foundry delegation target.\nFoundry translates validated [thinking]/[commentary] sections into session.thinking.append/\nsession.commentary.append; permitted backend events use response.event.\nCredentials and private reasoning are not forwarded.\nresponse.item.create and response.create are Responses-delegation-only commands.\nThe `VoiceAgents=V1Preview` opt-in is required only when the agent's definition uses a preview feature: an\navatar, or input noise reduction or echo cancellation.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -114155,12 +114155,7 @@
           },
           "video": {
             "$ref": "#/components/schemas/VoiceAgentLiveVideoConfig",
-            "description": "Optional video settings. Video input is off by default. Turning it on is in preview and requires `VoiceAgents=V1Preview`.",
-            "x-ms-foundry-meta": {
-              "required_previews": [
-                "VoiceAgents=V1Preview"
-              ]
-            }
+            "description": "Optional video settings. Video input is off by default."
           },
           "delegation": {
             "$ref": "#/components/schemas/VoiceAgentLiveDelegation",
@@ -114835,12 +114830,7 @@
             "description": "The video that callers send, such as a camera or a shared screen."
           }
         },
-        "description": "Live video settings.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Live video settings."
       },
       "VoiceAgentLiveVideoInputConfig": {
         "type": "object",
@@ -114851,12 +114841,7 @@
             "default": false
           }
         },
-        "description": "Video input for a Live voice agent, sent as WebRTC media with `transport=webrtc`.",
-        "x-ms-foundry-meta": {
-          "required_previews": [
-            "VoiceAgents=V1Preview"
-          ]
-        }
+        "description": "Video input for a Live voice agent, sent as WebRTC media with `transport=webrtc`."
       },
       "VoiceAgentLlmGeneratedGreetingConfig": {
         "type": "object",
