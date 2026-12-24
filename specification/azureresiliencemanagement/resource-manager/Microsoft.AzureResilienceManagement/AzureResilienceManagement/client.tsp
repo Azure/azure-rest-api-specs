@@ -504,3 +504,29 @@ model RecoveryConfigProfileUpdate {
 @@clientName(OverwriteOptions, "DatabaseOverwriteOption", "csharp");
 @@clientName(RecoveryPointPolicy.backupType, "backupTypes", "csharp");
 @@clientName(TargetResourceSpec, "TargetResourceSpecification", "csharp");
+
+// The service constrains these selectors to GUID strings. Map them to Guid in
+// C# so callers cannot supply malformed identifiers; JSON remains a string.
+@@alternateType(RecoveryGroupsInput.recoveryGroupId, uuid, "csharp");
+// Resource selectors have the same GUID contract as group selectors, not ARM IDs.
+@@alternateType(RecoveryResourcesInput.recoveryResourceId, uuid, "csharp");
+// The service's string-derived scalar otherwise produces IList<string> even
+// though every element is a recovery resource GUID.
+@@alternateType(
+  RecoveryResourcePolicySet.recoveryResourceIds,
+  uuid[],
+  "csharp"
+);
+// Result identifiers correlate with the typed request selectors and must not
+// revert to unvalidated strings merely because they occur in a response.
+@@alternateType(RecoveryPointDetails.recoveryResourceId, uuid, "csharp");
+@@alternateType(RecoveryPointDetails.recoveryGroupId, uuid, "csharp");
+
+// These service timestamp names do not follow the .NET On suffix convention.
+// Rename only C# members so pointInTime/recoveryPointTime remain the wire keys.
+@@clientName(RecoveryResourcesInput.pointInTime, "RecoveryPointOn", "csharp");
+@@clientName(
+  RecoveryPointDetails.recoveryPointTime,
+  "RecoveryPointOn",
+  "csharp"
+);

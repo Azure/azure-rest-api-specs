@@ -506,14 +506,15 @@ interface RecoveryPlanActions {
   @route(ServiceGroupRoute)
   @post
   @doc("Starts a job to validate restore readiness for the selected included recovery resources. Returns a job acknowledgement, not qualification results. Readiness failures are reported through the job, task, and job resource error details. Omitted request content selects all included resources using policy defaults; request overrides do not modify saved profiles.")
+  // Bare ArmLroLocationHeader defaults FinalResult to void, discarding the job
+  // acknowledgement in generated SDKs. Both polling headers return this result.
   validateForRestore is ArmResourceActionAsync<
     RecoveryPlan,
     RecoveryPlanRestoreContent,
     RecoveryPlanActionBaseResponse,
     ServiceGroupAndRequestHeadersParameters,
     OptionalRequestBody = true,
-    LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = RecoveryPlanActionBaseResponse> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
@@ -521,14 +522,15 @@ interface RecoveryPlanActions {
   @route(ServiceGroupRoute)
   @post
   @doc("Starts a restore job for the selected included recovery resources. Omitted request content selects all included resources using policy defaults. Recovery point selections and policy overrides apply only to this request and do not modify saved profiles.")
+  // Keep the action's acknowledgement as the logical result instead of the
+  // void result implied by an unparameterized ArmLroLocationHeader.
   restore is ArmResourceActionAsync<
     RecoveryPlan,
     RecoveryPlanRestoreContent,
     RecoveryPlanActionBaseResponse,
     ServiceGroupAndRequestHeadersParameters,
     OptionalRequestBody = true,
-    LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = RecoveryPlanActionBaseResponse> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
@@ -536,14 +538,15 @@ interface RecoveryPlanActions {
   @route(ServiceGroupRoute)
   @post
   @doc("Fetches the recovery point selected for each selected recovery resource using the effective recovery point policy. Request policy overrides apply only to this request and do not modify saved profiles. The final result of the long-running operation contains the selected recovery points.")
+  // Without an explicit final result, the location header defaults to void and
+  // SDKs omit both the selected recovery point payload and its result models.
   fetchRecoveryPoints is ArmResourceActionAsync<
     RecoveryPlan,
     FetchRecoveryPointsRequest,
     FetchRecoveryPointsResult,
     ServiceGroupAndRequestHeadersParameters,
     OptionalRequestBody = true,
-    LroHeaders = ArmAsyncOperationHeader &
-      ArmLroLocationHeader &
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = FetchRecoveryPointsResult> &
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
