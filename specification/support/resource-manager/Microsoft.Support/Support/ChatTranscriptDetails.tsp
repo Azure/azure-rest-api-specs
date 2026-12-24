@@ -62,7 +62,8 @@ interface ChatTranscriptOps
         KeyName = "chatTranscriptName",
         SegmentName = "chatTranscripts",
         NamePattern = ""
-      >>
+      >>,
+      ResourceName = "SupportTicketsChatTranscriptsSubscription"
     > {}
 
 @armResourceOperations
