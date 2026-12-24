@@ -64,6 +64,7 @@ alias VpnLinkConnectionSharedKeyOps = Azure.ResourceManager.Legacy.LegacyOperati
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @featureFile(Features.virtualWAN)
 @armResourceOperations(#{ omitTags: true })
 interface ConnectionSharedKeyResults {

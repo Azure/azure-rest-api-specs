@@ -40,6 +40,7 @@ alias AccessReviewDefaultSettingsOperationGroupOps = Azure.ResourceManager.Legac
   {}
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations(#{ omitTags: true })
 interface AccessReviewDefaultSettingsOperationGroup {
   /**
@@ -87,6 +88,7 @@ alias ScopeAccessReviewDefaultSettingOps = Azure.ResourceManager.Legacy.Extensio
   {}
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations(#{ omitTags: true })
 interface ScopeAccessReviewDefaultSettings {
   /**

@@ -69,6 +69,7 @@ alias SettingsOps = Azure.ResourceManager.Legacy.ExtensionOperations<
   "HybridComputeSettings"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface SettingsOperationGroup {
   /**

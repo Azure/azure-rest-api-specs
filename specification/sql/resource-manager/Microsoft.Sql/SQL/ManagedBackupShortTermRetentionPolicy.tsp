@@ -60,6 +60,7 @@ alias ManagedBackupShortTermRetentionPolicyOps = Azure.ResourceManager.Legacy.Le
 @Azure.ResourceManager.Legacy.feature(
   Features.ManagedBackupShortTermRetentionPolicies
 )
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 interface ManagedBackupShortTermRetentionPolicies {
   /**
    * Gets a managed database's short term retention policy.
@@ -127,6 +128,7 @@ alias ManagedRestorableDroppedDatabaseBackupShortTermRetentionPolicyOps = Azure.
 @Azure.ResourceManager.Legacy.feature(
   Features.ManagedRestorableDroppedDatabaseBackupShortTermRetentionPolicies
 )
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 interface ManagedRestorableDroppedDatabaseBackupShortTermRetentionPolicies {
   /**
    * Gets a dropped database's short term retention policy.

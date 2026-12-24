@@ -62,6 +62,7 @@ interface VnetGatewayOps
       ResourceName = "AppServicePlanVirtualNetworkConnectionGateway"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @tag("AppServicePlans")
 @armResourceOperations(#{ omitTags: true })
 interface VnetGateways {
@@ -122,6 +123,7 @@ interface VnetGatewayOperationGroupOps
       ResourceName = "SiteSlotVirtualNetworkConnectionGateway"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
 interface VnetGatewayOperationGroup {

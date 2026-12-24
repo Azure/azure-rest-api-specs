@@ -57,6 +57,7 @@ interface CsmPublishingCredentialsPoliciesEntityOps
       ResourceName = "WebSiteFtpPublishingCredentialsPolicy"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
 interface CsmPublishingCredentialsPoliciesEntities {
@@ -116,6 +117,7 @@ interface CsmPublishingCredentialsPoliciesEntityOperationGroupOps
       ResourceName = "ScmSiteBasicPublishingCredentialsPolicy"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
 interface CsmPublishingCredentialsPoliciesEntityOperationGroup {
@@ -170,6 +172,7 @@ interface FtpAllowedSlotOps
       ResourceName = "WebSiteSlotFtpPublishingCredentialsPolicy"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
 interface CsmPublishingCredentialsPoliciesEntityFtpAllowedSlot {
