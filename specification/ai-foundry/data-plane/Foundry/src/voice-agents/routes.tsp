@@ -55,8 +55,10 @@ interface VoiceAgentWebSocket {
    *    must have the WebRTC transport capability configured. If the agent is enabled but WebRTC is not available
    *    for it, the handshake fails with `404 Not Found`. This is distinct from the `409 agent_disabled` case
    *    above, which concerns the agent itself rather than its WebRTC capability.
-   * 3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM),
-   *    hosted-agent, or external-endpoint voice agents; those requests fail with `400 Bad Request`.
+   * 3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)
+   *    voice agents; those requests fail with `400 Bad Request`. Conversation-engine voice agents (`hosted_agent`
+   *    and `external_endpoint`) are supported over WebRTC where enabled for the target region; when disabled, the
+   *    service rejects `transport=webrtc` as an unsupported transport.
    */
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "A successful WebSocket 101 protocol switch has no HTTP entity body; messages begin as WebSocket frames after the upgrade."
   @summary("Connect to a voice agent")
