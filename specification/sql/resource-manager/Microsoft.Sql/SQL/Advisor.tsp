@@ -67,6 +67,7 @@ alias AdvisorOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ResourceName = "SqlDatabaseAdvisor"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Advisor tracked resource does not expose a PUT operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations(#{ omitTags: true })
 @Azure.ResourceManager.Legacy.feature(Features.DatabaseAdvisors)
@@ -124,6 +125,7 @@ alias ServerAdvisorOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ResourceName = "SqlServerAdvisor"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Advisor tracked resource does not expose a PUT operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 @Azure.ResourceManager.Legacy.feature(Features.ServerAdvisors)

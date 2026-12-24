@@ -12,6 +12,7 @@ using TypeSpec.OpenAPI;
 
 namespace Microsoft.Network;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published PrivateLinkService tracked resource does not expose a PATCH operation."
 @featureFile(Features.virtualNetwork)
 @armResourceOperations(#{ omitTags: true })
 interface PrivateLinkServices {

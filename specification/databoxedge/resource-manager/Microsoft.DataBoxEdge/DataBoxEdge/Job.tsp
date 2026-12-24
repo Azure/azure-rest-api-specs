@@ -14,6 +14,7 @@ namespace Microsoft.DataBoxEdge;
 /**
  * A device job.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Job resource does not expose the standard ARM LIST operation."
 @parentResource(DataBoxEdgeDevice)
 model Job is Azure.ResourceManager.ProxyResource<JobProperties> {
   ...ResourceNameParameter<

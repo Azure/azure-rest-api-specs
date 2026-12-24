@@ -13,6 +13,7 @@ using Azure.Core;
 
 namespace Microsoft.Chaos;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Target tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface Targets {
   /**

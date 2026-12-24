@@ -127,7 +127,7 @@ model QueryFilter {
   @doc("List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'.")
   resourceTypeList?: string[];
 
-  @doc("List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names.")
+  @doc("List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional.")
   locationList?: string[];
 
   @doc("List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes.")
@@ -211,19 +211,19 @@ union OrderByColumnEnum {
 @doc("Sorting is supported for columns in billing account scoped ItemDetailsReport. This object includes the column names that sorting is allowed for. Select one of these supported values. The ResourceGroup column is not supported for billing account scope.")
 @added(Versions.v2026_05_01_preview)
 union BillingAccountOrderByColumnEnum {
-  @doc("The itemName filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
+  @doc("The itemName field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
   ItemName: "ItemName",
 
-  @doc("The latestMonthEmissions filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
+  @doc("The latestMonthEmissions field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
   LatestMonthEmissions: "LatestMonthEmissions",
 
-  @doc("The previousMonthEmissions filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
+  @doc("The previousMonthEmissions field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
   PreviousMonthEmissions: "PreviousMonthEmissions",
 
-  @doc("The monthOverMonthEmissionsChangeRatio filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
+  @doc("The monthOverMonthEmissionsChangeRatio field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
   MonthOverMonthEmissionsChangeRatio: "MonthOverMonthEmissionsChangeRatio",
 
-  @doc("The monthlyEmissionsChangeValue filed in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
+  @doc("The monthlyEmissionsChangeValue field in ItemDetailsReport result, see CarbonEmissionItemDetailData for more information.")
   MonthlyEmissionsChangeValue: "MonthlyEmissionsChangeValue",
 
   string,
@@ -284,7 +284,7 @@ model BillingAccountQueryFilter {
   @doc("List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'.")
   resourceTypeList?: string[];
 
-  @doc("List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names.")
+  @doc("List of Azure regions for carbon emissions data, such as 'eastus'. Lowercase display names such as 'east us' are also accepted. Optional.")
   locationList?: string[];
 
   @doc("List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes.")
@@ -358,7 +358,7 @@ model BillingAccountItemDetailsReportQueryFilter
   @doc("Pagination token for fetching the next page of data. Optional.")
   skipToken?: string;
 
-  @doc("The column name to order the results by. See supported values in BillingAccountOrderByColumnEnum.")
+  @doc("The column name to order the results by. Select a supported billing account column.")
   orderBy?: BillingAccountOrderByColumnEnum;
 
   @doc("Sort direction.")

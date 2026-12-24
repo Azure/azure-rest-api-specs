@@ -16,6 +16,7 @@ namespace Microsoft.AccessReview;
 /**
  * An attribute namespace resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AttributeNamespace resource does not expose the standard ARM LIST operation."
 @tenantResource
 model AttributeNamespace is Azure.ResourceManager.ProxyResource<never> {
   ...ResourceNameParameter<

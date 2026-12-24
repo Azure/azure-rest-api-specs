@@ -32,6 +32,7 @@ model MigrationConfigProperties
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published MigrationConfigProperties tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface MigrationConfigs {
   /**

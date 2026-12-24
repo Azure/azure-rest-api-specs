@@ -66,6 +66,7 @@ interface SBAuthorizationRuleOps
       ResourceName = "ServiceBusNamespaceAuthorizationRule"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SBAuthorizationRule tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
 @armResourceOperations
 @tag("Namespaces AuthorizationRule")
@@ -182,6 +183,7 @@ interface DisasterRecoveryConfigOps
       ResourceName = "ServiceBusDisasterRecoveryAuthorizationRule"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SBAuthorizationRule tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface DisasterRecoveryConfigs {
   /**
@@ -258,6 +260,7 @@ interface QueueOps
       ResourceName = "ServiceBusQueueAuthorizationRule"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SBAuthorizationRule tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface Queues {
   /**
@@ -370,6 +373,7 @@ interface TopicOps
       ResourceName = "ServiceBusTopicAuthorizationRule"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SBAuthorizationRule tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface Topics {
   /**

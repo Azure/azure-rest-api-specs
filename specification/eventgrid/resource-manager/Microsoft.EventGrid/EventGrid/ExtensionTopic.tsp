@@ -13,6 +13,7 @@ namespace Microsoft.EventGrid;
 /**
  * Event grid Extension Topic. This is used for getting Event Grid related metrics for Azure resources.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ExtensionTopic resource does not expose the standard ARM LIST operation."
 @singleton("default")
 model ExtensionTopic
   is Azure.ResourceManager.ExtensionResource<ExtensionTopicProperties> {
