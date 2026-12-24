@@ -161,3 +161,5 @@ namespace Microsoft.Migrate {
 );
 
 @@alternateType(Tasks.create::parameters.resource, TaskCreate, "javascript");
+
+@@clientName(Microsoft.Migrate, "MigrateWavesManagementClient", "javascript");
