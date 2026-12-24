@@ -80,72 +80,24 @@ namespace Microsoft.Migrate {
   "AssessedEntityARMID",
   "go"
 );
-@@clientName(
-  FetchSasUriRequest,
-  "FetchSASURIRequest",
-  "go"
-);
-@@clientName(
-  FetchSasUriResponse,
-  "FetchSASURIResponse",
-  "go"
-);
+@@clientName(FetchSasUriRequest, "FetchSASURIRequest", "go");
+@@clientName(FetchSasUriResponse, "FetchSASURIResponse", "go");
 @@clientName(MigrateProjects.fetchSasUri, "FetchSASURI", "go");
-@@clientName(
-  FetchSasUriRequest.assessmentArmId,
-  "AssessmentARMID",
-  "go"
-);
-@@clientName(
-  FetchSasUriRequest.sasVersionId,
-  "SASVersionID",
-  "go"
-);
-@@clientName(
-  FetchSasUriResponse.sasUri,
-  "SASURI",
-  "go"
-);
+@@clientName(FetchSasUriRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(FetchSasUriRequest.sasVersionId, "SASVersionID", "go");
+@@clientName(FetchSasUriResponse.sasUri, "SASURI", "go");
 @@clientName(
   CreateWavesFromPlanRequest.assessmentArmId,
   "AssessmentARMID",
   "go"
 );
-@@clientName(
-  CreateWavesFromPlanResponse.sasUri,
-  "SASURI",
-  "go"
-);
-@@clientName(
-  GenerateWavePlanRequest.assessmentArmId,
-  "AssessmentARMID",
-  "go"
-);
-@@clientName(
-  GenerateWavePlanResponse.assessmentArmId,
-  "AssessmentARMID",
-  "go"
-);
-@@clientName(
-  GetWavePlansRequest.assessmentArmId,
-  "AssessmentARMID",
-  "go"
-);
-@@clientName(
-  ImportWavePlanRequest.assessmentArmId,
-  "AssessmentARMID",
-  "go"
-);
-@@clientName(
-  ImportWavePlanRequest.sasVersionId,
-  "SASVersionID",
-  "go"
-);
-@@clientName(
-  WavePlanListItemBase.assessmentArmId,
-  "AssessmentARMID",
-  "go"
-);
+@@clientName(CreateWavesFromPlanResponse.sasUri, "SASURI", "go");
+@@clientName(GenerateWavePlanRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(GenerateWavePlanResponse.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(GetWavePlansRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(ImportWavePlanRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(ImportWavePlanRequest.sasVersionId, "SASVersionID", "go");
+@@clientName(WavePlanListItemBase.assessmentArmId, "AssessmentARMID", "go");
 @@clientName(WaveProperties.arg, "ARG", "go");
 @@clientName(Arg, "ARG", "go");
 
