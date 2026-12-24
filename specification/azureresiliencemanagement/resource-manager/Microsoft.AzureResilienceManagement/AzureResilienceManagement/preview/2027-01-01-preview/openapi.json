@@ -13850,28 +13850,6 @@
         }
       }
     },
-    "ResiliencyAgentResponseError": {
-      "type": "object",
-      "description": "Details reported when a resiliency agent response fails.",
-      "properties": {
-        "code": {
-          "type": "string",
-          "description": "A machine-readable code for the failure."
-        },
-        "message": {
-          "type": "string",
-          "description": "A human-readable explanation of the failure."
-        },
-        "target": {
-          "type": "string",
-          "description": "The request property associated with the failure, if any."
-        }
-      },
-      "required": [
-        "code",
-        "message"
-      ]
-    },
     "ResiliencyAgentResponseIncompleteDetails": {
       "type": "object",
       "description": "Details reported when a resiliency agent response ends incomplete.",
@@ -13975,7 +13953,7 @@
           "readOnly": true
         },
         "error": {
-          "$ref": "#/definitions/ResiliencyAgentResponseError",
+          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorDetail",
           "description": "Error information reported for a failed execution.",
           "readOnly": true
         },

@@ -64,7 +64,7 @@ model ResiliencyAgentResponseProperties {
 
   /** Error information reported for a failed execution. */
   @visibility(Lifecycle.Read)
-  error?: ResiliencyAgentResponseError;
+  error?: Azure.ResourceManager.CommonTypes.ErrorDetail;
 
   /** The reason an execution ended without completing. */
   @visibility(Lifecycle.Read)
@@ -156,19 +156,6 @@ model ResiliencyAgentResponseOutputTokenDetails {
   /** How many tokens were used for reasoning. */
   @encodedName("application/json", "reasoning_tokens")
   reasoningTokens: int32;
-}
-
-/** Details reported when a resiliency agent response fails. */
-@added(Versions.v2027_01_01_preview)
-model ResiliencyAgentResponseError {
-  /** A machine-readable code for the failure. */
-  code: string;
-
-  /** A human-readable explanation of the failure. */
-  message: string;
-
-  /** The request property associated with the failure, if any. */
-  target?: string;
 }
 
 /** Details reported when a resiliency agent response ends incomplete. */
