@@ -26,6 +26,17 @@ using Microsoft.Quota;
 @@clientName(GroupQuotasEntity, "GroupQuotaEntity", "csharp");
 @@clientName(GroupQuotasEntityBase, "GroupQuotaEntityBase", "csharp");
 @@clientName(GroupQuotaSubscriptionId, "GroupQuotaSubscription", "csharp");
+// The legacy management-group route otherwise derives a path-prefixed resource
+// name, removing the shipped GroupQuotaSubscriptionResource and its accessors.
+// Keep the GA resource stem independently of the service model's name.
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the published C# resource name."
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "C#-only resource naming."
+@@clientOption(
+  GroupQuotaSubscriptionIds.get,
+  "resource-name",
+  "GroupQuotaSubscription",
+  "csharp"
+);
 @@clientName(
   GroupQuotaSubscriptionIdProperties,
   "GroupQuotaSubscriptionProperties",
@@ -101,11 +112,49 @@ using Microsoft.Quota;
 @@clientName(ApprovalRecord, "QuotaTransferApprovalRecord", "csharp");
 @@clientName(CancellationRecord, "QuotaTransferCancellationRecord", "csharp");
 @@clientName(RejectionRecord, "QuotaTransferRejectionRecord", "csharp");
+// Generic transfer state names collide when other SDK namespaces are imported.
+// Keep both new types in the existing QuotaTransfer naming family.
+@@clientName(TransferStatus, "QuotaTransferStatus", "csharp");
+@@clientName(
+  TransferProvisioningState,
+  "QuotaTransferProvisioningState",
+  "csharp"
+);
+// The service uses British spelling, unlike the published .NET Canceled states.
+// Rename only the C# member and retain the "Cancelled" wire value.
+@@clientName(TransferStatus.Cancelled, "Canceled", "csharp");
 @@alternateType(QuotaTransfer.etag, Azure.Core.eTag, "csharp");
 @@alternateType(IncomingQuotaTransfer.etag, Azure.Core.eTag, "csharp");
 @@alternateType(
   IncomingQuotaTransferProperties.sourceEtag,
   Azure.Core.eTag,
+  "csharp"
+);
+
+// These optional server-generated identifiers are GUIDs, but the service models
+// declare plain strings. Map both projections to Guid? without changing the
+// donor-chosen transferName path key or the JSON string representation.
+@@alternateType(QuotaTransferProperties.transferId, Azure.Core.uuid, "csharp");
+@@alternateType(
+  IncomingQuotaTransferProperties.transferId,
+  Azure.Core.uuid,
+  "csharp"
+);
+
+// The service calls the donor ARM resource ID transferRef. Spell out its purpose
+// in C# so callers do not confuse this resource reference with the transfer GUID;
+// clientName preserves the service's transferRef JSON key.
+@@clientName(
+  IncomingQuotaTransferProperties.transferRef,
+  "TransferResourceId",
+  "csharp"
+);
+
+// Preserve the standard .NET ETag acronym instead of the service's Etag casing;
+// only the C# member changes, not the sourceEtag JSON key.
+@@clientName(
+  IncomingQuotaTransferProperties.sourceEtag,
+  "SourceETag",
   "csharp"
 );
 
