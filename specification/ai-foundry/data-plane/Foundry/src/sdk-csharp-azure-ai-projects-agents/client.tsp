@@ -407,35 +407,45 @@ namespace Azure.AI.Projects {
 
   // Voice Agent turn detection
   @@clientName(
+    VoiceAgentSpeechStartDetection.while_assistant_speaking,
+    "assistantSpeakingRules",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentSpeechStartDetection.while_assistant_not_speaking,
+    "assistantSilentRules",
+    "csharp"
+  );
+  @@clientName(
     VoiceAgentEndOfUtteranceDetectionModel.microsoft_decision_1_1,
     exact("MicrosoftDecision1_1"),
     "csharp"
   );
   @@clientName(
     VoiceAgentSpeechStartRules.num_words,
-    "MinimumWordCount",
+    "minimumWordCount",
     "csharp"
   );
-  @@clientName(VoiceAgentTurnCriteria.turn, "TurnCondition", "csharp");
-  @@clientName(VoiceAgentTurnCriteria.not_turn, "NotTurnCondition", "csharp");
+  @@clientName(VoiceAgentTurnCriteria.turn, "turnCondition", "csharp");
+  @@clientName(VoiceAgentTurnCriteria.not_turn, "notTurnCondition", "csharp");
   @@clientName(
     VoiceAgentEndOfUtteranceCriteria.finished,
-    "FinishedCondition",
+    "finishedCondition",
     "csharp"
   );
   @@clientName(
     VoiceAgentEndOfUtteranceCriteria.not_finished,
-    "NotFinishedCondition",
+    "notFinishedCondition",
     "csharp"
   );
   @@clientName(
     VoiceAgentAssistantBackchannelCriteria.acknowledge,
-    "AcknowledgeCondition",
+    "acknowledgeCondition",
     "csharp"
   );
   @@clientName(
     VoiceAgentAssistantBackchannelCriteria.stay_silent,
-    "StaySilentCondition",
+    "staySilentCondition",
     "csharp"
   );
 
