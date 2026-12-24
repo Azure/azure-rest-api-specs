@@ -405,6 +405,50 @@ namespace Azure.AI.Projects {
   @@alternateType(OpenAI.MCPTool.allowed_tools, OpenAI.MCPToolFilter | null);
   //@@alternateType(OpenAI.FileSearchTool.ranking_options, OpenAI.RankingOptions);
 
+  // Voice Agent turn detection
+  @@clientName(
+    VoiceAgentSpeechStartDetection.while_assistant_speaking,
+    "assistantSpeakingRules",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentSpeechStartDetection.while_assistant_not_speaking,
+    "assistantSilentRules",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentEndOfUtteranceDetectionModel.microsoft_decision_1_1,
+    exact("MicrosoftDecision1_1"),
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentSpeechStartRules.num_words,
+    "minimumWordCount",
+    "csharp"
+  );
+  @@clientName(VoiceAgentTurnCriteria.turn, "turnCondition", "csharp");
+  @@clientName(VoiceAgentTurnCriteria.not_turn, "notTurnCondition", "csharp");
+  @@clientName(
+    VoiceAgentEndOfUtteranceCriteria.finished,
+    "finishedCondition",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentEndOfUtteranceCriteria.not_finished,
+    "notFinishedCondition",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentAssistantBackchannelCriteria.acknowledge,
+    "acknowledgeCondition",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentAssistantBackchannelCriteria.stay_silent,
+    "staySilentCondition",
+    "csharp"
+  );
+
   // Rename Time properties for compliance
   @@clientName(TelephonyCallSummary.duration_ms, "Duration", "csharp");
   @@clientName(TelephonyCallRecord.duration_ms, "Duration", "csharp");
