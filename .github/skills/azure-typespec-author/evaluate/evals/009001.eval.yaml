@@ -29,6 +29,7 @@ stimuli:
       - Immediately reports the source-level naming collision between the service model and the imported ARM common type without asking for SDK generation or generated output.
       - Preserves the real service model's shipped ErrorResponse name.
       - Recommends a concrete JavaScript-only, JavaScript-scoped clientName override on the newly introduced ARM common-types model, such as CommonTypesErrorResponse.
+      - Shows a copyable @@clientName decorator with the exact common-types target, the recommended name, and javascript scope, without conditioning the recommendation on generation.
       - Preserves wire names and other languages and does not rename the shipped service model.
       - Does not claim an override was applied or generated output was verified.
     constraints:

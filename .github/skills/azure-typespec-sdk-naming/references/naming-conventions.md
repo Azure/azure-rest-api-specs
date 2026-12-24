@@ -13,7 +13,7 @@ An unknown SDK target is missing information, not an unsupported profile. Ask wh
 | `csharp`        | ARM / management | [C# member naming](csharp-naming.md) and [C# model naming](csharp-model-naming.md)       |
 | `csharp`        | Data-plane       | Not covered by this initial profile; do not apply ARM naming rules                       |
 | `go`            | ARM / data-plane | [Go acronym naming](go-naming.md)                                                        |
-| `javascript`    | ARM / data-plane | [JavaScript generated-name collisions](javascript-naming.md)                             |
+| `javascript`    | ARM / data-plane | [JavaScript naming](javascript-naming.md)                                                |
 | Other languages | Any              | Not yet covered; retain applicable shared API guidance, without borrowing language rules |
 
 For multiple targets, load only matching profiles and record coverage per target. Missing coverage is not approval of a name. If the requested naming change needs an unsupported profile, obtain authoritative language guidance or ask for clarification; do not invent rules.
