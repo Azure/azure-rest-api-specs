@@ -41,10 +41,10 @@ using Playwright.Management;
 
 // The service model abbreviates authentication; expand the C# type name without changing the wire contract.
 @@clientName(WebBotAuthSettings, "WebBotAuthenticationSettings", "csharp");
-// The update model also inherits the service abbreviation, which would otherwise appear in the public C# API.
+// The service's Update model is a PATCH-only payload; expand authentication and use Patch to describe partial updates.
 @@clientName(
   WebBotAuthSettingsUpdate,
-  "WebBotAuthenticationSettingsUpdate",
+  "WebBotAuthenticationSettingsPatch",
   "csharp"
 );
 // Expand the signing-key type's service abbreviation consistently with the authentication settings.
@@ -61,3 +61,8 @@ using Playwright.Management;
   "WebBotAuthentication",
   "csharp"
 );
+
+// This service-specific identity reference differs from ARM's ManagedServiceIdentity; qualify its otherwise generic C# name.
+@@clientName(ManagedIdentity, "PlaywrightManagedIdentity", "csharp");
+// The generic service enum name collides with other management SDKs; qualify it to match the identity reference.
+@@clientName(IdentityType, "PlaywrightManagedIdentityType", "csharp");
