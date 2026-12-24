@@ -120681,6 +120681,64 @@
         ],
         "description": "An output-audio timestamp kind supported by a voice agent."
       },
+      "VoiceAgentAutoSessionPrewarmingPolicy": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "auto"
+            ],
+            "description": "Selects service-managed prewarming."
+          }
+        },
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/VoiceAgentSessionPrewarmingPolicy"
+          }
+        ],
+        "description": "A service-managed Hosted Session prewarming policy. Pool size is not configurable through this object.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentAutoSessionSharingPolicy": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "auto"
+            ],
+            "description": "Selects service-managed session sharing."
+          }
+        },
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/VoiceAgentSessionSharingPolicy"
+          }
+        ],
+        "description": "A service-managed Hosted Session sharing policy. Maximum concurrent calls are not configurable through this object.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
       "VoiceAgentAvatarConfig": {
         "type": "object",
         "required": [
@@ -125536,17 +125594,36 @@
         ],
         "properties": {
           "type": {
+            "$ref": "#/components/schemas/VoiceAgentSessionPrewarmingPolicyType",
+            "description": "The prewarming strategy."
+          }
+        },
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "auto": "#/components/schemas/VoiceAgentAutoSessionPrewarmingPolicy"
+          }
+        },
+        "description": "A Hosted Session prewarming policy.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentSessionPrewarmingPolicyType": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
             "type": "string",
             "enum": [
               "auto"
-            ],
-            "description": "The prewarming strategy. The only supported value is `auto`."
+            ]
           }
-        },
-        "unevaluatedProperties": {
-          "not": {}
-        },
-        "description": "A service-managed Hosted Session prewarming policy. Currently only type `auto` is supported; pool size is not configurable through this object.",
+        ],
+        "description": "The Hosted Session prewarming strategies supported by a voice agent.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "VoiceAgents=V1Preview"
@@ -125695,17 +125772,36 @@
         ],
         "properties": {
           "type": {
+            "$ref": "#/components/schemas/VoiceAgentSessionSharingPolicyType",
+            "description": "The session sharing strategy."
+          }
+        },
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "auto": "#/components/schemas/VoiceAgentAutoSessionSharingPolicy"
+          }
+        },
+        "description": "A Hosted Session sharing policy.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentSessionSharingPolicyType": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
             "type": "string",
             "enum": [
               "auto"
-            ],
-            "description": "The session sharing strategy. The only supported value is `auto`."
+            ]
           }
-        },
-        "unevaluatedProperties": {
-          "not": {}
-        },
-        "description": "A service-managed Hosted Session sharing policy. Currently only type `auto` is supported; maximum concurrent calls are not configurable through this object.",
+        ],
+        "description": "The Hosted Session sharing strategies supported by a voice agent.",
         "x-ms-foundry-meta": {
           "required_previews": [
             "VoiceAgents=V1Preview"

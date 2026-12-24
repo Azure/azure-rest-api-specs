@@ -630,22 +630,58 @@ model VoiceHostedAgentConversationEngine extends VoiceConversationEngine {
   session_sharing?: VoiceAgentSessionSharingPolicy | null = null;
 }
 
-@doc("A service-managed Hosted Session prewarming policy. Currently only type `auto` is supported; pool size is not configurable through this object.")
+@doc("The Hosted Session prewarming strategies supported by a voice agent.")
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
-model VoiceAgentSessionPrewarmingPolicy {
-  ...Record<never>;
+union VoiceAgentSessionPrewarmingPolicyType {
+  string,
 
-  @doc("The prewarming strategy. The only supported value is `auto`.")
-  type: "auto";
+  @doc("Permit service-managed prewarmed Hosted Sessions using existing service settings.")
+  auto: "auto",
 }
 
-@doc("A service-managed Hosted Session sharing policy. Currently only type `auto` is supported; maximum concurrent calls are not configurable through this object.")
+@doc("A Hosted Session prewarming policy.")
+@discriminator("type")
 @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
-model VoiceAgentSessionSharingPolicy {
+model VoiceAgentSessionPrewarmingPolicy {
+  @doc("The prewarming strategy.")
+  type: VoiceAgentSessionPrewarmingPolicyType;
+}
+
+@doc("A service-managed Hosted Session prewarming policy. Pool size is not configurable through this object.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentAutoSessionPrewarmingPolicy
+  extends VoiceAgentSessionPrewarmingPolicy {
   ...Record<never>;
 
-  @doc("The session sharing strategy. The only supported value is `auto`.")
-  type: "auto";
+  @doc("Selects service-managed prewarming.")
+  type: VoiceAgentSessionPrewarmingPolicyType.auto;
+}
+
+@doc("The Hosted Session sharing strategies supported by a voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentSessionSharingPolicyType {
+  string,
+
+  @doc("Permit independent calls to share a compatible Hosted Session using existing service and authorized target settings.")
+  auto: "auto",
+}
+
+@doc("A Hosted Session sharing policy.")
+@discriminator("type")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentSessionSharingPolicy {
+  @doc("The session sharing strategy.")
+  type: VoiceAgentSessionSharingPolicyType;
+}
+
+@doc("A service-managed Hosted Session sharing policy. Maximum concurrent calls are not configurable through this object.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentAutoSessionSharingPolicy
+  extends VoiceAgentSessionSharingPolicy {
+  ...Record<never>;
+
+  @doc("Selects service-managed session sharing.")
+  type: VoiceAgentSessionSharingPolicyType.auto;
 }
 
 /**

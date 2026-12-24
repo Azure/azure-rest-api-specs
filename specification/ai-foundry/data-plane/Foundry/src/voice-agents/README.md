@@ -62,12 +62,15 @@ service and authorized target settings. The policies default to `null` and are
 independent. Omission, explicit `null`, and policy objects remain distinct through
 definition/version round-trips.
 
-The named policy models have a required `type` property whose only supported value
-is `auto`. Empty objects, booleans, bare strings (including `"auto"`), unsupported
-types, and additional object properties are rejected. Pool size and maximum
+Each policy is modeled as a `type`-discriminated base (`VoiceAgentSessionPrewarmingPolicy`
+and `VoiceAgentSessionSharingPolicy`) with an extensible strategy union and a closed
+`auto` subtype (`VoiceAgentAutoSessionPrewarmingPolicy` and
+`VoiceAgentAutoSessionSharingPolicy`). Currently only `type: auto` is supported;
+empty objects, booleans, bare strings (including `"auto"`), unsupported types, and
+additional object properties on the `auto` subtypes are rejected. Pool size and maximum
 concurrent calls are not configurable through these objects in this revision.
-The object shape leaves room for future reviewed settings and policy types; it
-does not make unspecified properties valid now.
+The discriminated hierarchy allows future reviewed policy types and settings to be
+introduced as new subtypes without breaking existing SDK types.
 
 Neither property belongs on the Voice Agent root, the generic conversation-engine
 base, a model-backed/native Live definition, a Hosted Agent manifest/protocol
