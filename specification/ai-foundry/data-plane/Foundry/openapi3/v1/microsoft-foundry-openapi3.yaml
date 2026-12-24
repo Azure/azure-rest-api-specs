@@ -2532,9 +2532,9 @@ paths:
       description: |-
         Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`
         headers. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`
-        opt-in is required only when the agent's definition uses a preview feature, such as Handoff (inline subagents),
-        SIP transfer destinations, or post-call delivery. Supply it through either the `Foundry-Features` header or the
-        `foundry_features` query parameter.
+        opt-in is required only when the agent's definition uses a preview feature, such as SIP transfer destinations
+        or post-call delivery. Supply it through either the `Foundry-Features` header or the `foundry_features` query
+        parameter.
 
         Handshake failures are evaluated in the following order, independent of the requested `transport`:
 
@@ -40413,9 +40413,6 @@ components:
         - session.handoff.started
         - session.handoff.completed
         - session.handoff.aborted
-      x-ms-foundry-meta:
-        conditional_previews:
-          - VoiceAgents=V1Preview
     Azure.Core.Foundations.Error:
       type: object
       required:
@@ -46734,9 +46731,6 @@ components:
           maxItems: 128
           description: Outgoing handoffs from this subagent. The containing subagent supplies each condition's source. The service permits at most 128 conditions across the entire Agent.
       description: One inline voice subagent owned and versioned with its parent Voice Agent, not a separate Agent resource.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     Insight:
       type: object
       required:
@@ -91169,14 +91163,13 @@ components:
             - llm_generated
       description: The greeting modes supported by a voice agent.
     VoiceAgentHandoffAbortReason:
-      type: string
-      enum:
-        - user_interruption
-        - error
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - user_interruption
+            - error
       description: Why a server-managed handoff ended before target commit.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentHandoffCondition:
       type: object
       required:
@@ -91217,9 +91210,6 @@ components:
           description: Whether Voice Live automatically starts a response after target activation. If omitted, the service defaults to `auto`.
           default: auto
       description: One allowed outgoing handoff from an inline voice subagent.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentHandoffEdgeState:
       type: object
       required:
@@ -91255,9 +91245,6 @@ components:
           description: Whether Voice Live automatically starts a response after target activation.
           default: auto
       description: Non-sensitive topology metadata for one compiled handoff edge.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentHandoffId:
       type: string
       pattern: ^[a-z][a-z0-9_-]{0,63}$
@@ -91274,9 +91261,6 @@ components:
           enum:
             - inf
       description: The maximum output-token count or the literal `inf` for a handoff node.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentHandoffNodeReference:
       type: string
       pattern: ^(?:\$entrypoint|[a-z][a-z0-9_-]{0,63})$
@@ -91298,18 +91282,14 @@ components:
           description: Whether this is the implicit `$entrypoint` node.
           default: false
       description: Non-sensitive topology metadata for one compiled handoff node.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentHandoffPipelineFamily:
-      type: string
-      enum:
-        - cascaded
-        - realtime
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - cascaded
+            - realtime
       description: The immutable pipeline family selected for a voice-agent handoff graph.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentHandoffPolicy:
       type: object
       properties:
@@ -91327,22 +91307,18 @@ components:
           maximum: 100
           description: The maximum number of attempted handoffs, from 1 through 100. If omitted, the service uses `max_transfers`. The service requires this value to be greater than or equal to `max_transfers`.
       description: Session-wide limits shared by all handoff conditions in one Voice Agent session.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentHandoffReasoningEffort:
-      type: string
-      enum:
-        - none
-        - minimal
-        - low
-        - medium
-        - high
-        - xhigh
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - none
+            - minimal
+            - low
+            - medium
+            - high
+            - xhigh
       description: Reasoning effort applied by a compatible handoff-node model.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentHandoffState:
       type: object
       required:
@@ -91398,18 +91374,14 @@ components:
             $ref: '#/components/schemas/VoiceAgentHandoffEdgeState'
           description: The compiled handoff edges.
       description: The effective topology and runtime state of a voice-agent handoff graph.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentHandoffTargetResponse:
-      type: string
-      enum:
-        - auto
-        - none
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - auto
+            - none
       description: Whether Voice Live automatically starts a response after a handoff target becomes active.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentHandoffVoiceAdaptation:
       type: object
       required:
@@ -91421,9 +91393,6 @@ components:
             - auto
           description: The adaptation strategy. Currently only `auto` is supported.
       description: Voice-optimized instruction adaptation applied while a handoff node is active.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentInlineSubagentConfig:
       type: object
       required:
@@ -91451,9 +91420,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/VoiceAgentSubagentConfig'
       description: Configuration for inline voice subagents that may become active through Handoff.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentInputCollectionChannel:
       type: string
       enum:
@@ -92722,9 +92688,6 @@ components:
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffCompleted'
         - $ref: '#/components/schemas/VoiceAgentServerEventSessionHandoffAborted'
       description: A stable v1 message sent by the service over a voice-agent transport. In WebSocket transport mode, messages are JSON text frames on the WebSocket. In WebRTC transport mode, JSON event messages are exchanged over the peer-to-peer data channel while the signaling WebSocket carries only SDP.
-      x-ms-foundry-meta:
-        conditional_previews:
-          - VoiceAgents=V1Preview
       x-foundry-event-direction: server
     VoiceAgentServerEventInputCollectionStatus:
       type: object
@@ -93160,9 +93123,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
       description: The `session.handoff.aborted` server event.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentServerEventSessionHandoffCompleted:
       type: object
       required:
@@ -93222,9 +93182,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
       description: The `session.handoff.completed` server event.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentServerEventSessionHandoffLifecycle:
       type: object
       required:
@@ -93268,9 +93225,6 @@ components:
           minimum: 1
           description: The source generation for started or aborted events, and the committed target generation for completed events.
       description: Fields shared by server events that report one server-managed handoff attempt.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentServerEventSessionHandoffStarted:
       type: object
       required:
@@ -93322,9 +93276,6 @@ components:
       allOf:
         - $ref: '#/components/schemas/OpenAI.RealtimeServerEvent'
       description: The `session.handoff.started` server event.
-      x-ms-foundry-meta:
-        required_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentServerEventSessionSubagentAborted:
       type: object
       required:
@@ -93954,9 +93905,6 @@ components:
             - delegate
             - inline
       description: The subagent configuration mode. Additional modes may be added over time.
-      x-ms-foundry-meta:
-        conditional_previews:
-          - VoiceAgents=V1Preview
     VoiceAgentSystemTool:
       type: object
       required:

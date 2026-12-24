@@ -405,6 +405,10 @@ namespace Azure.AI.Projects {
   @@alternateType(OpenAI.MCPTool.allowed_tools, OpenAI.MCPToolFilter | null);
   //@@alternateType(OpenAI.FileSearchTool.ranking_options, OpenAI.RankingOptions);
 
+  // Keep InlineVoiceSubagent.Tools as a non-nullable get-only collection in .NET
+  // while preserving `| null` on the REST contract (omission and null both select an empty tool set).
+  @@alternateType(InlineVoiceSubagent.tools, VoiceAgentTool[], "csharp");
+
   // Rename Time properties for compliance
   @@clientName(TelephonyCallSummary.duration_ms, "Duration", "csharp");
   @@clientName(TelephonyCallRecord.duration_ms, "Duration", "csharp");

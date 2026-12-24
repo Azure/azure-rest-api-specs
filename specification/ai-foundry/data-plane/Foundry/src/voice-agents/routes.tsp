@@ -40,9 +40,9 @@ interface VoiceAgentWebSocket {
   /**
    * Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`
    * headers. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`
-   * opt-in is required only when the agent's definition uses a preview feature, such as Handoff (inline subagents),
-   * SIP transfer destinations, or post-call delivery. Supply it through either the `Foundry-Features` header or the
-   * `foundry_features` query parameter.
+   * opt-in is required only when the agent's definition uses a preview feature, such as SIP transfer destinations
+   * or post-call delivery. Supply it through either the `Foundry-Features` header or the `foundry_features` query
+   * parameter.
    *
    * Handshake failures are evaluated in the following order, independent of the requested `transport`:
    *

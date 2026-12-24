@@ -18,7 +18,6 @@ namespace Azure.AI.ProjectsInternal {
     rtc_call_sdp_create: "rtc.call.sdp.create",
   }
 
-  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentServerEventTypeExtension {
     warning: "warning",
     session_subagent_started: "session.subagent.started",
@@ -165,7 +164,6 @@ namespace Azure.AI.Projects {
   @extension("x-foundry-event-direction", "server")
   // `conversation.created` is replaced by `session.created.conversation_id`, the canonical persisted-conversation id.
   // `input_audio_buffer.dtmf_event_received` is telephony-only and excluded with the rest of the telephony call-control surface.
-  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentServerEvent {
     conversation_item_added: OpenAI.RealtimeServerEventConversationItemAdded,
     conversation_item_created: OpenAI.RealtimeServerEventConversationItemCreated,
