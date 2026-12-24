@@ -9,11 +9,11 @@ import { createMockContext, createMockCore } from "@azure-tools/github-core/test
 
 vi.mock("../../shared/src/changed-files.ts", () => ({ getChangedFiles: vi.fn() }));
 
-function setup(author = "spec-author") {
+function setup() {
   const context = createMockContext();
   context.eventName = "pull_request";
-  context.actor = "azure-sdk";
-  context.payload = { pull_request: { number: 1, user: { login: author } } };
+  context.actor = "spec-author";
+  context.payload = { pull_request: { number: 1, user: { login: "spec-author" } } };
   const core = createMockCore();
   return { core, context, run: () => checkProtectedFiles({ context, core }) };
 }
@@ -24,136 +24,54 @@ describe("Protected Files", () => {
     vi.mocked(getChangedFiles).mockResolvedValue([]);
   });
 
-  it.each([
-    "azure-sdk",
-    "azure-sdk-automation[bot]",
-    "dependabot[bot]",
-    "Azure-SDK",
-    "timotheeguerin",
-    "marygao",
-  ])("passes for trusted PR author %s without reading changed files", async (author) => {
-    const { core, context, run } = setup(author);
-    context.actor = "spec-author";
-    expect((await run()).conclusion).toBe("success");
-    expect(core.info).toHaveBeenCalledWith(
-      `Account '${author}' is allowed to update protected files`,
-    );
-    expect(getChangedFiles).not.toHaveBeenCalled();
-    expect(core.setFailed).not.toHaveBeenCalled();
-  });
-
-  it.each(["spec-author", "dependabot-other[bot]", "azure-sdk-other"])(
-    "does not exempt author %s when a trusted account triggers the run",
-    async (author) => {
-      const { core, context, run } = setup(author);
-      context.actor = "timotheeguerin";
-      vi.mocked(getChangedFiles).mockResolvedValue([
-        "package.json",
-        "specification/widgets/main.tsp",
-      ]);
-      await run();
-      expect(core.error).toHaveBeenCalledWith(
-        expect.stringContaining("Remove this change from your PR."),
-        { file: "package.json" },
-      );
-      expect(core.setFailed).toHaveBeenCalledOnce();
-    },
-  );
-
-  it("blocks maintenance-only changes from a non-allowlisted author", async () => {
-    const { core, run } = setup("external-contributor");
-    vi.mocked(getChangedFiles).mockResolvedValue([
-      "package.json",
-      ".github/workflows/protected-files.yaml",
-    ]);
-    const result = await run();
-    expect(result.conclusion).toBe("failure");
-    expect(core.setFailed).toHaveBeenCalledOnce();
-    expect(result.summary).toContain("package.json");
-    expect(result.summary).toContain(".github/workflows/protected-files.yaml");
-  });
-
-  it.each([
-    ".gitignore",
-    "cspell.json",
-    "cspell.yaml",
-    "package.json",
-    "pnpm-lock.yaml",
-    "pnpm-workspace.yaml",
-    ".github/workflows/protected-files.yaml",
-    ".github/azsdk-common-config.yml",
-    ".vscode/settings.json",
-    "eng/tools/example/package.json",
-    "eng/scripts/ChangedFiles-Functions.ps1",
-    "test/cognitiveservices/custom-keys-contract.mjs",
-    "specification-other/main.tsp",
-    "Specification/widgets/script.mjs",
-    "README.md",
-    ".github/CODEOWNERS.backup",
-    ".github/CODEOWNERS\n",
-    ".github/workflows/nested/.github/CODEOWNERS",
-    "eng/nested/.github/skills/custom/SKILL.md",
-    ".github/skills/azsdk-common-example/SKILL.md",
-    ".github/skills/azsdk-common-example",
-    "PACKAGE.JSON",
-    ".GITHUB/WORKFLOWS/test.yaml",
-    ".github/workflows/with spaces.yaml",
-    ".github/.hidden/config.yaml",
-    ".github/workflows/.hidden.yaml",
-    ".vscode/.hidden",
-    "eng/.hidden/nested/config.json",
-    ".github/skills",
-  ])("fails for protected path %s without specification changes", async (file) => {
-    const { core, run } = setup();
-    vi.mocked(getChangedFiles).mockResolvedValue([file]);
-    await run();
-    expect(core.error).toHaveBeenCalledWith(expect.any(String), { file });
-    expect(core.setFailed).toHaveBeenCalledOnce();
-  });
-
   it.each(
     [
       [],
       ["specification/widgets/main.tsp"],
       [".github/CODEOWNERS"],
+      [".github/protected-labels.yml"],
+      [".github/new-policy.yml"],
+      ["package.json", "pnpm-lock.yaml"],
+      [".github/workflows/protected-files.yaml"],
+      ["eng/tools/example/package.json"],
+      ["new-directory/config.json", "README.md"],
       [".github/skills/custom/SKILL.md"],
       [".github/skills/custom/nested/file.ts"],
-      [".github/skills/custom"],
-      [".github/skills/.custom/.hidden"],
-      [".github/skills/custom/.hidden/config.json"],
       [".github/skills/custom/azsdk-common-example/SKILL.md"],
       [".github/skills/azsdk-custom/SKILL.md"],
-      [".GITHUB/codeowners", ".GITHUB/SKILLS/CUSTOM/skill.md"],
-      ["specification/widgets/README.md", "specification/widgets/package.json"],
+      ["eng/common-other/script.ps1"],
     ].map((files) => ({ files })),
-  )("passes for unprotected changes $files", async ({ files }) => {
+  )("leaves repository-managed changes $files to code-owner review", async ({ files }) => {
     const { core, run } = setup();
     vi.mocked(getChangedFiles).mockResolvedValue(files);
-    await run();
+    expect((await run()).conclusion).toBe("success");
     expect(core.error).not.toHaveBeenCalled();
     expect(core.setFailed).not.toHaveBeenCalled();
-    expect(core.info).toHaveBeenCalledWith("No changes to protected files.");
+    expect(core.info).toHaveBeenCalledWith("No changes to synchronized files.");
   });
 
-  it("reports only protected files in a mixed PR", async () => {
+  it("reports only synchronized files in a mixed PR", async () => {
     const { core, run } = setup();
     vi.mocked(getChangedFiles).mockResolvedValue([
-      ".github/CODEOWNERS",
+      ".github/protected-labels.yml",
       "specification/widgets/main.tsp",
-      ".github/skills/custom/SKILL.md",
+      ".github/skills/azsdk-common-example/SKILL.md",
       ".github/workflows/test.yaml",
-      "pnpm-lock.yaml",
+      "eng/common/script.ps1",
     ]);
-    await run();
+    const result = await run();
+    expect(result.conclusion).toBe("failure");
     expect(core.error).toHaveBeenCalledTimes(2);
     expect(core.error).toHaveBeenNthCalledWith(1, expect.any(String), {
-      file: ".github/workflows/test.yaml",
+      file: ".github/skills/azsdk-common-example/SKILL.md",
     });
     expect(core.error).toHaveBeenNthCalledWith(2, expect.any(String), {
-      file: "pnpm-lock.yaml",
+      file: "eng/common/script.ps1",
     });
+    expect(result.summary).not.toContain(".github/protected-labels.yml");
+    expect(result.summary).not.toContain(".github/workflows/test.yaml");
     expect(core.setFailed).toHaveBeenCalledWith(
-      "Only allowed repository maintainers may change protected files. See https://aka.ms/ci-fix#protected-files.",
+      "Make changes to synchronized files in Azure/azure-sdk-tools. See https://aka.ms/ci-fix#protected-files.",
     );
   });
 
@@ -175,31 +93,21 @@ describe("Protected Files", () => {
     );
   });
 
-  it("does not classify similarly named directories as synced", async () => {
-    const { core, run } = setup();
-    vi.mocked(getChangedFiles).mockResolvedValue(["eng/common-other/script.ps1"]);
-    await run();
-    expect(core.error).toHaveBeenCalledWith(
-      expect.stringContaining("can only be changed by allowed repository maintainers"),
-      { file: "eng/common-other/script.ps1" },
-    );
-  });
-
   it.each([
-    { from: ".github/workflows/test.yaml", to: undefined },
+    { from: "eng/common/test.ps1", to: undefined },
     {
-      from: ".github/workflows/test.yaml",
-      to: "specification/widgets/test.yaml",
+      from: "eng/common/test.ps1",
+      to: "specification/widgets/test.ps1",
     },
     {
-      from: "specification/widgets/test.yaml",
-      to: ".github/workflows/test.yaml",
+      from: "specification/widgets/test.ps1",
+      to: "eng/common/test.ps1",
     },
     {
-      from: ".github/workflows/old.yaml",
-      to: ".github/workflows/new.yaml",
+      from: "eng/common/old.ps1",
+      to: "eng/common/new.ps1",
     },
-  ])("blocks protected deletions and renames: $from -> $to", async ({ from, to }) => {
+  ])("blocks synchronized deletions and renames: $from -> $to", async ({ from, to }) => {
     const directory = await mkdtemp(join(tmpdir(), "protected-files-"));
     try {
       const git = simpleGit(directory);
@@ -228,7 +136,7 @@ describe("Protected Files", () => {
       );
       const { core, run } = setup();
       expect((await run()).conclusion).toBe("failure");
-      for (const file of [from, to].filter((file) => file?.startsWith(".github/"))) {
+      for (const file of [from, to].filter((file) => file?.startsWith("eng/common/"))) {
         expect(core.error).toHaveBeenCalledWith(expect.any(String), { file });
       }
       expect(core.setFailed).toHaveBeenCalledOnce();
@@ -242,7 +150,7 @@ describe("Protected Files", () => {
     const error = new Error("Unable to read the merge parent");
     vi.mocked(getChangedFiles).mockRejectedValueOnce(error);
     await expect(run()).rejects.toThrow(error);
-    expect(core.info).not.toHaveBeenCalledWith("No changes to protected files.");
+    expect(core.info).not.toHaveBeenCalledWith("No changes to synchronized files.");
   });
 
   it("rejects non-PR events", async () => {
@@ -252,10 +160,11 @@ describe("Protected Files", () => {
     expect(getChangedFiles).not.toHaveBeenCalled();
   });
 
-  it("rejects a missing PR author", async () => {
+  it("does not require or consult the PR author", async () => {
     const { context, run } = setup();
     context.payload = {};
-    await expect(run()).rejects.toThrow("Protected Files requires a pull request author");
-    expect(getChangedFiles).not.toHaveBeenCalled();
+    vi.mocked(getChangedFiles).mockResolvedValue([".github/protected-labels.yml"]);
+    expect((await run()).conclusion).toBe("success");
+    expect(getChangedFiles).toHaveBeenCalledOnce();
   });
 });
