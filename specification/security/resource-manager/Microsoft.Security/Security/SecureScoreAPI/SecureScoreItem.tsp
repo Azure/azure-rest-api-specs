@@ -31,6 +31,7 @@ interface SecureScoreItems {
   /**
    * Get secure score for a specific Microsoft Defender for Cloud initiative within your current scope. For the ASC Default initiative, use 'ascScore'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Secure Score")
   get is ArmResourceRead<
     SecureScoreItem,
@@ -41,6 +42,7 @@ interface SecureScoreItems {
   /**
    * List secure scores for all your Microsoft Defender for Cloud initiatives within your current scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Secure Score")
   list is ArmResourceListByParent<
     SecureScoreItem,
@@ -52,6 +54,7 @@ interface SecureScoreItems {
   /**
    * Get all security controls for a specific initiative within a scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Secure Score")
   @list
   @get

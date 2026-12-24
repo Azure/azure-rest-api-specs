@@ -64,6 +64,7 @@ interface Policies {
       /**
        * Specify the $expand query. Example: 'properties($select=description)'
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Policies.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }

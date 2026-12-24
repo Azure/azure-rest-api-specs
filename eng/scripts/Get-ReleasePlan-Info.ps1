@@ -58,6 +58,27 @@ try {
             $releasePlanInfo = "**Release plan link:** [$releasePlanLink]($releasePlanLink) **Submitted by**: $submittedBy"
             $releasePlanMetadata = @{ url = $releasePlanLink; submittedBy = [string]$submittedBy }
         }
+        if ($AsJson) {
+            try {
+                # Release planning tools store the spec API version on the plan's child API Spec work item.
+                $apiSpecQuery = "SELECT [System.Id], [Custom.APISpecversion] FROM WorkItems WHERE [System.Parent] = $([int]$ReleasePlanWorkItemId) AND [System.WorkItemType] = 'API Spec'"
+                # Invoke-Query returns ,@() for no matches; keep only work-item dictionaries.
+                $apiSpecResult = Invoke-Query @('System.Id', 'Custom.APISpecversion') $apiSpecQuery
+                $apiSpecWorkItems = @($apiSpecResult | Where-Object { $_ -is [System.Collections.IDictionary] })
+                if ($apiSpecWorkItems.Count -eq 1) {
+                    $apiVersion = "$($apiSpecWorkItems[0]['fields']['Custom.APISpecversion'])".Trim()
+                    if ($apiVersion) {
+                        $releasePlanMetadata.apiVersion = $apiVersion
+                    }
+                } elseif ($apiSpecWorkItems.Count -gt 1) {
+                    Write-Host "##vso[task.logissue type=warning]Release plan work item [$ReleasePlanWorkItemId] has multiple API Spec work items; its API version is unavailable."
+                }
+            }
+            catch {
+                $message = $_.Exception.Message.Replace('%', '%AZP25').Replace("`r", '%0D').Replace("`n", '%0A')
+                Write-Host "##vso[task.logissue type=warning]Release plan API version lookup failed for work item [$ReleasePlanWorkItemId]: $message"
+            }
+        }
     }
 }
 catch {

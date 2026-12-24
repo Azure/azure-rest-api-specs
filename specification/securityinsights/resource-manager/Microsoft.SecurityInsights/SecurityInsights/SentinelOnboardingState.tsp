@@ -114,6 +114,7 @@ interface SentinelOnboardingStates {
   /**
    * Get Sentinel onboarding state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<
     OperationalInsights,
     SentinelOnboardingState,
@@ -123,15 +124,18 @@ interface SentinelOnboardingStates {
   /**
    * Create Sentinel onboarding state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   create is SentinelOnboardingStatesOps.CreateOrUpdateSync<
     SentinelOnboardingState,
     ErrorType = CloudError,
-    OptionalRequestBody = true
+    OptionalRequestBody = true,
+    OverrideResourceName = "ExternalResourceSentinelOnboardingState"
   >;
 
   /**
    * Delete Sentinel onboarding state
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is Extension.DeleteSync<
     OperationalInsights,
     SentinelOnboardingState,
@@ -141,6 +145,7 @@ interface SentinelOnboardingStates {
   /**
    * Gets all Sentinel onboarding states
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is SentinelOnboardingStatesOperations.ListSinglePage<
     SentinelOnboardingState,
     Response = ArmResponse<SentinelOnboardingStatesList>,
