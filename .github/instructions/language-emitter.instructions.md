@@ -8,7 +8,7 @@ Use this guidance whenever someone needs to add language emitters to an existing
 - Open the matching widget `tspconfig.yaml` template.
 - Copy the entire emitter block for the requested language.
 - Replace every `Widget`/`widget` token with the service name and drop the block under `options:`.
-- Before generation, invoke the [`azure-typespec-sdk-naming`](../skills/azure-typespec-sdk-naming/SKILL.md) skill in guidance/review mode for each newly enabled language.
+- When adding an emitter to an existing project, complete the language-specific naming audit through the [`azure-typespec-sdk-naming`](../skills/azure-typespec-sdk-naming/SKILL.md) skill in guidance/review mode as part of this change before triggering SDK generation.
 
 ## 1. Identify the service type
 
@@ -33,7 +33,7 @@ Always read the template before editing so you follow the canonical configuratio
 - Paste the customized block under `options:` in the target `tspconfig.yaml`, keeping YAML indentation intact.
 - Confirm the `parameters:` section defines `"service-dir"` (for example `sdk/<servicename>`); add it if missing.
 
-## 5. Audit SDK naming before generation
+## 5. Audit SDK naming for newly enabled languages
 
 - Identify each newly enabled language from the emitter blocks added to `tspconfig.yaml`.
 - Use the shared `azure-typespec-sdk-naming` workflow to inventory the SDK-visible surface for that language, including existing `client.tsp` customizations and the generation entrypoint.
