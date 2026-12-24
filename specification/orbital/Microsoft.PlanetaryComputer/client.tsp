@@ -10,7 +10,7 @@ using TypeSpec.Versioning;
 
 using Microsoft.PlanetaryComputer;
 
-@useDependency(Versions.v2026_04_15)
+@useDependency(Versions.v2027_03_24_preview)
 @client({
   name: "PlanetaryComputerProClient",
   service: Microsoft.PlanetaryComputer,
