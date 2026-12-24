@@ -64,5 +64,7 @@ using Playwright.Management;
 
 // This service-specific identity reference differs from ARM's ManagedServiceIdentity; qualify its otherwise generic C# name.
 @@clientName(ManagedIdentity, "PlaywrightManagedIdentity", "csharp");
+// The service's generic type field would expose an ambiguous C# Type property; name the identity kind explicitly without changing JSON.
+@@clientName(ManagedIdentity.type, "IdentityType", "csharp");
 // The generic service enum name collides with other management SDKs; qualify it to match the identity reference.
 @@clientName(IdentityType, "PlaywrightManagedIdentityType", "csharp");
