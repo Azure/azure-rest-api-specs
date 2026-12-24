@@ -4,6 +4,55 @@
 
 This is the AutoRest configuration file for chaos.
 
+## API version 2027-01-01-preview
+
+The `2027-01-01-preview` API carries the `2026-11-01` contract forward with the scenario error changes and retained validation reads described below. The `2026-11-01` sections also apply unless noted otherwise. `2026-11-01` remains the default stable input.
+
+The preview also clarifies that execution errors can include confirmed fault cleanup failures, and corrects the experiment executions pagination example to stay on the same collection and API version.
+
+## Scenario error causes in 2027-01-01-preview
+
+The `2027-01-01-preview` contract uses a neutral resource-error code and adds optional, read-only authored-Action association to the errors used by validation results and scenario runs. The `2026-11-01` and earlier contracts retain their existing fields, descriptions, collection identifiers and error-code representations.
+
+### Resource-error codes
+
+`ResourceStateError.errorCode` remains a required, read-only string on the wire. This version returns `UnclassifiedResourceError` instead of the legacy `"-1"` sentinel or a provider-native code. Use `errorMessage` for available details about the failure. Clients must tolerate unknown future string values.
+
+The code is not a permission classification and does not establish authorization, successful execution, or cleanup. A resource error can have a complete Action association even when its cause is unclassified.
+
+### Authored-Action association
+
+`PermissionError.actionAssociation` and `ResourceStateError.actionAssociation` are optional and read-only. Read `status` first; it is authoritative. Only `Complete` makes `actions` meaningful: it carries the exact recorded contributor set for that error cause, and an empty set then means it is positively known that no authored Action contributed. The service omits `actions` for `Indeterminate` and `NotRecorded`. Some SDKs expose an absent collection as an empty list, so an empty or absent `actions` proves nothing unless `status` is `Complete`. The same applies to an unknown future status or an omitted association.
+
+Workspace discovery permission warnings omit `actionAssociation`. Discovery has no scenario-authored Action set; do not infer `Complete` or an empty `actions` list for those warnings.
+
+Each reference uses the exact authored `ScenarioAction.name` from the definition snapshot used for the result, not a provider fault/version `actionId`, a current mutable definition, or an assumed `actionUrn` equivalence. `Validated` identifies validation contribution, `Executed` an actual execution attempt rather than proof of fault effect, and `Requirement` an Action prerequisite without asserting dispatch. Unknown relation values do not prove execution. Association does not establish grant eligibility, successful execution or cleanup.
+
+The permission/resource arrays have no item identifier in this version. Distinct recorded causes can share `resourceId`; do not combine unrelated Action names with one retained explanation or treat these rows as independently addressable resources. No public error-row ID is introduced.
+
+### Examples and scope
+
+The January run GET and Action-association LIST examples use the readable scenario name `vm-safety-check`. Scenario names are not required to be GUIDs; the run ID's existing GUID constraint is separate. The GET and LIST examples carry the same terminal result and show both complete and unavailable association.
+
+The illustrative GET/LIST results use a frozen definition whose authored Action names include `restartSecondaryVm`, `shutdownPrimaryVm`, `restartPrimaryVm`, `shutdownMissingVm` and `shutdownEmptyScaleSet`. Do not validate a result's captured names by joining them to a different or current mutable definition, such as the independent Scenario CreateOrUpdate sample.
+
+The same error models apply to `ValidationProperties.validationErrors` and `ScenarioRunProperties.executionErrors`. This error change adds no route, operation, response status or polling pattern. Per-Action errors, warnings, failure suppression and all other existing features remain available.
+
+This section defines the versioned contract, not deployed implementation or release acceptance. Gateway projection, Action-association evidence, SDK and Portal consumption, and rollout require their own implementation and validation. Generating models does not by itself replace runtime `"-1"` values or prove complete association.
+
+## Retained scenario-configuration validations in 2027-01-01-preview
+
+In `2027-01-01-preview`, each validation of a scenario configuration is a retained, read-only result at `.../configurations/{scenarioConfigurationName}/validations/{validationName}`. Earlier versions keep their existing validation contract.
+
+- `ScenarioConfigurations_Validate` still returns a bodyless `202`. Its `Location` is an operation-bound polling URL, distinct from the retained validation resource. When polling completes, it returns the typed `Validation` result. The POST itself returns an error response only when the request is rejected before a validation is admitted.
+- `RequiresAttention` (for example, a known permission denial) and `NoResolvedResources` are completed verdicts that return the typed result with their details. They are not failed operations. `Succeeded` means the scenario was ready to execute when it was validated, not that it is currently ready or approved.
+- When processing fails or is canceled after admission, polling the `Location` returns a standard Azure error. This is not a synchronous POST rejection. When available, `error.target` is the canonical retained validation ID. The retained result then reports `Failed` or `Canceled`.
+- A retained result's `executionPlanJson` records the plan at validation time. It does not establish which plan a later execution uses.
+- `ScenarioConfigurationValidations_Get` returns `200` with the current representation, including while processing. It is not an LRO polling endpoint. `latest` is an alias for the most recently durably admitted validation and responses carry the canonical ID. `latest` can change when another validation is admitted; it does not identify, or recover, the validation started by a particular request.
+- `ScenarioConfigurationValidations_List` pages retained validations using an opaque `nextLink`. `latest` is not a separate collection entry. Listing does not extend retention.
+
+Retention duration, Portal and SDK consumption, and rollout are outside this contract.
+
 ## Conditional PUT in 2026-11-01
 
 Only `Workspaces_CreateOrUpdate`, `Scenarios_CreateOrUpdate`, and
@@ -637,6 +686,85 @@ title: ChaosManagementClient
 description: Chaos Management Client
 openapi-type: arm
 tag: package-2026-11
+```
+
+### Tag: package-2027-01-preview
+
+These settings apply only when `--tag=package-2027-01-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-2027-01-preview'
+input-file:
+  - preview/2027-01-01-preview/openapi.json
+suppressions:
+  - code: PathForNestedResource
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/discoveries/latest"]
+    reason: This is a read-only singleton discovery resource modeled with the standard TypeSpec singleton("latest") decorator. Its fixed name is latest; inventing an unconstrained discovery-name path parameter would misrepresent the implemented route. ARM API review remains required.
+  - code: TrackedExtensionResourcesAreNotAllowed
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}"].get
+    reason: Not actually a tracked resource, but location property is required to avoid breaking changes
+  - code: RequestSchemaForTrackedResourcesMustHaveTags
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}"].put
+    reason: Not actually a tracked resource, but location property is required to avoid breaking changes
+  - code: TrackedExtensionResourcesAreNotAllowed
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}"].put
+    reason: Not actually a tracked resource, but location property is required to avoid breaking changes
+  - code: TrackedResourcePatchOperation
+    from: openapi.json
+    where: $.definitions.Target
+    reason: Not actually a tracked resource, but location property is required to avoid breaking changes
+  - code: AvoidAdditionalProperties
+    from: openapi.json
+    where: $.definitions.Target.properties.properties
+    reason: Target.properties is an open Record<unknown> in the published 2026-11-01 contract and is unchanged in this preview. Restricting the map would reject existing payload shapes.
+  - code: PostResponseCodes
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}/fixResourcePermissions"].post
+    reason: LRO POST returns 202 with Location header containing a polling URL. The final result is obtained by polling the Location URL, not from the initial POST response.
+  - code: GuidUsage
+    from: openapi.json
+    where: $.definitions["Azure.Core.uuid"].format
+    reason: >-
+      The Azure.Core.uuid scalar is used only for canonical Microsoft Entra
+      identifiers and Azure RBAC role definition GUIDs: ConnectionProperties.principalId
+      (Entra principal/object ID), ConnectionProperties.tenantId (Entra tenant ID), and
+      ActionProperties.recommendedRoles (Azure RBAC role definition GUIDs). These are
+      well-known UUIDs, not free-form resource identifiers. Approved by ARM API reviewer.
+  - code: AllTrackedResourcesMustHaveDelete
+    from: openapi.json
+    where: $.definitions.Workspace
+    reason: False positive - Workspace has a DELETE operation (Workspaces_Delete) at /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}. The linter fails to correlate the definition with its delete operation.
+  - code: TrackedResourcePatchOperation
+    from: openapi.json
+    where: $.definitions.Workspace
+    reason: False positive - Workspace has a PATCH operation (Workspaces_Update) at the same resource path with tags support via WorkspaceUpdate model. The linter fails to correlate the definition with its patch operation.
+  - code: PostResponseCodes
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}/execute"].post
+    reason: LRO POST returns 202 with Location header containing a polling URL. The final result is obtained by polling the Location URL, not from the initial POST response.
+  - code: PostResponseCodes
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}/validate"].post
+    reason: LRO POST returns 202 with Location header containing a polling URL. The final result is obtained by polling the Location URL, not from the initial POST response.
+  - code: PostResponseCodes
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/runs/{runId}/cancel"].post
+    reason: LRO POST returns 202 with Location header containing a polling URL. The final result is obtained by polling the Location URL, not from the initial POST response.
+  - code: PostResponseCodes
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/discover"].post
+    reason: LRO POST returns 202 with Location header containing a polling URL. The final result is obtained by polling the Location URL, not from the initial POST response.
+  - code: PostResponseCodes
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/evaluate"].post
+    reason: LRO POST returns 202 with Location header containing a polling URL. The final result is obtained by polling the Location URL, not from the initial POST response.
+  - code: PostOperationIdContainsUrlVerb
+    from: openapi.json
+    where: $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments/{experimentName}/executions/{executionId}/getExecutionDetails"].post
+    reason: The operationId Experiments_ExecutionDetails is established in previous API versions (2024-11-01-preview, 2025-01-01). Renaming would be a breaking change for existing SDKs.
 ```
 
 ### Tag: package-2026-11
@@ -1339,11 +1467,13 @@ See configuration in [readme.csharp.md](./readme.csharp.md)
 
 ```yaml
 directive:
-  # Locked OAV matches literal path suffixes; both forms keep Windows and POSIX scoped to November.
+  # Locked OAV matches literal path suffixes; both forms keep Windows and POSIX scoped to November and January.
   - suppress: RESPONSE_STATUS_CODE_NOT_IN_EXAMPLE
     from:
       - stable/2026-11-01/openapi.json
       - stable\2026-11-01\openapi.json
+      - preview/2027-01-01-preview/openapi.json
+      - preview\2027-01-01-preview\openapi.json
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}"].put.responses["200"]
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}"].put.responses["201"]
@@ -1352,6 +1482,8 @@ directive:
     from:
       - stable/2026-11-01/openapi.json
       - stable\2026-11-01\openapi.json
+      - preview/2027-01-01-preview/openapi.json
+      - preview\2027-01-01-preview\openapi.json
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}"].put.responses["200"]
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}"].put.responses["201"]
@@ -1360,6 +1492,8 @@ directive:
     from:
       - stable/2026-11-01/openapi.json
       - stable\2026-11-01\openapi.json
+      - preview/2027-01-01-preview/openapi.json
+      - preview\2027-01-01-preview\openapi.json
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}"].put.responses["200"]
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}"].put.responses["201"]

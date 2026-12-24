@@ -211,8 +211,28 @@ model ResourceTargetingCriteria {
 
 @parentResource(ScenarioConfiguration)
 @singleton("latest")
+@removed(Versions.v2027_01_01_preview)
+@renamedFrom(Versions.v2027_01_01_preview, "Validation")
+model LegacyValidation is ProxyResource<ValidationProperties> {
+  ...ResourceNameParameter<
+    Resource = LegacyValidation,
+    KeyName = "validationName",
+    SegmentName = "validations"
+  >;
+}
+
+/**
+ * A retained scenario-configuration validation result.
+ */
+@added(Versions.v2027_01_01_preview)
+@parentResource(ScenarioConfiguration)
 model Validation is ProxyResource<ValidationProperties> {
-  ...ResourceNameParameter<Validation>;
+  ...ResourceNameParameter<
+    Resource = Validation,
+    KeyName = "validationName",
+    SegmentName = "validations",
+    NamePattern = "^(latest|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+  >;
 }
 
 /**
@@ -223,8 +243,17 @@ model ValidationProperties {
   /**
    * The scenario validation status.
    */
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "status")
   @visibility(Lifecycle.Read)
   @lroStatus
+  statusBeforeRetainedReads: LegacyScenarioValidationState;
+
+  /**
+   * The validation status. RequiresAttention and NoResolvedResources are completed verdicts, not processing failures. Failed and Canceled mean that processing ended without a verdict.
+   */
+  @added(Versions.v2027_01_01_preview)
+  @visibility(Lifecycle.Read)
   status: ScenarioValidationState;
 
   /**
@@ -236,6 +265,14 @@ model ValidationProperties {
   /**
    * Execution plan created from validation. This plan will be executed as-is on next scenario execution.
    */
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "executionPlanJson")
+  executionPlanJsonBeforeRetainedReads?: string;
+
+  /**
+   * The execution plan recorded by this validation. It describes the plan at validation time; this retained result does not establish which plan a later scenario execution uses.
+   */
+  @added(Versions.v2027_01_01_preview)
   executionPlanJson?: string;
 
   /**
@@ -310,15 +347,35 @@ model ScenarioErrors {
   /**
    * Any permission errors associated with the scenario run.
    */
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "permission")
   @visibility(Lifecycle.Read)
   @identifiers(#["resourceId"])
+  permissionErrors: PermissionError[];
+
+  /**
+   * Recorded permission error causes for this result. Multiple items can refer to the same resource.
+   */
+  @added(Versions.v2027_01_01_preview)
+  @visibility(Lifecycle.Read)
+  @identifiers(#[])
   permission: PermissionError[];
 
   /**
    * Any resource state errors associated with the scenario run.
    */
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "resource")
   @visibility(Lifecycle.Read)
   @identifiers(#["resourceId"])
+  resourceStateErrors: ResourceStateError[];
+
+  /**
+   * Recorded resource error causes for this result. Multiple items can refer to the same resource.
+   */
+  @added(Versions.v2027_01_01_preview)
+  @visibility(Lifecycle.Read)
+  @identifiers(#[])
   resource: ResourceStateError[];
 }
 
@@ -364,6 +421,14 @@ model PermissionError {
   @added(Versions.v2026_08_01_preview)
   @visibility(Lifecycle.Read)
   errorMessage?: string;
+
+  /**
+   * Authored Actions associated with this specific error cause. Omitted when no association information is available.
+   * This property is omitted from workspace discovery permission warnings.
+   */
+  @added(Versions.v2027_01_01_preview)
+  @visibility(Lifecycle.Read)
+  actionAssociation?: ScenarioErrorActionAssociation;
 }
 
 /**
@@ -396,7 +461,17 @@ model ResourceStateError {
   /**
    * The error code.
    */
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "errorCode")
   @typeChangedFrom(Versions.v2026_11_01, int32)
+  @visibility(Lifecycle.Read)
+  legacyErrorCode: string;
+
+  /**
+   * A Chaos-authored resource error code. This API version returns `UnclassifiedResourceError` instead of the legacy `"-1"` sentinel. Use `errorMessage` for available details about the failure.
+   * Clients must tolerate unknown future string values. This code is not a provider-native code or permission classification and does not establish authorization, successful execution, or cleanup.
+   */
+  @added(Versions.v2027_01_01_preview)
   @visibility(Lifecycle.Read)
   errorCode: string;
 
@@ -411,12 +486,104 @@ model ResourceStateError {
    */
   @visibility(Lifecycle.Read)
   remediationUri: string;
+
+  /**
+   * Authored Actions associated with this specific error cause. Omitted when no association information is available.
+   */
+  @added(Versions.v2027_01_01_preview)
+  @visibility(Lifecycle.Read)
+  actionAssociation?: ScenarioErrorActionAssociation;
+}
+
+/**
+ * Recorded attribution of one error cause to authored scenario Actions. Association does not authorize role assignments or establish successful fault execution or cleanup.
+ */
+@added(Versions.v2027_01_01_preview)
+model ScenarioErrorActionAssociation {
+  /**
+   * Whether the complete contributor set is recorded. Check this first: only Complete makes actions meaningful. Any other value, including an unknown future value, establishes nothing about which authored Actions contributed, whether actions is absent or empty.
+   */
+  @visibility(Lifecycle.Read)
+  status: ScenarioErrorActionAssociationStatus;
+
+  /**
+   * The exact contributor set for this error cause. Interpret it only when status is Complete; an empty set then means it is positively known that no authored Action contributed. For any other status the service omits this property, so an absent or empty set carries no information. Some clients expose an absent collection as empty, so check status before reading this set.
+   */
+  @visibility(Lifecycle.Read)
+  @identifiers(#["actionName", "relation"])
+  actions?: ScenarioErrorActionReference[];
+}
+
+/**
+ * An authored Action that contributed to a specific error cause in this result.
+ */
+@added(Versions.v2027_01_01_preview)
+model ScenarioErrorActionReference {
+  /**
+   * The exact ScenarioAction.name from the scenario definition snapshot used to produce this result, not the provider fault/version actionId or a name resolved from the current mutable scenario.
+   */
+  @visibility(Lifecycle.Read)
+  actionName: string;
+
+  /**
+   * How the Action contributed to this error cause. An unknown relation must not be interpreted as evidence that the Action executed.
+   */
+  @visibility(Lifecycle.Read)
+  relation: ScenarioErrorActionRelation;
+}
+
+/**
+ * Availability of the complete authored-Action contributor set for an error cause.
+ */
+@added(Versions.v2027_01_01_preview)
+union ScenarioErrorActionAssociationStatus {
+  string,
+
+  /**
+   * The complete contributor set is recorded in actions. An empty set means it is positively known that no authored Action contributed.
+   */
+  Complete: "Complete",
+
+  /**
+   * The complete contributor set cannot be determined. The service omits actions; an absent or empty set carries no information.
+   */
+  Indeterminate: "Indeterminate",
+
+  /**
+   * Contributor evidence was not recorded for this result. The service omits actions; an absent or empty set carries no information.
+   */
+  NotRecorded: "NotRecorded",
+}
+
+/**
+ * The stage in which an authored Action contributed to an error cause.
+ */
+@added(Versions.v2027_01_01_preview)
+union ScenarioErrorActionRelation {
+  string,
+
+  /**
+   * Validation of the Action contributed to the error. This does not imply that the Action executed.
+   */
+  Validated: "Validated",
+
+  /**
+   * An actual execution attempt of the Action contributed to the error. This does not imply that the fault took effect.
+   */
+  Executed: "Executed",
+
+  /**
+   * A prerequisite of the Action contributed to the error. This does not imply that the Action was dispatched.
+   */
+  Requirement: "Requirement",
 }
 
 /**
  * Enum of the scenario validation state.
  */
-union ScenarioValidationState {
+@removed(Versions.v2027_01_01_preview)
+@renamedFrom(Versions.v2027_01_01_preview, "ScenarioValidationState")
+union LegacyScenarioValidationState {
   string,
 
   /**
@@ -463,6 +630,64 @@ union ScenarioValidationState {
    */
   @lroSucceeded
   Succeeded: "Succeeded",
+}
+
+/**
+ * The status of a scenario-configuration validation.
+ */
+@added(Versions.v2027_01_01_preview)
+union ScenarioValidationState {
+  string,
+
+  /**
+   * The scenario validation is in a resolving state.
+   */
+  Resolving: "Resolving",
+
+  /**
+   * The scenario validation is in a generating state.
+   */
+  Generating: "Generating",
+
+  /**
+   * The scenario validation is in a validating state.
+   */
+  Validating: "Validating",
+
+  /**
+   * The scenario validation has been accepted.
+   */
+  Accepted: "Accepted",
+
+  /**
+   * The scenario validation has not yet started.
+   */
+  NotStarted: "NotStarted",
+
+  /**
+   * Validation completed and found issues that require attention, such as a known permission denial. Read validationErrors for details. This is a completed verdict, not a processing failure.
+   */
+  RequiresAttention: "RequiresAttention",
+
+  /**
+   * Validation completed and found no resources to perform fault behaviors against. This is a completed verdict, not a processing failure.
+   */
+  NoResolvedResources: "NoResolvedResources",
+
+  /**
+   * Validation completed successfully and the scenario was ready to execute when it was validated. This does not establish current readiness or approval.
+   */
+  Succeeded: "Succeeded",
+
+  /**
+   * Validation processing failed before producing a verdict. Read errors for available diagnostics.
+   */
+  Failed: "Failed",
+
+  /**
+   * Validation processing was canceled before producing a verdict.
+   */
+  Canceled: "Canceled",
 }
 
 /**
