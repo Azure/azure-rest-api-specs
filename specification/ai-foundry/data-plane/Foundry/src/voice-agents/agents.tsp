@@ -232,6 +232,10 @@ model VoiceAgentLiveDefinition extends VoiceAgentBaseDefinition {
   @doc("Startup audio formats and output voice, plus input noise reduction and echo cancellation. With `transport=webrtc`, SDP negotiates the media format and `format` is not used.")
   audio?: VoiceAgentLiveAudioConfig;
 
+  @doc("Optional video settings. Video input is off by default. Turning it on is in preview and requires `VoiceAgents=V1Preview`.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  video?: VoiceAgentLiveVideoConfig;
+
   @doc("""
     Delegation settings. Omit for client mode. For `self_deployed`, responses.model is a backend deployment name in the
     Live resource, not a model catalog ID. For `managed`, responses.model is one of the managed model's Responses
@@ -264,6 +268,25 @@ model VoiceAgentLiveAudioInputConfig {
     uses the server reference even when `reference_source` is `client`.
     """)
   echo_cancellation?: VoiceAgentEchoCancellation | null;
+}
+
+@doc("Live video settings.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveVideoConfig {
+  @doc("The video that callers send, such as a camera or a shared screen.")
+  input?: VoiceAgentLiveVideoInputConfig;
+}
+
+@doc("Video input for a Live voice agent, sent as WebRTC media with `transport=webrtc`.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentLiveVideoInputConfig {
+  @doc("""
+    Whether callers may send video to the GPT Live model. A session can turn it off with the `video` query parameter,
+    but cannot turn it on. `true` requires `model_type` `self_deployed` and `responses` delegation, and cannot be
+    combined with input noise reduction, echo cancellation or an avatar; the service rejects such a definition with
+    `400`. A session whose effective `store` is `true` cannot take video.
+    """)
+  enabled?: boolean = false;
 }
 
 // Generate the concrete models for SDK-specific subtype dispatch.

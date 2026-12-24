@@ -6077,7 +6077,7 @@
       "get": {
         "operationId": "VoiceAgentLiveWebSocket_connectLiveVoiceAgent",
         "summary": "Connect to a GPT Live voice agent",
-        "description": "Opens a Live session from the agent definition; clients wait for session.started.\nWith transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.\nWith an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with\nsession.avatar.connect before any other event, and session.started follows once the avatar is connected.\nDo not negotiate the realtime WebSocket subprotocol on this route.\nsession.update changes backend settings, not the Foundry delegation target.\nFoundry translates validated [thinking]/[commentary] sections into session.thinking.append/\nsession.commentary.append; permitted backend events use response.event.\nCredentials and private reasoning are not forwarded.\nresponse.item.create and response.create are Responses-delegation-only commands.\nThe `VoiceAgents=V1Preview` opt-in is required only when the agent's definition uses a preview feature: an\navatar, or input noise reduction or echo cancellation.",
+        "description": "Opens a Live session from the agent definition; clients wait for session.started.\nWith transport=webrtc, clients first send rtc.call.sdp.create and receive rtc.call.sdp.created.\nWith an avatar, session.avatar.configured comes first (after rtc.call.sdp.created); clients answer with\nsession.avatar.connect before any other event, and session.started follows once the avatar is connected.\nDo not negotiate the realtime WebSocket subprotocol on this route.\nsession.update changes backend settings, not the Foundry delegation target.\nFoundry translates validated [thinking]/[commentary] sections into session.thinking.append/\nsession.commentary.append; permitted backend events use response.event.\nCredentials and private reasoning are not forwarded.\nresponse.item.create and response.create are Responses-delegation-only commands.\nThe `VoiceAgents=V1Preview` opt-in is required only when the agent's definition uses a preview feature: an\navatar, input noise reduction or echo cancellation, or video input.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -6144,10 +6144,20 @@
             "explode": false
           },
           {
+            "name": "video",
+            "in": "query",
+            "required": false,
+            "description": "Send `false` to turn video input off for this session. If omitted, the session uses the agent's\n`video.input.enabled`. This parameter cannot turn video on: with `true`, an agent whose setting is off fails the\nhandshake with `400` and code `video_not_enabled`. Any other value, or a repeated parameter, also fails with `400`.",
+            "schema": {
+              "type": "boolean"
+            },
+            "explode": false
+          },
+          {
             "name": "transport",
             "in": "query",
             "required": false,
-            "description": "Selects how audio is exchanged. With `webrtc`, audio is WebRTC media and this WebSocket carries the SDP\nexchange and all other Live events: send one `rtc.call.sdp.create` with an audio-only offer as the first\nmessage, without a data channel. A failed negotiation sends an `error` with code `webrtc_negotiation_failed`.",
+            "description": "Selects how audio is exchanged. With `webrtc`, audio is WebRTC media and this WebSocket carries the SDP\nexchange and all other Live events: send one `rtc.call.sdp.create` as the first message, with an offer that has\nno data channel, and has video only when video input is on for the session. A failed negotiation sends an\n`error` with code `webrtc_negotiation_failed`; `sdp_offer` lists the codes for video that the session cannot take.",
             "schema": {
               "$ref": "#/components/schemas/VoiceAgentTransport",
               "default": "websocket"
@@ -113965,7 +113975,7 @@
           },
           "sdp_offer": {
             "type": "string",
-            "description": "The complete SDP offer, sent after ICE gathering. It must contain audio and no data channel or video."
+            "description": "The complete SDP offer, sent after ICE gathering. It must contain audio and no data channel. When video input is\non for the session, it may also contain one video section, which must be send-only and include H.264. An invalid\noffer fails with code `webrtc_negotiation_failed`. If the session cannot take video, an offer with any video\nsection, whatever its direction, instead gets an `error` with type `invalid_request_error`, param `sdp_offer` and\nthe first of these codes that applies. The WebSocket then closes without starting a session.\n- `video_not_enabled`: video input is off for the session, as it always is for a managed model.\n- `video_store_conflict`: the session's effective `store` is `true`.\n- `video_model_not_supported`: the deployment's model has no video input."
           }
         },
         "allOf": [
@@ -114142,6 +114152,15 @@
           "audio": {
             "$ref": "#/components/schemas/VoiceAgentLiveAudioConfig",
             "description": "Startup audio formats and output voice, plus input noise reduction and echo cancellation. With `transport=webrtc`, SDP negotiates the media format and `format` is not used."
+          },
+          "video": {
+            "$ref": "#/components/schemas/VoiceAgentLiveVideoConfig",
+            "description": "Optional video settings. Video input is off by default. Turning it on is in preview and requires `VoiceAgents=V1Preview`.",
+            "x-ms-foundry-meta": {
+              "required_previews": [
+                "VoiceAgents=V1Preview"
+              ]
+            }
           },
           "delegation": {
             "$ref": "#/components/schemas/VoiceAgentLiveDelegation",
@@ -114807,6 +114826,37 @@
           }
         },
         "description": "Live session resource reported to Foundry clients. GPT Live runs native client delegation for foundry_managed_agent sessions; Foundry reports the effective owner."
+      },
+      "VoiceAgentLiveVideoConfig": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/VoiceAgentLiveVideoInputConfig",
+            "description": "The video that callers send, such as a camera or a shared screen."
+          }
+        },
+        "description": "Live video settings.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
+      },
+      "VoiceAgentLiveVideoInputConfig": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether callers may send video to the GPT Live model. A session can turn it off with the `video` query parameter,\nbut cannot turn it on. `true` requires `model_type` `self_deployed` and `responses` delegation, and cannot be\ncombined with input noise reduction, echo cancellation or an avatar; the service rejects such a definition with\n`400`. A session whose effective `store` is `true` cannot take video.",
+            "default": false
+          }
+        },
+        "description": "Video input for a Live voice agent, sent as WebRTC media with `transport=webrtc`.",
+        "x-ms-foundry-meta": {
+          "required_previews": [
+            "VoiceAgents=V1Preview"
+          ]
+        }
       },
       "VoiceAgentLlmGeneratedGreetingConfig": {
         "type": "object",

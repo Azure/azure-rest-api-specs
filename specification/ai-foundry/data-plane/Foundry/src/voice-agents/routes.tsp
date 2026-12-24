@@ -129,7 +129,7 @@ interface VoiceAgentLiveWebSocket {
    * Credentials and private reasoning are not forwarded.
    * response.item.create and response.create are Responses-delegation-only commands.
    * The `VoiceAgents=V1Preview` opt-in is required only when the agent's definition uses a preview feature: an
-   * avatar, or input noise reduction or echo cancellation.
+   * avatar, input noise reduction or echo cancellation, or video input.
    */
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "The successful WebSocket 101 upgrade has no HTTP entity body."
   @summary("Connect to a GPT Live voice agent")
@@ -157,9 +157,17 @@ interface VoiceAgentLiveWebSocket {
       @query store?: boolean;
 
       /**
+       * Send `false` to turn video input off for this session. If omitted, the session uses the agent's
+       * `video.input.enabled`. This parameter cannot turn video on: with `true`, an agent whose setting is off fails the
+       * handshake with `400` and code `video_not_enabled`. Any other value, or a repeated parameter, also fails with `400`.
+       */
+      @query video?: boolean;
+
+      /**
        * Selects how audio is exchanged. With `webrtc`, audio is WebRTC media and this WebSocket carries the SDP
-       * exchange and all other Live events: send one `rtc.call.sdp.create` with an audio-only offer as the first
-       * message, without a data channel. A failed negotiation sends an `error` with code `webrtc_negotiation_failed`.
+       * exchange and all other Live events: send one `rtc.call.sdp.create` as the first message, with an offer that has
+       * no data channel, and has video only when video input is on for the session. A failed negotiation sends an
+       * `error` with code `webrtc_negotiation_failed`; `sdp_offer` lists the codes for video that the session cannot take.
        */
       @query transport?: VoiceAgentTransport = VoiceAgentTransport.websocket;
     },

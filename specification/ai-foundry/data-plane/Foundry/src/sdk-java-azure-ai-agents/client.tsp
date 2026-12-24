@@ -641,6 +641,11 @@ using Azure.AI.Projects;
   VoiceAgentLiveAudioInputConfig,
   "VoiceAgentLiveAudioInputConfiguration"
 );
+@@clientName(VoiceAgentLiveVideoConfig, "VoiceAgentLiveVideoConfiguration");
+@@clientName(
+  VoiceAgentLiveVideoInputConfig,
+  "VoiceAgentLiveVideoInputConfiguration"
+);
 @@clientName(VoiceAgentAudioOutputConfig, "VoiceAgentAudioOutputConfiguration");
 @@clientName(VoiceAgentVoiceConfig.prefer_locales, "preferredLocales");
 @@clientName(VoiceAgentAvatarConfig, "VoiceAgentAvatarConfiguration");

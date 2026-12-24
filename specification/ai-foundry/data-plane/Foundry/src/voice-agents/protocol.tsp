@@ -1224,7 +1224,16 @@ namespace Azure.AI.Projects {
     @doc("An optional client-generated event identifier.")
     event_id?: string;
 
-    @doc("The complete SDP offer, sent after ICE gathering. It must contain audio and no data channel or video.")
+    @doc("""
+      The complete SDP offer, sent after ICE gathering. It must contain audio and no data channel. When video input is
+      on for the session, it may also contain one video section, which must be send-only and include H.264. An invalid
+      offer fails with code `webrtc_negotiation_failed`. If the session cannot take video, an offer with any video
+      section, whatever its direction, instead gets an `error` with type `invalid_request_error`, param `sdp_offer` and
+      the first of these codes that applies. The WebSocket then closes without starting a session.
+      - `video_not_enabled`: video input is off for the session, as it always is for a managed model.
+      - `video_store_conflict`: the session's effective `store` is `true`.
+      - `video_model_not_supported`: the deployment's model has no video input.
+      """)
     sdp_offer: string;
   }
 

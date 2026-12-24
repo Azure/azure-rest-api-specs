@@ -213,6 +213,16 @@ namespace Azure.AI.Projects {
     "csharp"
   );
   @@clientName(
+    VoiceAgentLiveVideoConfig,
+    "VoiceAgentLiveVideoConfiguration",
+    "csharp"
+  );
+  @@clientName(
+    VoiceAgentLiveVideoInputConfig,
+    "VoiceAgentLiveVideoInputConfiguration",
+    "csharp"
+  );
+  @@clientName(
     VoiceAgentAudioOutputConfig,
     "VoiceAgentAudioOutputConfiguration",
     "csharp"
