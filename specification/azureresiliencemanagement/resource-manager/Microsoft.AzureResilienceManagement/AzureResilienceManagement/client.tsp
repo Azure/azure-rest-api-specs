@@ -408,3 +408,63 @@ model ResiliencyAgentResponseCreateOrUpdateContent {
   ResiliencyAgentResponseCreateOrUpdateContent,
   "javascript"
 );
+
+// The agent contract continues listItems paging with POST at nextLink.
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "The agent base type contract continues listItems paging with POST at nextLink."
+@@Azure.ClientGenerator.Core.Legacy.nextLinkVerb(
+  ResiliencyAgentConversations.listItems,
+  "POST"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "The agent base type contract continues listItems paging with POST at nextLink."
+@@Azure.ClientGenerator.Core.Legacy.nextLinkVerb(
+  ResiliencyAgentResponses.listItems,
+  "POST"
+);
+
+// CSharp: AZC0031 — *Definition is reserved
+@@clientName(
+  ResiliencyAgentDefinition,
+  "ResiliencyAgentModelSettings",
+  "csharp"
+);
+@@clientName(
+  ResiliencyAgentDefinition.modelDeploymentRef,
+  "modelDeploymentReference",
+  "csharp"
+);
+@@clientName(
+  ResiliencyAgentConversationResource,
+  "ResiliencyAgentConversation",
+  "csharp"
+);
+// CSharp: AZC0030 — *Response -> *Result
+@@clientName(
+  ResiliencyAgentResponseResource,
+  "ResiliencyAgentResult",
+  "csharp"
+);
+@@clientName(
+  ResiliencyAgentConversationFileResource,
+  "ResiliencyAgentConversationFile",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Keep PATCH metadata under Properties so the update shape mirrors the resource."
+@@clientOption(
+  ResiliencyAgentConversationUpdateProperties,
+  "disable-safe-flatten",
+  true,
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Keep PATCH metadata under Properties so the update shape mirrors the resource."
+@@clientOption(
+  ResiliencyAgentResponseUpdateProperties,
+  "disable-safe-flatten",
+  true,
+  "csharp"
+);
+@@alternateType(
+  ResiliencyAgentConversationFileResource.etag,
+  Azure.Core.eTag,
+  "csharp"
+);
+@@alternateType(AgentIdentity.id, Azure.Core.uuid, "csharp");
