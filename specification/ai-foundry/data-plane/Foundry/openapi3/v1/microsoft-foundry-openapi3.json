@@ -113927,6 +113927,11 @@
           "type": {
             "$ref": "#/components/schemas/VoiceAgentGreetingMode",
             "description": "The greeting mode."
+          },
+          "user_speech_handling": {
+            "$ref": "#/components/schemas/VoiceAgentGreetingUserSpeechHandling",
+            "description": "How caller speech during the greeting is handled. Defaults to `interrupt`.\nClient cancellation (`response.cancel` in Realtime) and disconnection are unaffected.",
+            "default": "interrupt"
           }
         },
         "discriminator": {
@@ -113952,6 +113957,22 @@
           }
         ],
         "description": "The greeting modes supported by a voice agent."
+      },
+      "VoiceAgentGreetingUserSpeechHandling": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "interrupt",
+              "defer",
+              "ignore"
+            ]
+          }
+        ],
+        "description": "How caller speech during a voice agent greeting is handled."
       },
       "VoiceAgentHandoffAbortReason": {
         "type": "string",
