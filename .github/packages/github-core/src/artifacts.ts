@@ -228,7 +228,7 @@ function parseResolvedArtifactName(
     metadata && typeof metadata === "object" && "name" in metadata
       ? (metadata as ArtifactValue).name
       : requestedArtifactName;
-  const escapedArtifactName = requestedArtifactName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escapedArtifactName = RegExp.escape(requestedArtifactName);
   const failedArtifactPattern = new RegExp(`^${escapedArtifactName}-FailedAttempt\\d+$`);
   if (
     typeof resolvedArtifactName !== "string" ||
@@ -259,7 +259,7 @@ function getArtifactAttempt(
     }
     return attempt;
   }
-  const escapedArtifactName = requestedArtifactName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escapedArtifactName = RegExp.escape(requestedArtifactName);
   const match = artifact.name.match(
     new RegExp(`^${escapedArtifactName}-FailedAttempt([1-9]\\d*)$`),
   );
@@ -456,9 +456,7 @@ export async function resolveAzurePipelineArtifactPair({
   const exactArtifacts = artifacts.filter(
     (artifact) => artifact.name === firstArtifactName || artifact.name === secondArtifactName,
   );
-  const escapedArtifactNames = artifactNames.map((name) =>
-    name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-  );
+  const escapedArtifactNames = artifactNames.map((name) => RegExp.escape(name));
   const hasFailedArtifacts = artifacts.some((artifact) =>
     escapedArtifactNames.some((name) =>
       new RegExp(`^${name}-FailedAttempt[1-9]\\d*$`).test(artifact.name),
