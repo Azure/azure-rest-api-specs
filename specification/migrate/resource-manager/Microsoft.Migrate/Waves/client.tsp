@@ -202,6 +202,72 @@ namespace Microsoft.Migrate {
 // getSummary name loses its task context and can collide with other SDK extensions.
 @@clientName(Tasks.getSummary, "getMigrateTaskSummary", "csharp");
 
+// Task resources add accessors to ResourceGroupResource. The service's short
+// Task name loses migration context there; qualify the resource and its model
+// family so callers do not confuse them with other SDKs or System.Threading.Tasks.
+@@clientName(Task, "MigrationTask", "csharp");
+@@clientName(TaskProperties, "MigrationTaskProperties", "csharp");
+@@clientName(TaskType, "MigrationTaskType", "csharp");
+@@clientName(TaskScope, "MigrationTaskScope", "csharp");
+@@clientName(TaskSummaryRequest, "MigrationTaskSummaryContent", "csharp");
+@@clientName(TaskSummaryResponse, "MigrationTaskSummaryResult", "csharp");
+@@clientName(TaskSummaryItem, "MigrationTaskSummaryItem", "csharp");
+@@clientName(TaskStatusCounts, "MigrationTaskStatusCounts", "csharp");
+@@clientName(TaskStatusCountMap, "MigrationTaskStatusCountMap", "csharp");
+
+// These service actions also extend ResourceGroupResource. Their original
+// generic verbs omit the migration-entity or wave-plan workflow at the call site.
+@@clientName(
+  MigrateProjects.refreshEntities,
+  "refreshMigrationEntities",
+  "csharp"
+);
+@@clientName(MigrateProjects.fetchSasUri, "fetchWavePlanSasUri", "csharp");
+
+// The service abbreviates Azure Resource Graph as ARG; otherwise safe flattening
+// publishes ArgQuery, which reads as a generic argument rather than a query source.
+@@clientName(WaveProperties.arg, "resourceGraph", "csharp");
+
+// Service Date/Time names otherwise become noun or future-tense On properties
+// for completed events. Use event verbs in C# without changing the wire fields.
+@@clientName(TaskProperties.completionDate, "completedOn", "csharp");
+@@clientName(WaveProperties.plannedCompletionDate, "plannedEndsOn", "csharp");
+@@clientName(WaveProperties.actualStartDate, "actualStartedOn", "csharp");
+@@clientName(
+  MigrationEntityProperties.executionStartDate,
+  "executionStartedOn",
+  "csharp"
+);
+@@clientName(
+  MigrationEntityGroupProperties.executionStartDate,
+  "executionStartedOn",
+  "csharp"
+);
+@@clientName(RunbookExecutionProperties.startTime, "startedOn", "csharp");
+@@clientName(RunbookExecutionProperties.endTime, "endedOn", "csharp");
+
+// Retain the service patch's properties envelope: automatic projection of its
+// sole status member otherwise publishes the redundant RunbookExecutionPatchStatus.
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the C# patch properties envelope instead of flattening its status"
+@@clientOption(
+  RunbookExecutionPatchProperties,
+  "disable-safe-flatten",
+  true,
+  "csharp"
+);
+
+// The service's Strategy is specifically a migration strategy; the unqualified
+// name would be ambiguous when importing multiple management model namespaces.
+@@clientName(Strategy, "MigrationStrategy", "csharp");
+
+// This base model is used directly in the public migration properties contract.
+// The service's Base suffix describes inheritance, not the data exposed to callers.
+@@clientName(
+  MigrationSpecificPropertiesBase,
+  "MigrationSpecificProperties",
+  "csharp"
+);
+
 // The service union spells VM in capitals. Apply C# acronym casing to public
 // members without changing the AzureVM and SourceVM discriminator strings.
 @@clientName(ScriptExecutionLocation.AzureVM, "AzureVm", "csharp");
