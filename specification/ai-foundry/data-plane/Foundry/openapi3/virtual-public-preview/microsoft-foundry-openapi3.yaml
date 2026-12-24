@@ -96758,10 +96758,12 @@ components:
             - llm_generated
       description: The greeting modes supported by a voice agent.
     VoiceAgentHandoffAbortReason:
-      type: string
-      enum:
-        - user_interruption
-        - error
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - user_interruption
+            - error
       description: Why a server-managed handoff ended before target commit.
     VoiceAgentHandoffCondition:
       type: object
@@ -96876,10 +96878,12 @@ components:
           default: false
       description: Non-sensitive topology metadata for one compiled handoff node.
     VoiceAgentHandoffPipelineFamily:
-      type: string
-      enum:
-        - cascaded
-        - realtime
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - cascaded
+            - realtime
       description: The immutable pipeline family selected for a voice-agent handoff graph.
     VoiceAgentHandoffPolicy:
       type: object
@@ -96899,14 +96903,16 @@ components:
           description: The maximum number of attempted handoffs, from 1 through 100. If omitted, the service uses `max_transfers`. The service requires this value to be greater than or equal to `max_transfers`.
       description: Session-wide limits shared by all handoff conditions in one Voice Agent session.
     VoiceAgentHandoffReasoningEffort:
-      type: string
-      enum:
-        - none
-        - minimal
-        - low
-        - medium
-        - high
-        - xhigh
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - none
+            - minimal
+            - low
+            - medium
+            - high
+            - xhigh
       description: Reasoning effort applied by a compatible handoff-node model.
     VoiceAgentHandoffState:
       type: object
@@ -96964,10 +96970,12 @@ components:
           description: The compiled handoff edges.
       description: The effective topology and runtime state of a voice-agent handoff graph.
     VoiceAgentHandoffTargetResponse:
-      type: string
-      enum:
-        - auto
-        - none
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - auto
+            - none
       description: Whether Voice Live automatically starts a response after a handoff target becomes active.
     VoiceAgentHandoffVoiceAdaptation:
       type: object

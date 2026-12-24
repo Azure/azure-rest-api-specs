@@ -113944,10 +113944,17 @@
         "description": "The greeting modes supported by a voice agent."
       },
       "VoiceAgentHandoffAbortReason": {
-        "type": "string",
-        "enum": [
-          "user_interruption",
-          "error"
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "user_interruption",
+              "error"
+            ]
+          }
         ],
         "description": "Why a server-managed handoff ended before target commit."
       },
@@ -114107,10 +114114,17 @@
         "description": "Non-sensitive topology metadata for one compiled handoff node."
       },
       "VoiceAgentHandoffPipelineFamily": {
-        "type": "string",
-        "enum": [
-          "cascaded",
-          "realtime"
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "cascaded",
+              "realtime"
+            ]
+          }
         ],
         "description": "The immutable pipeline family selected for a voice-agent handoff graph."
       },
@@ -114136,14 +114150,21 @@
         "description": "Session-wide limits shared by all handoff conditions in one Voice Agent session."
       },
       "VoiceAgentHandoffReasoningEffort": {
-        "type": "string",
-        "enum": [
-          "none",
-          "minimal",
-          "low",
-          "medium",
-          "high",
-          "xhigh"
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ]
+          }
         ],
         "description": "Reasoning effort applied by a compatible handoff-node model."
       },
@@ -114223,10 +114244,17 @@
         "description": "The effective topology and runtime state of a voice-agent handoff graph."
       },
       "VoiceAgentHandoffTargetResponse": {
-        "type": "string",
-        "enum": [
-          "auto",
-          "none"
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "auto",
+              "none"
+            ]
+          }
         ],
         "description": "Whether Voice Live automatically starts a response after a handoff target becomes active."
       },

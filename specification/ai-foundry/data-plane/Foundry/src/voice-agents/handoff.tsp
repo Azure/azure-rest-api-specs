@@ -20,17 +20,35 @@ scalar VoiceAgentHandoffNodeReference extends string;
 
 @doc("Whether Voice Live automatically starts a response after a handoff target becomes active.")
 union VoiceAgentHandoffTargetResponse {
+  string,
+
+  @doc("Start a response automatically after the handoff target becomes active.")
   auto: "auto",
+
+  @doc("Do not start a response automatically.")
   none: "none",
 }
 
 @doc("Reasoning effort applied by a compatible handoff-node model.")
 union VoiceAgentHandoffReasoningEffort {
+  string,
+
+  @doc("Disable model reasoning.")
   none: "none",
+
+  @doc("Use minimal reasoning effort.")
   minimal: "minimal",
+
+  @doc("Use low reasoning effort.")
   low: "low",
+
+  @doc("Use medium reasoning effort.")
   medium: "medium",
+
+  @doc("Use high reasoning effort.")
   high: "high",
+
+  @doc("Use extra-high reasoning effort.")
   xhigh: "xhigh",
 }
 
@@ -156,7 +174,12 @@ model VoiceAgentHandoffPolicy {
 
 @doc("The immutable pipeline family selected for a voice-agent handoff graph.")
 union VoiceAgentHandoffPipelineFamily {
+  string,
+
+  @doc("Cascaded speech-to-text, chat model, and text-to-speech pipeline.")
   cascaded: "cascaded",
+
+  @doc("End-to-end multimodal realtime model pipeline.")
   realtime: "realtime",
 }
 
@@ -294,7 +317,12 @@ model VoiceAgentServerEventSessionHandoffCompleted
 
 @doc("Why a server-managed handoff ended before target commit.")
 union VoiceAgentHandoffAbortReason {
+  string,
+
+  @doc("The pending handoff was cancelled because the user interrupted before commit.")
   user_interruption: "user_interruption",
+
+  @doc("The handoff ended because of a runtime or target-preparation error.")
   error: "error",
 }
 
