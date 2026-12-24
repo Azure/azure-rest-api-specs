@@ -38,3 +38,26 @@ using Playwright.Management;
 @@clientName(EnablementStatus, "PlaywrightEnablementStatus", "csharp");
 @@clientName(FreeTrialProperties, "PlaywrightFreeTrialProperties", "csharp");
 @@clientName(FreeTrialState, "PlaywrightFreeTrialState", "csharp");
+
+// The service model abbreviates authentication; expand the C# type name without changing the wire contract.
+@@clientName(WebBotAuthSettings, "WebBotAuthenticationSettings", "csharp");
+// The update model also inherits the service abbreviation, which would otherwise appear in the public C# API.
+@@clientName(
+  WebBotAuthSettingsUpdate,
+  "WebBotAuthenticationSettingsUpdate",
+  "csharp"
+);
+// Expand the signing-key type's service abbreviation consistently with the authentication settings.
+@@clientName(WebBotAuthSigningKey, "WebBotAuthenticationSigningKey", "csharp");
+// Preserve the webBotAuth JSON name while expanding the public C# property and model-factory parameter.
+@@clientName(
+  PlaywrightWorkspaceProperties.webBotAuth,
+  "WebBotAuthentication",
+  "csharp"
+);
+// PATCH declares a separate property, so it needs the same C# rename to avoid retaining the abbreviated API.
+@@clientName(
+  PlaywrightWorkspacePatchProperties.webBotAuth,
+  "WebBotAuthentication",
+  "csharp"
+);
