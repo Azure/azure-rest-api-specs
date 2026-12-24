@@ -14,7 +14,8 @@ namespace Microsoft.Migrate;
 @added(ApiVersions.v2026_06_01_preview)
 model GetWavePlansRequest {
   @doc("The assessment ARM ID to scope the listing to.")
-  assessmentArmId: string;
+  @typeChangedFrom(ApiVersions.v2026_09_01_preview, string)
+  assessmentArmId: armResourceIdentifier;
 
   @doc("The optional migration path filter. When omitted, plans across all migration paths are returned.")
   migrationPath?: string;

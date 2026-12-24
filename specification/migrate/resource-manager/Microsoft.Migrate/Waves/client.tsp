@@ -15,6 +15,8 @@ using Microsoft.Migrate;
 // provide write-specific models that omit those fields so SDK users see a clean API.
 // Pattern: https://github.com/Azure/azure-rest-api-specs/pull/42784
 
+@@clientName(Microsoft.Migrate, "MigrateMgmtClient", "python");
+
 #suppress "@azure-tools/typespec-azure-resource-manager/missing-operations-endpoint" "Operations API is defined in a separate spec for Microsoft.Migrate namespace"
 namespace Microsoft.Migrate {
   // ===== Task create-specific models =====
@@ -65,6 +67,15 @@ namespace Microsoft.Migrate {
 }
 
 // C# client naming customizations.
+@@clientName(OperationError, "MigrationError", "csharp");
+@@clientName(
+  OperationErrorMessageParameter,
+  "MigrationErrorMessageArgument",
+  "csharp"
+);
+@@clientName(OperationError.timestamp, "OccurredOn", "csharp");
+@@clientName(WaveDependency.reasons, "Reason", "csharp");
+@@clientName(WaveInventory, "WaveInventoryContent", "csharp");
 @@clientName(ArtifactUploadUrlRequest, "ArtifactUploadUrlContent", "csharp");
 @@clientName(ArtifactUploadUrlResponse, "ArtifactUploadUrlResult", "csharp");
 @@clientName(ArtifactUploadUrlResponse.uploadUrl, "uploadUri", "csharp");
@@ -124,3 +135,51 @@ namespace Microsoft.Migrate {
 );
 
 @@alternateType(Tasks.create::parameters.resource, TaskCreate, "javascript");
+
+@@clientName(
+  ArtifactProperties.wavePlanConfigArtifactId,
+  "WavePlanConfigurationArtifactId",
+  "csharp"
+);
+@@clientName(
+  MigrateProjects.importWavePlanConfig,
+  "ImportWavePlanConfiguration",
+  "csharp"
+);
+@@clientName(
+  ImportWavePlanConfigRequest,
+  "ImportWavePlanConfigurationContent",
+  "csharp"
+);
+@@clientName(
+  ImportWavePlanConfigResponse,
+  "ImportWavePlanConfigurationResult",
+  "csharp"
+);
+@@clientName(
+  RefreshWavePlanStatusRequest,
+  "RefreshWavePlanStatusContent",
+  "csharp"
+);
+@@clientName(
+  RefreshWavePlanStatusResponse,
+  "RefreshWavePlanStatusResult",
+  "csharp"
+);
+@@clientName(ValidateWavePlanRequest, "ValidateWavePlanContent", "csharp");
+@@clientName(ValidateWavePlanResponse, "ValidateWavePlanResult", "csharp");
+@@clientName(
+  ValidateWavePlanResponse.workloadsImportedCount,
+  "ValidatedWorkloadCount",
+  "csharp"
+);
+@@clientName(
+  ExportWorkloadConfigurationResponse,
+  "ExportWorkloadConfigurationResult",
+  "csharp"
+);
+@@clientName(
+  ValidateWorkloadConfigurationResponse,
+  "ValidateWorkloadConfigurationResult",
+  "csharp"
+);

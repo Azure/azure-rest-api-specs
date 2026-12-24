@@ -14,7 +14,8 @@ namespace Microsoft.Migrate;
 @added(ApiVersions.v2026_06_01_preview)
 model ImportWavePlanRequest {
   @doc("The assessment ARM ID to scope the import to.")
-  assessmentArmId: string;
+  @typeChangedFrom(ApiVersions.v2026_09_01_preview, string)
+  assessmentArmId: armResourceIdentifier;
 
   @doc("The migration path identifying the existing wave plan being amended.")
   migrationPath: string;
