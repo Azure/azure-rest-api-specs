@@ -112,6 +112,38 @@ using Microsoft.ContainerService;
   exact("ApiBreakingChange"),
   "csharp"
 );
+@@clientName(UpgradeIssueType.PDBConstraint, exact("PdbConstraint"), "csharp");
+@@clientName(
+  UpgradeIssueType.NodeImageOutOfSLA,
+  exact("NodeImageOutOfSla"),
+  "csharp"
+);
+@@clientName(NvidiaDriverMode.DRA, exact("Dra"), "csharp");
+@@clientName(
+  AgentPoolNetworkProfile.nodePublicIPPrefixIDs,
+  "NodePublicIPPrefixIds",
+  "csharp"
+);
+@@clientName(
+  AgentPoolNICPublicIPAddressConfiguration.publicIPPrefixID,
+  "PublicIPPrefixId",
+  "csharp"
+);
+@@clientName(
+  DisconnectToleranceProfile.enabled,
+  "IsDisconnectToleranceEnabled",
+  "csharp"
+);
+@@clientName(
+  ManagedClusterProperties.enableNodeHardening,
+  "IsNodeHardeningEnabled",
+  "csharp"
+);
+@@clientName(
+  AgentPoolNetworkInterface.enableAcceleratedNetworking,
+  "IsAcceleratedNetworkingEnabled",
+  "csharp"
+);
 @@clientName(
   ManagedClusterAgentSandboxProfile.enabled,
   "IsAgentSandboxProfileEnabled",
