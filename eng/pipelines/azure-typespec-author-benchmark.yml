@@ -27,6 +27,10 @@ parameters:
     displayName: Vally trials per stimulus
     type: number
     default: 1
+  - name: EvalGlobs
+    displayName: Space-separated eval file patterns (see evaluate README for each mode)
+    type: string
+    default: "evals/001*.eval.yaml evals/002*.eval.yaml evals/003*.eval.yaml evals/004*.eval.yaml evals/005*.eval.yaml evals/006*.eval.yaml evals/007001.eval.yaml evals/007002.eval.yaml evals/007003.eval.yaml evals/007004.eval.yaml evals/007005.eval.yaml evals/007006.eval.yaml evals/007007.eval.yaml evals/007008.eval.yaml evals/008*.eval.yaml"
   - name: publishDashboardResults
     displayName: "Publish trusted main results to Blob (includes pipeline-wide Azure Storage egress)"
     type: boolean
@@ -47,6 +51,7 @@ extends:
     createDashboardBundle: true
     publishDashboardResults: ${{ parameters.publishDashboardResults }}
     vallyRoot: .github/skills/azure-typespec-author/evaluate
+    evalGlobs: ${{ split(parameters.EvalGlobs, ' ') }}
     mcpSetupTemplate: /eng/pipelines/templates/steps/eval-mcp-setup.yml
     TestType: ${{ parameters.McpKind }}
     vallyArguments:

@@ -145,6 +145,38 @@ Notes:
   Author suites.
 - Use `--eval-spec` + `--tag` for single-file targeted mode runs.
 
+### Benchmark pipeline file selection
+
+The benchmark pipelines accept `EvalGlobs` as a space-separated list of patterns relative to
+`evaluate/`. Use single spaces, with no `-e` flags or quotes. Select `Mode` separately in the
+skill benchmark pipeline; the no-skill pipeline always uses `no-skill`. The matrix uses the
+provided patterns before Vally filters stimuli by mode, so every selected file must have at
+least one matching stimulus.
+
+The following lists describe the current cases. `001`–`006` and `007001`–`007008` are common
+to all modes. `007009`–`007014` are trigger-only; `008001`–`008006` are forced-only.
+
+**Forced** (default for the skill pipeline):
+
+```text
+evals/001*.eval.yaml evals/002*.eval.yaml evals/003*.eval.yaml evals/004*.eval.yaml evals/005*.eval.yaml evals/006*.eval.yaml evals/007001.eval.yaml evals/007002.eval.yaml evals/007003.eval.yaml evals/007004.eval.yaml evals/007005.eval.yaml evals/007006.eval.yaml evals/007007.eval.yaml evals/007008.eval.yaml evals/008*.eval.yaml
+```
+
+**Trigger** (set `Mode` to `trigger` and replace `EvalGlobs`):
+
+```text
+evals/001*.eval.yaml evals/002*.eval.yaml evals/003*.eval.yaml evals/004*.eval.yaml evals/005*.eval.yaml evals/006*.eval.yaml evals/007001.eval.yaml evals/007002.eval.yaml evals/007003.eval.yaml evals/007004.eval.yaml evals/007005.eval.yaml evals/007006.eval.yaml evals/007007.eval.yaml evals/007008.eval.yaml evals/007009.eval.yaml evals/007010.eval.yaml evals/007011.eval.yaml evals/007012.eval.yaml evals/007013.eval.yaml evals/007014.eval.yaml
+```
+
+**No-skill** (default for the no-skill pipeline):
+
+```text
+evals/001*.eval.yaml evals/002*.eval.yaml evals/003*.eval.yaml evals/004*.eval.yaml evals/005*.eval.yaml evals/006*.eval.yaml evals/007001.eval.yaml evals/007002.eval.yaml evals/007003.eval.yaml evals/007004.eval.yaml evals/007005.eval.yaml evals/007006.eval.yaml evals/007007.eval.yaml evals/007008.eval.yaml
+```
+
+These lists are maintained manually. When cases or mode tags change, verify and update the
+lists and pipeline defaults; wildcards can also pick up newly added files.
+
 ### Run a named forced suite
 
 Test suites are defined in `evaluate/.vally.yaml` under the `suites` key. This is the preferred

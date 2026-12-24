@@ -1,15 +1,5 @@
 steps:
   - script: |
-      node --experimental-strip-types .github/skills/azure-typespec-author/evaluate/pipeline/typespec-author-prepare.ts \
-        --filter-evals \
-        --eval-root "$(Build.SourcesDirectory)/.github/skills/azure-typespec-author/evaluate" \
-        --mode "$BENCHMARK_MODE"
-    displayName: "Filter shard evals by benchmark mode"
-    env:
-      BENCHMARK_MODE: $(TypeSpecAuthorEvalMode)
-      EVAL_ARGS: $(evalArgs)
-
-  - script: |
       set -e
       BRANCH="${SKILL_BRANCH:-}"
       if [ "$BRANCH" = '$(SkillBranch)' ]; then
