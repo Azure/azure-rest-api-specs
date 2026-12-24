@@ -8,7 +8,7 @@ using Azure.Core;
 using Azure.ResourceManager;
 using Microsoft.SaaS;
 
-@@clientName(Microsoft.SaaS, "SaaSMgmtClient", "python");
+@@clientName(Microsoft.SaaS, "MarketPlaceSaaSMgmtClient", "python");
 
 // Name availability
 @@clientName(

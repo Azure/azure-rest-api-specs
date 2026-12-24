@@ -32,6 +32,7 @@ model ReportProperties {
 @armResourceOperations
 interface Report {
   get is ArmResourceRead<ReportResource>;
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Report.generateReport; renaming it would change the client API."
   @doc("A long-running resource action.")
   @autoRoute
   @post

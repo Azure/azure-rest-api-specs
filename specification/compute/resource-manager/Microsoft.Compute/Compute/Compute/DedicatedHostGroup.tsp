@@ -30,12 +30,14 @@ interface DedicatedHostGroups {
   /**
    * Retrieves information about a dedicated host group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     DedicatedHostGroup,
     Parameters = {
       /**
        * The expand expression to apply on the operation. 'InstanceView' will retrieve the list of instance views of the dedicated hosts under the dedicated host group. 'UserData' is not supported for dedicated host group.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DedicatedHostGroups.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: InstanceViewTypes;
     }
@@ -44,11 +46,13 @@ interface DedicatedHostGroups {
   /**
    * Create or update a dedicated host group. For details of Dedicated Host and Dedicated Host Groups please see [Dedicated Host Documentation] (https://go.microsoft.com/fwlink/?linkid=2082596)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ComputeResourceCreateOrReplaceSync<DedicatedHostGroup>;
 
   /**
    * Update an dedicated host group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchSync<
     DedicatedHostGroup,
@@ -58,12 +62,14 @@ interface DedicatedHostGroups {
   /**
    * Delete a dedicated host group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
   delete is ComputeResourceDeleteSync<DedicatedHostGroup>;
 
   /**
    * Lists all of the dedicated host groups in the specified resource group. Use the nextLink property in the response to get the next page of dedicated host groups.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ComputeResourceListByParent<
     DedicatedHostGroup,
     Response = DedicatedHostGroupListResult
@@ -72,6 +78,7 @@ interface DedicatedHostGroups {
   /**
    * Lists all of the dedicated host groups in the subscription. Use the nextLink property in the response to get the next page of dedicated host groups.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ComputeListBySubscription<
     DedicatedHostGroup,
     Response = DedicatedHostGroupListResult

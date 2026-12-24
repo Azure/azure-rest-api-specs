@@ -41,6 +41,10 @@ words:
   - zizmorcore
 
 overrides:
+  - filename: "**/.github/workflows/test/package-name-approval/__snapshots__/*.snap"
+    ignoreRegExpList:
+      - "/<!-- package-name-project:[^\\r\\n]*? -->/"
+
   - filename: "**/.github/workflows/src/protected-files.ts"
     ignoreRegExpList:
       - "/const ALLOWED_AUTHORS = new Set\\([\\s\\S]*?\\n\\);/"

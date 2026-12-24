@@ -6,7 +6,6 @@ using TypeSpec.Rest;
 using TypeSpec.Http;
 using Azure.Core;
 using Azure.ResourceManager;
-using TypeSpec.Versioning;
 
 namespace Microsoft.HorizonDb;
 

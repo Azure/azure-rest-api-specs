@@ -2,8 +2,7 @@ import type { Diagnostic } from "@azure-tools/specs-shared/rule-result";
 import { readdir, readFile } from "node:fs/promises";
 import { posix, resolve } from "pathe";
 import type { PrContext } from "./context.ts";
-import { hasTypeSpecGeneratedSwagger, isTypeSpecGenerated } from "./migration.ts";
-import { ruleSuppressions } from "./suppressions.ts";
+import { isTypeSpecGenerated } from "./migration.ts";
 
 interface FileToCheck {
   fullPath: string;
@@ -87,7 +86,6 @@ export async function checkRequirements(
   checkUpstream: CheckUpstream = async (url) => (await fetch(url, { method: "HEAD" })).status,
 ): Promise<RequirementResult> {
   const diagnostics: Diagnostic[] = [];
-  const serviceTypeSpecCache = new Map<string, boolean>();
   const responseCache = new Map<string, Promise<number>>();
   let brownfield = false;
   let complete = true;
@@ -106,41 +104,6 @@ export async function checkRequirements(
 
     try {
       const generated = isTypeSpecGenerated(await readFile(fullPath, "utf8"), file, logWarning);
-      const suppression = (await ruleSuppressions(context, fullPath, "TypeSpecRequirement"))[0];
-      let serviceHasTypeSpecGeneratedSwagger = false;
-      if (suppression) {
-        const invalidPath = suppression.paths.find(
-          (path) => !/\/(preview|stable)\/[A-Za-z0-9._-]+\//i.test(path),
-        );
-        if (invalidPath) {
-          complete = false;
-          logError(
-            `Invalid path '${invalidPath}'.  Path must only include one version per suppression.`,
-          );
-          continue;
-        }
-        if (relocatedApiVersions.has(posix.dirname(file))) {
-          logInfo(`  Suppressed: ${suppression.reason} (existing API version relocated)`);
-          continue;
-        }
-        if (!generated) {
-          const serviceDirectory = resolve(fullPath, "../../..");
-          const cached = serviceTypeSpecCache.get(serviceDirectory);
-          if (cached === undefined) {
-            serviceHasTypeSpecGeneratedSwagger = await hasTypeSpecGeneratedSwagger(
-              serviceDirectory,
-              logWarning,
-            );
-            serviceTypeSpecCache.set(serviceDirectory, serviceHasTypeSpecGeneratedSwagger);
-          } else {
-            serviceHasTypeSpecGeneratedSwagger = cached;
-          }
-        }
-        if (!serviceHasTypeSpecGeneratedSwagger) {
-          logInfo(`  Suppressed: ${suppression.reason}`);
-          continue;
-        }
-      }
 
       if (generated) {
         logInfo("  OpenAPI was generated from TypeSpec (contains '/info/x-typespec-generated')");
@@ -160,6 +123,10 @@ export async function checkRequirements(
       }
 
       logInfo("  OpenAPI was not generated from TypeSpec (missing '/info/x-typespec-generated')");
+      if (relocatedApiVersions.has(posix.dirname(file))) {
+        logInfo("  Existing API version relocated, so it is not required to use TypeSpec");
+        continue;
+      }
       const apiVersion = getApiVersion(file);
       if (!apiVersion) throw new Error(`Unable to extract API-version directory: ${file}`);
       const url = `https://github.com/Azure/azure-rest-api-specs/tree/main/specification/${apiVersion}`;
@@ -172,10 +139,6 @@ export async function checkRequirements(
       const status = await response;
       logInfo(`    Status: ${status}`);
       if (status === 200) {
-        if (suppression) {
-          logInfo(`  Suppressed: ${suppression.reason}`);
-          continue;
-        }
         logInfo(
           `  Branch 'main' contains path '${apiVersion}', so API version already exists and is not required to use TypeSpec`,
         );
@@ -187,12 +150,9 @@ export async function checkRequirements(
         logInfo(
           `  Branch 'main' does not contain path '${apiVersion}', so API version is new and must use TypeSpec`,
         );
-        if (serviceHasTypeSpecGeneratedSwagger) {
-          logInfo(
-            "  TypeSpecRequirement suppressions cannot permit new handwritten API versions because this service contains TypeSpec-generated Swagger.",
-          );
-        }
-        logError("OpenAPI was not generated from TypeSpec, and API version appears to be new");
+        logError(
+          "OpenAPI was not generated from TypeSpec, and API version appears to be new. New API versions must be authored in TypeSpec; this requirement cannot be suppressed.",
+        );
       } else {
         complete = false;
         logError(`Unexpected response from ${url}: ${status}`);

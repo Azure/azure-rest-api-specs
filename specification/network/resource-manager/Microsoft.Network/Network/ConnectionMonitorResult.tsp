@@ -36,12 +36,15 @@ interface ConnectionMonitorResults {
   /**
    * Gets a connection monitor by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("ConnectionMonitors")
   get is ArmResourceRead<ConnectionMonitorResult, Error = ErrorResponse>;
 
   /**
    * Create or update a connection monitor.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("ConnectionMonitors")
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     ConnectionMonitorResult,
@@ -50,6 +53,7 @@ interface ConnectionMonitorResults {
       /**
        * Value indicating whether connection monitor V1 should be migrated to V2 format.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ConnectionMonitorResults.createOrUpdate.migrate retains the migrate query parameter for PUT operations; preserve wire compatibility."
       @query("migrate")
       migrate?: string;
     },
@@ -59,6 +63,7 @@ interface ConnectionMonitorResults {
   /**
    * Update tags of the specified connection monitor.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("ConnectionMonitors")
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
@@ -70,6 +75,7 @@ interface ConnectionMonitorResults {
   /**
    * Deletes the specified connection monitor.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("ConnectionMonitors")
   delete is ArmResourceDeleteWithoutOkAsync<
     ConnectionMonitorResult,
@@ -79,6 +85,7 @@ interface ConnectionMonitorResults {
   /**
    * Lists all connection monitors for the specified Network Watcher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("ConnectionMonitors")
   list is ArmResourceListByParent<
     ConnectionMonitorResult,
@@ -89,6 +96,7 @@ interface ConnectionMonitorResults {
   /**
    * Stops the specified connection monitor.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("ConnectionMonitors")
   stop is ArmResourceActionAsync<
     ConnectionMonitorResult,

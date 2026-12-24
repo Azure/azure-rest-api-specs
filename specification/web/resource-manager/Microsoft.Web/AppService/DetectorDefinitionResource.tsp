@@ -68,6 +68,7 @@ interface DetectorDefinitionResources {
   /**
    * Description for Get Detector
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Detector")
   getSiteDetector is DetectorDefinitionResourceOps.Read<
     DetectorDefinitionResource,
@@ -77,6 +78,7 @@ interface DetectorDefinitionResources {
   /**
    * Description for Get Detectors
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Detectors")
   listSiteDetectors is DetectorDefinitionResourceOps.List<
     DetectorDefinitionResource,
@@ -87,6 +89,7 @@ interface DetectorDefinitionResources {
   /**
    * Description for Execute Detector
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Execute Detector")
   @action("execute")
   executeSiteDetector is DetectorDefinitionResourceOps.ActionSync<
@@ -162,6 +165,7 @@ interface DetectorDefinitionResourceOperationGroup {
   /**
    * Description for Get Detector
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Detector")
   getSiteDetectorSlot is DetectorDefinitionResourceOperationGroupOps.Read<
     DetectorDefinitionResource,
@@ -171,6 +175,7 @@ interface DetectorDefinitionResourceOperationGroup {
   /**
    * Description for Get Detectors
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Detectors")
   listSiteDetectorsSlot is DetectorDefinitionResourceOperationGroupOps.List<
     DetectorDefinitionResource,
@@ -181,6 +186,7 @@ interface DetectorDefinitionResourceOperationGroup {
   /**
    * Description for Execute Detector
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Execute Detector")
   @action("execute")
   executeSiteDetectorSlot is DetectorDefinitionResourceOperationGroupOps.ActionSync<

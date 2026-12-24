@@ -2592,6 +2592,7 @@ model ApiReleaseContractProperties {
   /**
    * Identifier of the API the release belongs to.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published release contract accepts an API resource ID in the body alongside the API name in the path."
   apiId?: string;
 
   /**
@@ -3526,6 +3527,7 @@ model IssueContractBaseProperties {
   /**
    * A resource identifier for the API the issue was created for.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published issue contract accepts an API resource ID in the body alongside the API name in the path."
   apiId?: string;
 }
 
