@@ -221,6 +221,11 @@ model VirtualEnclaveApprovalSettings {
 model VirtualEnclaveApprovalSettingsPatchProperties
   is UpdateableProperties<OmitDefaults<VirtualEnclaveApprovalSettings>>;
 
+@added(Microsoft.Mission.Versions.v2026_11_01_preview)
+@doc("An IPv4 address in dotted-decimal notation, for example 10.0.0.4.")
+@pattern("^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$")
+scalar Ipv4Address extends Azure.Core.ipV4Address;
+
 @doc("Virtual Enclave Resource properties")
 model VirtualEnclaveBaseModel {
   @doc("Provisioning State.")
@@ -312,6 +317,12 @@ model VirtualEnclaveBaseModel {
   @doc("Whether subnets within the enclave can communicate with each other.")
   @visibility(Lifecycle.Read, Lifecycle.Create)
   allowSubnetCommunication?: boolean = false;
+
+  @added(Microsoft.Mission.Versions.v2026_11_01_preview)
+  @doc("Ordered list of up to 20 unique IPv4 DNS server addresses. An empty list, or omitting the property on PUT, uses Azure-provided DNS. On PATCH, omitting the property leaves the current setting unchanged.")
+  @maxItems(20)
+  @uniqueItems
+  dnsServers?: Ipv4Address[];
 }
 
 @doc("Virtual Enclave Resource properties")

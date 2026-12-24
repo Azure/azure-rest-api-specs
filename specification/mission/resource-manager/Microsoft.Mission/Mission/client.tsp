@@ -236,6 +236,38 @@ using Microsoft.Mission;
   "VirtualEnclaveDedicatedHubPatchProperties",
   "csharp"
 );
+@@clientName(ServiceCatalogResource, "VirtualEnclaveServiceCatalog", "csharp");
+@@clientName(CatalogServiceResource, "VirtualEnclaveCatalogService", "csharp");
+@@clientName(
+  ServiceCatalogPatchModel,
+  "VirtualEnclaveServiceCatalogPatch",
+  "csharp"
+);
+@@clientName(CatalogServiceProperties.group, "ManifestGroup", "csharp");
+@@clientName(
+  ServiceCatalogProperties,
+  "VirtualEnclaveServiceCatalogProperties",
+  "csharp"
+);
+@@clientName(
+  ServiceCatalogPatchProperties,
+  "VirtualEnclaveServiceCatalogPatchProperties",
+  "csharp"
+);
+@@clientName(
+  CatalogServiceProperties,
+  "VirtualEnclaveCatalogServiceProperties",
+  "csharp"
+);
+@@clientName(ServiceCatalogItem, "VirtualEnclaveServiceCatalogItem", "csharp");
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Keep the C# patch shape as Properties.Services, like the other VirtualEnclave patch models."
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Keep the C# patch shape as Properties.Services, like the other VirtualEnclave patch models."
+@@clientOption(
+  ServiceCatalogPatchProperties,
+  "disable-safe-flatten",
+  true,
+  "csharp"
+);
 @@clientName(
   CommunityEndpointDestinationRule,
   "VirtualEnclaveCommunityEndpointDestinationRule",

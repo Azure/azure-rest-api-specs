@@ -306,6 +306,44 @@ interface DedicatedHub {
   listBySubscription is ArmListBySubscription<DedicatedHubResource>;
 }
 
+@doc("ServiceCatalog Interface")
+@added(Microsoft.Mission.Versions.v2026_11_01_preview)
+@armResourceOperations
+interface ServiceCatalog {
+  get is ArmResourceRead<ServiceCatalogResource>;
+  @useFinalStateVia("azure-async-operation")
+  createOrUpdate is ArmResourceCreateOrReplaceAsync<
+    ServiceCatalogResource,
+    LroHeaders = Azure.Core.Foundations.RetryAfterHeader &
+      ArmAsyncOperationHeader
+  >;
+  @patch
+  update is ArmCustomPatchAsync<
+    ServiceCatalogResource,
+    PatchModel = ServiceCatalogPatchModel,
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = ServiceCatalogResource> &
+      Azure.Core.Foundations.RetryAfterHeader
+  >;
+  delete is ArmResourceDeleteWithoutOkAsync<
+    ServiceCatalogResource,
+    LroHeaders = ArmCombinedLroHeaders<FinalResult = void> &
+      Azure.Core.Foundations.RetryAfterHeader
+  >;
+  listByResourceGroup is ArmResourceListByParent<ServiceCatalogResource>;
+  listBySubscription is ArmListBySubscription<ServiceCatalogResource>;
+}
+
+@doc("CatalogServices Interface")
+@added(Microsoft.Mission.Versions.v2026_11_01_preview)
+@armResourceOperations
+interface CatalogServices {
+  @doc("Gets a service that can be added to a service catalog.")
+  get is ArmResourceRead<CatalogServiceResource>;
+
+  @doc("Lists the services that can be added to a service catalog. Returns the services offered in this cloud; the list doesn't depend on the calling subscription.")
+  listBySubscription is ArmListBySubscription<CatalogServiceResource>;
+}
+
 @doc("Approval Interface")
 @armResourceOperations
 interface Approval {
