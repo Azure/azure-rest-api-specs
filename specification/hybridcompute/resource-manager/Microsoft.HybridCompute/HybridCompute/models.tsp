@@ -578,6 +578,17 @@ union StatusTypes {
    */
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AwaitingConnection: "AwaitingConnection",
+
+  /**
+   * The agent has limited functionality because one or more required health checks are failing.
+   */
+  @added(Versions.v2026_12_01)
+  Degraded: "Degraded",
+
+  /**
+   * The agent's authentication credential has expired.
+   */
+  Expired: "Expired",
 }
 
 /**
@@ -1607,6 +1618,13 @@ model AgentConfiguration {
    */
   @visibility(Lifecycle.Read)
   guestConfigurationEnabled?: string;
+
+  /**
+   * Specifies whether Azure Arc extension downloads are configured to use Delivery Optimization.
+   */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Read)
+  deliveryOptimizationEnabled?: string;
 
   /**
    * Name of configuration mode to use. Modes are pre-defined configurations of security controls, extension allowlists and guest configuration, maintained by Microsoft.
