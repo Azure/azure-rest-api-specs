@@ -59,6 +59,7 @@ interface MSDeployStatusOps
       ResourceName = "SiteExtension"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
@@ -140,6 +141,7 @@ interface MSDeployStatusOperationGroupOps
       ResourceName = "SiteInstanceExtension"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
@@ -220,6 +222,7 @@ interface MSDeployStatusSlotOperationGroupOps
       ResourceName = "SiteSlotExtension"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })

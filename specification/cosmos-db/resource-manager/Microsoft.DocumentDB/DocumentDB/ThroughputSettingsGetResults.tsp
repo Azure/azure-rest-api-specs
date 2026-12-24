@@ -77,6 +77,7 @@ alias ThroughputSettingsGetResultsOperationGroupOps = Azure.ResourceManager.Lega
   "CosmosDBSqlDatabaseThroughputSetting"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations
 interface ThroughputSettingsGetResultsOperationGroup {
   /**
@@ -202,6 +203,7 @@ alias SqlResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Resource
   Azure.ResourceManager.CommonTypes.ErrorResponse,
   "CosmosDBSqlContainerThroughputSetting"
 >;
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface SqlResourcesThroughputSettingsGetResultsOperationGroup {
@@ -318,6 +320,7 @@ alias MongoDBResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   Azure.ResourceManager.CommonTypes.ErrorResponse,
   "MongoDBDatabaseThroughputSetting"
 >;
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface MongoDBResources {
@@ -448,6 +451,7 @@ alias MongoDBResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Reso
   Azure.ResourceManager.CommonTypes.ErrorResponse,
   "MongoDBCollectionThroughputSetting"
 >;
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface MongoDBResourcesThroughputSettingsGetResultsOperationGroup {
@@ -573,6 +577,7 @@ alias TableResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   "CosmosTableThroughputSetting"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations
 interface TableResources {
   /**
@@ -657,6 +662,7 @@ alias CassandraResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   "CassandraKeyspaceThroughputSetting"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations
 interface CassandraResources {
   /**
@@ -747,6 +753,7 @@ alias CassandraResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Re
   "CassandraTableThroughputSetting"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface CassandraResourcesThroughputSettingsGetResultsOperationGroup {
@@ -837,6 +844,7 @@ alias ViewCassandraResourcesThroughputSettingsGetResultsOperationGroupOps = Azur
   Azure.ResourceManager.CommonTypes.ErrorResponse,
   "CassandraViewThroughputSetting"
 >;
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
@@ -925,6 +933,7 @@ alias GremlinResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   "GremlinDatabaseThroughputSetting"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations
 interface GremlinResources {
   /**

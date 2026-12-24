@@ -51,6 +51,7 @@ interface ManifestOps
       }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @added(Versions.v2025_10_01)
 @armResourceOperations
 interface Manifests {

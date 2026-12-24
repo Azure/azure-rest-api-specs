@@ -57,6 +57,7 @@ interface PrivateAccessOps
       ResourceName = "WebSitePrivateAccess"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
 interface PrivateAccesses {

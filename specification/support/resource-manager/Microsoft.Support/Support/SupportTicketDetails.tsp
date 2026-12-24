@@ -60,6 +60,7 @@ interface SupportTicketOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations
 interface SupportTickets {
   /**
