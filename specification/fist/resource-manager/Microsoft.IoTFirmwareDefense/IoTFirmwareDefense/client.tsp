@@ -5,7 +5,8 @@ using Azure.ClientGenerator.Core;
 
 using Microsoft.IoTFirmwareDefense;
 
-namespace Microsoft.IoTFirmwareDefense.CSharpCustomizations;
+// Keep SDK-only update shapes separate from the service's wire models.
+namespace FirmwareAnalysisCustomizations;
 
 @@clientName(
   Microsoft.IoTFirmwareDefense,
@@ -165,10 +166,12 @@ namespace Microsoft.IoTFirmwareDefense.CSharpCustomizations;
 // The GA workspace patch accepts a SKU without a name. The ARM common Sku
 // requires a name for PUT; use a C#-only optional shape for PATCH instead of
 // changing the service schema or reusing the required-name PUT constructor.
+/** SKU settings for a workspace update, with an optional name. */
 model IotFirmwareDefenseSkuUpdate {
   ...OptionalProperties<Azure.ResourceManager.CommonTypes.Sku>;
 }
-model CSharpWorkspacePatch {
+/** The workspace properties that can be updated. */
+model WorkspacePatch {
   ...OmitProperties<
     Azure.ResourceManager.Foundations.ResourceUpdateModel<
       Workspace,
@@ -176,12 +179,14 @@ model CSharpWorkspacePatch {
     >,
     "sku"
   >;
+
+  /** The SKU settings to update. */
   sku?: IotFirmwareDefenseSkuUpdate;
 }
-@@clientName(CSharpWorkspacePatch, "FirmwareAnalysisWorkspacePatch", "csharp");
+@@clientName(WorkspacePatch, "FirmwareAnalysisWorkspacePatch", "csharp");
 @@alternateType(
   Workspaces.update::parameters.properties,
-  CSharpWorkspacePatch,
+  WorkspacePatch,
   "csharp"
 );
 
