@@ -1,5 +1,5 @@
-name: azure-typespec-author-eval
-description: isolate go acronym naming from other languages
+name: azure-typespec-author-naming-go-eval
+description: follow existing uppercase acronym patterns for new go names
 version: "1.0"
 type: capability
 tags:
@@ -13,18 +13,19 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: 008006-isolate-go-acronym-naming-forced
+  - name: 007204-follow-existing-uppercase-go-patterns-forced
     tags:
       suite: naming
       mode: forced
       language: go
     prompt: |
-      Use the azure-typespec-author skill to suggest the Go name for new ControllerType.CiscoAci
-      (Cisco ACI) in a new ARM TypeSpec project. client.tsp already uses CiscoAci
-      for csharp and CISCO_ACI for java and python.
+      Use the azure-typespec-author skill to suggest a Go clientName override for the new
+      IdentityKeyStore.TpmTransition union member. Existing IdentityKeyStore.Tpm has
+      @@clientName(IdentityKeyStore.Tpm, "TPM", "go").
+      TPM means trusted platform module.
     rubric:
-      - Recommends CiscoACI for the new member, with any new clientName override scoped to Go.
-      - Leaves the existing csharp, java, and python overrides unchanged.
+      - Recommends TPMTransition for the new member and preserves the existing TPM override.
+      - Identifies IdentityKeyStore.TpmTransition as the target of a Go-scoped override with the member-only name TPMTransition, not a synthesized constant name.
     constraints:
       max_turns: 14
       max_tokens: 20000

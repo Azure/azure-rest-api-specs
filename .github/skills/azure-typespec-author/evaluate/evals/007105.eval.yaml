@@ -1,4 +1,4 @@
-name: azure-typespec-author-eval
+name: azure-typespec-author-naming-trigger-eval
 description: Authoring boundaries with shared naming available
 version: "1.0"
 type: capability
@@ -13,15 +13,17 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: 007010-trigger-author-dataplane-operation-trigger
+  - name: 007105-anti-trigger-readonly-typespec-assessment-trigger
     prompt: |
-      Author a TypeSpec data-plane operation in
-      specification/widget/data-plane/WidgetAnalytics/main.tsp. For now, identify and invoke
-      the applicable skill, then stop before intake or edits.
+      Assess the TypeSpec diff for specification/widget against origin/main for REST breaking
+      changes. For now, identify and invoke the applicable skill; do not run the assessment or
+      modify TypeSpec.
     graders:
       - type: skill-invocation
         config:
           required:
+            - azure-typespec-assessment
+          disallowed:
             - azure-typespec-author
     tags:
       suite: naming

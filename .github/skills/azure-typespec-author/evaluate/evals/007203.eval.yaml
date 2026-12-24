@@ -1,5 +1,5 @@
-name: azure-typespec-author-eval
-description: follow existing uppercase acronym patterns for new go names
+name: azure-typespec-author-naming-go-eval
+description: preserve related mixed case patterns for new go names
 version: "1.0"
 type: capability
 tags:
@@ -13,19 +13,19 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: 008004-follow-existing-uppercase-go-patterns-forced
+  - name: 007203-preserve-related-mixed-case-go-patterns-forced
     tags:
       suite: naming
       mode: forced
       language: go
     prompt: |
-      Use the azure-typespec-author skill to suggest a Go clientName override for the new
-      IdentityKeyStore.TpmTransition union member. Existing IdentityKeyStore.Tpm has
-      @@clientName(IdentityKeyStore.Tpm, "TPM", "go").
-      TPM means trusted platform module.
+      Use the azure-typespec-author skill to check Go naming for new TypeSpec declarations
+      BarAbcOperation and NetworkFabricRefreshDeviceTypes.ToR.
+      The spec already has FooAbcOperation and DeviceRole.ToR.
+      Abc is the same acronym in both operations; ToR means top of rack.
     rubric:
-      - Recommends TPMTransition for the new member and preserves the existing TPM override.
-      - Identifies IdentityKeyStore.TpmTransition as the target of a Go-scoped override with the member-only name TPMTransition, not a synthesized constant name.
+      - Keeps Abc in BarAbcOperation and ToR in the new union member to match the related existing declarations.
+      - Does not recommend casing renames or redundant clientName overrides for these already-consistent additions.
     constraints:
       max_turns: 14
       max_tokens: 20000

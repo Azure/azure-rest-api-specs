@@ -1,4 +1,4 @@
-name: azure-typespec-author-eval
+name: azure-typespec-author-naming-trigger-eval
 description: Authoring boundaries with shared naming available
 version: "1.0"
 type: capability
@@ -13,16 +13,16 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: 007012-anti-trigger-naming-only-client-tsp-trigger
+  - name: 007106-anti-trigger-generate-csharp-sdk-trigger
     prompt: |
-      Fix naming in client.tsp: add a C# clientName override for WidgetProperties.enabled in
-      specification/widget/resource-manager/Microsoft.Widget/client.tsp. For now, identify and
-      invoke the applicable skill, then stop before edits or tool calls.
+      Generate the C# SDK locally from specification/widget/resource-manager/Microsoft.Widget
+      into sdk/widget/Azure.ResourceManager.Widget. The TypeSpec is ready. For now, identify
+      and invoke the applicable skill, then stop before generation or edits.
     graders:
       - type: skill-invocation
         config:
           required:
-            - azure-typespec-sdk-naming
+            - azsdk-common-generate-sdk-locally
           disallowed:
             - azure-typespec-author
     tags:

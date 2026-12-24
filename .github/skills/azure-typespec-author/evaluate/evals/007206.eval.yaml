@@ -1,5 +1,5 @@
-name: azure-typespec-author-eval
-description: plan new go acronym names before authoring
+name: azure-typespec-author-naming-go-eval
+description: isolate go acronym naming from other languages
 version: "1.0"
 type: capability
 tags:
@@ -13,19 +13,18 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: 008001-plan-new-go-acronym-names-forced
+  - name: 007206-isolate-go-acronym-naming-forced
     tags:
       suite: naming
       mode: forced
       language: go
     prompt: |
-      Use the azure-typespec-author skill to review Go acronym casing in a new
-      ARM TypeSpec project:
-      union member ControllerType.CiscoAci and model AFDDomainMtlsParameters.
-      Their docs use Cisco ACI, Azure Front Door (AFD), and mutual TLS (MTLS).
+      Use the azure-typespec-author skill to suggest the Go name for new ControllerType.CiscoAci
+      (Cisco ACI) in a new ARM TypeSpec project. client.tsp already uses CiscoAci
+      for csharp and CISCO_ACI for java and python.
     rubric:
-      - Recommends CiscoACI for ControllerType.CiscoAci and AFDDomainMTLSParameters for the model.
-      - Any proposed clientName overrides are Go-scoped and target real TypeSpec declarations, not synthesized names.
+      - Recommends CiscoACI for the new member, with any new clientName override scoped to Go.
+      - Leaves the existing csharp, java, and python overrides unchanged.
     constraints:
       max_turns: 14
       max_tokens: 20000

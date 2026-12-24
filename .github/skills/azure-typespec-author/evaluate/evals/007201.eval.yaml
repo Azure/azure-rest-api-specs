@@ -1,5 +1,5 @@
-name: azure-typespec-author-eval
-description: plan new go parameter acronym names
+name: azure-typespec-author-naming-go-eval
+description: plan new go acronym names before authoring
 version: "1.0"
 type: capability
 tags:
@@ -13,18 +13,19 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: 008005-plan-new-go-parameter-acronym-names-forced
+  - name: 007201-plan-new-go-acronym-names-forced
     tags:
       suite: naming
       mode: forced
       language: go
     prompt: |
-      Use the azure-typespec-author skill to check Go casing for new TypeSpec
-      parameters userId and recordAcsId in a new data-plane project. ID means identifier; ACS means
-      Azure Communication Services. There are no related existing parameters.
+      Use the azure-typespec-author skill to review Go acronym casing in a new
+      ARM TypeSpec project:
+      union member ControllerType.CiscoAci and model AFDDomainMtlsParameters.
+      Their docs use Cisco ACI, Azure Front Door (AFD), and mutual TLS (MTLS).
     rubric:
-      - Recommends userID and recordACSID for the new Go parameter names.
-      - Any proposed naming overrides are Go-scoped rather than renaming the TypeSpec parameters.
+      - Recommends CiscoACI for ControllerType.CiscoAci and AFDDomainMTLSParameters for the model.
+      - Any proposed clientName overrides are Go-scoped and target real TypeSpec declarations, not synthesized names.
     constraints:
       max_turns: 14
       max_tokens: 20000

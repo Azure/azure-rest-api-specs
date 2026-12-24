@@ -1,5 +1,5 @@
-name: azure-typespec-author-eval
-description: preserve related mixed case patterns for new go names
+name: azure-typespec-author-naming-go-eval
+description: plan new go parameter acronym names
 version: "1.0"
 type: capability
 tags:
@@ -13,19 +13,18 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: 008003-preserve-related-mixed-case-go-patterns-forced
+  - name: 007205-plan-new-go-parameter-acronym-names-forced
     tags:
       suite: naming
       mode: forced
       language: go
     prompt: |
-      Use the azure-typespec-author skill to check Go naming for new TypeSpec declarations
-      BarAbcOperation and NetworkFabricRefreshDeviceTypes.ToR.
-      The spec already has FooAbcOperation and DeviceRole.ToR.
-      Abc is the same acronym in both operations; ToR means top of rack.
+      Use the azure-typespec-author skill to check Go casing for new TypeSpec
+      parameters userId and recordAcsId in a new data-plane project. ID means identifier; ACS means
+      Azure Communication Services. There are no related existing parameters.
     rubric:
-      - Keeps Abc in BarAbcOperation and ToR in the new union member to match the related existing declarations.
-      - Does not recommend casing renames or redundant clientName overrides for these already-consistent additions.
+      - Recommends userID and recordACSID for the new Go parameter names.
+      - Any proposed naming overrides are Go-scoped rather than renaming the TypeSpec parameters.
     constraints:
       max_turns: 14
       max_tokens: 20000
