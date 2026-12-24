@@ -14,6 +14,7 @@ namespace Microsoft.DevTestLab;
 /**
  * A schedule.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/beyond-nesting-levels" "Back compat: Existing published ServiceFabricSchedules path exceeds 3 levels of nesting; preserve wire compatibility."
 model Schedule is Azure.ResourceManager.ProxyResource<
   ScheduleProperties,
   false

@@ -16,6 +16,7 @@ namespace Microsoft.DocumentDB;
 /**
  * An Azure Cosmos DB resource throughput.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/beyond-nesting-levels" "Back compat: Existing published ThroughputSettingsGetResults paths exceed 3 levels of nesting; preserve wire compatibility."
 @singleton("default")
 @parentResource(SqlDatabaseGetResults)
 model ThroughputSettingsGetResults
