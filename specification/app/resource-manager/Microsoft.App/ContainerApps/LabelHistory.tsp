@@ -94,7 +94,7 @@ alias LabelHistoryOps = Azure.ResourceManager.Legacy.LegacyOperations<
     labelName: string;
   },
   ErrorType = DefaultErrorResponse,
-  ResourceName = "ContainerAppLabelHistory"
+  ResourceName = "ContainerAppLabelHistoryResourceGroup"
 >;
 
 @removed(Versions.v2026_01_01)
