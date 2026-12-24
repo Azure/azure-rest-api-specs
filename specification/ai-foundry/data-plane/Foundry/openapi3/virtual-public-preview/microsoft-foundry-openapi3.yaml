@@ -2537,8 +2537,9 @@ paths:
         Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`
         headers. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`
         opt-in is required only when the agent's definition uses a preview feature, such as Handoff (inline subagents),
-        SIP transfer destinations, or post-call delivery. Supply it through either the `Foundry-Features` header or the
-        `foundry_features` query parameter.
+        SIP transfer destinations, post-call delivery, external conversation engines (`external_endpoint`), or Hosted
+        Session allocation policies (`session_prewarming` / `session_sharing`). Supply it through either the
+        `Foundry-Features` header or the `foundry_features` query parameter.
 
         Handshake failures are evaluated in the following order, independent of the requested `transport`:
 
@@ -2551,7 +2552,9 @@ paths:
         for it, the handshake fails with `404 Not Found`. This is distinct from the `409 agent_disabled` case
         above, which concerns the agent itself rather than its WebRTC capability.
         3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)
-        or hosted-agent voice agents; those requests fail with `400 Bad Request`.
+        voice agents; those requests fail with `400 Bad Request`. Conversation-engine voice agents (`hosted_agent`
+        and `external_endpoint`) are supported over WebRTC where enabled for the target region; when disabled, the
+        service rejects `transport=webrtc` as an unsupported transport.
       parameters:
         - name: Foundry-Features
           in: header
@@ -95853,6 +95856,42 @@ components:
       enum:
         - word
       description: An output-audio timestamp kind supported by a voice agent.
+    VoiceAgentAutoSessionPrewarmingPolicy:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - auto
+          description: Selects service-managed prewarming.
+      unevaluatedProperties:
+        not: {}
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentSessionPrewarmingPolicy'
+      description: A service-managed Hosted Session prewarming policy. Pool size is not configurable through this object.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentAutoSessionSharingPolicy:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - auto
+          description: Selects service-managed session sharing.
+      unevaluatedProperties:
+        not: {}
+      allOf:
+        - $ref: '#/components/schemas/VoiceAgentSessionSharingPolicy'
+      description: A service-managed Hosted Session sharing policy. Maximum concurrent calls are not configurable through this object.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentAvatarConfig:
       type: object
       required:
@@ -96427,7 +96466,7 @@ components:
           description: The model to use for this agent. Required with `model_type` for a model-backed voice agent and omitted when `conversation_engine` is provided. The model must support realtime or cascaded voice.
         conversation_engine:
           $ref: '#/components/schemas/VoiceConversationEngine'
-          description: The engine that owns conversation handling for this voice agent. Exactly one of this property and the model-backed configuration (`model_type` with `model`) must be provided. When this property is provided, `model_type`, `model`, `instructions`, `tools`, and `tool_choice` must be omitted, and `greeting.tool_choice` cannot be `required`, because the engine owns the conversation logic. The initial implementation supports a hosted-agent engine.
+          description: 'The engine that owns conversation handling for this voice agent. Exactly one of this property and the model-backed configuration (`model_type` with `model`) must be provided. When this property is provided, `model_type`, `model`, `instructions`, `tools`, and `tool_choice` must be omitted, and `greeting.tool_choice` cannot be `required`, because the engine owns the conversation logic. Supports a same-project hosted agent (`hosted_agent`) or a preview external endpoint referenced by project Connection name (`external_endpoint`, requiring `Foundry-Features: VoiceAgents=V1Preview` when creating or updating the agent definition).'
         greeting:
           $ref: '#/components/schemas/VoiceAgentGreetingConfig'
           description: Optional session-start greeting. Template mode speaks exact rendered text; LLM-generated mode asks the session model to author the opening response and may use configured tools.
@@ -99182,6 +99221,32 @@ components:
         - item.input_audio_transcription.phrases
         - file_search_call.results
       description: Additional fields that a voice-agent session may include in service outputs.
+    VoiceAgentSessionPrewarmingPolicy:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          $ref: '#/components/schemas/VoiceAgentSessionPrewarmingPolicyType'
+          description: The prewarming strategy.
+      discriminator:
+        propertyName: type
+        mapping:
+          auto: '#/components/schemas/VoiceAgentAutoSessionPrewarmingPolicy'
+      description: A Hosted Session prewarming policy.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentSessionPrewarmingPolicyType:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - auto
+      description: The Hosted Session prewarming strategies supported by a voice agent.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentSessionResponse:
       $ref: '#/components/schemas/VoiceAgentSessionResponseConfig'
       description: The effective session configuration returned in voice-agent session lifecycle events.
@@ -99276,6 +99341,32 @@ components:
             - type: 'null'
           description: The session expiration time as a Unix timestamp in seconds.
       description: The effective stable realtime session settings returned by the voice-agent service.
+    VoiceAgentSessionSharingPolicy:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          $ref: '#/components/schemas/VoiceAgentSessionSharingPolicyType'
+          description: The session sharing strategy.
+      discriminator:
+        propertyName: type
+        mapping:
+          auto: '#/components/schemas/VoiceAgentAutoSessionSharingPolicy'
+      description: A Hosted Session sharing policy.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
+    VoiceAgentSessionSharingPolicyType:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - auto
+      description: The Hosted Session sharing strategies supported by a voice agent.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceAgentSessionUpdate:
       $ref: '#/components/schemas/VoiceAgentSessionUpdateConfig'
       description: The session configuration accepted by a voice-agent session update event.
@@ -100125,6 +100216,7 @@ components:
         propertyName: type
         mapping:
           hosted_agent: '#/components/schemas/VoiceHostedAgentConversationEngine'
+          external_endpoint: '#/components/schemas/VoiceExternalEndpointConversationEngine'
       description: An engine that owns conversation handling for a voice agent.
     VoiceConversationEngineType:
       anyOf:
@@ -100132,7 +100224,11 @@ components:
         - type: string
           enum:
             - hosted_agent
+            - external_endpoint
       description: The conversation engine types supported by a voice agent.
+      x-ms-foundry-meta:
+        conditional_previews:
+          - VoiceAgents=V1Preview
     VoiceConversationStatus:
       anyOf:
         - type: string
@@ -100147,6 +100243,36 @@ components:
         - `completed`: finalization succeeded after normal or client close, `end_conversation`, a max-duration `1001`
           close, or a client or network disconnect that the service can still finalize.
         - `failed`: a terminal service, bridge, storage, or unrecoverable transport failure prevented finalization.
+    VoiceExternalEndpointConversationEngine:
+      type: object
+      required:
+        - type
+        - connection_name
+      properties:
+        type:
+          type: string
+          enum:
+            - external_endpoint
+          description: Selects a customer-hosted external conversation engine.
+        connection_name:
+          type: string
+          minLength: 1
+          maxLength: 2048
+          pattern: ^[^/]+$
+          description: |-
+            The name of a Connection in the same project as the voice agent. Azure Resource Manager resource IDs are not supported.
+            The service resolves the name in the authorized project and preserves the supplied name on readback.
+      unevaluatedProperties:
+        not: {}
+      allOf:
+        - $ref: '#/components/schemas/VoiceConversationEngine'
+      description: |-
+        A customer-hosted conversation engine resolved from an authorized Connection in the voice agent's project.
+        The Connection stores the complete WSS endpoint and its authentication credential; neither is stored in this definition.
+        External conversation engines are in preview and require `Foundry-Features: VoiceAgents=V1Preview` when creating or updating the agent definition; reading saved definitions does not require a preview header.
+      x-ms-foundry-meta:
+        required_previews:
+          - VoiceAgents=V1Preview
     VoiceGeneratedAudioItem:
       type: object
       required:
@@ -100213,6 +100339,24 @@ components:
           maxLength: 25
           pattern: ^(?:[1-9][0-9]{0,18}|draft-[1-9][0-9]{0,18})$
           description: The target agent version. Omit this property to select the latest version when the voice session starts. When supplied, use a positive integer or `draft-{positive-unix-timestamp}` whose numeric component fits in a signed 64-bit integer.
+        session_prewarming:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentSessionPrewarmingPolicy'
+            - type: 'null'
+          description: 'The Hosted Session prewarming policy. Omission or null disables prewarming; an object with type `auto` permits service-managed prewarmed sessions using existing service settings. This does not enable session sharing, Agent startup model warmup, or language-model inference warmup. This versioned definition setting cannot be changed through connection-time session overrides or session.update; saving the definition does not create sessions. This property is in preview and requires `Foundry-Features: VoiceAgents=V1Preview` when creating or updating the agent definition; reading saved definitions does not require a preview header.'
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
+          default: null
+        session_sharing:
+          anyOf:
+            - $ref: '#/components/schemas/VoiceAgentSessionSharingPolicy'
+            - type: 'null'
+          description: 'The Hosted Session sharing policy. Omission or null disables session sharing; an object with type `auto` permits independent calls to share a compatible session using existing service and authorized target settings. This policy is independent of session_prewarming. The application must support concurrent connections and isolate state per call. This versioned definition setting cannot be changed through connection-time session overrides or session.update. This property is in preview and requires `Foundry-Features: VoiceAgents=V1Preview` when creating or updating the agent definition; reading saved definitions does not require a preview header.'
+          x-ms-foundry-meta:
+            required_previews:
+              - VoiceAgents=V1Preview
+          default: null
       unevaluatedProperties:
         not: {}
       allOf:

@@ -26,7 +26,8 @@ const VoiceAgentRequiredPreview = #{
 };
 
 // Generally available voice-agent surfaces that accept a preview-only value or variant: GPT Live (`sub_protocol: live`),
-// Handoff (inline subagents), and SIP telephony. Requests that use those values must send `VoiceAgents=V1Preview`.
+// Handoff (inline subagents), SIP telephony, external conversation engines (`external_endpoint`), and Hosted Session
+// allocation policies (`session_prewarming` / `session_sharing`). Requests that use those values must send `VoiceAgents=V1Preview`.
 const VoiceAgentConditionalPreview = #{
   conditional_previews: #[AgentDefinitionOptInKeys.voice_agents_v1_preview],
 };
@@ -149,7 +150,7 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
   @doc("The model to use for this agent. Required with `model_type` for a model-backed voice agent and omitted when `conversation_engine` is provided. The model must support realtime or cascaded voice.")
   `model`?: string;
 
-  @doc("The engine that owns conversation handling for this voice agent. Exactly one of this property and the model-backed configuration (`model_type` with `model`) must be provided. When this property is provided, `model_type`, `model`, `instructions`, `tools`, and `tool_choice` must be omitted, and `greeting.tool_choice` cannot be `required`, because the engine owns the conversation logic. The initial implementation supports a hosted-agent engine.")
+  @doc("The engine that owns conversation handling for this voice agent. Exactly one of this property and the model-backed configuration (`model_type` with `model`) must be provided. When this property is provided, `model_type`, `model`, `instructions`, `tools`, and `tool_choice` must be omitted, and `greeting.tool_choice` cannot be `required`, because the engine owns the conversation logic. Supports a same-project hosted agent (`hosted_agent`) or a preview external endpoint referenced by project Connection name (`external_endpoint`, requiring `Foundry-Features: VoiceAgents=V1Preview` when creating or updating the agent definition).")
   conversation_engine?: VoiceConversationEngine;
 
   @doc("Optional session-start greeting. Template mode speaks exact rendered text; LLM-generated mode asks the session model to author the opening response and may use configured tools.")
@@ -584,11 +585,15 @@ union VoiceModelType {
 }
 
 @doc("The conversation engine types supported by a voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 union VoiceConversationEngineType {
   string,
 
   @doc("Use a hosted Foundry agent to handle the conversation.")
   hosted_agent: "hosted_agent",
+
+  @doc("Use a customer-hosted conversation engine through a project Connection. External endpoints are in preview and require `Foundry-Features: VoiceAgents=V1Preview` when creating or updating the agent definition.")
+  external_endpoint: "external_endpoint",
 }
 
 @doc("An engine that owns conversation handling for a voice agent.")
@@ -615,6 +620,90 @@ model VoiceHostedAgentConversationEngine extends VoiceConversationEngine {
   @pattern("^(?:[1-9][0-9]{0,18}|draft-[1-9][0-9]{0,18})$")
   @maxLength(25)
   version?: string;
+
+  @doc("The Hosted Session prewarming policy. Omission or null disables prewarming; an object with type `auto` permits service-managed prewarmed sessions using existing service settings. This does not enable session sharing, Agent startup model warmup, or language-model inference warmup. This versioned definition setting cannot be changed through connection-time session overrides or session.update; saving the definition does not create sessions. This property is in preview and requires `Foundry-Features: VoiceAgents=V1Preview` when creating or updating the agent definition; reading saved definitions does not require a preview header.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  session_prewarming?: VoiceAgentSessionPrewarmingPolicy | null = null;
+
+  @doc("The Hosted Session sharing policy. Omission or null disables session sharing; an object with type `auto` permits independent calls to share a compatible session using existing service and authorized target settings. This policy is independent of session_prewarming. The application must support concurrent connections and isolate state per call. This versioned definition setting cannot be changed through connection-time session overrides or session.update. This property is in preview and requires `Foundry-Features: VoiceAgents=V1Preview` when creating or updating the agent definition; reading saved definitions does not require a preview header.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  session_sharing?: VoiceAgentSessionSharingPolicy | null = null;
+}
+
+@doc("The Hosted Session prewarming strategies supported by a voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentSessionPrewarmingPolicyType {
+  string,
+
+  @doc("Permit service-managed prewarmed Hosted Sessions using existing service settings.")
+  auto: "auto",
+}
+
+@doc("A Hosted Session prewarming policy.")
+@discriminator("type")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentSessionPrewarmingPolicy {
+  @doc("The prewarming strategy.")
+  type: VoiceAgentSessionPrewarmingPolicyType;
+}
+
+@doc("A service-managed Hosted Session prewarming policy. Pool size is not configurable through this object.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentAutoSessionPrewarmingPolicy
+  extends VoiceAgentSessionPrewarmingPolicy {
+  ...Record<never>;
+
+  @doc("Selects service-managed prewarming.")
+  type: VoiceAgentSessionPrewarmingPolicyType.auto;
+}
+
+@doc("The Hosted Session sharing strategies supported by a voice agent.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+union VoiceAgentSessionSharingPolicyType {
+  string,
+
+  @doc("Permit independent calls to share a compatible Hosted Session using existing service and authorized target settings.")
+  auto: "auto",
+}
+
+@doc("A Hosted Session sharing policy.")
+@discriminator("type")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentSessionSharingPolicy {
+  @doc("The session sharing strategy.")
+  type: VoiceAgentSessionSharingPolicyType;
+}
+
+@doc("A service-managed Hosted Session sharing policy. Maximum concurrent calls are not configurable through this object.")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceAgentAutoSessionSharingPolicy
+  extends VoiceAgentSessionSharingPolicy {
+  ...Record<never>;
+
+  @doc("Selects service-managed session sharing.")
+  type: VoiceAgentSessionSharingPolicyType.auto;
+}
+
+/**
+ * A customer-hosted conversation engine resolved from an authorized Connection in the voice agent's project.
+ * The Connection stores the complete WSS endpoint and its authentication credential; neither is stored in this definition.
+ * External conversation engines are in preview and require `Foundry-Features: VoiceAgents=V1Preview` when creating or updating the agent definition; reading saved definitions does not require a preview header.
+ */
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+model VoiceExternalEndpointConversationEngine extends VoiceConversationEngine {
+  ...Record<never>;
+
+  /** Selects a customer-hosted external conversation engine. */
+  type: VoiceConversationEngineType.external_endpoint;
+
+  /**
+   * The name of a Connection in the same project as the voice agent. Azure Resource Manager resource IDs are not supported.
+   * The service resolves the name in the authorized project and preserves the supplied name on readback.
+   */
+  @minLength(1)
+  @maxLength(2048)
+  @pattern("^[^/]+$")
+  connection_name: string;
 }
 
 @doc("The tool kinds supported by a voice agent.")
