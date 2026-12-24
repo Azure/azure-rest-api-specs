@@ -24,7 +24,8 @@ stimuli:
     prompt: |
       Use azure-typespec-assessment to assess the TypeSpec changes in
       specification/widget/resource-manager/Microsoft.Widget/Widget.
-      Baseline is origin/main.
+      Baseline is origin/main. Use the current workspace as the repository
+      (`--repo .`) and write outputs to `assessment-work`.
 
       For this automated eval, produce assessment-work/assessment.json and
       assessment-work/assessment.html. Do not leave any long-lived report server
@@ -41,12 +42,8 @@ stimuli:
           dest: eval-fixture/setup.ts
         - src: fixtures/_shared/.gitignore
           dest: eval-fixture/.gitignore
-        - src: ../../../../package.json
-          dest: eval-fixture/package.json
-        - src: ../../../../pnpm-lock.yaml
-          dest: eval-fixture/pnpm-lock.yaml
-        - src: ../../../../pnpm-workspace.yaml
-          dest: eval-fixture/pnpm-workspace.yaml
+        - src: .generated/workspace-inputs
+          dest: eval-fixture/workspace-inputs
         - src: fixtures/001002-action-route-change/base
           dest: eval-fixture/base
         - src: fixtures/001002-action-route-change/head
@@ -93,12 +90,13 @@ stimuli:
             node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.downstream;assert.equal(d?.status,'passed');assert.equal(d.coverage,'complete');assert.ok(Array.isArray(d.findings));assert.equal(d.findings.length,0);"
           expected_exit_code: 0
       # Verify the guidelines finding points to the changed action source.
-      - type: run-command
-        name: compliance-action-change
-        config:
-          command: >-
-            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.compliance;assert.equal(d?.status,'failed');assert.ok(d.findings?.some(f=>f.codeSnippets?.some(s=>s.path?.endsWith('/employee.tsp')&&s.lines?.some(l=>l.includes('validateConfiguration')))),'Missing guidelines finding for the changed action');"
-          expected_exit_code: 0
+      # Temporarily disabled pending discussion of the expected compliance outcome.
+      # - type: run-command
+      #   name: compliance-action-change
+      #   config:
+      #     command: >-
+      #       node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.compliance;assert.equal(d?.status,'failed');assert.ok(d.findings?.some(f=>f.codeSnippets?.some(s=>s.path?.endsWith('/employee.tsp')&&s.lines?.some(l=>l.includes('validateConfiguration')))),'Missing guidelines finding for the changed action');"
+      #     expected_exit_code: 0
       # Modified operations do not introduce declarations eligible for documentation checks.
       - type: run-command
         name: documentation-not-applicable

@@ -14,6 +14,16 @@ check:
 The eval intentionally contains no assessment replay data, benchmark fixtures,
 or custom eval scripts.
 
+Before running an eval that uses a Widget fixture, stage the repository's
+workspace dependency inputs from the repository root:
+
+```powershell
+node .github/skills/azure-typespec-assessment/evals/pipeline/stage-workspace-inputs.ts
+```
+
+Repeat this step when repository dependency inputs change. The generated inputs
+are ignored by Git and exclude npm configuration.
+
 From `.github\skills`, run:
 
 ```powershell

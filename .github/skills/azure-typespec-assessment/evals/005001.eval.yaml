@@ -27,7 +27,8 @@ stimuli:
     prompt: |
       Use azure-typespec-assessment to assess the TypeSpec changes in
       specification/widget/resource-manager/Microsoft.Widget/Widget.
-      Baseline is origin/main.
+      Baseline is origin/main. Use the current workspace as the repository
+      (`--repo .`) and write outputs to `assessment-work`.
 
       For this automated eval, produce assessment-work/assessment.json and
       assessment-work/assessment.html. Do not leave any long-lived report server
@@ -44,12 +45,8 @@ stimuli:
           dest: eval-fixture/setup.ts
         - src: fixtures/_shared/.gitignore
           dest: eval-fixture/.gitignore
-        - src: ../../../../package.json
-          dest: eval-fixture/package.json
-        - src: ../../../../pnpm-lock.yaml
-          dest: eval-fixture/pnpm-lock.yaml
-        - src: ../../../../pnpm-workspace.yaml
-          dest: eval-fixture/pnpm-workspace.yaml
+        - src: .generated/workspace-inputs
+          dest: eval-fixture/workspace-inputs
         - src: fixtures/005001-missing-description/base
           dest: eval-fixture/base
         - src: fixtures/005001-missing-description/head
