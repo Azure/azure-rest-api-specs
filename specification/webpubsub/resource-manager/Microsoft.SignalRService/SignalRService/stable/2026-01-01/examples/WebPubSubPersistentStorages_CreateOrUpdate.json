@@ -1,0 +1,48 @@
+{
+  "parameters": {
+    "parameters": {
+      "properties": {
+        "storageAccount": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.Storage/storageAccounts/myStorageAccount"
+        }
+      }
+    },
+    "api-version": "2026-01-01",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "resourceName": "myWebPubSubService",
+    "name": "myStor"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "properties": {
+          "storageAccount": {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.Storage/storageAccounts/myStorageAccount"
+          }
+        },
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.SignalRService/WebPubSub/myWebPubSubService/persistentStorages/myStor",
+        "name": "myStor",
+        "type": "Microsoft.SignalRService/WebPubSub/persistentStorages"
+      }
+    },
+    "201": {
+      "body": {
+        "properties": {
+          "storageAccount": {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.Storage/storageAccounts/myStorageAccount"
+          }
+        },
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.SignalRService/WebPubSub/myWebPubSubService/persistentStorages/myStor",
+        "name": "myStor",
+        "type": "Microsoft.SignalRService/WebPubSub/persistentStorages"
+      },
+      "headers": {
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.SignalRService/locations/eastus/operationResults/11111111-1111-1111-1111-111111111111?api-version=2026-01-01",
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.SignalRService/locations/eastus/operationStatuses/11111111-1111-1111-1111-111111111111?api-version=2026-01-01"
+      }
+    }
+  },
+  "operationId": "WebPubSubPersistentStorages_CreateOrUpdate",
+  "title": "WebPubSubPersistentStorages_CreateOrUpdate"
+}

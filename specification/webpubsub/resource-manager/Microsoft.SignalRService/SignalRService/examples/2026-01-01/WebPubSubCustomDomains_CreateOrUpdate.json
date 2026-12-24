@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "parameters": {
+      "properties": {
+        "domainName": "example.com",
+        "customCertificate": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.SignalRService/WebPubSub/myWebPubSubService/customCertificates/myCert"
+        }
+      }
+    },
+    "api-version": "2026-01-01",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "resourceName": "myWebPubSubService",
+    "name": "myDomain"
+  },
+  "responses": {
+    "201": {
+      "body": {
+        "properties": {
+          "provisioningState": "Succeeded",
+          "domainName": "example.com",
+          "customCertificate": {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.SignalRService/WebPubSub/myWebPubSubService/customCertificates/myCert"
+          }
+        },
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.SignalRService/WebPubSub/myWebPubSubService/customDomains/myDomain",
+        "name": "myDomain",
+        "type": "Microsoft.SignalRService/WebPubSub/customDomains"
+      },
+      "headers": {
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.SignalRService/locations/eastus/operationResults/11111111-1111-1111-1111-111111111111?api-version=2026-01-01",
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.SignalRService/locations/eastus/operationStatuses/11111111-1111-1111-1111-111111111111?api-version=2026-01-01"
+      }
+    }
+  },
+  "operationId": "WebPubSubCustomDomains_CreateOrUpdate",
+  "title": "WebPubSubCustomDomains_CreateOrUpdate"
+}

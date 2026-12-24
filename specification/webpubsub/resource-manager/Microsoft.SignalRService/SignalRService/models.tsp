@@ -1275,12 +1275,30 @@ model ChatSettings {
   /**
    * Enable or disable the chat feature.
    */
-  mode?: string;
+  @typeChangedFrom(Versions.v2026_01_01, string)
+  mode?: ChatMode;
 
   /**
-   * Reference to the the persistent storage for perisisting chat states.
+   * Reference to the persistent storage used to persist chat state. Its 'id' must be a 'Microsoft.SignalRService/webPubSub/persistentStorages' resource ID under the same parent Web PubSub resource. Required when 'mode' is 'Enabled' and must be omitted when 'mode' is 'Disabled'.
    */
   persistentStorage?: ResourceReference;
+}
+
+/**
+ * Whether the chat feature of a hub is enabled.
+ */
+union ChatMode {
+  string,
+
+  /**
+   * The chat feature is enabled.
+   */
+  Enabled: "Enabled",
+
+  /**
+   * The chat feature is disabled.
+   */
+  Disabled: "Disabled",
 }
 
 /**
