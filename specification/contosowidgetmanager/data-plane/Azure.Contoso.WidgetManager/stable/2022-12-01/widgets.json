@@ -440,40 +440,6 @@
         ]
       }
     },
-    "FakedSharedModel": {
-      "type": "object",
-      "description": "Faked shared model",
-      "properties": {
-        "tag": {
-          "type": "string",
-          "description": "The tag."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The created date."
-        }
-      },
-      "required": [
-        "tag",
-        "createdAt"
-      ]
-    },
-    "FakedSharedModelCreateOrUpdate": {
-      "type": "object",
-      "description": "Faked shared model",
-      "properties": {
-        "tag": {
-          "type": "string",
-          "description": "The tag."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The created date."
-        }
-      }
-    },
     "PagedWidgetSuite": {
       "type": "object",
       "description": "Paged collection of WidgetSuite items",
@@ -507,10 +473,6 @@
         "manufacturerId": {
           "type": "string",
           "description": "The ID of the widget's manufacturer."
-        },
-        "sharedModel": {
-          "$ref": "#/definitions/FakedSharedModel",
-          "description": "The faked shared model."
         }
       },
       "required": [
@@ -525,10 +487,6 @@
         "manufacturerId": {
           "type": "string",
           "description": "The ID of the widget's manufacturer."
-        },
-        "sharedModel": {
-          "$ref": "#/definitions/FakedSharedModelCreateOrUpdate",
-          "description": "The faked shared model."
         }
       }
     }
