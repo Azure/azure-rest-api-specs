@@ -26,6 +26,17 @@ using Microsoft.Quota;
 @@clientName(GroupQuotasEntity, "GroupQuotaEntity", "csharp");
 @@clientName(GroupQuotasEntityBase, "GroupQuotaEntityBase", "csharp");
 @@clientName(GroupQuotaSubscriptionId, "GroupQuotaSubscription", "csharp");
+// The legacy management-group route otherwise derives a path-prefixed resource
+// name, removing the shipped GroupQuotaSubscriptionResource and its accessors.
+// Keep the GA resource stem independently of the service model's name.
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the published C# resource name."
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "C#-only resource naming."
+@@clientOption(
+  GroupQuotaSubscriptionIds.get,
+  "resource-name",
+  "GroupQuotaSubscription",
+  "csharp"
+);
 @@clientName(
   GroupQuotaSubscriptionIdProperties,
   "GroupQuotaSubscriptionProperties",
@@ -106,6 +117,108 @@ using Microsoft.Quota;
 @@alternateType(
   IncomingQuotaTransferProperties.sourceEtag,
   Azure.Core.eTag,
+  "csharp"
+);
+
+// These optional server-generated identifiers are GUIDs, but the service models
+// declare plain strings. Map both projections to Guid? without changing the
+// donor-chosen transferName path key or the JSON string representation.
+@@alternateType(QuotaTransferProperties.transferId, Azure.Core.uuid, "csharp");
+@@alternateType(
+  IncomingQuotaTransferProperties.transferId,
+  Azure.Core.uuid,
+  "csharp"
+);
+
+// The service calls the donor ARM resource ID transferRef. Spell out its purpose
+// in C# so callers do not confuse this resource reference with the transfer GUID;
+// clientName preserves the service's transferRef JSON key.
+@@clientName(
+  IncomingQuotaTransferProperties.transferRef,
+  "TransferResourceId",
+  "csharp"
+);
+
+// Preserve the standard .NET ETag acronym instead of the service's Etag casing;
+// only the C# member changes, not the sourceEtag JSON key.
+@@clientName(
+  IncomingQuotaTransferProperties.sourceEtag,
+  "SourceETag",
+  "csharp"
+);
+
+// The service declares If-Match as a required string. Using the same ETag scalar
+// as sourceEtag avoids manual conversions and retains the quoted header value
+// needed for optimistic concurrency and 412 SourceResourceModified responses.
+// The anonymous Parameters template argument is not addressable by a parameter
+// augment decorator in the pinned compiler, so override only that parameter.
+@doc("Parameters shared by the C# incoming quota transfer action signatures.")
+model IncomingQuotaTransferCsharpActionParameters {
+  ...Azure.ResourceManager.ApiVersionParameter;
+  ...Azure.ResourceManager.SubscriptionIdParameter;
+
+  @doc("The provider namespace whose quota is being transferred.")
+  @path
+  targetProvider: string;
+
+  @doc("The Azure region the quota transfer applies to.")
+  @path
+  region: Azure.Core.azureLocation;
+
+  #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Match the existing service operation's provider parameter."
+  ...Azure.ResourceManager.Legacy.Provider;
+
+  @doc("The server-generated transfer identifier.")
+  @path
+  transferId: string;
+
+  @doc("The source ETag returned by the incoming quota transfer.")
+  @header("If-Match")
+  @alternateType(Azure.Core.eTag, "csharp")
+  ifMatch: string;
+
+  @doc("The client-generated identifier for a repeatable request.")
+  @header("Repeatability-Request-ID")
+  repeatabilityRequestId?: string;
+
+  @doc("The date and time at which the request was first created.")
+  @header("Repeatability-First-Sent")
+  repeatabilityFirstSent?: utcDateTime;
+}
+
+// Keep the approve body and response mapping while changing only the C# header
+// type; all other languages continue to use the original service operation.
+#suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "C# signature override, not a service operation."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "C# signature override, not a service operation."
+@doc("C# signature for approving an incoming quota transfer.")
+op approveIncomingQuotaTransferWithEtag(
+  ...IncomingQuotaTransferCsharpActionParameters,
+
+  @doc("The optional approval comment.")
+  @bodyRoot
+  body?: IncomingQuotaTransferApproveRequest,
+): void;
+@@override(
+  IncomingQuotaTransfers.approve,
+  approveIncomingQuotaTransferWithEtag,
+  "csharp"
+);
+
+// Reject needs the same required, quoted ETag as approve, but retains its own
+// optional rejection body and synchronous service response.
+#suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "C# signature override, not a service operation."
+#suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "C# signature override, not a service operation."
+@doc("C# signature for rejecting an incoming quota transfer.")
+op rejectIncomingQuotaTransferWithEtag(
+  ...IncomingQuotaTransferCsharpActionParameters,
+
+  @doc("The optional rejection reason.")
+  @bodyRoot
+  body?: IncomingQuotaTransferRejectRequest,
+): void;
+@@override(
+  IncomingQuotaTransfers.reject,
+  rejectIncomingQuotaTransferWithEtag,
   "csharp"
 );
 
