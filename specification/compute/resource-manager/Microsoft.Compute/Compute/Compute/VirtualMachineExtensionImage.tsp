@@ -16,6 +16,7 @@ namespace Compute;
 /**
  * Describes a Virtual Machine Extension Image.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/beyond-nesting-levels" "Back compat: Existing published VirtualMachineExtensionImage path exceeds 3 levels of nesting; preserve wire compatibility."
 model VirtualMachineExtensionImage
   is Azure.ResourceManager.TrackedResource<VirtualMachineExtensionImageProperties> {
   ...ResourceNameParameter<

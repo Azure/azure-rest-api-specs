@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * The workflow version.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/beyond-nesting-levels" "Back compat: Existing published WorkflowVersion path exceeds 3 levels of nesting; preserve wire compatibility."
 @parentResource(Site)
 model WorkflowVersion
   is Azure.ResourceManager.TrackedResource<WorkflowVersionProperties> {
