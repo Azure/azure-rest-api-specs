@@ -16,10 +16,29 @@ parameters:
     displayName: Vally trials per stimulus
     type: number
     default: 1
-  - name: EvalGlobs
-    displayName: Space-separated eval file patterns (see evaluate README)
+  - name: EvalGroups
+    displayName: Eval groups
+    type: stringList
+    values:
+      - evals/001*.eval.yaml
+      - evals/002*.eval.yaml
+      - evals/003*.eval.yaml
+      - evals/004*.eval.yaml
+      - evals/005*.eval.yaml
+      - evals/006*.eval.yaml
+      - evals/0070*.eval.yaml
+    default:
+      - evals/001*.eval.yaml
+      - evals/002*.eval.yaml
+      - evals/003*.eval.yaml
+      - evals/004*.eval.yaml
+      - evals/005*.eval.yaml
+      - evals/006*.eval.yaml
+      - evals/0070*.eval.yaml
+  - name: CustomEvalGlob
+    displayName: Additional numeric eval glob (none or evals/008*.eval.yaml)
     type: string
-    default: "evals/001*.eval.yaml evals/002*.eval.yaml evals/003*.eval.yaml evals/004*.eval.yaml evals/005*.eval.yaml evals/006*.eval.yaml evals/007001.eval.yaml evals/007002.eval.yaml evals/007003.eval.yaml evals/007004.eval.yaml evals/007005.eval.yaml evals/007006.eval.yaml evals/007007.eval.yaml evals/007008.eval.yaml"
+    default: none
   - name: publishDashboardResults
     displayName: "Publish trusted main results to Blob (includes pipeline-wide Azure Storage egress)"
     type: boolean
@@ -38,7 +57,18 @@ extends:
     createDashboardBundle: true
     publishDashboardResults: ${{ parameters.publishDashboardResults }}
     vallyRoot: .github/skills/azure-typespec-author/evaluate
-    evalGlobs: ${{ split(parameters.EvalGlobs, ' ') }}
+    ${{ if and(eq(length(parameters.EvalGroups), 0), eq(parameters.CustomEvalGlob, 'none')) }}:
+      Select an eval group or enter custom eval patterns: error
+    ${{ if and(ne(parameters.CustomEvalGlob, 'none'), or(lt(length(parameters.CustomEvalGlob), 20), gt(length(parameters.CustomEvalGlob), 23), not(startsWith(parameters.CustomEvalGlob, 'evals/')), not(endsWith(parameters.CustomEvalGlob, '*.eval.yaml')), ne(length(split(lower(parameters.CustomEvalGlob), 'evals/')), 2), ne(length(split(lower(parameters.CustomEvalGlob), '*.eval.yaml')), 2), ne(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(parameters.CustomEvalGlob, 'evals/', ''), '*.eval.yaml', ''), '0', ''), '1', ''), '2', ''), '3', ''), '4', ''), '5', ''), '6', ''), '7', ''), '8', ''), '9', ''), ''))) }}:
+      CustomEvalGlob must have 3 to 6 digits like evals/008*.eval.yaml: error
+    ${{ if or(eq(parameters.CustomEvalGlob, 'evals/007*.eval.yaml'), startsWith(parameters.CustomEvalGlob, 'evals/0071'), startsWith(parameters.CustomEvalGlob, 'evals/0072')) }}:
+      CustomEvalGlob 0071 and 0072 do not support no-skill mode: error
+    ${{ if eq(parameters.CustomEvalGlob, 'none') }}:
+      evalGlobs: ${{ parameters.EvalGroups }}
+    ${{ if ne(parameters.CustomEvalGlob, 'none') }}:
+      evalGlobs:
+        - ${{ parameters.EvalGroups }}
+        - ${{ parameters.CustomEvalGlob }}
     mcpSetupTemplate: /eng/pipelines/templates/steps/eval-mcp-setup.yml
     TestType: ${{ parameters.McpKind }}
     vallyArguments:

@@ -114,9 +114,9 @@ in the mounted copies before the agent starts; evaluator content is removed.
 
 Naming cases `007001` through `007008` compare trigger, forced, and no-skill behavior for
 client configuration planning, direct-edit handoffs, opt-outs, and documentation-only changes.
-Cases `007009` through `007014` check routing boundaries in trigger mode only.
+Cases `007101` through `007106` check routing boundaries in trigger mode only.
 
-Go naming cases `008001` through `008006` run in forced mode through `azure-typespec-author` and the shared naming skill. They use the same `azsdk-mcp` environment and `naming-forced` suite as the .NET cases. They cover new acronym names, shipped/unshipped/unknown release status, related casing patterns, parameter names, and language isolation. Prompts are short naming-review requests with relevant naming evidence. Semantic rubrics check the recommendations without requiring JSON or a particular response format.
+Go naming cases `007201` through `007206` run in forced mode through `azure-typespec-author` and the shared naming skill. They use the same `azsdk-mcp` environment and `naming-forced` suite as the .NET cases. They cover new acronym names, shipped/unshipped/unknown release status, related casing patterns, parameter names, and language isolation. Prompts are short naming-review requests with relevant naming evidence. Semantic rubrics check the recommendations without requiring JSON or a particular response format.
 
 ### Local forced smoke test
 
@@ -147,35 +147,25 @@ Notes:
 
 ### Benchmark pipeline file selection
 
-The benchmark pipelines accept `EvalGlobs` as a space-separated list of patterns relative to
-`evaluate/`. Use single spaces, with no `-e` flags or quotes. Select `Mode` separately in the
-skill benchmark pipeline; the no-skill pipeline always uses `no-skill`. The matrix uses the
-provided patterns before Vally filters stimuli by mode, so every selected file must have at
-least one matching stimulus.
+In **Run pipeline**, select eval file patterns in `EvalGroups` and, for the skill
+benchmark, `Mode`:
 
-The following lists describe the current cases. `001`–`006` and `007001`–`007008` are common
-to all modes. `007009`–`007014` are trigger-only; `008001`–`008006` are forced-only.
+| Group                                         | Modes        |
+| --------------------------------------------- | ------------ |
+| `evals/001*.eval.yaml`–`evals/006*.eval.yaml` | All          |
+| `evals/0070*.eval.yaml` (shared naming)       | All          |
+| `evals/0071*.eval.yaml` (routing)             | Trigger only |
+| `evals/0072*.eval.yaml` (Go naming)           | Forced only  |
 
-**Forced** (default for the skill pipeline):
+`001`–`006` and shared naming are selected by default. Select routing or Go naming
+explicitly when needed; incompatible predefined selections fail during template expansion.
+The no-skill pipeline only shows patterns that support that mode.
 
-```text
-evals/001*.eval.yaml evals/002*.eval.yaml evals/003*.eval.yaml evals/004*.eval.yaml evals/005*.eval.yaml evals/006*.eval.yaml evals/007001.eval.yaml evals/007002.eval.yaml evals/007003.eval.yaml evals/007004.eval.yaml evals/007005.eval.yaml evals/007006.eval.yaml evals/007007.eval.yaml evals/007008.eval.yaml evals/008*.eval.yaml
-```
-
-**Trigger** (set `Mode` to `trigger` and replace `EvalGlobs`):
-
-```text
-evals/001*.eval.yaml evals/002*.eval.yaml evals/003*.eval.yaml evals/004*.eval.yaml evals/005*.eval.yaml evals/006*.eval.yaml evals/007001.eval.yaml evals/007002.eval.yaml evals/007003.eval.yaml evals/007004.eval.yaml evals/007005.eval.yaml evals/007006.eval.yaml evals/007007.eval.yaml evals/007008.eval.yaml evals/007009.eval.yaml evals/007010.eval.yaml evals/007011.eval.yaml evals/007012.eval.yaml evals/007013.eval.yaml evals/007014.eval.yaml
-```
-
-**No-skill** (default for the no-skill pipeline):
-
-```text
-evals/001*.eval.yaml evals/002*.eval.yaml evals/003*.eval.yaml evals/004*.eval.yaml evals/005*.eval.yaml evals/006*.eval.yaml evals/007001.eval.yaml evals/007002.eval.yaml evals/007003.eval.yaml evals/007004.eval.yaml evals/007005.eval.yaml evals/007006.eval.yaml evals/007007.eval.yaml evals/007008.eval.yaml
-```
-
-These lists are maintained manually. When cases or mode tags change, verify and update the
-lists and pipeline defaults; wildcards can also pick up newly added files.
+To select an additional group, set `CustomEvalGlob` to a single pattern containing three
+to six digits, such as `evals/008*.eval.yaml`, or leave it as `none`. Format and length are
+checked during template expansion; this does not check whether files exist or support the
+selected mode. Every selected file must contain a matching stimulus. A custom pattern may
+be used without selecting predefined groups.
 
 ### Run a named forced suite
 
