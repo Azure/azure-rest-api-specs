@@ -3956,7 +3956,7 @@
       "post": {
         "operationId": "VoiceAgentClientSecrets_createVoiceClientSecret",
         "summary": "Create a voice agent client secret",
-        "description": "Creates a single-use client secret that a browser or other untrusted client can use to open one connection to\nthis voice agent, without receiving the caller's Microsoft Entra access token. Call it from a trusted backend\nwith a delegated user token: application and managed-identity tokens are rejected with `403` and\n`user_delegation_required`, and a user whose delegation can no longer be used receives `403` with\n`user_delegation_unavailable`. API keys cannot create client secrets. Send the preview opt-in in the\n`Foundry-Features` header; the connection's query alias does not apply to issuance.\n\nThe secret is bound to the project, agent, and calling user, not to an agent version, transport, or\nsession configuration. Redeem it once with `connectVoiceAgent` before its `expires_at` deadline.\nReturns `404` (`voice_credentials_disabled`) when client secrets are unavailable for the region or\nsubscription. On `429`, honor `Retry-After` when provided. On `503`\n(`voice_credential_unavailable`), retry with backoff. Failed issuance does not create a secret.",
+        "description": "Creates a single-use client secret that a browser or other untrusted client can use to open one connection to\nthis voice agent, without receiving the caller's Microsoft Entra access token. Call it from a trusted backend\nwith a delegated user token: application and managed-identity tokens are rejected with `403` and\n`user_delegation_required`, and a user whose delegation can no longer be used receives `403` with\n`user_delegation_unavailable`. API keys cannot create client secrets. Send the preview opt-in in the\n`Foundry-Features` header; the connection's query alias does not apply to issuance.\n\nThe secret is bound to the project, agent, and calling user, not to an agent version, transport, or\nsession configuration. Redeem it once before its `expires_at` deadline by opening the voice agent's\nWebSocket connection (`GET /agents/{agent_name}/endpoint/protocols/voice`) with `VoiceAgents=V1Preview`.\nUse the Authorization header or WebSocket subprotocol, or the `authorization` query parameter only if\nneither can be set.\nReturns `404` (`voice_credentials_disabled`) when client secrets are unavailable for the region or\nsubscription. On `429`, honor `Retry-After` when provided. On `503`\n(`voice_credential_unavailable`), retry with backoff. Failed issuance does not create a secret.",
         "parameters": [
           {
             "name": "Foundry-Features",
@@ -118787,7 +118787,7 @@
           "value": {
             "type": "string",
             "format": "password",
-            "description": "The opaque client secret. Present it once when connecting with `connectVoiceAgent`."
+            "description": "The opaque client secret. Redeem it once, before `expires_at`, when opening the voice agent's WebSocket\nconnection (`GET /agents/{agent_name}/endpoint/protocols/voice`) with the `VoiceAgents=V1Preview` opt-in.\nSend it in exactly one place: the `Authorization: Bearer <value>` header, the\n`authorization.bearer.<value>` WebSocket subprotocol alongside `realtime`, or, if neither can be set,\nthe `authorization=Bearer%20<value>` query parameter."
           },
           "expires_at": {
             "type": "integer",

@@ -156,7 +156,10 @@ interface VoiceAgentClientSecrets {
    * `Foundry-Features` header; the connection's query alias does not apply to issuance.
    *
    * The secret is bound to the project, agent, and calling user, not to an agent version, transport, or
-   * session configuration. Redeem it once with `connectVoiceAgent` before its `expires_at` deadline.
+   * session configuration. Redeem it once before its `expires_at` deadline by opening the voice agent's
+   * WebSocket connection (`GET /agents/{agent_name}/endpoint/protocols/voice`) with `VoiceAgents=V1Preview`.
+   * Use the Authorization header or WebSocket subprotocol, or the `authorization` query parameter only if
+   * neither can be set.
    * Returns `404` (`voice_credentials_disabled`) when client secrets are unavailable for the region or
    * subscription. On `429`, honor `Retry-After` when provided. On `503`
    * (`voice_credential_unavailable`), retry with backoff. Failed issuance does not create a secret.
