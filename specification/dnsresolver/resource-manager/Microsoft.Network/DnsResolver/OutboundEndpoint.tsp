@@ -34,11 +34,13 @@ interface OutboundEndpoints {
   /**
    * Gets properties of an outbound endpoint for a DNS resolver.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<OutboundEndpoint, Error = CloudError>;
 
   /**
    * Creates or updates an outbound endpoint for a DNS resolver.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     OutboundEndpoint,
@@ -69,6 +71,7 @@ interface OutboundEndpoints {
   /**
    * Updates an outbound endpoint for a DNS resolver.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     OutboundEndpoint,
@@ -86,6 +89,7 @@ interface OutboundEndpoints {
   /**
    * Deletes an outbound endpoint for a DNS resolver. WARNING: This operation cannot be undone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     OutboundEndpoint,
@@ -106,6 +110,7 @@ interface OutboundEndpoints {
   /**
    * Lists outbound endpoints for a DNS resolver.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     OutboundEndpoint,
     Parameters = {

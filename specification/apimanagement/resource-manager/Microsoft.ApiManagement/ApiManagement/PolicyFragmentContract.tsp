@@ -67,6 +67,7 @@ interface PolicyFragmentContracts {
       /**
        * Policy fragment content format.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing PolicyFragmentContracts.get.format retains the format query parameter for GET operations; preserve wire compatibility."
       @query("format")
       format?: PolicyFragmentContentFormat;
     },
@@ -254,6 +255,7 @@ interface WorkspacePolicyFragment {
       /**
        * Policy fragment content format.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WorkspacePolicyFragment.get.format retains the format query parameter for GET operations; preserve wire compatibility."
       @query("format")
       format?: PolicyFragmentContentFormat;
     },

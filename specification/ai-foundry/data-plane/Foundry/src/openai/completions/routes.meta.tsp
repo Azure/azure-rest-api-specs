@@ -12,7 +12,6 @@ namespace Azure.AI.Projects;
   Azure.AI.Projects.Completions.createCompletion,
   "x-oaiMeta",
   #{
-    name: "Create completion",
     group: "completions",
     legacy: true,
     examples: #[
@@ -20,11 +19,14 @@ namespace Azure.AI.Projects;
         title: "No streaming",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/completions \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/completions \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "VAR_completion_model_id",
+                "model": "gpt-3.5-turbo-instruct",
                 "prompt": "Say this is a test",
                 "max_tokens": 7,
                 "temperature": 0
@@ -32,26 +34,41 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for completion in client.completions.create(
-                model="gpt-3.5-turbo-instruct",
-                prompt="This is a test.",
-            ):
-              print(completion)
+            
+            client.completions.create(
+              model="gpt-3.5-turbo-instruct",
+              prompt="Say this is a test",
+              max_tokens=7,
+              temperature=0
+            )
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const completion = await openai.completions.create({
-                model: "VAR_completion_model_id",
+                model: "gpt-3.5-turbo-instruct",
                 prompt: "Say this is a test.",
                 max_tokens: 7,
                 temperature: 0,
@@ -61,87 +78,13 @@ namespace Azure.AI.Projects;
             }
             main();
             """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const completion = await client.completions.create({
-              model: 'gpt-3.5-turbo-instruct',
-              prompt: 'This is a test.',
-            });
-            
-            console.log(completion);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	completion, err := client.Completions.New(context.TODO(), openai.CompletionNewParams{
-            		Model: openai.CompletionNewParamsModelGPT3_5TurboInstruct,
-            		Prompt: openai.CompletionNewParamsPromptUnion{
-            			OfString: openai.String("This is a test."),
-            		},
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", completion)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.completions.Completion;
-            import com.openai.models.completions.CompletionCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    CompletionCreateParams params = CompletionCreateParams.builder()
-                        .model(CompletionCreateParams.Model.GPT_3_5_TURBO_INSTRUCT)
-                        .prompt("This is a test.")
-                        .build();
-                    Completion completion = client.completions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            completion = openai.completions.create(model: :"gpt-3.5-turbo-instruct", prompt: "This is a test.")
-            
-            puts(completion)
-            """,
         },
         response: """
           {
             "id": "cmpl-uqkvlQyYK7bGYrRHQ0eXlWi7",
             "object": "text_completion",
             "created": 1589478378,
-            "model": "VAR_completion_model_id",
+            "model": "gpt-3.5-turbo-instruct",
             "system_fingerprint": "fp_44709d6fcb",
             "choices": [
               {
@@ -166,11 +109,14 @@ namespace Azure.AI.Projects;
         title: "Streaming",
         request: #{
           curl: """
-            curl https://api.openai.com/v1/completions \\
+            az login
+            AZURE_API_KEY=$(az account get-access-token --resource https://ai.azure.com/ --query accessToken -o tsv)
+            
+            curl https://<foundry-resource>.services.ai.azure.com/openai/v1/completions \\
               -H "Content-Type: application/json" \\
-              -H "Authorization: Bearer $OPENAI_API_KEY" \\
+              -H "Authorization: Bearer $AZURE_API_KEY" \\
               -d '{
-                "model": "VAR_completion_model_id",
+                "model": "gpt-3.5-turbo-instruct",
                 "prompt": "Say this is a test",
                 "max_tokens": 7,
                 "temperature": 0,
@@ -179,26 +125,43 @@ namespace Azure.AI.Projects;
             
             """,
           python: """
-            import os
             from openai import OpenAI
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1"
+            token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
             
             client = OpenAI(
-                api_key=os.environ.get("OPENAI_API_KEY"),  # This is the default and can be omitted
+                base_url=endpoint,
+                api_key=token_provider
             )
-            for completion in client.completions.create(
-                model="gpt-3.5-turbo-instruct",
-                prompt="This is a test.",
+            
+            for chunk in client.completions.create(
+              model="gpt-3.5-turbo-instruct",
+              prompt="Say this is a test",
+              max_tokens=7,
+              temperature=0,
+              stream=True
             ):
-              print(completion)
+              print(chunk.choices[0].text)
+            
             """,
           javascript: """
             import OpenAI from "openai";
+            import { getBearerTokenProvider, DefaultAzureCredential } from "@azure/identity";
             
-            const openai = new OpenAI();
+            const endpoint = "https://<foundry-resource>.services.ai.azure.com/openai/v1";
+            const tokenProvider = getBearerTokenProvider(
+                new DefaultAzureCredential(),
+                "https://ai.azure.com/.default");
+            
+            const openai = new OpenAI({
+                baseURL: endpoint,
+                apiKey: tokenProvider
+            });
             
             async function main() {
               const stream = await openai.completions.create({
-                model: "VAR_completion_model_id",
+                model: "gpt-3.5-turbo-instruct",
                 prompt: "Say this is a test.",
                 stream: true,
               });
@@ -208,80 +171,6 @@ namespace Azure.AI.Projects;
               }
             }
             main();
-            """,
-          `node.js`: """
-            import OpenAI from 'openai';
-            
-            const client = new OpenAI({
-              apiKey: process.env['OPENAI_API_KEY'], // This is the default and can be omitted
-            });
-            
-            const completion = await client.completions.create({
-              model: 'gpt-3.5-turbo-instruct',
-              prompt: 'This is a test.',
-            });
-            
-            console.log(completion);
-            """,
-          go: """
-            package main
-            
-            import (
-            	"context"
-            	"fmt"
-            
-            	"github.com/openai/openai-go"
-            	"github.com/openai/openai-go/option"
-            )
-            
-            func main() {
-            	client := openai.NewClient(
-            		option.WithAPIKey("My API Key"),
-            	)
-            	completion, err := client.Completions.New(context.TODO(), openai.CompletionNewParams{
-            		Model: openai.CompletionNewParamsModelGPT3_5TurboInstruct,
-            		Prompt: openai.CompletionNewParamsPromptUnion{
-            			OfString: openai.String("This is a test."),
-            		},
-            	})
-            	if err != nil {
-            		panic(err.Error())
-            	}
-            	fmt.Printf("%+v
-            ", completion)
-            }
-            
-            """,
-          java: """
-            package com.openai.example;
-            
-            import com.openai.client.OpenAIClient;
-            import com.openai.client.okhttp.OpenAIOkHttpClient;
-            import com.openai.models.completions.Completion;
-            import com.openai.models.completions.CompletionCreateParams;
-            
-            public final class Main {
-                private Main() {}
-            
-                public static void main(String[] args) {
-                    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
-            
-                    CompletionCreateParams params = CompletionCreateParams.builder()
-                        .model(CompletionCreateParams.Model.GPT_3_5_TURBO_INSTRUCT)
-                        .prompt("This is a test.")
-                        .build();
-                    Completion completion = client.completions().create(params);
-                }
-            }
-            """,
-          ruby: """
-            require "openai"
-            
-            openai = OpenAI::Client.new(api_key: "My API Key")
-            
-            completion = openai.completions.create(model: :"gpt-3.5-turbo-instruct", prompt: "This is a test.")
-            
-            puts(completion)
             """,
         },
         response: """
@@ -297,8 +186,8 @@ namespace Azure.AI.Projects;
                 "finish_reason": null
               }
             ],
-            "model": "gpt-3.5-turbo-instruct"
-            "system_fingerprint": "fp_44709d6fcb",
+            "model": "gpt-3.5-turbo-instruct",
+            "system_fingerprint": "fp_44709d6fcb"
           }
           
           """,

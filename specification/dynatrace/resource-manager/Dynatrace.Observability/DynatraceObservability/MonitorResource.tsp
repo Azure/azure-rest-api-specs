@@ -76,6 +76,7 @@ interface MonitorResources {
   /**
    * List the resources currently being monitored by the Dynatrace monitor resource.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Monitors.listMonitoredResources; renaming it would change the client API."
   @list
   listMonitoredResources is ArmResourceActionSync<
     MonitorResource,

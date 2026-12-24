@@ -5,6 +5,8 @@ import { canonicalJson, stableId } from "./stable-id.ts";
 
 type NormalizedTcgcType = import("./runtime-types.ts").NormalizedTcgcType;
 
+type TcgcUsageDetails = import("./runtime-types.ts").TcgcUsageDetails;
+
 type NormalizedTcgcContract = import("./runtime-types.ts").NormalizedTcgcContract;
 
 type NormalizedTcgcMethod = import("./runtime-types.ts").NormalizedTcgcMethod;
@@ -22,6 +24,10 @@ type TcgcArtifact = import("./runtime-types.ts").TcgcArtifact;
 type TcgcContext = import("./runtime-types.ts").TcgcContext;
 
 type TcgcNode = import("./runtime-types.ts").TcgcNode;
+
+type TcgcModelProvenance = import("./runtime-types.ts").TcgcModelProvenance;
+
+type TcgcProvenanceArtifact = import("./runtime-types.ts").TcgcProvenanceArtifact;
 
 const METHOD_KINDS = new Set(["basic", "paging", "lro", "lropaging"]);
 
@@ -176,6 +182,35 @@ function referenceName(raw: unknown) {
   return value.crossLanguageDefinitionId ?? value.name;
 }
 
+function provenanceKey(crossLanguageDefinitionId?: string, name?: string, namespace?: string) {
+  return `${crossLanguageDefinitionId ?? ""}\0${namespace ?? ""}\0${name ?? ""}`;
+}
+
+function modelNamespace(raw: TcgcNode, context: TcgcContext): string | undefined {
+  return typeof raw.namespace === "string" && raw.namespace.length > 0
+    ? raw.namespace
+    : context.modelNamespaces?.get(raw);
+}
+
+function concreteReferenceName(raw: unknown, context: TcgcContext) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return referenceName(raw);
+  const concrete = context.concreteIdentities?.get(raw);
+  if (concrete) return concrete;
+  const value = raw as TcgcNode;
+  const ns = modelNamespace(value, context);
+  return (
+    (ns
+      ? context.namedConcreteIdentities?.get(
+          provenanceKey(value.crossLanguageDefinitionId, value.name, ns),
+        )
+      : undefined) ??
+    context.namedConcreteIdentities?.get(
+      provenanceKey(value.crossLanguageDefinitionId, value.name),
+    ) ??
+    referenceName(raw)
+  );
+}
+
 function segmentIdentity(item: unknown, index: number) {
   if (typeof item === "string" || typeof item === "number") return String(item);
   if (!item || typeof item !== "object" || Array.isArray(item)) return `segment-${index}`;
@@ -320,7 +355,8 @@ export function normalizeType(
     return {
       kind: "reference",
       id:
-        referenceName(raw) ?? stableId("tcgc-cycle", { location, kind: raw.kind, name: raw.name }),
+        concreteReferenceName(raw, context) ??
+        stableId("tcgc-cycle", { location, kind: raw.kind, name: raw.name }),
       cycle: true,
     };
   }
@@ -381,7 +417,7 @@ export function normalizeType(
       case "model":
         result = {
           kind: "model",
-          id: identity(raw, `model:${raw.name ?? location}`),
+          id: concreteReferenceName(raw, context) ?? `model:${raw.name ?? location}`,
           name: raw.name,
         };
         break;
@@ -871,6 +907,7 @@ function normalizeProperty(
     access: raw.access,
     discriminator: Boolean(raw.discriminator),
     usage: raw.usage,
+    usageDetails: decodeTcgcUsage(raw.usage),
     visibility: raw.visibility ?? [],
     serialization: normalizeSerialization(raw, context, location),
     crossLanguageDefinitionId: raw.crossLanguageDefinitionId,
@@ -879,17 +916,24 @@ function normalizeProperty(
 
 function normalizeModel(raw: unknown, context: TcgcContext, index: number) {
   assertObject(raw, `models[${index}]`);
-  const modelIdentity = identity(raw, `model:${raw.name ?? index}`);
+  const modelIdentity =
+    concreteReferenceName(raw, context) ?? identity(raw, `model:${raw.name ?? index}`);
+  const provenance = context.modelProvenance?.get(raw);
 
   const model: NormalizedTcgcNamedType = {
     id: stableId("sdk-model", modelIdentity),
     identity: modelIdentity,
     crossLanguageDefinitionId: raw.crossLanguageDefinitionId,
+    genericInstanceIdentity: provenance ? genericInstanceIdentity(provenance) : undefined,
+    templateArguments: provenance?.templateArguments,
     name: raw.name,
     access: raw.access,
     usage: raw.usage,
+    usageDetails: decodeTcgcUsage(raw.usage),
     properties: [],
-    baseModel: raw.baseModel ? (referenceName(raw.baseModel) ?? raw.baseModel.name) : undefined,
+    baseModel: raw.baseModel
+      ? (concreteReferenceName(raw.baseModel, context) ?? raw.baseModel.name)
+      : undefined,
     additionalProperties: raw.additionalProperties
       ? normalizeType(
           raw.additionalProperties,
@@ -903,7 +947,10 @@ function normalizeModel(raw: unknown, context: TcgcContext, index: number) {
     discriminatorValue: raw.discriminatorValue,
     discriminatedSubtypes: entries(raw.discriminatedSubtypes)
       .sort(([left], [right]) => String(left).localeCompare(String(right)))
-      .map(([name, item]) => ({ name: String(name), type: referenceName(item) ?? item?.name })),
+      .map(([name, item]) => ({
+        name: String(name),
+        type: concreteReferenceName(item, context) ?? item?.name,
+      })),
     serialization: normalizeSerialization(raw, context, `model:${modelIdentity}`),
   };
   model.properties = array(raw.properties, `model:${modelIdentity}.properties`).map(
@@ -922,6 +969,7 @@ function normalizeEnum(raw: unknown, context: TcgcContext, index: number) {
     name: raw.name,
     access: raw.access,
     usage: raw.usage,
+    usageDetails: decodeTcgcUsage(raw.usage),
     isFixed: Boolean(raw.isFixed),
     isFlags: Boolean(raw.isFlags),
     isUnionAsEnum: Boolean(raw.isUnionAsEnum),
@@ -953,6 +1001,7 @@ function normalizeUnion(raw: unknown, context: TcgcContext, index: number) {
       kind: "nullable",
       access: raw.access,
       usage: raw.usage,
+      usageDetails: decodeTcgcUsage(raw.usage),
       type: normalizeType(raw.type, context, `union:${unionIdentity}.type`),
     };
   }
@@ -964,6 +1013,7 @@ function normalizeUnion(raw: unknown, context: TcgcContext, index: number) {
     name: raw.name,
     access: raw.access,
     usage: raw.usage,
+    usageDetails: decodeTcgcUsage(raw.usage),
     variantTypes: array(raw.variantTypes, `union:${unionIdentity}.variantTypes`).map(
       (item, variantIndex) =>
         normalizeType(item, context, `union:${unionIdentity}.variantTypes[${variantIndex}]`),
@@ -973,6 +1023,35 @@ function normalizeUnion(raw: unknown, context: TcgcContext, index: number) {
       context,
       `union:${unionIdentity}`,
     ),
+  };
+}
+
+const TCGC_USAGE_FLAGS = [
+  ["Input", 1 << 1],
+  ["Output", 1 << 2],
+  ["ApiVersionEnum", 1 << 3],
+  ["JsonMergePatch", 1 << 4],
+  ["MultipartFormData", 1 << 5],
+  ["Spread", 1 << 6],
+  ["Json", 1 << 8],
+  ["Xml", 1 << 9],
+  ["Exception", 1 << 10],
+  ["LroInitial", 1 << 11],
+  ["LroPolling", 1 << 12],
+  ["LroFinalEnvelope", 1 << 13],
+  ["External", 1 << 14],
+] as const;
+
+const TCGC_KNOWN_USAGE_MASK = TCGC_USAGE_FLAGS.reduce((mask, [, value]) => mask | value, 0);
+
+export function decodeTcgcUsage(value: unknown): TcgcUsageDetails | undefined {
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 0) return undefined;
+  return {
+    value,
+    flags: TCGC_USAGE_FLAGS.filter(([, flag]) => (value & flag) !== 0).map(([name]) => name),
+    input: (value & (1 << 1)) !== 0,
+    output: (value & (1 << 2)) !== 0,
+    unknownBits: value & ~TCGC_KNOWN_USAGE_MASK,
   };
 }
 
@@ -1009,6 +1088,106 @@ function uniqueObjects(values: unknown[]): TcgcNode[] {
     result.push(value as TcgcNode);
   }
   return result;
+}
+
+function genericInstanceIdentity(provenance: TcgcModelProvenance) {
+  return stableId("sdk-generic-instance", {
+    definitionIdentity: provenance.crossLanguageDefinitionId,
+    templateArguments: provenance.templateArguments,
+  });
+}
+
+function registerModelIdentities(
+  models: TcgcNode[],
+  context: TcgcContext,
+  provenanceArtifact?: TcgcProvenanceArtifact,
+) {
+  const provenanceByLocator = new Map<string, TcgcModelProvenance[]>();
+  const provenanceByNameOnly = new Map<string, TcgcModelProvenance[]>();
+  for (const provenance of provenanceArtifact?.models ?? []) {
+    const key = provenanceKey(
+      provenance.crossLanguageDefinitionId,
+      provenance.name,
+      provenance.namespace,
+    );
+    const values = provenanceByLocator.get(key) ?? [];
+    values.push(provenance);
+    provenanceByLocator.set(key, values);
+
+    const nameKey = provenanceKey(provenance.crossLanguageDefinitionId, provenance.name);
+    const nameValues = provenanceByNameOnly.get(nameKey) ?? [];
+    nameValues.push(provenance);
+    provenanceByNameOnly.set(nameKey, nameValues);
+  }
+  const modelsByDefinition = new Map<string, TcgcNode[]>();
+  for (const model of models) {
+    const definitionIdentity = model.crossLanguageDefinitionId;
+    if (!definitionIdentity) continue;
+    const values = modelsByDefinition.get(definitionIdentity) ?? [];
+    values.push(model);
+    modelsByDefinition.set(definitionIdentity, values);
+  }
+  const concreteIdentities = new WeakMap<object, string>();
+  const modelProvenance = new WeakMap<object, TcgcModelProvenance>();
+  const namedConcreteIdentities = new Map<string, string>();
+  for (const [definitionIdentity, values] of modelsByDefinition) {
+    const concreteCounts = new Map<string, number>();
+    for (const [index, model] of values.entries()) {
+      const ns = modelNamespace(model, context);
+      const locator = provenanceKey(definitionIdentity, model.name, ns);
+      const nameOnlyLocator = provenanceKey(definitionIdentity, model.name);
+      const exactProvenance = provenanceByLocator.get(locator);
+      const sameNameModels = values.filter(
+        (item) => provenanceKey(item.crossLanguageDefinitionId, item.name) === nameOnlyLocator,
+      );
+      const fallbackProvenance =
+        sameNameModels.length === 1 ? provenanceByNameOnly.get(nameOnlyLocator) : undefined;
+      const matchedProvenance =
+        exactProvenance?.length === 1
+          ? exactProvenance[0]
+          : fallbackProvenance?.length === 1
+            ? fallbackProvenance[0]
+            : undefined;
+      if (matchedProvenance) modelProvenance.set(model, matchedProvenance);
+      const genericIdentity = matchedProvenance
+        ? genericInstanceIdentity(matchedProvenance)
+        : undefined;
+      const baseIdentity =
+        genericIdentity ??
+        (values.length === 1
+          ? definitionIdentity
+          : stableId("sdk-model-local", {
+              definitionIdentity,
+              name: model.name,
+              ...(ns ? { namespace: ns } : {}),
+              index,
+            }));
+      const occurrence = concreteCounts.get(baseIdentity) ?? 0;
+      concreteCounts.set(baseIdentity, occurrence + 1);
+      const concreteIdentity =
+        occurrence === 0 ? baseIdentity : `${baseIdentity}#${occurrence + 1}`;
+      concreteIdentities.set(model, concreteIdentity);
+      if (
+        ns &&
+        values.filter(
+          (item) =>
+            provenanceKey(
+              item.crossLanguageDefinitionId,
+              item.name,
+              modelNamespace(item, context),
+            ) === locator,
+        ).length === 1
+      ) {
+        namedConcreteIdentities.set(locator, concreteIdentity);
+      }
+      if (sameNameModels.length === 1) {
+        namedConcreteIdentities.set(nameOnlyLocator, concreteIdentity);
+      }
+    }
+  }
+  context.concreteIdentities = concreteIdentities;
+  context.namedConcreteIdentities = namedConcreteIdentities;
+  context.modelProvenance = modelProvenance;
 }
 
 function collectTypeReferences(type: NormalizedTcgcType | undefined, result: Set<string>) {
@@ -1074,7 +1253,10 @@ function markReachable(contract: NormalizedTcgcContract) {
   }
 }
 
-export function normalizeTcgcPackage(root: unknown): NormalizedTcgcContract {
+export function normalizeTcgcPackage(
+  root: unknown,
+  provenanceArtifact?: TcgcProvenanceArtifact,
+): NormalizedTcgcContract {
   assertObject(root, "SdkPackage");
   for (const field of ["crossLanguagePackageId", "crossLanguageVersion", "metadata"]) {
     if (root[field] === undefined) throw unsupported(`SdkPackage is missing ${field}`);
@@ -1110,6 +1292,26 @@ export function normalizeTcgcPackage(root: unknown): NormalizedTcgcContract {
       : deprecatedVersions,
   );
   const namespaces = collectNamespaces(root);
+  const modelNamespaces = new WeakMap<object, string>();
+  for (const { namespace, identity: namespaceIdentity } of namespaces) {
+    const nsName =
+      typeof namespace.fullName === "string" && namespace.fullName.length > 0
+        ? namespace.fullName
+        : namespaceIdentity;
+    for (const model of array(namespace.models, `namespace:${namespaceIdentity}.models`)) {
+      if (model && typeof model === "object" && !modelNamespaces.has(model)) {
+        modelNamespaces.set(model, nsName);
+      }
+    }
+  }
+  context.modelNamespaces = modelNamespaces;
+  const modelObjects = uniqueObjects([
+    ...array(root.models, "package.models"),
+    ...namespaces.flatMap(({ namespace, identity: namespaceIdentity }) =>
+      array(namespace.models, `namespace:${namespaceIdentity}.models`),
+    ),
+  ]);
+  registerModelIdentities(modelObjects, context, provenanceArtifact);
   const clientObjects = uniqueObjects([
     ...array(root.clients, "package.clients"),
     ...namespaces.flatMap(({ namespace, identity: namespaceIdentity }) =>
@@ -1153,12 +1355,6 @@ export function normalizeTcgcPackage(root: unknown): NormalizedTcgcContract {
   };
   for (const client of clientObjects) visitClient(client);
 
-  const modelObjects = uniqueObjects([
-    ...array(root.models, "package.models"),
-    ...namespaces.flatMap(({ namespace, identity: namespaceIdentity }) =>
-      array(namespace.models, `namespace:${namespaceIdentity}.models`),
-    ),
-  ]);
   const enumObjects = uniqueObjects([
     ...array(root.enums, "package.enums"),
     ...namespaces.flatMap(({ namespace, identity: namespaceIdentity }) =>
@@ -1220,13 +1416,44 @@ export function normalizeTcgcContract({
   }
   if (!fs.existsSync(files[0])) throw unsupported(`${files[0]} does not exist`);
   const stat = fs.statSync(files[0], { bigint: true });
-  const key = [files[0], stat.size, stat.mtimeNs, stat.ctimeNs, maxAliasCount, maxObjects].join(
-    "\0",
-  );
+  const provenanceFile = artifact.provenanceFile
+    ? path.resolve(workRoot, artifact.provenanceFile.path)
+    : undefined;
+  if (provenanceFile && !fs.existsSync(provenanceFile)) {
+    throw unsupported(`${provenanceFile} does not exist`);
+  }
+  const provenanceStat = provenanceFile ? fs.statSync(provenanceFile, { bigint: true }) : undefined;
+  const key = [
+    files[0],
+    stat.size,
+    stat.mtimeNs,
+    stat.ctimeNs,
+    provenanceFile,
+    provenanceStat?.size,
+    provenanceStat?.mtimeNs,
+    provenanceStat?.ctimeNs,
+    maxAliasCount,
+    maxObjects,
+  ].join("\0");
   const cached = contractCache.get(artifact);
   if (cached?.key === key) return cached.contract;
+  let provenance: TcgcProvenanceArtifact | undefined;
+  if (provenanceFile) {
+    const parsed: unknown = JSON.parse(fs.readFileSync(provenanceFile, "utf8"));
+    if (
+      !parsed ||
+      typeof parsed !== "object" ||
+      Array.isArray(parsed) ||
+      (parsed as { schemaVersion?: unknown }).schemaVersion !== 1 ||
+      !Array.isArray((parsed as { models?: unknown }).models)
+    ) {
+      throw unsupported(`${provenanceFile} has an invalid provenance contract`);
+    }
+    provenance = parsed as TcgcProvenanceArtifact;
+  }
   const contract = normalizeTcgcPackage(
     parseTcgcYaml(fs.readFileSync(files[0], "utf8"), { maxAliasCount, maxObjects }),
+    provenance,
   );
   contractCache.set(artifact, { key, contract });
   return contract;

@@ -57,10 +57,12 @@ Each TypeSpec project is **versioned** — a single compile emits both the stabl
 
 ### Tool Used
 
-The initial conversion was performed using the official Azure SDK converter:
+The initial conversion used the AutoRest OpenAPI-to-TypeSpec plugin. An equivalent direct invocation using the recorded converter version is:
 
 ```bash
-npx @autorest/openapi-to-typespec --swagger-readme <path-to-readme>
+npx autorest --openapi-to-typespec --csharp=false \
+  --use=@autorest/openapi-to-typespec@0.11.13 \
+  --output-folder="<output-dir>" "<path-to-readme>"
 ```
 
 - **Package:** `@autorest/openapi-to-typespec` v0.11.13

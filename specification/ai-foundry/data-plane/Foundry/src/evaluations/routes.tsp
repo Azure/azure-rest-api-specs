@@ -33,6 +33,7 @@ interface Evaluations {
   >;
 
   /** Submits a new agent evaluation run with the provided request. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Evaluations.createAgentEvaluation; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
   @summary("Create an agent evaluation run")
   @route("runs:runAgent")

@@ -1,6 +1,6 @@
 ---
-name: "Generated .NET SDK Review (Report-Only)"
-description: Run the canonical azure-sdk-for-net code-review skill against generated SDK changes captured by SDK Validation.
+name: "Generated .NET SDK Review and TypeSpec Remediation (Report-Only)"
+description: Review generated .NET SDK changes and translate findings into TypeSpec remediation guidance.
 on:
   workflow_run:
     workflows: ["SDK Validation - .NET Naming Review Input"]
@@ -15,33 +15,89 @@ on:
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       with:
         script: |
+          const runAttempt = context.payload.workflow_run.run_attempt;
+          if (!Number.isSafeInteger(runAttempt) || runAttempt < 1) {
+            throw new Error(`Invalid workflow run attempt: ${JSON.stringify(runAttempt)}`);
+          }
+          const attemptSuffix = `-attempt-${runAttempt}`;
           const response = await github.rest.actions.listWorkflowRunArtifacts({
             owner: context.repo.owner,
             repo: context.repo.repo,
             run_id: context.payload.workflow_run.id,
             per_page: 100,
           });
-          const runAttempt = context.payload.workflow_run.run_attempt;
-          if (!Number.isSafeInteger(runAttempt) || runAttempt < 1) {
-            throw new Error(`Invalid workflow run attempt: ${JSON.stringify(runAttempt)}`);
-          }
-          const attemptSuffix = `-attempt-${runAttempt}`;
-          const artifacts = response.data.artifacts.filter(
+          const currentAttemptArtifacts = response.data.artifacts.filter(
             (artifact) =>
               !artifact.expired &&
-              artifact.name.startsWith("sdk-naming-review-input-build-") &&
               artifact.name.endsWith(attemptSuffix),
           );
-          if (artifacts.length > 1) {
-            throw new Error(`Expected at most one validated SDK review input, found ${artifacts.length}`);
+          const inputArtifacts = currentAttemptArtifacts.filter((artifact) =>
+            artifact.name.startsWith("sdk-naming-review-input-build-"),
+          );
+          const publicationContextArtifacts = currentAttemptArtifacts.filter((artifact) =>
+            artifact.name.startsWith("sdk-review-publication-context-build-"),
+          );
+          if (inputArtifacts.length > 1) {
+            throw new Error(`Expected at most one validated SDK review input, found ${inputArtifacts.length}`);
           }
-          core.setOutput("has_input", artifacts.length === 1 ? "true" : "false");
-          core.setOutput("artifact_name", artifacts[0]?.name ?? "");
+          if (publicationContextArtifacts.length > 1) {
+            throw new Error(`Expected at most one trusted publication context, found ${publicationContextArtifacts.length}`);
+          }
+          const inputArtifact = inputArtifacts[0];
+          const publicationContextArtifact = publicationContextArtifacts[0];
+          const inputBuildId = inputArtifact?.name.match(
+            /^sdk-naming-review-input-build-(\d+)-attempt-\d+$/,
+          )?.[1];
+          const publicationContextBuildId = publicationContextArtifact?.name.match(
+            /^sdk-review-publication-context-build-(\d+)-attempt-\d+$/,
+          )?.[1];
+          const pairMatches =
+            inputBuildId !== undefined &&
+            publicationContextBuildId !== undefined &&
+            inputBuildId === publicationContextBuildId;
+          core.setOutput("has_input", inputArtifact ? "true" : "false");
+          core.setOutput("has_publication_context", publicationContextArtifact ? "true" : "false");
+          core.setOutput("pair_matches", pairMatches ? "true" : "false");
+          core.setOutput("artifact_name", inputArtifact?.name ?? "");
+          core.setOutput(
+            "publication_context_artifact_name",
+            publicationContextArtifact?.name ?? "",
+          );
+    - name: Download trusted publication context
+      if: steps.find-input.outputs.has_publication_context == 'true'
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ steps.find-input.outputs.publication_context_artifact_name }}
+        path: /tmp/gh-aw/sdk-review-publication-context
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        run-id: ${{ github.event.workflow_run.id }}
+    - name: Preserve trusted publication context
+      if: steps.find-input.outputs.has_publication_context == 'true'
+      uses: actions/upload-artifact@v7
+      with:
+        name: sdk-review-publication-context-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+        path: /tmp/gh-aw/sdk-review-publication-context/sdk-review-publication-context.json
+        if-no-files-found: error
+        retention-days: 7
+    - id: validate-input-pair
+      name: Validate trusted review input pair
+      if: >-
+        steps.find-input.outputs.has_input == 'true' ||
+        steps.find-input.outputs.has_publication_context == 'true'
+      uses: actions/github-script@v9
+      with:
+        script: |
+          if (process.env.PAIR_MATCHES !== "true") {
+            throw new Error("Validated SDK review input and publication context are missing or mismatched");
+          }
+          core.setOutput("ready", "true");
+      env:
+        PAIR_MATCHES: ${{ steps.find-input.outputs.pair_matches }}
 jobs:
   pre-activation:
     outputs:
       artifact_name: ${{ steps.find-input.outputs.artifact_name }}
-      has_input: ${{ steps.find-input.outputs.has_input }}
+      has_input: ${{ steps.validate-input-pair.outputs.ready || 'false' }}
   agent:
     needs: pre-activation
 if: >-
@@ -59,6 +115,7 @@ checkout:
   sparse-checkout: |
     .github/workflows/scripts/prepare-sdk-review-workspaces.ts
     .github/workflows/src/sdk-validation-dotnet-review-result.ts
+    .github/workflows/src/sdk-validation-typespec-remediation-result.ts
 engine:
   id: copilot
   args: ["--excluded-tools=task"]
@@ -83,7 +140,9 @@ steps:
     uses: actions/upload-artifact@v7
     with:
       name: sdk-review-trusted-context-${{ github.event.workflow_run.id }}-attempt-${{ github.run_attempt }}
-      path: /tmp/gh-aw/sdk-review-workspaces/sdk-review-context.json
+      path: |
+        /tmp/gh-aw/sdk-review-workspaces/sdk-review-context.json
+        /tmp/gh-aw/sdk-review-input/typespec-review-context.json
       if-no-files-found: error
       retention-days: 7
 network:
@@ -127,19 +186,25 @@ safe-outputs:
           description: "The complete generated SDK review result as a JSON object string"
           required: true
           type: string
+        remediation_result:
+          description: "The complete TypeSpec remediation result as a JSON object string"
+          required: true
+          type: string
       steps:
         - name: Checkout trusted validator
           uses: actions/checkout@v7
           with:
             sparse-checkout: |
+              .github/shared/src/markdown.ts
               .github/workflows/src/sdk-validation-dotnet-review-result.ts
+              .github/workflows/src/sdk-validation-typespec-remediation-result.ts
             persist-credentials: false
         - name: Download trusted SDK review context
           uses: actions/download-artifact@v8
           with:
             name: sdk-review-trusted-context-${{ github.event.workflow_run.id }}-attempt-${{ github.run_attempt }}
-            path: ${{ runner.temp }}/sdk-review-final/sdk-review-workspaces
-        - name: Validate SDK review result
+            path: ${{ runner.temp }}/sdk-review-final
+        - name: Validate SDK review and TypeSpec remediation results
           uses: actions/github-script@v9
           env:
             SDK_REVIEW_RESULT_ROOT: ${{ runner.temp }}/sdk-review-final
@@ -152,15 +217,26 @@ safe-outputs:
               } = await import(
                 "${{ github.workspace }}/.github/workflows/src/sdk-validation-dotnet-review-result.ts"
               );
+              const { validateTypeSpecRemediationResult } = await import(
+                "${{ github.workspace }}/.github/workflows/src/sdk-validation-typespec-remediation-result.ts"
+              );
               const root = process.env.SDK_REVIEW_RESULT_ROOT;
-              const [contextText, outputText] = await Promise.all([
+              const [contextText, typeSpecContextText, outputText] = await Promise.all([
                 readFile(`${root}/sdk-review-workspaces/sdk-review-context.json`, "utf8"),
+                readFile(`${root}/sdk-review-input/typespec-review-context.json`, "utf8"),
                 readFile(process.env.GH_AW_AGENT_OUTPUT, "utf8"),
               ]);
-              const result = parseSdkReviewSafeOutput(JSON.parse(outputText));
+              const output = JSON.parse(outputText);
+              const { result, remediationResult } = parseSdkReviewSafeOutput(output);
               const validatedReport = validateSdkReviewResult(
                 JSON.parse(contextText),
                 result,
+              );
+              const normalizedRemediation = validateTypeSpecRemediationResult(
+                JSON.parse(contextText),
+                result,
+                JSON.parse(typeSpecContextText),
+                remediationResult,
               );
               await Promise.all([
                 writeFile(
@@ -169,6 +245,16 @@ safe-outputs:
                   "utf8",
                 ),
                 writeFile(`${root}/sdk-review-result.md`, validatedReport, "utf8"),
+                writeFile(
+                  `${root}/typespec-remediation-result.json`,
+                  `${JSON.stringify(normalizedRemediation.result, null, 2)}\n`,
+                  "utf8",
+                ),
+                writeFile(
+                  `${root}/typespec-remediation-result.md`,
+                  normalizedRemediation.report,
+                  "utf8",
+                ),
               ]);
         - name: Upload validated SDK review result
           uses: actions/upload-artifact@v7
@@ -196,9 +282,11 @@ update, label, approve, or otherwise mutate any GitHub pull request.
    surrounding package source, project files, and repository configuration when
    the canonical skill requires context.
 5. Report only reproducible, high-confidence defects. Do not invent an SDK PR or
-   assume prior SDK review discussion exists.
-6. Call `publish_sdk_review` exactly once with `result` set to a JSON string
-   using this shape:
+   assume prior SDK review discussion exists. Drop findings that depend on
+   unperformed compilation or overload-resolution checks. This workflow has no
+   `dotnet` or NuGet access, so do not report those behaviors from source
+   inspection alone.
+6. Prepare the SDK review result using this shape:
 
 ```json
 {
@@ -228,5 +316,59 @@ update, label, approve, or otherwise mutate any GitHub pull request.
 ```
 
 If no findings remain after applying the canonical skill's confidence gate,
-include an empty `findings` array. The trusted safe-output job validates the
-structured result and generates the human-readable Markdown deterministically.
+include an empty `findings` array.
+
+7. Read `/tmp/gh-aw/sdk-review-input/typespec-review-context.json`.
+8. For reviews whose package names all start with `Azure.ResourceManager.`,
+   read the management review remediation skill identified by
+   `remediationSkill.skillPath`. Use it as guidance for mapping generated .NET
+   findings to C#-scoped `client.tsp` or SDK-repository guidance. Do not apply
+   this management-plane guidance to other packages; map every finding in those
+   reviews to `manual-investigation`.
+9. Translate every SDK review finding exactly once. Do not create new findings.
+   Prepare the TypeSpec remediation result with this shape:
+
+```json
+{
+  "schemaVersion": 1,
+  "status": "completed",
+  "skillRevision": "<remediation skill commit SHA>",
+  "source": {
+    "specPrNumber": 123,
+    "specHeadSha": "<spec commit SHA>"
+  },
+  "findings": [
+    {
+      "reviewIndex": 0,
+      "findingIndex": 0,
+      "remediation": {
+        "target": "client.tsp|sdk-repository|duplicate|manual-investigation",
+        "specSymbol": "Optional TypeSpec symbol",
+        "suggestion": "Concrete remediation or investigation guidance",
+        "confidence": "high|medium|low",
+        "sourceLocation": {
+          "file": "specification/.../changed-file.tsp",
+          "line": 123
+        }
+      }
+    }
+  ]
+}
+```
+
+Only include `sourceLocation` when the exact line was added or modified by this
+PR in a changed TypeSpec file from the context. Otherwise omit it so a later
+publisher cannot create a misleading inline comment. Use `client.tsp` for
+C#-scoped API surface adjustments, `sdk-repository` when a spec author cannot
+resolve the finding, `duplicate` only when the provided evidence proves another
+signal already reported it, and `manual-investigation` when mapping or
+remediation is uncertain. Do not propose a REST contract change to resolve a C#
+SDK finding; use `manual-investigation` when a contract change would be required.
+
+10. Call `publish_sdk_review` exactly once. Set `result` to the complete SDK
+    review result as a JSON string and `remediation_result` to the complete
+    TypeSpec remediation result as a JSON string.
+
+The trusted safe-output job validates both structured results after threat
+detection, restores canonical finding data, and generates both Markdown reports
+deterministically.
