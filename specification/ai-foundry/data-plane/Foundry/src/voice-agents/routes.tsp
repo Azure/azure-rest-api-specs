@@ -41,8 +41,9 @@ interface VoiceAgentWebSocket {
    * Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`
    * headers. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`
    * opt-in is required only when the agent's definition uses a preview feature, such as Handoff (inline subagents),
-   * SIP transfer destinations, or post-call delivery. Supply it through either the `Foundry-Features` header or the
-   * `foundry_features` query parameter.
+   * SIP transfer destinations, post-call delivery, external conversation engines (`external_endpoint`), or Hosted
+   * Session allocation policies (`session_prewarming` / `session_sharing`). Supply it through either the
+   * `Foundry-Features` header or the `foundry_features` query parameter.
    *
    * Handshake failures are evaluated in the following order, independent of the requested `transport`:
    *
@@ -54,8 +55,8 @@ interface VoiceAgentWebSocket {
    *    must have the WebRTC transport capability configured. If the agent is enabled but WebRTC is not available
    *    for it, the handshake fails with `404 Not Found`. This is distinct from the `409 agent_disabled` case
    *    above, which concerns the agent itself rather than its WebRTC capability.
-   * 3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)
-   *    or hosted-agent voice agents; those requests fail with `400 Bad Request`.
+   * 3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM),
+   *    hosted-agent, or external-endpoint voice agents; those requests fail with `400 Bad Request`.
    */
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "A successful WebSocket 101 protocol switch has no HTTP entity body; messages begin as WebSocket frames after the upgrade."
   @summary("Connect to a voice agent")

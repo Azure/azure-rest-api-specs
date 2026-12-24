@@ -8,6 +8,12 @@ with `conversation_engine.type: external_endpoint` and the required
 project. Azure Resource Manager resource IDs are not supported. The supplied name
 is preserved on readback.
 
+External conversation engines are in preview. Creating or updating a Voice Agent
+definition with `conversation_engine.type: external_endpoint` requires the
+`Foundry-Features: VoiceAgents=V1Preview` request header (in Foundry SDKs such as
+`azure-ai-projects`, set `allow_preview=True` on `AIProjectClient`). Reading a saved
+definition (`GET`) remains a GA request and does not require a preview header.
+
 The Connection must already exist and bind the complete public WSS endpoint to
 its external-service credential. The schema requires a non-empty name of at most
 2048 characters without `/` separators. The service must reject resource IDs
@@ -21,8 +27,9 @@ Session allocation policies. Existing model/engine exclusivity rules still apply
 the external engine owns reasoning and application state while Voice Live owns speech.
 
 The [external-engine example](../../examples/v1/Agents_CreateVoiceAgent_ExternalEndpoint.json)
-assumes an authorized `customer-ce` Connection and preserves its name in the
-complete request and response.
+includes `Foundry-Features: VoiceAgents=V1Preview`, assumes an authorized
+`customer-ce` Connection, and preserves its name in the complete request and
+response.
 
 This contract does not deploy the external service or platform support. Matching
 Vienna Connection resolution and Voice Live external transport support must be
@@ -42,6 +49,12 @@ objects under `conversation_engine.type: hosted_agent`:
 - `session_sharing` permits independent calls to share a compatible Hosted
   Session. The application must support concurrent connections and isolate mutable
   state per call.
+
+Both policy properties are in preview. Creating or updating a Voice Agent definition
+that sets `session_prewarming` or `session_sharing` requires the
+`Foundry-Features: VoiceAgents=V1Preview` request header (set `allow_preview=True` on
+`AIProjectClient` in Foundry SDKs). Reading a saved definition (`GET`) remains a GA
+request and does not require a preview header.
 
 For each property, omission or `null` disables the optimization;
 `{"type": "auto"}` permits the service-managed optimization using existing
@@ -72,7 +85,9 @@ endpoint selection and protocol eligibility are unchanged.
 Examples show [explicit allocation options](../../examples/v1/Agents_CreateVoiceAgent_HostedAgent_Gen.json),
 [both options enabled](../../examples/v1/Agents_CreateVoiceAgent_HostedAgentSessionOptions.json),
 and [omitted options](../../examples/v1/Agents_CreateVoiceAgent_HostedAgentLatest_Gen.json).
-Request and response examples preserve explicit values and omission respectively.
+The two examples setting preview policy properties include
+`Foundry-Features: VoiceAgents=V1Preview`, while the omitted-options GA Hosted example
+omits the preview header. Request and response examples preserve explicit values and omission respectively.
 
 ### Runtime and rollout dependencies
 
