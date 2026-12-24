@@ -10,6 +10,8 @@ namespace Azure.AI.Projects.Beta.VoiceAgents {
   @@clientLocation(TelephonyCampaigns.cancel, Telephony);
   @@clientLocation(TelephonyCampaigns.delete, Telephony);
   @@clientLocation(TelephonyCampaigns.listValidationErrors, Telephony);
+  @@clientLocation(AgentTelephony.acceptTelephonyCall, Telephony);
+  @@clientLocation(AgentTelephony.rejectTelephonyCall, Telephony);
 }
 
 /** Operations for managing voice-agent telephony calls and stored Realtime conversations. */

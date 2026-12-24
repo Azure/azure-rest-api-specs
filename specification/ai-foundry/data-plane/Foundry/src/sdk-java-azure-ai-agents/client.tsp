@@ -48,6 +48,8 @@ using Azure.AI.Projects;
 @@scope(VoiceAgentLiveWebSocket.connectLiveVoiceAgent, "!java");
 @@clientName(Agents.patchAgentObject, "updateAgentDetails");
 @@clientName(Agents.getAgentVersion, "getAgentVersionDetails");
+@@clientName(AgentTelephony.acceptTelephonyCall, "acceptCall");
+@@clientName(AgentTelephony.rejectTelephonyCall, "rejectCall");
 @@clientName(TelephonyCampaigns.create, "createCampaign", "java");
 @@clientName(TelephonyCampaigns.get, "getCampaign", "java");
 @@clientName(TelephonyCampaigns.list, "listCampaigns", "java");
@@ -208,6 +210,11 @@ using Azure.AI.Projects;
 @@clientName(
   VoiceAgentPostCallConfig,
   "VoiceAgentPostCallConfiguration",
+  "java"
+);
+@@clientName(
+  VoiceAgentTelephonyConfig,
+  "VoiceAgentTelephonyConfiguration",
   "java"
 );
 @@clientName(
