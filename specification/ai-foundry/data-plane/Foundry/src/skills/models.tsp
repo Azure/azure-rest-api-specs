@@ -7,10 +7,6 @@ namespace Azure.AI.Projects;
 @pattern("^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$")
 scalar SkillName extends string;
 
-const SkillsRequiredPreviews = #{
-  required_previews: #[FoundryFeaturesOptInKeys.skills_v1_preview],
-};
-
 @doc("Inline content for defining a simple skill without uploading files. Follows the agentskills.io SKILL.md specification.")
 model SkillInlineContent {
   @doc("A human-readable description of what the skill does and when to use it.")
@@ -29,9 +25,6 @@ model SkillInlineContent {
 
   @doc("Arbitrary key-value metadata for additional properties.")
   metadata?: Record<string>;
-
-  @doc("List of pre-approved tools the skill may use. Experimental.")
-  allowed_tools?: string[];
 }
 
 @doc("Multipart request body for creating a skill version from files. Accepts either a single zip file or multiple individual skill files (directory upload). For zip uploads, the server extracts and validates contents. For directory uploads, files are validated as-is.")

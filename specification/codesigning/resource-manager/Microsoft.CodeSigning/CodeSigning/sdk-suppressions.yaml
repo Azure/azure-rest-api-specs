@@ -1,0 +1,8 @@
+suppressions:
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-artifactsigning
+      breaking-changes:
+        - "`models.CertificateProfiles`: `revokeCertificate(java.lang.String,java.lang.String,java.lang.String,models.RevokeCertificate)` was removed"
+        - "`models.CertificateProfiles`: `revokeCertificateWithResponse(java.lang.String,java.lang.String,java.lang.String,models.RevokeCertificate,com.azure.core.util.Context)` was removed"
+        - "`models.CertificateProfile`: `revokeCertificateWithResponse(models.RevokeCertificate,com.azure.core.util.Context)` was removed"
+        - "`models.CertificateProfile`: `revokeCertificate(models.RevokeCertificate)` was removed"

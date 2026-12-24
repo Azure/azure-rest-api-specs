@@ -19,9 +19,11 @@ union ProjectKind {
   string,
 
   /** ProfessionalVoice */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ProfessionalVoice: "ProfessionalVoice",
 
   /** PersonalVoice */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PersonalVoice: "PersonalVoice",
 }
 
@@ -44,21 +46,27 @@ union Status {
   string,
 
   /** NotStarted */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NotStarted: "NotStarted",
 
   /** Running */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Running: "Running",
 
   /** Succeeded */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /** Failed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 
   /** Disabling */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Disabling: "Disabling",
 
   /** Disabled */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Disabled: "Disabled",
 }
 
@@ -67,9 +75,11 @@ union VoiceKind {
   string,
 
   /** Male */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Male: "Male",
 
   /** Female */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Female: "Female",
 }
 
@@ -78,12 +88,15 @@ union DatasetKind {
   string,
 
   /** AudioAndScript */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AudioAndScript: "AudioAndScript",
 
   /** LongAudio */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LongAudio: "LongAudio",
 
   /** AudioOnly */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AudioOnly: "AudioOnly",
 }
 
@@ -136,9 +149,11 @@ union EndpointKind {
   string,
 
   /** HighPerformance */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HighPerformance: "HighPerformance",
 
   /** FastResume */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   FastResume: "FastResume",
 }
 
@@ -147,6 +162,7 @@ union ModelCapability {
   string,
 
   /** PersonalVoice */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   PersonalVoice: "PersonalVoice",
 }
 
@@ -155,15 +171,19 @@ union OperationStatus {
   string,
 
   /** NotStarted */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NotStarted: "NotStarted",
 
   /** Running */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Running: "Running",
 
   /** Succeeded */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /** Failed */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 }
 
@@ -731,6 +751,7 @@ model ConsentPostFormData {
   locale: HttpPart<string>;
 
   /** properties. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   properties?: HttpPart<string>;
 }
 
@@ -749,5 +770,6 @@ model PersonalVoicePostFormData {
   audioData?: HttpPart<bytes>;
 
   /** properties. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   properties?: HttpPart<string>;
 }

@@ -56,7 +56,8 @@ namespace Azure.AI.Projects {
       AgentDefinitionOptInKeys.digital_worker_v1_preview,
       AgentDefinitionOptInKeys.github_copilot_v1_preview,
       AgentDefinitionOptInKeys.skills_v1_preview,
-      AgentDefinitionOptInKeys.microsoft_copilot_v1_preview
+      AgentDefinitionOptInKeys.microsoft_copilot_v1_preview,
+      AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
     ],
   };
 
@@ -562,7 +563,10 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A reference to a versioned Foundry skill.")
-  @extension("x-ms-foundry-meta", SkillsRequiredPreviews)
+  @extension(
+    "x-ms-foundry-meta",
+    #{ required_previews: #[AgentDefinitionOptInKeys.skills_v1_preview] }
+  )
   model SkillReference {
     @doc("The name of the skill.")
     name: SkillName;
@@ -662,9 +666,17 @@ namespace Azure.AI.Projects {
 
   @doc("""
     The external agent definition. Represents a third-party agent hosted outside Foundry (for example, on GCP or AWS).
-    Registration is metadata-only: Foundry records the agent definition to light up observability experiences (traces, evaluations)
-    over customer-emitted OpenTelemetry data.
+    Foundry records the agent definition to light up observability experiences (traces, evaluations)
+    over customer-emitted OpenTelemetry data. When `remote_endpoint` is provided, Foundry evaluations can also
+    call the agent through the referenced project connection, for example to run dataset evaluations with the
+    existing agent target. Foundry never hosts the external runtime.
     """)
+  @extension(
+    "x-ms-foundry-meta",
+    #{
+      required_previews: #[AgentDefinitionOptInKeys.external_agents_v1_preview],
+    }
+  )
   model ExternalAgentDefinition extends AgentDefinition {
     kind: AgentKind.external;
 
@@ -676,6 +688,82 @@ namespace Azure.AI.Projects {
       The resolved value is always echoed on read.
       """)
     otel_agent_id?: string;
+
+    @doc("""
+      Optional remote endpoint that Foundry can call to invoke the external agent, for example as an evaluation
+      target. When omitted, the agent is registered for trace-based experiences only and Foundry never calls it.
+      Evaluating an agent through its remote endpoint also requires the agent to export OpenTelemetry spans with
+      `gen_ai.agent.id = <otel_agent_id>` to the project's Application Insights connection.
+      (Preview) Setting `remote_endpoint` requires `Foundry-Features: ExternalAgentsRemoteEndpoint=V1Preview`
+      when creating or updating the agent definition.
+      """)
+    @extension(
+      "x-ms-foundry-meta",
+      #{
+        conditional_previews: #[
+          AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
+        ],
+      }
+    )
+    remote_endpoint?: RemoteEndpoint;
+  }
+
+  @doc("The protocol used to invoke an external agent's remote endpoint.")
+  @extension(
+    "x-ms-foundry-meta",
+    #{
+      required_previews: #[
+        AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
+      ],
+    }
+  )
+  union RemoteEndpointProtocol {
+    string,
+
+    @doc("The Agent2Agent (A2A) protocol. The remote endpoint references a `RemoteA2A` connection.")
+    a2a: "a2a",
+  }
+
+  @doc("""
+    A remote endpoint for an external agent, keyed by `protocol`. Endpoint URLs and credentials live in
+    project connections; credentials are never part of the agent definition.
+    """)
+  @extension(
+    "x-ms-foundry-meta",
+    #{
+      required_previews: #[
+        AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
+      ],
+    }
+  )
+  @discriminator("protocol")
+  model RemoteEndpoint {
+    @doc("The protocol used to invoke the external agent.")
+    protocol: RemoteEndpointProtocol;
+  }
+
+  @doc("""
+    An Agent2Agent (A2A) remote endpoint for an external agent. The A2A protocol version and binding are read
+    from the agent's Agent Card at invocation time.
+    """)
+  @extension(
+    "x-ms-foundry-meta",
+    #{
+      required_previews: #[
+        AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview
+      ],
+    }
+  )
+  model A2ARemoteEndpoint extends RemoteEndpoint {
+    @doc("The protocol, always `a2a`.")
+    protocol: RemoteEndpointProtocol.a2a;
+
+    @doc("""
+      The name of a `RemoteA2A` connection in the same project. Its target is the A2A interface URL advertised
+      in the agent's Agent Card, and it holds the authentication settings. A connection can be shared by
+      multiple external agents.
+      """)
+    connection_name: string;
   }
 
   @doc("The hosted agent definition.")
@@ -936,6 +1024,12 @@ namespace Azure.AI.Projects {
   }
 
   @doc("A category of senders allowed to prompt an Autopilot. Additional values may be returned in future responses.")
+  @extension(
+    "x-ms-foundry-meta",
+    #{
+      required_previews: #[AgentDefinitionOptInKeys.digital_worker_v1_preview],
+    }
+  )
   union ReadAccessResponder {
     string,
 
@@ -1071,14 +1165,6 @@ namespace Azure.AI.Projects {
     protocol_configuration?: ProtocolConfiguration;
 
     @doc("The authorization schemes supported by the agent endpoint")
-    @extension(
-      "x-ms-foundry-meta",
-      #{
-        conditional_previews: #[
-          AgentDefinitionOptInKeys.digital_worker_v1_preview
-        ],
-      }
-    )
     authorization_schemes?: AgentEndpointAuthorizationScheme[];
 
     @doc("The Microsoft Agent Certification review status of the Microsoft 365 store title published for this agent. Server-populated and best-effort: it is absent when the status could not be determined, and an absent value must not be interpreted as the agent not being published. No value is terminal, because publishing a new version of an agent reuses the same store title and sends it back through review.")

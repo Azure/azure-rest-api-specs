@@ -44,7 +44,7 @@ model DatabaseAccountGetResults
   kind?: DatabaseAccountKind = DatabaseAccountKind.GlobalDocumentDB;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface DatabaseAccounts {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB database account.

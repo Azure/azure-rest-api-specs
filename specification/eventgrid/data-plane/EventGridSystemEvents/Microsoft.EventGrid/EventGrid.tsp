@@ -6,9 +6,11 @@ namespace Microsoft.EventGrid.SystemEvents;
 /** EventGrid MQTT Client State */
 union EventGridMQTTClientState {
   /** Enabled */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Enabled",
 
   /** Disabled */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   "Disabled",
 
   string,

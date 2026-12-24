@@ -120,6 +120,11 @@ model ConnectivityProfile {
   @doc("The network name for an Azure Kubernetes Application Network member.")
   @added(Microsoft.AppLink.Versions.v2026_08_01_preview)
   network?: string;
+
+  @doc("Fully qualified hostname of the member's managed control plane. Available after its DNS record is assigned; doesn't include a scheme, port, or path.")
+  @visibility(Lifecycle.Read)
+  @added(global.Microsoft.AppLink.Versions.v2026_11_01)
+  controlPlaneFqdn?: string;
 }
 
 @doc("AppLinkMember private connect profile.")

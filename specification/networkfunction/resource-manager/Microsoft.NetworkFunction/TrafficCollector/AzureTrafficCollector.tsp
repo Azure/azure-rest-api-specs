@@ -48,11 +48,13 @@ interface AzureTrafficCollectors {
   /**
    * Gets the specified Azure Traffic Collector in a specified resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<AzureTrafficCollector, Error = CloudError>;
 
   /**
    * Creates or updates a Azure Traffic Collector resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     AzureTrafficCollector,
     Error = CloudError
@@ -61,6 +63,7 @@ interface AzureTrafficCollectors {
   /**
    * Updates the specified Azure Traffic Collector tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     AzureTrafficCollector,
@@ -71,6 +74,7 @@ interface AzureTrafficCollectors {
   /**
    * Deletes a specified Azure Traffic Collector resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     AzureTrafficCollector,
@@ -84,12 +88,14 @@ interface AzureTrafficCollectors {
   /**
    * Return list of Azure Traffic Collectors in a Resource Group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   list is ArmResourceListByParent<AzureTrafficCollector, Error = CloudError>;
 
   /**
    * Return list of Azure Traffic Collectors in a subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   azureTrafficCollectorsBySubscriptionList is ArmListBySubscription<
     AzureTrafficCollector,

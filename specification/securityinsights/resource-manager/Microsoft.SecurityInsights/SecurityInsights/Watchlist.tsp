@@ -34,6 +34,7 @@ interface Watchlists {
   /**
    * Get a watchlist, without its watchlist items.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<OperationalInsights, Watchlist, Error = CloudError>;
 
   /**
@@ -61,6 +62,7 @@ interface Watchlists {
   /**
    * Get all watchlists, without watchlist items.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Extension.ListByTarget<
     OperationalInsights,
     Watchlist,
