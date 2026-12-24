@@ -4,7 +4,9 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.FoundryLocal;
 
-namespace Microsoft.FoundryLocal {
+// Keep this C#-only scalar outside the service namespace so AutoRest does not
+// add an unused duration schema to the REST API's generated OpenAPI document.
+namespace FoundryLocalCustomization {
   // Kubernetes tolerationSeconds uses whole integer seconds, not an ISO duration.
   // This C# alternate preserves that int32 wire encoding while exposing TimeSpan
   // so callers do not have to infer the unit from a raw integer property.
@@ -86,6 +88,10 @@ namespace Microsoft.FoundryLocal {
 
 // The service's numeric seconds schema otherwise generates int? instead of a
 // semantic duration; only C# uses this alternate, leaving the REST API unchanged.
-@@alternateType(Toleration.tolerationSeconds, TolerationDuration, "csharp");
+@@alternateType(
+  Toleration.tolerationSeconds,
+  FoundryLocalCustomization.TolerationDuration,
+  "csharp"
+);
 // Remove the integer unit suffix because the C# TimeSpan already carries its unit.
 @@clientName(Toleration.tolerationSeconds, "tolerationDuration", "csharp");
