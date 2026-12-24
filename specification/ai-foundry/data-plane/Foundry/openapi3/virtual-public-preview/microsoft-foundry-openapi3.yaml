@@ -96749,17 +96749,12 @@ components:
         type:
           $ref: '#/components/schemas/VoiceAgentGreetingMode'
           description: The greeting mode.
-        interruptible:
-          type: boolean
+        user_speech_handling:
+          $ref: '#/components/schemas/VoiceAgentGreetingUserSpeechHandling'
           description: |-
-            Whether caller speech can interrupt the greeting. True (the default) follows normal session policy;
-            in Realtime, it doesn't override `audio.input.turn_detection.interrupt_response: false` or `audio.input.turn_detection: null`.
+            How caller speech during the greeting is handled. Defaults to `interrupt`.
             Client cancellation (`response.cancel` in Realtime) and disconnection are unaffected.
-          default: true
-        ignore_user_speech_during_greeting:
-          type: boolean
-          description: Whether to ignore caller speech during a non-interruptible greeting instead of processing it after playback. Set to true only when `interruptible` is false.
-          default: false
+          default: interrupt
       discriminator:
         propertyName: type
         mapping:
@@ -96774,6 +96769,15 @@ components:
             - template
             - llm_generated
       description: The greeting modes supported by a voice agent.
+    VoiceAgentGreetingUserSpeechHandling:
+      anyOf:
+        - type: string
+        - type: string
+          enum:
+            - interrupt
+            - defer
+            - ignore
+      description: How caller speech during a voice agent greeting is handled.
     VoiceAgentHandoffAbortReason:
       type: string
       enum:

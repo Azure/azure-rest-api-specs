@@ -541,6 +541,24 @@ union VoiceAgentGreetingMode {
   llm_generated: "llm_generated",
 }
 
+@doc("How caller speech during a voice agent greeting is handled.")
+union VoiceAgentGreetingUserSpeechHandling {
+  string,
+
+  @doc("""
+    Caller speech can interrupt the greeting under the session's normal interruption policy.
+    In Realtime, this does not override `audio.input.turn_detection.interrupt_response: false`
+    or `audio.input.turn_detection: null`.
+    """)
+  interrupt: "interrupt",
+
+  @doc("The greeting plays to completion, then caller speech is processed in arrival order.")
+  defer: "defer",
+
+  @doc("The greeting plays to completion, and caller speech during it is treated as silence.")
+  ignore: "ignore",
+}
+
 @doc("Session-start greeting configuration for a voice agent.")
 @discriminator("type")
 model VoiceAgentGreetingConfig {
@@ -548,14 +566,10 @@ model VoiceAgentGreetingConfig {
   type: VoiceAgentGreetingMode;
 
   @doc("""
-    Whether caller speech can interrupt the greeting. True (the default) follows normal session policy;
-    in Realtime, it doesn't override `audio.input.turn_detection.interrupt_response: false` or `audio.input.turn_detection: null`.
+    How caller speech during the greeting is handled. Defaults to `interrupt`.
     Client cancellation (`response.cancel` in Realtime) and disconnection are unaffected.
     """)
-  interruptible?: boolean = true;
-
-  @doc("Whether to ignore caller speech during a non-interruptible greeting instead of processing it after playback. Set to true only when `interruptible` is false.")
-  ignore_user_speech_during_greeting?: boolean = false;
+  user_speech_handling?: VoiceAgentGreetingUserSpeechHandling = VoiceAgentGreetingUserSpeechHandling.interrupt;
 }
 
 @doc("A deterministic greeting rendered with the voice agent's structured inputs and synthesized without model-authored generation.")
