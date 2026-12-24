@@ -31,47 +31,39 @@ using Microsoft.Quota;
 // Keep the GA resource stem independently of the service model's name.
 #suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the published C# resource name."
 #suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "C#-only resource naming."
-@@clientOption(
-  GroupQuotaSubscriptionIds.get,
+@@clientOption(GroupQuotaSubscriptionIds.get,
   "resource-name",
   "GroupQuotaSubscription",
   "csharp"
 );
-@@clientName(
-  GroupQuotaSubscriptionIdProperties,
+@@clientName(GroupQuotaSubscriptionIdProperties,
   "GroupQuotaSubscriptionProperties",
   "csharp"
 );
-@@clientName(
-  QuotaAllocationRequestStatusProperties.requestSubmitTime,
+@@clientName(QuotaAllocationRequestStatusProperties.requestSubmitTime,
   "RequestSubmittedOn",
   "csharp"
 );
-@@clientName(
-  SubmittedResourceRequestStatus,
+@@clientName(SubmittedResourceRequestStatus,
   "GroupQuotaRequestStatus",
   "csharp"
 );
-@@clientName(
-  SubmittedResourceRequestStatusProperties,
+@@clientName(SubmittedResourceRequestStatusProperties,
   "GroupQuotaRequestStatusProperties",
   "csharp"
 );
-@@clientName(
-  SubmittedResourceRequestStatusProperties.requestSubmitTime,
+@@clientName(SubmittedResourceRequestStatusProperties.requestSubmitTime,
   "RequestSubmittedOn",
   "csharp"
 );
 @@clientName(AllocatedToSubscription, "SubscriptionAllocatedQuota", "csharp");
 @@clientName(RequestState, "QuotaRequestStatus", "csharp");
 @@clientName(ResourceUsages, "GroupQuotaResourceUsages", "csharp");
-@@clientName(
-  GroupQuotasEntities.groupQuotaLimitsRequestList,
+@@clientName(GroupQuotasEntities.groupQuotaLimitsRequestList,
   "GetGroupQuotaLimitsRequests",
   "csharp"
 );
-@@clientName(
-  GroupQuotasEntities.groupQuotaUsagesList,
+@@clientName(GroupQuotasEntities.groupQuotaUsagesList,
   "GetGroupQuotaUsages",
   "csharp"
 );
@@ -81,41 +73,45 @@ using Microsoft.Quota;
 @@clientName(GroupQuotasEntityBase, "GroupQuotaEntityBase", "csharp");
 @@clientName(GroupQuotaLimitLists.list, "get", "csharp");
 @@clientName(SubscriptionQuotaAllocationsLists.list, "get", "csharp");
-@@clientName(
-  IncomingQuotaTransfers.listBySubscription,
+@@clientName(IncomingQuotaTransfers.listBySubscription,
   "getIncomingQuotaTransfers",
   "csharp"
 );
 
 // Avoids .NET analyzer AZC0030, which rejects model names ending in "Request".
-@@clientName(
-  QuotaTransferCancelRequest,
+@@clientName(QuotaTransferCancelRequest,
   "QuotaTransferCancelContent",
   "csharp"
 );
-@@clientName(
-  IncomingQuotaTransferApproveRequest,
+@@clientName(IncomingQuotaTransferApproveRequest,
   "IncomingQuotaTransferApproveContent",
   "csharp"
 );
-@@clientName(
-  IncomingQuotaTransferRejectRequest,
+@@clientName(IncomingQuotaTransferRejectRequest,
   "IncomingQuotaTransferRejectContent",
   "csharp"
 );
 
-@@clientName(
-  QuotaTransferProperties.autoApprove,
+@@clientName(QuotaTransferProperties.autoApprove,
   "IsAutoApproveEnabled",
   "csharp"
 );
 @@clientName(ApprovalRecord, "QuotaTransferApprovalRecord", "csharp");
 @@clientName(CancellationRecord, "QuotaTransferCancellationRecord", "csharp");
 @@clientName(RejectionRecord, "QuotaTransferRejectionRecord", "csharp");
+// Generic transfer state names collide when other SDK namespaces are imported.
+// Keep both new types in the existing QuotaTransfer naming family.
+@@clientName(TransferStatus, "QuotaTransferStatus", "csharp");
+@@clientName(TransferProvisioningState,
+  "QuotaTransferProvisioningState",
+  "csharp"
+);
+// The service uses British spelling, unlike the published .NET Canceled states.
+// Rename only the C# member and retain the "Cancelled" wire value.
+@@clientName(TransferStatus.Cancelled, "Canceled", "csharp");
 @@alternateType(QuotaTransfer.etag, Azure.Core.eTag, "csharp");
 @@alternateType(IncomingQuotaTransfer.etag, Azure.Core.eTag, "csharp");
-@@alternateType(
-  IncomingQuotaTransferProperties.sourceEtag,
+@@alternateType(IncomingQuotaTransferProperties.sourceEtag,
   Azure.Core.eTag,
   "csharp"
 );
@@ -124,8 +120,7 @@ using Microsoft.Quota;
 // declare plain strings. Map both projections to Guid? without changing the
 // donor-chosen transferName path key or the JSON string representation.
 @@alternateType(QuotaTransferProperties.transferId, Azure.Core.uuid, "csharp");
-@@alternateType(
-  IncomingQuotaTransferProperties.transferId,
+@@alternateType(IncomingQuotaTransferProperties.transferId,
   Azure.Core.uuid,
   "csharp"
 );
@@ -133,16 +128,14 @@ using Microsoft.Quota;
 // The service calls the donor ARM resource ID transferRef. Spell out its purpose
 // in C# so callers do not confuse this resource reference with the transfer GUID;
 // clientName preserves the service's transferRef JSON key.
-@@clientName(
-  IncomingQuotaTransferProperties.transferRef,
+@@clientName(IncomingQuotaTransferProperties.transferRef,
   "TransferResourceId",
   "csharp"
 );
 
 // Preserve the standard .NET ETag acronym instead of the service's Etag casing;
 // only the C# member changes, not the sourceEtag JSON key.
-@@clientName(
-  IncomingQuotaTransferProperties.sourceEtag,
+@@clientName(IncomingQuotaTransferProperties.sourceEtag,
   "SourceETag",
   "csharp"
 );
@@ -187,8 +180,7 @@ op currentQuotaLimitBasesCreateOrUpdate(
   createQuotaRequest: CurrentQuotaLimitBase,
 ): CurrentQuotaLimitBase;
 
-@@override(
-  CurrentQuotaLimitBases.createOrUpdate,
+@@override(CurrentQuotaLimitBases.createOrUpdate,
   currentQuotaLimitBasesCreateOrUpdate,
   "java,python,go,javascript"
 );
@@ -215,8 +207,7 @@ op currentQuotaLimitBasesGet(
   scope: string,
 ): CurrentQuotaLimitBase;
 
-@@override(
-  CurrentQuotaLimitBases.get,
+@@override(CurrentQuotaLimitBases.get,
   currentQuotaLimitBasesGet,
   "java,python,go,javascript"
 );
@@ -246,8 +237,7 @@ op currentQuotaLimitBasesUpdate(
   createQuotaRequest: CurrentQuotaLimitBase,
 ): CurrentQuotaLimitBase;
 
-@@override(
-  CurrentQuotaLimitBases.update,
+@@override(CurrentQuotaLimitBases.update,
   currentQuotaLimitBasesUpdate,
   "java,python,go,javascript"
 );
@@ -274,8 +264,7 @@ op quotaRequestStatusGet(
   scope: string,
 ): QuotaRequestDetails;
 
-@@override(
-  QuotaRequestStatus.get,
+@@override(QuotaRequestStatus.get,
   quotaRequestStatusGet,
   "java,python,go,javascript"
 );
@@ -302,8 +291,7 @@ op currentUsagesBasesGet(
   scope: string,
 ): CurrentUsagesBase;
 
-@@override(
-  CurrentUsagesBases.get,
+@@override(CurrentUsagesBases.get,
   currentUsagesBasesGet,
   "java,python,go,javascript"
 );
