@@ -498,9 +498,6 @@ model VoiceAgentSubagent {
   @minValue(duration.fromISO("PT5S"))
   @maxValue(duration.fromISO("PT20M"))
   invoke_timeout_seconds?: duration;
-
-  @doc("Whether to enable the client event bridge for this subagent's consultations. Defaults to `true` when omitted. Set to `false` to disable the bridge.")
-  enable_client_event_bridge?: boolean = true;
 }
 
 @doc("Policy for delivering responses while a voice agent waits for a subagent.")

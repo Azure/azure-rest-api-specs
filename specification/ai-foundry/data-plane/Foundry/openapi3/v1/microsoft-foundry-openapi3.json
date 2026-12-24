@@ -117385,7 +117385,7 @@
             "$ref": "#/components/schemas/OpenAI.RealtimeServerEvent"
           }
         ],
-        "description": "The `session.subagent.response.event` server event. Responses events contain only supported types and projected public fields. For Invocations specialists with the client event bridge enabled, `response.invocation.delta` carries opaque agent-defined application data; transcription events continue to feed speech output. Wait for `session.subagent.completed` before submitting a new invocation."
+        "description": "The `session.subagent.response.event` server event. Responses events contain only supported types and projected public fields. For Invocations specialists, `response.invocation.delta` carries opaque agent-defined application data; transcription events continue to feed speech output. Wait for `session.subagent.completed` before submitting a new invocation."
       },
       "VoiceAgentServerEventSessionSubagentStarted": {
         "type": "object",
@@ -118095,11 +118095,6 @@
             "minimum": 5,
             "maximum": 1200,
             "description": "The wall-clock timeout in seconds for each invocation of this subagent. When omitted, the service timeout is used."
-          },
-          "enable_client_event_bridge": {
-            "type": "boolean",
-            "description": "Whether to enable the client event bridge for this subagent's consultations. Defaults to `true` when omitted. Set to `false` to disable the bridge.",
-            "default": true
           }
         },
         "description": "A sibling Foundry text agent that a voice agent may consult as a background specialist."

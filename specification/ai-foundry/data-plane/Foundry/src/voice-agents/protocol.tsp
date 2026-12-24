@@ -960,7 +960,7 @@ namespace Azure.AI.Projects {
     reason: VoiceAgentSubagentAbortReason;
   }
 
-  @doc("The `session.subagent.response.event` server event. Responses events contain only supported types and projected public fields. For Invocations specialists with the client event bridge enabled, `response.invocation.delta` carries opaque agent-defined application data; transcription events continue to feed speech output. Wait for `session.subagent.completed` before submitting a new invocation.")
+  @doc("The `session.subagent.response.event` server event. Responses events contain only supported types and projected public fields. For Invocations specialists, `response.invocation.delta` carries opaque agent-defined application data; transcription events continue to feed speech output. Wait for `session.subagent.completed` before submitting a new invocation.")
   @usage(VoiceAgentServerEventUsage)
   model VoiceAgentServerEventSessionSubagentResponseEvent
     extends OpenAI.RealtimeServerEvent {
