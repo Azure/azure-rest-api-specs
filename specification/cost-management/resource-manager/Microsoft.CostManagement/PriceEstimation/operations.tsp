@@ -101,6 +101,7 @@ interface PriceEstimation {
    * operations started by another caller or subscription, return HTTP 404
    * OperationNotFound.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation" "Provider-level polling endpoint for the estimatePrices long-running action; operation results are not an ARM resource."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Provider-level polling endpoint for the estimatePrices long-running action; operation results are not an ARM resource, and the final body is the action's EstimateResult."
   @get
   @autoRoute
