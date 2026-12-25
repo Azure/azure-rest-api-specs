@@ -1,0 +1,31 @@
+{
+  "title": "Migrations_Get",
+  "operationId": "Migrations_Get",
+  "parameters": {
+    "api-version": "2026-10-23-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "monitorName": "myMonitor",
+    "migrationName": "myMigrateProject-7f3c92"
+  },
+  "responses": {
+    "200": {
+      "headers": {
+        "x-ms-request-id": "migration-get-request"
+      },
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor/migrations/myMigrateProject-7f3c92",
+        "name": "myMigrateProject-7f3c92",
+        "type": "Dynatrace.Observability/monitors/migrations",
+        "properties": {
+          "monitor": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor",
+          "azureMigrateProjectResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Migrate/migrateProjects/myMigrateProject",
+          "provisioningState": "Succeeded",
+          "createdAt": "2026-10-30T12:00:00Z",
+          "updatedAt": "2026-10-30T12:05:00Z",
+          "jobArmId": "discovery-job-001"
+        }
+      }
+    }
+  }
+}

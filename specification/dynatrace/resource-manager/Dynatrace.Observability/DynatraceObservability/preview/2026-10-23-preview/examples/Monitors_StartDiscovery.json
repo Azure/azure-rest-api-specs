@@ -1,0 +1,35 @@
+{
+  "title": "Monitors_StartDiscovery",
+  "operationId": "Monitors_StartDiscovery",
+  "parameters": {
+    "api-version": "2026-10-23-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "monitorName": "myMonitor",
+    "DT-MIGRATE-TOKEN": "{compact-jwe}",
+    "body": {
+      "azureMigrateProjectResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Migrate/migrateProjects/myMigrateProject"
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Dynatrace.Observability/locations/eastus/operationStatuses/migration-operation-001",
+        "name": "migration-operation-001",
+        "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor",
+        "status": "Succeeded",
+        "percentComplete": 100,
+        "startTime": "2026-10-30T12:00:00Z",
+        "endTime": "2026-10-30T12:05:00Z"
+      }
+    },
+    "202": {
+      "headers": {
+        "x-ms-request-id": "migration-start-request",
+        "Migration-Resource-Uri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor/migrations/migration-001",
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Dynatrace.Observability/locations/eastus/operationStatuses/migration-operation-001?api-version=2026-10-23-preview",
+        "Retry-After": 60
+      }
+    }
+  }
+}
