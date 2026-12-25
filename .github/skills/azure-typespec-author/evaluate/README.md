@@ -126,6 +126,12 @@ preserving the existing executor and real cases. This avoids empty-eval failures
 pipeline-specific filtering; the smoke stimuli are excluded from the named `naming-*`
 suites and do not add routing or naming capability coverage.
 
+To create an eval, copy the full template to `evals/<case-id>.eval.yaml`. Fill in
+`EVAL_NAME`, `EVAL_DESCRIPTION`, and `EVAL_AREA`, then replace all occurrences of `CASE_ID`
+with the file's numeric ID. Replace the smoke stimulus in each mode you want to test with
+a real case, keeping its `mode` tag. To backfill an existing eval, copy only the missing
+mode blocks and replace `CASE_ID`.
+
 ### Local forced smoke test
 
 Use these commands for the usual local check. Use forced mode only for this remediation work:
