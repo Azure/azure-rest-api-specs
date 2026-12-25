@@ -157,6 +157,18 @@ model QuotaBucketRequestReplacement
   "csharp"
 );
 
+// Remove the redundant 'Azure' prefix from .NET property names
+@@clientName(
+  LoadTestMappingProperties.azureLoadTestingResourceId,
+  "LoadTestingResourceId",
+  "csharp"
+);
+@@clientName(
+  LoadTestProfileMappingProperties.azureLoadTestingResourceId,
+  "LoadTestingResourceId",
+  "csharp"
+);
+
 // Fix property types: resource IDs should use ResourceIdentifier
 @@alternateType(
   LoadTestMappingProperties.sourceResourceId,
