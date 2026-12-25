@@ -1,0 +1,83 @@
+{
+  "operationId": "ModelDeployments_Update",
+  "title": "Update a ModelDeployment",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg1",
+    "modelsServiceName": "edge",
+    "modelDeploymentName": "phi-4-deployment",
+    "api-version": "2026-12-01-preview",
+    "properties": {
+      "tags": {
+        "environment": "production"
+      },
+      "properties": {
+        "replicas": 3
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.FoundryLocal/modelsServices/edge/modelDeployments/phi-4-deployment",
+        "name": "phi-4-deployment",
+        "type": "Microsoft.FoundryLocal/modelsServices/modelDeployments",
+        "location": "eastus2",
+        "extendedLocation": {
+          "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+          "type": "CustomLocation"
+        },
+        "tags": {
+          "environment": "production"
+        },
+        "properties": {
+          "provisioningState": "Succeeded",
+          "model": {
+            "kind": "Catalog",
+            "assetId": "azureml://registries/azureml/models/phi-4/versions/1"
+          },
+          "workloadType": "Generative",
+          "replicas": 3,
+          "status": {
+            "phase": "Updating",
+            "message": "Rolling out updated configuration.",
+            "endpointUrl": "https://phi-4-deployment.contoso.com/invoke",
+            "readyReplicas": 1,
+            "conditions": [
+              {
+                "type": "Progressing",
+                "status": "True",
+                "reason": "ReplicaSetUpdated",
+                "message": "Scaling to 3 replicas",
+                "lastTransitionTime": "2026-05-20T01:00:00Z"
+              }
+            ],
+            "resolvedModel": {
+              "name": "phi-4",
+              "variant": "gpu-fp16",
+              "assetId": "azureml://registries/azureml/models/phi-4/versions/1"
+            },
+            "lastObservedAt": "2026-05-20T01:00:00Z",
+            "effectiveCompute": "Gpu",
+            "effectiveRuntime": "OnnxGenai"
+          }
+        },
+        "systemData": {
+          "createdBy": "user@example.com",
+          "createdByType": "User",
+          "createdAt": "2026-05-20T00:00:00.000Z",
+          "lastModifiedBy": "user@example.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-05-20T01:00:00.000Z"
+        }
+      }
+    },
+    "202": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.FoundryLocal/locations/eastus2/operationStatuses/operationId?api-version=2026-12-01-preview",
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.FoundryLocal/locations/eastus2/operationResults/operationId?api-version=2026-12-01-preview",
+        "Retry-After": 10
+      }
+    }
+  }
+}

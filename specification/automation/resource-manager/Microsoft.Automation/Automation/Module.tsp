@@ -14,6 +14,7 @@ namespace Microsoft.Automation;
 /**
  * Definition of the module type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Module resource does not expose the standard ARM LIST operation."
 @parentResource(AutomationAccount)
 model Module is Azure.ResourceManager.TrackedResource<ModuleProperties> {
   ...ResourceNameParameter<
@@ -52,6 +53,7 @@ alias ModuleOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Module tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface Modules {
   /**
@@ -66,6 +68,7 @@ interface Modules {
    * Create or Update the module identified by module name.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @tag("Module")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/moduleoperations")
   createOrUpdate is ModuleOps.CreateOrUpdateSync<
@@ -106,6 +109,7 @@ interface Modules {
    * Retrieve the activity in the module identified by module name and activity name.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("Activity")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/activityoperations")
   @get
@@ -219,6 +223,7 @@ interface Python2Package {
    * Create or Update the python 2 package identified by package name.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/moduleoperations")
   createOrUpdate is Python2PackageOps.CreateOrUpdateSync<
     Module,
@@ -287,6 +292,7 @@ interface Python3Package {
    * Create or Update the python 3 package identified by package name.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/moduleoperations")
   createOrUpdate is Python3PackageOps.CreateOrUpdateSync<
     Module,

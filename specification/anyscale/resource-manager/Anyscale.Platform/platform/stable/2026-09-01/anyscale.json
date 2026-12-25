@@ -3529,7 +3529,8 @@
         },
         "flags": {
           "type": "object",
-          "description": "A set of advanced cluster-level flags that can be used to configure a particular workload."
+          "description": "A set of advanced cluster-level flags that can be used to configure a particular workload.",
+          "additionalProperties": {}
         }
       },
       "required": [
@@ -3821,6 +3822,9 @@
         "envVars": {
           "type": "object",
           "description": "Environment variables to set.",
+          "additionalProperties": {
+            "type": "string"
+          },
           "x-ms-mutability": [
             "update",
             "create"
@@ -3978,7 +3982,11 @@
         },
         "customResources": {
           "type": "object",
-          "description": "Custom resources for this node to be used by Ray autoscaler."
+          "description": "Custom resource names and their quantities for this node to be used by Ray autoscaler. Quantities can be fractional.",
+          "additionalProperties": {
+            "format": "double",
+            "type": "number"
+          }
         }
       }
     },
@@ -4034,11 +4042,17 @@
         },
         "labels": {
           "type": "object",
-          "description": "Labels to associate the node with for Ray scheduling purposes."
+          "description": "Labels to associate the node with for Ray scheduling purposes.",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "requiredLabels": {
           "type": "object",
-          "description": "Required labels that must be present on the node for node (pod) scheduling purposes."
+          "description": "Required labels that must be present on the node for node (pod) scheduling purposes.",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "advancedInstanceConfig": {
           "type": "string",
@@ -4046,7 +4060,8 @@
         },
         "flags": {
           "type": "object",
-          "description": "A set of advanced node-level flags that can be used to configure a particular workload."
+          "description": "A set of advanced node-level flags that can be used to configure a particular workload.",
+          "additionalProperties": {}
         }
       },
       "required": [
@@ -4222,6 +4237,22 @@
         }
       }
     },
+    "RayServeApplication": {
+      "type": "object",
+      "description": "A Ray Serve application configuration. Additional options, including nullable route_prefix, use the Ray Serve config format supported by the cluster's Ray version.",
+      "properties": {
+        "import_path": {
+          "type": "string",
+          "description": "Import path of the application, such as 'serve_app:app'. Ray Serve requires this field when deploying an application.",
+          "x-ms-client-name": "importPath"
+        },
+        "name": {
+          "type": "string",
+          "description": "Application name, unique within the Ray Serve instance."
+        }
+      },
+      "additionalProperties": {}
+    },
     "RolloutStrategy": {
       "type": "string",
       "description": "The deployment rollout strategy for a service.",
@@ -4357,9 +4388,9 @@
         },
         "applications": {
           "type": "array",
-          "description": "List of Ray Serve applications to run. At least one application must be specified. Each application must include an 'importPath'. See https://docs.ray.io/en/latest/serve/production-guide/config.html for the Ray Serve config format.",
+          "description": "List of Ray Serve applications to run. At least one application must be specified. Each application must include an 'import_path'. Application fields use the Ray Serve config format as-is (snake_case). See https://docs.ray.io/en/latest/serve/production-guide/config.html for the Ray Serve config format.",
           "items": {
-            "type": "object"
+            "$ref": "#/definitions/RayServeApplication"
           },
           "x-ms-identifiers": []
         },
@@ -4398,11 +4429,13 @@
         },
         "httpConfig": {
           "type": "object",
-          "description": "HTTP protocol configuration."
+          "description": "HTTP protocol configuration.",
+          "additionalProperties": {}
         },
         "grpcConfig": {
           "type": "object",
-          "description": "gRPC protocol configuration."
+          "description": "gRPC protocol configuration.",
+          "additionalProperties": {}
         },
         "maxUptimeTimeoutSec": {
           "type": "integer",
@@ -4412,7 +4445,10 @@
         },
         "envVars": {
           "type": "object",
-          "description": "Environment variables to set on the service cluster."
+          "description": "Environment variables to set on the service cluster.",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "tracingConfig": {
           "$ref": "#/definitions/TracingConfig",
@@ -4563,7 +4599,7 @@
           "type": "array",
           "description": "List of Ray Serve applications for this version.",
           "items": {
-            "type": "object"
+            "$ref": "#/definitions/RayServeApplication"
           },
           "x-ms-identifiers": []
         },

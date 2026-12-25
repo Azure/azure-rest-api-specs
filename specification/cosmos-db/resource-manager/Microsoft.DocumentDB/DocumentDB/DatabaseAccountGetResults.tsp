@@ -44,6 +44,7 @@ model DatabaseAccountGetResults
   kind?: DatabaseAccountKind = DatabaseAccountKind.GlobalDocumentDB;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DatabaseAccountGetResults tracked resource does not expose a PUT operation."
 @armResourceOperations
 interface DatabaseAccounts {
   /**
@@ -66,6 +67,7 @@ interface DatabaseAccounts {
   /**
    * Updates the properties of an existing Azure Cosmos DB database account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     DatabaseAccountGetResults,
@@ -161,6 +163,7 @@ interface DatabaseAccounts {
   /**
    * Lists the read-only access keys for the specified Azure Cosmos DB database account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("readonlykeys")
   getReadOnlyKeys is ArmResourceActionSync<

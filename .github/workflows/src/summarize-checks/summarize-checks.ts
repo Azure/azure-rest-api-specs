@@ -29,7 +29,6 @@ import type {
 */
 
 // #region imports/constants
-import { execFile } from "../../../shared/src/exec.ts";
 import { isFullGitSha } from "../../../shared/src/git.ts";
 import { CheckConclusion, PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import {
@@ -67,6 +66,11 @@ import {
   syncMonitoredStatuses,
 } from "../set-status.ts";
 import { reconcileTypeSpecSuppressions } from "../typespec-suppressions/suppressions-comment.ts";
+import { reconcilePackageNameReview } from "../package-name-approval/reconcile-labels.ts";
+import {
+  getTypeSpecBreakingChangeCommentUrl,
+  reconcileTypeSpecBreakingChanges,
+} from "../typespec-breaking-change/breaking-change-comment.ts";
 import {
   ImpactAssessmentSchema,
   brChRevApproval,
@@ -89,10 +93,6 @@ import {
   typeSpecSuppressionsTsg,
   specChangePoliciesTsg,
 } from "./tsgs.ts";
-
-import fs from "node:fs/promises";
-import os from "node:os";
-import path from "node:path";
 
 export type CheckMetadata = {
   precedence: number;
@@ -398,6 +398,7 @@ export default async function summarizeChecks({
       return pending;
     };
 
+    let currentLabels = getLabelNames(pr);
     let workflowRuns: WorkflowRuns | undefined;
     const deferredErrors: Error[] = [];
 
@@ -417,7 +418,26 @@ export default async function summarizeChecks({
       deferredErrors.push(listError);
     }
 
-    let currentLabels = getLabelNames(pr);
+    try {
+      currentLabels = await reconcilePackageNameReview({
+        github,
+        core,
+        owner,
+        repo,
+        issueNumber: issue_number,
+        headSha: effectiveHeadSha,
+        baseRef: pr.base.ref,
+        currentLabels,
+        workflowRuns,
+        commentsCache,
+        listRunArtifacts,
+      });
+    } catch (error) {
+      const reviewError = error instanceof Error ? error : new Error(String(error));
+      core.error(`Package name review reconciliation failed: ${reviewError.message}`);
+      deferredErrors.push(reviewError);
+    }
+
     const unverifiedOverrideContexts = new Set<string>();
 
     if (workflowRuns) {
@@ -451,6 +471,21 @@ export default async function summarizeChecks({
       if (suppressionsResult.unverifiedOverride) {
         unverifiedOverrideContexts.add("TypeSpec Suppressions");
       }
+
+      const breakingChangeTestResult = await reconcileTypeSpecBreakingChanges({
+        github,
+        core,
+        owner,
+        repo,
+        issueNumber: issue_number,
+        headSha: effectiveHeadSha,
+        workflowRuns,
+        currentLabels,
+        commentsCache,
+        listRunArtifacts,
+      });
+      currentLabels = breakingChangeTestResult.labels;
+      deferredErrors.push(...breakingChangeTestResult.errors);
 
       const eventTargetedContexts = isStaleEventSha
         ? new Set<string>()
@@ -651,6 +686,14 @@ export async function summarizeChecksImpl(
       );
     }
 
+    // Informational pointer only; the TypeSpec breaking change check doesn't affect merge status.
+    const typeSpecBreakingChangeCommentUrl = getTypeSpecBreakingChangeCommentUrl(
+      await commentsCache.get(),
+      owner,
+      repo,
+      issue_number,
+    );
+
     const [commentBody, automatedChecksMet] = createNextStepsComment(
       core,
       repo,
@@ -662,6 +705,7 @@ export async function summarizeChecksImpl(
       target_url,
       sdkBreakingChangesSummary,
       privateFork,
+      typeSpecBreakingChangeCommentUrl,
     );
 
     automatedChecksMet.target_url = target_url;
@@ -1035,7 +1079,7 @@ export async function getCheckRunTuple(
 
   if (impactAssessmentWorkflowRun) {
     core.info(
-      `Impact Assessment Workflow Run ID is present: ${impactAssessmentWorkflowRun}. Downloading job summary artifact`,
+      `Impact Assessment Workflow Run ID is present: ${impactAssessmentWorkflowRun}. Downloading impact assessment artifact`,
     );
     impactAssessment = await getImpactAssessment(
       github,
@@ -1119,6 +1163,7 @@ export function createNextStepsComment(
   target_url: string,
   sdkBreakingChangesSummary: string = "",
   privateFork: boolean = false,
+  typeSpecBreakingChangeCommentUrl?: string,
 ): [string, CheckRunResult] {
   const aggregateRequiredRuns = requiredRuns.filter(
     (run) => !GITHUB_ENFORCED_CHECK_NAMES.has(run.name),
@@ -1159,6 +1204,7 @@ export function createNextStepsComment(
     target_url,
     sdkBreakingChangesSummary,
     privateFork,
+    typeSpecBreakingChangeCommentUrl,
   );
 
   return [commentBody, automatedChecksMet];
@@ -1180,6 +1226,7 @@ function buildNextStepsToMergeCommentBody(
   target_url: string,
   sdkBreakingChangesSummary: string,
   privateFork: boolean,
+  typeSpecBreakingChangeCommentUrl: string | undefined,
 ): [string, CheckRunResult] {
   const violatedReqLabelsRules = getViolatedRequiredLabelsRules(core, labels, targetBranch);
   const githubEnforcedRequirements = buildGitHubEnforcedCheckSummaries(
@@ -1212,6 +1259,7 @@ function buildNextStepsToMergeCommentBody(
     target_url,
     sdkBreakingChangesSummary,
     privateFork,
+    typeSpecBreakingChangeCommentUrl,
   );
 
   return [renderMarkdownDoc(section("Next Steps to Merge", commentBody), 2), automatedChecksMet];
@@ -1264,6 +1312,7 @@ function buildPendingRequirements(
  * @param githubEnforcedRequirements - Required checks whose status is enforced by GitHub
  * @param completedChecks - Successful monitored checks
  * @param target_url - The target URL for the automated checks met run which will be set at the outset of summarize-checks
+ * @param typeSpecBreakingChangeCommentUrl - Link to the informational TypeSpec breaking change comment, if it has findings
  * @returns The Markdown body and the automated merging requirements status.
  */
 function getCommentBody(
@@ -1279,6 +1328,7 @@ function getCommentBody(
   target_url: string,
   sdkBreakingChangesSummary: string,
   privateFork: boolean,
+  typeSpecBreakingChangeCommentUrl: string | undefined,
 ): [MarkdownDoc, CheckRunResult] {
   let status: "pending" | keyof typeof CheckConclusion = "pending";
   let summaryData = "The requirements for merging this PR are still being evaluated. Please wait.";
@@ -1389,6 +1439,9 @@ function getCommentBody(
     sdkBreakingChangesSummary
       ? details("SDK breaking-change reports", sdkBreakingChangesSummary)
       : undefined,
+    typeSpecBreakingChangeCommentUrl
+      ? `ℹ️ See the ${link("TypeSpec Breaking Change Analysis", typeSpecBreakingChangeCommentUrl)} comment (informational; in testing and doesn't affect merge requirements).`
+      : undefined,
     paragraph(
       link("Merge guide", "https://aka.ms/azsdk/specreview/merge"),
       "·",
@@ -1480,7 +1533,7 @@ function buildLabelRequirementSummaries(
 
 // #region artifact downloading
 /**
- * Downloads the raw summary.json artifact, falling back to legacy job-summary ZIPs.
+ * Downloads and parses the raw summary.json artifact.
  * @param runId - The workflow run databaseId
  * @returns The parsed job summary data
  */
@@ -1491,7 +1544,7 @@ export async function getImpactAssessment(
   repo: string,
   runId: number,
 ): Promise<ImpactAssessment> {
-  let jobSummaryArtifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+  const jobSummaryArtifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
     owner,
     repo,
     run_id: runId,
@@ -1499,33 +1552,16 @@ export async function getImpactAssessment(
     per_page: PER_PAGE_MAX,
   });
 
-  // Remove the legacy lookup and ZIP reader after the one-month migration:
-  // https://github.com/Azure/azure-rest-api-specs/issues/46973.
-  if (jobSummaryArtifacts.length === 0) {
-    jobSummaryArtifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
-      owner,
-      repo,
-      run_id: runId,
-      name: "job-summary",
-      per_page: PER_PAGE_MAX,
-    });
-  }
-
   // If multiple artifacts with same name, select latest updated
   const jobSummaryArtifact = jobSummaryArtifacts.sort(
     invert(byDate((a) => a.updated_at || "1970")),
   )[0];
 
   if (!jobSummaryArtifact) {
-    throw new Error(
-      `Unable to find summary.json or legacy job-summary artifact for run ID: ${runId}.`,
-    );
+    throw new Error(`Unable to find summary.json artifact for run ID: ${runId}.`);
   }
 
-  if (
-    jobSummaryArtifact.name === "summary.json" &&
-    jobSummaryArtifact.size_in_bytes > MAX_IMPACT_ASSESSMENT_BYTES
-  ) {
+  if (jobSummaryArtifact.size_in_bytes > MAX_IMPACT_ASSESSMENT_BYTES) {
     throw new Error(`summary.json in artifact ID: ${jobSummaryArtifact.id} exceeds 16 MiB.`);
   }
 
@@ -1548,27 +1584,10 @@ export async function getImpactAssessment(
     `Successfully downloaded ${jobSummaryArtifact.name} artifact ID: ${jobSummaryArtifact.id}`,
   );
 
-  if (jobSummaryArtifact.name === "summary.json") {
-    if (bytes.byteLength > MAX_IMPACT_ASSESSMENT_BYTES) {
-      throw new Error(`summary.json in artifact ID: ${jobSummaryArtifact.id} exceeds 16 MiB.`);
-    }
-    return ImpactAssessmentSchema.parse(JSON.parse(new TextDecoder().decode(bytes)));
+  if (bytes.byteLength > MAX_IMPACT_ASSESSMENT_BYTES) {
+    throw new Error(`summary.json in artifact ID: ${jobSummaryArtifact.id} exceeds 16 MiB.`);
   }
 
-  core.info(`Reading legacy job-summary ZIP artifact for run ID: ${runId}.`);
-  const tmpDir = await fs.mkdtemp(
-    path.join(process.env.RUNNER_TEMP || os.tmpdir(), "job-summary-"),
-  );
-  try {
-    const tmpZip = path.join(tmpDir, "summary.zip");
-    await fs.writeFile(tmpZip, bytes);
-    const { stdout } = await execFile("unzip", ["-p", tmpZip, "summary.json"], {
-      maxBuffer: MAX_IMPACT_ASSESSMENT_BYTES,
-    });
-
-    return ImpactAssessmentSchema.parse(JSON.parse(stdout));
-  } finally {
-    await fs.rm(tmpDir, { recursive: true, force: true });
-  }
+  return ImpactAssessmentSchema.parse(JSON.parse(new TextDecoder().decode(bytes)));
 }
 // #endregion

@@ -49,11 +49,13 @@ interface Snapshots {
   /**
    * Gets information about a snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<Snapshot>;
 
   /**
    * Creates or updates a snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
@@ -69,6 +71,8 @@ interface Snapshots {
   /**
    * Updates (patches) a snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
@@ -85,6 +89,7 @@ interface Snapshots {
   /**
    * Deletes a snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
@@ -93,6 +98,7 @@ interface Snapshots {
   /**
    * Lists snapshots under a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ComputeResourceListByParent<
     Snapshot,
     Response = SnapshotList
@@ -101,11 +107,13 @@ interface Snapshots {
   /**
    * Lists snapshots under a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeListBySubscription<Snapshot, Response = SnapshotList>;
 
   /**
    * Grants access to a snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("beginGetAccess")
   grantAccess is ComputeResourceActionAsync<
     Snapshot,
@@ -116,6 +124,7 @@ interface Snapshots {
   /**
    * Revokes access to a snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("endGetAccess")
   revokeAccess is ComputeResourceActionAsync<
     Snapshot,
@@ -127,6 +136,7 @@ interface Snapshots {
   /**
    * Updates the immutability policy of a snapshot. Sets or extends an unlocked immutability policy with the specified duration and type. If the snapshot already has a locked policy, the request will be rejected. Use updateImmutabilityPolicyLock to lock an immutability policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_03_02)
   @action("updateImmutabilityPolicy")
   updateImmutabilityPolicy is ComputeResourceActionAsync<
@@ -141,6 +151,7 @@ interface Snapshots {
   /**
    * Locks the immutability policy of a snapshot. Once locked, the policy cannot be reduced or removed until the lock period expires.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_03_02)
   @action("updateImmutabilityPolicyLock")
   updateImmutabilityPolicyLock is ComputeResourceActionAsync<

@@ -187,51 +187,6 @@ namespace ClientCustomizations;
   "csharp"
 );
 
-// Replace empty `{}` free-form object properties with usable records in C#.
-@@alternateType(
-  Anyscale.Platform.ComputeConfigSpecOption.flags,
-  Record<unknown>,
-  "csharp"
-);
-@@alternateType(Anyscale.Platform.JobConfig.envVars, Record<string>, "csharp");
-@@alternateType(
-  Anyscale.Platform.LogicalResources.customResources,
-  Record<float64>,
-  "csharp"
-);
-@@alternateType(Anyscale.Platform.NodeType.flags, Record<unknown>, "csharp");
-@@alternateType(Anyscale.Platform.NodeType.labels, Record<string>, "csharp");
-@@alternateType(
-  Anyscale.Platform.NodeType.requiredLabels,
-  Record<string>,
-  "csharp"
-);
-@@alternateType(
-  Anyscale.Platform.ServiceDeploymentConfig.applications,
-  Record<unknown>[],
-  "csharp"
-);
-@@alternateType(
-  Anyscale.Platform.ServiceDeploymentConfig.envVars,
-  Record<string>,
-  "csharp"
-);
-@@alternateType(
-  Anyscale.Platform.ServiceDeploymentConfig.grpcConfig,
-  Record<unknown>,
-  "csharp"
-);
-@@alternateType(
-  Anyscale.Platform.ServiceDeploymentConfig.httpConfig,
-  Record<unknown>,
-  "csharp"
-);
-@@alternateType(
-  Anyscale.Platform.ServiceVersionDetail.applications,
-  Record<unknown>[],
-  "csharp"
-);
-
 // Expose maxUptimeTimeoutSec as TimeSpan? encoded in integer seconds on the wire.
 @encode(DurationKnownEncoding.seconds, int32)
 scalar DurationInSeconds extends duration;

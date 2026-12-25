@@ -32,6 +32,7 @@ interface RoleManagementPolicies {
   /**
    * Get the specified role management policy for a resource scope
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleManagementPolicies")
   get is Extension.Read<
     Extension.ScopeParameter,
@@ -42,6 +43,7 @@ interface RoleManagementPolicies {
   /**
    * Update a role management policy
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleManagementPolicies")
   @patch(#{ implicitOptionality: false })
   update is Extension.CustomPatchSync<
@@ -54,6 +56,7 @@ interface RoleManagementPolicies {
   /**
    * Delete a role management policy
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleManagementPolicies")
   delete is Extension.DeleteSync<
     Extension.ScopeParameter,
@@ -64,6 +67,7 @@ interface RoleManagementPolicies {
   /**
    * Gets role management policies for a resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("roleManagementPolicies")
   listForScope is Extension.ListByTarget<
     Extension.ScopeParameter,

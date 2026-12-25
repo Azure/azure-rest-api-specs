@@ -367,6 +367,7 @@ using Microsoft.MachineLearningServices;
   PrivateEndpointConnections.createOrUpdate::parameters.resource,
   "body"
 );
+
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Required for backward compatibility"
 @@Azure.ClientGenerator.Core.Legacy.flattenProperty(
   PrivateEndpointConnection.properties
@@ -392,6 +393,7 @@ using Microsoft.MachineLearningServices;
   WorkspaceConnectionPropertiesV2BasicResources.update::parameters.properties,
   "body"
 );
+
 @@clientLocation(
   WorkspaceConnectionPropertiesV2BasicResources.delete,
   "WorkspaceConnections"

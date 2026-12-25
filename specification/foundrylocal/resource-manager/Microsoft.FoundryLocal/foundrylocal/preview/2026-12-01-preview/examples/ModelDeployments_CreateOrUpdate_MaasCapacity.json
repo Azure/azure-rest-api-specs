@@ -1,0 +1,105 @@
+{
+  "operationId": "ModelDeployments_CreateOrUpdate",
+  "title": "Change the capacity of a MaaS deployment",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg1",
+    "modelsServiceName": "edge",
+    "modelDeploymentName": "maas-model",
+    "api-version": "2026-12-01-preview",
+    "resource": {
+      "location": "eastus2",
+      "extendedLocation": {
+        "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+        "type": "CustomLocation"
+      },
+      "properties": {
+        "model": {
+          "kind": "Maas",
+          "format": "OpenAI",
+          "modelName": "gpt-4o",
+          "modelVersion": "2024-08-06",
+          "backendRef": "configured-backend",
+          "maasDeploymentName": "gpt-4o-edge",
+          "sku": {
+            "name": "ProvisionedManaged",
+            "capacity": 120
+          }
+        },
+        "workloadType": "Generative",
+        "replicas": 1
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.FoundryLocal/modelsServices/edge/modelDeployments/maas-model",
+        "name": "maas-model",
+        "type": "Microsoft.FoundryLocal/modelsServices/modelDeployments",
+        "location": "eastus2",
+        "extendedLocation": {
+          "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+          "type": "CustomLocation"
+        },
+        "properties": {
+          "provisioningState": "Succeeded",
+          "model": {
+            "kind": "Maas",
+            "format": "OpenAI",
+            "modelName": "gpt-4o",
+            "modelVersion": "2024-08-06",
+            "backendRef": "configured-backend",
+            "maasDeploymentName": "gpt-4o-edge",
+            "sku": {
+              "name": "ProvisionedManaged",
+              "capacity": 120
+            }
+          },
+          "workloadType": "Generative",
+          "replicas": 1,
+          "status": {
+            "phase": "Running",
+            "endpointUrl": "https://inference.contoso.com/maas-model",
+            "readyReplicas": 1,
+            "effectiveCompute": "Cpu",
+            "effectiveRuntime": "Maas"
+          }
+        }
+      }
+    },
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.FoundryLocal/locations/eastus2/operationStatuses/operationId?api-version=2026-12-01-preview",
+        "Retry-After": 10
+      },
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.FoundryLocal/modelsServices/edge/modelDeployments/maas-model",
+        "name": "maas-model",
+        "type": "Microsoft.FoundryLocal/modelsServices/modelDeployments",
+        "location": "eastus2",
+        "extendedLocation": {
+          "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+          "type": "CustomLocation"
+        },
+        "properties": {
+          "model": {
+            "kind": "Maas",
+            "format": "OpenAI",
+            "modelName": "gpt-4o",
+            "modelVersion": "2024-08-06",
+            "backendRef": "configured-backend",
+            "maasDeploymentName": "gpt-4o-edge",
+            "sku": {
+              "name": "ProvisionedManaged",
+              "capacity": 120
+            }
+          },
+          "workloadType": "Generative",
+          "replicas": 1,
+          "provisioningState": "Accepted"
+        }
+      }
+    }
+  }
+}

@@ -158,6 +158,7 @@ model AwsCloudProfileUpdate {
 @added(Versions.v2027_01_01)
 @doc("cloud profile for GCP.")
 model GcpCloudProfileUpdate {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The organization properties of the GCP organization.")
   organizationProperties?: GcpOrganizationPropertiesUpdate;
 }
@@ -165,9 +166,11 @@ model GcpCloudProfileUpdate {
 @added(Versions.v2027_01_01)
 @doc("GCP organization properties for update.")
 model GcpOrganizationPropertiesUpdate {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of GCP projects which need to be excluded.")
   excludedProjectNumbers?: string[];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of GCP folders which need to be excluded.")
   excludedFolderIds?: string[];
 }

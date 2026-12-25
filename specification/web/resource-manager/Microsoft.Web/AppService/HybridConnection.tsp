@@ -14,6 +14,8 @@ namespace Microsoft.Web;
 /**
  * Hybrid Connection contract. This is used to configure a Hybrid Connection.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published HybridConnection resource does not expose the standard ARM LIST operation."
 @parentResource(AppServicePlan)
 model HybridConnection
   is Azure.ResourceManager.ProxyResource<HybridConnectionProperties> {
@@ -68,6 +70,7 @@ interface HybridConnections {
   /**
    * Description for Retrieve a Hybrid Connection in use in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Retrieve a Hybrid Connection in use in an App Service plan.")
   getHybridConnection is HybridConnectionOps.Read<
     HybridConnection,
@@ -77,6 +80,7 @@ interface HybridConnections {
   /**
    * Description for Delete a Hybrid Connection in use in an App Service plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a Hybrid Connection in use in an App Service plan.")
   deleteHybridConnection is HybridConnectionOps.DeleteSync<
     HybridConnection,
@@ -86,6 +90,7 @@ interface HybridConnections {
   /**
    * Description for Get the send key name and value of a Hybrid Connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the send key name and value of a Hybrid Connection.")
   @action("listKeys")
   listHybridConnectionKeys is HybridConnectionOps.ActionSync<
@@ -98,6 +103,7 @@ interface HybridConnections {
   /**
    * Description for Get all apps that use a Hybrid Connection in an App Service Plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all apps that use a Hybrid Connection in an App Service Plan.")
   @get
   @action("sites")
@@ -146,6 +152,7 @@ interface HybridConnectionOperationGroup {
   /**
    * Description for Retrieves a specific Service Bus Hybrid Connection used by this Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Retrieves a specific Service Bus Hybrid Connection used by this Web App.")
   getHybridConnection is HybridConnectionOperationGroupOps.Read<
     HybridConnection,
@@ -155,6 +162,7 @@ interface HybridConnectionOperationGroup {
   /**
    * Description for Creates a new Hybrid Connection using a Service Bus relay.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a new Hybrid Connection using a Service Bus relay.")
   @summary("Creates a new Hybrid Connection using a Service Bus relay.")
@@ -167,6 +175,7 @@ interface HybridConnectionOperationGroup {
   /**
    * Description for Creates a new Hybrid Connection using a Service Bus relay.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates a new Hybrid Connection using a Service Bus relay.")
   @patch(#{ implicitOptionality: false })
   updateHybridConnection is HybridConnectionOperationGroupOps.CustomPatchSync<
@@ -178,6 +187,8 @@ interface HybridConnectionOperationGroup {
   /**
    * Description for Removes a Hybrid Connection from this site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Removes a Hybrid Connection from this site.")
   deleteHybridConnection is HybridConnectionOperationGroupOps.DeleteSync<
@@ -229,6 +240,7 @@ interface HybridConnectionSlotOperationGroup {
   /**
    * Description for Retrieves a specific Service Bus Hybrid Connection used by this Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Retrieves a specific Service Bus Hybrid Connection used by this Web App.")
   getHybridConnectionSlot is HybridConnectionSlotOps.Read<
     HybridConnection,
@@ -238,6 +250,7 @@ interface HybridConnectionSlotOperationGroup {
   /**
    * Description for Creates a new Hybrid Connection using a Service Bus relay.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a new Hybrid Connection using a Service Bus relay.")
   createOrUpdateHybridConnectionSlot is HybridConnectionSlotOps.CreateOrUpdateSync<
@@ -249,6 +262,7 @@ interface HybridConnectionSlotOperationGroup {
   /**
    * Description for Creates a new Hybrid Connection using a Service Bus relay.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates a new Hybrid Connection using a Service Bus relay.")
   @patch(#{ implicitOptionality: false })
   updateHybridConnectionSlot is HybridConnectionSlotOps.CustomPatchSync<
@@ -260,6 +274,8 @@ interface HybridConnectionSlotOperationGroup {
   /**
    * Description for Removes a Hybrid Connection from this site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Removes a Hybrid Connection from this site.")
   deleteHybridConnectionSlot is HybridConnectionSlotOps.DeleteSync<

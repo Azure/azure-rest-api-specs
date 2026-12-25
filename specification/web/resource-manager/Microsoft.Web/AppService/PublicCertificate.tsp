@@ -62,6 +62,7 @@ interface PublicCertificates {
   /**
    * Description for Get the named public certificate for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the named public certificate for an app (or deployment slot, if specified).")
   getPublicCertificate is PublicCertificateOps.Read<
     PublicCertificate,
@@ -71,6 +72,7 @@ interface PublicCertificates {
   /**
    * Description for Creates a hostname binding for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a hostname binding for an app.")
   createOrUpdatePublicCertificate is PublicCertificateOps.CreateOrUpdateSync<
@@ -82,6 +84,7 @@ interface PublicCertificates {
   /**
    * Description for Deletes a hostname binding for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes a hostname binding for an app.")
   deletePublicCertificate is PublicCertificateOps.DeleteSync<
     PublicCertificate,
@@ -91,6 +94,7 @@ interface PublicCertificates {
   /**
    * Description for Get public certificates for an app or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get public certificates for an app or a deployment slot.")
   listPublicCertificates is PublicCertificateOps.List<
     PublicCertificate,
@@ -135,6 +139,7 @@ interface PublicCertificateOperationGroup {
   /**
    * Description for Get the named public certificate for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the named public certificate for an app (or deployment slot, if specified).")
   getPublicCertificateSlot is PublicCertificateOperationGroupOps.Read<
     PublicCertificate,
@@ -144,6 +149,7 @@ interface PublicCertificateOperationGroup {
   /**
    * Description for Creates a hostname binding for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a hostname binding for an app.")
   createOrUpdatePublicCertificateSlot is PublicCertificateOperationGroupOps.CreateOrUpdateSync<
@@ -155,6 +161,7 @@ interface PublicCertificateOperationGroup {
   /**
    * Description for Deletes a hostname binding for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes a hostname binding for an app.")
   deletePublicCertificateSlot is PublicCertificateOperationGroupOps.DeleteSync<
     PublicCertificate,
@@ -164,6 +171,7 @@ interface PublicCertificateOperationGroup {
   /**
    * Description for Get public certificates for an app or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get public certificates for an app or a deployment slot.")
   listPublicCertificatesSlot is PublicCertificateOperationGroupOps.List<
     PublicCertificate,
