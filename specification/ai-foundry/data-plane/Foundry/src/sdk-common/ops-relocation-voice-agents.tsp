@@ -2,6 +2,12 @@ using Azure.ClientGenerator.Core;
 using Azure.AI.Projects;
 
 namespace Azure.AI.Projects.Beta.VoiceAgents {
+  // Client secrets require the VoiceAgents=V1Preview opt-in, so they live on .beta.voice_agents.
+  @@clientLocation(
+    VoiceAgentClientSecrets.createVoiceClientSecret,
+    Azure.AI.Projects.Beta.VoiceAgents
+  );
+
   interface Telephony {}
   @@clientLocation(TelephonyCampaigns.getOperation, Telephony);
   @@clientLocation(TelephonyCampaigns.create, Telephony);

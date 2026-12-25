@@ -387,6 +387,11 @@ namespace Azure.AI.Projects {
   @@scope(VoiceAgentWebSocket.connectVoiceAgent, "!csharp");
   @@scope(VoiceAgentLiveWebSocket.connectLiveVoiceAgent, "!csharp");
 
+  // Keep the empty REST body behind the AgentAdministrationClient convenience method.
+  @@clientLocation(VoiceAgentClientSecrets.createVoiceClientSecret, Agents, "csharp");
+  @@access(VoiceAgentClientSecrets.createVoiceClientSecret, Access.internal, "csharp");
+  @@access(VoiceClientSecret, Access.public, "csharp");
+
   // Keep VoiceAgentTransport reachable even though the WebSocket operation that references it is excluded.
   @@usage(VoiceAgentTransport, Usage.input | Usage.json);
   @@access(VoiceAgentTransport, Access.public);

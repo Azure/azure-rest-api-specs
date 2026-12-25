@@ -39,10 +39,11 @@ model VoiceGeneratedAudioItem {
 interface VoiceAgentWebSocket {
   /**
    * Connects to a voice agent over WebSocket. The client must send an HTTP GET with `Upgrade: websocket`
-   * headers. The optional `realtime` subprotocol is the only accepted subprotocol value. The `VoiceAgents=V1Preview`
-   * opt-in is required only when the agent's definition uses a preview feature, such as Handoff (inline subagents),
-   * SIP transfer destinations, or post-call delivery. Supply it through either the `Foundry-Features` header or the
-   * `foundry_features` query parameter.
+   * headers. The only negotiated subprotocol is `realtime`. The `VoiceAgents=V1Preview` opt-in is required when
+   * connecting with a client secret or when the agent's definition uses a preview feature, such as Handoff
+   * (inline subagents), SIP transfer destinations, or post-call delivery. Send it in the `Foundry-Features`
+   * header, or use the existing `foundry_features` query parameter if the client cannot set headers.
+   * If both are present, the header takes precedence.
    *
    * Handshake failures are evaluated in the following order, independent of the requested `transport`:
    *
@@ -56,6 +57,26 @@ interface VoiceAgentWebSocket {
    *    above, which concerns the agent itself rather than its WebRTC capability.
    * 3. WebRTC compatibility (only when `transport=webrtc`): WebRTC does not support bring-your-own-model (BYOM)
    *    or hosted-agent voice agents; those requests fail with `400 Bad Request`.
+   *
+   * Authentication: send a Microsoft Entra token or a client secret from `createVoiceClientSecret`. Send the
+   * secret in one place only: the `Authorization: Bearer <value>` header, the WebSocket subprotocol
+   * `authorization.bearer.<value>` alongside `realtime`, or, if neither can be set, the
+   * `authorization=Bearer%20<value>` query parameter. Prefer the header or subprotocol because URLs can appear
+   * in logs.
+   *
+   * A client secret is single-use, is scoped to the project, agent, and issuing user, and must be redeemed
+   * within 60 seconds of issuance and before its `expires_at` deadline. The deadline does not limit the
+   * connected session's lifetime. Existing connection options, events, and WebRTC signaling still apply.
+   * For agents that require caller-supplied isolation headers, client-secret sessions do not persist
+   * conversations. Client secrets are not accepted on the native GPT Live session route.
+   *
+   * Credential failures occur before the `101 Switching Protocols` upgrade. An invalid, expired, already used,
+   * or mis-scoped secret results in `401` (`invalid_voice_credential`); the gateway can return it without a
+   * body, and browser WebSockets report only a failed handshake. `403` (`user_delegation_unavailable`) means
+   * the user needs to sign in again. `404` (`voice_credentials_disabled`) means client secrets are unavailable
+   * for the region or subscription. On `429`, honor `Retry-After` when provided. On `503`
+   * (`voice_credential_unavailable`), retry with backoff. A timeout during redemption can consume the secret;
+   * if a retry returns `401`, request a new secret.
    */
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "A successful WebSocket 101 protocol switch has no HTTP entity body; messages begin as WebSocket frames after the upgrade."
   @summary("Connect to a voice agent")
@@ -71,8 +92,8 @@ interface VoiceAgentWebSocket {
 
       /**
        * A query alternative to the `Foundry-Features` header for clients that cannot set headers during a
-       * WebSocket handshake. Set this to `VoiceAgents=V1Preview`. Either this query parameter or the header is
-       * required when the agent uses a preview feature.
+       * WebSocket handshake. Set this to `VoiceAgents=V1Preview` when connecting with a client secret or when
+       * the agent uses a preview feature. If the header is also present, the header takes precedence.
        */
       @query("foundry_features")
       foundry_features_query?: AgentDefinitionOptInKeys.voice_agents_v1_preview;
@@ -103,11 +124,70 @@ interface VoiceAgentWebSocket {
       /** Selects a specific version of the voice agent for this session. */
       @query agent_version_override?: string;
 
-      /** The requested WebSocket subprotocol. Omit this header or request exactly `realtime`. */
+      /**
+       * The comma-separated list of requested WebSocket subprotocols. Omit this header or request `realtime`.
+       * A browser that presents a client secret also lists `authorization.bearer.<value>`. That entry carries
+       * the credential only and is never negotiated.
+       */
       @header("Sec-WebSocket-Protocol")
-      websocket_subprotocol?: VoiceAgentWebSocketSubprotocol;
+      websocket_subprotocol?: string;
     },
     VoiceAgentWebSocketUpgradeResponse
+  >;
+}
+
+alias VoiceClientSecretResponse = VoiceClientSecret & {
+  /** Prevents caches from storing the client secret. */
+  @header("Cache-Control")
+  cache_control: "no-store";
+};
+
+/** Single-use client secrets that let an untrusted client, such as a browser, connect to a voice agent. */
+#suppress "@azure-tools/typespec-azure-core/use-standard-operations" "An action on the agent's voice endpoint that issues a credential; it does not match a standard resource operation template."
+@tag("Voice Agent WebSocket")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+interface VoiceAgentClientSecrets {
+  /**
+   * Creates a single-use client secret that a browser or other untrusted client can use to open one connection to
+   * this voice agent, without receiving the caller's Microsoft Entra access token. Call it from a trusted backend
+   * with a delegated user token: application and managed-identity tokens are rejected with `403` and
+   * `user_delegation_required`, and a user whose delegation can no longer be used receives `403` with
+   * `user_delegation_unavailable`. API keys cannot create client secrets. Send the preview opt-in in the
+   * `Foundry-Features` header; the connection's query alias does not apply to issuance.
+   *
+   * The secret is bound to the project, agent, and calling user, not to an agent version, transport, or
+   * session configuration. Redeem it once before its `expires_at` deadline by opening the voice agent's
+   * WebSocket connection (`GET /agents/{agent_name}/endpoint/protocols/voice`) with `VoiceAgents=V1Preview`.
+   * Use the Authorization header or WebSocket subprotocol, or the `authorization` query parameter only if
+   * neither can be set.
+   * Returns `404` (`voice_credentials_disabled`) when client secrets are unavailable for the region or
+   * subscription. On `429`, honor `Retry-After` when provided. On `503`
+   * (`voice_credential_unavailable`), retry with backoff. Failed issuance does not create a secret.
+   */
+  @summary("Create a voice agent client secret")
+  @opExample(
+    #{
+      returnType: #{
+        cache_control: "no-store",
+        value: "<opaque-client-secret>",
+        expires_at: utcDateTime.fromISO("2026-01-01T00:01:00Z"),
+      },
+    },
+    #{ title: "Issue a single-use client secret" }
+  )
+  @post
+  @route("/agents/{agent_name}/endpoint/protocols/voice/client_secrets")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  createVoiceClientSecret is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the voice agent. */
+      @path agent_name: string;
+
+      /** The request. It has no properties. */
+      @body body: CreateVoiceClientSecretRequest;
+    },
+    VoiceClientSecretResponse
   >;
 }
 
