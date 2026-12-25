@@ -15,6 +15,7 @@ namespace ATPSettingsAPI;
 /**
  * The Advanced Threat Protection resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AdvancedThreatProtectionSetting resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-base-parameter" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @singleton("default")
 @extensionResource
@@ -58,6 +59,7 @@ interface AdvancedThreatProtectionSettings {
   /**
    * Gets the Advanced Threat Protection settings for the specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AdvancedThreatProtection")
   get is AdvancedThreatProtectionSettingOps.Read<
     AdvancedThreatProtectionSetting,
@@ -67,6 +69,7 @@ interface AdvancedThreatProtectionSettings {
   /**
    * Creates or updates the Advanced Threat Protection settings on a specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("AdvancedThreatProtection")
   create is AdvancedThreatProtectionSettingOps.CreateOrUpdateSync<

@@ -18,6 +18,8 @@ interface AlertsOperationGroup {
   /**
    * List alerts meta data information based on value of identifier parameter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published AlertsManagementErrorResponse payload."
   @autoRoute
   @get
   @action("alertsMetaData")
@@ -35,6 +37,8 @@ interface AlertsOperationGroup {
   /**
    * Get a summarized count of your alerts grouped by various parameters (e.g. grouping by 'Severity' returns the count of alerts for each severity).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published AlertsManagementErrorResponse payload."
   @autoRoute
   @get
   @action("alertsSummary")

@@ -1,0 +1,28 @@
+{
+  "operationId": "ModelsServices_Get",
+  "title": "Get a ModelsService",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg1",
+    "modelsServiceName": "edge",
+    "api-version": "2026-12-01-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.FoundryLocal/modelsServices/edge",
+        "name": "edge",
+        "type": "Microsoft.FoundryLocal/modelsServices",
+        "location": "eastus2",
+        "extendedLocation": {
+          "name": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ExtendedLocation/customLocations/my-custom-location",
+          "type": "CustomLocation"
+        },
+        "properties": {
+          "displayName": "Edge models",
+          "provisioningState": "Succeeded"
+        }
+      }
+    }
+  }
+}

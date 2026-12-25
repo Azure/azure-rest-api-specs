@@ -14,6 +14,7 @@ namespace Microsoft.Automation;
 /**
  * Definition of the job.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Job resource does not expose the standard ARM LIST operation."
 @parentResource(AutomationAccount)
 model Job is Azure.ResourceManager.ProxyResource<JobProperties> {
   ...ResourceNameParameter<
@@ -49,6 +50,7 @@ interface Jobs {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @tag("Job")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/joboperations")
   create is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
@@ -67,6 +69,7 @@ interface Jobs {
   /**
    * Retrieve the job output identified by job name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Job")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/joboperations")
@@ -95,6 +98,7 @@ interface Jobs {
   /**
    * Retrieve the runbook content of the job identified by job name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Job")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/joboperations")
@@ -123,6 +127,7 @@ interface Jobs {
   /**
    * Suspend the job identified by job name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published job suspend operation returns HTTP 200 without a response body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Job")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/joboperations")
@@ -142,6 +147,7 @@ interface Jobs {
   /**
    * Stop the job identified by jobName.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published job stop operation returns HTTP 200 without a response body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Job")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/joboperations")
@@ -161,6 +167,7 @@ interface Jobs {
   /**
    * Resume the job identified by jobName.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published job resume operation returns HTTP 200 without a response body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Job")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/joboperations")
@@ -181,6 +188,7 @@ interface Jobs {
    * Retrieve the job stream identified by job stream id.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("JobStream")
   @OpenAPI.externalDocs("http://aka.ms/azureautomationsdk/jobstreamoperations")
   @get

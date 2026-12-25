@@ -61,6 +61,7 @@ interface NewRelicMonitorResources {
       /**
        * User Email.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing monitor DELETE requests require userEmail as a query parameter; removing it would change the wire contract."
       @query("userEmail")
       userEmail: string;
     },
@@ -144,6 +145,7 @@ interface NewRelicMonitorResources {
   /**
    * Lists all Azure resources that are currently being monitored by the specified New Relic monitor resource, providing insight into the coverage of your observability setup
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Monitors.listMonitoredResources; renaming it would change the client API."
   @list
   @action("monitoredResources")
   listMonitoredResources is ArmResourceActionSync<

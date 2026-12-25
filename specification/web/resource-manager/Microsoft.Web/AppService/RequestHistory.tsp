@@ -93,12 +93,14 @@ interface RequestHistoryOps
       ResourceName = "WebAppRequestHistory"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RequestHistory tracked resource does not expose a PATCH/PUT operation."
 @tag("WorkflowRunActions")
 @armResourceOperations(#{ omitTags: true })
 interface RequestHistories {
   /**
    * Gets a workflow run repetition request history.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is RequestHistoryOps.Read<
     RequestHistory,
     OverrideErrorType = ErrorResponse
@@ -107,6 +109,7 @@ interface RequestHistories {
   /**
    * List a workflow run repetition request history.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is RequestHistoryOps.List<
     RequestHistory,
     OverrideErrorType = ErrorResponse

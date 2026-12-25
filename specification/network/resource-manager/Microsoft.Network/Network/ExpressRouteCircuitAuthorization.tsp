@@ -16,6 +16,7 @@ namespace Microsoft.Network;
 /**
  * Authorization in an ExpressRouteCircuit resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.expressRoute)
 @parentResource(ExpressRouteCircuit)
 model ExpressRouteCircuitAuthorization
@@ -39,11 +40,13 @@ interface ExpressRouteCircuitAuthorizations {
   /**
    * Gets the specified authorization from the specified express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<ExpressRouteCircuitAuthorization, Error = CloudError>;
 
   /**
    * Creates or updates an authorization in the specified express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ExpressRouteCircuitAuthorization,
     Error = CloudError
@@ -52,6 +55,7 @@ interface ExpressRouteCircuitAuthorizations {
   /**
    * Deletes the specified authorization from the specified express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     ExpressRouteCircuitAuthorization,
@@ -65,6 +69,7 @@ interface ExpressRouteCircuitAuthorizations {
   /**
    * Gets all authorizations in an express route circuit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     ExpressRouteCircuitAuthorization,
     Response = AuthorizationListResult,
@@ -74,6 +79,7 @@ interface ExpressRouteCircuitAuthorizations {
   /**
    * Gets the authorization key associated with the specified express route circuit authorization.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_01_01)
   @action("listKeys")
   listKeys is ArmResourceActionSync<

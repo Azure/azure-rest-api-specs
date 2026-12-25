@@ -16,6 +16,7 @@ union PasswordAuthenticationName {
   PasswordMethod: "passwordMethod",
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PasswordAuthentication resource does not expose the standard ARM LIST operation."
 @doc("The service-created PostgreSQL username-and-password authentication method for a HorizonDB cluster. This resource configures the authentication mechanism, including its enabled state and administrator login credentials; it is not a password-only resource.")
 @singleton("passwordMethod")
 @parentResource(Cluster)
@@ -82,6 +83,7 @@ interface PasswordAuthentications {
   @get
   get is ArmResourceRead<PasswordAuthentication>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: Preserve the existing authentications/passwordMethod singleton PUT path; changing the fixed resource name to default would change the authentication resource identity."
   @doc("Creates or replaces the service-created PostgreSQL username-and-password authentication method.")
   @Azure.Core.useFinalStateVia("azure-async-operation")
   createOrReplace is ArmResourceCreateOrReplaceAsync<

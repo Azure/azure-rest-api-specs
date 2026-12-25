@@ -32,12 +32,14 @@ interface Containers {
   /**
    * Gets a container by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets a container by name.")
   get is ArmResourceRead<Container, Error = CloudError>;
 
   /**
    * Creates a new container or updates an existing container on the device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a new container or updates an existing container on the device.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -52,11 +54,13 @@ interface Containers {
   /**
    * Deletes the container on the Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<Container, Error = CloudError>;
 
   /**
    * Lists all the containers of a storage Account in a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Lists all the containers of a storage Account in a Data Box Edge/Data Box Gateway device.")
   listByStorageAccount is ArmResourceListByParent<
     Container,
@@ -67,6 +71,7 @@ interface Containers {
   /**
    * Refreshes the container metadata with the data from the cloud.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Refreshes the container metadata with the data from the cloud.")
   refresh is ArmResourceActionAsync<
     Container,

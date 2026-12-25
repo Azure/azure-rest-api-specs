@@ -16,6 +16,7 @@ namespace Microsoft.DocumentDB;
 /**
  * An Azure Cosmos DB resource throughput.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ThroughputSettingsGetResults resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(SqlDatabaseGetResults)
 model ThroughputSettingsGetResults
@@ -76,6 +77,7 @@ alias ThroughputSettingsGetResultsOperationGroupOps = Azure.ResourceManager.Lega
   "CosmosDBSqlDatabaseThroughputSetting"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ThroughputSettingsGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ThroughputSettingsGetResultsOperationGroup {
   /**
@@ -87,6 +89,7 @@ interface ThroughputSettingsGetResultsOperationGroup {
    * Update RUs per second of an Azure Cosmos DB SQL database
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   updateSqlDatabaseThroughput is ThroughputSettingsGetResultsOperationGroupOps.CreateOrUpdateAsync<
     ThroughputSettingsGetResults,
     Request = ThroughputSettingsUpdateParameters,
@@ -99,6 +102,7 @@ interface ThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB SQL database from manual throughput to autoscale
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToAutoscale")
   migrateSqlDatabaseToAutoscale is ThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -114,6 +118,7 @@ interface ThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB SQL database from autoscale to manual throughput
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToManualThroughput")
   migrateSqlDatabaseToManualThroughput is ThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -129,6 +134,7 @@ interface ThroughputSettingsGetResultsOperationGroup {
   /**
    * Retrieve throughput distribution for an Azure Cosmos DB SQL database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -147,6 +153,7 @@ interface ThroughputSettingsGetResultsOperationGroup {
   /**
    * Redistribute throughput for an Azure Cosmos DB SQL database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -200,6 +207,7 @@ alias SqlResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Resource
   Azure.ResourceManager.CommonTypes.ErrorResponse,
   "CosmosDBSqlContainerThroughputSetting"
 >;
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ThroughputSettingsGetResults tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface SqlResourcesThroughputSettingsGetResultsOperationGroup {
@@ -212,6 +220,7 @@ interface SqlResourcesThroughputSettingsGetResultsOperationGroup {
    * Update RUs per second of an Azure Cosmos DB SQL container
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   updateSqlContainerThroughput is SqlResourcesThroughputSettingsGetResultsOperationGroupOps.CreateOrUpdateAsync<
     ThroughputSettingsGetResults,
     Request = ThroughputSettingsUpdateParameters,
@@ -224,6 +233,7 @@ interface SqlResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB SQL container from manual throughput to autoscale
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToAutoscale")
   migrateSqlContainerToAutoscale is SqlResourcesThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -238,6 +248,7 @@ interface SqlResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB SQL container from autoscale to manual throughput
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToManualThroughput")
   migrateSqlContainerToManualThroughput is SqlResourcesThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -252,6 +263,7 @@ interface SqlResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Retrieve throughput distribution for an Azure Cosmos DB SQL container
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -269,6 +281,7 @@ interface SqlResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Redistribute throughput for an Azure Cosmos DB SQL container
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -315,6 +328,7 @@ alias MongoDBResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   Azure.ResourceManager.CommonTypes.ErrorResponse,
   "MongoDBDatabaseThroughputSetting"
 >;
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ThroughputSettingsGetResults tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface MongoDBResources {
@@ -327,7 +341,9 @@ interface MongoDBResources {
   /**
    * Update RUs per second of the an Azure Cosmos DB MongoDB database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   updateMongoDBDatabaseThroughput is MongoDBResourceOps.CreateOrUpdateAsync<
     ThroughputSettingsGetResults,
     Request = ThroughputSettingsUpdateParameters,
@@ -341,6 +357,7 @@ interface MongoDBResources {
   /**
    * Migrate an Azure Cosmos DB MongoDB database from manual throughput to autoscale
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("migrateToAutoscale")
   migrateMongoDBDatabaseToAutoscale is MongoDBResourceOps.ActionAsync<
@@ -357,6 +374,7 @@ interface MongoDBResources {
   /**
    * Migrate an Azure Cosmos DB MongoDB database from autoscale to manual throughput
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("migrateToManualThroughput")
   migrateMongoDBDatabaseToManualThroughput is MongoDBResourceOps.ActionAsync<
@@ -373,6 +391,7 @@ interface MongoDBResources {
   /**
    * Retrieve throughput distribution for an Azure Cosmos DB MongoDB database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -391,6 +410,7 @@ interface MongoDBResources {
   /**
    * Redistribute throughput for an Azure Cosmos DB MongoDB database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -444,6 +464,7 @@ alias MongoDBResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Reso
   Azure.ResourceManager.CommonTypes.ErrorResponse,
   "MongoDBCollectionThroughputSetting"
 >;
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ThroughputSettingsGetResults tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface MongoDBResourcesThroughputSettingsGetResultsOperationGroup {
@@ -458,6 +479,7 @@ interface MongoDBResourcesThroughputSettingsGetResultsOperationGroup {
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   updateMongoDBCollectionThroughput is MongoDBResourcesThroughputSettingsGetResultsOperationGroupOps.CreateOrUpdateAsync<
     ThroughputSettingsGetResults,
     Request = ThroughputSettingsUpdateParameters,
@@ -470,6 +492,7 @@ interface MongoDBResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Retrieve throughput distribution for an Azure Cosmos DB MongoDB container
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
   @added(Versions.v2026_04_01_preview)
@@ -488,6 +511,7 @@ interface MongoDBResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Redistribute throughput for an Azure Cosmos DB MongoDB container
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @added(Versions.v2026_09_01_preview)
   @removed(Versions.v2026_07_15)
@@ -507,6 +531,7 @@ interface MongoDBResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB MongoDB collection from manual throughput to autoscale
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToAutoscale")
   migrateMongoDBCollectionToAutoscale is MongoDBResourcesThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -522,6 +547,7 @@ interface MongoDBResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB MongoDB collection from autoscale to manual throughput
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("migrateToManualThroughput")
   migrateMongoDBCollectionToManualThroughput is MongoDBResourcesThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
@@ -568,6 +594,7 @@ alias TableResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   "CosmosTableThroughputSetting"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ThroughputSettingsGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface TableResources {
   /**
@@ -579,6 +606,7 @@ interface TableResources {
    * Update RUs per second of an Azure Cosmos DB Table
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   updateTableThroughput is TableResourceOps.CreateOrUpdateAsync<
     ThroughputSettingsGetResults,
     Request = ThroughputSettingsUpdateParameters,
@@ -591,6 +619,7 @@ interface TableResources {
   /**
    * Migrate an Azure Cosmos DB Table from manual throughput to autoscale
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToAutoscale")
   migrateTableToAutoscale is TableResourceOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -606,6 +635,7 @@ interface TableResources {
   /**
    * Migrate an Azure Cosmos DB Table from autoscale to manual throughput
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToManualThroughput")
   migrateTableToManualThroughput is TableResourceOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -651,6 +681,7 @@ alias CassandraResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   "CassandraKeyspaceThroughputSetting"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ThroughputSettingsGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface CassandraResources {
   /**
@@ -662,6 +693,7 @@ interface CassandraResources {
    * Update RUs per second of an Azure Cosmos DB Cassandra Keyspace
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   updateCassandraKeyspaceThroughput is CassandraResourceOps.CreateOrUpdateAsync<
     ThroughputSettingsGetResults,
     Request = ThroughputSettingsUpdateParameters,
@@ -674,6 +706,7 @@ interface CassandraResources {
   /**
    * Migrate an Azure Cosmos DB Cassandra Keyspace from manual throughput to autoscale
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToAutoscale")
   migrateCassandraKeyspaceToAutoscale is CassandraResourceOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -689,6 +722,7 @@ interface CassandraResources {
   /**
    * Migrate an Azure Cosmos DB Cassandra Keyspace from autoscale to manual throughput
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToManualThroughput")
   migrateCassandraKeyspaceToManualThroughput is CassandraResourceOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -740,6 +774,7 @@ alias CassandraResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Re
   "CassandraTableThroughputSetting"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ThroughputSettingsGetResults tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface CassandraResourcesThroughputSettingsGetResultsOperationGroup {
@@ -752,6 +787,7 @@ interface CassandraResourcesThroughputSettingsGetResultsOperationGroup {
    * Update RUs per second of an Azure Cosmos DB Cassandra table
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   updateCassandraTableThroughput is CassandraResourcesThroughputSettingsGetResultsOperationGroupOps.CreateOrUpdateAsync<
     ThroughputSettingsGetResults,
     Request = ThroughputSettingsUpdateParameters,
@@ -764,6 +800,7 @@ interface CassandraResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB Cassandra table from manual throughput to autoscale
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToAutoscale")
   migrateCassandraTableToAutoscale is CassandraResourcesThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -779,6 +816,7 @@ interface CassandraResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB Cassandra table from autoscale to manual throughput
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToManualThroughput")
   migrateCassandraTableToManualThroughput is CassandraResourcesThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -829,6 +867,7 @@ alias ViewCassandraResourcesThroughputSettingsGetResultsOperationGroupOps = Azur
   Azure.ResourceManager.CommonTypes.ErrorResponse,
   "CassandraViewThroughputSetting"
 >;
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ThroughputSettingsGetResults tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
@@ -844,6 +883,7 @@ interface ViewCassandraResourcesThroughputSettingsGetResultsOperationGroup {
    * Update RUs per second of an Azure Cosmos DB Cassandra view
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   updateCassandraViewThroughput is ViewCassandraResourcesThroughputSettingsGetResultsOperationGroupOps.CreateOrUpdateAsync<
     ThroughputSettingsGetResults,
     Request = ThroughputSettingsUpdateParameters,
@@ -856,6 +896,7 @@ interface ViewCassandraResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB Cassandra view from manual throughput to autoscale
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToAutoscale")
   migrateCassandraViewToAutoscale is ViewCassandraResourcesThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -871,6 +912,7 @@ interface ViewCassandraResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB Cassandra view from autoscale to manual throughput
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToManualThroughput")
   migrateCassandraViewToManualThroughput is ViewCassandraResourcesThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -916,6 +958,7 @@ alias GremlinResourceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   "GremlinDatabaseThroughputSetting"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ThroughputSettingsGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface GremlinResources {
   /**
@@ -927,6 +970,7 @@ interface GremlinResources {
    * Update RUs per second of an Azure Cosmos DB Gremlin database
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   updateGremlinDatabaseThroughput is GremlinResourceOps.CreateOrUpdateAsync<
     ThroughputSettingsGetResults,
     Request = ThroughputSettingsUpdateParameters,
@@ -939,6 +983,7 @@ interface GremlinResources {
   /**
    * Migrate an Azure Cosmos DB Gremlin database from manual throughput to autoscale
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToAutoscale")
   migrateGremlinDatabaseToAutoscale is GremlinResourceOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -954,6 +999,7 @@ interface GremlinResources {
   /**
    * Migrate an Azure Cosmos DB Gremlin database from autoscale to manual throughput
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToManualThroughput")
   migrateGremlinDatabaseToManualThroughput is GremlinResourceOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -1004,6 +1050,7 @@ alias GremlinResourcesThroughputSettingsGetResultsOperationGroupOps = Azure.Reso
   Azure.ResourceManager.CommonTypes.ErrorResponse,
   "GremlinGraphThroughputSetting"
 >;
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ThroughputSettingsGetResults tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
@@ -1017,6 +1064,7 @@ interface GremlinResourcesThroughputSettingsGetResultsOperationGroup {
    * Update RUs per second of an Azure Cosmos DB Gremlin graph
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   updateGremlinGraphThroughput is GremlinResourcesThroughputSettingsGetResultsOperationGroupOps.CreateOrUpdateAsync<
     ThroughputSettingsGetResults,
     Request = ThroughputSettingsUpdateParameters,
@@ -1029,6 +1077,7 @@ interface GremlinResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB Gremlin graph from manual throughput to autoscale
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToAutoscale")
   migrateGremlinGraphToAutoscale is GremlinResourcesThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,
@@ -1044,6 +1093,7 @@ interface GremlinResourcesThroughputSettingsGetResultsOperationGroup {
   /**
    * Migrate an Azure Cosmos DB Gremlin graph from autoscale to manual throughput
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrateToManualThroughput")
   migrateGremlinGraphToManualThroughput is GremlinResourcesThroughputSettingsGetResultsOperationGroupOps.ActionAsync<
     ThroughputSettingsGetResults,

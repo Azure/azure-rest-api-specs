@@ -44,18 +44,23 @@ alias NetworkInterfaceOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published NetworkInterface tracked resource does not expose a PATCH/PUT operation."
 @featureFile(Features.virtualNetwork)
 @armResourceOperations
 interface NetworkInterfaces {
   /**
    * Get the specified network interface in a cloud service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method NetworkInterfaces.getCloudServiceNetworkInterface; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getCloudServiceNetworkInterface is NetworkInterfaceOps.Read<
     NetworkInterface,
     Parameters = {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing NetworkInterfaces.getCloudServiceNetworkInterface.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -65,6 +70,9 @@ interface NetworkInterfaces {
   /**
    * Gets information about all network interfaces in a role instance in a cloud service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method NetworkInterfaces.listCloudServiceRoleInstanceNetworkInterfaces; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listCloudServiceRoleInstanceNetworkInterfaces is NetworkInterfaceOps.List<
     NetworkInterface,
     OverrideErrorType = CloudError
@@ -92,6 +100,7 @@ interface NetworkInterfaceOperationGroup {
   /**
    * Gets information about the specified network interface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   get is NetworkInterfaceOperationGroupOps.Read<
     NetworkInterface,
@@ -99,6 +108,7 @@ interface NetworkInterfaceOperationGroup {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing NetworkInterfaceOperationGroup.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -108,6 +118,7 @@ interface NetworkInterfaceOperationGroup {
   /**
    * Creates or updates a network interface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   createOrUpdate is NetworkInterfaceOperationGroupOps.CreateOrUpdateAsync<
     NetworkInterface,
@@ -117,6 +128,7 @@ interface NetworkInterfaceOperationGroup {
   /**
    * Updates a network interface tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   @patch(#{ implicitOptionality: false })
   updateTags is NetworkInterfaceOperationGroupOps.CustomPatchSync<
@@ -128,6 +140,7 @@ interface NetworkInterfaceOperationGroup {
   /**
    * Deletes the specified network interface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkInterfaces")
   delete is NetworkInterfaceOperationGroupOps.DeleteWithoutOkAsync<
@@ -142,6 +155,7 @@ interface NetworkInterfaceOperationGroup {
   /**
    * Gets all network interfaces in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   list is NetworkInterfaceOperationGroupOps.List<
     NetworkInterface,
@@ -151,6 +165,7 @@ interface NetworkInterfaceOperationGroup {
   /**
    * Gets all network interfaces in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   listAll is ArmListBySubscriptionWithResourceName<
     NetworkInterface,
@@ -161,6 +176,7 @@ interface NetworkInterfaceOperationGroup {
   /**
    * Gets all route tables applied to a network interface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   @post
   @action("effectiveRouteTable")
@@ -174,6 +190,7 @@ interface NetworkInterfaceOperationGroup {
   /**
    * Gets all network security groups applied to a network interface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   @post
   @action("effectiveNetworkSecurityGroups")
@@ -187,6 +204,7 @@ interface NetworkInterfaceOperationGroup {
   /**
    * List all load balancers in a network interface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   @list
   @get
