@@ -118,6 +118,8 @@ Cases `007009` through `007014` check routing boundaries in trigger mode only.
 
 Go naming cases `008001` through `008006` run in forced mode through `azure-typespec-author` and the shared naming skill. They use the same `azsdk-mcp` environment and `naming-forced` suite as the .NET cases. They cover new acronym names, shipped/unshipped/unknown release status, related casing patterns, parameter names, and language isolation. Prompts are short naming-review requests with relevant naming evidence. Semantic rubrics check the recommendations without requiring JSON or a particular response format.
 
+JavaScript naming cases `009001` through `009006` cover direct ARM common-types TypeSpec collisions in both compatibility-baseline directions, local and enum suffixes, missing source evidence, synthesized names, and released-name compatibility in the same forced suite. The ARM collision cases require an immediate finding and concrete rename recommendation without SDK generation.
+
 ### Local forced smoke test
 
 Use these commands for the usual local check. Use forced mode only for this remediation work:

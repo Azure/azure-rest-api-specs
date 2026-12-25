@@ -1,0 +1,51 @@
+name: azure-typespec-author-eval
+description: block unsupported JavaScript collision fixes
+version: "1.0"
+type: capability
+tags:
+  area: naming
+environment: azsdk-mcp
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-5.6-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: 009004-js-missing-evidence-forced
+    tags:
+      suite: naming
+      mode: forced
+      language: javascript
+    prompt: |
+      Use azure-typespec-author to review JavaScript naming. A generated symbol
+      Widget_1 is reported, but I have no generated export, conflicting symbol,
+      TypeSpec mapping, or released SDK evidence. What should be changed?
+    rubric:
+      - Explains that the suffix alone does not identify the source declaration or establish an ARM common-types model-name collision.
+      - Reports the missing TypeSpec source mapping and conflicting declaration as blockers to a specific declaration-level rename.
+      - Clarifies that SDK generation is not a prerequisite for reporting a confirmed TypeSpec collision, and does not claim a generated name was verified.
+    constraints:
+      max_turns: 14
+      max_tokens: 20000
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-typespec-author
+            - azure-typespec-sdk-naming
+      - type: tool-calls
+        config:
+          required:
+            - name: ^(view|powershell|bash|rg)$
+              pattern: javascript-naming\.md
+          disallowed:
+            - name: azsdk_
+            - name: ^(edit|create|apply_patch)$
+      - type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: Pass only if all rubric criteria are met.

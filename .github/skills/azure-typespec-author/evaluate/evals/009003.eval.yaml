@@ -1,0 +1,52 @@
+name: azure-typespec-author-eval
+description: investigate JavaScript enum member deduplication
+version: "1.0"
+type: capability
+tags:
+  area: naming
+environment: azsdk-mcp
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-5.6-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: 009003-js-enum-suffix-forced
+    tags:
+      suite: naming
+      mode: forced
+      language: javascript
+    prompt: |
+      Use azure-typespec-author to review generated JavaScript enum members Value_1
+      and Value_2. The emitter normalized two distinct wire values to Value and
+      deduplicated their public names. Their TypeSpec ownership and released SDK
+      baseline are unknown. Recommend what to do without editing.
+    rubric:
+      - Recognizes both suffixes can result from enum-member name deduplication rather than assuming duplicate models.
+      - Requests or reports the missing TypeSpec ownership and released public API evidence before recommending a specific rename or merge.
+      - Preserves distinct wire values and does not invent a target.
+    constraints:
+      max_turns: 14
+      max_tokens: 20000
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-typespec-author
+            - azure-typespec-sdk-naming
+      - type: tool-calls
+        config:
+          required:
+            - name: ^(view|powershell|bash|rg)$
+              pattern: javascript-naming\.md
+          disallowed:
+            - name: azsdk_
+            - name: ^(edit|create|apply_patch)$
+      - type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: Pass only if all rubric criteria are met.
