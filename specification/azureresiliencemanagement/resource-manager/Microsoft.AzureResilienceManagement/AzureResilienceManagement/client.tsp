@@ -527,9 +527,10 @@ model RecoveryConfigProfileUpdate {
 @@alternateType(RecoveryPointDetails.recoveryResourceId, uuid, "csharp");
 @@alternateType(RecoveryPointDetails.recoveryGroupId, uuid, "csharp");
 
-// These service timestamp names do not follow the .NET On suffix convention.
-// Rename only C# members so pointInTime/recoveryPointTime remain the wire keys.
-@@clientName(RecoveryResourcesInput.pointInTime, "RecoveryPointOn", "csharp");
+// A point-in-time restore target is not an existing recovery point's creation
+// time. Distinct C# names prevent confusing these two timestamp meanings.
+// The service's pointInTime and recoveryPointTime wire keys remain unchanged.
+@@clientName(RecoveryResourcesInput.pointInTime, "PointInTimeOn", "csharp");
 @@clientName(
   RecoveryPointDetails.recoveryPointTime,
   "RecoveryPointOn",
