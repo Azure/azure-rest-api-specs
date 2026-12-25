@@ -228,6 +228,45 @@ union SearchFieldDataType {
 
   /** Indicates that a field contains a 8-bit unsigned integer. This is only valid when used with Collection(Edm.Byte). */
   Byte: "Edm.Byte",
+
+  /** Indicates that a field contains a collection of strings. */
+  CollectionString: "Collection(Edm.String)",
+
+  /** Indicates that a field contains a collection of 32-bit signed integers. */
+  CollectionInt32: "Collection(Edm.Int32)",
+
+  /** Indicates that a field contains a collection of 64-bit signed integers. */
+  CollectionInt64: "Collection(Edm.Int64)",
+
+  /** Indicates that a field contains a collection of IEEE double-precision floating point numbers. */
+  CollectionDouble: "Collection(Edm.Double)",
+
+  /** Indicates that a field contains a collection of Boolean values. */
+  CollectionBoolean: "Collection(Edm.Boolean)",
+
+  /** Indicates that a field contains a collection of date/time values, including timezone information. */
+  CollectionDateTimeOffset: "Collection(Edm.DateTimeOffset)",
+
+  /** Indicates that a field contains a collection of geo-locations in terms of longitude and latitude. */
+  CollectionGeographyPoint: "Collection(Edm.GeographyPoint)",
+
+  /** Indicates that a field contains a collection of complex objects that in turn have sub-fields of other types. */
+  CollectionComplex: "Collection(Edm.ComplexType)",
+
+  /** Indicates that a field contains a collection of single-precision floating point numbers, such as a vector field. */
+  CollectionSingle: "Collection(Edm.Single)",
+
+  /** Indicates that a field contains a collection of half-precision floating point numbers, such as a vector field. */
+  CollectionHalf: "Collection(Edm.Half)",
+
+  /** Indicates that a field contains a collection of 16-bit signed integers, such as a vector field. */
+  CollectionInt16: "Collection(Edm.Int16)",
+
+  /** Indicates that a field contains a collection of 8-bit signed integers, such as a vector field. */
+  CollectionSByte: "Collection(Edm.SByte)",
+
+  /** Indicates that a field contains a collection of 8-bit unsigned integers, such as a packed binary vector field. */
+  CollectionByte: "Collection(Edm.Byte)",
 }
 
 /** Defines the names of all text analyzers supported by the search engine. */
