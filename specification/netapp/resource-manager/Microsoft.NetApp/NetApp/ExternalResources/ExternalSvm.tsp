@@ -20,6 +20,8 @@ namespace Microsoft.NetApp;
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 @parentResource(ExternalCluster)
 model ExternalSvm
   is Azure.ResourceManager.TrackedResource<ExternalSvmProperties> {
@@ -39,6 +41,8 @@ model ExternalSvm
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model ExternalSvmProperties {
   /**
    * Azure lifecycle management
@@ -71,6 +75,8 @@ model ExternalSvmProperties {
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model ExternalSvmList is Azure.Core.Page<ExternalSvm>;
 
 @added(Versions.v2026_08_15_preview)
@@ -78,6 +84,8 @@ model ExternalSvmList is Azure.Core.Page<ExternalSvm>;
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 @armResourceOperations
 interface ExternalSvms {
   /**

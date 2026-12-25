@@ -252,6 +252,8 @@ model CertificateAkvDetails {
   @added(Versions.v2026_09_15_preview)
   @removed(Versions.v2026_10_01)
   @added(Versions.v2026_10_15_preview)
+  @removed(Versions.v2026_11_01)
+  @added(Versions.v2026_11_15_preview)
   userAssignedIdentity?: Azure.Core.armResourceIdentifier<[
     {
       type: "Microsoft.ManagedIdentity/userAssignedIdentities";
@@ -302,6 +304,8 @@ model CredentialsAkvDetails {
   @added(Versions.v2026_09_15_preview)
   @removed(Versions.v2026_10_01)
   @added(Versions.v2026_10_15_preview)
+  @removed(Versions.v2026_11_01)
+  @added(Versions.v2026_11_15_preview)
   userAssignedIdentity?: Azure.Core.armResourceIdentifier<[
     {
       type: "Microsoft.ManagedIdentity/userAssignedIdentities";

@@ -1,0 +1,69 @@
+{
+  "operationId": "Accounts_CreateOrUpdate",
+  "title": "Accounts_CreateOrUpdateEntraIdConfig",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myRG",
+    "accountName": "account1",
+    "api-version": "2026-11-15-preview",
+    "body": {
+      "location": "eastus",
+      "properties": {
+        "entraIdConfig": {
+          "applicationId": "12345678-1234-1234-1234-123456789012",
+          "domain": "example.onmicrosoft.com",
+          "serverNamePrefix": "testServer",
+          "entraIdAkvConfig": {
+            "azureKeyVaultUri": "https://mykeyvault.vault.azure.net/",
+            "certificateName": "EntraIdCertificate",
+            "userAssignedIdentity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.NetApp/netAppAccounts/account1",
+        "name": "account1",
+        "type": "Microsoft.NetApp/netAppAccounts",
+        "location": "eastus",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "entraIdConfig": {
+            "applicationId": "12345678-1234-1234-1234-123456789012",
+            "domain": "example.onmicrosoft.com",
+            "serverNamePrefix": "testServer",
+            "entraIdAkvConfig": {
+              "azureKeyVaultUri": "https://mykeyvault.vault.azure.net/",
+              "certificateName": "EntraIdCertificate",
+              "userAssignedIdentity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity"
+            }
+          }
+        }
+      }
+    },
+    "201": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.NetApp/netAppAccounts/account1",
+        "name": "account1",
+        "type": "Microsoft.NetApp/netAppAccounts",
+        "location": "eastus",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "entraIdConfig": {
+            "applicationId": "12345678-1234-1234-1234-123456789012",
+            "domain": "example.onmicrosoft.com",
+            "serverNamePrefix": "testServer",
+            "entraIdAkvConfig": {
+              "azureKeyVaultUri": "https://mykeyvault.vault.azure.net/",
+              "certificateName": "EntraIdCertificate",
+              "userAssignedIdentity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity"
+            }
+          }
+        }
+      }
+    }
+  }
+}
