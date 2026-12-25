@@ -69,11 +69,7 @@ using Microsoft.FoundryLocal;
 @@clientName(ResourceLimits.gpu, "GPU", "go");
 @@clientName(VllmConfig, "VLLMConfig", "go");
 @@clientName(ModelDeploymentProperties.vllmConfig, "VLLMConfig", "go");
-@@clientName(
-  ModelDeploymentUpdateProperties.vllmConfig,
-  "VLLMConfig",
-  "go"
-);
+@@clientName(ModelDeploymentUpdateProperties.vllmConfig, "VLLMConfig", "go");
 @@clientName(MaasModel, "MAASModel", "go");
 @@clientName(MaasSku, "MAASSKU", "go");
 @@clientName(MaasFormat, "MAASFormat", "go");
