@@ -90,7 +90,7 @@ union RoleManagementScopeType {
 );
 @@clientName(
   Microsoft.PrivilegedAccess.MemberType,
-  "RoleAssignmentSourceType",
+  "PrivilegedAccessMemberType",
   "csharp"
 );
 @@clientName(
