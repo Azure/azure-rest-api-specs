@@ -2339,10 +2339,6 @@ op protectionPolicyOperationStatusesGet(
 @@clientName(Azure.ResourceManager.CommonTypes.ErrorDetail, "ArmErrorDetail");
 
 // C# settings
-#suppress "@azure-tools/typespec-azure-core/known-encoding" "The wire contract stores instant access duration as an integer number of minutes."
-@encode("minutes", int32)
-scalar InstantAccessDuration extends duration;
-
 @@alternateType(
   Azure.ResourceManager.CommonTypes.Resource.id,
   armResourceIdentifier,
@@ -2790,11 +2786,6 @@ scalar InstantAccessDuration extends duration;
   "csharp"
 );
 @@clientName(AzureIaaSVMProtectionPolicy, "IaasVmProtectionPolicy", "csharp");
-@@alternateType(
-  AzureIaaSVMProtectionPolicy.instantAccessDurationMinutes,
-  InstantAccessDuration,
-  "csharp"
-);
 @@clientName(ExistingBasicVMProtection, "ExistingBasicVmProtection", "csharp");
 @@clientName(
   AzureIaaSVMProtectedItemProperties.existingBasicVMProtection,
