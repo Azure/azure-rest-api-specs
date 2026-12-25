@@ -10,6 +10,7 @@ import "./MachineApiVersions.tsp";
 
 // Add Machine Assessment service routes here.
 import "./machineasmroutes.tsp";
+import "./client.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.Rest;
