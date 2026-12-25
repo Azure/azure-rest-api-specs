@@ -1,0 +1,38 @@
+name: azure-typespec-author-mode-smoke-eval
+description: Template for smoke stimuli that fill missing modes in a Copilot SDK eval.
+version: "1.0"
+type: capability
+tags:
+  area: authoring-smoke
+defaults:
+  runs: 1
+  timeout: 60s
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+# Copy only the missing stimuli, prefix each name with the case ID, and keep the target eval's defaults.
+stimuli:
+  - name: mode-smoke-forced
+    tags:
+      mode: forced
+    prompt: "Reply with only FORCED_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*FORCED_OK\s*$'
+  - name: mode-smoke-trigger
+    tags:
+      mode: trigger
+    prompt: "Reply with only TRIGGER_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*TRIGGER_OK\s*$'
+  - name: mode-smoke-no-skill
+    tags:
+      mode: no-skill
+    prompt: "Reply with only NO_SKILL_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*NO_SKILL_OK\s*$'

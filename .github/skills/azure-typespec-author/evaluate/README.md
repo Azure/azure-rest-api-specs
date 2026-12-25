@@ -114,9 +114,17 @@ in the mounted copies before the agent starts; evaluator content is removed.
 
 Naming cases `007001` through `007008` compare trigger, forced, and no-skill behavior for
 client configuration planning, direct-edit handoffs, opt-outs, and documentation-only changes.
-Cases `007101` through `007106` check routing boundaries in trigger mode only.
+Cases `007101` through `007106` check routing boundaries in trigger mode.
 
 Go naming cases `007201` through `007206` run in forced mode through `azure-typespec-author` and the shared naming skill. They use the same `azsdk-mcp` environment and `naming-forced` suite as the .NET cases. They cover new acronym names, shipped/unshipped/unknown release status, related casing patterns, parameter names, and language isolation. Prompts are short naming-review requests with relevant naming evidence. Semantic rubrics check the recommendations without requiring JSON or a particular response format.
+
+The shared benchmark pipeline selects eval files before Vally filters their stimuli by
+`mode`. A selected file with no matching stimulus produces `stimuliRun: 0`, which the
+shared shard verdict treats as a failure. The `0071` and `0072` files therefore fill their
+otherwise unsupported modes with smoke stimuli from `evalFileTemplate/temp.eval.yaml`,
+preserving the existing executor and real cases. This avoids empty-eval failures without
+pipeline-specific filtering; the smoke stimuli are excluded from the named `naming-*`
+suites and do not add routing or naming capability coverage.
 
 ### Local forced smoke test
 
@@ -147,25 +155,9 @@ Notes:
 
 ### Benchmark pipeline file selection
 
-In **Run pipeline**, select eval file patterns in `EvalGroups` and, for the skill
-benchmark, `Mode`:
-
-| Group                                         | Modes        |
-| --------------------------------------------- | ------------ |
-| `evals/001*.eval.yaml`–`evals/006*.eval.yaml` | All          |
-| `evals/0070*.eval.yaml` (shared naming)       | All          |
-| `evals/0071*.eval.yaml` (routing)             | Trigger only |
-| `evals/0072*.eval.yaml` (Go naming)           | Forced only  |
-
-`001`–`006` and shared naming are selected by default. Select routing or Go naming
-explicitly when needed; incompatible predefined selections fail during template expansion.
-The no-skill pipeline only shows patterns that support that mode.
-
-To select an additional group, set `CustomEvalGlob` to a single pattern containing three
-to six digits, such as `evals/008*.eval.yaml`, or leave it as `none`. Format and length are
-checked during template expansion; this does not check whether files exist or support the
-selected mode. Every selected file must contain a matching stimulus. A custom pattern may
-be used without selecting predefined groups.
+Both pipelines select `evals/*.eval.yaml`. The skill benchmark filters stimuli by the
+selected `Mode` (`forced` or `trigger`); the no-skill benchmark uses `no-skill`.
+Each eval file must contain a stimulus for each of those modes.
 
 ### Run a named forced suite
 
