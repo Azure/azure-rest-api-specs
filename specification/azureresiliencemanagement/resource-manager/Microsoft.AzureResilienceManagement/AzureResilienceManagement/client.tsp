@@ -558,8 +558,9 @@ namespace Customizations {
     /** The recovery point is healthy. */
     Healthy: "Healthy",
 
+    // The service's mixed-case wire spelling is not .NET's single-word casing.
     /** The recovery point is unhealthy. */
-    UnHealthy: "UnHealthy",
+    Unhealthy: "UnHealthy",
 
     /** The recovery point has warning-level threats. */
     Warning: "Warning",
