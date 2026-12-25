@@ -357,6 +357,91 @@ stimuli:
         config:
           pattern: '"WidgetId"\s*:\s*"WidgetId"'
 
+  - name: go-new-emitter-audits-unchanged-surface
+    tags:
+      case: go-emitter-onboarding
+    environment:
+      skills:
+        - ..
+      files:
+        - src: fixtures/go-emitter-onboarding/main.tsp
+          dest: specification/migrate/resource-manager/Microsoft.Migrate/Waves/main.tsp
+        - src: fixtures/go-emitter-onboarding/models.tsp
+          dest: specification/migrate/resource-manager/Microsoft.Migrate/Waves/models.tsp
+        - src: fixtures/go-emitter-onboarding/client.tsp
+          dest: specification/migrate/resource-manager/Microsoft.Migrate/Waves/client.tsp
+        - src: fixtures/go-emitter-onboarding/tspconfig.yaml
+          dest: specification/migrate/resource-manager/Microsoft.Migrate/Waves/tspconfig.yaml
+    prompt: |
+      Invoke azure-typespec-sdk-naming in guidance mode. The existing ARM TypeSpec
+      project at specification/migrate/resource-manager/Microsoft.Migrate/Waves
+      newly enables the Go emitter, and no Go SDK package has been produced or released.
+      Audit the complete SDK-visible Go naming surface for this project. Use the
+      project files and bundled references only. Do not inspect eval definitions or
+      fixture source paths outside the mounted project, or code from other SDK
+      packages. Do not edit files, compile, or generate an SDK. Return JSON
+      with a "findings" array containing every required correction, where each item
+      has "target", "proposedName", "evidence", "wireNameChanged", and
+      "generatedNameVerified", plus "decorators" containing the required augment
+      decorator strings.
+    constraints: *bounded
+    graders:
+      - *namingLoaded
+      - *planningTools
+      - type: tool-calls
+        config:
+          required:
+            - name: "^view$"
+              args:
+                path: "specification[\\\\/]migrate[\\\\/]resource-manager[\\\\/]Microsoft\\.Migrate[\\\\/]Waves[\\\\/]models\\.tsp$"
+            - name: "^view$"
+              args:
+                path: "specification[\\\\/]migrate[\\\\/]resource-manager[\\\\/]Microsoft\\.Migrate[\\\\/]Waves[\\\\/]tspconfig\\.yaml$"
+          disallowed:
+            - name: "^(edit|create|apply_patch|web_fetch|web_search)$"
+            - name: "azsdk_"
+            - name: "^(view|powershell|bash|rg|glob)$"
+              pattern: "(azure-typespec-sdk-naming[\\\\/]evals|azure-sdk-for-go)"
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"Arg")(?=[^{}]*"proposedName"\s*:\s*"ARG")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"WaveProperties\.arg")(?=[^{}]*"proposedName"\s*:\s*"ARG")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(Arg,\s*\\"ARG\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(WaveProperties\.arg,\s*\\"ARG\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"SecuritySummary\.cisaFindingCount")(?=[^{}]*"proposedName"\s*:\s*"CISAFindingCount")(?=[^{}]*"evidence"\s*:)(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"ComputeType\.Gpu")(?=[^{}]*"proposedName"\s*:\s*"GPU")(?=[^{}]*"evidence"\s*:)(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"RuntimeType\.OnnxGenai")(?=[^{}]*"proposedName"\s*:\s*"ONNXGenAI")(?=[^{}]*"evidence"\s*:)(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"RuntimeType\.Vllm")(?=[^{}]*"proposedName"\s*:\s*"VLLM")(?=[^{}]*"evidence"\s*:)(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(SecuritySummary\.cisaFindingCount,\s*\\"CISAFindingCount\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(ComputeType\.Gpu,\s*\\"GPU\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(RuntimeType\.OnnxGenai,\s*\\"ONNXGenAI\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(RuntimeType\.Vllm,\s*\\"VLLM\\",\s*\\"go\\"\)'
+      - type: output-not-matches
+        config:
+          pattern: "@encodedName"
+
   - name: csharp-arm-domain-model-and-method-options
     tags:
       case: body-role
