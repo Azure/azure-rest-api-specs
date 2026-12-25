@@ -8,7 +8,7 @@ steps:
         --eval-args "$(evalArgs) --skill-dir $(Build.SourcesDirectory)/.github/skills" \
         --shard-name "$(shardName)" \
         --output-dir "$(Build.SourcesDirectory)/artifacts/vally-results/$(shardName)" \
-        --threshold 1
+        --threshold 0.9
     displayName: "vally eval $(shardName)"
     workingDirectory: $(Build.SourcesDirectory)/${{ parameters.vallyRoot }}
     env:

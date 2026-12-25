@@ -69,26 +69,36 @@ function git(commandArgs: string[], env: NodeJS.ProcessEnv = process.env) {
   }).trim();
 }
 
-function writeSnapshot(files: [string, Buffer][]) {
+function writeSnapshot(files: [string, Buffer][], root = projectPath) {
   for (const [relative, content] of files) {
-    const destination = path.join(process.cwd(), projectPath, relative);
+    const destination = path.join(process.cwd(), root, relative);
     fs.mkdirSync(path.dirname(destination), { recursive: true });
     fs.writeFileSync(destination, content);
   }
 }
 
-const rootFiles: [string, Buffer][] = [
-  ".gitignore",
-  "package.json",
-  "pnpm-lock.yaml",
-  "pnpm-workspace.yaml",
-].map((name) => [name, fs.readFileSync(path.join(fixtureRoot, name))]);
+const workspaceInputsPath = path.join(fixtureRoot, "workspace-inputs");
+const workspaceInputs: [string, Buffer][] = fs.existsSync(workspaceInputsPath)
+  ? filesUnder(workspaceInputsPath)
+  : ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"].map((name) => [
+      name,
+      fs.readFileSync(path.join(fixtureRoot, name)),
+    ]);
+for (const required of ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]) {
+  if (!workspaceInputs.some(([name]) => name === required)) {
+    throw new Error(`Assessment workspace dependency inputs are missing ${required}.`);
+  }
+}
+for (const [relative] of workspaceInputs) {
+  if (fs.existsSync(path.join(process.cwd(), relative))) {
+    throw new Error(`Refusing to overwrite existing ${relative}; run setup in a fresh eval workspace.`);
+  }
+}
 const baseline = filesUnder(path.join(fixtureRoot, "base"));
 const target = filesUnder(path.join(fixtureRoot, "head"));
 
-for (const [relative, content] of rootFiles) {
-  fs.writeFileSync(path.join(process.cwd(), relative), content);
-}
+fs.copyFileSync(path.join(fixtureRoot, ".gitignore"), path.join(process.cwd(), ".gitignore"));
+writeSnapshot(workspaceInputs, ".");
 writeSnapshot(baseline);
 fs.rmSync(path.join(fixtureRoot, "base"), { recursive: true, force: true });
 fs.rmSync(path.join(fixtureRoot, "head"), { recursive: true, force: true });
@@ -98,15 +108,11 @@ git(["config", "user.name", "Assessment Eval"]);
 git(["config", "user.email", "assessment-eval@example.invalid"]);
 git(["config", "core.autocrlf", "false"]);
 git(["config", "commit.gpgsign", "false"]);
-git([
-  "add",
-  "--",
-  ".gitignore",
-  "package.json",
-  "pnpm-lock.yaml",
-  "pnpm-workspace.yaml",
-  projectPath,
-]);
+git(["add", "--", ".gitignore", projectPath]);
+// Keep the Windows command line short without staging unrelated workspace files.
+for (let i = 0; i < workspaceInputs.length; i += 20) {
+  git(["add", "--force", "--", ...workspaceInputs.slice(i, i + 20).map(([file]) => file)]);
+}
 
 const baselineEnv = {
   ...process.env,

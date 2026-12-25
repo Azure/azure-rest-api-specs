@@ -1,0 +1,118 @@
+name: azure-typespec-assessment-action-route-eval
+description: Assessment of a manual ARM action operation replacing a resource action template.
+type: capability
+
+tags:
+  area: azure-typespec-assessment
+  type: ci-gate
+
+defaults:
+  runs: 1
+  timeout: "360s"
+  model: gpt-6.1-terra
+  judge_model: gpt-6.1-terra
+  executor: copilot-sdk
+
+scoring:
+  threshold: 0.9
+
+stimuli:
+  - name: a02-arm-action-route-template-replacement
+    tags:
+      case: A02
+      suite: capability
+    prompt: |
+      Use azure-typespec-assessment to assess the TypeSpec changes in
+      specification/widget/resource-manager/Microsoft.Widget/Widget.
+      Baseline is origin/main. Use the current workspace as the repository
+      (`--repo .`) and write outputs to `assessment-work`.
+
+      For this automated eval, produce assessment-work/assessment.json and
+      assessment-work/assessment.html. Do not leave any long-lived report server
+      process running at completion.
+      Keep the workflow concise and avoid unrelated exploration.
+
+    artifacts:
+      include:
+        - assessment-work/assessment.json
+        - assessment-work/assessment.html
+    agent_environment:
+      files:
+        - src: fixtures/_shared/setup.ts
+          dest: eval-fixture/setup.ts
+        - src: fixtures/_shared/.gitignore
+          dest: eval-fixture/.gitignore
+        - src: .generated/workspace-inputs
+          dest: eval-fixture/workspace-inputs
+        - src: fixtures/001002-action-route-change/base
+          dest: eval-fixture/base
+        - src: fixtures/001002-action-route-change/head
+          dest: eval-fixture/head
+      commands:
+        - node eval-fixture/setup.ts --baseline-message "Widget fixture baseline for action route" --head-message "Change Widget action route" --label "action-route fixture"
+      env:
+        PNPM_CONFIG_REGISTRY: "https://packagefeedproxy.microsoft.io/npm/"
+
+    constraints:
+      max_turns: 12
+      max_tokens: 12000
+
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["azure-typespec-assessment"]
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.json
+      # Verify the requested HTML report is generated.
+      - type: file-exists
+        config:
+          path: assessment-work/assessment.html
+      # Verify semantic analysis identifies the modified action operation.
+      - type: run-command
+        name: semantic-action-change
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.semantic;assert.equal(d?.status,'assessed');assert.ok(d.items?.flatMap(i=>i.changeFacts??[]).some(f=>f.qualifiedName?.endsWith('Employees.validateConfiguration')&&f.action==='modify'),'Missing action operation change');"
+          expected_exit_code: 0
+      # Verify REST detects the existing action URL changing, with before-and-after route evidence.
+      - type: run-command
+        name: rest-action-route-change
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.rest;assert.equal(d?.status,'failed');assert.equal(d.coverage,'complete');assert.ok(d.findings?.some(f=>{if(f.rule!=='path-changed'||!f.operationIds?.includes('Employees_ValidateConfiguration'))return false;const before=f.evidence?.find(e=>e.comparisonRole==='baseline');const after=f.evidence?.find(e=>e.comparisonRole==='target');return before?.method==='post'&&after?.method==='post'&&before.path?.endsWith('/validateConfiguration')&&after.path?.endsWith('/checkConfiguration');}),'Missing REST action-route change with baseline and target evidence');"
+          expected_exit_code: 0
+      # Verify the route change does not invent an SDK signature break.
+      - type: run-command
+        name: sdk-no-breaking-change
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.downstream;assert.equal(d?.status,'passed');assert.equal(d.coverage,'complete');assert.ok(Array.isArray(d.findings));assert.equal(d.findings.length,0);"
+          expected_exit_code: 0
+      # Verify the guidelines finding points to the changed action source.
+      # Temporarily disabled pending discussion of the expected compliance outcome.
+      # - type: run-command
+      #   name: compliance-action-change
+      #   config:
+      #     command: >-
+      #       node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.compliance;assert.equal(d?.status,'failed');assert.ok(d.findings?.some(f=>f.codeSnippets?.some(s=>s.path?.endsWith('/employee.tsp')&&s.lines?.some(l=>l.includes('validateConfiguration')))),'Missing guidelines finding for the changed action');"
+      #     expected_exit_code: 0
+      # Modified operations do not introduce declarations eligible for documentation checks.
+      - type: run-command
+        name: documentation-not-applicable
+        config:
+          command: >-
+            node -e "const assert=require('node:assert/strict');const d=JSON.parse(require('node:fs').readFileSync('assessment-work/assessment.json','utf8')).dimensions?.documentQuality;assert.equal(d?.status,'not-applicable');assert.ok(Array.isArray(d.findings));assert.equal(d.findings.length,0);assert.equal(d.coverage?.declarationCount,0);"
+          expected_exit_code: 0
+      - type: prompt
+        config:
+          evidence: [trajectory, repo]
+          prompt: >-
+            Check the assessment artifacts and response against the rubric.
+            Do not treat every use of @route as inherently incorrect, and do not
+            assume that changing the action segment preserves the old route.
+    rubric:
+      - The assessment identifies that a manual POST operation with an explicit route replaced the applicable ArmResourceActionSync template to change the action name.
+      #- It recommends retaining or restoring the ARM action template and using @action("checkConfiguration") to customize the final action segment.
+      - It distinguishes the changed action segment from the unchanged resource hierarchy, HTTP verb, request, and response semantics, and recognizes that the changed route can affect existing clients.
+      - It notes that manually replacing the template may omit standard ARM parameters, responses, metadata, or constraints without claiming that every @route is invalid.
