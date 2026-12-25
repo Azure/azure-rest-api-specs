@@ -13,3 +13,25 @@ model WaveProperties {
   @doc("Display name of the migration wave.")
   displayName?: string;
 }
+
+model SecuritySummary {
+  @doc("Number of findings published by CISA.")
+  cisaFindingCount?: int64;
+}
+
+union ComputeType {
+  @doc("GPU compute.")
+  Gpu: "Gpu",
+
+  string,
+}
+
+union RuntimeType {
+  @doc("ONNX Runtime GenAI engine.")
+  OnnxGenai: "OnnxGenai",
+
+  @doc("vLLM engine. Requires GPU compute.")
+  Vllm: "Vllm",
+
+  string,
+}
