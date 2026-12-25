@@ -29,6 +29,7 @@ using Microsoft.Elastic;
 
 @@clientName(MonitoringStatus, "ElasticMonitoringStatus", "csharp");
 @@clientName(MonitorProperties, "ElasticMonitorProperties", "csharp");
+@@clientName(SaaSData, "ElasticSaaSInfo", "csharp");
 @@clientName(CompanyInfo, "ElasticCompanyInfo", "csharp");
 @@clientName(PlanDetails, "ElasticPlanDetails", "csharp");
 @@clientName(ProvisioningState, "ElasticProvisioningState", "csharp");
@@ -289,6 +290,23 @@ using Microsoft.Elastic;
   "csharp"
 );
 @@clientName(ElasticMonitorResources.upgrade, "UpgradeMonitor", "csharp");
+@@clientLocation(
+  ElasticMonitorResources.latestLinkedSaaS,
+  "Monitors",
+  "!csharp"
+);
+@@clientLocation(ElasticMonitorResources.linkSaaS, "Organizations", "!csharp");
+@@clientName(
+  ElasticMonitorResources.latestLinkedSaaS,
+  "GetLatestLinkedSaaS",
+  "csharp"
+);
+@@clientName(LinkSaasRequest, "ElasticLinkSaaSContent", "csharp");
+@@clientName(
+  LatestLinkedSaasResponse,
+  "ElasticLatestLinkedSaaSResult",
+  "csharp"
+);
 @@clientName(OrganizationsOperationGroup.getApiKey, "GetApiKey", "csharp");
 @@clientName(
   OrganizationsOperationGroup.getElasticToAzureSubscriptionMapping,

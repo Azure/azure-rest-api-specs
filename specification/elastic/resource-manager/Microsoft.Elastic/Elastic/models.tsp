@@ -1,10 +1,12 @@
 import "@typespec/rest";
 import "@typespec/http";
+import "@typespec/versioning";
 import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
 
 using TypeSpec.Rest;
 using TypeSpec.Http;
+using TypeSpec.Versioning;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Foundations;
 using Azure.Core;
@@ -338,6 +340,13 @@ model MonitorProperties {
   planDetails?: PlanDetails;
 
   /**
+   * Details of the customer-selected Marketplace SaaS resource.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "SaaS is the standard abbreviation for Software as a Service"
+  @added(Versions.v2026_11_01_preview)
+  saaSData?: SaaSData;
+
+  /**
    * Version of elastic of the monitor resource
    */
   version?: string;
@@ -387,6 +396,23 @@ model MonitorProperties {
    * Project details of the monitor resource IF it belongs to Serverless offer kind.
    */
   projectDetails?: ProjectDetails;
+}
+
+/**
+ * Details of the Marketplace SaaS resource linked to the Elastic monitor.
+ */
+#suppress "@azure-tools/typespec-azure-core/casing-style" "SaaS is the standard abbreviation for Software as a Service"
+@added(Versions.v2026_11_01_preview)
+model SaaSData {
+  /**
+   * ARM resource ID of the linked Microsoft.SaaS resource.
+   */
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "SaaS is the standard abbreviation for Software as a Service"
+  saaSResourceId?: armResourceIdentifier<[
+    {
+      type: "Microsoft.SaaS/resources";
+    }
+  ]>;
 }
 
 /**
@@ -1356,4 +1382,36 @@ model ResubscribeProperties {
    * Organization Id of the Elastic Organization that needs to be resubscribed
    */
   organizationId?: string;
+}
+
+/**
+ * Identifies an existing Marketplace SaaS resource to link to an Elastic organization.
+ */
+@added(Versions.v2026_11_01_preview)
+model LinkSaasRequest {
+  /**
+   * The Azure resource ID of the Marketplace SaaS resource to link.
+   */
+  @minLength(1)
+  @encodedName("application/json", "saaSResourceId")
+  saasResourceId: string;
+}
+
+/**
+ * The Marketplace SaaS resource currently linked to an Elastic organization.
+ */
+@added(Versions.v2026_11_01_preview)
+model LatestLinkedSaasResponse {
+  /**
+   * The Azure resource ID or Marketplace subscription ID of the linked SaaS resource, or an empty string when no SaaS resource is linked.
+   */
+  @visibility(Lifecycle.Read)
+  @encodedName("application/json", "saaSResourceId")
+  saasResourceId: string;
+
+  /**
+   * Indicates whether the SaaS resource is hidden from Marketplace browsing.
+   */
+  @visibility(Lifecycle.Read)
+  isHiddenSaaS: boolean;
 }
