@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000001",
+    "resourceGroupName": "myResourceGroup",
+    "vmName": "myVM",
+    "api-version": "2027-02-01-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/myResourceGroup/providers/Microsoft.Compute/virtualMachines/myVM",
+        "name": "myVM",
+        "type": "Microsoft.Compute/virtualMachines",
+        "location": "eastus2",
+        "zones": ["1"],
+        "properties": {
+          "provisioningState": "Succeeded",
+          "placementProfile": {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/myResourceGroup/providers/Microsoft.Compute/placementProfiles/myPlacementProfile"
+          }
+        }
+      }
+    }
+  },
+  "operationId": "VirtualMachines_Get",
+  "title": "Get a virtual machine associated with a Placement Profile"
+}
