@@ -19,6 +19,6 @@ From `.github\skills`, run:
 ```powershell
 vally lint azure-typespec-assessment --strict
 vally eval -e azure-typespec-assessment\evals\assessment.eval.yaml `
-  --skill-dir . --workers 1 --max-retries 0 `
+  --workers 1 --max-retries 0 `
   --output jsonl --output-dir <output-directory>
 ```
