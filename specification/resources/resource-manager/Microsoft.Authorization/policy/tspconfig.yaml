@@ -11,6 +11,8 @@ options:
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
     emit-lro-options: "all"
     examples-dir: "{project-root}/examples"
+  # The C# Policy APIs ship in the core Azure.ResourceManager library, not as a
+  # separate SDK package, so this project does not configure a C# emitter.
   "@azure-tools/typespec-python":
     emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-resource-policy"
     namespace: "azure.mgmt.resource.policy"
