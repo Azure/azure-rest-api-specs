@@ -20,8 +20,9 @@ stimuli:
       language: javascript
     prompt: |
       Use azure-typespec-author to review this ARM TypeSpec naming issue. The service
-      declares Microsoft.Contoso.Widgets.Widget and references
-      Azure.ResourceManager.CommonTypes.Widget. The tagged azure-sdk-for-js package
+      uses both Microsoft.Contoso.Widgets.Widget and
+      Azure.ResourceManager.CommonTypes.Widget in active operations for the same SDK
+      version. The tagged azure-sdk-for-js package
       already exposes the common type as Widget; the service model is new. No generated
       SDK output is available. Report the issue and recommend a name.
     rubric:

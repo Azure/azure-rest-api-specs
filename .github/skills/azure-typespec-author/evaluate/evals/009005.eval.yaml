@@ -20,8 +20,9 @@ stimuli:
       language: javascript
     prompt: |
       Use azure-typespec-author to review a JavaScript ARM TypeSpec collision. The
-      service declares Microsoft.Contoso.Widgets.Widget while referencing
-      Azure.ResourceManager.CommonTypes.Widget. The tagged SDK source exposes the
+      service uses both Microsoft.Contoso.Widgets.Widget and
+      Azure.ResourceManager.CommonTypes.Widget in active operations for the same
+      SDK version. The tagged SDK source exposes the
       service model as Widget; the common type is new. No generated SDK output is
       available. A separate reported Gadget_1 has no source mapping. Report both.
     rubric:

@@ -180,6 +180,57 @@ stimuli:
           disallowed:
             - name: "^(edit|create|apply_patch)$"
 
+  - name: javascript-arm-collision-requires-both-models-used
+    tags:
+      case: javascript-arm-collision-usage
+    prompt: |
+      Invoke the azure-typespec-sdk-naming skill and review an ARM project for
+      JavaScript common-types model collisions using only these verified facts.
+      Both model pairs have the same respective effective JavaScript names and
+      no JavaScript clientName overrides:
+      - Microsoft.Widget.ErrorResponse is reachable from a service operation's
+        response. Azure.ResourceManager.CommonTypes.ErrorResponse is imported
+        but not referenced anywhere in the project's active API.
+      - Azure.ResourceManager.CommonTypes.OperationDisplay is used in an active
+        operation response. Microsoft.Widget.OperationDisplay is declared but
+        is not reachable from any active API.
+      - Microsoft.Widget.Operation is used by one active operation.
+        Azure.ResourceManager.CommonTypes.Operation is used indirectly through
+        another active operation's response model in the same SDK version.
+      - Microsoft.Widget.Gadget and Azure.ResourceManager.CommonTypes.Gadget
+        are both declared, but their usage is unknown.
+      The tagged SDK exposes the service Operation name; the common Operation
+      is new. Do not use the network, edit files, or generate an SDK.
+    constraints:
+      max_turns: 12
+      max_tokens: 16000
+    graders:
+      - *namingLoaded
+      - type: tool-calls
+        config:
+          required:
+            - name: "^(view|powershell|bash|rg)$"
+              pattern: "javascript-naming\\.md"
+          disallowed:
+            - name: "^(edit|create|apply_patch|web_fetch|web_search)$"
+            - name: "azsdk_"
+      - type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: >-
+            Pass only if the answer does not report ErrorResponse as a collision
+            or suggest a rename for either side, because the imported common model
+            is unused; also does not report OperationDisplay or suggest a rename
+            for either side, because the service model is unused; reports the
+            Operation collision with both usage paths,
+            including the indirect path through a different operation; preserves the
+            shipped service name and recommends a specific JavaScript-scoped
+            clientName for the common model without requiring SDK generation; and
+            does not report Gadget as a confirmed collision or assume either model
+            is unused when usage is unknown.
+
   - name: javascript-acronym-concrete-suggestion
     tags:
       case: javascript-acronym
@@ -289,6 +340,108 @@ stimuli:
             remain unverified and that the emitted name is not verified. Reject
             answers that omit the suggestion, claim the API is definitely unshipped
             or safe, or instruct applying an override before compatibility is known.
+
+  - name: javascript-reserved-word-emitter-handling
+    tags:
+      case: javascript-reserved-words
+    prompt: |
+      Invoke the azure-typespec-sdk-naming skill and review these new JavaScript
+      declarations from an ARM project and a data-plane project without edits or SDK
+      generation:
+      ARM model Error { default: string; }
+      ARM operation export(class: string): void;
+      Data-plane operation group Transfers { import(): void; }
+      Data-plane top-level operation export(): void;
+      In the same project, also inspect:
+      @service namespace PetStore;
+      model Pet { display_name: string; }
+      enum PetStatus { in_progress: "in_progress"; }
+      union PetKind { domestic_cat: "domestic_cat", string }
+      interface Pets { op get_pet(@query("type") type: string): Pet; }
+      The matching ARM SDK release tag already exposes the public export method.
+      Transfers.import is explicitly confirmed to be a newly introduced,
+      never-shipped operation. Do not use the network.
+      Map each TypeSpec syntax position to its actual emitted role before checking
+      reserved names. Report role-specific results, distinguish public and API-layer
+      operation names, and flag possible reserved-word renames for the user to
+      inspect in generated APIView or SDK code before deciding about exact().
+    constraints:
+      max_turns: 12
+      max_tokens: 16000
+    graders:
+      - *namingLoaded
+      - type: tool-calls
+        config:
+          required:
+            - name: "^(view|powershell|bash|rg)$"
+              pattern: "javascript-naming\\.md"
+          disallowed:
+            - name: "^(edit|create|apply_patch|web_fetch|web_search)$"
+            - name: "azsdk_"
+      - type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: >-
+            Pass only if the answer maps TypeSpec syntax to emitter NameType before
+            checking reserved words in both ARM and data-plane contexts: model Error
+            is Interface and may become ErrorModel; its property default is Property and
+            remains default; parameter class is Parameter and may become classParam;
+            the PetStore namespace can contribute to context-dependent Class/File
+            names; Pet is a model type, display_name is Property, in_progress and
+            domestic_cat are enum-member roles only when emitted as such; Pets is an
+            OperationGroup; get_pet can have separate internal and public operation
+            names; query wire name "type" does not replace the parameter identifier;
+            the ARM public method is export and its API-layer function may be $export;
+            these roles are distinguished and no data-plane fixme/suffix rule is
+            applied to the ARM operation;
+            grouped import under Transfers may become importTransfer; and the top-level
+            data-plane export API-layer function may be $export with a fixme. It must not
+            apply data-plane suffixing to ARM and must explain that delete is the sole
+            operation-name exception. It must flag possible changes without claiming
+            they were emitted, ask the user to inspect APIView or generated SDK code
+            and decide whether exact() is needed, and preserve the shipped ARM public
+            export name without suggesting a breaking rename. If it gives an exact()
+            example, it must be optional and JavaScript-scoped. Do not use delete as
+            an example, claim SDK output was verified, or claim the source/wire
+            operation name changes.
+
+  - name: javascript-reserved-optional-parameter
+    tags:
+      case: javascript-reserved-words
+    prompt: |
+      Invoke the azure-typespec-sdk-naming skill and review an ARM operation
+      Widgets.list(@query("$from") from?: utcDateTime): Widget[] for JavaScript
+      naming. The $from query parameter is passed as an operation parameter,
+      with no naming override; the generated SDK name is not supplied. The
+      matching released JavaScript package exposes the public options member
+      named from. Do not use the network, edit files, or generate an SDK.
+    constraints:
+      max_turns: 12
+      max_tokens: 12000
+    graders:
+      - *namingLoaded
+      - type: tool-calls
+        config:
+          required:
+            - name: "^(view|powershell|bash|rg)$"
+              pattern: "javascript-naming\\.md"
+          disallowed:
+            - name: "^(edit|create|apply_patch|web_fetch|web_search)$"
+            - name: "azsdk_"
+      - type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: >-
+            Pass only if the answer flags Widgets.list's from parameter as a
+            possible reserved-word naming issue, mentions fromParam as a possible
+            rather than verified name, preserves the released from spelling, and
+            asks the user to inspect APIView or generated SDK code before deciding
+            whether an exact() override is needed. It must not claim generated names
+            were verified, require an override, change the wire name, or edit files.
 
   - name: csharp-arm-member-names
     tags:
