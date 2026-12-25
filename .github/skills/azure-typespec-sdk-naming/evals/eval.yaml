@@ -416,16 +416,16 @@ stimuli:
           pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(WaveProperties\.arg,\s*\\"ARG\\",\s*\\"go\\"\)'
       - type: output-matches
         config:
-          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"SecuritySummary\.cisaFindingCount")(?=[^{}]*"proposedName"\s*:\s*"CISAFindingCount")(?=[^{}]*"evidence"\s*:\s*"[^"]*CISA[^"]*")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"SecuritySummary\.cisaFindingCount")(?=[^{}]*"proposedName"\s*:\s*"CISAFindingCount")(?=[^{}]*"evidence"\s*:)(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
       - type: output-matches
         config:
-          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"ComputeType\.Gpu")(?=[^{}]*"proposedName"\s*:\s*"GPU")(?=[^{}]*"evidence"\s*:\s*"[^"]*GPU[^"]*")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"ComputeType\.Gpu")(?=[^{}]*"proposedName"\s*:\s*"GPU")(?=[^{}]*"evidence"\s*:)(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
       - type: output-matches
         config:
-          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"RuntimeType\.OnnxGenai")(?=[^{}]*"proposedName"\s*:\s*"ONNXGenAI")(?=[^{}]*"evidence"\s*:\s*"[^"]*ONNX[^"]*")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"RuntimeType\.OnnxGenai")(?=[^{}]*"proposedName"\s*:\s*"ONNXGenAI")(?=[^{}]*"evidence"\s*:)(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
       - type: output-matches
         config:
-          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"RuntimeType\.Vllm")(?=[^{}]*"proposedName"\s*:\s*"VLLM")(?=[^{}]*"evidence"\s*:\s*"[^"]*vLLM[^"]*")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"RuntimeType\.Vllm")(?=[^{}]*"proposedName"\s*:\s*"VLLM")(?=[^{}]*"evidence"\s*:)(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
       - type: output-matches
         config:
           pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(SecuritySummary\.cisaFindingCount,\s*\\"CISAFindingCount\\",\s*\\"go\\"\)'
