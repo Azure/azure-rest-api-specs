@@ -101,6 +101,22 @@ using Microsoft.Quota;
 @@clientName(ApprovalRecord, "QuotaTransferApprovalRecord", "csharp");
 @@clientName(CancellationRecord, "QuotaTransferCancellationRecord", "csharp");
 @@clientName(RejectionRecord, "QuotaTransferRejectionRecord", "csharp");
+@@clientName(
+  TransferProvisioningState,
+  "QuotaTransferProvisioningState",
+  "csharp"
+);
+@@clientName(TransferStatus, "QuotaTransferStatus", "csharp");
+@@clientName(
+  IncomingQuotaTransferProperties.transferRef,
+  "TransferResourceId",
+  "csharp"
+);
+@@clientName(
+  IncomingQuotaTransferProperties.sourceEtag,
+  "SourceETag",
+  "csharp"
+);
 @@alternateType(QuotaTransfer.etag, Azure.Core.eTag, "csharp");
 @@alternateType(IncomingQuotaTransfer.etag, Azure.Core.eTag, "csharp");
 @@alternateType(
