@@ -75,6 +75,14 @@ interface VirtualMachineScaleSetLifeCycleHookEvents {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeResourceListByParent<
     VMScaleSetLifecycleHookEvent,
+    Parameters = {
+      /**
+       * The filter to apply to the operation. Allowed value is 'properties/state eq 'Active''.
+       */
+      @added(Versions.v2026_09_01)
+      @query("$filter")
+      $filter?: string;
+    },
     Response = VMScaleSetLifecycleHookEventListResult
   >;
 }

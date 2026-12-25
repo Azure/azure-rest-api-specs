@@ -1,0 +1,23 @@
+{
+  "parameters": {
+    "resourceGroupName": "rgcompute",
+    "capacityReservationGroupName": "myCapacityReservationGroup",
+    "parameters": {},
+    "api-version": "2026-09-01",
+    "subscriptionId": "{subscription-id}"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "location": "westus"
+      }
+    },
+    "202": {
+      "headers": {
+        "Location": "https://management.azure.com/subscriptions/{subscription-id}/providers/Microsoft.Compute/locations/westus/operations/00000000-0000-0000-0000-000000000000?monitor=true&api-version=2026-09-01"
+      }
+    }
+  },
+  "operationId": "CapacityReservationGroups_Update",
+  "title": "CapacityReservationGroup_Update_MinimumSet_Gen"
+}
