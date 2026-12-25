@@ -1,0 +1,55 @@
+{
+  "operationId": "ManagedComputeCapacityReservations_Update",
+  "title": "UpdateManagedComputeCapacityReservation",
+  "parameters": {
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myRG",
+    "reservationName": "h100-prod",
+    "api-version": "2026-11-15-preview",
+    "properties": {
+      "sku": {
+        "capacity": 10
+      },
+      "tags": {
+        "environment": "production"
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-prod",
+        "name": "h100-prod",
+        "type": "Microsoft.CognitiveServices/managedComputeCapacityReservations",
+        "location": "eastus",
+        "sku": {
+          "name": "GlobalManagedCompute",
+          "capacity": 10
+        },
+        "tags": {
+          "environment": "production"
+        },
+        "properties": {
+          "scopeId": "",
+          "availableCapacity": 10,
+          "usedCapacity": 0,
+          "provisioningState": "Succeeded",
+          "deploymentTypeProperties": {
+            "acceleratorType": "H100_80GB",
+            "capacityAllocation": "Contiguous",
+            "attachedDeployments": {
+              "count": 0
+            }
+          }
+        }
+      }
+    },
+    "202": {
+      "headers": {
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CognitiveServices/locations/eastus/operationResults/00000000-0000-0000-0000-000000000000?operationResultResponseType=Location&api-version=2026-11-15-preview",
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CognitiveServices/locations/eastus/operationResults/00000000-0000-0000-0000-000000000000?api-version=2026-11-15-preview",
+        "Retry-After": "1"
+      }
+    }
+  }
+}
