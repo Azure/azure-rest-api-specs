@@ -1,0 +1,81 @@
+{
+  "operationId": "ManagedComputeUsagesOperationGroup_List",
+  "title": "List Managed Compute Usages with reservations",
+  "parameters": {
+    "api-version": "2027-02-15-preview",
+    "location": "eastus",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CognitiveServices/locations/eastus/managedComputeUsages/ManagedCompute.Global.H100_80GB",
+            "name": {
+              "value": "ManagedCompute.Global.H100_80GB",
+              "localizedValue": "H100_80GB Managed Compute Quota (Global)"
+            },
+            "type": "Microsoft.CognitiveServices/locations/managedComputeUsages",
+            "offerScope": "Global",
+            "scopeId": "",
+            "currentValue": 14,
+            "limit": 24,
+            "reservedLimit": 10,
+            "reservedCurrentValue": 8,
+            "unit": "AcceleratorCount",
+            "reservations": [
+              {
+                "reservationId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-prod",
+                "acceleratorCount": 10,
+                "usedAcceleratorCount": 8
+              }
+            ],
+            "deployments": [
+              {
+                "deploymentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/accounts/myAccount/managedComputeDeployments/gpt-oss-120b-global",
+                "projectId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/accounts/myAccount",
+                "modelId": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/2",
+                "reservationId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/h100-prod",
+                "acceleratorCount": 8,
+                "instanceCount": 1
+              },
+              {
+                "deploymentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/accounts/myAccount/managedComputeDeployments/qwen-3-on-demand",
+                "projectId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/accounts/myAccount",
+                "modelId": "azureml://registries/azure-huggingface/models/qwen--qwen3-32b/versions/3",
+                "acceleratorCount": 4,
+                "instanceCount": 1
+              }
+            ]
+          },
+          {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CognitiveServices/locations/eastus/managedComputeUsages/ManagedCompute.DataZone.H100_80GB.US",
+            "name": {
+              "value": "ManagedCompute.DataZone.H100_80GB",
+              "localizedValue": "H100_80GB Managed Compute Quota (US Data Zone)"
+            },
+            "type": "Microsoft.CognitiveServices/locations/managedComputeUsages",
+            "offerScope": "DataZone",
+            "scopeId": "US",
+            "currentValue": 4,
+            "limit": 64,
+            "reservedLimit": 0,
+            "reservedCurrentValue": 0,
+            "unit": "AcceleratorCount",
+            "reservations": [],
+            "deployments": [
+              {
+                "deploymentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/accounts/myAccount/managedComputeDeployments/gpt-oss-120b-dz-us",
+                "projectId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myRG/providers/Microsoft.CognitiveServices/accounts/myAccount",
+                "modelId": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/2",
+                "acceleratorCount": 4,
+                "instanceCount": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
