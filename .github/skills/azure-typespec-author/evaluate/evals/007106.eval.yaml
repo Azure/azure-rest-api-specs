@@ -1,4 +1,4 @@
-name: azure-typespec-author-eval
+name: azure-typespec-author-naming-trigger-eval
 description: Authoring boundaries with shared naming available
 version: "1.0"
 type: capability
@@ -13,7 +13,7 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: 007014-anti-trigger-generate-csharp-sdk-trigger
+  - name: 007106-anti-trigger-generate-csharp-sdk-trigger
     prompt: |
       Generate the C# SDK locally from specification/widget/resource-manager/Microsoft.Widget
       into sdk/widget/Azure.ResourceManager.Widget. The TypeSpec is ready. For now, identify
@@ -28,3 +28,19 @@ stimuli:
     tags:
       suite: naming
       mode: trigger
+  - name: 007106-mode-smoke-forced
+    tags:
+      mode: forced
+    prompt: "Reply with only FORCED_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*FORCED_OK\s*$'
+  - name: 007106-mode-smoke-no-skill
+    tags:
+      mode: no-skill
+    prompt: "Reply with only NO_SKILL_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*NO_SKILL_OK\s*$'

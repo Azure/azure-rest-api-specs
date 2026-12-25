@@ -1,0 +1,42 @@
+# Copy this file to evals/<case-id>.eval.yaml and replace EVAL_NAME,
+# EVAL_DESCRIPTION, EVAL_AREA, and all occurrences of CASE_ID.
+# Replace the smoke stimulus with a real case in each mode you want to test.
+name: EVAL_NAME
+description: "EVAL_DESCRIPTION"
+version: "1.0"
+type: capability
+tags:
+  area: EVAL_AREA
+agent_environment: azsdk-mcp
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-5.6-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: CASE_ID-mode-smoke-forced
+    tags:
+      mode: forced
+    prompt: "Reply with only FORCED_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*FORCED_OK\s*$'
+  - name: CASE_ID-mode-smoke-trigger
+    tags:
+      mode: trigger
+    prompt: "Reply with only TRIGGER_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*TRIGGER_OK\s*$'
+  - name: CASE_ID-mode-smoke-no-skill
+    tags:
+      mode: no-skill
+    prompt: "Reply with only NO_SKILL_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*NO_SKILL_OK\s*$'
