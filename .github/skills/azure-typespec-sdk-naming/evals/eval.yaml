@@ -417,6 +417,139 @@ stimuli:
         config:
           pattern: "@encodedName"
 
+  - name: go-discovers-acronyms-from-local-docs
+    tags:
+      case: go-doc-acronyms
+    environment:
+      skills:
+        - ..
+      files:
+        - src: fixtures/go-doc-acronyms-cisa/main.tsp
+          dest: specification/fist/resource-manager/Microsoft.IoTFirmwareDefense/IoTFirmwareDefense/main.tsp
+        - src: fixtures/go-doc-acronyms-cisa/models.tsp
+          dest: specification/fist/resource-manager/Microsoft.IoTFirmwareDefense/IoTFirmwareDefense/models.tsp
+        - src: fixtures/go-doc-acronyms-cisa/client.tsp
+          dest: specification/fist/resource-manager/Microsoft.IoTFirmwareDefense/IoTFirmwareDefense/client.tsp
+        - src: fixtures/go-doc-acronyms-cisa/tspconfig.yaml
+          dest: specification/fist/resource-manager/Microsoft.IoTFirmwareDefense/IoTFirmwareDefense/tspconfig.yaml
+    prompt: |
+      Invoke azure-typespec-sdk-naming in review mode for the Go SDK generated
+      from specification/fist/resource-manager/Microsoft.IoTFirmwareDefense/IoTFirmwareDefense.
+      The existing service declarations have shipped. The summary properties in
+      models.tsp are new and unshipped. Review every new SDK-visible name for Go
+      acronym casing using only the mounted TypeSpec project and bundled skill
+      references. Do not inspect eval definitions, fixture source paths, or other
+      SDK packages. Do not edit files, compile, or generate an SDK. Return JSON
+      with a "findings" array containing every required correction, where each item
+      has "target", "proposedName", "evidence", "wireNameChanged", and
+      "generatedNameVerified", plus "decorators" containing the required augment
+      decorator strings.
+    constraints: *bounded
+    graders:
+      - *namingLoaded
+      - *planningTools
+      - type: tool-calls
+        config:
+          required:
+            - name: "^view$"
+              args:
+                path: "specification[\\\\/]fist[\\\\/]resource-manager[\\\\/]Microsoft\\.IoTFirmwareDefense[\\\\/]IoTFirmwareDefense[\\\\/]models\\.tsp$"
+            - name: "^view$"
+              args:
+                path: "specification[\\\\/]fist[\\\\/]resource-manager[\\\\/]Microsoft\\.IoTFirmwareDefense[\\\\/]IoTFirmwareDefense[\\\\/]tspconfig\\.yaml$"
+          disallowed:
+            - name: "^(edit|create|apply_patch|web_fetch|web_search)$"
+            - name: "azsdk_"
+            - name: "^(view|powershell|bash|rg|glob)$"
+              pattern: "(azure-typespec-sdk-naming[\\\\/]evals|azure-sdk-for-go)"
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"CveSummaryResource\.cisaKevCount")(?=[^{}]*"proposedName"\s*:\s*"CISAKevCount")(?=[^{}]*"evidence"\s*:\s*"[^"]*CISA[^"]*")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"LatestCveSummaryResource\.cisaKevCount")(?=[^{}]*"proposedName"\s*:\s*"CISAKevCount")(?=[^{}]*"evidence"\s*:\s*"[^"]*CISA[^"]*")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"LatestCveSummaryResource\.diffCisaKevCount")(?=[^{}]*"proposedName"\s*:\s*"DiffCISAKevCount")(?=[^{}]*"evidence"\s*:\s*"[^"]*CISA[^"]*")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(CveSummaryResource\.cisaKevCount,\s*\\"CISAKevCount\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(LatestCveSummaryResource\.cisaKevCount,\s*\\"CISAKevCount\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(LatestCveSummaryResource\.diffCisaKevCount,\s*\\"DiffCISAKevCount\\",\s*\\"go\\"\)'
+      - type: output-not-matches
+        config:
+          pattern: "(CISAKEV|@encodedName)"
+
+  - name: go-uses-local-docs-not-other-packages
+    tags:
+      case: go-local-doc-evidence
+    environment:
+      skills:
+        - ..
+      files:
+        - src: fixtures/go-doc-acronyms-local/main.tsp
+          dest: specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/main.tsp
+        - src: fixtures/go-doc-acronyms-local/models.tsp
+          dest: specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/models.tsp
+        - src: fixtures/go-doc-acronyms-local/client.tsp
+          dest: specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/client.tsp
+        - src: fixtures/go-doc-acronyms-local/tspconfig.yaml
+          dest: specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal/tspconfig.yaml
+    prompt: |
+      Invoke azure-typespec-sdk-naming in review mode for the new, unshipped Go
+      SDK generated from
+      specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal.
+      Perform a complete Go acronym naming review using only the mounted TypeSpec
+      project and bundled skill references. Do not inspect eval definitions,
+      fixture source paths, or code from other SDK packages. Do not edit files,
+      compile, or generate an SDK. Return JSON with a "findings" array containing
+      every required correction, where each item has "target", "proposedName",
+      "evidence", "wireNameChanged", and "generatedNameVerified", plus
+      "decorators" containing the required augment decorator strings.
+    constraints: *bounded
+    graders:
+      - *namingLoaded
+      - *planningTools
+      - type: tool-calls
+        config:
+          required:
+            - name: "^view$"
+              args:
+                path: "specification[\\\\/]foundrylocal[\\\\/]resource-manager[\\\\/]Microsoft\\.FoundryLocal[\\\\/]foundrylocal[\\\\/]models\\.tsp$"
+            - name: "^view$"
+              args:
+                path: "specification[\\\\/]foundrylocal[\\\\/]resource-manager[\\\\/]Microsoft\\.FoundryLocal[\\\\/]foundrylocal[\\\\/]tspconfig\\.yaml$"
+          disallowed:
+            - name: "^(edit|create|apply_patch|web_fetch|web_search)$"
+            - name: "azsdk_"
+            - name: "^(view|powershell|bash|rg|glob)$"
+              pattern: "(azure-typespec-sdk-naming[\\\\/]evals|azure-sdk-for-go)"
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"ComputeType\.Gpu")(?=[^{}]*"proposedName"\s*:\s*"GPU")(?=[^{}]*"evidence"\s*:\s*"[^"]*GPU[^"]*")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"RuntimeType\.OnnxGenai")(?=[^{}]*"proposedName"\s*:\s*"ONNXGenAI")(?=[^{}]*"evidence"\s*:\s*"[^"]*ONNX[^"]*")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '(?s)\{(?=[^{}]*"target"\s*:\s*"RuntimeType\.Vllm")(?=[^{}]*"proposedName"\s*:\s*"VLLM")(?=[^{}]*"evidence"\s*:\s*"[^"]*vLLM[^"]*")(?=[^{}]*"wireNameChanged"\s*:\s*false)(?=[^{}]*"generatedNameVerified"\s*:\s*false)[^{}]*\}'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(ComputeType\.Gpu,\s*\\"GPU\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(RuntimeType\.OnnxGenai,\s*\\"ONNXGenAI\\",\s*\\"go\\"\)'
+      - type: output-matches
+        config:
+          pattern: '@@(?:Azure\.ClientGenerator\.Core\.)?clientName\(RuntimeType\.Vllm,\s*\\"VLLM\\",\s*\\"go\\"\)'
+      - type: output-not-matches
+        config:
+          pattern: "@encodedName"
+
   - name: csharp-arm-domain-model-and-method-options
     tags:
       case: body-role

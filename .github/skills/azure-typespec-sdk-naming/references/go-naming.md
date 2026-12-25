@@ -1,6 +1,6 @@
 # Go Acronym Naming
 
-Load for confirmed Go targets, ARM or data-plane, through the [naming dispatcher](naming-conventions.md). Use the TypeSpec diff, declarations, documentation, existing `client.tsp` customizations, supplied Go SDK API baselines, and documented emitter conversions as naming evidence.
+Load for confirmed Go targets, ARM or data-plane, through the [naming dispatcher](naming-conventions.md). Use the TypeSpec diff, declarations, documentation, existing `client.tsp` customizations, supplied same-package Go SDK API baselines, and documented emitter conversions as naming evidence.
 
 Source: [Go initialism conventions](https://go.dev/wiki/CodeReviewComments#initialisms). Apply the following checks in order.
 
@@ -16,14 +16,18 @@ When Go is newly enabled for an existing TypeSpec project, set the audit scope t
 
 For each new or confirmed-unshipped name, inspect related models, operations, properties, parameters, and enum/union members in the TypeSpec project. Use existing `clientName` overrides that apply to Go before the declaration's spelling.
 
+Build an explicit candidate inventory of every new or confirmed-unshipped SDK-visible model/type, operation, property/member, parameter, and enum/union member in scope. Inspect each target declaration's `@doc` and directly related documentation in the same TypeSpec project before concluding its Go casing; do not report no findings until every candidate has been checked.
+
 - Existing `FooAbcOperation`: keep new `BarAbcOperation`, not `BarABCOperation`, when `Abc` has the same meaning.
 - Existing union member `Tpm` has a Go override of `TPM`: use `TPMTransition` for a new related member `TpmTransition`.
 
 Match the same term and meaning, not an unrelated substring. If the TypeSpec evidence is missing or conflicting, ask rather than guess.
 
+Use naming evidence in this order: the target declaration and its local documentation; related declarations and Go-scoped overrides in the same TypeSpec project; then shipped names in the same Go SDK package. Code from other SDK packages may corroborate a term already established by local evidence, but must not determine the proposed name on its own.
+
 ## Uppercase Acronyms in Other New Names
 
-Otherwise, uppercase confirmed acronym components in new or confirmed-unshipped Go names. Confirm their meaning from TypeSpec documentation; do not guess expansions or change letters inside ordinary words.
+Otherwise, uppercase confirmed acronym components in new or confirmed-unshipped Go names. Confirm their meaning and intended casing from TypeSpec documentation, including deliberately mixed-case product terms, then translate those acronym components to Go identifier casing. Do not guess expansions or change letters inside ordinary words.
 
 | TypeSpec target           | Go `clientName`           |
 | ------------------------- | ------------------------- |
