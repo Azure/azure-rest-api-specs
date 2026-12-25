@@ -53,6 +53,19 @@ namespace Azure.ResourceManager.Models {
   "StartFaultSimulationContent",
   "csharp"
 );
+@@clientName(
+  ManagedClusters.listFaultSimulation,
+  "GetFaultSimulations",
+  "csharp"
+);
+@@clientName(NodeTypes.listFaultSimulation, "GetFaultSimulations", "csharp");
+@@clientName(FaultSimulation.startTime, "StartedOn", "csharp");
+@@clientName(FaultSimulation.endTime, "EndedOn", "csharp");
+@@clientName(
+  FaultSimulationConstraints.expirationTime,
+  Azure.ClientGenerator.Core.exact("ExpireOn"),
+  "csharp"
+);
 @@clientName(SkuProfile, "ServiceFabricManagedNodeTypeSkuProfile", "csharp");
 @@clientName(SkuProfileVmSize, "ServiceFabricManagedNodeTypeVmSize", "csharp");
 @@clientName(
