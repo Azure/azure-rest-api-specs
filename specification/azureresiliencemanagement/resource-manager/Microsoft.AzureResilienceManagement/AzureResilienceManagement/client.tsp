@@ -519,3 +519,8 @@ model RecoveryConfigProfileUpdate {
   "ResilienceManagementJobType",
   "csharp"
 );
+@@clientName(
+  Microsoft.AzureResilienceManagement.ResiliencyType,
+  "RecoveryResiliencyType",
+  "csharp"
+);
