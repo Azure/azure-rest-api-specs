@@ -9257,3 +9257,13 @@ model LoadBalancerInboundNatPoolPropertiesWithAdditionalProperties {
   "GetNetworkManagerDeploymentStatus",
   "csharp"
 );
+@@clientName(
+  Microsoft.Network.AdminRuleKind,
+  "SecurityAdminRuleKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.Network.EffectiveAdminRuleKind,
+  "EffectiveSecurityAdminRuleKind",
+  "csharp"
+);

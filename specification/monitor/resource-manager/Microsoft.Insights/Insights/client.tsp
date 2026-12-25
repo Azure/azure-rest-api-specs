@@ -1966,3 +1966,4 @@ op PrivateLinkScopeOperationStatusGetCustomized(
   "xmsClientTenantId",
   "go"
 );
+@@clientName(MetricAlertApi.Odatatype, "MetricAlertCriteriaType", "csharp");

@@ -1541,3 +1541,18 @@ op regenerateKeyCustom(
   "ManagedIdentityReference",
   "csharp"
 );
+@@clientName(
+  Microsoft.CognitiveServices.ComputeType,
+  "CognitiveServicesComputeType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.CognitiveServices.ConnectionAuthType,
+  "CognitiveServicesConnectionAuthenticationType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.CognitiveServices.RuleType,
+  "CognitiveServicesOutboundRuleType",
+  "csharp"
+);

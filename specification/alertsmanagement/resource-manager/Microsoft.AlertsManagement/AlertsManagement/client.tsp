@@ -150,7 +150,7 @@ model AlertsClientOptions {
 @@clientName(AlertsSummaryGroup.groupedby, "GroupedBy", "csharp");
 @@clientName(AlertsSummaryGroupItem.groupedby, "GroupedBy", "csharp");
 @@clientName(TriggeredRule, "AlertsManagementTriggeredRule", "csharp");
-@@clientName(Type, "AlertsManagementType", "csharp");
+@@clientName(Type, "AlertEnrichmentType", "csharp");
 @@clientName(AlertEnrichmentItem.type, "AlertEnrichmentType", "csharp");
 @@clientName(Status, "AlertsManagementStatus", "csharp");
 @@clientName(RuleType, "AlertsManagementRuleType", "csharp");

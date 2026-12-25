@@ -39,3 +39,4 @@ using Azure.ClientGenerator.Core;
   "GenerateUploadTokenResult",
   "csharp"
 );
+@@clientName(Microsoft.BillingTrust.RuleKind, "BillingTrustRuleKind", "csharp");

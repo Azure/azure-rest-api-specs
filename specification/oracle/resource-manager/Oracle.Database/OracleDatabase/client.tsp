@@ -337,7 +337,7 @@ using Oracle.Database;
 @@clientName(ConsumerGroup, "ConnectionConsumerGroup", "csharp");
 @@clientName(CustomerContact, "OracleCustomerContact", "csharp");
 @@clientName(DatabaseEditionType, "OracleDatabaseEditionType", "csharp");
-@@clientName(DataBaseType, "OracleDataBaseType", "csharp");
+@@clientName(DataBaseType, "AutonomousDatabaseType", "csharp");
 @@clientName(DbNodeActionEnum, "DBNodeActionType", "csharp");
 @@clientName(DbServerPatchingStatus, "DBServerPatchingStatus", "csharp");
 @@clientName(DbServerPatchingDetails, "DBServerPatchingDetails", "csharp");

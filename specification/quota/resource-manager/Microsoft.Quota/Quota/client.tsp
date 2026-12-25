@@ -269,3 +269,4 @@ op currentUsagesBasesGet(
   currentUsagesBasesGet,
   "java,python,go,javascript"
 );
+@@clientName(Microsoft.Quota.LimitType, "QuotaLimitObjectType", "csharp");

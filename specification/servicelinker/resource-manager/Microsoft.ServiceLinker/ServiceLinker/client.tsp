@@ -425,3 +425,23 @@ op dryrunResourcesListDryrun(
   LinkerProperties.vNetSolution,
   "csharp"
 );
+@@clientName(
+  Microsoft.ServiceLinker.AzureResourceType,
+  "LinkerAzureResourceType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ServiceLinker.DryrunActionName,
+  "LinkerDryRunActionType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ServiceLinker.DryrunPrerequisiteResultType,
+  "LinkerDryRunPrerequisiteResultType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ServiceLinker.TargetServiceType,
+  "LinkerTargetServiceType",
+  "csharp"
+);
