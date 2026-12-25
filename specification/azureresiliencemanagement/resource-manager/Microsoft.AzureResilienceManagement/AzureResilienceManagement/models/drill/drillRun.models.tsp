@@ -87,6 +87,11 @@ model DrillRunProperties extends JobProperties {
   @added(Versions.v2026_10_31_preview)
   @visibility(Lifecycle.Read)
   recoveryTimeObjective?: IsoDuration;
+
+  @doc("Execution type of this run, copied from the Start request.")
+  @added(Versions.v2027_01_31_preview)
+  @visibility(Lifecycle.Read)
+  executionType?: DrillExecutionType;
 }
 
 @added(Versions.v2026_08_31_preview)
