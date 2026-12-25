@@ -435,6 +435,7 @@ using Microsoft.EventHub;
 @@alternateType(Cluster.location, Azure.Core.azureLocation, "csharp");
 @@alternateType(EHNamespace.location, Azure.Core.azureLocation, "csharp");
 @@alternateType(Eventhub.location, Azure.Core.azureLocation, "csharp");
+@@alternateType(FabricShortcut.location, Azure.Core.azureLocation, "csharp");
 @@alternateType(ConsumerGroup.location, Azure.Core.azureLocation, "csharp");
 @@alternateType(ApplicationGroup.location, Azure.Core.azureLocation, "csharp");
 @@alternateType(SchemaGroup.location, Azure.Core.azureLocation, "csharp");
