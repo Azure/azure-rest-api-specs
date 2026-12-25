@@ -504,3 +504,68 @@ model RecoveryConfigProfileUpdate {
 @@clientName(OverwriteOptions, "DatabaseOverwriteOption", "csharp");
 @@clientName(RecoveryPointPolicy.backupType, "backupTypes", "csharp");
 @@clientName(TargetResourceSpec, "TargetResourceSpecification", "csharp");
+
+// Each model selects one group or resource, not a collection. Singular selection
+// names avoid list-of-lists semantics from the service's plural Input names.
+@@clientName(RecoveryGroupsInput, "RecoveryGroupSelection", "csharp");
+@@clientName(RecoveryResourcesInput, "RecoveryResourceSelection", "csharp");
+
+// The service constrains these selectors to GUID strings. Map them to Guid in
+// C# so callers cannot supply malformed identifiers; JSON remains a string.
+@@alternateType(RecoveryGroupsInput.recoveryGroupId, uuid, "csharp");
+// Resource selectors have the same GUID contract as group selectors, not ARM IDs.
+@@alternateType(RecoveryResourcesInput.recoveryResourceId, uuid, "csharp");
+// The service's string-derived scalar otherwise produces IList<string> even
+// though every element is a recovery resource GUID.
+@@alternateType(
+  RecoveryResourcePolicySet.recoveryResourceIds,
+  uuid[],
+  "csharp"
+);
+// Result identifiers correlate with the typed request selectors and must not
+// revert to plain strings merely because they occur in a response.
+@@alternateType(RecoveryPointDetails.recoveryResourceId, uuid, "csharp");
+@@alternateType(RecoveryPointDetails.recoveryGroupId, uuid, "csharp");
+
+// A point-in-time restore target is not an existing recovery point's creation
+// time. Distinct C# names prevent confusing these two timestamp meanings.
+// The service's pointInTime and recoveryPointTime wire keys remain unchanged.
+@@clientName(RecoveryResourcesInput.pointInTime, "PointInTimeOn", "csharp");
+@@clientName(
+  RecoveryPointDetails.recoveryPointTime,
+  "RecoveryPointOn",
+  "csharp"
+);
+
+// The backup service returns known threat statuses. A plain string forces callers
+// to hard-code case-sensitive values when filtering recovery points for restore.
+@@alternateType(
+  RecoveryPointDetails.threatStatus,
+  Customizations.RecoveryPointThreatStatus,
+  "csharp"
+);
+
+// Keep this C# alternate type outside the service namespace so the known values
+// do not introduce new schemas into every version's OpenAPI documents.
+namespace Customizations {
+  /** The threat status of a recovery point, as reported by the backup service. */
+  union RecoveryPointThreatStatus {
+    string,
+
+    /** The threat status is unknown. */
+    Unknown: "Unknown",
+
+    /** The recovery point is healthy. */
+    Healthy: "Healthy",
+
+    // The service's mixed-case wire spelling is not .NET's single-word casing.
+    /** The recovery point is unhealthy. */
+    Unhealthy: "UnHealthy",
+
+    /** The recovery point has warning-level threats. */
+    Warning: "Warning",
+
+    /** The threat status is not available. */
+    NotAvailable: "NotAvailable",
+  }
+}
