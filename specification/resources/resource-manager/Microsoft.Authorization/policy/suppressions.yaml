@@ -62,7 +62,9 @@
   path: ./stable/2025-01-01/*.json
   reason: Brownfield service not ready to migrate
 - tool: TypeSpecValidation
-  reason: The Policy project intentionally does not configure the C# management emitter.
+  reason: >-
+    The C# Policy APIs ship as part of the core Azure.ResourceManager library,
+    not as a separate SDK package.
   rules: [SdkTspConfigValidation]
   sub-rules:
     - options.@azure-typespec/http-client-csharp-mgmt.namespace
