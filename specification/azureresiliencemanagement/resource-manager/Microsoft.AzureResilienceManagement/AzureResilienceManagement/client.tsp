@@ -536,3 +536,35 @@ model RecoveryConfigProfileUpdate {
   "RecoveryPointOn",
   "csharp"
 );
+
+// The backup service returns known threat statuses. A plain string forces callers
+// to hard-code case-sensitive values when filtering recovery points for restore.
+@@alternateType(
+  RecoveryPointDetails.threatStatus,
+  Customizations.RecoveryPointThreatStatus,
+  "csharp"
+);
+
+// Keep this C# alternate type outside the service namespace so the known values
+// do not introduce new schemas into every version's OpenAPI documents.
+namespace Customizations {
+  /** The threat status of a recovery point, as reported by the backup service. */
+  union RecoveryPointThreatStatus {
+    string,
+
+    /** The threat status is unknown. */
+    Unknown: "Unknown",
+
+    /** The recovery point is healthy. */
+    Healthy: "Healthy",
+
+    /** The recovery point is unhealthy. */
+    UnHealthy: "UnHealthy",
+
+    /** The recovery point has warning-level threats. */
+    Warning: "Warning",
+
+    /** The threat status is not available. */
+    NotAvailable: "NotAvailable",
+  }
+}
