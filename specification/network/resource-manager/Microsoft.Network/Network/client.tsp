@@ -8774,6 +8774,11 @@ model LoadBalancerInboundNatPoolPropertiesWithAdditionalProperties {
   "ApplicationGatewayWafDynamicManifest",
   "csharp"
 );
+@@clientName(
+  Microsoft.Network.ApplicationGatewayWafDynamicManifestResults.applicationGatewayWafDynamicManifestsGet,
+  "getAllApplicationGatewayWafDynamicManifests",
+  "csharp"
+);
 
 @@clientName(Microsoft.Network.SwapResource, "CloudServiceSwap", "csharp");
 
