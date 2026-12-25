@@ -2339,6 +2339,10 @@ op protectionPolicyOperationStatusesGet(
 @@clientName(Azure.ResourceManager.CommonTypes.ErrorDetail, "ArmErrorDetail");
 
 // C# settings
+#suppress "@azure-tools/typespec-azure-core/known-encoding" "The wire contract stores instant access duration as an integer number of minutes."
+@encode("minutes", int32)
+scalar InstantAccessDuration extends duration;
+
 @@alternateType(
   Azure.ResourceManager.CommonTypes.Resource.id,
   armResourceIdentifier,
@@ -2368,7 +2372,17 @@ op protectionPolicyOperationStatusesGet(
 @@clientName(RestoreRequest, "RestoreContent", "csharp");
 @@clientName(GetRPExtendedInfoRequest, "GetRPExtendedInfoContent", "csharp");
 @@clientName(RPExtendedInfoResource, "RecoveryPointExtendedInfo", "csharp");
-@@clientName(IaasVMRPExtendedInfo, "IaasVMRecoveryPointExtendedInfo", "csharp");
+@@clientName(
+  RPExtendedInfoResourceList,
+  "RecoveryPointExtendedInfoListResult",
+  "csharp"
+);
+@@clientName(IaasVMRPExtendedInfo, "IaasVmRecoveryPointExtendedInfo", "csharp");
+@@clientName(
+  GetRPExtendedInfoRequest.recoveryPointIds,
+  "RecoveryPointIds",
+  "csharp"
+);
 
 // .NET API review (2026-10-01 additions): align new public .NET types with naming
 // conventions. These adjust only client-facing C# names; the wire contract is unchanged.
@@ -2383,8 +2397,15 @@ op protectionPolicyOperationStatusesGet(
 // Storage-topology models: give the generic names recovery-point context and avoid
 // ambiguity with the existing DiskInformation type.
 @@clientName(DiskInfo, "RecoveryPointDiskInfo", "csharp");
-@@clientName(FilesystemInfo, "RecoveryPointFilesystemInfo", "csharp");
+@@alternateType(DiskInfo.managedDiskId, armResourceIdentifier, "csharp");
+@@clientName(FilesystemInfo, "RecoveryPointFileSystemInfo", "csharp");
+@@clientName(
+  SnapshotRecoveryPointInfo.sourceFilesystemInfo,
+  "SourceFileSystemInfo",
+  "csharp"
+);
 @@clientName(StorageSpaceInfo, "RecoveryPointStorageSpaceInfo", "csharp");
+@@clientName(DiskInformation.diskSizeInGb, "DiskSizeInGB", "csharp");
 // OperationStatus family: disambiguate from the generic ARM OperationStatusResult /
 // ResponseError concepts by prefixing with the service context (Backup) and making the
 // status enum singular. These are new 2026-10-01 types, so renaming is non-breaking. The
@@ -2769,6 +2790,17 @@ op protectionPolicyOperationStatusesGet(
   "csharp"
 );
 @@clientName(AzureIaaSVMProtectionPolicy, "IaasVmProtectionPolicy", "csharp");
+@@alternateType(
+  AzureIaaSVMProtectionPolicy.instantAccessDurationMinutes,
+  InstantAccessDuration,
+  "csharp"
+);
+@@clientName(ExistingBasicVMProtection, "ExistingBasicVmProtection", "csharp");
+@@clientName(
+  AzureIaaSVMProtectedItemProperties.existingBasicVMProtection,
+  "ExistingBasicVmProtection",
+  "csharp"
+);
 @@clientName(
   AzureFileShareProtectionPolicy,
   "FileShareProtectionPolicy",
@@ -3243,6 +3275,7 @@ op protectionPolicyOperationStatusesGet(
 @@clientName(DataSourceType.SAPHanaDatabase, "SapHanaDatabase", "csharp");
 @@clientName(DataSourceType.SQLDB, "SqlDB", "csharp");
 @@clientName(DataSourceType.SQLDataBase, "SqlDatabase", "csharp");
+@@clientName(DataSourceType.SQLInstance, "SqlInstance", "csharp");
 @@clientName(DataSourceType.VM, "Vm", "csharp");
 @@clientName(DataSourceType.VMwareVM, "VMwareVm", "csharp");
 @@clientName(AzureFileShareType.XSMB, "Xsmb", "csharp");
@@ -3252,6 +3285,7 @@ op protectionPolicyOperationStatusesGet(
 @@clientName(BackupItemType.SAPHanaDatabase, "SapHanaDatabase", "csharp");
 @@clientName(BackupItemType.SQLDB, "SqlDB", "csharp");
 @@clientName(BackupItemType.SQLDataBase, "SqlDatabase", "csharp");
+@@clientName(BackupItemType.SQLInstance, "SqlInstance", "csharp");
 @@clientName(BackupItemType.VM, "Vm", "csharp");
 @@clientName(BackupItemType.VMwareVM, "VMwareVm", "csharp");
 @@clientName(BackupManagementType.AzureIaasVM, "AzureIaasVm", "csharp");
@@ -3263,6 +3297,7 @@ op protectionPolicyOperationStatusesGet(
 @@clientName(WorkloadType.SAPHanaDatabase, "SapHanaDatabase", "csharp");
 @@clientName(WorkloadType.SQLDB, "SqlDB", "csharp");
 @@clientName(WorkloadType.SQLDataBase, "SqlDatabase", "csharp");
+@@clientName(WorkloadType.SQLInstance, "SqlInstance", "csharp");
 @@clientName(WorkloadType.VM, "Vm", "csharp");
 @@clientName(WorkloadType.VMwareVM, "VMwareVm", "csharp");
 @@clientName(
@@ -3677,6 +3712,11 @@ op protectionPolicyOperationStatusesGet(
 @@clientName(Jobs.export, "ExportJob", "csharp");
 @@clientName(SecurityPINs.get, "GetSecurityPin", "csharp");
 @@clientName(BackupStatus.get, "GetBackupStatus", "csharp");
+@@clientName(
+  ProtectionContainerRefreshOperationStatuses.get,
+  "GetBackupOperationStatus",
+  "csharp"
+);
 @@clientName(BackupStatus.get::parameters.azureRegion, "location", "csharp");
 @@alternateType(
   BackupStatus.get::parameters.azureRegion,
@@ -3953,6 +3993,8 @@ op protectionPolicyOperationStatusesGet(
 @@clientName(SourceSideScanStatus, "BackupSourceSideScanStatus", "csharp");
 @@clientName(SourceSideScanSummary, "BackupSourceSideScanSummary", "csharp");
 @@clientName(VMWorkloadPolicyType, "VmWorkloadPolicyType", "csharp");
+@@clientName(DatabaseInRP.datasourceId, "DataSourceId", "csharp");
+@@clientName(DatabaseInRP.datasourceName, "DataSourceName", "csharp");
 @@clientName(
   InstantItemRecoveryOperationResultRequest,
   "InstantItemRecoveryOperationResultContent",
