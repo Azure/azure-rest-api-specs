@@ -1510,6 +1510,21 @@ using Azure.ResourceManager;
 @@clientName(Endpoints.listResourceUsage, "GetResourceUsages", "csharp");
 @@clientName(RuleSets.listResourceUsage, "GetResourceUsages", "csharp");
 @@clientName(RuleSetProperties.batchMode, "IsBatchMode", "csharp");
+@@clientName(
+  AfdServerTlsGroup.SecP256r1MLKEM768,
+  exact("Secp256r1MlKem768"),
+  "csharp"
+);
+@@clientName(
+  AfdServerTlsGroup.SecP384r1MLKEM1024,
+  exact("Secp384r1MlKem1024"),
+  "csharp"
+);
+@@clientName(
+  AfdServerTlsGroup.X25519MLKEM768,
+  exact("X25519MlKem768"),
+  "csharp"
+);
 
 // Python SDK customizations: preserve client name and enum member names from the
 // pre-migration Swagger SDK to avoid breaking changes for existing consumers.
