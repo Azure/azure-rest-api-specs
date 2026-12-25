@@ -38,6 +38,6 @@ This profile covers acronym casing only. Do not borrow C# transformations such a
 
 When an unshipped name needs different Go casing, propose a `clientName` override with scope `go`, for example `@@clientName(ControllerType.CiscoAci, "CiscoACI", "go");`. Target real TypeSpec declarations; do not invent targets for synthesized names.
 
-Review model/type and property/member names independently. If both require the same acronym correction, use separate Go-scoped overrides for each TypeSpec target, for example `@@clientName(Arg, "ARG", "go");` and `@@clientName(WaveProperties.arg, "ARG", "go");`.
+Review model/type and property/member names independently. If both require correction, use separate Go-scoped overrides for each TypeSpec target; an override for one declaration does not rename another.
 
 Do not rename the TypeSpec declaration just to change its Go spelling. Preserve other-language customizations, and skip overrides that merely repeat an unchanged name. Report the TypeSpec target, proposed Go name, and supporting declaration or override. Keep proposed names separate from verified generated names.
