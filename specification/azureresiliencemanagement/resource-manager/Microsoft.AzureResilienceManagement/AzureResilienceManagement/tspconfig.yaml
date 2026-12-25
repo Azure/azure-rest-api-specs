@@ -14,6 +14,9 @@ options:
     examples-dir: "{project-root}/examples"
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
   "@azure-typespec/http-client-csharp-mgmt":
+    # Main also contains 2026-12-31-preview; this refresh targets release plan 37737.
+    # Remove after the SDK refresh so subsequent releases can select their version.
+    api-version: "2026-12-30-preview"
     namespace: "Azure.ResourceManager.ResilienceManagement"
     emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
   "@azure-tools/typespec-python":
