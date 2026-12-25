@@ -86,8 +86,8 @@ model ComputeConfigSpecOption {
   advancedInstanceConfig?: string;
 
   /** A set of advanced cluster-level flags that can be used to configure a particular workload. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "Intended to be a free form json"
-  flags?: {};
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Cluster flags have dynamic keys and mixed values (Dict[str, Any]); preserve the Anyscale contract: https://docs.anyscale.com/reference/sdk/compute-config"
+  flags?: Record<unknown>;
 }
 
 /**
@@ -106,9 +106,9 @@ model LogicalResources {
   /** The amount of memory in bytes allocated for the Ray object store on this node. */
   objectStoreMemory?: int64;
 
-  /** Custom resources for this node to be used by Ray autoscaler. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "Existing use case"
-  customResources?: {};
+  /** Custom resource names and their quantities for this node to be used by Ray autoscaler. Quantities can be fractional. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Custom resource names are user-defined with fractional numeric quantities (Dict[str, float]): https://docs.anyscale.com/reference/sdk/compute-config"
+  customResources?: Record<float64>;
 }
 
 /** CPU architecture type. */
@@ -160,19 +160,19 @@ model NodeType {
   requiredResources?: PhysicalResources;
 
   /** Labels to associate the node with for Ray scheduling purposes. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "A list of key value pairs"
-  labels?: {};
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Node label names are dynamic with string values (Dict[str, str]): https://docs.anyscale.com/reference/sdk/compute-config"
+  labels?: Record<string>;
 
   /** Required labels that must be present on the node for node (pod) scheduling purposes. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "A list of key value pairs"
-  requiredLabels?: {};
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Required node label names are dynamic with string values (Dict[str, str]): https://docs.anyscale.com/reference/sdk/compute-config"
+  requiredLabels?: Record<string>;
 
   /** Advanced configurations for this compute node type to pass to the cloud provider when launching this instance. */
   advancedInstanceConfig?: string;
 
   /** A set of advanced node-level flags that can be used to configure a particular workload. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "A list of key value pairs"
-  flags?: {};
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Node flags have dynamic keys and mixed values (Dict[str, Any]); preserve the Anyscale contract: https://docs.anyscale.com/reference/sdk/compute-config"
+  flags?: Record<unknown>;
 }
 
 /** Market type of instances to use (on-demand vs spot). */
