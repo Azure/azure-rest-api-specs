@@ -17,43 +17,13 @@
         "autoRenew": true,
         "storefront": "AzurePortal",
         "quoteId": "11d0b05ae5a5",
-        "productCode": "0007150b-0000-0160-2654-64a36bcef7ba"
+        "productCode": "0007150b-0000-0160-2654-64a36bcef7ba",
+        "renewalProductCode": "0007150b-0000-0160-9999-111122223333",
+        "availabilityToken": "<availability-token>"
       }
     }
   },
   "responses": {
-    "201": {
-      "headers": {
-        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/1a950b42-75c2-44a6-ab02-fc0f840997aa/providers/Microsoft.SaaS/operationStatuses/e24b5b6b-2dfc-41ea-c457-46d0c42494af?api-version=2026-04-01",
-        "Retry-After": "10"
-      },
-      "body": {
-        "id": "/subscriptions/1a950b42-75c2-44a6-ab02-fc0f840997aa/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaasResource",
-        "name": "mySaasResource",
-        "type": "Microsoft.SaaS/resources",
-        "location": "global",
-        "tags": {
-          "environment": "test"
-        },
-        "systemData": {
-          "createdBy": "user@contoso.com",
-          "createdByType": "User",
-          "createdAt": "2026-04-01T10:30:00Z",
-          "lastModifiedBy": "user@contoso.com",
-          "lastModifiedByType": "User",
-          "lastModifiedAt": "2026-04-01T10:30:00Z"
-        },
-        "properties": {
-          "provisioningState": "Accepted",
-          "description": "Contoso SaaS seat subscription",
-          "quantity": 1,
-          "autoRenew": true,
-          "storefront": "AzurePortal",
-          "quoteId": "11d0b05ae5a5",
-          "productCode": "0007150b-0000-0160-2654-64a36bcef7ba"
-        }
-      }
-    },
     "200": {
       "body": {
         "id": "/subscriptions/1a950b42-75c2-44a6-ab02-fc0f840997aa/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaasResource",
@@ -89,7 +59,41 @@
           "isFreeTrial": false,
           "storefront": "AzurePortal",
           "quoteId": "11d0b05ae5a5",
-          "productCode": "0007150b-0000-0160-2654-64a36bcef7ba"
+          "productCode": "0007150b-0000-0160-2654-64a36bcef7ba",
+          "renewalProductCode": "0007150b-0000-0160-9999-111122223333"
+        }
+      }
+    },
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/1a950b42-75c2-44a6-ab02-fc0f840997aa/providers/Microsoft.SaaS/operationStatuses/e24b5b6b-2dfc-41ea-c457-46d0c42494af?api-version=2026-04-01",
+        "Retry-After": "10"
+      },
+      "body": {
+        "id": "/subscriptions/1a950b42-75c2-44a6-ab02-fc0f840997aa/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaasResource",
+        "name": "mySaasResource",
+        "type": "Microsoft.SaaS/resources",
+        "location": "global",
+        "tags": {
+          "environment": "test"
+        },
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-04-01T10:30:00Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-04-01T10:30:00Z"
+        },
+        "properties": {
+          "provisioningState": "Accepted",
+          "description": "Contoso SaaS seat subscription",
+          "quantity": 1,
+          "autoRenew": true,
+          "storefront": "AzurePortal",
+          "quoteId": "11d0b05ae5a5",
+          "productCode": "0007150b-0000-0160-2654-64a36bcef7ba",
+          "renewalProductCode": "0007150b-0000-0160-9999-111122223333"
         }
       }
     }

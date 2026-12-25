@@ -9,6 +9,7 @@ import "./common.tsp";
 import "./saasResource.tsp";
 import "./subscriptionLevel.tsp";
 import "./tenantLevel.tsp";
+import "./billingAccountLevel.tsp";
 import "./client.tsp";
 
 using TypeSpec.Rest;
