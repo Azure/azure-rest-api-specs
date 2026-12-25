@@ -1,0 +1,484 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Reviews",
+    "version": "2025-05-01",
+    "description": "Microsoft Marketplace Ratings and Reviews APIs",
+    "x-typespec-generated": [
+      {
+        "emitter": "@azure-tools/typespec-autorest"
+      }
+    ]
+  },
+  "schemes": [
+    "https"
+  ],
+  "host": "catalogapi.azure.com",
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "ReviewsApiKey": []
+    }
+  ],
+  "securityDefinitions": {
+    "ReviewsApiKey": {
+      "type": "apiKey",
+      "description": "Use the key provided by the Marketplace Catalog Team as a parameter provided in the header. Details on obtaining the key can be found at https://aka.ms/DiscoveryAPI/keys",
+      "name": "X-API-Key",
+      "in": "header"
+    }
+  },
+  "tags": [],
+  "paths": {
+    "/products/{uniqueProductId}/reviews": {
+      "get": {
+        "operationId": "ProductReviews_List",
+        "description": "Returns the published reviews for a product, newest first by default.",
+        "parameters": [
+          {
+            "name": "uniqueProductId",
+            "in": "path",
+            "description": "Unique product identifier. URL-encode it.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "description": "Storefront to filter by. Repeat the parameter for multiple values. Possible values are Marketplace, Teams and G2.",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "fromStars",
+            "in": "query",
+            "description": "Lowest rating to include, from 1 to 5",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 5
+          },
+          {
+            "name": "toStars",
+            "in": "query",
+            "description": "Highest rating to include, from 1 to 5",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 5
+          },
+          {
+            "name": "excludeEmptyTitles",
+            "in": "query",
+            "description": "Skip reviews that have no title",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "excludeEmptyReviews",
+            "in": "query",
+            "description": "Skip reviews that have neither a title nor content",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "Field to sort by. Possible values are createdDateTime (default), rating and helpfulCount. Not case-sensitive.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "description": "Sort direction. Possible values are desc (default) and asc. Not case-sensitive.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "skipToken",
+            "in": "query",
+            "description": "Continuation token. Omit for the first page. Follow nextLink rather than building this value.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/PagedReviewsResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ReviewsErrorPayload"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Lists the published reviews of a product": {
+            "$ref": "./examples/ProductReviews_List.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/products/{uniqueProductId}/reviews/{reviewId}/comments": {
+      "get": {
+        "operationId": "ProductReviewComments_List",
+        "description": "Returns the comments on a review, oldest first.",
+        "parameters": [
+          {
+            "name": "uniqueProductId",
+            "in": "path",
+            "description": "Unique product identifier. URL-encode it.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "reviewId",
+            "in": "path",
+            "description": "Identifier of the review",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/Azure.Core.Foundations.ApiVersionParameter"
+          },
+          {
+            "name": "skipToken",
+            "in": "query",
+            "description": "Continuation token. Omit for the first page. Follow nextLink rather than building this value.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "schema": {
+              "$ref": "#/definitions/PagedCommentsResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/ReviewsErrorPayload"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Lists the comments on a review": {
+            "$ref": "./examples/ProductReviewComments_List.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "IsvReplyDto": {
+      "type": "object",
+      "description": "The publisher's reply to a review",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "Reply text"
+        },
+        "repliedDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the reply was posted"
+        },
+        "mailSentDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the notification mail for the reply was sent"
+        }
+      },
+      "required": [
+        "content",
+        "repliedDateTime"
+      ]
+    },
+    "PagedCommentsResult": {
+      "type": "object",
+      "description": "A page of review comments",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The comments in the current page",
+          "items": {
+            "$ref": "#/definitions/ReviewCommentDto"
+          }
+        },
+        "count": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of comments matching the request"
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "Link to the next page of results, if available"
+        }
+      },
+      "required": [
+        "value",
+        "count"
+      ]
+    },
+    "PagedReviewsResult": {
+      "type": "object",
+      "description": "A page of reviews",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The reviews in the current page",
+          "items": {
+            "$ref": "#/definitions/ReviewDto"
+          }
+        },
+        "count": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Total number of reviews matching the request, across all pages"
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "Link to the next page of results, if available. The link already carries the original filters, sort order and continuation token."
+        }
+      },
+      "required": [
+        "value",
+        "count"
+      ]
+    },
+    "QuestionAnswerDto": {
+      "type": "object",
+      "description": "An answer to a structured review question",
+      "properties": {
+        "question": {
+          "type": "string",
+          "description": "The question"
+        },
+        "answer": {
+          "type": "string",
+          "description": "The answer"
+        }
+      },
+      "required": [
+        "question",
+        "answer"
+      ]
+    },
+    "ReviewCommentDto": {
+      "type": "object",
+      "description": "A comment on a review",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the comment"
+        },
+        "reviewId": {
+          "type": "string",
+          "description": "Identifier of the review the comment belongs to"
+        },
+        "content": {
+          "type": "string",
+          "description": "Comment text. Null for deleted comments.",
+          "x-nullable": true
+        },
+        "commenterName": {
+          "type": "string",
+          "description": "Display name of the commenter. Null for deleted comments.",
+          "x-nullable": true
+        },
+        "isDeleted": {
+          "type": "boolean",
+          "description": "Whether the comment has been deleted"
+        },
+        "createdDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the comment was created"
+        },
+        "lastModifiedDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the comment was last modified"
+        }
+      },
+      "required": [
+        "id",
+        "reviewId",
+        "content",
+        "isDeleted",
+        "createdDateTime",
+        "lastModifiedDateTime"
+      ]
+    },
+    "ReviewDto": {
+      "type": "object",
+      "description": "A review of a marketplace product",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the review"
+        },
+        "uniqueProductId": {
+          "type": "string",
+          "description": "Unique identifier of the reviewed product"
+        },
+        "source": {
+          "type": "string",
+          "description": "The storefront the review was written from. Possible values are Marketplace, Teams and G2."
+        },
+        "reviewerName": {
+          "type": "string",
+          "description": "Display name of the reviewer. Empty when the review is anonymous."
+        },
+        "isAnonymous": {
+          "type": "boolean",
+          "description": "Whether the review is published without the reviewer's name"
+        },
+        "sendEmailConsent": {
+          "type": "boolean",
+          "description": "Whether the reviewer consented to share their email with the publisher"
+        },
+        "isvReply": {
+          "$ref": "#/definitions/IsvReplyDto",
+          "description": "The publisher's reply to the review, if any"
+        },
+        "rating": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Star rating, from 1 to 5",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "title": {
+          "type": "string",
+          "description": "Review title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Review text"
+        },
+        "questionAnswerContent": {
+          "type": "array",
+          "description": "Answers to the structured questions that accompany the review",
+          "items": {
+            "$ref": "#/definitions/QuestionAnswerDto"
+          }
+        },
+        "createdDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the review was created"
+        },
+        "lastModifiedDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the review was last modified"
+        },
+        "commentsCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of comments on the review"
+        },
+        "helpfulCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of users that marked the review as helpful"
+        },
+        "externalReviewUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Link to the review on the external site. Present only for reviews imported from an external source."
+        },
+        "externalProductReference": {
+          "type": "string",
+          "description": "Reference to the product on the external site. Present only for reviews imported from an external source."
+        }
+      },
+      "required": [
+        "id",
+        "uniqueProductId",
+        "source",
+        "isAnonymous",
+        "sendEmailConsent",
+        "rating",
+        "questionAnswerContent",
+        "createdDateTime",
+        "lastModifiedDateTime",
+        "commentsCount",
+        "helpfulCount"
+      ]
+    },
+    "ReviewsErrorDetails": {
+      "type": "object",
+      "description": "Error details returned in ReviewsErrorPayload",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The error code"
+        },
+        "message": {
+          "type": "string",
+          "description": "The error message"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "ReviewsErrorPayload": {
+      "type": "object",
+      "description": "Error payload returned by the Marketplace Ratings and Reviews APIs",
+      "properties": {
+        "error": {
+          "$ref": "#/definitions/ReviewsErrorDetails",
+          "description": "The error details object"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  },
+  "parameters": {
+    "Azure.Core.Foundations.ApiVersionParameter": {
+      "name": "api-version",
+      "in": "query",
+      "description": "The API version to use for this operation.",
+      "required": true,
+      "type": "string",
+      "minLength": 1,
+      "x-ms-parameter-location": "method",
+      "x-ms-client-name": "apiVersion"
+    }
+  }
+}
