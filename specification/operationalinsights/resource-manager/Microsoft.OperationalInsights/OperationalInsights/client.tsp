@@ -386,6 +386,16 @@ using Microsoft.OperationalInsights;
   "OperationalInsightsWorkspaceFeatures",
   "csharp"
 );
+@@clientName(
+  WorkspacePurgeLakeDataBody,
+  "OperationalInsightsWorkspacePurgeLakeDataContent",
+  "csharp"
+);
+@@clientName(
+  WorkspacePurgeLakeDataTimeRange,
+  "OperationalInsightsWorkspacePurgeLakeDataTimeRange",
+  "csharp"
+);
 @@alternateType(
   WorkspaceFeatures.clusterResourceId,
   armResourceIdentifier,
