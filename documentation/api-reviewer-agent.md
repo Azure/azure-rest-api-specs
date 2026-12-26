@@ -106,8 +106,8 @@ the default branch and may not appear in the PR Checks tab.
 | Label                 | Effect                                                                                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `skip-arm-review`     | Opts out of automated ARM API review for this PR                                                                                                                         |
-| `ARMChangesRequested` | Added by the workflow when Critic-verified blocking findings are found; `WaitForARMFeedback` is removed at the same time. Not added when the Critic could not be reached |
-| `WaitForARMFeedback`  | Gates automated reviews. A clean automated review leaves it unchanged because only a human ARM reviewer can advance or sign off the ARM review queue                     |
+| `ARMChangesRequested` | Records actionable, Critic-verified feedback, including Warnings and Suggestions. The workflow also counts verified Blocking findings still active on re-review.         |
+| `WaitForARMFeedback`  | Gates automated reviews. A clean, scoped, incomplete, or Critic-unavailable review leaves it unchanged.                                                                   |
 
 ### Opting out
 
@@ -164,11 +164,10 @@ Four consequences worth knowing as an author or reviewer:
   severity and the summary says so plainly. Because nothing verified them, that
   run does **not** apply `ARMChangesRequested`; a human decides whether the
   finding should move the ARM review queue.
-- **Clean reviews handle the human queue differently.** A clean unattended
-  review leaves `WaitForARMFeedback` unchanged because automation is advisory.
-  A human-approved interactive review removes it because feedback was
-  explicitly delivered. Both paths remove it when they add
-  `ARMChangesRequested`.
+- **Both paths keep a clean review in the queue.** Neither removes
+  `WaitForARMFeedback` just because a review ran. When a review posts
+  verified actionable feedback, it records `ARMChangesRequested` first.
+  See [Updating PR Labels](#updating-pr-labels).
 
 The automated workflow is maintained in both repositories. Changes must be
 mirrored so a pull request in either one receives the same automated review.
@@ -620,17 +619,25 @@ You confirm the plan before any comments are posted, resolved, or replied to.
 
 ## Updating PR Labels
 
-After posting review comments, the agent can also propose label changes on the PR:
+For a full, complete review of an unsigned PR, the interactive agent proposes
+the following changes and waits for your explicit approval:
 
-- **Add** `ARMChangesRequested` only when at least one Blocking finding was
-  posted **and** the review Critic verified it. Warning/suggestion-only and
-  clarification-only reviews do not add it, and neither does a run where the
-  Critic could not be reached: those findings still post at full severity, but
-  a human decides whether they should move the ARM review queue.
-- **Remove** `WaitForARMFeedback` (if present) since ARM feedback has been provided.
+- If you post at least one Critic-verified actionable finding (**Blocking,
+  Warning, or Suggestion**), add `ARMChangesRequested` first. Remove
+  `WaitForARMFeedback` only once `ARMChangesRequested` is present. Without
+  that label or `ARMSignedOff`, Summarize Checks puts the PR back in the queue.
+- If no finding is posted, including when you select only replies,
+  clarifications, or resolutions, leave the queue unchanged. A review summary
+  alone does not count. Scoped, incomplete, and Critic-unavailable reviews
+  also leave the labels unchanged.
 
-The agent will propose these changes and wait for your explicit approval
-before modifying any labels.
+The unattended workflow follows the same order without waiting for approval.
+On re-review it also accounts for active prior findings and removes a stale
+`ARMChangesRequested` only after a reliable full review finds none remaining.
+Warnings and Suggestions do not count as Blocking findings for ARM Semantic
+Review, but `ARMChangesRequested` prevents new auto-signoff until cleared.
+Neither path changes sign-off labels or requests changes for non-blocking
+feedback on a PR that already has `ARMSignedOff`.
 
 ## Suppression Continuity Analysis
 

@@ -292,18 +292,18 @@ addressed in the latest changes._"
 
 ## Label Management
 
-After posting comments:
+Follow the [ARM review label rules](skills/azure-api-review/references/reviewer-posted-parity.md#arm-review-labels):
 
-- If any 🔴 Blocking findings were posted **and** the ARM API Review Critic
-  verified them:
-  **Add** `ARMChangesRequested`, **remove** `WaitForARMFeedback` (if present).
-- If no blocking findings:
-  **Remove** `WaitForARMFeedback` (if present). Do not add
-  `ARMChangesRequested`.
-- If the Critic could not be reached, do **not** add `ARMChangesRequested` even
-  when Blocking findings were posted. Those findings keep their severity, but
-  nothing independently verified them, so a human decides whether they should
-  move the ARM review queue.
+- After a full, complete review posts any Critic-verified actionable finding
+  (Blocking, Warning, or Suggestion), **add** `ARMChangesRequested` first.
+  Only once it is present, **remove** `WaitForARMFeedback` if present.
+  Otherwise Summarize Checks restores the queue label.
+- If no verified finding was posted (including a clean or clarification-only
+  review), the review was scoped or incomplete, or the Critic was unavailable,
+  leave both labels unchanged. Preserve the original severity of unverified
+  findings.
+- Never change sign-off labels. If `ARMSignedOff` is already present, do not
+  request changes for Warning/Suggestion-only feedback.
 
 ---
 

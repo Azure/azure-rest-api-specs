@@ -235,6 +235,30 @@ describe("ARM review label handoff", () => {
       expect(core.setOutput).toHaveBeenCalledWith("arm_review_ready", true);
     });
 
+    it.each([
+      { stage: "before", queued: ["WaitForARMFeedback"] },
+      { stage: "after", queued: [] },
+    ])("does not requeue non-blocking feedback $stage queue label removal", async ({ queued }) => {
+      const { github, core, run } = createSummary([
+        "TypeSpec",
+        "resource-manager",
+        "ARMReview",
+        "ARMChangesRequested",
+        ...queued,
+      ]);
+
+      await run();
+
+      expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+      expect(github.rest.issues.removeLabel).toHaveBeenCalledTimes(queued.length);
+      if (queued.length) {
+        expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
+          expect.objectContaining({ name: "WaitForARMFeedback" }),
+        );
+      }
+      expect(core.setOutput).toHaveBeenCalledWith("arm_review_ready", false);
+    });
+
     it("preserves the initial-request marker during label reconciliation", async () => {
       const { github, run } = createSummary([
         "ARMReview",

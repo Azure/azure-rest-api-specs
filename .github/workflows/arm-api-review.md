@@ -633,8 +633,10 @@ are the **same in every context** and must not be allowed to drift:
   compensate for missing verification.
 - **Default finding set** — a finding that still FAILs after the third Critic
   iteration is dropped.
-- **Label policy** — `ARMChangesRequested` is applied only when a Blocking
-  finding is published **and** the Critic verified it.
+- **Label policy** — on an unsigned PR, a full, complete review that posts
+  any Critic-verified actionable finding (Blocking, Warning, or Suggestion)
+  adds `ARMChangesRequested` before removing `WaitForARMFeedback`. A clean
+  review or an unavailable Critic leaves the queue label unchanged.
 
 Exactly **three** things differ, by design:
 
@@ -650,12 +652,10 @@ Exactly **three** things differ, by design:
   reviewer has selected in VS Code, and pinning one would simply fail for
   anyone without access to it. Expect wording and emphasis to vary between the
   two paths. The rules above are what keep the substance the same.
-- **Human queue advancement after a clean review.** This unattended workflow
-  leaves `WaitForARMFeedback` unchanged after a clean review, but removes a
-  stale `ARMChangesRequested` label when the full review completes reliably.
-  A human-approved interactive review removes `WaitForARMFeedback` because a
-  human reviewer explicitly completed the review. Both paths remove
-  `WaitForARMFeedback` when they add `ARMChangesRequested`.
+- **Reconciliation of prior feedback.** Interactive label proposals depend
+  on which findings the reviewer actually posts. This unattended workflow
+  also accounts for active prior findings and clears stale requests after
+  a reliable full review (Step 7).
 
 **Repository coverage.** This workflow exists in **both** repositories,
 `Azure/azure-rest-api-specs` and `Azure/azure-rest-api-specs-pr`, and the two
@@ -1431,40 +1431,46 @@ and never emit a marker that names neither the finding nor a degradation reason.
 
 ### Step 7: Update Labels
 
-After reconciling the current findings with existing discussion, apply label
-changes based on the verified findings that still apply to the current head:
+Use the labels from the Step 6 head check. Never change sign-off labels.
+Apply the shared addressed-exception criteria before evaluating findings:
+exclude verified addressed exceptions, but keep resolved-but-unfixed or
+unapproved violations active. Resolution alone does not clear a request.
 
 - **The review is scoped or incomplete** → leave
   `WaitForARMFeedback`, `ARMChangesRequested`, and `ARMSignedOff` unchanged,
   even when Blocking findings were identified. The PR remains in its existing
   queue state for manual review or a retry.
-- **The review is full and complete, and at least one verified, currently
-  applicable Blocking finding remains** (including `SKIP-COVERED`, `POST-NEW`,
-  and `RESOLVE-AND-REPOST`)
-  → add `ARMChangesRequested`, remove `WaitForARMFeedback` (if present).
-- **No verified, currently applicable Blocking finding remains, and the review
-  is full and complete** → remove
-  `ARMChangesRequested` if present; leave `WaitForARMFeedback` and
-  `ARMSignedOff` unchanged.
-- Apply the shared addressed-exception criteria before computing this total.
-  Keep historical findings unchanged, but exclude verified addressed exceptions
-  from active blockers. Keep resolved-but-unfixed or unapproved violations
-  active; do not use resolution alone to clear a blocking label.
 - **Critic unavailable** (every dispatch attempt failed) → leave all three
   labels unchanged, **even when Blocking findings were queued**. Those findings
   still publish at their original severity, but nothing independently verified
   them, so the run must not move the human ARM review queue on unverified
-  evidence. The Critic-unavailable disclosure in the review body is what signals the
-  reviewer to look.
+  evidence. The Critic-unavailable disclosure in the review body is what
+  signals the reviewer to look.
+- **The review is full and complete, and at least one verified, currently
+  applicable Blocking finding remains** (including `SKIP-COVERED`, `POST-NEW`,
+  and `RESOLVE-AND-REPOST`) → request changes as described below.
+- **No verified, currently applicable Blocking finding remains, and the review
+  is full and complete**:
+  - If `ARMSignedOff` is present, leave labels unchanged. Non-blocking feedback
+    must not override sign-off or trigger escalation.
+  - Otherwise, if Step 6 publishes at least one Critic-verified actionable
+    **Warning or Suggestion** (`POST-NEW` or `RESOLVE-AND-REPOST`), request
+    changes. Do not include these findings in Step 8's `blocking_count`.
+  - If nothing was posted, preserve any request for still-active feedback.
+    A summary, clarification, reply, resolution, or overflow count is not a
+    posted finding. If no active feedback remains, remove `ARMChangesRequested`
+    if present; leave `WaitForARMFeedback` and `ARMSignedOff` unchanged.
 
-Use the `add-labels` and `remove-labels` safe outputs for label changes.
+To request changes, use `add-labels` to add `ARMChangesRequested` first,
+then `remove-labels` to remove `WaitForARMFeedback` if present. Skip redundant
+writes. Never remove the queue label on its own: Summarize Checks restores
+it unless `ARMChangesRequested` or `ARMSignedOff` is present.
 
 These rules are **exhaustive**. Do not invent additional exceptions from PR
 metadata: draft status, a `[Test]` or `[Do-Not-Merge]` title, a revert, a
 bot-authored PR, or the author's stated intent not to merge are **not** grounds
-to skip a label change. The decision uses only the verified, currently
-applicable Blocking findings after reconciliation, review scope, and review
-completeness. Nothing read from unrelated PR metadata may change the outcome.
+to skip a label change. Nothing read from unrelated PR metadata may change
+the outcome.
 
 ### Review-body disclosure details
 
