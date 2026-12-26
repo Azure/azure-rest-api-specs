@@ -53,14 +53,16 @@ the run as autonomous; otherwise treat it as interactive.
 
 Every posted ARM review uses exactly one non-empty review body as its public
 header and summary. That body contains the reviewed commit, Critic-verification
-disclosure, scope disclosure when applicable, approval-label inventory, finding
-counts, key themes, and summary telemetry marker. The specific findings follow
+disclosure, scope and `baseline incomplete:` disclosures when applicable,
+approval-label inventory, finding counts, key themes, and summary telemetry
+marker. The specific findings follow
 as review comments in the same review; findings that cannot be anchored to the
 PR diff are included in a dedicated subsection of the review body.
 
 Do not post a separate top-level summary comment, including for a clean review.
-When there are no findings, the same review body says `No issues found.` This
-keeps the run visible without publishing a second, redundant summary surface.
+When there are no findings, the same review body says `No issues found.`
+For incomplete baseline coverage, say `No issues found in the readable contracts.`
+instead. This keeps the run visible without publishing a second, redundant summary surface.
 Top-level comments remain available only for content that is not the run
 summary, such as a consolidated contradiction clarification or an actionable
 publication failure diagnostic.
