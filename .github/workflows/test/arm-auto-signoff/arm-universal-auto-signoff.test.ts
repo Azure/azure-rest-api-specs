@@ -78,10 +78,8 @@ function createMockGithub({
     data: {
       state: pullRequestState,
       head: { sha: currentHeadSha },
+      labels: labelNames.map((name) => ({ name })),
     },
-  });
-  github.rest.issues.listLabelsOnIssue.mockResolvedValue({
-    data: labelNames.map((name) => ({ name })),
   });
   github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
     data: { statuses, total_count: statuses.length },
@@ -102,6 +100,21 @@ function run(github: ReturnType<typeof createMockGithub>, runCore = core) {
 
 describe("getLabelActionImpl", () => {
   describe("granting", () => {
+    it("refreshes a human hold without revoking human approval or reading statuses", async () => {
+      const github = createMockGithub({
+        labelNames: ["ARMReview", ArmSignedOff, "ARMHumanReviewRequired"],
+      });
+      expect(await run(github)).toMatchObject({ escalated: true, labelActions: actions() });
+      expect(github.rest.repos.getCombinedStatusForRef).not.toHaveBeenCalled();
+    });
+
+    it("does not restore auto-signoff after a downgrade until the hold is cleared", async () => {
+      const held = createMockGithub({ labelNames: ["ARMReview", "ARMHumanReviewRequired"] });
+      expect(await run(held)).toMatchObject({ escalated: true, labelActions: actions() });
+      const resolved = createMockGithub({ labelNames: ["ARMReview"] });
+      expect((await run(resolved)).labelActions).toEqual(actions(grant));
+    });
+
     it("adds ARMSignedOff and ARMAutoSignedOff when all requirements pass", async () => {
       const github = createMockGithub({ labelNames: ["ARMReview"] });
 
@@ -199,14 +212,16 @@ describe("getLabelActionImpl", () => {
       expect(github.rest.repos.getCombinedStatusForRef).not.toHaveBeenCalled();
     });
 
-    it.each(["ARMChangesRequested", ArmManualSignoffRequired, "SuppressionReviewRequired"])(
-      "revokes when %s blocks signoff",
-      async (blocker) => {
-        const github = createMockGithub({ labelNames: ["ARMReview", blocker, ...autoSignedOff] });
+    it.each([
+      "ARMChangesRequested",
+      "ARMHumanReviewRequired",
+      ArmManualSignoffRequired,
+      "SuppressionReviewRequired",
+    ])("revokes when %s blocks signoff", async (blocker) => {
+      const github = createMockGithub({ labelNames: ["ARMReview", blocker, ...autoSignedOff] });
 
-        expect((await run(github)).labelActions).toEqual(actions(revoke));
-      },
-    );
+      expect((await run(github)).labelActions).toEqual(actions(revoke));
+    });
 
     it("allows signoff when suppressions are approved", async () => {
       const github = createMockGithub({
@@ -447,7 +462,6 @@ describe("ARM Universal Auto SignOff workflow", () => {
   it("does not write labels or statuses, and emits an artifact for every managed label", async () => {
     const workflow = await readWorkflow("arm-universal-auto-signoff.yaml");
 
-    expect(workflow).toContain("issues: read");
     expect(workflow).toContain("pull-requests: read");
     expect(workflow).toContain("actions: write");
     expect(workflow).toContain("statuses: read");

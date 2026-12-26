@@ -129,16 +129,23 @@ describe("Universal dispatch inputs", () => {
   describe("explicit handoff preserves Universal eligibility checks", () => {
     it.each([
       { semanticState: "success", currentSha: sha, expectedAdds: 1 },
+      { semanticState: "success", currentSha: sha, veto: "ARMChangesRequested", expectedAdds: 0 },
+      {
+        semanticState: "success",
+        currentSha: sha,
+        veto: "ARMHumanReviewRequired",
+        expectedAdds: 0,
+      },
       { semanticState: "failure", currentSha: sha, expectedAdds: 0 },
       { semanticState: "success", currentSha: "b".repeat(40), expectedAdds: 0 },
     ])(
       "applies Universal's decision through Update Labels: %j",
-      async ({ semanticState, currentSha, expectedAdds }) => {
+      async ({ semanticState, currentSha, expectedAdds, veto }) => {
         const { github, core, context } = fixture();
+        const labels = [{ name: "ARMReview" }];
         github.rest.pulls.get.mockResolvedValue({
-          data: { state: "open", head: { sha: currentSha } },
+          data: { state: "open", head: { sha: currentSha }, labels },
         });
-        github.rest.issues.listLabelsOnIssue.mockResolvedValue({ data: [{ name: "ARMReview" }] });
         github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
           data: {
             statuses: [
@@ -159,6 +166,7 @@ describe("Universal dispatch inputs", () => {
             payload: { inputs: { pr_number: "123", head_sha: sha } },
           },
         });
+        if (veto) labels.push({ name: veto });
         github.rest.actions.getWorkflowRun.mockResolvedValue({
           data: {
             path: ".github/workflows/arm-universal-auto-signoff.yaml",
@@ -190,6 +198,7 @@ describe("Universal dispatch inputs", () => {
         });
 
         expect(github.rest.issues.addLabels).toHaveBeenCalledTimes(expectedAdds);
+        expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
         if (expectedAdds) {
           expect(github.rest.issues.addLabels).toHaveBeenCalledWith({
             owner: "Azure",

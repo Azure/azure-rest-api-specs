@@ -1,5 +1,5 @@
 import { inspect } from "node:util";
-import { CommitStatusState, PER_PAGE_MAX } from "../../../shared/src/github.ts";
+import { CommitStatusState } from "../../../shared/src/github.ts";
 import { getLatestCommitStatuses } from "../../../packages/github-core/src/commit-statuses.ts";
 import { extractInputs } from "../../../packages/github-core/src/context.ts";
 import type {
@@ -11,8 +11,10 @@ import type {
 import { LabelAction } from "../../../packages/github-core/src/label.ts";
 import { parseSignoffDispatchInputs } from "./arm-signoff-dispatch.ts";
 import {
+  ARM_HUMAN_REVIEW_REQUIRED,
   ArmAutoSignoffLabel,
   autoSignoffMarkers,
+  labelsAllowAutoSignoff,
   legacyAutoSignoffMarkers,
 } from "./arm-auto-signoff-labels.ts";
 import {
@@ -52,6 +54,7 @@ export default async function getLabelAction({ github, context, core }: GitHubSc
   headSha: string;
   issueNumber: number;
   labelActions: ManagedLabelActions;
+  escalated?: boolean;
 }> {
   const workflowRun =
     context.eventName === "workflow_run"
@@ -134,7 +137,12 @@ export async function getLabelActionImpl({
   issue_number: number;
   github: GitHub;
   core: Core;
-}): Promise<{ headSha: string; issueNumber: number; labelActions: ManagedLabelActions }> {
+}): Promise<{
+  headSha: string;
+  issueNumber: number;
+  labelActions: ManagedLabelActions;
+  escalated?: boolean;
+}> {
   const labelActions = createNoneLabelActions();
   const result = { headSha: head_sha, issueNumber: issue_number, labelActions };
 
@@ -161,14 +169,7 @@ export async function getLabelActionImpl({
     return result;
   }
 
-  const labelNames: string[] = (
-    await github.paginate(github.rest.issues.listLabelsOnIssue, {
-      owner,
-      repo,
-      issue_number,
-      per_page: PER_PAGE_MAX,
-    })
-  ).map((label) => label.name);
+  const labelNames = pullRequest.labels.map((label) => label.name);
   core.info(`Current pull request labels: ${JSON.stringify([...labelNames].sort())}`);
   const has = (label: string) => labelNames.includes(label);
 
@@ -215,7 +216,9 @@ export async function getLabelActionImpl({
   }
 
   core.info(`Universal auto-signoff label actions: ${JSON.stringify(labelActions)}`);
-  return result;
+  // The reviewer's GITHUB_TOKEN write does not emit a label event. Refresh the merge
+  // gate even if there was no automation-owned approval to revoke.
+  return has(ARM_HUMAN_REVIEW_REQUIRED) ? { ...result, escalated: true } : result;
 }
 
 /**
@@ -225,8 +228,7 @@ export async function getLabelActionImpl({
  * 2. `ARM Semantic Review` is not `Passed`: not eligible. Only a manual-review hold
  *    (`Manual review required`) also requires `ARMManualSignoffRequired`; a pending, failed, or
  *    incomplete review does not, because a re-run can still pass.
- * 3. Labels block signoff (`ARMChangesRequested`, `ARMManualSignoffRequired`, or an unapproved
- *    `SuppressionReviewRequired`): not eligible.
+ * 3. A changes request, human review hold or unapproved suppression blocks signoff.
  * 4. Any required status (`Swagger LintDiff`, `Swagger Avocado`) is not `success`: not eligible.
  * 5. Otherwise eligible.
  */
@@ -297,26 +299,7 @@ async function evaluateEligibility({
     return notEligible;
   }
 
-  const hasArmChangesRequested = labelNames.includes("ARMChangesRequested");
-  const hasManualSignoffRequired = labelNames.includes(
-    ArmAutoSignoffLabel.ArmManualSignoffRequired,
-  );
-  const hasSuppressionReviewRequired = labelNames.includes("SuppressionReviewRequired");
-  const hasApprovedSuppression = labelNames.includes("Approved-Suppression");
-  const labelsAllowSignoff =
-    !hasArmChangesRequested &&
-    !hasManualSignoffRequired &&
-    (!hasSuppressionReviewRequired || hasApprovedSuppression);
-  core.info(
-    `Auto-signoff label eligibility: ${JSON.stringify({
-      hasArmChangesRequested,
-      hasManualSignoffRequired,
-      hasSuppressionReviewRequired,
-      hasApprovedSuppression,
-      labelsAllowSignoff,
-    })}`,
-  );
-  if (!labelsAllowSignoff) {
+  if (!labelsAllowAutoSignoff(labelNames)) {
     core.info("Labels do not meet requirements for universal auto-signoff");
     return notEligible;
   }

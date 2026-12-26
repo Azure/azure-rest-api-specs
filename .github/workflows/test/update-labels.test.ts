@@ -142,8 +142,74 @@ describe("updateLabels", () => {
 });
 
 describe("updateLabelsImpl", () => {
+  it.each([
+    { labels: ["ARMReview", "ARMChangesRequested"] },
+    { labels: ["ARMReview", "ARMHumanReviewRequired"] },
+    { labels: ["ARMReview", "ARMSignedOff"] },
+    { labels: ["ARMReview"], sha: "a".repeat(40) },
+    { labels: ["ARMReview"], state: "closed" },
+    { labels: ["ARMReview"], grant: true },
+  ])(
+    "checks live ownership and vetoes before applying a delayed grant: %j",
+    async ({ labels, sha, state, grant }) => {
+      const github = createMockGithub();
+      github.rest.pulls.get.mockResolvedValue({
+        data: {
+          state: state ?? "open",
+          head: { sha: sha ?? fullGitSha },
+          labels: labels.map((name) => ({ name })),
+        },
+      });
+      github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+        data: {
+          artifacts: [{ name: "label-ARMAutoSignedOff=true" }, { name: "label-ARMSignedOff=true" }],
+        },
+      });
+      await updateLabelsImpl({
+        owner: "owner",
+        repo: "repo",
+        head_sha: fullGitSha,
+        issue_number: 123,
+        run_id: 456,
+        github,
+        core: createMockCore(),
+      });
+      expect(github.rest.issues.addLabels).toHaveBeenCalledTimes(grant ? 1 : 0);
+      expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+    },
+  );
+
+  it("does not revoke a human takeover after the automation marker has been removed", async () => {
+    const github = createMockGithub();
+    github.rest.pulls.get.mockResolvedValue({
+      data: { state: "open", head: { sha: fullGitSha }, labels: [{ name: "ARMSignedOff" }] },
+    });
+    github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+      data: {
+        artifacts: [{ name: "label-ARMAutoSignedOff=false" }, { name: "label-ARMSignedOff=false" }],
+      },
+    });
+    await updateLabelsImpl({
+      owner: "owner",
+      repo: "repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      run_id: 456,
+      github,
+      core: createMockCore(),
+    });
+    expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+  });
+
   it("removes ARMSignedOff before its markers so a partial revoke never looks human-owned", async () => {
     const github = createMockGithub();
+    github.rest.pulls.get.mockResolvedValue({
+      data: {
+        state: "open",
+        head: { sha: fullGitSha },
+        labels: [{ name: "ARMSignedOff" }, { name: "ARMAutoSignedOff" }],
+      },
+    });
     github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
       data: {
         artifacts: [{ name: "label-ARMAutoSignedOff=false" }, { name: "label-ARMSignedOff=false" }],

@@ -1764,6 +1764,15 @@ describe("Summarize Checks Unit Tests", () => {
       },
     );
 
+    it("blocks merging on human escalation even with approval, until explicitly resolved", () => {
+      const labels = ["ARMReview", "ARMSignedOff"];
+      const [comment, held] = summarize({ labels: [...labels, "ARMHumanReviewRequired"] });
+      expect(held.result).toBe("FAILURE");
+      expect(comment).toContain("ARMHumanReviewRequired");
+      expect(comment).not.toContain("ARM review workflow label is missing");
+      expect(summarize({ labels })[1].result).toBe("SUCCESS");
+    });
+
     it("retains ARM workflow repair guidance when the state label is genuinely missing", () => {
       const [comment, status] = summarize({ labels: ["ARMReview"] });
 

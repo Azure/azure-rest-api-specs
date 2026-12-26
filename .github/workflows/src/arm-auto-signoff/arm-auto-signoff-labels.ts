@@ -24,3 +24,18 @@ export const autoSignoffMarkers: readonly ArmAutoSignoffLabel[] = Object.freeze(
   ArmAutoSignoffLabel.ArmAutoSignedOff,
   ...legacyAutoSignoffMarkers,
 ]);
+
+/** A reviewer hold, never an approval or a request for another automated review. */
+export const ARM_HUMAN_REVIEW_REQUIRED = "ARMHumanReviewRequired";
+
+/** Checked both when deciding a grant and when applying its delayed artifacts. */
+export function labelsAllowAutoSignoff(labels: string[]): boolean {
+  return (
+    labels.includes("ARMReview") &&
+    !labels.includes("NotReadyForARMReview") &&
+    !labels.includes("ARMChangesRequested") &&
+    !labels.includes(ARM_HUMAN_REVIEW_REQUIRED) &&
+    !labels.includes(ArmAutoSignoffLabel.ArmManualSignoffRequired) &&
+    (!labels.includes("SuppressionReviewRequired") || labels.includes("Approved-Suppression"))
+  );
+}

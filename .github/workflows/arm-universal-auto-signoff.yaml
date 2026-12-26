@@ -40,9 +40,7 @@ permissions:
   actions: write
   # default
   contents: read
-  # issues.listLabelsOnIssue
-  issues: read
-  # pulls.get, issues.listLabelsOnIssue
+  # pulls.get
   pull-requests: read
   # repos.getCombinedStatusForRef
   statuses: read
@@ -65,6 +63,10 @@ jobs:
         ((github.event.action == 'labeled' || github.event.action == 'unlabeled') &&
          (github.event.label.name == 'Approved-Suppression' ||
           github.event.label.name == 'ARMAutoSignedOff' ||
+          github.event.label.name == 'ARMAutoSignedOff-IncrementalTSP' ||
+          github.event.label.name == 'ARMAutoSignedOff-Trivial' ||
+          github.event.label.name == 'ARMChangesRequested' ||
+          github.event.label.name == 'ARMHumanReviewRequired' ||
           github.event.label.name == 'ARMManualSignoffRequired' ||
           github.event.label.name == 'ARMReview' ||
           github.event.label.name == 'ARMSignedOff' ||
@@ -159,11 +161,12 @@ jobs:
       # never see this run, so the label artifacts above would not be applied.
       # Why only workflow_dispatch: pull_request_target and workflow_run runs already trigger
       # Update Labels through workflow_run. Dispatching for them too would apply labels twice.
-      # Skipped when there are no label changes to apply.
+      # Escalations need a summary refresh even if no approval was revoked.
       - name: Dispatch Update Labels
         if: |
           github.event_name == 'workflow_dispatch' &&
-          (contains(toJson(fromJson(steps.get-label-action.outputs.result).labelActions), '"add"') ||
+          (fromJson(steps.get-label-action.outputs.result).escalated ||
+           contains(toJson(fromJson(steps.get-label-action.outputs.result).labelActions), '"add"') ||
            contains(toJson(fromJson(steps.get-label-action.outputs.result).labelActions), '"remove"'))
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:

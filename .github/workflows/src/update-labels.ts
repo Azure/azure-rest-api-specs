@@ -11,7 +11,11 @@ import type {
   GitHubScriptArgs,
   WebhookEvent,
 } from "../../packages/github-core/src/github.ts";
-import { ArmAutoSignoffLabel } from "./arm-auto-signoff/arm-auto-signoff-labels.ts";
+import {
+  ArmAutoSignoffLabel,
+  autoSignoffMarkers,
+  labelsAllowAutoSignoff,
+} from "./arm-auto-signoff/arm-auto-signoff-labels.ts";
 
 export default async function updateLabels({ github, context, core }: GitHubScriptArgs) {
   const { owner, repo, head_sha, issue_number, run_id } =
@@ -142,6 +146,31 @@ export async function updateLabelsImpl({
 
   const pullRequestUrl = `https://github.com/${owner}/${repo}/pull/${issue_number}`;
   core.info(`pull request url: ${pullRequestUrl}`);
+
+  // Universal's artifacts can arrive after a review, a new push or a human takeover.
+  const approval = ArmAutoSignoffLabel.ArmSignedOff;
+  const signoffLabels = [approval, ...autoSignoffMarkers];
+  const granting = signoffLabels.some((name) => labelsToAdd.includes(name));
+  if (granting || signoffLabels.some((name) => labelsToRemove.includes(name))) {
+    const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
+    const live = pr.labels.map((label) => label.name);
+    const manual =
+      live.includes(approval) && !autoSignoffMarkers.some((name) => live.includes(name));
+    const retained = (name: string) =>
+      (live.includes(name) || labelsToAdd.includes(name)) && !labelsToRemove.includes(name);
+    if (
+      pr.state !== "open" ||
+      pr.head.sha !== head_sha ||
+      manual ||
+      (granting && !labelsAllowAutoSignoff(live)) ||
+      (retained(approval) && !autoSignoffMarkers.some(retained))
+    ) {
+      core.info(
+        `Skipping stale ARM signoff artifacts for #${issue_number} at ${head_sha}: ${JSON.stringify(live)}`,
+      );
+      return;
+    }
+  }
 
   if (labelsToAdd.length > 0) {
     await github.rest.issues.addLabels({
