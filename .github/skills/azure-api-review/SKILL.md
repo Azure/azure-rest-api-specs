@@ -147,6 +147,23 @@ If any discussion surface cannot be fetched completely, reconciliation is
 incomplete. Follow the Reviewer's explicit failure path; do not silently treat
 all candidates as `POST-NEW`.
 
+## ARM PR Critic dispatch preflight
+
+For ARM pull requests, retain the complete Critic Input #5 from Step 3 for
+the review session: the exact repository-relative previous-version source
+path read for classification and the full 40-character `base.sha` pinned in
+Step 1. Use `None - new service` with that same SHA only when discovery
+confirms there is no prior version, never when a lookup failed.
+
+Before **every** Critic dispatch (Reviewer Step 7, automated Step 5.6),
+including retries, check the outgoing request itself. It must contain the
+Step 3 value verbatim, not a summary, shortened path or reference to an
+earlier iteration. If missing or mismatched, or if the Critic could not
+fetch that source, repeat Step 3 discovery at the pinned base SHA, rebuild
+the input and recheck **without consuming a Critic iteration or retry**.
+If discovery still cannot establish the baseline, stop as incomplete rather
+than dispatching or claiming verification.
+
 ## Authoritative External Sources
 
 These external documents are the upstream authorities. When they conflict with each other, the precedence order is:

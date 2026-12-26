@@ -903,14 +903,25 @@ Load instruction files lazily based on the file types found in Step 1:
 - All types → load the `azure-api-review` SKILL.md and its references as
   needed for cross-cutting rules (secrets, provisioning state, naming, etc.).
 
-### Step 3: Breaking Change Comparison (full review only)
+### Step 3: Previous-Version Discovery and Breaking Change Comparison
 
-Compare modified specs against the previous API version:
+At the pinned `base.sha` from Step 1, check for prior stable and preview
+versions using the `readme.md` tags, TypeSpec `Versions` enum and service
+tree as applicable. Record Critic Input #5 now, even on the fast path:
 
-- For OpenAPI JSON: locate the prior version folder via `readme.md` tag list;
-  diff schemas using the base SHA from Step 1.
-- For TypeSpec: inspect the `Versions` enum for prior versions; review
-  `@added`, `@removed`, `@typeChangedFrom` annotations.
+- `Previous version: <path> at <full-40-char-base-sha>` — use the exact
+  `specification/...` path successfully fetched at that SHA for comparison,
+  not a path inferred from the new version.
+- `Previous version: None - new service; Base SHA: <full-40-char-base-sha>`
+  **only** if discovery confirms the service has no prior version. A missing
+  or unreadable source is not a new service.
+
+If neither form can be verified, use the Step 5.6 recovery below before
+classifying findings. For **full reviews only**:
+
+- Compare modified specs against the recorded source when present. Diff OpenAPI
+  schemas and review TypeSpec `@added`, `@removed` and `@typeChangedFrom`
+  annotations as applicable.
 - Flag: removed properties, removed operations, type changes, narrowed enums,
   optional-to-required transitions, renamed paths.
 - Before flagging a generated `x-ms-*` metadata diff, apply
@@ -1073,8 +1084,8 @@ candidates to new findings.
 ### Step 5.6: Mandatory Critic Review
 
 Before posting or resolving anything, dispatch the inline
-`arm-api-review-critic-runtime` subagent as the **ARM API Review Critic** and
-follow the contract in
+`arm-api-review-critic-runtime` subagent as the **ARM API Review Critic** only
+after the preflight below passes. Follow the contract in
 [`arm-api-review-critic.protocol.md`](../agents/protocols/arm-api-review-critic.protocol.md).
 First apply the Step 6 output budgets to the candidate findings. The canonical
 finding set passed to the Critic is the **agreed posting set**: only findings
@@ -1082,13 +1093,22 @@ selected for individual posting after reconciliation and deterministic budget
 selection. Append every excluded candidate to the reconciliation plan as an
 `OVERFLOW-NOT-POSTED` row with no posting action or existing-item anchor. Keep
 the candidate body outside the agreed posting set, and pass its aggregate count
-and themes for disclosure validation. Pass the PR URL, pinned session SHA,
-agreed posting set, reviewed files, and Input #5 in one of these explicit
-forms: `Previous version: <path> at <full-40-char-base-sha>` or
-`Previous version: None - new service; Base SHA:
-<full-40-char-base-sha>`. The base SHA is required even for a new service. Also
-pass the complete reconciliation plan (including overflow rows), prior failures,
-considered-and-declined candidates, graph status, and iteration number.
+and themes for disclosure validation.
+
+**Before every dispatch** (iterations 1–3 and retries), apply the shared
+[ARM PR Critic dispatch preflight](../skills/azure-api-review/SKILL.md#arm-pr-critic-dispatch-preflight).
+Check the outgoing request for the PR URL, pinned session SHA, full findings
+report for the agreed posting set (even when empty), reviewed files,
+**Input #5 copied verbatim from Step 3**, complete reconciliation plan
+(including overflow rows), prior failures, considered-and-declined candidates,
+graph status and iteration number.
+
+If Input #5 is missing, differs from the Step 3 record or lacks the exact
+40-character Step 1 base SHA, repeat Step 3 discovery and repair the request
+before dispatch, without advancing the iteration. If the baseline remains
+unavailable, record `completeness: incomplete` with
+`incomplete_reason: required-evidence-unavailable`, call `report_incomplete`
+and stop. This is not a failed Critic dispatch.
 
 - Treat an empty response or tool error as a failed dispatch and retry up to
   three total attempts.
