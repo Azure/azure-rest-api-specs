@@ -829,6 +829,9 @@ const rulesPri0Changes: RequiredLabelRule[] = [
   },
 ];
 
+const ARM_REVIEW_QUEUE =
+  "https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/validation/arm-auto-signoff.md#review-queue";
+
 const rulesPri0ArmRev: RequiredLabelRule[] = [
   {
     precedence: 0,
@@ -836,7 +839,7 @@ const rulesPri0ArmRev: RequiredLabelRule[] = [
     anyRequiredLabels: [],
     name: "ARM human review",
     awaitingReview: true,
-    nextStep: `An ARM reviewer must record a decision and clear ${labelBadge(ARM_HUMAN_REVIEW_REQUIRED)}.`,
+    nextStep: `An ARM reviewer must record a decision and clear ${labelBadge(ARM_HUMAN_REVIEW_REQUIRED)}. [Review queue](${ARM_REVIEW_QUEUE}).`,
     troubleshootingGuide: renderMarkdownDoc([
       "Respond to each NEW Blocking finding with a fix or rationale. An ARM reviewer must verify the evidence and record the decision before removing the escalation, even if the PR was signed off.",
     ]),
@@ -847,12 +850,12 @@ const rulesPri0ArmRev: RequiredLabelRule[] = [
     anyRequiredLabels: ["ARMSignedOff"],
     name: "ARM API review",
     awaitingReview: true,
-    nextStep: "Wait for ARM reviewer feedback. [Review queue](https://aka.ms/azsdk/pr-arm-review).",
+    nextStep: `Wait for ARM reviewer feedback. [Review queue](${ARM_REVIEW_QUEUE}).`,
     troubleshootingGuide: wrapInArmReviewMessage([
       `This PR is awaiting ARM reviewer feedback (label: ${labelBadge("WaitForARMFeedback")}).`,
       paragraph(
         `To learn when this PR will get reviewed, see ARM review queue at`,
-        `${link("aka.ms/azsdk/pr-arm-review", "https://aka.ms/azsdk/pr-arm-review")}`,
+        `${link("ARM on-call queues", ARM_REVIEW_QUEUE)}`,
       ),
     ]),
   },

@@ -101,10 +101,11 @@ update-labels                  apply Universal's label artifacts
                                dispatch route: explicitly dispatch Summarize Checks)
 ```
 
-Update Labels applies Universal's label artifacts as-is. Universal re-evaluates on every relevant
-change (push, review result, label), so a newer evaluation reconciles any label written from an
-older one. GitHub does not support atomic compare-and-set for labels, so a short window where
-labels reflect a slightly older evaluation is expected.
+Update Labels rechecks the live PR head, approval ownership and label vetoes before applying
+delayed sign-off artifacts. GitHub does not support atomic compare-and-set for labels.
+Summarize Checks also reconciles a concurrent automated grant against reviewer feedback.
+Universal dispatches Update Labels for an escalation even with no sign-off changes, so the
+merge gate is refreshed after the reviewer's `GITHUB_TOKEN` write.
 
 The explicit Reviewer -> Universal -> Update Labels handoffs do not depend on
 GitHub delivering more `workflow_run` events after a long upstream chain. Both
@@ -213,7 +214,8 @@ trusted correlation described above instead of repeating the AI review.
 ARM Semantic Review passed for the current PR head
 AND Swagger LintDiff and Swagger Avocado passed for the current PR head
 AND ARMReview present, NotReadyForARMReview absent
-AND no ARMChangesRequested, ARMManualSignoffRequired, or unapproved SuppressionReviewRequired
+AND no ARMChangesRequested, ARMHumanReviewRequired, ARMManualSignoffRequired,
+    or unapproved SuppressionReviewRequired
 = add ARMSignedOff + ARMAutoSignedOff
 ```
 
@@ -232,11 +234,18 @@ Legacy markers are `ARMAutoSignedOff-IncrementalTSP` and `ARMAutoSignedOff-Trivi
 retired workflow. They are always removed.
 
 - **Take over an auto-signoff:** remove `ARMAutoSignedOff` and keep `ARMSignedOff`.
-- **Revoke an auto-signoff:** add `ARMManualSignoffRequired`. (`ARMChangesRequested` does not
-  work here: Summarize Checks removes it while `ARMSignedOff` is present.)
+- **Revoke an auto-signoff:** request changes with `ARMChangesRequested` or require manual
+  coverage with `ARMManualSignoffRequired`. Neither clears a pending human escalation.
 - Removing only `ARMSignedOff` is not a revocation: Universal re-adds it while the PR is eligible.
 
 ## Status contract
+
+The trusted publication job validates `new_blocking_count` as a subset of `blocking_count`
+after reconciliation. Only the NEW subset can produce `Changes requested:`. For a full,
+complete review it adds `ARMHumanReviewRequired` on the open, reviewed head while the
+attempt owns the pending status. The agent has no label tools. A later success does not
+clear the hold, and Universal does not recreate it from an old failure after human resolution.
+See the [state transitions, on-call queue and evidence policy](../../../../documentation/validation/arm-auto-signoff.md).
 
 The automated-review cap is 50 non-example files or 5,000 added+deleted lines under
 `specification/`. Files in an `examples` directory, including TypeSpec source examples and

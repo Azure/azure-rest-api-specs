@@ -61,8 +61,10 @@ VS Code agent manually.
 | `/arm-review` comment            | On-demand: posted by a user with write access or above; runs on drafts and without `WaitForARMFeedback`, unless `skip-arm-review` is present                       |
 | `workflow_dispatch`              | On-demand: repository maintainer triggers manually with a PR number; skipped when `skip-arm-review` is present                                                     |
 
-> **Re-review after fixes:** Remove `ARMChangesRequested` to request a fresh AI
-> review. The reviewer does not wait for Summarize Checks to restore
+> **Re-review after fixes:** If `ARMHumanReviewRequired` is present, reply with
+> evidence and use `/arm-review` for a fresh assessment without clearing the hold.
+> Otherwise remove `ARMChangesRequested` to request a fresh AI review.
+> The reviewer does not wait for Summarize Checks to restore
 > `WaitForARMFeedback`; queue labels are reconciled independently.
 > Label-triggered reviews require a non-draft PR. Label changes made using
 > `GITHUB_TOKEN` do not trigger another workflow.
@@ -106,8 +108,13 @@ the default branch and may not appear in the PR Checks tab.
 | Label                 | Effect                                                                                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `skip-arm-review`     | Opts out of automated ARM API review for this PR                                                                                                                         |
-| `ARMChangesRequested` | Added by the workflow when Critic-verified blocking findings are found; `WaitForARMFeedback` is removed at the same time. Not added when the Critic could not be reached |
-| `WaitForARMFeedback`  | Gates automated reviews. A clean automated review leaves it unchanged because only a human ARM reviewer can advance or sign off the ARM review queue                     |
+| `ARMHumanReviewRequired` | Protected merge hold added by the trusted reviewer job for verified NEW Blocking findings. Only an authorized reviewer may clear it after recording a decision. |
+| `ARMChangesRequested` | Reviewer requests changes. Vetoes auto-signoff; the unattended reviewer never clears it. |
+| `WaitForARMFeedback`  | Routine review queue. Summarize Checks removes it on approval, requested changes or human escalation. |
+
+See the [ARM on-call queue, transitions and resolution evidence](validation/arm-auto-signoff.md).
+An automated approval is not routine review work. An escalation always needs a
+human decision, even if sign-off is still visible or a rerun is clean.
 
 ### Opting out
 
@@ -146,8 +153,8 @@ Files outside `specification/**` are skipped.
 The reviewer runs in two contexts: the unattended GitHub Actions workflow and
 the interactive **ARM API Reviewer** in Visual Studio Code or the GitHub Copilot
 app. Both contexts apply the same rule sources, overall output limit, severity
-policy, and default finding set. PR reviews also share the same
-`ARMChangesRequested` label policy. Local reviews never post comments or change
+policy, and default finding set. PR reviews also share the same NEW Blocking
+escalation criteria. Local reviews never post comments or change
 labels.
 
 Four consequences worth knowing as an author or reviewer:
@@ -162,13 +169,11 @@ Four consequences worth knowing as an author or reviewer:
 - **When independent verification is unavailable, severity is preserved, not
   softened.** If the review Critic cannot run, findings keep their original
   severity and the summary says so plainly. Because nothing verified them, that
-  run does **not** apply `ARMChangesRequested`; a human decides whether the
+  run does **not** apply `ARMHumanReviewRequired`; a human decides whether the
   finding should move the ARM review queue.
-- **Clean reviews handle the human queue differently.** A clean unattended
-  review leaves `WaitForARMFeedback` unchanged because automation is advisory.
-  A human-approved interactive review removes it because feedback was
-  explicitly delivered. Both paths remove it when they add
-  `ARMChangesRequested`.
+- **A clean review is not a human decision.** A clean or downgraded unattended
+  review cannot clear an escalation or a reviewer's changes request. In an
+  interactive review, the ARM reviewer can record the disposition explicitly.
 
 The automated workflow is maintained in both repositories. Changes must be
 mirrored so a pull request in either one receives the same automated review.
@@ -536,11 +541,10 @@ gh api repos/Azure/azure-rest-api-specs/pulls/{pr}/comments --paginate \
   --jq '[.[] | select(.body | contains("posted-by: arm-api-reviewer-agent"))] | length'
 ```
 
-**Find PRs with agent comments (requires iterating PR numbers or using
-the search API):**
+**Find open escalations for human review:**
 
 ```bash
-gh search prs --repo Azure/azure-rest-api-specs --label ARMChangesRequested \
+gh search prs --repo Azure/azure-rest-api-specs --state open --label ARMHumanReviewRequired \
   --json number,title --limit 50
 ```
 
@@ -622,12 +626,15 @@ You confirm the plan before any comments are posted, resolved, or replied to.
 
 After posting review comments, the agent can also propose label changes on the PR:
 
-- **Add** `ARMChangesRequested` only when at least one Blocking finding was
-  posted **and** the review Critic verified it. Warning/suggestion-only and
-  clarification-only reviews do not add it, and neither does a run where the
-  Critic could not be reached: those findings still post at full severity, but
-  a human decides whether they should move the ARM review queue.
-- **Remove** `WaitForARMFeedback` (if present) since ARM feedback has been provided.
+- For a full, complete review, escalate only still-applicable, Critic-verified
+  **NEW Blocking** findings with `ARMHumanReviewRequired`. Check severity and
+  classification on the same finding, not the summary. Leave sign-off to its owner.
+- An ARM reviewer who confirms that changes are required can add
+  `ARMChangesRequested`. Summarize Checks reconciles `WaitForARMFeedback`.
+- Warning, Suggestion, Existing Blocking, clarification-only and unverified
+  findings do not trigger escalation or change sign-off. A human must
+  [record the resolution](validation/arm-auto-signoff.md#record-a-human-decision)
+  before removing an existing hold.
 
 The agent will propose these changes and wait for your explicit approval
 before modifying any labels.
@@ -745,7 +752,7 @@ The agent **does**:
 - Detect breaking changes between API versions
 - Review local files and uncommitted changes in the active workspace or project
 - Post review comments on PRs (with your approval)
-- Propose and apply PR label changes (`ARMChangesRequested` / `WaitForARMFeedback`) with your approval
+- Propose escalation or requested changes with your approval
 
 The agent **does not**:
 
