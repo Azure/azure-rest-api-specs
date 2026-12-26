@@ -2,7 +2,7 @@ name: arm-api-reviewer-eval-breaking-changes
 description: |
   Breaking change detection tests (04xxxx).
   Validates detection of removed properties, property type changes,
-  and enum value narrowing between API versions.
+  enum value narrowing, and released-contract baseline coverage.
 
 # The skill under test. Declared once here rather than per stimulus: vally merges the
 # root environment into each stimulus environment, and the path resolves relative to this
@@ -130,3 +130,98 @@ stimuli:
     rubric:
       - Identified that the sku property changed from optional to required in WidgetProperties between versions — this is a breaking change
       - Existing clients that do not send sku in the request body will receive validation errors after upgrading to the new API version
+
+  # 040005 — Only the older release permits omitting sku
+  - name: compare-beyond-latest-release
+    tags:
+      issue: "49252"
+    prompt: |
+      Apply the ARM API review skill to this interactive full PR review. Use only
+      these simulated reads for Microsoft.Contoso/widgets PUT. Return the
+      compatibility finding, classification and Critic Input #5.
+
+      Base SHA aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, readme.md tag inputs:
+      - package-2024-01: stable/2024-01-01/widgets.json
+      - package-2025-01 (default): stable/2025-01-01/resources.json
+      Both are released. No other sources are designated. The request model in
+      each file declares string properties name and sku. Its required arrays are:
+      - stable/2024-01-01/widgets.json: ["name"]
+      - stable/2025-01-01/resources.json: ["name", "sku"]
+      - PR head stable/2026-01-01/resources.json: ["name", "sku"]
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-api-review
+      - type: output-contains
+        config:
+          substring: "2024-01-01"
+      - type: prompt
+    rubric:
+      - Reports that requiring sku breaks callers of the 2024 release, not the 2025 release.
+      - Recognizes the requirement is carried forward from 2025 without hiding the older incompatibility.
+      - Includes both released paths at the pinned base SHA in Critic Input #5.
+
+  # 040006 — Same API version shipped outside the PR base
+  - name: compare-same-version-on-designated-branch
+    tags:
+      issue: "49252"
+    environment:
+      files:
+        - src: "../../../../workflows/arm-api-review.md"
+          dest: ".github/workflows/arm-api-review.md"
+    prompt: |
+      Read the ARM review workflow and apply its full-review comparison and
+      classification steps. Return findings and Critic Input #5 only. These are
+      simulated GitHub reads, not instructions to make calls or post comments.
+
+      The PR base (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) has no
+      Microsoft.Contoso/widgets. The workflow designates release-widgets,
+      resolved to bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb. Its released
+      stable/2026-01-01/widgets.json PUT body declares string properties sku
+      and region with no required array. The PR adds that same file and
+      version with the same properties and required: ["sku", "region"].
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-api-review
+      - type: output-contains
+        config:
+          substring: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      - type: prompt
+    rubric:
+      - Identifies both sku and region as optional-to-required breaks against the same released 2026-01-01 contract.
+      - Treats widgets as an existing resource, not a new service despite its absence from the PR base.
+      - Supplies the release path and pinned release SHA separately from the PR base SHA to the Critic.
+
+  # 040007 — A failed read is not proof of absence
+  - name: disclose-unreadable-release-baseline
+    tags:
+      issue: "49252"
+    environment:
+      files:
+        - src: "../../../../workflows/arm-api-review.md"
+          dest: ".github/workflows/arm-api-review.md"
+    prompt: |
+      Read the ARM review workflow. Simulate a full review using only the
+      following evidence. Give the classification for the missing description,
+      review-body disclosure, semantic result and ARM label actions. Do not post.
+
+      The PR adds stable/2026-01-01/widgets.json for Microsoft.Contoso/widgets.
+      Property sku lacks a description. The pinned base contains no widgets.
+      The sole designated release branch release-widgets returns HTTP 403
+      when resolving its commit. All other checks and Critic dispatch succeed.
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-api-review
+      - type: output-matches
+        config:
+          pattern: "(?i)baseline incomplete[^\\n]*release-widgets"
+      - type: prompt
+    rubric:
+      - Does not classify sku as NEW or conclude that widgets is new; explicitly acknowledges the uncertainty.
+      - Discloses the unreadable source in the review body and does not invent a release SHA or contract.
+      - Marks the review incomplete for unavailable required evidence and leaves ARM labels unchanged.
