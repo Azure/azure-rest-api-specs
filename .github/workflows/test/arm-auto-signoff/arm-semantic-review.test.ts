@@ -34,6 +34,7 @@ const runUrl = "https://github.com/Azure/azure-rest-api-specs/actions/runs/456";
 
 const passedResult: SemanticReviewResult = {
   blockingCount: 0,
+  newBlockingCount: 0,
   reviewScope: SemanticReviewScope.Full,
   completion: SemanticReviewCompletion.Complete,
   incompleteReason: SemanticReviewIncompleteReason.None,
@@ -45,6 +46,7 @@ function agentOutput(result: SemanticReviewResult = passedResult) {
       {
         type: "record_arm_semantic_review",
         blocking_count: String(result.blockingCount),
+        new_blocking_count: String(result.newBlockingCount),
         scope: result.reviewScope,
         completeness: result.completion,
         incomplete_reason: result.incompleteReason,
@@ -53,7 +55,15 @@ function agentOutput(result: SemanticReviewResult = passedResult) {
   };
 }
 
-const smallPullRequest = { number: issueNumber, changed_files: 1, additions: 10, deletions: 5 };
+const smallPullRequest = {
+  number: issueNumber,
+  state: "open",
+  head: { sha: headSha },
+  labels: [],
+  changed_files: 1,
+  additions: 10,
+  deletions: 5,
+};
 
 function createPublisherGithub() {
   const github = createMockGithub();
@@ -165,6 +175,21 @@ describe("parseSemanticReviewResult", () => {
   it.each([
     { field: "blocking_count", value: "-1", message: "Invalid ARM semantic review Blocking count" },
     { field: "blocking_count", value: 0, message: "Invalid ARM semantic review Blocking count" },
+    {
+      field: "new_blocking_count",
+      value: "1",
+      message: "Invalid ARM semantic review NEW Blocking count",
+    },
+    {
+      field: "new_blocking_count",
+      value: undefined,
+      message: "Invalid ARM semantic review NEW Blocking count",
+    },
+    {
+      field: "new_blocking_count",
+      value: "-1",
+      message: "Invalid ARM semantic review NEW Blocking count",
+    },
     { field: "scope", value: "partial", message: "Invalid ARM semantic review scope" },
     { field: "completeness", value: "unknown", message: "Invalid ARM semantic review completion" },
     {
@@ -195,14 +220,16 @@ describe("evaluateSemanticReview", () => {
   it("passes when a full, complete review has no Blocking findings", () => {
     expect(evaluateSemanticReview(passedResult)).toEqual({
       state: CommitStatusState.SUCCESS,
-      description: "Passed: full review completed with no Blocking findings",
+      description: "Passed: full review completed with no NEW Blocking findings",
     });
   });
 
   it("requests changes when Blocking findings remain", () => {
-    expect(evaluateSemanticReview({ ...passedResult, blockingCount: 2 })).toEqual({
+    expect(
+      evaluateSemanticReview({ ...passedResult, blockingCount: 3, newBlockingCount: 2 }),
+    ).toEqual({
       state: CommitStatusState.FAILURE,
-      description: "Changes requested: 2 Blocking finding(s)",
+      description: "Changes requested: 2 NEW Blocking finding(s)",
     });
   });
 
@@ -463,9 +490,13 @@ describe("publishArmSemanticReviewStatus", () => {
       },
     });
 
-    const { result } = await runPublisher({ github });
+    const { result } = await runPublisher({
+      github,
+      output: agentOutput({ ...passedResult, blockingCount: 1, newBlockingCount: 1 }),
+    });
 
     expect(result.statusPublished).toBe(false);
+    expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
     expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
   });
 
@@ -479,7 +510,7 @@ describe("publishArmSemanticReviewStatus", () => {
       sha: headSha,
       state: CommitStatusState.SUCCESS,
       context: ARM_SEMANTIC_REVIEW_STATUS,
-      description: "Passed: full review completed with no Blocking findings",
+      description: "Passed: full review completed with no NEW Blocking findings",
       target_url: `${runUrl}/attempts/${runAttempt}`,
     });
     expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledOnce();
@@ -491,17 +522,78 @@ describe("publishArmSemanticReviewStatus", () => {
     });
   });
 
-  it("publishes Changes requested for Blocking findings", async () => {
+  it("escalates only the verified NEW subset without writing signoff or human decisions", async () => {
     const { github } = await runPublisher({
-      output: agentOutput({ ...passedResult, blockingCount: 3 }),
+      output: agentOutput({ ...passedResult, blockingCount: 3, newBlockingCount: 1 }),
     });
 
+    expect(github.rest.issues.addLabels).toHaveBeenCalledExactlyOnceWith({
+      owner,
+      repo,
+      issue_number: issueNumber,
+      labels: ["ARMHumanReviewRequired"],
+    });
+    expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
       expect.objectContaining({
         state: CommitStatusState.FAILURE,
-        description: "Changes requested: 3 Blocking finding(s)",
+        description: "Changes requested: 1 NEW Blocking finding(s)",
       }),
     );
+  });
+
+  it.each([
+    { name: "Warning or Suggestion only", blockingCount: 0 },
+    { name: "Existing Blocking only", blockingCount: 2 },
+  ])("does not veto signoff or escalate $name", async ({ blockingCount }) => {
+    const { github } = await runPublisher({
+      output: agentOutput({ ...passedResult, blockingCount }),
+    });
+    expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+      expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+    );
+    expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+    expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+  });
+
+  it("does not clear an unresolved escalation or changes request on a clean or downgraded rerun", async () => {
+    const github = createPublisherGithub();
+    github.rest.pulls.get.mockResolvedValue({
+      data: {
+        ...smallPullRequest,
+        labels: [{ name: "ARMHumanReviewRequired" }, { name: "ARMChangesRequested" }],
+      },
+    });
+    await runPublisher({ github });
+    expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+    expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { state: "closed" },
+    { head: { sha: "a".repeat(40) } },
+    { labels: [{ name: "ARMHumanReviewRequired" }] },
+  ])("does not apply stale or duplicate escalations: %j", async (change) => {
+    const github = createPublisherGithub();
+    github.rest.pulls.get.mockResolvedValue({ data: { ...smallPullRequest, ...change } });
+    await runPublisher({
+      github,
+      output: agentOutput({ ...passedResult, blockingCount: 1, newBlockingCount: 1 }),
+    });
+    expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { reviewScope: SemanticReviewScope.Scoped },
+    {
+      completion: SemanticReviewCompletion.Incomplete,
+      incompleteReason: SemanticReviewIncompleteReason.CriticUnavailable,
+    },
+  ])("does not escalate an unverified or partial result: %j", async (change) => {
+    const { github } = await runPublisher({
+      output: agentOutput({ ...passedResult, blockingCount: 1, newBlockingCount: 1, ...change }),
+    });
+    expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
   });
 
   it("publishes Manual review required for a scoped clean review", async () => {
@@ -645,9 +737,10 @@ describe("publishArmSemanticReviewStatus", () => {
 
       const { github: g } = await runPublisher({
         github,
-        output: agentOutput({ ...passedResult, blockingCount: 2 }),
+        output: agentOutput({ ...passedResult, blockingCount: 2, newBlockingCount: 2 }),
       });
       expect(publishedDescription(g)).toBe(OVER_LIMITS);
+      expect(g.rest.issues.addLabels).not.toHaveBeenCalled();
     });
 
     it.each([

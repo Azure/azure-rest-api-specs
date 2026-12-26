@@ -3,6 +3,7 @@ import { CommitStatusState, PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import { getWorkflowRunArtifactInputs } from "../../../packages/github-core/src/context.ts";
 import { getLatestCommitStatuses } from "../../../packages/github-core/src/commit-statuses.ts";
 import type { GitHubScriptArgs } from "../../../packages/github-core/src/github.ts";
+import { ARM_HUMAN_REVIEW_REQUIRED } from "./arm-auto-signoff-labels.ts";
 import {
   addSpecificationChanges,
   ARM_SEMANTIC_REVIEW_STATUS,
@@ -15,6 +16,7 @@ import {
   SemanticReviewCompletion,
   SemanticReviewScope,
   SPECIFICATION_OVER_LIMITS_REASON,
+  type PullRequestCounts,
   type SpecificationTotals,
   type EvaluatedSemanticReview,
 } from "./arm-semantic-review.ts";
@@ -53,8 +55,8 @@ function getRunStatusUrl(
 
 /**
  * Independently verifies that the PR is small enough for the reviewer to have covered all of it,
- * because the model's own `scope` is untrusted. The rules live in `arm-semantic-review.ts`; this
- * does the API calls. It costs one `pulls.get` call, which is all most PRs need. Only when the
+ * because the model's own `scope` is untrusted. The rules live in `arm-semantic-review.ts`.
+ * Reuse the PR snapshot checked for escalation. Only when the
  * PR's totals are over the limits does it list the files, page by page, and it stops as soon as
  * the `specification/` changes are over the limits.
  *
@@ -67,12 +69,8 @@ async function getOversizeReason(
   owner: string,
   repo: string,
   issueNumber: number,
+  pullRequest: PullRequestCounts,
 ): Promise<string | undefined> {
-  const { data: pullRequest } = await github.rest.pulls.get({
-    owner,
-    repo,
-    pull_number: issueNumber,
-  });
   core.info(
     `PR #${issueNumber} size: ${pullRequest.changed_files} files, ` +
       `+${pullRequest.additions} -${pullRequest.deletions} lines`,
@@ -187,6 +185,7 @@ export default async function publishArmSemanticReviewStatus({
   core.info(`Publishing for PR #${issueNumber} at ${headSha}`);
 
   let status: EvaluatedSemanticReview;
+  let escalate = false;
   try {
     const agentOutput = JSON.parse(
       await readFile(process.env.GH_AW_AGENT_OUTPUT ?? "", "utf8"),
@@ -194,7 +193,8 @@ export default async function publishArmSemanticReviewStatus({
     const result = parseSemanticReviewResult(agentOutput);
     core.info(
       `Reviewer reported: scope=${result.reviewScope}, completeness=${result.completion}, ` +
-        `incomplete reason=${result.incompleteReason}, Blocking findings=${result.blockingCount}`,
+        `incomplete reason=${result.incompleteReason}, Blocking findings=${result.blockingCount}, ` +
+        `NEW Blocking findings=${result.newBlockingCount}`,
     );
 
     status = evaluateSemanticReview(result);
@@ -205,13 +205,20 @@ export default async function publishArmSemanticReviewStatus({
       // Only a claim of a full, complete review can authorize signoff, so only that claim needs
       // verifying. A scoped or incomplete review (the oversized PRs, where the check is the most
       // expensive) is already withheld.
-      const reason = await getOversizeReason(github, core, owner, repo, issueNumber);
+      const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issueNumber });
+      const reason = await getOversizeReason(github, core, owner, repo, issueNumber, pr);
       if (reason) {
         core.info(`The reviewer claimed a full review, but ${reason}: manual review required`);
         status = {
           state: CommitStatusState.ERROR,
           description: `${MANUAL_REVIEW_DESCRIPTION_PREFIX}${reason}`,
         };
+      } else if (result.newBlockingCount > 0) {
+        // Unlike a commit status, a label is not scoped to the reviewed SHA.
+        escalate =
+          pr.state === "open" &&
+          pr.head.sha === headSha &&
+          !pr.labels.some((label) => label.name === ARM_HUMAN_REVIEW_REQUIRED);
       }
     } else {
       core.info("The reviewer did not claim a full, complete review: skipping the size check");
@@ -236,6 +243,17 @@ export default async function publishArmSemanticReviewStatus({
     return { headSha, issueNumber, statusPublished: false };
   }
   await publishStatus({ github, core }, owner, repo, headSha, targetUrl, status);
+  if (escalate) {
+    await github.rest.issues.addLabels({
+      owner,
+      repo,
+      issue_number: issueNumber,
+      labels: [ARM_HUMAN_REVIEW_REQUIRED],
+    });
+    core.info(
+      `ARM reviewer escalation: ${ARM_HUMAN_REVIEW_REQUIRED} on #${issueNumber} at ${headSha} (${targetUrl})`,
+    );
+  }
   return { headSha, issueNumber, statusPublished: true };
 }
 

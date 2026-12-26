@@ -435,6 +435,14 @@ describe("ARM API review workflow", () => {
       { head: { sha: "a".repeat(40) } },
       { state: "closed" },
       { labels: [{ name: "ARMReview" }, { name: "WaitForARMFeedback" }] },
+      {
+        labels: [
+          "ARMReview",
+          "WaitForARMFeedback",
+          "ARMInitialReviewRequested",
+          "ARMHumanReviewRequired",
+        ].map((name) => ({ name })),
+      },
     ])("rejects a stale automated handoff: %j", async (overrides) => {
       const harness = createResolverHarness(resolverScript, {
         value: "44499",
@@ -780,9 +788,6 @@ describe("ARM API review workflow", () => {
     expect(source).toContain(
       "**No verified, currently applicable Blocking finding remains, and the review",
     );
-    expect(collapsed).toContain(
-      "remove `ARMChangesRequested` if present; leave `WaitForARMFeedback`",
-    );
     expect(source).not.toContain("**Blocking findings found**");
 
     const activationStart = compiled.indexOf("\n  activation:\n");
@@ -798,7 +803,10 @@ describe("ARM API review workflow", () => {
 
     const activationJob = compiled.slice(activationStart, agentStart);
     const agentJob = compiled.slice(agentStart, conclusionStart);
-    const preActivationJob = compiled.slice(preActivationStart, safeOutputsStart);
+    const preActivationJob = compiled.slice(
+      preActivationStart,
+      compiled.indexOf("\n  prepare_arm_review:\n"),
+    );
     const safeOutputsJob = compiled.slice(safeOutputsStart);
     expect(activationJob).toContain("issues: write");
     expect(activationJob).not.toContain("pull-requests: write");

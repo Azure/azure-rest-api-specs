@@ -59,6 +59,7 @@ import {
 import { statusBadge, type CommentStatus } from "./comment-status.ts";
 import { buildSdkBreakingChangesSummary, hasSdkBreakingChanges } from "./sdk-breaking-changes.ts";
 import { TYPESPEC_SUPPRESSIONS_APPROVED_LABEL } from "../label.ts";
+import { removeLabelIfPresent } from "@azure-tools/github-core/label";
 import { reconcileBreakingChangeLabels } from "./breaking-change-labels.ts";
 import {
   MONITORED_STATUS_CHECKS,
@@ -646,12 +647,7 @@ export async function summarizeChecksImpl(
 
     for (const label of labelContext.toRemove) {
       core.info(`Removing label: ${label} from ${owner}/${repo}#${issue_number}.`);
-      await github.rest.issues.removeLabel({
-        owner: owner,
-        repo: repo,
-        issue_number: issue_number,
-        name: label,
-      });
+      await removeLabelIfPresent(github, owner, repo, issue_number, label);
     }
 
     if (labelContext.toAdd.size > 0) {

@@ -60,10 +60,17 @@ export default async function getLabelAction({ github, context, core }: GitHubSc
     context.eventName === "workflow_run"
       ? (context.payload as WebhookEvent<"workflow-run">).workflow_run
       : undefined;
+  const label =
+    context.eventName === "pull_request_target" &&
+    (context.payload.action === "labeled" || context.payload.action === "unlabeled")
+      ? (context.payload as WebhookEvent<"pull-request", "labeled" | "unlabeled">).label?.name
+      : undefined;
   core.info(
     `Universal auto-signoff trigger: ${JSON.stringify({
       eventName: context.eventName,
       action: context.payload.action,
+      label,
+      actor: context.actor,
       workflowRun: workflowRun
         ? {
             id: workflowRun.id,

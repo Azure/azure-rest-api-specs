@@ -72,6 +72,8 @@ export type SemanticReviewIncompleteReason =
 export type SemanticReviewResult = {
   /** Verified Blocking findings still applicable after reconciliation. */
   blockingCount: number;
+  /** Subset classified NEW against the pinned base, not merely newly posted. */
+  newBlockingCount: number;
   reviewScope: SemanticReviewScope;
   completion: SemanticReviewCompletion;
   incompleteReason: SemanticReviewIncompleteReason;
@@ -125,10 +127,21 @@ export function parseSemanticReviewResult(agentOutput: unknown): SemanticReviewR
   }
 
   const result = results[0];
-  if (typeof result.blocking_count !== "string" || !/^(0|[1-9]\d*)$/.test(result.blocking_count)) {
+  if (
+    typeof result.blocking_count !== "string" ||
+    !/^(0|[1-9]\d*)$/.test(result.blocking_count) ||
+    !Number.isSafeInteger(Number(result.blocking_count))
+  ) {
     throw new Error(
       `Invalid ARM semantic review Blocking count: '${String(result.blocking_count)}'`,
     );
+  }
+  if (
+    typeof result.new_blocking_count !== "string" ||
+    !/^(0|[1-9]\d*)$/.test(result.new_blocking_count) ||
+    Number(result.new_blocking_count) > Number(result.blocking_count)
+  ) {
+    throw new Error("Invalid ARM semantic review NEW Blocking count");
   }
   if (result.scope !== SemanticReviewScope.Full && result.scope !== SemanticReviewScope.Scoped) {
     throw new Error(`Invalid ARM semantic review scope: '${String(result.scope)}'`);
@@ -164,6 +177,7 @@ export function parseSemanticReviewResult(agentOutput: unknown): SemanticReviewR
 
   return {
     blockingCount: Number(result.blocking_count),
+    newBlockingCount: Number(result.new_blocking_count),
     reviewScope: result.scope,
     completion: result.completeness,
     incompleteReason: result.incomplete_reason,
@@ -173,7 +187,7 @@ export function parseSemanticReviewResult(agentOutput: unknown): SemanticReviewR
 /**
  * Maps a validated result to the commit status to publish. The first matching rule wins:
  * incomplete, then scoped, then Blocking findings, then Passed. `success` is only reachable for
- * a full, complete review with no Blocking findings.
+ * a full, complete review with no NEW Blocking findings.
  *
  * @param result A result returned by `parseSemanticReviewResult`.
  * @returns The state and description to publish.
@@ -194,15 +208,15 @@ export function evaluateSemanticReview(result: SemanticReviewResult): EvaluatedS
       description: `${MANUAL_REVIEW_DESCRIPTION_PREFIX}scoped review requires manual signoff`,
     };
   }
-  if (result.blockingCount > 0) {
+  if (result.newBlockingCount > 0) {
     return {
       state: CommitStatusState.FAILURE,
-      description: `Changes requested: ${result.blockingCount} Blocking finding(s)`,
+      description: `Changes requested: ${result.newBlockingCount} NEW Blocking finding(s)`,
     };
   }
   return {
     state: CommitStatusState.SUCCESS,
-    description: "Passed: full review completed with no Blocking findings",
+    description: "Passed: full review completed with no NEW Blocking findings",
   };
 }
 
