@@ -905,9 +905,15 @@ Load instruction files lazily based on the file types found in Step 1:
 
 ### Step 3: Previous-Version Discovery and Breaking Change Comparison
 
-At the pinned `base.sha` from Step 1, check for prior stable and preview
-versions using the `readme.md` tags, TypeSpec `Versions` enum and service
-tree as applicable. Record Critic Input #5 now, even on the fast path:
+On the **fast path**, if no finding, classification or reconciliation decision
+needs a previous version, skip historical discovery and reads. Record
+`Previous version: Not applicable - fast path; Base SHA: <full-40-char-base-sha>`
+as Critic Input #5 using the Step 1 `base.sha`. If history becomes necessary,
+return here and replace that value before classification or dispatch.
+
+For **full reviews and any required comparison**, check for prior stable and
+preview versions at the pinned `base.sha` using the `readme.md` tags, TypeSpec
+`Versions` enum and service tree as applicable. Record Critic Input #5:
 
 - `Previous version: <path> at <full-40-char-base-sha>` — use the exact
   `specification/...` path successfully fetched at that SHA for comparison,
@@ -916,8 +922,10 @@ tree as applicable. Record Critic Input #5 now, even on the fast path:
   **only** if discovery confirms the service has no prior version. A missing
   or unreadable source is not a new service.
 
-If neither form can be verified, use the Step 5.6 recovery below before
-classifying findings. For **full reviews only**:
+If a required comparison lacks a verified baseline or confirmed new-service
+declaration, use the Step 5.6 recovery before classifying findings.
+
+For **full reviews only**:
 
 - Compare modified specs against the recorded source when present. Diff OpenAPI
   schemas and review TypeSpec `@added`, `@removed` and `@typeChangedFrom`
@@ -1103,10 +1111,12 @@ report for the agreed posting set (even when empty), reviewed files,
 (including overflow rows), prior failures, considered-and-declined candidates,
 graph status and iteration number.
 
-If Input #5 is missing, differs from the Step 3 record or lacks the exact
-40-character Step 1 base SHA, repeat Step 3 discovery and repair the request
-before dispatch, without advancing the iteration. If the baseline remains
-unavailable, record `completeness: incomplete` with
+If Input #5 is missing, differs from the Step 3 record, lacks the exact
+40-character Step 1 base SHA or no longer applies, repair it without
+advancing the iteration.
+Rebuild the fast-path form without historical reads only while the shared
+preflight still permits it. Otherwise repeat Step 3 discovery. If a required
+baseline remains unavailable, record `completeness: incomplete` with
 `incomplete_reason: required-evidence-unavailable`, call `report_incomplete`
 and stop. This is not a failed Critic dispatch.
 
@@ -1652,6 +1662,16 @@ to reopen their repository paths from the checkout-free workspace.
 ### Critic input template
 
 {{#runtime-import .github/agents/protocols/arm-api-review-critic-inputs.template.md}}
+
+### Fast-path extension to Input #5 in the protocol and template
+
+`Previous version: Not applicable - fast path; Base SHA: <full-40-char-base-sha>`
+is an explicit third form, not a missing input or a new service. Verify the
+pinned base SHA, fast-path eligibility from the diff, `graph-mode: fast-path`
+in Input #9 and that no finding, classification or reconciliation decision
+requires history. Only then skip previous-version reads and perform all
+other checks. Reject this form if any condition fails; request the required
+Step 3 evidence rather than approving an unsupported classification.
 
 Use only read-only tools. Return the verdict format required by the protocol.
 If any required instruction file, input, or evidence is unavailable, return an
