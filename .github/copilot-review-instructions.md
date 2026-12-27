@@ -299,7 +299,8 @@ After posting comments:
   for human judgment, even if `ARMSignedOff` is present. An ARM reviewer
   can confirm `ARMChangesRequested`. Never grant or revoke sign-off yourself.
 - Warning, Suggestion, Existing Blocking and unverified findings do not trigger
-  escalation or change sign-off. Do not clear a hold after a fix or downgrade.
+  escalation. Existing blockers still prevent automatic sign-off. Do not clear
+  a hold after a fix or downgrade.
   Leave `WaitForARMFeedback` reconciliation to Summarize Checks. Follow the
   [human decision policy](../documentation/validation/arm-auto-signoff.md).
 

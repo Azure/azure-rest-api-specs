@@ -142,6 +142,12 @@ describe("updateLabels", () => {
 });
 
 describe("updateLabelsImpl", () => {
+  const passingStatuses = [
+    { context: "ARM Semantic Review", state: "success" },
+    { context: "Swagger LintDiff", state: "success" },
+    { context: "Swagger Avocado", state: "success" },
+  ];
+
   it.each([
     { labels: ["ARMReview", "ARMChangesRequested"] },
     { labels: ["ARMReview", "ARMHumanReviewRequired"] },
@@ -153,6 +159,9 @@ describe("updateLabelsImpl", () => {
     "checks live ownership and vetoes before applying a delayed grant: %j",
     async ({ labels, sha, state, grant }) => {
       const github = createMockGithub();
+      github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+        data: { statuses: passingStatuses, total_count: passingStatuses.length },
+      });
       github.rest.pulls.get.mockResolvedValue({
         data: {
           state: state ?? "open",
@@ -179,6 +188,44 @@ describe("updateLabelsImpl", () => {
     },
   );
 
+  it.each([
+    { grant: true, context: "ARM Semantic Review", state: "pending" },
+    { grant: true, context: "Swagger LintDiff", state: "failure" },
+    { grant: true, context: "Swagger Avocado", state: "pending" },
+    { grant: false, context: "ARM Semantic Review", state: "success" },
+  ])("skips a stale same-head signoff action: %j", async ({ grant, context, state }) => {
+    const github = createMockGithub();
+    const approval = ["ARMSignedOff", "ARMAutoSignedOff"];
+    const labels = grant ? ["ARMReview"] : ["ARMReview", ...approval];
+    github.rest.pulls.get.mockResolvedValue({
+      data: { state: "open", head: { sha: fullGitSha }, labels: labels.map((name) => ({ name })) },
+    });
+    github.rest.actions.listWorkflowRunArtifacts.mockResolvedValue({
+      data: { artifacts: approval.map((name) => ({ name: `label-${name}=${grant}` })) },
+    });
+    const statuses = passingStatuses.map((s) => (s.context === context ? { context, state } : s));
+    github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+      data: { statuses, total_count: statuses.length },
+    });
+
+    await updateLabelsImpl({
+      owner: "owner",
+      repo: "repo",
+      head_sha: fullGitSha,
+      issue_number: 123,
+      run_id: 456,
+      github,
+      core: createMockCore(),
+    });
+
+    expect(github.rest.pulls.get).toHaveBeenCalledOnce();
+    expect(github.rest.repos.getCombinedStatusForRef).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ ref: fullGitSha }),
+    );
+    expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+    expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+  });
+
   it("does not revoke a human takeover after the automation marker has been removed", async () => {
     const github = createMockGithub();
     github.rest.pulls.get.mockResolvedValue({
@@ -198,6 +245,7 @@ describe("updateLabelsImpl", () => {
       github,
       core: createMockCore(),
     });
+    expect(github.rest.repos.getCombinedStatusForRef).not.toHaveBeenCalled();
     expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
   });
 

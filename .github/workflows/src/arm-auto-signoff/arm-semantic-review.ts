@@ -187,7 +187,7 @@ export function parseSemanticReviewResult(agentOutput: unknown): SemanticReviewR
 /**
  * Maps a validated result to the commit status to publish. The first matching rule wins:
  * incomplete, then scoped, then Blocking findings, then Passed. `success` is only reachable for
- * a full, complete review with no NEW Blocking findings.
+ * a full, complete review with no Blocking findings.
  *
  * @param result A result returned by `parseSemanticReviewResult`.
  * @returns The state and description to publish.
@@ -208,15 +208,15 @@ export function evaluateSemanticReview(result: SemanticReviewResult): EvaluatedS
       description: `${MANUAL_REVIEW_DESCRIPTION_PREFIX}scoped review requires manual signoff`,
     };
   }
-  if (result.newBlockingCount > 0) {
+  if (result.blockingCount > 0) {
     return {
       state: CommitStatusState.FAILURE,
-      description: `Changes requested: ${result.newBlockingCount} NEW Blocking finding(s)`,
+      description: `Changes requested: ${result.blockingCount} Blocking finding(s)`,
     };
   }
   return {
     state: CommitStatusState.SUCCESS,
-    description: "Passed: full review completed with no NEW Blocking findings",
+    description: "Passed: full review completed with no Blocking findings",
   };
 }
 

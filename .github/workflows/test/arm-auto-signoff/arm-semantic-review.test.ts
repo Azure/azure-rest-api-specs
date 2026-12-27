@@ -220,7 +220,7 @@ describe("evaluateSemanticReview", () => {
   it("passes when a full, complete review has no Blocking findings", () => {
     expect(evaluateSemanticReview(passedResult)).toEqual({
       state: CommitStatusState.SUCCESS,
-      description: "Passed: full review completed with no NEW Blocking findings",
+      description: "Passed: full review completed with no Blocking findings",
     });
   });
 
@@ -229,7 +229,7 @@ describe("evaluateSemanticReview", () => {
       evaluateSemanticReview({ ...passedResult, blockingCount: 3, newBlockingCount: 2 }),
     ).toEqual({
       state: CommitStatusState.FAILURE,
-      description: "Changes requested: 2 NEW Blocking finding(s)",
+      description: "Changes requested: 3 Blocking finding(s)",
     });
   });
 
@@ -510,7 +510,7 @@ describe("publishArmSemanticReviewStatus", () => {
       sha: headSha,
       state: CommitStatusState.SUCCESS,
       context: ARM_SEMANTIC_REVIEW_STATUS,
-      description: "Passed: full review completed with no NEW Blocking findings",
+      description: "Passed: full review completed with no Blocking findings",
       target_url: `${runUrl}/attempts/${runAttempt}`,
     });
     expect(github.rest.actions.listWorkflowRunArtifacts).toHaveBeenCalledOnce();
@@ -537,20 +537,20 @@ describe("publishArmSemanticReviewStatus", () => {
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
       expect.objectContaining({
         state: CommitStatusState.FAILURE,
-        description: "Changes requested: 1 NEW Blocking finding(s)",
+        description: "Changes requested: 3 Blocking finding(s)",
       }),
     );
   });
 
   it.each([
-    { name: "Warning or Suggestion only", blockingCount: 0 },
-    { name: "Existing Blocking only", blockingCount: 2 },
-  ])("does not veto signoff or escalate $name", async ({ blockingCount }) => {
+    { name: "Warning or Suggestion only", blockingCount: 0, state: CommitStatusState.SUCCESS },
+    { name: "Existing Blocking only", blockingCount: 1, state: CommitStatusState.FAILURE },
+  ])("publishes $state without escalating $name", async ({ blockingCount, state }) => {
     const { github } = await runPublisher({
       output: agentOutput({ ...passedResult, blockingCount }),
     });
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
-      expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      expect.objectContaining({ state }),
     );
     expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
     expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();

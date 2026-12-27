@@ -32,6 +32,7 @@ jobs:
       actions: read
       contents: read
       pull-requests: write
+      statuses: read
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion != 'skipped' &&

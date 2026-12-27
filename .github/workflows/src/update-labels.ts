@@ -11,11 +11,9 @@ import type {
   GitHubScriptArgs,
   WebhookEvent,
 } from "../../packages/github-core/src/github.ts";
-import {
-  ArmAutoSignoffLabel,
-  autoSignoffMarkers,
-  labelsAllowAutoSignoff,
-} from "./arm-auto-signoff/arm-auto-signoff-labels.ts";
+import { LabelAction } from "../../packages/github-core/src/label.ts";
+import { ArmAutoSignoffLabel } from "./arm-auto-signoff/arm-auto-signoff-labels.ts";
+import { getLabelActionImpl } from "./arm-auto-signoff/arm-universal-auto-signoff.ts";
 
 export default async function updateLabels({ github, context, core }: GitHubScriptArgs) {
   const { owner, repo, head_sha, issue_number, run_id } =
@@ -147,27 +145,26 @@ export async function updateLabelsImpl({
   const pullRequestUrl = `https://github.com/${owner}/${repo}/pull/${issue_number}`;
   core.info(`pull request url: ${pullRequestUrl}`);
 
-  // Universal's artifacts can arrive after a review, a new push or a human takeover.
-  const approval = ArmAutoSignoffLabel.ArmSignedOff;
-  const signoffLabels = [approval, ...autoSignoffMarkers];
-  const granting = signoffLabels.some((name) => labelsToAdd.includes(name));
-  if (granting || signoffLabels.some((name) => labelsToRemove.includes(name))) {
-    const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
-    const live = pr.labels.map((label) => label.name);
-    const manual =
-      live.includes(approval) && !autoSignoffMarkers.some((name) => live.includes(name));
-    const retained = (name: string) =>
-      (live.includes(name) || labelsToAdd.includes(name)) && !labelsToRemove.includes(name);
+  // A rerun can change eligibility even on the same head. Recompute Universal's whole
+  // decision so a delayed or partial batch cannot leave an approval without its marker.
+  const managed = Object.values(ArmAutoSignoffLabel);
+  if (managed.some((name) => labelsToAdd.includes(name) || labelsToRemove.includes(name))) {
+    const { labelActions } = await getLabelActionImpl({
+      owner,
+      repo,
+      head_sha,
+      issue_number,
+      github,
+      core,
+    });
     if (
-      pr.state !== "open" ||
-      pr.head.sha !== head_sha ||
-      manual ||
-      (granting && !labelsAllowAutoSignoff(live)) ||
-      (retained(approval) && !autoSignoffMarkers.some(retained))
+      managed.some(
+        (name) =>
+          labelsToAdd.includes(name) !== (labelActions[name] === LabelAction.Add) ||
+          labelsToRemove.includes(name) !== (labelActions[name] === LabelAction.Remove),
+      )
     ) {
-      core.info(
-        `Skipping stale ARM signoff artifacts for #${issue_number} at ${head_sha}: ${JSON.stringify(live)}`,
-      );
+      core.info(`Skipping stale ARM signoff artifacts for #${issue_number} at ${head_sha}`);
       return;
     }
   }

@@ -101,8 +101,9 @@ update-labels                  apply Universal's label artifacts
                                dispatch route: explicitly dispatch Summarize Checks)
 ```
 
-Update Labels rechecks the live PR head, approval ownership and label vetoes before applying
-delayed sign-off artifacts. GitHub does not support atomic compare-and-set for labels.
+Update Labels reruns Universal's decision on the live PR head, labels and latest commit statuses
+before applying a delayed grant or revocation. It skips the whole sign-off batch if the actions
+no longer match. GitHub does not support atomic compare-and-set for labels.
 Summarize Checks also reconciles a concurrent automated grant against reviewer feedback.
 Universal dispatches Update Labels for an escalation even with no sign-off changes, so the
 merge gate is refreshed after the reviewer's `GITHUB_TOKEN` write.
@@ -241,9 +242,9 @@ retired workflow. They are always removed.
 ## Status contract
 
 The trusted publication job validates `new_blocking_count` as a subset of `blocking_count`
-after reconciliation. Only the NEW subset can produce `Changes requested:`. For a full,
-complete review it adds `ARMHumanReviewRequired` on the open, reviewed head while the
-attempt owns the pending status. The agent has no label tools. A later success does not
+after reconciliation. Any active Blocking finding produces `Changes requested:` for a full,
+complete review. Only the NEW subset triggers `ARMHumanReviewRequired` on the open, reviewed
+head while the attempt owns the pending status. The agent has no label tools. A later success does not
 clear the hold, and Universal does not recreate it from an old failure after human resolution.
 See the [state transitions, on-call queue and evidence policy](../../../../documentation/validation/arm-auto-signoff.md).
 

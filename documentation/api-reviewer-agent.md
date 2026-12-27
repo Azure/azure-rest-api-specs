@@ -632,7 +632,8 @@ After posting review comments, the agent can also propose label changes on the P
 - An ARM reviewer who confirms that changes are required can add
   `ARMChangesRequested`. Summarize Checks reconciles `WaitForARMFeedback`.
 - Warning, Suggestion, Existing Blocking, clarification-only and unverified
-  findings do not trigger escalation or change sign-off. A human must
+  findings do not trigger escalation. Existing Blocking findings still prevent
+  the semantic check from passing, without overriding manual approval. A human must
   [record the resolution](validation/arm-auto-signoff.md#record-a-human-decision)
   before removing an existing hold.
 
