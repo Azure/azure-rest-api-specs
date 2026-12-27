@@ -83,11 +83,6 @@ model DrillProperties {
   @visibility(Lifecycle.Read)
   executionReadinessState?: ExecutionReadinessState;
 
-  @doc("Readiness for a FailoverWithoutFaultInjection run. NeedsAttention = failover-blocking issue; FI-only issues are ignored.")
-  @added(Versions.v2027_01_31_preview)
-  @visibility(Lifecycle.Read)
-  failoverExecutionReadinessState?: ExecutionReadinessState;
-
   @doc("RBAC setup mode.")
   rbacSetupMode?: RBACSetupMode;
 
@@ -217,6 +212,11 @@ model RegionalDrillProperties extends DrillProperties {
   @added(Versions.v2026_08_31_preview)
   @visibility(Lifecycle.Create, Lifecycle.Read)
   drillType: DrillType.Regional;
+
+  @doc("Readiness for a FailoverWithoutFaultInjection run. NeedsAttention = failover-blocking issue; FI-only issues are ignored.")
+  @added(Versions.v2027_01_31_preview)
+  @visibility(Lifecycle.Read)
+  failoverExecutionReadinessState?: ExecutionReadinessState;
 }
 
 /**

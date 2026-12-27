@@ -6770,11 +6770,6 @@
           "description": "Readiness state of the Drill.",
           "readOnly": true
         },
-        "failoverExecutionReadinessState": {
-          "$ref": "#/definitions/ExecutionReadinessState",
-          "description": "Readiness for a FailoverWithoutFaultInjection run. NeedsAttention = failover-blocking issue; FI-only issues are ignored.",
-          "readOnly": true
-        },
         "rbacSetupMode": {
           "$ref": "#/definitions/RBACSetupMode",
           "description": "RBAC setup mode."
@@ -7512,7 +7507,7 @@
         },
         "executionType": {
           "$ref": "#/definitions/DrillExecutionType",
-          "description": "Execution type of this run, copied from the Start request.",
+          "description": "Execution type of this run. Runs started without an executionType report FailoverWithFaultInjection.",
           "readOnly": true
         }
       },
@@ -11859,6 +11854,13 @@
     "RegionalDrillProperties": {
       "type": "object",
       "description": "Definition of Regional Drill properties.",
+      "properties": {
+        "failoverExecutionReadinessState": {
+          "$ref": "#/definitions/ExecutionReadinessState",
+          "description": "Readiness for a FailoverWithoutFaultInjection run. NeedsAttention = failover-blocking issue; FI-only issues are ignored.",
+          "readOnly": true
+        }
+      },
       "allOf": [
         {
           "$ref": "#/definitions/DrillProperties"
