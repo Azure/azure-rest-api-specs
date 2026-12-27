@@ -131,7 +131,7 @@ on:
               !pull.labels.some(label => label.name === "ARMReview") ||
               !pull.labels.some(label => label.name === "WaitForARMFeedback") ||
               pull.labels.some(label => [
-                "NotReadyForARMReview", "ARMChangesRequested", "ARMManualSignoffRequired",
+                "NotReadyForARMReview", "ARMChangesRequested", "ARMFeedbackDelivered", "ARMManualSignoffRequired",
                 "ARMSignedOff", "skip-arm-review"
               ].includes(label.name))
             ) {
@@ -633,10 +633,10 @@ are the **same in every context** and must not be allowed to drift:
   compensate for missing verification.
 - **Default finding set** — a finding that still FAILs after the third Critic
   iteration is dropped.
-- **Label policy** — on an unsigned PR, a full, complete review that posts
-  any Critic-verified actionable finding (Blocking, Warning, or Suggestion)
-  adds `ARMChangesRequested` before removing `WaitForARMFeedback`. A clean
-  review or an unavailable Critic leaves the queue label unchanged.
+- **Label policy** — reserve `ARMChangesRequested` for verified Blocking
+  findings. Record verified Warning/Suggestion-only feedback with
+  `ARMFeedbackDelivered`, not a sign-off veto. Record the result before
+  removing `WaitForARMFeedback`. Clean or unverified reviews keep the queue.
 
 Exactly **three** things differ, by design:
 
@@ -1165,6 +1165,8 @@ Approval labels observed: `<exact-label-1>`, `<exact-label-2>`.
 
 <findings on unchanged files -- include only when a finding cannot be anchored to the PR diff; omit otherwise>
 
+<ARMFeedbackDelivered: full-40-char-session-sha -- include only for Step 7 non-blocking delivery; omit otherwise>
+
 _posted-by: arm-api-reviewer-agent | rule: summary | category: summary | severity: <highest-posted-severity-or-suggestion> | classification: <new-if-any-new-finding-else-existing> | critic: pass|warn|unknown | head-sha: <full-40-char-session-sha>_
 ```
 
@@ -1437,10 +1439,10 @@ exclude verified addressed exceptions, but keep resolved-but-unfixed or
 unapproved violations active. Resolution alone does not clear a request.
 
 - **The review is scoped or incomplete** → leave
-  `WaitForARMFeedback`, `ARMChangesRequested`, and `ARMSignedOff` unchanged,
+  `WaitForARMFeedback`, `ARMChangesRequested`, `ARMFeedbackDelivered`, and `ARMSignedOff` unchanged,
   even when Blocking findings were identified. The PR remains in its existing
   queue state for manual review or a retry.
-- **Critic unavailable** (every dispatch attempt failed) → leave all three
+- **Critic unavailable** (every dispatch attempt failed) → leave all ARM review
   labels unchanged, **even when Blocking findings were queued**. Those findings
   still publish at their original severity, but nothing independently verified
   them, so the run must not move the human ARM review queue on unverified
@@ -1448,23 +1450,28 @@ unapproved violations active. Resolution alone does not clear a request.
   signals the reviewer to look.
 - **The review is full and complete, and at least one verified, currently
   applicable Blocking finding remains** (including `SKIP-COVERED`, `POST-NEW`,
-  and `RESOLVE-AND-REPOST`) → request changes as described below.
+  and `RESOLVE-AND-REPOST`) → add `ARMChangesRequested`, then remove
+  `WaitForARMFeedback` and any superseded `ARMFeedbackDelivered`.
 - **No verified, currently applicable Blocking finding remains, and the review
   is full and complete**:
-  - If `ARMSignedOff` is present, leave labels unchanged. Non-blocking feedback
-    must not override sign-off or trigger escalation.
+  - If `ARMSignedOff` or `ARMManualSignoffRequired` is present, leave labels
+    unchanged. Never clear a human change request or manual review hold.
   - Otherwise, if Step 6 publishes at least one Critic-verified actionable
-    **Warning or Suggestion** (`POST-NEW` or `RESOLVE-AND-REPOST`), request
-    changes. Do not include these findings in Step 8's `blocking_count`.
-  - If nothing was posted, preserve any request for still-active feedback.
-    A summary, clarification, reply, resolution, or overflow count is not a
-    posted finding. If no active feedback remains, remove `ARMChangesRequested`
-    if present; leave `WaitForARMFeedback` and `ARMSignedOff` unchanged.
+    **Warning or Suggestion** (`POST-NEW` or `RESOLVE-AND-REPOST`), include
+    `ARMFeedbackDelivered: <full-40-char-session-sha>` on its own plain-text
+    line immediately before the review footer, substituting the reviewed SHA.
+    Add `ARMFeedbackDelivered`, then remove `WaitForARMFeedback`. Never add
+    `ARMChangesRequested` for these findings. Step 8's `blocking_count` is `"0"`.
+  - If nothing was posted, leave `WaitForARMFeedback` unchanged. A summary,
+    clarification, reply, resolution, or overflow count is not a posted finding.
+  - If a prior automated Blocking request is verified to be fully addressed,
+    remove `ARMChangesRequested` if present; leave `WaitForARMFeedback`
+    unchanged unless recording non-blocking delivery above.
 
-To request changes, use `add-labels` to add `ARMChangesRequested` first,
-then `remove-labels` to remove `WaitForARMFeedback` if present. Skip redundant
-writes. Never remove the queue label on its own: Summarize Checks restores
-it unless `ARMChangesRequested` or `ARMSignedOff` is present.
+Use `add-labels` before `remove-labels`, skipping redundant writes. Never
+remove the queue label on its own. Summarize Checks matches the delivery
+label to the submitted review on the current head; the label does not grant
+or prevent sign-off.
 
 These rules are **exhaustive**. Do not invent additional exceptions from PR
 metadata: draft status, a `[Test]` or `[Do-Not-Merge]` title, a revert, a
@@ -1529,8 +1536,8 @@ The review-body block order is fixed and must be emitted exactly as: the
 "Reviewed PR" line, the "Critic verification" line, the Critic-unavailable
 caution block when applicable, the scoped-review disclosure when applicable,
 "Approval labels observed", the overflow disclosure when applicable, the counts
-table, the one-sentence summary, then findings on unchanged files when
-applicable. Placing the scope disclosure after the approval labels or after the
+table, the one-sentence summary, findings on unchanged files when applicable,
+then the Step 7 delivery line when applicable. Placing the scope disclosure after the approval labels or after the
 counts table is a template violation even when its content is correct.
 
 Always end the review body with the standard footer marker -- a single italic

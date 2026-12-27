@@ -67,12 +67,19 @@ publication failure diagnostic.
 
 ## ARM review labels
 
-For a full, complete PR review, **add `ARMChangesRequested` before removing
-`WaitForARMFeedback`** when at least one Critic-verified actionable finding is
-posted, whether Blocking, Warning, or Suggestion. Summarize Checks restores
-the queue label without `ARMChangesRequested` or `ARMSignedOff`. Never change
-sign-off labels or request changes for non-blocking feedback on an already
-signed-off PR.
+For a full, complete PR review, record the result **before** removing
+`WaitForARMFeedback`:
+
+- A Critic-verified Blocking finding warrants `ARMChangesRequested`.
+- For Critic-verified actionable Warnings or Suggestions only, **never** add
+  `ARMChangesRequested`: it vetoes auto-signoff. Include the plain-text line
+  `ARMFeedbackDelivered: <full-40-char-session-sha>` immediately before the
+  summary footer, substituting the reviewed SHA. Submit the `COMMENT` review
+  at that commit, then add `ARMFeedbackDelivered`. Summarize Checks requires
+  both the label and the matching review on the current head. Neither grants
+  sign-off. Skip this transition on a signed-off PR or manual sign-off hold.
+
+Never change sign-off labels or clear a human change request.
 
 In interactive mode, propose the pair only for a plan that includes a
 Critic-verified `POST-NEW` or `RESOLVE-AND-REPOST` finding. Apply it only

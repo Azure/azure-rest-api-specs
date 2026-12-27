@@ -106,7 +106,8 @@ the default branch and may not appear in the PR Checks tab.
 | Label                 | Effect                                                                                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `skip-arm-review`     | Opts out of automated ARM API review for this PR                                                                                                                         |
-| `ARMChangesRequested` | Records actionable, Critic-verified feedback, including Warnings and Suggestions. The workflow also counts verified Blocking findings still active on re-review.         |
+| `ARMChangesRequested`  | A change is required before sign-off. The reviewer uses this only for verified Blocking findings, including active blockers on re-review. |
+| `ARMFeedbackDelivered` | Verified Warnings or Suggestions were posted for the current head. Feedback is complete, but sign-off is still required. |
 | `WaitForARMFeedback`  | Gates automated reviews. A clean, scoped, incomplete, or Critic-unavailable review leaves it unchanged.                                                                   |
 
 ### Opting out
@@ -147,7 +148,7 @@ The reviewer runs in two contexts: the unattended GitHub Actions workflow and
 the interactive **ARM API Reviewer** in Visual Studio Code or the GitHub Copilot
 app. Both contexts apply the same rule sources, overall output limit, severity
 policy, and default finding set. PR reviews also share the same
-`ARMChangesRequested` label policy. Local reviews never post comments or change
+ARM review label policy. Local reviews never post comments or change
 labels.
 
 Four consequences worth knowing as an author or reviewer:
@@ -166,7 +167,8 @@ Four consequences worth knowing as an author or reviewer:
   finding should move the ARM review queue.
 - **Both paths keep a clean review in the queue.** Neither removes
   `WaitForARMFeedback` just because a review ran. When a review posts
-  verified actionable feedback, it records `ARMChangesRequested` first.
+  verified actionable feedback, it records whether changes are required or
+  only non-blocking feedback was delivered before leaving the queue.
   See [Updating PR Labels](#updating-pr-labels).
 
 The automated workflow is maintained in both repositories. Changes must be
@@ -535,11 +537,12 @@ gh api repos/Azure/azure-rest-api-specs/pulls/{pr}/comments --paginate \
   --jq '[.[] | select(.body | contains("posted-by: arm-api-reviewer-agent"))] | length'
 ```
 
-**Find PRs with agent comments (requires iterating PR numbers or using
-the search API):**
+**Find PRs with outstanding change requests or non-blocking feedback:**
 
 ```bash
 gh search prs --repo Azure/azure-rest-api-specs --label ARMChangesRequested \
+  --json number,title --limit 50
+gh search prs --repo Azure/azure-rest-api-specs --label ARMFeedbackDelivered \
   --json number,title --limit 50
 ```
 
@@ -622,22 +625,27 @@ You confirm the plan before any comments are posted, resolved, or replied to.
 For a full, complete review of an unsigned PR, the interactive agent proposes
 the following changes and waits for your explicit approval:
 
-- If you post at least one Critic-verified actionable finding (**Blocking,
-  Warning, or Suggestion**), add `ARMChangesRequested` first. Remove
-  `WaitForARMFeedback` only once `ARMChangesRequested` is present. Without
-  that label or `ARMSignedOff`, Summarize Checks puts the PR back in the queue.
+- If you post a Critic-verified **Blocking** finding, add `ARMChangesRequested`,
+  then remove `WaitForARMFeedback`. This prevents auto-signoff.
+- If you post only verified **Warnings or Suggestions** and there is no
+  manual sign-off hold, the review body records `ARMFeedbackDelivered: <reviewed head SHA>`
+  before its footer. Add `ARMFeedbackDelivered`, then remove `WaitForARMFeedback`.
+  You do not need to clear this label for auto-signoff.
 - If no finding is posted, including when you select only replies,
   clarifications, or resolutions, leave the queue unchanged. A review summary
   alone does not count. Scoped, incomplete, and Critic-unavailable reviews
   also leave the labels unchanged.
 
 The unattended workflow follows the same order without waiting for approval.
-On re-review it also accounts for active prior findings and removes a stale
-`ARMChangesRequested` only after a reliable full review finds none remaining.
-Warnings and Suggestions do not count as Blocking findings for ARM Semantic
-Review, but `ARMChangesRequested` prevents new auto-signoff until cleared.
-Neither path changes sign-off labels or requests changes for non-blocking
-feedback on a PR that already has `ARMSignedOff`.
+On re-review it also counts active prior blockers and clears an automated
+change request only after verifying that its blockers have been addressed.
+Neither path changes sign-off labels or overrides a human change request.
+
+Summarize Checks keeps the PR off the queue only while the delivery label
+matches a submitted review on the current head. A new commit without matching
+feedback can queue a fresh review. `ARMFeedbackDelivered` is not approval:
+the PR still needs `ARMSignedOff`. A passing semantic review alone does not
+mean feedback was posted.
 
 ## Suppression Continuity Analysis
 
@@ -752,7 +760,7 @@ The agent **does**:
 - Detect breaking changes between API versions
 - Review local files and uncommitted changes in the active workspace or project
 - Post review comments on PRs (with your approval)
-- Propose and apply PR label changes (`ARMChangesRequested` / `WaitForARMFeedback`) with your approval
+- Propose and apply ARM review label changes with your approval
 
 The agent **does not**:
 

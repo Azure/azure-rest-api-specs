@@ -18,6 +18,13 @@ Summary evaluation reads the live PR and rechecks its head, draft state, and lab
 snapshot before applying label actions; a changed snapshot is left for the next
 evaluation instead of applying an obsolete decision.
 
+`ARMFeedbackDelivered` records verified Warning/Suggestion-only feedback. It neither
+grants nor vetoes sign-off. Summarize Checks validates the label against a submitted
+`COMMENT` review by the workflow, Copilot reviewer, or a repository collaborator,
+member or owner. Both the review commit and the `ARMFeedbackDelivered: <SHA>` line
+must match the current head. Without a match the PR can queue again. An explicit
+manual review hold, change request, or sign-off supersedes the delivery label.
+
 The handoff checks the live PR/head, draft and hold labels, then reads the current head's
 `ARM Semantic Review` status. Any existing status prevents another automatic attempt on
 that head: pending reservations, passing reviews, changes requested, incomplete or cancelled

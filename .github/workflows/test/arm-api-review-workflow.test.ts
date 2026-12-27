@@ -435,6 +435,14 @@ describe("ARM API review workflow", () => {
       { head: { sha: "a".repeat(40) } },
       { state: "closed" },
       { labels: [{ name: "ARMReview" }, { name: "WaitForARMFeedback" }] },
+      {
+        labels: [
+          "ARMReview",
+          "WaitForARMFeedback",
+          "ARMInitialReviewRequested",
+          "ARMFeedbackDelivered",
+        ].map((name) => ({ name })),
+      },
     ])("rejects a stale automated handoff: %j", async (overrides) => {
       const harness = createResolverHarness(resolverScript, {
         value: "44499",
@@ -866,7 +874,7 @@ describe("ARM API review posting reliability", () => {
 
     expect(source).toContain("These rules are **exhaustive**.");
     expect(source).toContain(
-      "The review is scoped or incomplete** → leave `WaitForARMFeedback`, `ARMChangesRequested`, and `ARMSignedOff` unchanged",
+      "The review is scoped or incomplete** → leave `WaitForARMFeedback`, `ARMChangesRequested`, `ARMFeedbackDelivered`, and `ARMSignedOff` unchanged",
     );
     expect(source).toContain(
       "No verified, currently applicable Blocking finding remains, and the review is full and complete",
@@ -966,7 +974,7 @@ describe("ARM API review posting reliability", () => {
     // the compensating control: unverified Blocking findings still publish, but
     // they must not move the human ARM review queue.
     expect(source).toContain(
-      "leave all three labels unchanged, **even when Blocking findings were queued**",
+      "leave all ARM review labels unchanged, **even when Blocking findings were queued**",
     );
   });
 
