@@ -9,6 +9,7 @@ import {
   getSemanticReviewOutcome,
   addSpecificationChanges,
   checkPullRequestSize,
+  parseCriticVerdict,
   parseSemanticReviewResult,
   SemanticReviewCompletion,
   SemanticReviewIncompleteReason,
@@ -31,6 +32,123 @@ const headSha = "0123456789abcdef0123456789abcdef01234567";
 const runId = 456;
 const runAttempt = 1;
 const runUrl = "https://github.com/Azure/azure-rest-api-specs/actions/runs/456";
+const criticVerdict =
+  "critic-verdict: finding=pass | graph=na | reconciliation=pass | coverage=approve | iteration=1 | pr=Azure/azure-rest-api-specs#123";
+
+function criticLog(result = passedResult) {
+  return runtimeLog([...criticAttempt(result.criticVerdict), recording(result)]);
+}
+
+function recording(result: SemanticReviewResult) {
+  return {
+    type: "tool.execution_start",
+    data: {
+      toolName: "safeoutputs-record_arm_semantic_review",
+      toolCallId: "record",
+      arguments: {
+        blocking_count: String(result.blockingCount),
+        new_blocking_count: String(result.newBlockingCount),
+        scope: result.reviewScope,
+        completeness: result.completion,
+        incomplete_reason: result.incompleteReason,
+        critic_verdict: result.criticVerdict,
+      },
+    },
+  };
+}
+
+function criticResponse(marker = criticVerdict) {
+  const verdict = parseCriticVerdict(marker);
+  const display = (value: string) =>
+    value === "na" ? "N/A" : value.replaceAll("-", " ").toUpperCase();
+  return (
+    `<!-- ${marker} -->\n\n### Verdict\n\n` +
+    `- Finding accuracy: **${display(verdict.finding)}**\n` +
+    `- Graph integrity: **${display(verdict.graph)}**\n` +
+    `- Reconciliation accuracy: **${display(verdict.reconciliation)}**\n` +
+    `- Coverage quality: **${display(verdict.coverage)}**`
+  );
+}
+
+function criticAttempt(marker = criticVerdict, id = "critic-1") {
+  return [
+    {
+      type: "tool.execution_start",
+      data: {
+        toolName: "task",
+        toolCallId: id,
+        arguments: {
+          agent_type: "arm-api-review-critic-runtime",
+          mode: "sync",
+          prompt: `Review target: ${owner}/${repo}#${issueNumber}\nSession SHA: ${headSha}`,
+        },
+      },
+    },
+    {
+      type: "subagent.started",
+      data: { toolCallId: id, agentName: "arm-api-review-critic-runtime" },
+    },
+    {
+      type: "tool.execution_complete",
+      data: {
+        toolCallId: id,
+        success: true,
+        result: { content: criticResponse(marker) },
+      },
+    },
+  ];
+}
+
+function runtimeLog(events: unknown[]) {
+  return runtimeAttempt(
+    1,
+    "review-session",
+    [...events, { type: "tool.execution_complete", data: { toolCallId: "record", success: true } }],
+    0,
+  );
+}
+
+function cliRecordEvents(result: SemanticReviewResult = passedResult) {
+  const command =
+    `safeoutputs record_arm_semantic_review --blocking_count '${result.blockingCount}' ` +
+    `--new_blocking_count '${result.newBlockingCount}' ` +
+    `--scope '${result.reviewScope}' --completeness '${result.completion}' ` +
+    `--incomplete_reason '${result.incompleteReason}' --critic_verdict '${result.criticVerdict}'`;
+  // Event shape captured from github/gh-aw's Copilot smoke run 37866304925.
+  return [
+    {
+      type: "tool.execution_start",
+      data: { toolCallId: "cli-record", toolName: "bash", arguments: { command } },
+    },
+    {
+      type: "tool.execution_complete",
+      data: {
+        toolCallId: "cli-record",
+        success: true,
+        shellExecution: { exitCode: 0 },
+        result: { content: '{"result":"success"}\n' },
+      },
+    },
+  ] as const;
+}
+
+function runtimeAttempt(attempt: number, session: string, events: unknown[], exitCode: number) {
+  return [
+    `[copilot-harness] attempt ${attempt}: process started (pid=123)`,
+    { type: "session.start", data: { sessionId: session } },
+    ...events,
+    { type: "result", sessionId: session, exitCode },
+    `[copilot-harness] attempt ${attempt}: process closed exitCode=${exitCode} duration=1s stdout=1B stderr=0B hasOutput=true`,
+    ...(exitCode === 0
+      ? [`[copilot-harness] success on attempt ${attempt}: totalDuration=1s`]
+      : []),
+  ]
+    .map(
+      (event) =>
+        `2026-01-01T00:00:00.0000000Z ${typeof event === "string" ? event : JSON.stringify(event)}`,
+    )
+    .join("\n");
+}
 
 const passedResult: SemanticReviewResult = {
   blockingCount: 0,
@@ -38,18 +156,17 @@ const passedResult: SemanticReviewResult = {
   reviewScope: SemanticReviewScope.Full,
   completion: SemanticReviewCompletion.Complete,
   incompleteReason: SemanticReviewIncompleteReason.None,
+  criticVerdict,
 };
+const recordEvent = recording(passedResult);
+const newBlocker = { ...passedResult, blockingCount: 1, newBlockingCount: 1 };
 
 function agentOutput(result: SemanticReviewResult = passedResult) {
   return {
     items: [
       {
         type: "record_arm_semantic_review",
-        blocking_count: String(result.blockingCount),
-        new_blocking_count: String(result.newBlockingCount),
-        scope: result.reviewScope,
-        completeness: result.completion,
-        incomplete_reason: result.incompleteReason,
+        ...recording(result).data.arguments,
       },
     ],
   };
@@ -65,7 +182,7 @@ const smallPullRequest = {
   deletions: 5,
 };
 
-function createPublisherGithub() {
+function createPublisherGithub(recorded = passedResult) {
   const github = createMockGithub();
   github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
     data: {
@@ -84,6 +201,12 @@ function createPublisherGithub() {
     data: {
       artifacts: [{ name: `head-sha=${headSha}` }, { name: `issue-number=${issueNumber}` }],
     },
+  });
+  github.rest.actions.listJobsForWorkflowRunAttempt.mockResolvedValue({
+    data: { jobs: [{ id: 789, name: "agent", conclusion: "success" }] },
+  });
+  github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+    data: criticLog(recorded),
   });
   // Default: small PR well within automated review limits
   github.rest.pulls.get.mockResolvedValue({ data: smallPullRequest });
@@ -197,6 +320,21 @@ describe("parseSemanticReviewResult", () => {
       value: "unknown",
       message: "Invalid ARM semantic review incomplete reason",
     },
+    {
+      field: "critic_verdict",
+      value: undefined,
+      message: "Missing or malformed final ARM Critic verdict",
+    },
+    {
+      field: "critic_verdict",
+      value: criticVerdict.replace("finding=pass", "finding=unknown"),
+      message: "Missing or malformed final ARM Critic verdict",
+    },
+    {
+      field: "critic_verdict",
+      value: criticVerdict.replace("iteration=1", "iteration=4"),
+      message: "Missing or malformed final ARM Critic verdict",
+    },
   ])("rejects an invalid $field", ({ field, value, message }) => {
     expect(() =>
       parseSemanticReviewResult({ items: [{ ...agentOutput().items[0], [field]: value }] }),
@@ -245,6 +383,7 @@ describe("evaluateSemanticReview", () => {
 
   it.each([
     SemanticReviewIncompleteReason.CriticUnavailable,
+    SemanticReviewIncompleteReason.CriticVerificationFailed,
     SemanticReviewIncompleteReason.RequiredEvidenceUnavailable,
     SemanticReviewIncompleteReason.ToolFailure,
     SemanticReviewIncompleteReason.StaleSha,
@@ -482,7 +621,7 @@ describe("publishArmSemanticReviewStatus", () => {
     { state: "pending", target_url: `${runUrl}-newer/attempts/1` },
     { state: "success", target_url: `${runUrl}/attempts/1` },
   ])("does not overwrite a superseding result or attempt: %j", async (status) => {
-    const github = createPublisherGithub();
+    const github = createPublisherGithub(newBlocker);
     github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
       data: {
         statuses: [{ context: ARM_SEMANTIC_REVIEW_STATUS, updated_at: "2026-01-01", ...status }],
@@ -492,7 +631,7 @@ describe("publishArmSemanticReviewStatus", () => {
 
     const { result } = await runPublisher({
       github,
-      output: agentOutput({ ...passedResult, blockingCount: 1, newBlockingCount: 1 }),
+      output: agentOutput(newBlocker),
     });
 
     expect(result.statusPublished).toBe(false);
@@ -523,9 +662,12 @@ describe("publishArmSemanticReviewStatus", () => {
   });
 
   it("escalates only the verified NEW subset without writing signoff or human decisions", async () => {
-    const { github } = await runPublisher({
-      output: agentOutput({ ...passedResult, blockingCount: 3, newBlockingCount: 1 }),
+    const result = { ...newBlocker, blockingCount: 3 };
+    const github = createPublisherGithub();
+    github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+      data: runtimeLog([...criticAttempt(), ...cliRecordEvents(result)]),
     });
+    await runPublisher({ github, output: agentOutput(result) });
 
     expect(github.rest.issues.addLabels).toHaveBeenCalledExactlyOnceWith({
       owner,
@@ -546,8 +688,10 @@ describe("publishArmSemanticReviewStatus", () => {
     { name: "Warning or Suggestion only", blockingCount: 0, state: CommitStatusState.SUCCESS },
     { name: "Existing Blocking only", blockingCount: 1, state: CommitStatusState.FAILURE },
   ])("publishes $state without escalating $name", async ({ blockingCount, state }) => {
+    const result = { ...passedResult, blockingCount };
     const { github } = await runPublisher({
-      output: agentOutput({ ...passedResult, blockingCount }),
+      github: createPublisherGithub(result),
+      output: agentOutput(result),
     });
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
       expect.objectContaining({ state }),
@@ -574,11 +718,11 @@ describe("publishArmSemanticReviewStatus", () => {
     { head: { sha: "a".repeat(40) } },
     { labels: [{ name: "ARMHumanReviewRequired" }] },
   ])("does not apply stale or duplicate escalations: %j", async (change) => {
-    const github = createPublisherGithub();
+    const github = createPublisherGithub(newBlocker);
     github.rest.pulls.get.mockResolvedValue({ data: { ...smallPullRequest, ...change } });
     await runPublisher({
       github,
-      output: agentOutput({ ...passedResult, blockingCount: 1, newBlockingCount: 1 }),
+      output: agentOutput(newBlocker),
     });
     expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
   });
@@ -590,15 +734,578 @@ describe("publishArmSemanticReviewStatus", () => {
       incompleteReason: SemanticReviewIncompleteReason.CriticUnavailable,
     },
   ])("does not escalate an unverified or partial result: %j", async (change) => {
+    const result = { ...newBlocker, ...change };
     const { github } = await runPublisher({
-      output: agentOutput({ ...passedResult, blockingCount: 1, newBlockingCount: 1, ...change }),
+      github: createPublisherGithub(result),
+      output: agentOutput(result),
     });
     expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
   });
 
+  describe("final Critic gate", () => {
+    it.each([
+      { name: "no final Critic", events: [recording(newBlocker)] },
+      {
+        name: "failed final Critic after a passing response",
+        events: [
+          ...criticAttempt(),
+          ...criticAttempt(
+            criticVerdict
+              .replace("finding=pass", "finding=fail")
+              .replace("iteration=1", "iteration=2"),
+            "critic-2",
+          ),
+          recording(newBlocker),
+        ],
+      },
+      {
+        name: "mismatched NEW count in the CLI recording",
+        events: [...criticAttempt(), ...cliRecordEvents({ ...newBlocker, newBlockingCount: 0 })],
+      },
+      {
+        name: "mismatched NEW count in the tool recording",
+        events: [...criticAttempt(), recording({ ...newBlocker, newBlockingCount: 0 })],
+      },
+    ])("cannot set a human hold with $name", async ({ events }) => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog(events),
+      });
+      await runPublisher({ github, output: agentOutput(newBlocker) });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+      expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+      expect(github.rest.pulls.get).not.toHaveBeenCalled();
+    });
+
+    it("accepts a matching verdict table", async () => {
+      const body =
+        `<!-- ${criticVerdict} -->\n\n### Verdict\n\n` +
+        "| Track | Verdict |\n| --- | --- |\n" +
+        "| Finding accuracy | PASS |\n| Graph integrity | N/A |\n" +
+        "| Reconciliation accuracy | PASS |\n| Coverage quality | APPROVE |\n";
+      const events = criticAttempt().map((event) =>
+        event.type === "tool.execution_complete"
+          ? { ...event, data: { ...event.data, result: { content: body } } }
+          : event,
+      );
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([...events, ...cliRecordEvents()]),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it.each([
+      "finding=fail",
+      "finding=invalidated",
+      "graph=fail-fabrication",
+      "reconciliation=fail",
+      "reconciliation=na",
+      "coverage=request-expansion",
+      "coverage=needs-discussion",
+      "unavailable",
+    ])("withholds both completed outcomes for %s", async (failure) => {
+      const field = failure.split("=")[0];
+      const marker =
+        failure === "unavailable"
+          ? failure
+          : criticVerdict.replace(new RegExp(`${field}=[^ |]+`), failure);
+      for (const blockingCount of [0, 2]) {
+        const { github } = await runPublisher({
+          output: agentOutput({ ...passedResult, blockingCount, criticVerdict: marker }),
+        });
+        expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+          expect.objectContaining({
+            state: CommitStatusState.ERROR,
+            description: "Review incomplete: critic-verification-failed",
+          }),
+        );
+        expect(github.rest.pulls.get).not.toHaveBeenCalled();
+        expect(github.rest.actions.downloadJobLogsForWorkflowRun).not.toHaveBeenCalled();
+      }
+    });
+
+    it("reads only GitHub-hosted logs from the current run attempt", async () => {
+      const { github } = await runPublisher();
+      expect(github.rest.actions.listJobsForWorkflowRunAttempt).toHaveBeenCalledExactlyOnceWith({
+        owner,
+        repo,
+        run_id: runId,
+        attempt_number: runAttempt,
+        per_page: PER_PAGE_MAX,
+      });
+      expect(github.rest.actions.downloadJobLogsForWorkflowRun).toHaveBeenCalledExactlyOnceWith({
+        owner,
+        repo,
+        job_id: 789,
+      });
+    });
+
+    it("accepts a successful CLI recording after the final Critic", async () => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([...criticAttempt(), ...cliRecordEvents()]),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it("does not mistake another CLI safe output from a real smoke run for the semantic result", async () => {
+      // Captured from github/gh-aw run 37866304925; paths/body omitted and tool ID replaced.
+      const actualEvents = [
+        {
+          type: "tool.execution_start",
+          data: {
+            toolCallId: "other-cli-output",
+            toolName: "bash",
+            arguments: {
+              command:
+                'safeoutputs set_issue_type \'{"issue_number":"aw_smoke1","issue_type":"Bug"}\'',
+            },
+          },
+        },
+        {
+          type: "tool.execution_complete",
+          data: {
+            toolCallId: "other-cli-output",
+            success: true,
+            shellExecution: { exitCode: 0 },
+            result: { content: '{"result":"success"}' },
+          },
+        },
+      ];
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([...criticAttempt(), ...actualEvents]),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
+
+    it.each([
+      "wrong output",
+      "shell expression",
+      "missing option separator",
+      "failed shell",
+      "record before Critic",
+    ])("rejects CLI recording evidence with %s", async (kind) => {
+      const [start, end] = cliRecordEvents();
+      let command = start.data.arguments.command;
+      if (kind === "wrong output")
+        command = command.replace("--blocking_count '0'", "--blocking_count '1'");
+      if (kind === "shell expression") command = `echo ignored; ${command}`;
+      if (kind === "missing option separator") command = command.replace("' --scope", "'--scope");
+      const events = [
+        { ...start, data: { ...start.data, arguments: { command } } },
+        {
+          ...end,
+          data: {
+            ...end.data,
+            shellExecution: { exitCode: kind === "failed shell" ? 1 : 0 },
+          },
+        },
+      ];
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog(
+          kind === "record before Critic"
+            ? [...events, ...criticAttempt()]
+            : [...criticAttempt(), ...events],
+        ),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
+
+    it("accepts a continued session after a failed process", async () => {
+      const completedRecord = {
+        type: "tool.execution_complete",
+        data: { toolCallId: "record", success: true },
+      };
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: [
+          runtimeAttempt(1, "review-session", criticAttempt(), 1),
+          runtimeAttempt(2, "review-session", [recordEvent, completedRecord], 0),
+        ].join("\n"),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it("allows a new Critic dispatch when the previous process was interrupted mid-dispatch", async () => {
+      const marker = criticVerdict.replace("iteration=1", "iteration=2");
+      const result = { ...passedResult, criticVerdict: marker };
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: [
+          runtimeAttempt(1, "review-session", criticAttempt().slice(0, 2), 1),
+          runtimeAttempt(
+            2,
+            "review-session",
+            [...criticAttempt(marker, "critic-2"), ...cliRecordEvents(result)],
+            0,
+          ),
+        ].join("\n"),
+      });
+      await runPublisher({ github, output: agentOutput(result) });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it("accepts a fresh successful session but does not mix its evidence with the prior session", async () => {
+      const completedRecord = {
+        type: "tool.execution_complete",
+        data: { toolCallId: "record", success: true },
+      };
+      const failedAttempt = runtimeAttempt(1, "old-session", criticAttempt(), 1);
+      for (const [events, expected] of [
+        [[...criticAttempt(), recordEvent, completedRecord], CommitStatusState.SUCCESS],
+        [[recordEvent, completedRecord], CommitStatusState.ERROR],
+      ] as const) {
+        const github = createPublisherGithub();
+        github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+          data: `${failedAttempt}\n${runtimeAttempt(2, "new-session", [...events], 0)}`,
+        });
+        await runPublisher({ github });
+        expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+          expect.objectContaining({ state: expected }),
+        );
+      }
+    });
+
+    it("ignores setup diagnostics before the native runtime session", async () => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: `2026-01-01T00:00:00.0000000Z {\npretty-printed setup diagnostics\n}\n${criticLog()}`,
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it.each([
+      {
+        name: "a passing header with a failing body",
+        body: criticResponse().replace(
+          "Reconciliation accuracy: **PASS**",
+          "Reconciliation accuracy: **FAIL**",
+        ),
+      },
+      {
+        name: "a missing verdict body",
+        body: `<!-- ${criticVerdict} -->\nCritic report.`,
+      },
+      {
+        name: "duplicate verdict tracks",
+        body: `${criticResponse()}\n- Coverage quality: **REQUEST EXPANSION**`,
+      },
+    ])("rejects $name", async ({ body }) => {
+      const events = criticAttempt().map((event) =>
+        event.type === "tool.execution_complete"
+          ? { ...event, data: { ...event.data, result: { content: body } } }
+          : event,
+      );
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([...events, recordEvent]),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
+
+    it.each([
+      {
+        name: "duplicate verdict sections",
+        body: `${criticResponse()}\n\n### Verdict\n\n- Reconciliation accuracy: **FAIL**`,
+      },
+      {
+        name: "a passing example before a failing verdict",
+        body:
+          `${criticResponse().replace("### Verdict", "```markdown\n### Verdict")}\n` +
+          "```\n\n### Verdict\n\n- Reconciliation accuracy: **FAIL**",
+      },
+      {
+        name: "a fenced verdict without an actual verdict",
+        body: `${criticResponse().replace("### Verdict", "~~~markdown\n### Verdict")}\n~~~`,
+      },
+      {
+        name: "an unterminated fenced verdict",
+        body: criticResponse().replace("### Verdict", "````markdown\n### Verdict"),
+      },
+    ])("withholds both completed outcomes for $name", async ({ body }) => {
+      for (const blockingCount of [0, 2]) {
+        const result = { ...passedResult, blockingCount };
+        const events = criticAttempt().map((event) =>
+          event.type === "tool.execution_complete"
+            ? { ...event, data: { ...event.data, result: { content: body } } }
+            : event,
+        );
+        const github = createPublisherGithub();
+        github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+          data: runtimeLog([...events, ...cliRecordEvents(result)]),
+        });
+        await runPublisher({ github, output: agentOutput(result) });
+        expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({
+            state: CommitStatusState.ERROR,
+            description: "Review incomplete: result could not be validated",
+          }),
+        );
+        expect(github.rest.pulls.get).not.toHaveBeenCalled();
+      }
+    });
+
+    it.each([
+      { fence: "```", closing: "```" },
+      { fence: "~~~", closing: "~~~~" },
+      { fence: "````", closing: "`````" },
+    ])("accepts an actual verdict outside $fence examples", async ({ fence, closing }) => {
+      const body = criticResponse().replace(
+        "### Verdict",
+        `${fence}markdown\n### Verdict\n- Finding accuracy: **FAIL**\n${closing}\n\n### Verdict`,
+      );
+      const events = criticAttempt().map((event) =>
+        event.type === "tool.execution_complete"
+          ? { ...event, data: { ...event.data, result: { content: body } } }
+          : event,
+      );
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([...events, ...cliRecordEvents()]),
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it.each([
+      {
+        name: "no dispatch",
+        events: [recordEvent],
+      },
+      {
+        name: "a quoted passing marker, not a task response",
+        events: [{ type: "assistant.message", data: { content: criticVerdict } }, recordEvent],
+      },
+      {
+        name: "a different subagent",
+        events: criticAttempt().map((event) => ({
+          ...event,
+          data: {
+            ...event.data,
+            arguments: { agent_type: "explore", prompt: criticVerdict },
+          },
+        })),
+      },
+      {
+        name: "a task that never spawned the configured Critic",
+        events: criticAttempt().filter((event) => event.type !== "subagent.started"),
+      },
+      {
+        name: "an unfinished final dispatch after an earlier success",
+        events: [...criticAttempt(), criticAttempt(criticVerdict, "critic-2")[0]],
+      },
+      {
+        name: "a failed final dispatch after an earlier success",
+        events: [
+          ...criticAttempt(),
+          ...criticAttempt(criticVerdict, "critic-2").map((event) =>
+            event.type === "tool.execution_complete"
+              ? { ...event, data: { ...event.data, success: false } }
+              : event,
+          ),
+        ],
+      },
+      {
+        name: "earlier success followed by a failed verdict",
+        events: [
+          ...criticAttempt(),
+          ...criticAttempt(
+            criticVerdict.replace("reconciliation=pass", "reconciliation=fail"),
+            "critic-2",
+          ),
+        ],
+      },
+      {
+        name: "a verdict from another PR",
+        events: criticAttempt(criticVerdict.replace("#123", "#999")),
+      },
+      {
+        name: "a different pinned SHA in the dispatch",
+        events: criticAttempt().map((event) =>
+          event.type === "tool.execution_start"
+            ? {
+                ...event,
+                data: {
+                  ...event.data,
+                  arguments: {
+                    ...event.data.arguments,
+                    prompt: `Review target: ${owner}/${repo}#${issueNumber}\nSession SHA: ${"a".repeat(40)}`,
+                  },
+                },
+              }
+            : event,
+        ),
+      },
+      {
+        name: "the result recorded before the Critic finished",
+        events: [recordEvent, ...criticAttempt()],
+      },
+    ])("rejects a complete claim with $name", async ({ events }) => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([
+          ...events,
+          ...(events.some((event) => event === recordEvent) ? [] : [recordEvent]),
+        ]),
+      });
+      const { core } = await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          state: CommitStatusState.ERROR,
+          description: "Review incomplete: result could not be validated",
+        }),
+      );
+      expect(core.warning).toHaveBeenCalled();
+      expect(github.rest.pulls.get).not.toHaveBeenCalled();
+    });
+
+    it.each([0, 2])("allows a genuine successful retry with %s blockers", async (blockingCount) => {
+      const finalMarker = criticVerdict.replace("iteration=1", "iteration=2");
+      const result = { ...passedResult, blockingCount, criticVerdict: finalMarker };
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: runtimeLog([
+          ...criticAttempt(
+            criticVerdict
+              .replace("reconciliation=pass", "reconciliation=fail")
+              .replace("coverage=approve", "coverage=request-expansion"),
+          ),
+          ...criticAttempt(finalMarker, "critic-2"),
+          recording(result),
+        ]),
+      });
+      await runPublisher({
+        github,
+        output: agentOutput(result),
+      });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          state: blockingCount === 0 ? CommitStatusState.SUCCESS : CommitStatusState.FAILURE,
+        }),
+      );
+    });
+
+    it("accepts non-failing warnings allowed by the Critic protocol", async () => {
+      const marker = criticVerdict
+        .replace("finding=pass", "finding=warn")
+        .replace("graph=na", "graph=warn")
+        .replace("reconciliation=pass", "reconciliation=warn");
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: criticLog({ ...passedResult, criticVerdict: marker }),
+      });
+      await runPublisher({
+        github,
+        output: agentOutput({ ...passedResult, criticVerdict: marker }),
+      });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.SUCCESS }),
+      );
+    });
+
+    it.each([
+      { name: "missing agent job", jobs: [] },
+      {
+        name: "failed agent job",
+        jobs: [{ id: 789, name: "agent", conclusion: "failure" }],
+      },
+      {
+        name: "ambiguous agent jobs",
+        jobs: [
+          { id: 789, name: "agent", conclusion: "success" },
+          { id: 790, name: "agent", conclusion: "success" },
+        ],
+      },
+    ])("fails closed for $name", async ({ jobs }) => {
+      const github = createPublisherGithub();
+      github.rest.actions.listJobsForWorkflowRunAttempt.mockResolvedValue({ data: { jobs } });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+      expect(github.rest.actions.downloadJobLogsForWorkflowRun).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { name: "empty logs", log: "" },
+      { name: "malformed JSON", log: "{invalid" },
+      {
+        name: "truncated runtime events",
+        log: runtimeLog([...criticAttempt(), recordEvent])
+          .split("\n")
+          .slice(0, -1)
+          .join("\n"),
+      },
+      { name: "a failed runtime", log: criticLog().replace('"exitCode":0', '"exitCode":1') },
+    ])("fails closed for $name", async ({ log }) => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({ data: log });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
+
+    it("does not accept markers printed by post-processing after the runtime exits", async () => {
+      const github = createPublisherGithub();
+      const log = runtimeLog([recordEvent]);
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockResolvedValue({
+        data: `${log}\n${criticLog()}`,
+      });
+      await runPublisher({ github });
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
+
+    it("fails closed and logs a job-log download error", async () => {
+      const github = createPublisherGithub();
+      github.rest.actions.downloadJobLogsForWorkflowRun.mockRejectedValue(
+        new Error("logs expired"),
+      );
+      const { core } = await runPublisher({ github });
+      expect(core.warning).toHaveBeenCalledWith("logs expired");
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: CommitStatusState.ERROR }),
+      );
+    });
+  });
+
   it("publishes Manual review required for a scoped clean review", async () => {
+    const result = { ...passedResult, reviewScope: SemanticReviewScope.Scoped };
     const { github } = await runPublisher({
-      output: agentOutput({ ...passedResult, reviewScope: SemanticReviewScope.Scoped }),
+      github: createPublisherGithub(result),
+      output: agentOutput(result),
     });
 
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
@@ -729,7 +1436,7 @@ describe("publishArmSemanticReviewStatus", () => {
 
     it("overrides a Changes requested result when the PR is over the limits", async () => {
       // The model claimed a full review of an oversized PR, so its Blocking count is not trusted.
-      const github = createPublisherGithub();
+      const github = createPublisherGithub(newBlocker);
       github.rest.pulls.get.mockResolvedValue({
         data: { number: issueNumber, changed_files: 51, additions: 51, deletions: 0 },
       });
@@ -737,7 +1444,7 @@ describe("publishArmSemanticReviewStatus", () => {
 
       const { github: g } = await runPublisher({
         github,
-        output: agentOutput({ ...passedResult, blockingCount: 2, newBlockingCount: 2 }),
+        output: agentOutput(newBlocker),
       });
       expect(publishedDescription(g)).toBe(OVER_LIMITS);
       expect(g.rest.issues.addLabels).not.toHaveBeenCalled();
@@ -761,7 +1468,7 @@ describe("publishArmSemanticReviewStatus", () => {
     ])(
       "skips the size check for $name, which already withholds signoff",
       async ({ result, description }) => {
-        const github = createPublisherGithub();
+        const github = createPublisherGithub(result);
         github.rest.pulls.get.mockResolvedValue({
           data: { number: issueNumber, changed_files: 500, additions: 9_000, deletions: 0 },
         });
