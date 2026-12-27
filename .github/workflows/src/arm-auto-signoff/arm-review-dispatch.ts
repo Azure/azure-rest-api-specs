@@ -53,6 +53,7 @@ export async function dispatchArmReview(
       ![
         "NotReadyForARMReview",
         "ARMChangesRequested",
+        "ARMFeedbackDelivered",
         "ARMManualSignoffRequired",
         "ARMSignedOff",
         "skip-arm-review",

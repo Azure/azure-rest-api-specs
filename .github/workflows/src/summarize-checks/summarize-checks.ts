@@ -81,7 +81,7 @@ import {
   processImpactAssessment,
   verRevApproval,
 } from "./labelling.ts";
-import type { ReviewContext } from "./review-requirements.ts";
+import { evaluateReviewRequirements, type ReviewContext } from "./review-requirements.ts";
 
 import {
   brchTsg,
@@ -635,6 +635,22 @@ export async function summarizeChecksImpl(
       );
     }
 
+    if (
+      impactAssessment &&
+      labelNames.includes("ARMFeedbackDelivered") &&
+      !["ARMSignedOff", "ARMChangesRequested", "ARMManualSignoffRequired"].some((label) =>
+        labelNames.includes(label),
+      ) &&
+      evaluateReviewRequirements(impactAssessment, reviewContext).arm
+    ) {
+      reviewContext.armFeedbackCurrent = await hasArmFeedbackForHead(
+        github,
+        owner,
+        repo,
+        issue_number,
+        head_sha,
+      );
+    }
     const labelContext = updateLabels(labelNames, impactAssessment, reviewContext);
 
     core.info(
@@ -812,6 +828,35 @@ function warnIfLabelSetsIntersect(labelsToAdd: Set<string>, labelsToRemove: Set<
         `intersection: [${intersection.join(", ")}].`,
     );
   }
+}
+
+// A label survives pushes. Match the posted review, not just a passing semantic status:
+// a clean review also passes, and interactive reviews don't publish that status.
+async function hasArmFeedbackForHead(
+  github: GitHub,
+  owner: string,
+  repo: string,
+  pullNumber: number,
+  headSha: string,
+): Promise<boolean> {
+  const matches = await github.paginate(
+    github.rest.pulls.listReviews,
+    { owner, repo, pull_number: pullNumber, per_page: PER_PAGE_MAX },
+    ({ data }, done) => {
+      const found = data.some(
+        (review) =>
+          review.state === "COMMENTED" &&
+          review.commit_id === headSha &&
+          (["MEMBER", "OWNER", "COLLABORATOR"].includes(review.author_association) ||
+            review.user?.login === "github-actions[bot]" ||
+            review.user?.login === "copilot-pull-request-reviewer[bot]") &&
+          review.body?.split(/\r?\n/).includes(`ARMFeedbackDelivered: ${headSha}`),
+      );
+      if (found) done();
+      return found ? [true] : [];
+    },
+  );
+  return matches.length > 0;
 }
 
 export function updateLabels(

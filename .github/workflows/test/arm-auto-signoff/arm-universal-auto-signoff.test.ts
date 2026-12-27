@@ -132,6 +132,15 @@ describe("getLabelActionImpl", () => {
       expect((await run(github)).labelActions).toEqual(actions(grant));
     });
 
+    it("grants signoff after Warning-only feedback but still honors a real change request", async () => {
+      const labels = ["ARMReview", "ARMFeedbackDelivered"];
+      expect((await run(createMockGithub({ labelNames: labels }))).labelActions).toEqual(
+        actions(grant),
+      );
+      const blocked = createMockGithub({ labelNames: [...labels, "ARMChangesRequested"] });
+      expect((await run(blocked)).labelActions).toEqual(actions());
+    });
+
     it("ignores failures in unrelated status contexts", async () => {
       const github = createMockGithub({ labelNames: ["ARMReview"] });
       github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
