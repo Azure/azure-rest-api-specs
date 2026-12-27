@@ -241,11 +241,17 @@ retired workflow. They are always removed.
 
 ## Status contract
 
-The trusted publication job validates `new_blocking_count` as a subset of `blocking_count`
-after reconciliation. Any active Blocking finding produces `Changes requested:` for a full,
-complete review. Only the NEW subset triggers `ARMHumanReviewRequired` on the open, reviewed
-head while the attempt owns the pending status. The agent has no label tools. A later success does not
-clear the hold, and Universal does not recreate it from an old failure after human resolution.
+The trusted publication job checks both counts against the [final Critic and recording
+evidence](../../../../documentation/api-reviewer-agent.md#semantic-review-completion).
+Any active Blocking finding produces `Changes requested:` for a full, complete review.
+Only the NEW subset triggers `ARMHumanReviewRequired`. The agent has no label tools.
+
+The publisher replaces only its own Pending status. Before adding a hold, it checks the
+PR is still open at the reviewed head and the label is absent. A failed write gets one
+guarded retry. Only the same attempt's matching failure permits repairing a missing hold
+without republishing status. The retry checks label history for a subsequent removal and
+rechecks the live PR before writing. A later success does not clear the hold, and Universal
+does not recreate it from an old failure after human resolution.
 See the [state transitions, on-call queue and evidence policy](../../../../documentation/validation/arm-auto-signoff.md).
 
 The automated-review cap is 50 non-example files or 5,000 added+deleted lines under
@@ -270,6 +276,7 @@ no longer the PR head is never read for the new head.
 | File                                                                     | Role                                                                                              |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | [arm-semantic-review.ts](./arm-semantic-review.ts)                       | Pure policy: validate the result, map it to a status, read statuses                               |
+| [arm-critic-verification.ts](./arm-critic-verification.ts)               | Verify the final Critic dispatch, verdict and recorded result against the agent job log           |
 | [arm-semantic-review-workflow.ts](./arm-semantic-review-workflow.ts)     | Publish the status; resolve an unpublished one                                                    |
 | [arm-signoff-dispatch.ts](./arm-signoff-dispatch.ts)                     | Explicit reviewer-to-Universal and Universal-to-Update-Labels handoffs, validated dispatch inputs |
 | [arm-universal-auto-signoff.ts](./arm-universal-auto-signoff.ts)         | Read statuses and labels, decide label actions                                                    |

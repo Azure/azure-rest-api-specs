@@ -674,7 +674,9 @@ describe("publishArmSemanticReviewStatus", () => {
       repo,
       issue_number: issueNumber,
       labels: ["ARMHumanReviewRequired"],
+      request: { retries: 0 },
     });
+    expect(github.rest.issues.listEvents).not.toHaveBeenCalled();
     expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
     expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -682,6 +684,89 @@ describe("publishArmSemanticReviewStatus", () => {
         description: "Changes requested: 3 Blocking finding(s)",
       }),
     );
+  });
+
+  it.each([
+    { state: "closed" },
+    { head: { sha: "a".repeat(40) } },
+    { labels: [{ name: "ARMHumanReviewRequired" }] },
+  ])("rechecks the PR when it changes during status publication: %j", async (change) => {
+    const github = createPublisherGithub(newBlocker);
+    github.rest.repos.createCommitStatus.mockImplementationOnce(() => {
+      github.rest.pulls.get.mockResolvedValue({ data: { ...smallPullRequest, ...change } });
+    });
+
+    const { result } = await runPublisher({ github, output: agentOutput(newBlocker) });
+    expect(result.statusPublished).toBe(true);
+    expect(github.rest.pulls.get).toHaveBeenCalledTimes(2);
+    expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+  });
+
+  describe("partial escalation recovery", () => {
+    const published = {
+      context: ARM_SEMANTIC_REVIEW_STATUS,
+      state: CommitStatusState.FAILURE,
+      description: "Changes requested: 1 Blocking finding(s)",
+      target_url: `${runUrl}/attempts/${runAttempt}`,
+      updated_at: "2026-01-01T00:00:00Z",
+    };
+
+    it("retries a failed hold write without reposting the status", async () => {
+      const github = createPublisherGithub(newBlocker);
+      github.rest.repos.createCommitStatus.mockImplementationOnce(() => {
+        github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+          data: { statuses: [published], total_count: 1 },
+        });
+      });
+      github.rest.issues.addLabels.mockRejectedValueOnce(new Error("transient label failure"));
+
+      const { result } = await runPublisher({ github, output: agentOutput(newBlocker) });
+      expect(result.statusPublished).toBe(true);
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledOnce();
+      expect(github.rest.repos.getCombinedStatusForRef).toHaveBeenCalledTimes(2);
+      expect(github.rest.pulls.get).toHaveBeenCalledTimes(3);
+      expect(github.rest.issues.addLabels).toHaveBeenCalledTimes(2);
+      expect(github.rest.issues.addLabels).toHaveBeenLastCalledWith(
+        expect.objectContaining({ issue_number: issueNumber, labels: ["ARMHumanReviewRequired"] }),
+      );
+    });
+
+    it.each([
+      { name: "same attempt and head", repair: true },
+      { name: "different attempt", status: { target_url: `${runUrl}/attempts/2` } },
+      {
+        name: "different result",
+        status: { description: "Changes requested: 2 Blocking finding(s)" },
+      },
+      { name: "new head before repair", moved: true },
+      { name: "human removed the hold after publication", removed: true },
+    ])("replays only the missing hold: $name", async ({ status, moved, removed, repair }) => {
+      const github = createPublisherGithub(newBlocker);
+      github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
+        data: { statuses: [{ ...published, ...status }], total_count: 1 },
+      });
+      if (moved) {
+        github.rest.pulls.get.mockResolvedValueOnce({ data: smallPullRequest }).mockResolvedValue({
+          data: { ...smallPullRequest, head: { sha: "b".repeat(40) } },
+        });
+      }
+      if (removed) {
+        github.rest.issues.listEvents.mockResolvedValue({
+          data: [
+            {
+              event: "unlabeled",
+              label: { name: "ARMHumanReviewRequired" },
+              created_at: "2026-01-01T00:01:00Z",
+            },
+          ],
+        });
+      }
+
+      const { result } = await runPublisher({ github, output: agentOutput(newBlocker) });
+      expect(result.statusPublished).toBe(false);
+      expect(github.rest.repos.createCommitStatus).not.toHaveBeenCalled();
+      expect(github.rest.issues.addLabels).toHaveBeenCalledTimes(repair ? 1 : 0);
+    });
   });
 
   it.each([
@@ -698,6 +783,7 @@ describe("publishArmSemanticReviewStatus", () => {
     );
     expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
     expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+    expect(github.rest.pulls.get).toHaveBeenCalledOnce();
   });
 
   it("does not clear an unresolved escalation or changes request on a clean or downgraded rerun", async () => {

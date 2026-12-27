@@ -3,6 +3,7 @@ import { CommitStatusState, PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import { getWorkflowRunArtifactInputs } from "../../../packages/github-core/src/context.ts";
 import { getLatestCommitStatuses } from "../../../packages/github-core/src/commit-statuses.ts";
 import type { GitHubScriptArgs } from "../../../packages/github-core/src/github.ts";
+import { retry } from "../../../packages/github-core/src/retries.ts";
 import { ARM_HUMAN_REVIEW_REQUIRED } from "./arm-auto-signoff-labels.ts";
 import { verifyFinalCriticVerdict } from "./arm-critic-verification.ts";
 import {
@@ -145,6 +146,32 @@ async function publishStatus(
   });
 }
 
+/** A missing hold on a retry may be a human resolution, not a failed write. */
+async function holdRemovedSince(
+  github: GitHubScriptArgs["github"],
+  owner: string,
+  repo: string,
+  issueNumber: number,
+  publishedAt: string,
+): Promise<boolean> {
+  const removals = await github.paginate(
+    github.rest.issues.listEvents,
+    { owner, repo, issue_number: issueNumber, per_page: PER_PAGE_MAX },
+    (response, done) => {
+      const removed = response.data.some(
+        (event) =>
+          event.event === "unlabeled" &&
+          "label" in event &&
+          event.label?.name === ARM_HUMAN_REVIEW_REQUIRED &&
+          event.created_at >= publishedAt,
+      );
+      if (removed) done();
+      return removed ? [true] : [];
+    },
+  );
+  return removals.length > 0;
+}
+
 /**
  * Validates one trusted ARM reviewer safe output and publishes its head-bound status.
  * This runs inside the reviewer workflow, before workflow_run consumers are triggered.
@@ -263,26 +290,56 @@ export default async function publishArmSemanticReviewStatus({
   }
 
   const targetUrl = getRunStatusUrl(context, owner, repo);
-  const latestStatus = getLatestSemanticReviewStatus(
-    await getLatestCommitStatuses(github, owner, repo, headSha),
+  let statusPublished = false;
+  await retry(
+    async () => {
+      const latest = getLatestSemanticReviewStatus(
+        await getLatestCommitStatuses(github, owner, repo, headSha),
+      );
+      if (latest?.target_url !== targetUrl) {
+        core.info("This reviewer attempt no longer owns the status; result is unchanged");
+        return;
+      }
+      if (!statusPublished && latest.state === CommitStatusState.PENDING) {
+        await publishStatus({ github, core }, owner, repo, headSha, targetUrl, status);
+        statusPublished = true;
+      } else if (
+        !escalate ||
+        latest.state !== CommitStatusState.FAILURE ||
+        latest.description !== status.description ||
+        (await holdRemovedSince(github, owner, repo, issueNumber, latest.updated_at))
+      ) {
+        core.info("No outstanding escalation for this attempt; result is unchanged");
+        return;
+      }
+      if (!escalate) return;
+
+      // Status publication can race a push or closure. Check again immediately before
+      // every PR-wide write, including a retry after a partial publication.
+      const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issueNumber });
+      if (
+        pr.state !== "open" ||
+        pr.head.sha !== headSha ||
+        pr.labels.some((label) => label.name === ARM_HUMAN_REVIEW_REQUIRED)
+      ) {
+        core.info("Skipping stale or duplicate ARM reviewer escalation");
+        return;
+      }
+      await github.rest.issues.addLabels({
+        owner,
+        repo,
+        issue_number: issueNumber,
+        labels: [ARM_HUMAN_REVIEW_REQUIRED],
+        // Retry the guarded operation, not a bare label POST against a potentially new head.
+        request: { retries: 0 },
+      });
+      core.info(
+        `ARM reviewer escalation: ${ARM_HUMAN_REVIEW_REQUIRED} on #${issueNumber} at ${headSha} (${targetUrl})`,
+      );
+    },
+    { maxRetries: escalate ? 1 : 0, logger: core.warning },
   );
-  if (latestStatus?.state !== CommitStatusState.PENDING || latestStatus.target_url !== targetUrl) {
-    core.info("This reviewer attempt no longer owns the Pending status; result is unchanged");
-    return { headSha, issueNumber, statusPublished: false };
-  }
-  await publishStatus({ github, core }, owner, repo, headSha, targetUrl, status);
-  if (escalate) {
-    await github.rest.issues.addLabels({
-      owner,
-      repo,
-      issue_number: issueNumber,
-      labels: [ARM_HUMAN_REVIEW_REQUIRED],
-    });
-    core.info(
-      `ARM reviewer escalation: ${ARM_HUMAN_REVIEW_REQUIRED} on #${issueNumber} at ${headSha} (${targetUrl})`,
-    );
-  }
-  return { headSha, issueNumber, statusPublished: true };
+  return { headSha, issueNumber, statusPublished };
 }
 
 /**
