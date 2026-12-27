@@ -288,7 +288,7 @@ describe("ARM review label handoff", () => {
       { scenario: "old review", commit: "b".repeat(40), requeue: true },
       { scenario: "stale review body", marker: "b".repeat(40), requeue: true },
       { scenario: "untrusted reviewer", association: "NONE", requeue: true },
-      { scenario: "unsubmitted review", state: "PENDING", requeue: true },
+      { scenario: "pending review", state: "PENDING", requeue: true },
     ])(
       "checks feedback evidence: $scenario",
       async ({
