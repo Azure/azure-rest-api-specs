@@ -711,7 +711,7 @@ describe("publishArmSemanticReviewStatus", () => {
       updated_at: "2026-01-01T00:00:00Z",
     };
 
-    it("retries a failed hold write without reposting the status", async () => {
+    it("retries a failed hold write without posting the status twice", async () => {
       const github = createPublisherGithub(newBlocker);
       github.rest.repos.createCommitStatus.mockImplementationOnce(() => {
         github.rest.repos.getCombinedStatusForRef.mockResolvedValue({
