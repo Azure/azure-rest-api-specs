@@ -78,8 +78,12 @@ enum Versions {
   /**
    * The 2026-08-31-preview API version.
    */
-  @Azure.Core.previewVersion
   v2026_08_31_preview: "2026-08-31-preview",
+
+  /**
+   * The 2027-01-01 API version.
+   */
+  v2027_01_01: "2027-01-01",
 }
 
 interface Operations extends Azure.ResourceManager.Operations {}

@@ -28,7 +28,7 @@ These are the global settings for the DataProtection API.
 title: Data Protection Client
 description: Open API 2.0 Specs for Azure Data Protection service
 openapi-type: arm
-tag: package-2026-07-01
+tag: package-2027-01-01
 csharp-sdks-folder: ./Generated/CSharp
 python-sdks-folder: ./Generated/Python
 go-sdk-folder: ./Generated/Golang
@@ -48,6 +48,27 @@ model-validator: true
 semantic-validator: true
 message-format: json
 ```
+
+### Tag: package-2027-01-01
+
+These settings apply only when `--tag=package-2027-01-01` is specified on the command line.
+
+```yaml $(tag) == 'package-2027-01-01'
+input-file:
+  - stable/2027-01-01/dataprotection.json
+suppressions:
+  - code: AvoidAdditionalProperties
+    from: dataprotection.json
+    reason: There are objects that need a generic key-value pair in contract.
+```
+
+#### Restore request changes
+
+Starting with API version `2027-01-01`, restore and validate-restore requests, including cross-region restore, require `sourceResourceId` to identify the datasource protected by the source backup instance.
+Restore-as-files requests also require `restoreTargetInfo.targetDetails.targetResourceArmId` to identify the same storage account and blob container or file share as `url`.
+Earlier API versions retain their existing schema requirements and service-side validation.
+
+This version carries forward the existing `2026-07-01` GA surface. Cross-tenant vault mappings and cross-tenant restore remain available only in `2026-08-31-preview`; they are not promoted to GA by this version.
 
 ### Tag: package-2026-08-31-preview
 

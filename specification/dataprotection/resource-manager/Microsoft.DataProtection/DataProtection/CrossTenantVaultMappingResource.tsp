@@ -21,6 +21,7 @@ namespace Microsoft.DataProtection;
  * State of a cross-tenant vault mapping.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 union VaultMappingState {
   string,
 
@@ -39,6 +40,7 @@ union VaultMappingState {
  * Cross-tenant vault mapping properties for cross-tenant restore.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 model CrossTenantVaultMappingProperties {
   /**
    * ARM resource ID of the source backup vault whose data can be restored across tenants.
@@ -71,6 +73,7 @@ model CrossTenantVaultMappingProperties {
  * Response for the cross-tenant vault mapping status check, from the source vault side.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 model CrossTenantVaultMappingStatusResponse {
   /**
    * Name of the cross-tenant vault mapping, if the source vault is mapped.
@@ -88,6 +91,7 @@ model CrossTenantVaultMappingStatusResponse {
  */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "Composition is used here to reuse the common DppResourceList paging model."
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 model CrossTenantVaultMappingList extends DppResourceList {
   /**
    * List of resources.
@@ -100,6 +104,7 @@ model CrossTenantVaultMappingList extends DppResourceList {
  * Cross-tenant vault mapping resource for cross-tenant restore.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @parentResource(BackupVaultResource)
 model CrossTenantVaultMapping
   is Azure.ResourceManager.ProxyResource<CrossTenantVaultMappingProperties> {
@@ -116,6 +121,7 @@ model CrossTenantVaultMapping
  * operation requests used for the MUA (multi-user authorization) check on the remove.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 model CrossTenantVaultMappingRemoveRequest {
   /**
    * Properties of the remove cross-tenant vault mapping request.
@@ -127,6 +133,7 @@ model CrossTenantVaultMappingRemoveRequest {
  * Properties of the remove cross-tenant vault mapping request.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 model CrossTenantVaultMappingRemoveRequestProperties {
   /**
    * ResourceGuardOperationRequests on which the MUA (LAC) check will be performed for the remove.
@@ -136,6 +143,7 @@ model CrossTenantVaultMappingRemoveRequestProperties {
 
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Removal is a Resource Guard / MUA-gated critical operation modeled as a POST 'remove' action (not DELETE): its optional request body carries resourceGuardOperationRequests for multi-user authorization, mirroring other DPP MUA-gated actions and the shipped RSV cross-tenant vault mapping."
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface DppCrossTenantVaultMappings {
   /**
@@ -179,6 +187,7 @@ interface DppCrossTenantVaultMappings {
 }
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface DppCrossTenantVaultMappingStatus {
   /**
@@ -260,6 +269,7 @@ interface BackupInstanceFromCrossTenantVaultOps
  * credential the service never returns). Spread keeps uri/secretStoreType in sync.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 model CrossTenantSecretStoreResource {
   ...OmitProperties<SecretStoreResource, "value">;
 }
@@ -270,6 +280,7 @@ model CrossTenantSecretStoreResource {
  * CrossTenantSecretStoreResource. Mirror any new AuthCredentials subtype here.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @discriminator("objectType")
 model CrossTenantAuthCredentials {
   /**
@@ -284,6 +295,7 @@ model CrossTenantAuthCredentials {
  * omits `value`.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 model CrossTenantSecretStoreBasedAuthCredentials
   extends CrossTenantAuthCredentials {
   /**
@@ -303,6 +315,7 @@ model CrossTenantSecretStoreBasedAuthCredentials
  * the value-less CrossTenantAuthCredentials chain.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 model CrossTenantBackupInstance {
   ...OmitProperties<BackupInstance, "datasourceAuthCredentials">;
 
@@ -317,6 +330,7 @@ model CrossTenantBackupInstance {
  * properties exclude SecretStoreResource.value.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @parentResource(BackupVaultResource)
 model CrossTenantBackupInstanceResource
   is Azure.ResourceManager.ProxyResource<CrossTenantBackupInstance> {
@@ -338,6 +352,7 @@ model CrossTenantBackupInstanceResource
  */
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "Composition is used here to reuse the common DppResourceList paging model."
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 model CrossTenantBackupInstanceResourceList extends DppResourceList {
   /**
    * List of resources.
@@ -347,6 +362,7 @@ model CrossTenantBackupInstanceResourceList extends DppResourceList {
 }
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface BackupInstancesFromDppCrossTenantVault {
   /**
@@ -361,6 +377,7 @@ interface BackupInstancesFromDppCrossTenantVault {
 }
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface BackupInstanceFromDppCrossTenantVault {
   /**
@@ -374,6 +391,7 @@ interface BackupInstanceFromDppCrossTenantVault {
 }
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface RestoresFromDppCrossTenantVault {
   /**
@@ -391,6 +409,7 @@ interface RestoresFromDppCrossTenantVault {
 }
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface ValidateRestoreFromDppCrossTenantVault {
   /**
@@ -408,6 +427,7 @@ interface ValidateRestoreFromDppCrossTenantVault {
 }
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface RestorableTimeRangesFromDppCrossTenantVault {
   /**
@@ -460,6 +480,7 @@ interface RecoveryPointFromCrossTenantVaultOps
     > {}
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface RecoveryPointsFromDppCrossTenantVault {
   /**
@@ -481,6 +502,7 @@ interface RecoveryPointsFromDppCrossTenantVault {
 }
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface RecoveryPointFromDppCrossTenantVault {
   /**
@@ -524,6 +546,7 @@ interface JobFromCrossTenantVaultOps
     > {}
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface BackupJobsFromDppCrossTenantVault {
   /**
@@ -538,6 +561,7 @@ interface BackupJobsFromDppCrossTenantVault {
 }
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface JobFromDppCrossTenantVault {
   /**
@@ -587,6 +611,7 @@ interface BackupInstanceOperationStatusFromCrossTenantVaultOps
     > {}
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface BackupInstanceOperationStatusFromDppCrossTenantVault {
   /**
@@ -604,6 +629,7 @@ interface BackupInstanceOperationStatusFromDppCrossTenantVault {
  * the caller polls (plus Retry-After) while the long-running operation is still in progress.
  */
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 model CrossTenantOperationResultAcceptedResponse {
   /**
    * The HTTP 202 status code indicating the cross-tenant operation is still in progress.
@@ -658,6 +684,7 @@ interface BackupInstanceOperationResultFromCrossTenantVaultOps
     > {}
 
 @added(Versions.v2026_08_31_preview)
+@removed(Versions.v2027_01_01)
 @armResourceOperations
 interface BackupInstanceOperationResultFromDppCrossTenantVault {
   /**
