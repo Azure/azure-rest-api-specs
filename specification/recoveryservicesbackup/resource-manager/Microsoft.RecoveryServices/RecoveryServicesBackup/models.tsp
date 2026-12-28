@@ -3194,14 +3194,6 @@ model ILRRequest {
    */
   #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   objectType: string;
-
-  /**
-   * Resource Guard operation request IDs for multi-user authorization of ILR provisioning or renewal, when required
-   * by the service. Each ID must identify a provisionInstantItemRecoveryRequests/default child of an associated
-   * Resource Guard; restore approval requests cannot be used instead.
-   */
-  @added(Versions.v2027_01_01)
-  resourceGuardOperationRequests?: armResourceIdentifier[];
 }
 
 /**
@@ -8005,6 +7997,14 @@ model AzureFileShareProvisionILRRequest extends ILRRequest {
   sourceResourceId?: string;
 
   /**
+   * Resource Guard operation request IDs for multi-user authorization of ILR provisioning or renewal, when required
+   * by the service. Each ID must identify a provisionInstantItemRecoveryRequests/default child of an associated
+   * Resource Guard; restore approval requests cannot be used instead.
+   */
+  @added(Versions.v2027_01_01)
+  resourceGuardOperationRequests?: armResourceIdentifier[];
+
+  /**
    * This property will be used as the discriminator for deciding the specific types in the polymorphic chain of types.
    */
   objectType: "AzureFileShareProvisionILRRequest";
@@ -9350,6 +9350,14 @@ model IaasVMILRRegistrationRequest extends ILRRequest {
    * Whether to renew existing registration with the iSCSI server.
    */
   renewExistingRegistration?: boolean;
+
+  /**
+   * Resource Guard operation request IDs for multi-user authorization of ILR provisioning or renewal, when required
+   * by the service. Each ID must identify a provisionInstantItemRecoveryRequests/default child of an associated
+   * Resource Guard; restore approval requests cannot be used instead.
+   */
+  @added(Versions.v2027_01_01)
+  resourceGuardOperationRequests?: armResourceIdentifier[];
 
   /**
    * This property will be used as the discriminator for deciding the specific types in the polymorphic chain of types.
