@@ -302,7 +302,11 @@ using Microsoft.Elastic;
   "csharp"
 );
 @@clientName(LinkSaasRequest, "ElasticLinkSaaSContent", "csharp");
-@@alternateType(LinkSaasRequest.saasResourceId, armResourceIdentifier, "csharp");
+@@alternateType(
+  LinkSaasRequest.saasResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
 @@clientName(
   LatestLinkedSaasResponse,
   "ElasticLatestLinkedSaaSResult",
