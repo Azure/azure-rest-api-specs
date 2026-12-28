@@ -247,6 +247,36 @@ using Azure.AI.Projects;
   "java"
 );
 @@clientName(
+  VoiceAgentServerEventSystemToolPreparationInProgress,
+  "VoiceAgentSystemToolPreparationInProgressEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentServerEventSystemToolPreparationCompleted,
+  "VoiceAgentSystemToolPreparationCompletedEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentServerEventSystemToolPreparationFailed,
+  "VoiceAgentSystemToolPreparationFailedEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentServerEventSystemToolInProgress,
+  "VoiceAgentSystemToolInProgressEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentServerEventSystemToolCompleted,
+  "VoiceAgentSystemToolCompletedEvent",
+  "java"
+);
+@@clientName(
+  VoiceAgentServerEventSystemToolFailed,
+  "VoiceAgentSystemToolFailedEvent",
+  "java"
+);
+@@clientName(
   VoiceAgentServerEventInputCollectionStatus,
   "VoiceAgentInputCollectionStatusEvent",
   "java"
