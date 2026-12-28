@@ -1343,6 +1343,21 @@ model ResourceUpdate {
 }
 
 /**
+ * The minimum RSA key size, in bits, for TPM-backed machine identity keys. If omitted on creation, the service uses 2048. If omitted when updating an existing machine, the stored value is preserved.
+ */
+#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The service rejects any value other than 2048, 3072, or 4096."
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "The stable service contract is a closed numeric enum and this project does not enable experimental union inheritance."
+@added(Versions.v2026_12_01)
+union MinimumIdentityKeySize {
+  @doc("Allows 2048-bit, 3072-bit, and 4096-bit keys.")
+  Bits2048: 2048,
+  @doc("Allows 3072-bit and 4096-bit keys.")
+  Bits3072: 3072,
+  @doc("Allows only 4096-bit keys.")
+  Bits4096: 4096,
+}
+
+/**
  * Describes the properties of a hybrid machine.
  */
 model MachineProperties {
@@ -1469,6 +1484,12 @@ model MachineProperties {
    * Specifies the identity key store a machine is using.
    */
   identityKeyStore?: IdentityKeyStore;
+
+  /**
+   * The minimum RSA key size, in bits, for TPM-backed machine identity keys. If omitted on creation, the service uses 2048. If omitted when replacing an existing machine, the stored value is preserved.
+   */
+  @added(Versions.v2026_12_01)
+  minimumIdentityKeySize?: MinimumIdentityKeySize;
 
   /**
    * Endorsement Key Certificate of the Trusted Platform Module (TPM) that the client provides to be used during initial resource onboarding.
@@ -2401,6 +2422,12 @@ model MachineUpdateProperties {
    * Identity key store type of the machine
    */
   identityKeyStore?: string;
+
+  /**
+   * The minimum RSA key size, in bits, for TPM-backed machine identity keys. If omitted, the stored value is preserved.
+   */
+  @added(Versions.v2026_12_01)
+  minimumIdentityKeySize?: MinimumIdentityKeySize;
 
   /**
    * Endorsement Key Certificate of the Trusted Platform Module (TPM) that the client provides to be used during initial resource onboarding.

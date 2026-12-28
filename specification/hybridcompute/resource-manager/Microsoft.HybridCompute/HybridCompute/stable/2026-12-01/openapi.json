@@ -7071,6 +7071,10 @@
           "$ref": "#/definitions/IdentityKeyStore",
           "description": "Specifies the identity key store a machine is using."
         },
+        "minimumIdentityKeySize": {
+          "$ref": "#/definitions/MinimumIdentityKeySize",
+          "description": "The minimum RSA key size, in bits, for TPM-backed machine identity keys. If omitted on creation, the service uses 2048. If omitted when replacing an existing machine, the stored value is preserved."
+        },
         "tpmEkCertificate": {
           "type": "string",
           "description": "Endorsement Key Certificate of the Trusted Platform Module (TPM) that the client provides to be used during initial resource onboarding."
@@ -7426,6 +7430,10 @@
           "type": "string",
           "description": "Identity key store type of the machine"
         },
+        "minimumIdentityKeySize": {
+          "$ref": "#/definitions/MinimumIdentityKeySize",
+          "description": "The minimum RSA key size, in bits, for TPM-backed machine identity keys. If omitted, the stored value is preserved."
+        },
         "tpmEkCertificate": {
           "type": "string",
           "description": "Endorsement Key Certificate of the Trusted Platform Module (TPM) that the client provides to be used during initial resource onboarding."
@@ -7434,6 +7442,36 @@
           "type": "string",
           "description": "Public Key that the client provides to be used during initial resource onboarding"
         }
+      }
+    },
+    "MinimumIdentityKeySize": {
+      "type": "number",
+      "description": "The minimum RSA key size, in bits, for TPM-backed machine identity keys. If omitted on creation, the service uses 2048. If omitted when updating an existing machine, the stored value is preserved.",
+      "enum": [
+        2048,
+        3072,
+        4096
+      ],
+      "x-ms-enum": {
+        "name": "MinimumIdentityKeySize",
+        "modelAsString": false,
+        "values": [
+          {
+            "name": "Bits2048",
+            "value": 2048,
+            "description": "Allows 2048-bit, 3072-bit, and 4096-bit keys."
+          },
+          {
+            "name": "Bits3072",
+            "value": 3072,
+            "description": "Allows 3072-bit and 4096-bit keys."
+          },
+          {
+            "name": "Bits4096",
+            "value": 4096,
+            "description": "Allows only 4096-bit keys."
+          }
+        ]
       }
     },
     "NetworkInterface": {
