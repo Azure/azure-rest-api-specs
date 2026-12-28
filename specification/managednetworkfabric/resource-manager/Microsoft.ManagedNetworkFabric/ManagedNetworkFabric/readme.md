@@ -58,9 +58,6 @@ suppressions:
       or renaming it would change the published response contract and client
       models. Retained to preserve the published contract.
     where: $.definitions["NetworkFabricSku"]
-  - code: GuidUsage
-    where: $.definitions.Azure.Core.uuid
-    reason: GUIDs are required for validationId and correlationId fields as per ARM API review guidance.
   - code: AvoidAdditionalProperties
     where: $.definitions.DeviceCommand.properties.validationRules
     reason: validationRules is intentionally a free-form JSON object so callers can define their own arbitrary validation rules to evaluate device command output.

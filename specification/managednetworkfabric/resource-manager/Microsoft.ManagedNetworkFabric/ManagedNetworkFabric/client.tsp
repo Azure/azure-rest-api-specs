@@ -68,6 +68,46 @@ using Microsoft.ManagedNetworkFabric;
   "csharp"
 );
 @@clientName(HydrationSource.lastSyncTime, "LastSyncedOn", "csharp");
+@@clientName(Network, "VrfNetwork", "csharp");
+@@clientName(NetworkPatch, "VrfNetworkPatch", "csharp");
+@@clientName(NetworkProperties, "VrfNetworkProperties", "csharp");
+@@clientName(
+  NetworkPatchableProperties,
+  "VrfNetworkPatchableProperties",
+  "csharp"
+);
+@@clientName(
+  NetworkDeviceRunDiagnosticsResponse.properties,
+  "diagnostics",
+  "csharp"
+);
+@@clientName(RunDiagnosticsResponse.properties, "diagnostics", "csharp");
+@@clientName(ServicePeers.revoke, "revokeAttachment", "csharp");
+@@clientName(
+  ControllerManagedConfig.credentialSecretRef,
+  "credentialSecret",
+  "csharp"
+);
+@@clientName(
+  PatchControllerManagedConfig.credentialSecretRef,
+  "credentialSecret",
+  "csharp"
+);
+@@clientName(
+  RunValidationRequest.metricsConfiguration,
+  "metricValidationRules",
+  "csharp"
+);
+@@clientName(
+  NetworkFabricRunValidationRequest.deviceFilter,
+  "deviceIds",
+  "csharp"
+);
+@@clientName(
+  PublicConnectivity,
+  "NetworkFabricControllerPublicConnectivity",
+  "csharp"
+);
 @@clientName(RoutePolicyReference.routePolicyResourceId, "Id", "csharp");
 @@clientName(ValidationOperator.Equals, "EqualsValue", "csharp");
 @@clientName(NetworkDefinition, "FabricInfrastructureNetwork", "csharp");
