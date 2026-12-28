@@ -95809,28 +95809,20 @@ components:
           exclusiveMaximum: 1
           default: 0.7
         instructions:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
           description: Replaces the built-in instructions for deciding whether to acknowledge the caller.
         criteria:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentAssistantBackchannelCriteria'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentAssistantBackchannelCriteria'
           description: Overrides the criteria for acknowledging the caller or staying silent. Omitted criteria keep their defaults.
       description: Controls when the assistant acknowledges a caller who pauses mid-turn. The sound stays outside the conversation and does not end the turn.
     VoiceAgentAssistantBackchannelCriteria:
       type: object
       properties:
         acknowledge:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
           description: When the assistant should make a brief listening sound.
         stay_silent:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
           description: When the assistant should stay silent.
       description: Criteria for deciding whether to acknowledge the caller during an unfinished turn.
     VoiceAgentAudioConfig:
@@ -96238,16 +96230,14 @@ components:
       type: object
       properties:
         num_words:
-          type: number
-          format: float
+          type: integer
+          format: int32
           minimum: 0
           maximum: 50
-          description: Minimum number of words needed to take the turn. The service rounds fractional values up to the next whole number. This threshold also applies when the classifier gives no verdict.
+          description: Minimum number of words needed to take the turn. This threshold also applies when the classifier gives no verdict.
           default: 0
         turn_taking_classifier:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentTurnClassifier'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentTurnClassifier'
           description: Decides instead of `num_words`. Phrases still apply first.
         acknowledgement_phrases:
           type: array
@@ -96738,14 +96728,10 @@ components:
       type: object
       properties:
         finished:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
           description: When the user has finished and the agent should respond.
         not_finished:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
           description: When the user has only paused and is likely to go on.
       description: Criteria for whether the user has finished the turn.
     VoiceAgentEndOfUtteranceDetection:
@@ -96755,7 +96741,7 @@ components:
       properties:
         model:
           $ref: '#/components/schemas/VoiceAgentEndOfUtteranceDetectionModel'
-          description: The semantic detection model.
+          description: The semantic detection model. `microsoft-decision-1.1` requires `timeout_ms` greater than 0 and is available only in some regions.
         threshold_level:
           $ref: '#/components/schemas/VoiceAgentEndOfUtteranceThresholdLevel'
           description: The sensitivity threshold.
@@ -96763,22 +96749,16 @@ components:
           $ref: '#/components/schemas/FoundryDurationMilliseconds'
           description: The detection timeout in milliseconds.
         instructions:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentEndOfUtterancePromptText'
           description: Replaces the built-in task description. Only for `microsoft-decision-1.1`.
         criteria:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentEndOfUtteranceCriteria'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentEndOfUtteranceCriteria'
           description: Replaces the built-in criteria. Only for `microsoft-decision-1.1`.
         assistant_backchannel:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentAssistantBackchannel'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentAssistantBackchannel'
           description: |-
             Lets the assistant make a brief sound such as "mm-hm" while waiting for the caller to continue.
-            Only `microsoft-decision-1.1` supports this option. Pass `{}` for defaults. Omit it or pass `null` to disable it.
+            Only `microsoft-decision-1.1` supports this option. Pass `{}` for defaults. Omit it to disable it.
             Playback requires an Azure speech synthesis voice, audio output, and no avatar.
       description: Semantic end-of-utterance detection configuration.
     VoiceAgentEndOfUtteranceDetectionModel:
@@ -97239,7 +97219,12 @@ components:
               Only supported with `gpt-realtime-whisper` in GA Realtime sessions.
         model:
           $ref: '#/components/schemas/VoiceAgentInputTranscriptionModel'
-          description: The transcription model identifier. Configure customer custom speech deployments in `custom_speech`.
+          description: |-
+            The transcription model identifier. Configure customer custom speech deployments in `custom_speech`.
+            `azure-speech-streaming` supports `custom_speech`, `phrase_list`, and `profanity_filter`.
+            On realtime models, `azure-speech-streaming` requires Azure semantic VAD.
+            `mai-transcribe-2-streaming` accepts one locale in `language`.
+            On realtime models, you cannot change either streaming model during a session.
         custom_speech:
           type: object
           additionalProperties:
@@ -99563,16 +99548,14 @@ components:
       type: object
       properties:
         num_words:
-          type: number
-          format: float
+          type: integer
+          format: int32
           minimum: 0
           maximum: 50
-          description: Minimum number of words needed to take the turn. The service rounds fractional values up to the next whole number. This threshold also applies when the classifier gives no verdict.
+          description: Minimum number of words needed to take the turn. This threshold also applies when the classifier gives no verdict.
           default: 0
         turn_taking_classifier:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentTurnClassifier'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentTurnClassifier'
           description: Decides instead of `num_words`. Phrases still apply first.
       description: Rules for speech that starts while the agent is not speaking.
     VoiceAgentStaticInterimResponseConfig:
@@ -100058,28 +100041,20 @@ components:
           exclusiveMaximum: 1
           default: 0.5
         instructions:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentTurnPromptText'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentTurnPromptText'
           description: Replaces the built-in task description given to the classifier.
         criteria:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentTurnCriteria'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentTurnCriteria'
           description: Replaces the built-in criteria for what is and is not a turn.
       description: A classifier that judges whether the user's speech takes the turn.
     VoiceAgentTurnCriteria:
       type: object
       properties:
         turn:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentTurnPromptText'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentTurnPromptText'
           description: When the user's speech is a turn the agent must respond to.
         not_turn:
-          anyOf:
-            - $ref: '#/components/schemas/VoiceAgentTurnPromptText'
-            - type: 'null'
+          $ref: '#/components/schemas/VoiceAgentTurnPromptText'
           description: When the user's speech is not a turn, such as a backchannel.
       description: Criteria for what the turn-taking classifier counts as a turn.
     VoiceAgentTurnDetectionConfig:

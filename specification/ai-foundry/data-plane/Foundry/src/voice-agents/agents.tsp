@@ -1109,13 +1109,13 @@ model VoiceAgentSpeechStartDetection {
 
 @doc("Rules for speech that starts while the agent is not speaking.")
 model VoiceAgentSpeechStartRules {
-  @doc("Minimum number of words needed to take the turn. The service rounds fractional values up to the next whole number. This threshold also applies when the classifier gives no verdict.")
+  @doc("Minimum number of words needed to take the turn. This threshold also applies when the classifier gives no verdict.")
   @minValue(0)
   @maxValue(50)
-  num_words?: float32 = 0;
+  num_words?: int32 = 0;
 
   @doc("Decides instead of `num_words`. Phrases still apply first.")
-  turn_taking_classifier?: VoiceAgentTurnClassifier | null;
+  turn_taking_classifier?: VoiceAgentTurnClassifier;
 }
 
 @doc("Rules for speech that starts while the agent is speaking.")
@@ -1139,19 +1139,19 @@ model VoiceAgentTurnClassifier {
   threshold?: float32 = 0.5;
 
   @doc("Replaces the built-in task description given to the classifier.")
-  instructions?: VoiceAgentTurnPromptText | null;
+  instructions?: VoiceAgentTurnPromptText;
 
   @doc("Replaces the built-in criteria for what is and is not a turn.")
-  criteria?: VoiceAgentTurnCriteria | null;
+  criteria?: VoiceAgentTurnCriteria;
 }
 
 @doc("Criteria for what the turn-taking classifier counts as a turn.")
 model VoiceAgentTurnCriteria {
   @doc("When the user's speech is a turn the agent must respond to.")
-  turn?: VoiceAgentTurnPromptText | null;
+  turn?: VoiceAgentTurnPromptText;
 
   @doc("When the user's speech is not a turn, such as a backchannel.")
-  not_turn?: VoiceAgentTurnPromptText | null;
+  not_turn?: VoiceAgentTurnPromptText;
 }
 
 @doc("The semantic end-of-utterance detection model.")
@@ -1170,7 +1170,7 @@ union VoiceAgentEndOfUtteranceDetectionModel {
   @doc("The smart end-of-turn detection model.")
   smart_end_of_turn_detection: "smart_end_of_turn_detection",
 
-  @doc("Judges from the transcript and the agent's last utterance whether the user has finished. `timeout_ms` must be greater than 0. Available only in some regions.")
+  @doc("Judges from the transcript and the agent's last utterance whether the user has finished.")
   microsoft_decision_1_1: "microsoft-decision-1.1",
 }
 
@@ -1182,10 +1182,10 @@ scalar VoiceAgentEndOfUtterancePromptText extends string;
 @doc("Criteria for whether the user has finished the turn.")
 model VoiceAgentEndOfUtteranceCriteria {
   @doc("When the user has finished and the agent should respond.")
-  finished?: VoiceAgentEndOfUtterancePromptText | null;
+  finished?: VoiceAgentEndOfUtterancePromptText;
 
   @doc("When the user has only paused and is likely to go on.")
-  not_finished?: VoiceAgentEndOfUtterancePromptText | null;
+  not_finished?: VoiceAgentEndOfUtterancePromptText;
 }
 
 @doc("Controls when the assistant acknowledges a caller who pauses mid-turn. The sound stays outside the conversation and does not end the turn.")
@@ -1196,19 +1196,19 @@ model VoiceAgentAssistantBackchannel {
   threshold?: float32 = 0.7;
 
   @doc("Replaces the built-in instructions for deciding whether to acknowledge the caller.")
-  instructions?: VoiceAgentEndOfUtterancePromptText | null;
+  instructions?: VoiceAgentEndOfUtterancePromptText;
 
   @doc("Overrides the criteria for acknowledging the caller or staying silent. Omitted criteria keep their defaults.")
-  criteria?: VoiceAgentAssistantBackchannelCriteria | null;
+  criteria?: VoiceAgentAssistantBackchannelCriteria;
 }
 
 @doc("Criteria for deciding whether to acknowledge the caller during an unfinished turn.")
 model VoiceAgentAssistantBackchannelCriteria {
   @doc("When the assistant should make a brief listening sound.")
-  acknowledge?: VoiceAgentEndOfUtterancePromptText | null;
+  acknowledge?: VoiceAgentEndOfUtterancePromptText;
 
   @doc("When the assistant should stay silent.")
-  stay_silent?: VoiceAgentEndOfUtterancePromptText | null;
+  stay_silent?: VoiceAgentEndOfUtterancePromptText;
 }
 
 @doc("The sensitivity threshold for semantic end-of-utterance detection.")
@@ -1230,7 +1230,7 @@ union VoiceAgentEndOfUtteranceThresholdLevel {
 
 @doc("Semantic end-of-utterance detection configuration.")
 model VoiceAgentEndOfUtteranceDetection {
-  @doc("The semantic detection model.")
+  @doc("The semantic detection model. `microsoft-decision-1.1` requires `timeout_ms` greater than 0 and is available only in some regions.")
   `model`: VoiceAgentEndOfUtteranceDetectionModel;
 
   @doc("The sensitivity threshold.")
@@ -1240,17 +1240,17 @@ model VoiceAgentEndOfUtteranceDetection {
   timeout_ms?: FoundryDurationMilliseconds;
 
   @doc("Replaces the built-in task description. Only for `microsoft-decision-1.1`.")
-  instructions?: VoiceAgentEndOfUtterancePromptText | null;
+  instructions?: VoiceAgentEndOfUtterancePromptText;
 
   @doc("Replaces the built-in criteria. Only for `microsoft-decision-1.1`.")
-  criteria?: VoiceAgentEndOfUtteranceCriteria | null;
+  criteria?: VoiceAgentEndOfUtteranceCriteria;
 
   @doc("""
     Lets the assistant make a brief sound such as "mm-hm" while waiting for the caller to continue.
-    Only `microsoft-decision-1.1` supports this option. Pass `{}` for defaults. Omit it or pass `null` to disable it.
+    Only `microsoft-decision-1.1` supports this option. Pass `{}` for defaults. Omit it to disable it.
     Playback requires an Azure speech synthesis voice, audio output, and no avatar.
     """)
-  assistant_backchannel?: VoiceAgentAssistantBackchannel | null;
+  assistant_backchannel?: VoiceAgentAssistantBackchannel;
 }
 
 /** Options shared by Azure semantic voice activity detection configurations. */
@@ -1376,10 +1376,10 @@ union VoiceAgentInputTranscriptionModel {
   @doc("Azure AI Speech to text.")
   azure_speech: "azure-speech",
 
-  @doc("Azure AI Speech streaming transcription. Requires `language`, such as `en-US`; comma-separated locales are supported. Supports `custom_speech`, `phrase_list`, and `profanity_filter`. On realtime models, requires Azure semantic VAD and cannot be changed during a session.")
+  @doc("Azure AI Speech streaming transcription.")
   azure_speech_streaming: "azure-speech-streaming",
 
-  @doc("MAI Transcribe 2 streaming transcription. `language` accepts one locale. On realtime models, cannot be changed during a session.")
+  @doc("MAI Transcribe 2 streaming transcription.")
   mai_transcribe_2_streaming: "mai-transcribe-2-streaming",
 }
 
@@ -1413,7 +1413,13 @@ model VoiceAgentInputTranscription {
 
   ...OmitProperties<OpenAI.AudioTranscription, "model" | "language">;
 
-  @doc("The transcription model identifier. Configure customer custom speech deployments in `custom_speech`.")
+  @doc("""
+    The transcription model identifier. Configure customer custom speech deployments in `custom_speech`.
+    `azure-speech-streaming` supports `custom_speech`, `phrase_list`, and `profanity_filter`.
+    On realtime models, `azure-speech-streaming` requires Azure semantic VAD.
+    `mai-transcribe-2-streaming` accepts one locale in `language`.
+    On realtime models, you cannot change either streaming model during a session.
+    """)
   `model`: VoiceAgentInputTranscriptionModel;
 
   @doc("Optional customer custom speech deployment configuration, keyed by locale.")
