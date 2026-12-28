@@ -35,6 +35,7 @@ interface ResourceGroups {
   /**
    * Gets a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @tag("ResourceGroups")
@@ -43,6 +44,8 @@ interface ResourceGroups {
   /**
    * Checks whether a resource group exists.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @tag("ResourceGroups")
   checkExistence is ArmResourceCheckExistence<
@@ -54,6 +57,7 @@ interface ResourceGroups {
   /**
    * Creates or updates a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: resource groups use the existing subscription-scoped resourcegroups PUT path."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
@@ -67,6 +71,7 @@ interface ResourceGroups {
   /**
    * Resource groups can be updated through a simple PATCH operation to a group address. The format of the request is the same as that for creating a resource group. If a field is unspecified, the current value is retained.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @patch(#{ implicitOptionality: false })
@@ -82,6 +87,7 @@ interface ResourceGroups {
   /**
    * When you delete a resource group, all of its resources are also deleted. Deleting a resource group deletes all of its template deployments and currently stored operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
@@ -104,6 +110,7 @@ interface ResourceGroups {
   /**
    * Gets all the resource groups for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   @segment("resourcegroups")

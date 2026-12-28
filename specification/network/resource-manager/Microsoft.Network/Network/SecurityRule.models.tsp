@@ -13,6 +13,7 @@ namespace Microsoft.Network;
 /**
  * Network security rule.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 @parentResource(NetworkSecurityGroup)
 model SecurityRule is SubResourceInstance<SecurityRulePropertiesFormat> {

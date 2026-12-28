@@ -1,0 +1,61 @@
+name: "TypeSpec Breaking Change - Analyze Code"
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+
+permissions:
+  contents: read
+
+jobs:
+  typespec-breaking-change:
+    name: "TypeSpec Breaking Change - Analyze Code"
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Resolve analysis revisions
+        id: revisions
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Compare against the merge base so only the PR's own changes are analyzed.
+          base_revision="$(git merge-base "$BASE_SHA" "$HEAD_SHA")"
+          echo "base=$base_revision" >> "$GITHUB_OUTPUT"
+          echo "head=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node and install deps
+        uses: ./.github/actions/setup-node-install-deps
+
+      # Test mode: the analysis never fails this job. Results are surfaced as an informational PR
+      # comment and labels by Summarize Checks.
+      - name: Run TypeSpec breaking change analysis
+        shell: bash
+        env:
+          BASE_REVISION: ${{ steps.revisions.outputs.base }}
+          HEAD_REVISION: ${{ steps.revisions.outputs.head }}
+        run: |
+          node .github/workflows/src/typespec-breaking-change/analyze.ts \
+            --base "$BASE_REVISION" \
+            --head "$HEAD_REVISION" \
+            --output typespec-breaking-change-report.json \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+      # Only written when there are findings or analysis failures to surface.
+      - name: Upload report artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: typespec-breaking-change-report.json
+          path: typespec-breaking-change-report.json
+          archive: false
+          if-no-files-found: ignore

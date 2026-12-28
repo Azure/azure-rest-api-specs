@@ -200,6 +200,11 @@ enum Versions {
    * The 2026-05-01 API version.
    */
   v2026_05_01: "2026-05-01",
+
+  /**
+   * The 2026-07-01 API version.
+   */
+  v2026_07_01: "2026-07-01",
 }
 
 /**
@@ -268,6 +273,7 @@ enum Features {
   authenticationPolicy,
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
 @featureFile(Features.networkingOperations)
 @armResourceOperations(#{ omitTags: true })
 interface Operations

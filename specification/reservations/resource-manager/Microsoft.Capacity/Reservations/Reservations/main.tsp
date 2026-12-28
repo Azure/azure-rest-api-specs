@@ -49,6 +49,7 @@ interface Operation {
   /**
    * List all the operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"

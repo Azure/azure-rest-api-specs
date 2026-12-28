@@ -13,6 +13,7 @@ namespace Microsoft.Devices;
 /**
  * The description of the IoT hub.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published IotHubDescription resource does not expose the standard ARM LIST operation."
 model IotHubDescription
   is Azure.ResourceManager.TrackedResource<IotHubProperties> {
   ...ResourceNameParameter<
@@ -57,6 +58,7 @@ alias IotHubDescriptionOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published IotHubDescription tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface IotHubDescriptions {
   /**
@@ -93,6 +95,8 @@ interface IotHubDescriptions {
   /**
    * Update an existing IoT Hub tags. to update other fields use the CreateOrUpdate method
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "Final-state-via location is retained to match the published LRO behavior of this tags update operation."
   @summary("Update an existing IoT Hubs tags.")
@@ -111,6 +115,8 @@ interface IotHubDescriptions {
   /**
    * Delete an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/require-error-decorator" "Back compat: Published error response model is not marked with @error."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "The published API returns the deleted resource in the body of the synchronous (200) delete response; retained to preserve backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Delete response codes match the published API contract and are retained for backward compatibility."
@@ -185,6 +191,7 @@ interface IotHubDescriptions {
   /**
    * Get the details of a job from an IoT hub. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-identity-registry.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the details of a job from an IoT hub. For more information, see: https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-identity-registry")
   @tag("GET")
@@ -347,6 +354,7 @@ interface IotHubDescriptionOperationGroup {
   /**
    * Get the statistics from an IoT hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"

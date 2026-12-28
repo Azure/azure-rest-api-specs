@@ -16,6 +16,7 @@ namespace Microsoft.Authorization;
  * The policy exemption.
  */
 // Preview-only resource type: added in the preview API version.
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PolicyExemption resource does not expose the standard ARM LIST operation."
 @added(Versions.v2025_12_01_preview)
 @removed(Versions.v2026_06_01)
 model PolicyExemption

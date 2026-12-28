@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * The IpGroups resource information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 model IpGroup is ResourceInstance<IpGroupPropertiesFormat> {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"

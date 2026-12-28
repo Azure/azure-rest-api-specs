@@ -1041,6 +1041,7 @@ interface Blob {
     },
     {
       /** Content-type. */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
       #suppress "@typespec/http/content-type-ignored" "This is a HEAD operation, so content-type header can be returned."
       @header("Content-Type")
       contentType?: string;
@@ -1719,6 +1720,7 @@ interface Blob {
         @statusCode statusCode: 204;
 
         /** Content-type. */
+        #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
         #suppress "@typespec/http/content-type-ignored" "There is no response body, so the content-type header can be returned."
         @header("Content-Type")
         contentType?: string;

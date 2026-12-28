@@ -85,6 +85,7 @@ interface Conversations {
   /**
    * Returns the conversations available in the current project.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listConversations response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listConversations; renaming it would change the client API."
   @summary("List conversations")
   @get
@@ -174,6 +175,7 @@ interface Conversations {
   /**
    * Returns the items belonging to the specified conversation.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listConversationItems response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listConversationItems; renaming it would change the client API."
   @summary("List conversation items")
   @route("{conversation_id}/items")

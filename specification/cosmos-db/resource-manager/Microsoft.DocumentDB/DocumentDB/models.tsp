@@ -153,31 +153,37 @@ union GarnetCacheProvisioningState {
   /**
    * Creating
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Creating: "Creating",
 
   /**
    * Updating
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Updating: "Updating",
 
   /**
    * Deleting
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Deleting: "Deleting",
 
   /**
    * Succeeded
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 
   /**
    * Canceled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Canceled: "Canceled",
 }
 
@@ -1890,6 +1896,7 @@ model ConsistencyPolicy {
   /**
    * The default consistency level and configuration settings of the Cosmos DB account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   defaultConsistencyLevel: DefaultConsistencyLevel;
 
   /**
@@ -2175,6 +2182,7 @@ model BackupPolicy {
   /**
    * Describes the mode of backups.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type: BackupPolicyType;
 
   /**
@@ -2457,6 +2465,7 @@ model DatabaseAccountUpdateParameters {
   /**
    * The location of the resource group to which the resource belongs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -2482,6 +2491,7 @@ model DatabaseAccountUpdateProperties {
   /**
    * An array that contains the georeplication locations enabled for the Cosmos DB account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   locations?: Location[];
 
   /**
@@ -3008,6 +3018,7 @@ model DatabaseAccountListKeysResult
 /**
  * The read-only access keys for the given database account.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DatabaseAccountListReadOnlyKeysResult {
   /**
    * Base 64 encoded value of the primary read-only key.
@@ -6319,6 +6330,7 @@ model ClusterResourceProperties {
   /**
    * The status of the resource at the time the operation was called.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   provisioningState?: ManagedCassandraProvisioningState;
 
@@ -6809,6 +6821,7 @@ model DataCenterResourceProperties {
   /**
    * The status of the resource at the time the operation was called.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   provisioningState?: ManagedCassandraProvisioningState;
 
@@ -6940,6 +6953,7 @@ model AuthenticationMethodLdapProperties {
 /**
  * Properties of a managed Cassandra cluster public status.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CassandraClusterPublicStatus {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   eTag?: string;
@@ -8761,6 +8775,7 @@ model ThroughputPoolProperties {
   /**
    * A provisioning state of the ThroughputPool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   provisioningState?: Status;
 

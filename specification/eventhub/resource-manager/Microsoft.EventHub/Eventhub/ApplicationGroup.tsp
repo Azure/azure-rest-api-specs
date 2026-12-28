@@ -32,6 +32,7 @@ model ApplicationGroup
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ApplicationGroup tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ApplicationGroups {
   /**

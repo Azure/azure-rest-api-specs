@@ -328,6 +328,7 @@ model LaunchBulkInstancesOperation {
   ...ResourcePlanProperty;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published LocationBasedLaunchBulkInstancesOperation resource does not expose the standard ARM LIST operation."
 @doc("Location based type.")
 model LocationBasedLaunchBulkInstancesOperation
   is ProxyResource<LaunchBulkInstancesOperationProperties> {

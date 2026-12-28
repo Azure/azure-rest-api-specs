@@ -1632,6 +1632,7 @@ model AppServiceEnvironment {
   /**
    * Description of the Virtual Network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   virtualNetwork: VirtualNetworkProfile;
 
   /**
@@ -1698,6 +1699,7 @@ model AppServiceEnvironment {
   /**
    * Upgrade Preference
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   upgradePreference?: UpgradePreference = UpgradePreference.None;
 
   /**
@@ -1734,6 +1736,7 @@ model VirtualNetworkProfile {
   /**
    * Resource id of the Virtual Network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   id: string;
 
   /**
@@ -2557,6 +2560,7 @@ model SiteConfig {
   /**
    * .NET Framework version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   netFrameworkVersion?: string = "v4.6";
 
   /**
@@ -2804,6 +2808,7 @@ model SiteConfig {
   /**
    * <code>true</code> to enable local MySQL; otherwise, <code>false</code>.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   localMySqlEnabled?: boolean = false;
 
   /**
@@ -2851,11 +2856,13 @@ model SiteConfig {
   /**
    * Http20Enabled: configures a web site to allow clients to connect over http2.0
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   http20Enabled?: boolean = true;
 
   /**
    * Http20ProxyFlag: Configures a website to allow http2.0 to pass be proxied all the way to the app. 0 = disabled, 1 = pass through all http2 traffic, 2 = pass through gRPC only.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   http20ProxyFlag?: int32 = 0;
 
   /**
@@ -3352,6 +3359,7 @@ model PushSettingsProperties {
   /**
    * Gets or sets a flag indicating whether the Push endpoint is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isPushEnabled: boolean;
 
   /**
@@ -4578,6 +4586,7 @@ model PrivateLinkConnectionState {
 /**
  * Wrapper for a collection of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourcesWrapper {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   value: PrivateLinkResource[];
@@ -4952,6 +4961,7 @@ model AppServicePlanPatchResourceProperties {
    * If <code>true</code>, apps assigned to this App Service plan can be scaled independently.
    * If <code>false</code>, apps assigned to this App Service plan will scale to all instances of the plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   perSiteScaling?: boolean = false;
 
   /**
@@ -5036,6 +5046,7 @@ model AppServicePlanPatchResourceProperties {
    * If <code>true</code>, this App Service Plan will perform availability zone balancing.
    * If <code>false</code>, this App Service Plan will not perform availability zone balancing.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   zoneRedundant?: boolean = false;
 }
 
@@ -5239,6 +5250,7 @@ model VnetGatewayProperties {
   /**
    * The URI where the VPN package can be downloaded.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @visibility(Lifecycle.Create, Lifecycle.Update)
   vpnPackageUri: string;
 }
@@ -7909,6 +7921,7 @@ model IdentifierProperties {
  * List of available locations (regions or App Service Environments) for
  * deployment of App Service resources.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DeploymentLocations {
   /**
    * Available regions.
@@ -8179,6 +8192,7 @@ model PremierAddOnOfferProperties {
 /**
  * Collection of SKU information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SkuInfos {
   /**
    * Resource type that this SKU applies to.
@@ -9638,6 +9652,7 @@ model SitePatchResourceProperties {
   /**
    * <code>true</code> if site scoped certificates are enabled; otherwise, <code>false</code>.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2026_03_15)
   siteScopedCertificatesEnabled?: boolean = false;
 
@@ -9715,6 +9730,7 @@ model SitePatchResourceProperties {
   /**
    * <code>true</code> to stop SCM (KUDU) site when the app is stopped; otherwise, <code>false</code>. The default is <code>false</code>.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   scmSiteAlsoStopped?: boolean = false;
 
   /**
@@ -9877,6 +9893,7 @@ model SitePatchResourceProperties {
 /**
  * Custom domain analysis.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model CustomHostnameAnalysisResult extends ProxyOnlyResource {
   /**
@@ -11936,6 +11953,7 @@ model MSDeployCore {
 /**
  * MSDeploy log
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model MSDeployLog extends ProxyOnlyResource {
@@ -13309,6 +13327,7 @@ model PerfMonSample {
 /**
  * Used for getting PHP error logging flag.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model SitePhpErrorLogFlag extends ProxyOnlyResource {
   /**
@@ -14835,7 +14854,9 @@ model RetryHistory {
 /**
  * The expression traces.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ExpressionTraces {
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-unknown" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   value?: unknown;
@@ -16832,6 +16853,7 @@ model ServerFarmSiloProperties {
 /**
  * Nonpaged virtual network inspection response for an App Service plan silo.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @added(Versions.v2026_08_01)
 model ServerFarmSiloVnetIntegrationsResult {
   /**

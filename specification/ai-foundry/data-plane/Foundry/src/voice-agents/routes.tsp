@@ -176,6 +176,7 @@ interface AgentEndpointConversations {
    * Conversations are present when the session's effective `store` setting is `true`, whether inherited from the
    * agent definition or enabled by the WebSocket session override.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversations response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversations; renaming it would change the client API."
   @summary("List voice agent conversations")
   @get
@@ -234,6 +235,7 @@ interface AgentEndpointConversations {
    * conversation. The per-response `output` projection may be omitted here; use the response-items route
    * for the canonical paged output. Returns `404` when the conversation was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversationResponses response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversationResponses; renaming it would change the client API."
   @summary("List responses in a voice agent conversation")
   @get
@@ -280,6 +282,7 @@ interface AgentEndpointConversations {
    * tool outputs — use the conversation items route instead. Returns `404` when the conversation or
    * response was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversationResponseItems response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversationResponseItems; renaming it would change the client API."
   @summary("List items produced by a voice agent conversation response")
   @get
@@ -306,6 +309,7 @@ interface AgentEndpointConversations {
    * assistant output, and client-created tool outputs (transcripts + tool events). Returns `404` when the
    * conversation was not persisted (`store = false`).
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listAgentConversationItems response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Conversations.listAgentConversationItems; renaming it would change the client API."
   @summary("List items in a voice agent conversation")
   @get
@@ -510,6 +514,7 @@ interface AgentEndpointConversations {
 @extension("x-ms-foundry-meta", VoiceAgentConversationRequiredPreviews)
 interface AgentEndpointLiveConversations {
   /** Lists stored Live conversations for this agent, including sessions stored via an override. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listLiveAgentConversations response contract for backward compatibility."
   @summary("List Live voice agent conversations")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations")
@@ -561,6 +566,7 @@ interface AgentEndpointLiveConversations {
   >;
 
   /** Lists stored speech and delegation items in order; cursors use item IDs. Returns 404 if the conversation is absent or not stored. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listLiveAgentConversationItems response contract for backward compatibility."
   @summary("List items in a Live voice agent conversation")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/voice/live/conversations/{conversation_id}/items")
@@ -709,6 +715,7 @@ interface AgentTelephony {
   >;
 
   /** Returns the telephony bindings owned by the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listTelephonyBindings response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.listTelephonyBindings; renaming it would change the client API."
   @summary("List agent telephony bindings")
   @get
@@ -792,6 +799,7 @@ interface AgentTelephony {
   >;
 
   /** Returns the durable inbound call history for the voice agent named in the path. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listTelephonyCalls response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.listTelephonyCalls; renaming it would change the client API."
   @summary("List agent telephony calls")
   @get
@@ -928,6 +936,7 @@ interface AgentTelephony {
     TelephonyCallJobAcceptedResponse
   >;
 
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listTelephonyCallJobs response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.listTelephonyCallJobs; renaming it would change the client API."
   @doc("Lists current direct/Campaign jobs, excluding deleted or superseded rounds. Pages are live. Campaign cursors survive boundary deletion/cancel, not replacement/name reuse (400 invalid_cursor).")
   @summary("List outbound telephony call jobs")

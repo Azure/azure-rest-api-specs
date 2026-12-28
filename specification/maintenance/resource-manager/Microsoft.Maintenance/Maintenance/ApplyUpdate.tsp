@@ -13,6 +13,7 @@ namespace Microsoft.Maintenance;
 /**
  * Apply Update request
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ApplyUpdate resource does not expose the standard ARM LIST operation."
 model ApplyUpdate
   is Azure.ResourceManager.ProxyResource<ApplyUpdateProperties> {
   ...ResourceNameParameter<

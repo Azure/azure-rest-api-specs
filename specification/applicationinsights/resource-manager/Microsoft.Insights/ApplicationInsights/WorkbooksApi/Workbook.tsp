@@ -94,6 +94,7 @@ interface Workbooks {
   /**
    * Updates a workbook that has already been added.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published workbook operation uses WorkbookError."
   @patch(#{ implicitOptionality: false })
   update is WorkbookOps.CustomPatchSync<
@@ -180,6 +181,7 @@ alias WorkbookOperationGroupOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ErrorType = WorkbookError
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Workbook tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface WorkbookOperationGroup {
   /**

@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * The Virtual Network gateway contract. This is used to give the Virtual Network gateway access to the VPN package.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published VnetGateway resource does not expose the standard ARM LIST operation."
 @parentResource(VnetInfoResource)
 model VnetGateway
   is Azure.ResourceManager.ProxyResource<VnetGatewayProperties> {
@@ -130,6 +131,7 @@ interface VnetGatewayOperationGroup {
   /**
    * Description for Gets an app's Virtual Network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets an app's Virtual Network gateway.")
   getVnetConnectionGatewaySlot is VnetGatewayOperationGroupOps.Read<
@@ -200,6 +202,7 @@ interface VnetConnectionGatewayOperationGroup {
   /**
    * Description for Gets an app's Virtual Network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets an app's Virtual Network gateway.")
   getVnetConnectionGateway is VnetConnectionGatewayOperationGroupOps.Read<

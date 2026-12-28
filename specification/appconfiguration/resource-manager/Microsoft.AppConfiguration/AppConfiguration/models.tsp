@@ -484,6 +484,7 @@ model Sku {
   /**
    * The SKU name of the configuration store.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 }
 

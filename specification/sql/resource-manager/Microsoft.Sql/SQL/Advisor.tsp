@@ -67,6 +67,7 @@ alias AdvisorOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ResourceName = "SqlDatabaseAdvisor"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Advisor tracked resource does not expose a PUT operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations(#{ omitTags: true })
 @Azure.ResourceManager.Legacy.feature(Features.DatabaseAdvisors)
@@ -87,6 +88,7 @@ interface Advisors {
   /**
    * Gets a list of database advisors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published collection GET operation predates standard list response envelope rules."
   @tag("DatabaseAdvisors")
   listByDatabase is AdvisorOps.ListSinglePage<
     Advisor,
@@ -123,6 +125,7 @@ alias ServerAdvisorOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ResourceName = "SqlServerAdvisor"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Advisor tracked resource does not expose a PUT operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 @Azure.ResourceManager.Legacy.feature(Features.ServerAdvisors)
@@ -141,6 +144,7 @@ interface ServerAdvisors {
   /**
    * Gets a list of server advisors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published collection GET operation predates standard list response envelope rules."
   listByServer is ServerAdvisorOps.ListSinglePage<
     Advisor,
     Parameters = {

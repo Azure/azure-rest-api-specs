@@ -34,6 +34,7 @@ union ErrorActionMode {
 @doc("Error Action Properties")
 @added(Versions.v2025_06_01)
 model ErrorAction {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Error action mode")
   mode?: ErrorActionMode = ErrorActionMode.stopOnAnyFailure;
 
@@ -45,6 +46,7 @@ model ErrorAction {
 @doc("Task Option Properties")
 @added(Versions.v2025_06_01)
 model TaskOption {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Parallel worker numbers of the tasks")
   @minValue(1)
   @maxValue(8)

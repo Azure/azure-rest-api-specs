@@ -76,3 +76,19 @@ using Azure.ClientGenerator.Core;
   Microsoft.IoTFirmwareDefense.FirmwareUpdateDefinition.properties,
   "java,python"
 );
+
+@@clientName(
+  Microsoft.IoTFirmwareDefense.CveSummaryResource.cisaKevCount,
+  "CISAKevCount",
+  "go"
+);
+@@clientName(
+  Microsoft.IoTFirmwareDefense.LatestCveSummaryResource.cisaKevCount,
+  "CISAKevCount",
+  "go"
+);
+@@clientName(
+  Microsoft.IoTFirmwareDefense.LatestCveSummaryResource.diffCisaKevCount,
+  "DiffCISAKevCount",
+  "go"
+);

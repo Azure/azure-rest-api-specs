@@ -13,6 +13,7 @@ namespace Microsoft.Network;
 /**
  * A network interface in a resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 model NetworkInterface is ResourceInstance<NetworkInterfacePropertiesFormat> {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"

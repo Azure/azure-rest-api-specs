@@ -16,6 +16,7 @@ namespace Nginx.NginxPlus;
 /**
  * Nginx Deployment Waf Policy
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published NginxDeploymentWafPolicy resource does not expose the standard ARM LIST operation."
 @parentResource(NginxDeployment)
 model NginxDeploymentWafPolicy
   is Azure.ResourceManager.ProxyResource<NginxDeploymentWafPolicyProperties> {

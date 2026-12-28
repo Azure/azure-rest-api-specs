@@ -54,6 +54,7 @@ interface Collections {
   /**
    * Gets private store collections list
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     Collection,

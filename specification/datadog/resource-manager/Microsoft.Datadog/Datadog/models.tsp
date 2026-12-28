@@ -515,6 +515,7 @@ model ResourceSku {
   /**
    * Name of the SKU in {PlanId} format. For Terraform, the only allowed value is 'Linked'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 }
 
@@ -752,16 +753,19 @@ model MonitorUpdateProperties {
   /**
    * Flag specifying if the resource monitoring is enabled or disabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   monitoringStatus?: MonitoringStatus = MonitoringStatus.Enabled;
 
   /**
    * The new cloud security posture management value of the monitor resource. This collects configuration information for all resources in a subscription and track conformance to industry benchmarks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   cspm?: boolean;
 
   /**
    * The new resource collection value of the monitor resource. This collects configuration information for all resources in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   resourceCollection?: boolean;
 }
 

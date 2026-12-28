@@ -24,6 +24,7 @@ model Topic {
   @doc("The topic path for messages published to an MQTT broker.")
   path: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("When set to 'Keep', messages published to an MQTT broker will have the retain flag set. Default: 'Never'.")
   retain?: TopicRetainType = TopicRetainType.Never;
 }

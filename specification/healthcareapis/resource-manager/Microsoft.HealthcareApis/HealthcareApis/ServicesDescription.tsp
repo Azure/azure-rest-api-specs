@@ -65,6 +65,7 @@ interface ServicesDescriptions {
   /**
    * Update the metadata of a service instance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("Resource")
   @patch(#{ implicitOptionality: false })

@@ -12,6 +12,7 @@ namespace Microsoft.Network;
 /**
  * Subnet in a virtual network resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 @parentResource(VirtualNetwork)
 model Subnet is SubResourceInstance<SubnetPropertiesFormat> {

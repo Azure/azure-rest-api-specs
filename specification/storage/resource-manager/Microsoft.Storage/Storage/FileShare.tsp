@@ -14,6 +14,7 @@ namespace Microsoft.Storage;
 /**
  * Properties of the file share, including Id, resource name, resource type, Etag.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published FileShare resource does not expose the standard ARM LIST operation."
 @parentResource(FileServiceProperties)
 model FileShare is Azure.ResourceManager.ProxyResource<FileShareProperties> {
   ...ResourceNameParameter<

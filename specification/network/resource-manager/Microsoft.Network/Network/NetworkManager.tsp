@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * The Managed Network resource
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.networkManager)
 model NetworkManager is ResourceInstance<NetworkManagerProperties> {
   @visibility(Lifecycle.Read)

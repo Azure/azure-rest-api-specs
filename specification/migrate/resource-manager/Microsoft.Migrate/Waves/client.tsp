@@ -64,6 +64,43 @@ namespace Microsoft.Migrate {
   }
 }
 
+// Go acronym naming customizations.
+@@clientName(
+  MigrationEntityProperties.partnerResourceArmId,
+  "PartnerResourceARMID",
+  "go"
+);
+@@clientName(
+  MigrationEntityProperties.targetAzureResourceArmId,
+  "TargetAzureResourceARMID",
+  "go"
+);
+@@clientName(
+  MigrationEntityProperties.assessedEntityArmId,
+  "AssessedEntityARMID",
+  "go"
+);
+@@clientName(FetchSasUriRequest, "FetchSASURIRequest", "go");
+@@clientName(FetchSasUriResponse, "FetchSASURIResponse", "go");
+@@clientName(MigrateProjects.fetchSasUri, "FetchSASURI", "go");
+@@clientName(FetchSasUriRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(FetchSasUriRequest.sasVersionId, "SASVersionID", "go");
+@@clientName(FetchSasUriResponse.sasUri, "SASURI", "go");
+@@clientName(
+  CreateWavesFromPlanRequest.assessmentArmId,
+  "AssessmentARMID",
+  "go"
+);
+@@clientName(CreateWavesFromPlanResponse.sasUri, "SASURI", "go");
+@@clientName(GenerateWavePlanRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(GenerateWavePlanResponse.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(GetWavePlansRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(ImportWavePlanRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(ImportWavePlanRequest.sasVersionId, "SASVersionID", "go");
+@@clientName(WavePlanListItemBase.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(WaveProperties.arg, "ARG", "go");
+@@clientName(Arg, "ARG", "go");
+
 // C# client naming customizations.
 @@clientName(ArtifactUploadUrlRequest, "ArtifactUploadUrlContent", "csharp");
 @@clientName(ArtifactUploadUrlResponse, "ArtifactUploadUrlResult", "csharp");
@@ -124,3 +161,6 @@ namespace Microsoft.Migrate {
 );
 
 @@alternateType(Tasks.create::parameters.resource, TaskCreate, "javascript");
+
+@@clientName(Microsoft.Migrate, "MigrateWavesManagementClient", "javascript");
+@@clientName(Microsoft.Migrate, "MigrateWavesMgmtClient", "python");

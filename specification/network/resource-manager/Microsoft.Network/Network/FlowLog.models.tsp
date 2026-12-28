@@ -12,6 +12,7 @@ namespace Microsoft.Network;
 /**
  * A flow log resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.networkWatcher)
 @parentResource(NetworkWatcher)
 model FlowLog is ResourceInstance<FlowLogPropertiesFormat> {

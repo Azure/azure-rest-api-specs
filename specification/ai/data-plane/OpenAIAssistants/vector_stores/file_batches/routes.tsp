@@ -76,6 +76,7 @@ op cancelVectorStoreFileBatch(
 #suppress "@azure-tools/typespec-azure-core/use-standard-names" "mirrored API responds with a container"
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
 #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
+#suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listVectorStoreFileBatchFiles response contract for backward compatibility."
 @get
 @route("/vector_stores/{vectorStoreId}/file_batches/{batchId}/files")
 @added(ServiceApiVersions.v2024_05_01_preview)

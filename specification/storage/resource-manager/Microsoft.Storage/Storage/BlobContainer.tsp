@@ -14,6 +14,7 @@ namespace Microsoft.Storage;
 /**
  * Properties of the blob container, including Id, resource name, resource type, Etag.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published BlobContainer resource does not expose the standard ARM LIST operation."
 @parentResource(BlobServiceProperties)
 model BlobContainer
   is Azure.ResourceManager.ProxyResource<ContainerProperties> {

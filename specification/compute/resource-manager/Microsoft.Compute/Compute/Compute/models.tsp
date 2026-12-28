@@ -917,6 +917,7 @@ union DiskDetachOptionTypes {
 /**
  * Specifies the disk controller type configured for the VM and VirtualMachineScaleSet. This property is only supported for virtual machines whose operating system disk and VM sku supports Generation 2 (https://docs.microsoft.com/en-us/azure/virtual-machines/generation-2), please check the HyperVGenerations capability returned as part of VM sku capabilities in the response of Microsoft.Compute SKUs api for the region contains V2 (https://docs.microsoft.com/rest/api/compute/resourceskus/list). For more information about Disk Controller Types supported please refer to https://aka.ms/azure-diskcontrollertypes.
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 union DiskControllerTypes {
   string,
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "For backward compatibility"
@@ -3099,21 +3100,25 @@ model VirtualMachineScaleSetIPConfigurationProperties {
   /**
    * Specifies an array of references to backend address pools of application gateways. A scale set can reference backend address pools of multiple application gateways. Multiple scale sets cannot use the same application gateway.
    */
+  @identifiers(#["id"])
   applicationGatewayBackendAddressPools?: SubResource[];
 
   /**
    * Specifies an array of references to application security group.
    */
+  @identifiers(#["id"])
   applicationSecurityGroups?: SubResource[];
 
   /**
    * Specifies an array of references to backend address pools of load balancers. A scale set can reference backend address pools of one public and one internal load balancer. Multiple scale sets cannot use the same basic sku load balancer.
    */
+  @identifiers(#["id"])
   loadBalancerBackendAddressPools?: SubResource[];
 
   /**
    * Specifies an array of references to inbound Nat pools of the load balancers. A scale set can reference inbound nat pools of one public and one internal load balancer. Multiple scale sets cannot use the same basic sku load balancer.
    */
+  @identifiers(#["id"])
   loadBalancerInboundNatPools?: SubResource[];
 }
 
@@ -3467,12 +3472,14 @@ model KeyVaultSecretReference {
   /**
    * The URL referencing a secret in a Key Vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   secretUrl: string;
 
   /**
    * The relative URL of the Key Vault containing the secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sourceVault: SubResource;
 }
 
@@ -4435,21 +4442,25 @@ model VirtualMachineScaleSetUpdateIPConfigurationProperties {
   /**
    * The application gateway backend address pools.
    */
+  @identifiers(#["id"])
   applicationGatewayBackendAddressPools?: SubResource[];
 
   /**
    * Specifies an array of references to application security group.
    */
+  @identifiers(#["id"])
   applicationSecurityGroups?: SubResource[];
 
   /**
    * The load balancer backend address pools.
    */
+  @identifiers(#["id"])
   loadBalancerBackendAddressPools?: SubResource[];
 
   /**
    * The load balancer inbound nat pools.
    */
+  @identifiers(#["id"])
   loadBalancerInboundNatPools?: SubResource[];
 }
 
@@ -4624,6 +4635,7 @@ model RecoveryWalkResponse {
 /**
  * The instance view of a virtual machine scale set.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineScaleSetInstanceView {
   /**
    * The instance view status summary for the virtual machine scale set.
@@ -5270,6 +5282,7 @@ model VirtualMachineScaleSetVMProperties {
 /**
  * The instance view of a virtual machine scale set VM.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineScaleSetVMInstanceView {
   /**
    * The Update Domain count.
@@ -5508,12 +5521,14 @@ model KeyVaultKeyReference {
   /**
    * The URL referencing a key encryption key in Key Vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   keyUrl: string;
 
   /**
    * The relative URL of the Key Vault containing the key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   sourceVault: SubResource;
 }
 
@@ -5591,6 +5606,7 @@ model FlexProfile {
   /**
    * Specifies the preferred VM size, for example Standard_D4s_v5. Azure may deploy a compatible alternative size based on capacity and placement considerations. Supported VM families for FlexProfile may vary by region. The recommended way to get the list of available sizes is using these APIs: [List all available virtual machine sizes in a region](https://docs.microsoft.com/rest/api/compute/resourceskus/list), [List all available virtual machine sizes for resizing](https://docs.microsoft.com/rest/api/compute/virtualmachines/listavailablesizes).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   preferredVMSize: string;
 }
 
@@ -5721,6 +5737,7 @@ model OSDisk {
   /**
    * Specifies how the virtual machine disk should be created. Possible values are **Attach:** This value is used when you are using a specialized disk to create the virtual machine. **FromImage:** This value is used when you are using an image to create the virtual machine. If you are using a platform image, you should also use the imageReference element described above. If you are using a marketplace image, you should also use the plan element previously described.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   createOption: DiskCreateOptionTypes;
 
   /**
@@ -6258,16 +6275,19 @@ model VirtualMachineNetworkInterfaceIPConfigurationProperties {
   /**
    * Specifies an array of references to application security group.
    */
+  @identifiers(#["id"])
   applicationSecurityGroups?: SubResource[];
 
   /**
    * Specifies an array of references to backend address pools of application gateways. A virtual machine can reference backend address pools of multiple application gateways. Multiple virtual machines cannot use the same application gateway.
    */
+  @identifiers(#["id"])
   applicationGatewayBackendAddressPools?: SubResource[];
 
   /**
    * Specifies an array of references to backend address pools of load balancers. A virtual machine can reference backend address pools of one public and one internal load balancer. [Multiple virtual machines cannot use the same basic sku load balancer].
    */
+  @identifiers(#["id"])
   loadBalancerBackendAddressPools?: SubResource[];
 }
 
@@ -6519,6 +6539,7 @@ model VirtualMachineIdentity {
 /**
  * The List VMSS VM Extension operation response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineScaleSetVMExtensionsListResult {
   /**
    * The list of VMSS VM extensions
@@ -6873,6 +6894,7 @@ model VirtualMachineProperties {
 /**
  * The instance view of a virtual machine.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineInstanceView {
   /**
    * Specifies the update domain of the virtual machine.
@@ -7349,6 +7371,7 @@ model VirtualMachineCaptureResult extends SubResource {
 /**
  * The List Extension operation response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model VirtualMachineExtensionsListResult {
   /**
    * The list of extensions
@@ -8037,6 +8060,7 @@ model AvailabilitySetProperties {
   /**
    * A list of references to all virtual machines in the availability set.
    */
+  @identifiers(#["id"])
   virtualMachines?: SubResource[];
 
   /**
@@ -8233,14 +8257,15 @@ model DedicatedHostGroupProperties {
   /**
    * Number of fault domains that the host group can span.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(1)
   platformFaultDomainCount: int32;
 
   /**
    * A list of references to all dedicated hosts in the dedicated host group.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/missing-x-ms-identifiers" "For backward compatibility"
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   hosts?: SubResourceReadOnly[];
 
   /**
@@ -8336,6 +8361,7 @@ model DedicatedHostGroupPropertiesAdditionalCapabilities {
   /**
    * The flag that enables or disables a capability to have UltraSSD Enabled Virtual Machines on Dedicated Hosts of the Dedicated Host Group. For the Virtual Machines to be UltraSSD Enabled, UltraSSDEnabled flag for the resource needs to be set true as well. The value is defaulted to 'false' when not provided. Please refer to https://docs.microsoft.com/en-us/azure/virtual-machines/disks-enable-ultra-ssd for more details on Ultra SSD feature. **Note:** The ultraSSDEnabled setting can only be enabled for Host Groups that are created as zonal. Minimum api-version: 2022-03-01.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
   ultraSSDEnabled?: boolean;
 }
 
@@ -8392,6 +8418,7 @@ model DedicatedHostProperties {
    * A list of references to all virtual machines in the Dedicated Host.
    */
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   virtualMachines?: SubResourceReadOnly[];
 
   /**
@@ -8624,6 +8651,7 @@ model InterconnectGroupProfile {
   /**
    * The list of subgroup references within the interconnect group.
    */
+  @identifiers(#["id"])
   subgroups?: SubResource[];
 }
 
@@ -8657,7 +8685,7 @@ model SshPublicKeyGenerateKeyPairResult {
   /**
    * Private key portion of the key pair used to authenticate to a virtual machine through ssh. The private key is returned in RFC3447 format and should be treated as a secret.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "TODO: Check if this is a secret and add @secret or update reason"
+  @secret
   privateKey: string;
 
   /**
@@ -8738,11 +8766,13 @@ model ImageOSDisk extends ImageDisk {
   /**
    * This property allows you to specify the type of the OS that is included in the disk if creating a VM from a custom image. Possible values are: **Windows,** **Linux.**
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   osType: OperatingSystemTypes;
 
   /**
    * The OS State. For managed images, use Generalized.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   osState: OperatingSystemStateTypes;
 }
 
@@ -9220,18 +9250,19 @@ model CapacityReservationGroupListResult
 /**
  * capacity reservation group Properties.
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "For backward compatibility"
 model CapacityReservationGroupProperties {
   /**
    * A list of all capacity reservation resource ids that belong to capacity reservation group.
    */
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   capacityReservations?: SubResourceReadOnly[];
 
   /**
    * A list of references to all virtual machines associated to the capacity reservation group.
    */
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   virtualMachinesAssociated?: SubResourceReadOnly[];
 
   /**
@@ -9250,6 +9281,35 @@ model CapacityReservationGroupProperties {
    */
   @added(Versions.v2025_04_01)
   reservationType?: ReservationType;
+
+  /**
+   * The provisioning state, which only appears in the response.
+   */
+  @visibility(Lifecycle.Read)
+  provisioningState?: CapacityReservationGroupProvisioningState;
+}
+
+/**
+ * The provisioning state of the capacity reservation group.
+ */
+@TypeSpec.OpenAPI.extension("readOnly", true)
+union CapacityReservationGroupProvisioningState {
+  ResourceProvisioningState,
+
+  /**
+   * The capacity reservation group is being created.
+   */
+  Creating: "Creating",
+
+  /**
+   * The capacity reservation group is being updated.
+   */
+  Updating: "Updating",
+
+  /**
+   * The capacity reservation group is being deleted.
+   */
+  Deleting: "Deleting",
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "For backward compatibility"
@@ -9347,6 +9407,7 @@ model CapacityReservationUtilization {
    * A list of all virtual machines resource ids allocated against the capacity reservation.
    */
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   virtualMachinesAllocated?: SubResourceReadOnly[];
 
   /**
@@ -9363,6 +9424,7 @@ model ResourceSharingProfile {
   /**
    * Specifies an array of subscription resource IDs that capacity reservation group is shared with. Block Capacity Reservations does not support sharing across subscriptions. **Note:** Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details.
    */
+  @identifiers(#["id"])
   subscriptionIds?: SubResource[];
 }
 
@@ -9533,6 +9595,7 @@ model CapacityReservationProperties {
    * A list of all virtual machine resource ids that are associated with the capacity reservation.
    */
   @visibility(Lifecycle.Read)
+  @identifiers(#["id"])
   virtualMachinesAssociated?: SubResourceReadOnly[];
 
   /**

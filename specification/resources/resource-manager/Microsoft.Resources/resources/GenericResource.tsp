@@ -55,6 +55,7 @@ model GenericResource is Azure.ResourceManager.Legacy.GenericResource<
   /**
    * Resource location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "For backward compatibility"
   location?: string;
 
@@ -92,12 +93,15 @@ interface Resources {
   /**
    * Checks by ID whether a resource exists. This API currently works only for a limited set of Resource providers. In the event that a Resource provider does not implement this API, ARM will respond with a 405. The alternative then is to use the GET API to check for the existence of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   checkExistenceById is genericOps.CheckExistence<GenericResource>;
 
   /**
    * Gets a resource by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   getById is genericOps.Read<GenericResource>;
@@ -105,6 +109,7 @@ interface Resources {
   /**
    * Create a resource by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
@@ -124,6 +129,7 @@ interface Resources {
   /**
    * Update a resource by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   updateById is genericOps.CustomPatchAsync<GenericResource, GenericResource>;
@@ -131,6 +137,7 @@ interface Resources {
   /**
    * Deletes a resource by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   deleteById is genericOps.DeleteWithoutOkAsync<
@@ -186,6 +193,7 @@ alias specificResourcesOps = Azure.ResourceManager.Legacy.LegacyOperations<
 @armResourceOperations(#{ omitTags: true })
 interface SpecificResources {
   /** Checks whether a resource exists. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published resource group and resource operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "For backward compatibility"
   @tag("Resources")

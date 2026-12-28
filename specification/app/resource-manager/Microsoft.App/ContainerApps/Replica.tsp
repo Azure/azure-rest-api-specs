@@ -36,6 +36,7 @@ interface ContainerAppsRevisionReplicas {
   /**
    * List replicas for a Container App Revision.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List replicas for a Container App Revision.")
   listReplicas is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<

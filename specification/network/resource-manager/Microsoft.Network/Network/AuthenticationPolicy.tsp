@@ -18,6 +18,7 @@ namespace Microsoft.Network;
 /**
  * Authentication policy resource for identity integration.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @added(Versions.v2026_01_01)
 @featureFile(Features.authenticationPolicy)
 model AuthenticationPolicy

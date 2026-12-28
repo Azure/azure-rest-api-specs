@@ -13,6 +13,7 @@ namespace Microsoft.Help;
 /**
  * Troubleshooter response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published TroubleshooterResource resource does not expose the standard ARM LIST operation."
 model TroubleshooterResource
   is Azure.ResourceManager.ExtensionResource<TroubleshooterInstanceProperties> {
   ...ResourceNameParameter<

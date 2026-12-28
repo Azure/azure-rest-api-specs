@@ -26,6 +26,7 @@ model Api is ProxyResource<ApiProperties> {
 interface Apis {
   @doc("Returns details of the API.")
   get is ArmResourceRead<Api>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
   @doc("Checks if specified API exists.")
   @head
   head(...ResourceInstanceParameters<Api, Foundations.BaseParameters<Api>>):

@@ -55,6 +55,7 @@ model AnalyzeConversationConversationPiiResult
   kind: AnalyzeConversationResultsKind.ConversationalPIIResults;
 
   /** results */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   results: ConversationPiiResults;
 }
 
@@ -99,6 +100,7 @@ model AnalyzeConversationPiiTask extends AnalyzeConversationLROTask {
   kind: AnalyzeConversationLROTaskKind.ConversationalPIITask;
 
   /** parameters */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   parameters?: ConversationPiiTaskParameters;
 }
 
@@ -197,7 +199,7 @@ union ConversationPiiCategoriesExclude {
   /** Address category */
   Address: "Address",
 
-  /** Credit card category */
+  /** Credit card category, including debit card detections. */
   CreditCard: "CreditCard",
 
   /** Email category */
@@ -298,6 +300,14 @@ union ConversationPiiCategoriesExclude {
   /** GPE category */
   @added(Versions.v2025_11_15_preview)
   GPE: "GPE",
+
+  /** US Individual Taxpayer Identification Number category */
+  @added(Versions.v2026_11_15_preview)
+  USIndividualTaxpayerIdentification: "USIndividualTaxpayerIdentification",
+
+  /** National identification number category */
+  @added(Versions.v2026_11_15_preview)
+  NationalId: "NationalId",
 }
 
 /** Optional parameter to use a Custom Character to be used for redaction in PII responses. Default character will be * as before. We allow specific ascii characters for redaction. */

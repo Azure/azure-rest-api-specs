@@ -1781,11 +1781,16 @@ namespace Azure.AI.Projects {
   "csharp"
 );
 
-// `McpToolCallItem.Status` (ResponseItemAttributionExtensions) exposes this enum because
+// `McpToolCallItem.Status` (ResponsesModelExtensions) exposes this enum because
 // OpenAI does not model status on MCP tool calls. Renamed to follow .NET acronym casing and
-// match OpenAI's `McpToolCallItem`.
+// match OpenAI's `McpToolCallItem`. It is only reachable through the experimental OpenAI
+// `McpToolCallItem`, so it is marked [Experimental("OPENAI001")] as well.
 @@access(OpenAI.MCPToolCallStatus, Access.public, "csharp");
 @@clientName(OpenAI.MCPToolCallStatus, "McpToolCallStatus", "csharp");
+@@TypeSpec.HttpClient.experimental(
+  OpenAI.MCPToolCallStatus,
+  #{ emitterScope: "@typespec/http-client-csharp", diagnosticId: "OPENAI001" }
+);
 
 // ToolCallCaller (DirectToolCallCaller, ProgramToolCallCaller) stays public: the
 // CustomToolCallItem/CustomToolCallOutputItem Caller extension accessors expose it, and the
@@ -1795,5 +1800,7 @@ namespace Azure.AI.Projects {
 @@access(OpenAI.ToolCallCaller, Access.public, "csharp");
 @@access(OpenAI.DirectToolCallCaller, Access.public, "csharp");
 @@access(OpenAI.ProgramToolCallCaller, Access.public, "csharp");
+// The subtype identifies the caller, so the discriminator enum stays internal.
+@@access(OpenAI.ToolCallCallerType, Access.internal, "csharp");
 @@usage(OpenAI.ToolCallCaller, Usage.input | Usage.output | Usage.json);
 @@usage(OpenAI.MCPToolCallStatus, Usage.input | Usage.output | Usage.json);

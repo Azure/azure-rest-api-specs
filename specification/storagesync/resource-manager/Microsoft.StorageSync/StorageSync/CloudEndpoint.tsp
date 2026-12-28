@@ -52,6 +52,7 @@ interface CloudEndpoints {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @put
   @Azure.Core.useFinalStateVia("location")
   create is Legacy.CreateOrReplaceAsync<
@@ -321,6 +322,7 @@ interface CloudEndpoints {
   /**
    * Get the AFS file share metadata signing certificate public keys.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses StorageSyncError for its error response."
   @get
   afsShareMetadataCertificatePublicKeys is ArmResourceActionSync<

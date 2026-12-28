@@ -32,9 +32,11 @@ model FabricCapacityProperties {
 
 @doc("Represents the SKU name and Azure pricing tier for Microsoft Fabric capacity resource.")
 model RpSku {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The name of the SKU level.")
   name: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The name of the Azure pricing tier to which the SKU applies.")
   tier: RpSkuTier;
 }
@@ -72,6 +74,7 @@ union CapacityOverageState {
 
 @doc("The administration properties of the Fabric capacity resource")
 model CapacityAdministration {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("An array of administrator user identities.")
   members: Array<string>;
 }

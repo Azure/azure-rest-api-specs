@@ -14,6 +14,7 @@ namespace Microsoft.Quota;
 /**
  * Status of a single GroupQuota request.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SubmittedResourceRequestStatus resource does not expose the standard ARM LIST operation."
 @parentResource(GroupQuotasEntity)
 model SubmittedResourceRequestStatus
   is Azure.ResourceManager.ProxyResource<SubmittedResourceRequestStatusProperties> {

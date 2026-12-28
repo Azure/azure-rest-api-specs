@@ -172,11 +172,12 @@ describe("detect-namespaces", () => {
     expect(validateAllNamespaces).not.toHaveBeenCalled();
   });
 
-  it("skips unrelated changes", async () => {
+  it("publishes a PR-matched empty result for unrelated changes", async () => {
     mockFileStatuses(["specification/compute/readme.md"]);
     await detectNamespaces(args());
     expect(generateTypeSpecMetadata).not.toHaveBeenCalled();
-    expect(core.setOutput).not.toHaveBeenCalled();
+    expect(writtenResults()).toEqual({ projects: [], prNumber: 42 });
+    expect(loadFormatRules).not.toHaveBeenCalled();
   });
 
   it.each(["main.tsp", "client.tsp"])(
@@ -196,7 +197,7 @@ describe("detect-namespaces", () => {
           logger: core,
         });
       }
-      expect(core.setOutput).not.toHaveBeenCalled();
+      expect(writtenResults()).toEqual({ projects: [], prNumber: 42 });
     },
   );
 
@@ -205,7 +206,7 @@ describe("detect-namespaces", () => {
     await detectNamespaces(args());
     expect(generateTypeSpecMetadata).not.toHaveBeenCalled();
     expect(core.warning).toHaveBeenCalledWith(expect.stringContaining("no main.tsp or client.tsp"));
-    expect(core.setOutput).not.toHaveBeenCalled();
+    expect(writtenResults()).toEqual({ projects: [], prNumber: 42 });
   });
 
   it("filters unchanged names while retaining all configured names in the artifact", async () => {
@@ -427,7 +428,7 @@ describe("detect-namespaces", () => {
       timeout: 120_000,
       logger: core,
     });
-    expect(core.setOutput).not.toHaveBeenCalled();
+    expect(writtenResults()).toEqual({ projects: [], prNumber: 42 });
   });
 
   it("records the current project path for renamed configurations", async () => {

@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * A common class for general resource information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.networkGateway)
 model VirtualNetworkGateway is ResourceInstance<
   VirtualNetworkGatewayPropertiesFormat,

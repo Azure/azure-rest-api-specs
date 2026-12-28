@@ -773,6 +773,7 @@ model TagsResource {
 /**
  * The JSON-serialized array of Certificate objects.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CertificateListDescription {
   /**
    * The array of Certificate objects.
@@ -955,6 +956,7 @@ model SharedAccessSignatureAuthorizationRuleListResult
 /**
  * The available private link resources for a provisioning service
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResources {
   /**
    * The list of available private link resources for a provisioning service

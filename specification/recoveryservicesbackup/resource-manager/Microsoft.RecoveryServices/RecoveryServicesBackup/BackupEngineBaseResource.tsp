@@ -34,6 +34,7 @@ model BackupEngineBaseResource is ProxyResource<BackupEngineBase> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published BackupEngineBaseResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface BackupEngines {
   /**

@@ -342,21 +342,27 @@ model OrganizationProperties {
 
 @doc("Company Details.")
 model CompanyDetails {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("company Name")
   companyName?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Office Address")
   officeAddress?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Country name")
   country?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Domain name")
   domain?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Business phone number")
   business?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Number Of Employees")
   numberOfEmployees?: int32;
 }
@@ -377,26 +383,32 @@ model MarketplaceDetails {
 
 @doc("Details of the product offering.")
 model OfferDetails {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(250)
   @doc("Id of the product publisher.")
   publisherId: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(250)
   @doc("Id of the product offering.")
   offerId: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(250)
   @doc("Id of the product offer plan.")
   planId: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(250)
   @doc("Name of the product offer plan.")
   planName: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(50)
   @doc("Offer plan term unit.")
   termUnit?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(250)
   @doc("Offer plan term id.")
   termId: string;
@@ -429,20 +441,25 @@ model LinkOrganization {
 
 @doc("User Info of Informatica Organization resource.")
 model UserDetails {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(50)
   @doc("User first name.")
   firstName?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(50)
   @doc("User last name.")
   lastName?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("User email address.")
   emailAddress?: email;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("UPN of user")
   upn?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(40)
   @doc("Phone number of the user used by for contacting them if needed")
   phoneNumber?: string;
@@ -736,6 +753,7 @@ model InformaticaOrganizationResourceUpdate
 
 /** Patchable Properties of the Informatica Organization resource */
 model OrganizationPropertiesCustomUpdate {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Informatica Organization properties")
   informaticaOrganizationProperties?: InformaticaOrganizationResourceUpdate;
 
@@ -748,12 +766,14 @@ model OrganizationPropertiesCustomUpdate {
   @doc("Company Details")
   companyDetails?: CompanyDetailsUpdate;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Existing Resource Id")
   existingResourceId?: Azure.Core.armResourceIdentifier<[]>;
 }
 
 /** Marketplace details */
 model MarketplaceDetailsUpdate {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Marketplace Subscription Id")
   marketplaceSubscriptionId?: string;
 

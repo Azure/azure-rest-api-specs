@@ -56,6 +56,7 @@ interface ReservationOrderResponses {
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @tag("Reservation, Purchase")
   @summary("Purchase `ReservationOrder`")
   purchase is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<

@@ -6,6 +6,7 @@ on:
     workflows: ["SDK Validation - .NET Naming Review Input"]
     types: [completed]
     branches: [main]
+    conclusion: [success, failure]
   roles: all
   permissions:
     actions: read
@@ -112,6 +113,7 @@ permissions:
   contents: read
   copilot-requests: write
 checkout:
+  pull-request: false
   sparse-checkout: |
     .github/workflows/scripts/prepare-sdk-review-workspaces.ts
     .github/workflows/src/sdk-validation-dotnet-review-result.ts
@@ -173,6 +175,8 @@ safe-outputs:
   report-incomplete: false
   report-missing-data: false
   report-missing-tool: false
+  threat-detection:
+    report-as-issue: false
   jobs:
     publish-sdk-review:
       description: "Validate and publish the generated SDK review result"

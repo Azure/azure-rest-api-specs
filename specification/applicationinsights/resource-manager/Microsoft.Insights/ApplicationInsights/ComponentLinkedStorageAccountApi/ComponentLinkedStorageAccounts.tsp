@@ -15,6 +15,7 @@ namespace ComponentLinkedStorageAccountApi;
 /**
  * An Application Insights component linked storage accounts
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ComponentLinkedStorageAccounts resource does not expose the standard ARM LIST operation."
 model ComponentLinkedStorageAccounts
   is Azure.ResourceManager.ProxyResource<LinkedStorageAccountsProperties> {
   ...ResourceNameParameter<

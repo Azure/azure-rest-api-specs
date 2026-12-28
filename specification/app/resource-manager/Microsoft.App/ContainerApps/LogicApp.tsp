@@ -15,6 +15,7 @@ namespace Microsoft.App;
 /**
  * A logic app extension resource
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published LogicApp resource does not expose the standard ARM LIST operation."
 model LogicApp is Azure.ResourceManager.ProxyResource<LogicAppProperties> {
   ...ResourceNameParameter<
     Resource = LogicApp,

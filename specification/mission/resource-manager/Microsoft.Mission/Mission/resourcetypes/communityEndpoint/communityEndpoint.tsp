@@ -148,6 +148,7 @@ model CommunityEndpointDestinationRule {
   @doc("Transit Hub Resource Id.")
   transitHubResourceId?: TransitHubResourceId;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Microsoft.Mission.Versions.v2026_10_01_preview)
   @doc("The direction of traffic for this rule. Defaults to Outbound if not specified.")
   direction?: RuleDirection = RuleDirection.Outbound;

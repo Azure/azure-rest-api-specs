@@ -13,6 +13,7 @@ namespace Microsoft.Help;
 /**
  * Simplified Solutions response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SimplifiedSolutionsResource resource does not expose the standard ARM LIST operation."
 model SimplifiedSolutionsResource
   is Azure.ResourceManager.ExtensionResource<SimplifiedSolutionsResourceProperties> {
   ...ResourceNameParameter<

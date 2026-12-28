@@ -12,6 +12,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Backup resource vault config details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published BackupResourceVaultConfigResource resource does not expose the standard ARM LIST operation."
 @singleton("vaultconfig")
 @parentResource(VaultResource)
 model BackupResourceVaultConfigResource

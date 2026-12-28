@@ -40,6 +40,7 @@ interface Connections {
   /**
    * Updates the connection resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Prior OpenAPI2 Json spec provides the resource back in the LRO response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -47,7 +48,8 @@ interface Connections {
     PatchModel = ConnectionsPatch,
     Response =
       | ArmResponse<Connection>
-      | (ArmAcceptedLroResponse & {
+      | (ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = Connection> &
+          Azure.Core.Foundations.RetryAfterHeader> & {
           @bodyRoot
           _: Connection;
         })

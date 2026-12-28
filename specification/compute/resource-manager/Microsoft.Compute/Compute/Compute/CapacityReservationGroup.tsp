@@ -47,16 +47,18 @@ interface CapacityReservationGroups {
    * The operation to create or update a capacity reservation group. When updating a capacity reservation group, only tags and sharing profile may be modified. Please refer to https://aka.ms/CapacityReservation for more details.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
-  createOrUpdate is ComputeResourceCreateOrReplaceSync<CapacityReservationGroup>;
+  createOrUpdate is ComputeResourceCreateOrReplaceAsync<CapacityReservationGroup>;
 
   /**
    * The operation to update a capacity reservation group. When updating a capacity reservation group, only tags and sharing profile may be modified.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
-  update is ComputeCustomPatchSync<
+  update is ComputeCustomPatchAsync<
     CapacityReservationGroup,
-    CapacityReservationGroupUpdate
+    CapacityReservationGroupUpdate,
+    LroHeaders = ArmLroLocationHeader<FinalResult = CapacityReservationGroup> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
 
   /**
