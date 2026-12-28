@@ -21,7 +21,6 @@ options:
   "@azure-typespec/http-client-csharp-provisioning":
     namespace: "Azure.Provisioning.ContainerRegistry"
     emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
-    api-version: "2025-11-01"
   "@azure-tools/typespec-python":
     api-version: "2026-11-01"
     service-dir: "sdk/containerregistry"
@@ -62,18 +61,6 @@ options:
     generate-fakes: true
     head-as-boolean: true
     inject-spans: true
-  "@azure-tools/typespec-ts-provisioning":
-    emitter-output-dir: "{output-dir}/{service-dir}/provisioning-containerregistry"
-    azure-sdk-for-js: true
-    generate-test: true
-    package-details:
-      name: "@azure/provisioning-containerregistry"
-    api-version: "2025-11-01"
-    resource-overrides:
-      - resourceType: "Microsoft.ContainerRegistry/registries"
-        namingRules:
-          abbreviation: "cr"
-          scope: "global"
 linter:
   extends:
     - "@azure-tools/typespec-azure-rulesets/resource-manager"

@@ -110,13 +110,7 @@ async function checkChanges(
   }
 }
 
-function suppression(service: string, version: string) {
-  return {
-    [`${service}/suppressions.yaml`]: `- tool: TypeSpecRequirement\n  path: ./${version}/*.json\n  reason: Historical relocation\n`,
-  };
-}
-
-test("Preserves suppressions when historical Swagger and generated Swagger move together", async () => {
+test("Exempts historical Swagger moved together with generated Swagger", async () => {
   const old = `${oldService}/preview/2020-01-01/legacy.json`;
   const oldGenerated = `${oldService}/preview/2026-01-01/generated.json`;
   const version = "preview/2020-01-01";
@@ -130,11 +124,10 @@ test("Preserves suppressions when historical Swagger and generated Swagger move 
         "../common/resource.json",
       ),
       [`${newService}/preview/2026-01-01/generated.json`]: generated,
-      ...suppression(newService, version),
     },
   );
   expect(result.exitCode).toBe(0);
-  expect(result.stdout).toContain("existing API version relocated");
+  expect(result.stdout).toContain("Existing API version relocated");
   expect(result.githubOutput).toBe("brownfield=false\n");
 });
 
@@ -148,11 +141,10 @@ test("Recognizes preview-to-stable folder moves and additional files in the relo
       [old]: null,
       [`${service}/${version}/legacy.json`]: legacy,
       [`${service}/${version}/additional.json`]: "{}",
-      ...suppression(service, version),
     },
   );
   expect(result.exitCode).toBe(0);
-  expect(result.stdout).toContain("existing API version relocated");
+  expect(result.stdout).toContain("Existing API version relocated");
 });
 
 test.each([
@@ -174,11 +166,10 @@ test.each([
     {
       [old]: null,
       [`${service}/${version}/legacy.json`]: legacy,
-      ...suppression(service, version),
     },
   );
   expect(result.exitCode).toBe(1);
-  expect(result.stdout).toContain("suppressions cannot permit new handwritten API versions");
+  expect(result.stdout).toContain("API version appears to be new");
 });
 
 test("Does not treat a copied Swagger as an API-version relocation", async () => {
@@ -188,10 +179,10 @@ test("Does not treat a copied Swagger as an API-version relocation", async () =>
       [`${oldService}/${version}/legacy.json`]: legacy,
       [`${newService}/stable/2026-01-01/generated.json`]: generated,
     },
-    { [`${newService}/${version}/legacy.json`]: legacy, ...suppression(newService, version) },
+    { [`${newService}/${version}/legacy.json`]: legacy },
   );
   expect(result.exitCode).toBe(1);
-  expect(result.stdout).toContain("suppressions cannot permit new handwritten API versions");
+  expect(result.stdout).toContain("API version appears to be new");
 });
 
 test("Does not treat common JSON as an existing Swagger version", async () => {
@@ -202,11 +193,10 @@ test("Does not treat common JSON as an existing Swagger version", async () => {
     {
       [old]: null,
       [`${newService}/${version}/legacy.json`]: legacy,
-      ...suppression(newService, version),
     },
   );
   expect(result.exitCode).toBe(1);
-  expect(result.stdout).toContain("suppressions cannot permit new handwritten API versions");
+  expect(result.stdout).toContain("API version appears to be new");
 });
 
 test("A relocated version does not exempt another newly added version in the same service", async () => {
@@ -217,12 +207,9 @@ test("A relocated version does not exempt another newly added version in the sam
       [old]: null,
       [`${newService}/preview/2020-01-01/legacy.json`]: legacy,
       [`${newService}/preview/2027-01-01/new.json`]: "{}",
-      [`${newService}/suppressions.yaml`]:
-        "- tool: TypeSpecRequirement\n  path: ./preview/2020-01-01/*.json\n  reason: Historical relocation\n" +
-        "- tool: TypeSpecRequirement\n  path: ./preview/2027-01-01/*.json\n  reason: Cannot bypass a new version\n",
     },
   );
   expect(result.exitCode).toBe(1);
-  expect(result.stdout).toContain("existing API version relocated");
-  expect(result.stdout).toContain("suppressions cannot permit new handwritten API versions");
+  expect(result.stdout).toContain("Existing API version relocated");
+  expect(result.stdout).toContain("API version appears to be new");
 });

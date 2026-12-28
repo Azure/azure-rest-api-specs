@@ -28,6 +28,11 @@ namespace Azure.AI.FineTuning.Sessions;
 // with local destination validation; do not add separate raw Python methods.
 @@scope(CheckpointDownloads.prepare, "!python");
 @@scope(CheckpointDownloads.getFile, "!python");
+// Maintained sampling hooks own completion observation and acknowledgement.
+@@scope(CompletionFeeds.retrieve, "!python");
+// Maintained session creation hooks advertise and inspect these wire headers.
+@@scope(FineTuningClientCapabilitiesHeader.clientCapabilities, "!python");
+@@scope(FineTuningCompletionFeedHeader.useCompletionFeed, "!python");
 
 // Named SDK locations create the existing flat groups without defining HTTP
 // interfaces or copying operations. Routes remain on the service operations.
@@ -114,10 +119,6 @@ namespace Azure.AI.FineTuning.Sessions;
   "Opts in to the V2 preview of routines."
 );
 @@doc(
-  Azure.AI.Projects.FoundryFeaturesOptInKeys.skills_v1_preview,
-  "Opts in to the V1 preview of reusable skills."
-);
-@@doc(
   Azure.AI.Projects.FoundryFeaturesOptInKeys.data_generation_jobs_v1_preview,
   "Opts in to the V1 preview of data generation jobs."
 );
@@ -140,6 +141,10 @@ namespace Azure.AI.FineTuning.Sessions;
 @@doc(
   Azure.AI.Projects.AgentDefinitionOptInKeys.external_agents_v1_preview,
   "Opts in to V1 preview agent definitions for externally hosted agents."
+);
+@@doc(
+  Azure.AI.Projects.AgentDefinitionOptInKeys.external_agents_remote_endpoint_v1_preview,
+  "Opts in to the V1 preview of remote endpoints on external agent definitions."
 );
 @@doc(
   Azure.AI.Projects.AgentDefinitionOptInKeys.draft_agents_v1_preview,
@@ -238,6 +243,11 @@ namespace Azure.AI.FineTuning.Sessions;
 @@alternateType(
   Azure.AI.Projects.SessionFineTuning.FineTuningCheckpoint,
   Checkpoint,
+  "python"
+);
+@@clientName(
+  Azure.AI.Projects.SessionFineTuning.FineTuningCheckpointPublicationState,
+  "CheckpointPublicationState",
   "python"
 );
 @@alternateType(

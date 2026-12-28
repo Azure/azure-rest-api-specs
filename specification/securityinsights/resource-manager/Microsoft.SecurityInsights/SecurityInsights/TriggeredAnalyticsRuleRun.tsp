@@ -38,6 +38,7 @@ interface triggeredAnalyticsRuleRun {
   /**
    * Gets the triggered analytics rule run.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("triggeredAnalyticsRuleRun_Get")
   @tag("triggered analytics rule run")
@@ -50,6 +51,7 @@ interface triggeredAnalyticsRuleRun {
   /**
    * Gets the triggered analytics rule runs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("getTriggeredAnalyticsRuleRuns_List")
   @tag("triggered analytics rule runs")

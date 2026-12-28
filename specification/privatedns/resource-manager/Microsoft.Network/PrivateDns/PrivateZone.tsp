@@ -49,11 +49,13 @@ interface PrivateZones {
   /**
    * Gets a Private DNS zone. Retrieves the zone properties, but not the virtual networks links or the record sets within the zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<PrivateZone, Error = CloudError>;
 
   /**
    * Creates or updates a Private DNS zone. Does not modify Links to virtual networks or DNS records within the zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     PrivateZone,
@@ -86,6 +88,7 @@ interface PrivateZones {
   /**
    * Updates a Private DNS zone. Does not modify virtual network links or DNS records within the zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     PrivateZone,
@@ -104,6 +107,7 @@ interface PrivateZones {
   /**
    * Deletes a Private DNS zone. WARNING: All DNS records in the zone will also be deleted. This operation cannot be undone. Private DNS zone cannot be deleted unless all virtual network links to it are removed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     PrivateZone,
@@ -125,6 +129,7 @@ interface PrivateZones {
   /**
    * Lists the Private DNS zones within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     PrivateZone,
     Parameters = {
@@ -140,6 +145,7 @@ interface PrivateZones {
   /**
    * Lists the Private DNS zones in all resource groups in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscription<
     PrivateZone,
     Parameters = {
@@ -155,6 +161,7 @@ interface PrivateZones {
   /**
    * Lists all record sets in a Private DNS zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @action("ALL")
   @list

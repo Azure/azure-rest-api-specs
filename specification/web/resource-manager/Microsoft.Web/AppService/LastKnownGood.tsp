@@ -37,6 +37,7 @@ interface LastKnownGoodResources {
   /**
    * Lists the last known good revision state for a Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   listLastKnownGoods is ArmResourceListByParent<
     LastKnownGoodResource,
     Response = ArmResponse<LastKnownGoodCollection>,
@@ -46,6 +47,7 @@ interface LastKnownGoodResources {
   /**
    * Gets the last known good revision state for a Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   getLastKnownGood is ArmResourceRead<
     LastKnownGoodResource,
     Error = DefaultErrorResponse
@@ -54,6 +56,7 @@ interface LastKnownGoodResources {
   /**
    * Marks the current Web App state as last known good.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @action("mark")
   markLastKnownGood is ArmResourceActionSync<
     LastKnownGoodResource,

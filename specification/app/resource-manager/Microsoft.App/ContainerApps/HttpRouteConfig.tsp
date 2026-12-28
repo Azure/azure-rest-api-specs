@@ -61,12 +61,14 @@ interface HttpRouteConfigs {
   /**
    * Get the specified Managed Http Route Config.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the specified Http Route Config.")
   get is HttpRouteConfigOps.Read<HttpRouteConfig>;
 
   /**
    * Create or Update a Http Route Config.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Create or Update a Http Route Config.")
   createOrUpdate is HttpRouteConfigOps.CreateOrUpdateSync<
     HttpRouteConfig,
@@ -76,6 +78,7 @@ interface HttpRouteConfigs {
   /**
    * Patches an http route config resource. Only patching of tags is supported
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   @summary("Update tags of a Http Route Config object")
   update is ArmCustomPatchSync<
@@ -93,6 +96,7 @@ interface HttpRouteConfigs {
   /**
    * Get the Managed Http Routes in a given managed environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List the Http Route Configs in a given managed environment.")
   list is HttpRouteConfigOps.List<
     HttpRouteConfig,

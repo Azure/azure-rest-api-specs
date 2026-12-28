@@ -170,8 +170,18 @@ enum Versions {
   /**
    * The 2026-09-15-preview API version.
    */
-  @Azure.Core.previewVersion
   v2026_09_15_preview: "2026-09-15-preview",
+
+  /**
+   * The 2026-10-01 API version.
+   */
+  v2026_10_01: "2026-10-01",
+
+  /**
+   * The 2026-10-15-preview API version.
+   */
+  @Azure.Core.previewVersion
+  v2026_10_15_preview: "2026-10-15-preview",
 }
 
 interface Operations

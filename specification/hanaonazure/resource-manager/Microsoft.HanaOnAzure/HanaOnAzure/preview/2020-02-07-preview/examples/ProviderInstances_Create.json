@@ -1,17 +1,19 @@
 {
+  "title": "Create a SAP Monitor",
+  "operationId": "ProviderInstances_Create",
   "parameters": {
     "api-version": "2020-02-07-preview",
     "providerInstanceName": "myProviderInstance",
+    "resourceGroupName": "myResourceGroup",
+    "sapMonitorName": "mySapMonitor",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
     "providerInstanceParameter": {
       "properties": {
         "type": "hana",
         "metadata": "{\"key\":\"value\"}",
         "properties": "{\"hostname\":\"10.0.0.6\",\"dbName\":\"SYSTEMDB\",\"sqlPort\":30013,\"dbUsername\":\"SYSTEM\",\"dbPassword\":\"PASSWORD\"}"
       }
-    },
-    "resourceGroupName": "myResourceGroup",
-    "sapMonitorName": "mySapMonitor",
-    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+    }
   },
   "responses": {
     "200": {
@@ -28,6 +30,9 @@
       }
     },
     "201": {
+      "headers": {
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/locations/eastus/operationStatus/default/operationId/00000000-0000-0000-0000-000000000000?api-version=2020-02-07-preview"
+      },
       "body": {
         "name": "myProviderInstance",
         "type": "Microsoft.HanaOnAzure/sapMonitors/providerInstances",
@@ -38,12 +43,7 @@
           "properties": "{\"hostname\":\"10.0.0.6\",\"dbName\":\"SYSTEMDB\",\"sqlPort\":30013,\"dbUsername\":\"SYSTEM\"}",
           "provisioningState": "Accepted"
         }
-      },
-      "headers": {
-        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/locations/eastus/operationStatus/default/operationId/00000000-0000-0000-0000-000000000000?api-version=2020-02-07-preview"
       }
     }
-  },
-  "operationId": "ProviderInstances_Create",
-  "title": "Create a SAP Monitor"
+  }
 }

@@ -20,6 +20,7 @@ interface TasksOperationGroup {
   /**
    * Recommended tasks that will help improve the security of the subscription proactively
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Tasks")
   @autoRoute
   @get

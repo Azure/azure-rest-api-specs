@@ -57,6 +57,7 @@ interface ApplicationResources {
   /**
    * Get a Service Fabric application resource created or in the process of being created in the Service Fabric cluster resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Gets a Service Fabric application resource.")
   @tag("Application")
   get is ArmResourceRead<ApplicationResource, Error = ErrorModel>;
@@ -64,6 +65,7 @@ interface ApplicationResources {
   /**
    * Create or update a Service Fabric application resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "servicefabric is brownfield service with existing non-standard 202 response body"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "servicefabric is brownfield service with existing non-standard response codes"
   @summary("Creates or updates a Service Fabric application resource.")
@@ -80,6 +82,7 @@ interface ApplicationResources {
   /**
    * Update a Service Fabric application resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "servicefabric is brownfield service with existing non-standard 202 response body"
   @summary("Updates a Service Fabric application resource.")
   @tag("Application")
@@ -98,6 +101,7 @@ interface ApplicationResources {
   /**
    * Delete a Service Fabric application resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Deletes a Service Fabric application resource.")
   @tag("Application")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -108,6 +112,7 @@ interface ApplicationResources {
   /**
    * Gets all application resources created or in the process of being created in the Service Fabric cluster resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Gets the list of application resources created in the specified Service Fabric cluster resource.")
   @tag("Application")
   list is ArmResourceListByParent<

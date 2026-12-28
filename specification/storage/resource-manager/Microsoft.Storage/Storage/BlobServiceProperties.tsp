@@ -39,6 +39,7 @@ interface BlobServices {
   /**
    * Gets the properties of a storage account’s Blob service, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getServiceProperties is ArmResourceRead<
     BlobServiceProperties,
     Error = ErrorResponse
@@ -47,6 +48,7 @@ interface BlobServices {
   /**
    * Sets the properties of a storage account’s Blob service, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   setServiceProperties is ArmResourceCreateOrReplaceSync<
     BlobServiceProperties,
@@ -57,6 +59,7 @@ interface BlobServices {
   /**
    * List blob services of storage account. It returns a collection of one object named default.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<
     BlobServiceProperties,
     Response = ArmResponse<BlobServiceItems>,
@@ -66,6 +69,7 @@ interface BlobServices {
   /**
    * Lists all containers and does not support a prefix like data plane. Also SRP today does not return continuation token.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @get
   @list
   @action("containers")

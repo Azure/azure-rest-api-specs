@@ -18,15 +18,21 @@ namespace Azure.AI.ProjectsInternal {
     insights_v1_preview: "Insights=V1Preview",
     memory_stores_v1_preview: "MemoryStores=V1Preview",
     routines_v2_preview: "Routines=V2Preview",
-    skills_v1_preview: "Skills=V1Preview",
     data_generation_jobs_v1_preview: "DataGenerationJobs=V1Preview",
     models_v1_preview: "Models=V1Preview",
     model_router_controls_v1_preview: "ModelRouterControls=V1Preview",
+
+    @removed(Versions.v1)
+    rank_v1_preview: "Rank=V1Preview",
+
     finetuning_sessions_v1_preview: "FineTuningSessions=V1Preview",
 
     /** Session compute primitives preview (compute, exec, logs, ports and egress policy on hosted agent sessions). */
     @removed(Versions.v1)
     session_compute_v1_preview: "SessionCompute=V1Preview",
+
+    /** Connection authorizations preview: get, grant, and revoke a user's authorization of a connection for an agent. */
+    connection_authorizations_v1_preview: "ConnectionAuthorizations=V1Preview",
   }
 }
 
@@ -98,6 +104,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
   #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   op FoundryDataPlaneOperation<
     Params extends Reflection.Model,
     Response,
@@ -114,6 +121,10 @@ namespace Azure.AI.Projects {
     a2a_agents_v1_preview: "A2AAgents=V1Preview",
     workflow_agents_v1_preview: "WorkflowAgents=V1Preview",
     external_agents_v1_preview: "ExternalAgents=V1Preview",
+
+    /** Opts in to the V1 preview of remote endpoints on external agent definitions. */
+    external_agents_remote_endpoint_v1_preview: "ExternalAgentsRemoteEndpoint=V1Preview",
+
     draft_agents_v1_preview: "DraftAgents=V1Preview",
     voice_agents_v1_preview: "VoiceAgents=V1Preview",
     digital_worker_v1_preview: "DigitalWorker=V1Preview",
@@ -125,6 +136,9 @@ namespace Azure.AI.Projects {
 
     @removed(Versions.v1)
     container_agents_v1_preview: "ContainerAgents=V1Preview",
+
+    /** Egress credential rules for hosted agents. */
+    egress_credential_rules_v1_preview: "EgressCredentialRules=V1Preview",
 
     /** The Microsoft Copilot V1 preview feature opt-in. */
     microsoft_copilot_v1_preview: "MicrosoftCopilot=V1Preview",
@@ -158,6 +172,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
   #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   op FoundryDataPlanePreviewOperation<
     AreaPreviewLabel extends
       | FoundryFeaturesOptInKeys
@@ -176,6 +191,7 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-azure-core/long-running-polling-operation-required" ""
   #suppress "@azure-tools/typespec-azure-core/no-response-body" ""
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   op FoundryDataPlaneRequiredPreviewOperation<
     AreaPreviewLabel extends
       | FoundryFeaturesOptInKeys
@@ -310,6 +326,7 @@ namespace Azure.AI.Projects {
     TListVersionsParameters extends Reflection.Model = {}
   > {
     #suppress "@azure-tools/typespec-azure-core/verb-conflict" "We are using the resource action as a building block."
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing listDatasetVersions and listModelVersions SDK method names."
     @summary("List versions")
     @doc("List all versions of the given {name}", TEntityType)
     @Rest.action("versions")
@@ -323,6 +340,7 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing listLatestDatasetVersions and listLatestModelVersions SDK method names."
     @summary("List latest versions")
     @doc("List the latest version of each {name}", TEntityType)
     @Rest.listsResource(TEntityType)
@@ -333,6 +351,7 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing getDatasetVersion SDK method name."
     @summary("Get a version")
     @doc(
       "Get the specific version of the {name}. The service returns 404 Not Found error if the {name} does not exist.",
@@ -350,6 +369,7 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing deleteDatasetVersion SDK method name."
     @summary("Delete a version")
     @doc(
       "Delete the specific version of the {name}. The service returns 204 No Content if the {name} was deleted successfully or if the {name} does not exist.",
@@ -368,6 +388,7 @@ namespace Azure.AI.Projects {
     >;
 
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Suppress `Operation should be defined using a signature from the Azure.Core namespace.`"
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing createOrUpdateDatasetVersion SDK method name."
     @summary("Create or update a version")
     @doc(
       "Create a new or update an existing {name} with the given version id",
@@ -511,6 +532,7 @@ namespace Azure.AI.Projects {
   > is FoundryDataPlaneOperation<TParams, TResponse>;
 
   /** List jobs with cursor-based pagination and optional filters. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   @get @list op listJobs<
     TJob extends TypeSpec.Reflection.Model,
     TFilterParams extends TypeSpec.Reflection.Model = {}
@@ -612,6 +634,7 @@ namespace Azure.AI.Projects {
   >;
 
   /** List jobs with cursor-based pagination (preview). Includes optional Foundry-Features header. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Response type is supplied by each concrete operation, which carries its own justification."
   @get @list op listJobsPreview<
     AreaPreviewLabel extends
       | FoundryFeaturesOptInKeys

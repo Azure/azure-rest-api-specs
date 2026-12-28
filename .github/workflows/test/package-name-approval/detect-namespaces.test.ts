@@ -1,4 +1,4 @@
-import type { GitHubScriptArgs } from "../../src/github.ts";
+import type { GitHubScriptArgs } from "@azure-tools/github-core/github";
 import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
@@ -9,11 +9,12 @@ import {
   type TypeSpecMetadata,
 } from "../../../shared/src/typespec-metadata.ts";
 import detectNamespaces from "../../src/package-name-approval/detect-namespaces.ts";
+import { PackageNameResultsSchema } from "../../src/package-name-approval/project-reviews.ts";
 import {
   loadFormatRules,
   validateAllNamespaces,
 } from "../../src/package-name-approval/validate-format.ts";
-import { createMockContext, createMockCore } from "../mocks.ts";
+import { createMockContext, createMockCore } from "@azure-tools/github-core/test/mocks";
 
 vi.mock("node:fs/promises", async (importOriginal) => ({
   ...(await importOriginal<typeof import("node:fs/promises")>()),
@@ -81,10 +82,10 @@ function metadata(
   };
 }
 
-function writtenResults(): unknown {
+function writtenResults() {
   const data = vi.mocked(writeFile).mock.lastCall?.[1];
   if (typeof data !== "string") throw new Error("Expected a JSON result artifact");
-  return JSON.parse(data);
+  return PackageNameResultsSchema.parse(JSON.parse(data));
 }
 
 describe("detect-namespaces", () => {
@@ -105,7 +106,7 @@ describe("detect-namespaces", () => {
 
   afterEach(() => vi.unstubAllEnvs());
 
-  it("preserves the management-plane result artifact and language normalization", async () => {
+  it("publishes a single project using the same contract as multiple projects", async () => {
     vi.mocked(generateTypeSpecMetadata).mockResolvedValue(
       metadata({
         csharp: [
@@ -136,17 +137,19 @@ describe("detect-namespaces", () => {
       java: "com.azure.resourcemanager.compute",
     };
     expect(writtenResults()).toEqual({
-      typespecPath: "specification/compute/Compute.Management",
-      typespecPaths: ["specification/compute/Compute.Management"],
-      namespacesFound: packageNames,
-      namespaces,
-      allConfiguredPackageNames: packageNames,
-      allConfiguredNamespaces: namespaces,
-      formatResults: [],
-      isMgmt: true,
-      isDataPlane: false,
+      projects: [
+        {
+          typespecPath: "specification/compute/Compute.Management",
+          namespacesFound: packageNames,
+          namespaces,
+          allConfiguredPackageNames: packageNames,
+          allConfiguredNamespaces: namespaces,
+          formatResults: [],
+          isMgmt: true,
+          isDataPlane: false,
+        },
+      ],
       prNumber: 42,
-      action: "opened",
     });
     expect(core.setOutput).toHaveBeenCalledWith("results", "true");
     expect(core.setOutput).toHaveBeenCalledWith(
@@ -165,7 +168,7 @@ describe("detect-namespaces", () => {
       ),
     );
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({ isMgmt: false, isDataPlane: true });
+    expect(writtenResults().projects).toMatchObject([{ isMgmt: false, isDataPlane: true }]);
     expect(validateAllNamespaces).not.toHaveBeenCalled();
   });
 
@@ -221,11 +224,13 @@ describe("detect-namespaces", () => {
         }),
       );
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({
-      namespacesFound: { typescript: "@azure/arm-compute-v2" },
-      namespaces: { typescript: "Azure.Compute" },
-      allConfiguredPackageNames: { dotnet: "Azure.Compute", typescript: "@azure/arm-compute-v2" },
-    });
+    expect(writtenResults().projects).toMatchObject([
+      {
+        namespacesFound: { typescript: "@azure/arm-compute-v2" },
+        namespaces: { typescript: "Azure.Compute" },
+        allConfiguredPackageNames: { dotnet: "Azure.Compute", typescript: "@azure/arm-compute-v2" },
+      },
+    ]);
     expect(core.info).toHaveBeenCalledWith(
       expect.stringContaining("Package name unchanged for dotnet"),
     );
@@ -237,7 +242,7 @@ describe("detect-namespaces", () => {
     expect(core.setOutput).toHaveBeenCalledWith("results", "true");
   });
 
-  it("does not associate aggregated results with a single project", async () => {
+  it("keeps proposals and configured names with their owning projects", async () => {
     const otherFile = "specification/storage/Storage.Management/tspconfig.yaml";
     mockFileStatuses([], { additions: [file, otherFile] });
     vi.mocked(generateTypeSpecMetadata)
@@ -245,20 +250,47 @@ describe("detect-namespaces", () => {
       .mockResolvedValueOnce(metadata({ python: [{ packageName: "azure-mgmt-storage" }] }));
     await detectNamespaces(args());
     expect(writtenResults()).toMatchObject({
-      typespecPath: null,
-      typespecPaths: [
-        "specification/compute/Compute.Management",
-        "specification/storage/Storage.Management",
+      projects: [
+        {
+          typespecPath: "specification/compute/Compute.Management",
+          namespacesFound: { dotnet: "Azure.ResourceManager.Compute" },
+          allConfiguredPackageNames: { dotnet: "Azure.ResourceManager.Compute" },
+        },
+        {
+          typespecPath: "specification/storage/Storage.Management",
+          namespacesFound: { python: "azure-mgmt-storage" },
+          allConfiguredPackageNames: { python: "azure-mgmt-storage" },
+        },
       ],
-      namespacesFound: {
-        dotnet: "Azure.ResourceManager.Compute",
-        python: "azure-mgmt-storage",
-      },
     });
     expect(core.setOutput).toHaveBeenCalledWith("results", "true");
   });
 
-  it("excludes unchanged projects from paths while retaining all configured names", async () => {
+  it("validates management-plane format for each project's proposal instead of the last name", async () => {
+    mockFileStatuses([], {
+      additions: [file, "specification/storage/Storage.Management/tspconfig.yaml"],
+    });
+    vi.mocked(generateTypeSpecMetadata)
+      .mockResolvedValueOnce(metadata())
+      .mockResolvedValueOnce(
+        metadata({ csharp: [{ packageName: "Azure.ResourceManager.Storage" }] }),
+      );
+    vi.mocked(loadFormatRules).mockResolvedValue({ dotnet: { pattern: "Azure.*" } });
+    vi.mocked(validateAllNamespaces).mockImplementation((names) => [
+      { language: "dotnet", namespace: names.dotnet, valid: true },
+    ]);
+
+    await detectNamespaces(args());
+
+    expect(writtenResults()).toMatchObject({
+      projects: [
+        { formatResults: [{ namespace: "Azure.ResourceManager.Compute", valid: true }] },
+        { formatResults: [{ namespace: "Azure.ResourceManager.Storage", valid: true }] },
+      ],
+    });
+  });
+
+  it("excludes unchanged projects without borrowing their configured names", async () => {
     const otherFile = "specification/storage/Storage.Management/tspconfig.yaml";
     mockFileStatuses([otherFile], { additions: [file] });
     const unchanged = metadata({ python: [{ packageName: "azure-mgmt-storage" }] });
@@ -267,15 +299,69 @@ describe("detect-namespaces", () => {
       .mockResolvedValueOnce(unchanged)
       .mockResolvedValueOnce(unchanged);
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({
-      typespecPath: "specification/compute/Compute.Management",
-      typespecPaths: ["specification/compute/Compute.Management"],
-      namespacesFound: { dotnet: "Azure.ResourceManager.Compute" },
-      allConfiguredPackageNames: {
-        dotnet: "Azure.ResourceManager.Compute",
-        python: "azure-mgmt-storage",
+    expect(writtenResults().projects).toMatchObject([
+      {
+        typespecPath: "specification/compute/Compute.Management",
+        namespacesFound: { dotnet: "Azure.ResourceManager.Compute" },
+        allConfiguredPackageNames: {
+          dotnet: "Azure.ResourceManager.Compute",
+        },
       },
+    ]);
+  });
+
+  it("retains both Foundry .NET proposals from the #47581 layout", async () => {
+    const root = "specification/ai-foundry/data-plane/Foundry/src";
+    const responses = `${root}/sdk-csharp-azure-ai-agentserver-responses`;
+    const fineTuning = `${root}/sdk-python-azure-ai-finetuningsessions`;
+    mockFileStatuses([], {
+      additions: [`${responses}/tspconfig.yaml`, `${fineTuning}/tspconfig.yaml`],
     });
+    vi.mocked(generateTypeSpecMetadata)
+      .mockResolvedValueOnce(
+        metadata({ csharp: [{ packageName: "Azure.AI.AgentServer.Responses" }] }, "data"),
+      )
+      .mockResolvedValueOnce(
+        metadata(
+          {
+            csharp: [{ packageName: "Azure.AI.FineTuningSessions" }],
+            java: [{ packageName: "com.azure:azure-ai-finetuningsessions" }],
+            python: [{ packageName: "azure-ai-finetuningsessions" }],
+            typescript: [{ packageName: "@azure/ai-finetuningsessions" }],
+          },
+          "data",
+        ),
+      );
+
+    await detectNamespaces(args());
+
+    expect(writtenResults()).toMatchObject({
+      projects: [
+        { typespecPath: responses, namespacesFound: { dotnet: "Azure.AI.AgentServer.Responses" } },
+        {
+          typespecPath: fineTuning,
+          namespacesFound: {
+            dotnet: "Azure.AI.FineTuningSessions",
+            java: "com.azure:azure-ai-finetuningsessions",
+            python: "azure-ai-finetuningsessions",
+            typescript: "@azure/ai-finetuningsessions",
+          },
+        },
+      ],
+    });
+  });
+
+  it("rejects mixed-plane proposals before publishing an artifact", async () => {
+    mockFileStatuses([], {
+      additions: [file, "specification/ai-foundry/data-plane/Foundry/tspconfig.yaml"],
+    });
+    vi.mocked(generateTypeSpecMetadata)
+      .mockResolvedValueOnce(metadata())
+      .mockResolvedValueOnce(metadata({ python: [{ packageName: "azure-ai-foundry" }] }, "data"));
+
+    await expect(detectNamespaces(args())).rejects.toThrow("Mixed management-plane and data-plane");
+    expect(writeFile).not.toHaveBeenCalled();
+    expect(core.setOutput).not.toHaveBeenCalled();
   });
 
   it("excludes skipped projects from the artifact paths", async () => {
@@ -285,10 +371,9 @@ describe("detect-namespaces", () => {
       (path) => !String(path).includes("Storage.Management"),
     );
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({
-      typespecPath: "specification/compute/Compute.Management",
-      typespecPaths: ["specification/compute/Compute.Management"],
-    });
+    expect(writtenResults().projects.map((project) => project.typespecPath)).toEqual([
+      "specification/compute/Compute.Management",
+    ]);
     expect(generateTypeSpecMetadata).toHaveBeenCalledTimes(1);
   });
 
@@ -327,7 +412,9 @@ describe("detect-namespaces", () => {
       metadata({ "http-client-csharp": [{ packageName: "Azure.Compute" }] }),
     );
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({ namespacesFound: { dotnet: "Azure.Compute" } });
+    expect(writtenResults().projects).toMatchObject([
+      { namespacesFound: { dotnet: "Azure.Compute" } },
+    ]);
   });
 
   it("uses the old path for a renamed base project", async () => {
@@ -350,9 +437,8 @@ describe("detect-namespaces", () => {
       .mockResolvedValueOnce(metadata())
       .mockResolvedValueOnce(metadata({ csharp: [{ packageName: "Azure.Compute" }] }));
     await detectNamespaces(args());
-    expect(writtenResults()).toMatchObject({
-      typespecPath: "specification/compute/Compute.Management",
-      typespecPaths: ["specification/compute/Compute.Management"],
-    });
+    expect(writtenResults().projects.map((project) => project.typespecPath)).toEqual([
+      "specification/compute/Compute.Management",
+    ]);
   });
 });

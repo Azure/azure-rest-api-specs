@@ -52,6 +52,7 @@ interface ServiceResources {
   /**
    * Get a Service Fabric service resource created or in the process of being created in the Service Fabric application resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Gets a Service Fabric service resource.")
   @tag("Service")
   get is ArmResourceRead<ServiceResource, Error = ErrorModel>;
@@ -59,6 +60,7 @@ interface ServiceResources {
   /**
    * Create or update a Service Fabric service resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "servicefabric is brownfield service with existing non-standard 202 response body"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "servicefabric is brownfield service with existing non-standard response codes"
   @summary("Creates or updates a Service Fabric service resource.")
@@ -75,6 +77,7 @@ interface ServiceResources {
   /**
    * Update a Service Fabric service resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "servicefabric is brownfield service with existing non-standard 202 response body"
   @summary("Updates a Service Fabric service resource.")
   @tag("Service")
@@ -93,6 +96,7 @@ interface ServiceResources {
   /**
    * Delete a Service Fabric service resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Deletes a Service Fabric service resource.")
   @tag("Service")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -103,6 +107,7 @@ interface ServiceResources {
   /**
    * Gets all service resources created or in the process of being created in the Service Fabric application resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Gets the list of service resources created in the specified Service Fabric application resource.")
   @tag("Service")
   list is ArmResourceListByParent<

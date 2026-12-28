@@ -28,11 +28,13 @@ interface DeletedManagedHsms {
   /**
    * Gets the specified deleted managed HSM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   getDeleted is ArmResourceRead<DeletedManagedHsm, Error = ManagedHsmError>;
 
   /**
    * Permanently deletes the specified managed HSM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   @action("purge")
   purgeDeleted is ArmResourceActionAsyncBase<
     DeletedManagedHsm,

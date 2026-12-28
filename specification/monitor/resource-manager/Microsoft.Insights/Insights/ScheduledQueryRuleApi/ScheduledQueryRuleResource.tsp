@@ -61,12 +61,16 @@ interface ScheduledQueryRuleResources {
   /**
    * Retrieve an scheduled query rule definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorContract for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @tag("ScheduledQueryRules")
   get is ArmResourceRead<ScheduledQueryRuleResource, Error = ErrorContract>;
 
   /**
    * Creates or updates a scheduled query rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorContract for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @tag("ScheduledQueryRules")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ScheduledQueryRuleResource,
@@ -76,6 +80,8 @@ interface ScheduledQueryRuleResources {
   /**
    * Update a scheduled query rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorContract for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @patch(#{ implicitOptionality: false })
   @tag("ScheduledQueryRules")
   update is ArmCustomPatchSync<
@@ -87,6 +93,8 @@ interface ScheduledQueryRuleResources {
   /**
    * Deletes a scheduled query rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorContract for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @tag("ScheduledQueryRules")
   delete is ArmResourceDeleteSync<
     ScheduledQueryRuleResource,
@@ -96,6 +104,8 @@ interface ScheduledQueryRuleResources {
   /**
    * Retrieve scheduled query rule definitions in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorContract for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: this published Monitor operation uses the resourcegroups path segment."
   @tag("ScheduledQueryRules")
   listByResourceGroup is ArmResourceListByParent<
     ScheduledQueryRuleResource,
@@ -106,6 +116,7 @@ interface ScheduledQueryRuleResources {
   /**
    * Retrieve a scheduled query rule definitions in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorContract for its error response."
   @tag("ScheduledQueryRules")
   listBySubscription is ArmListBySubscription<
     ScheduledQueryRuleResource,

@@ -31,6 +31,7 @@ interface AttributeNamespaces {
   /**
    * Gets the specified attribute namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     AttributeNamespace,
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,
@@ -40,6 +41,7 @@ interface AttributeNamespaces {
   /**
    * Deletes the specified attribute namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<
     AttributeNamespace,
     BaseParameters = Azure.ResourceManager.Foundations.TenantBaseParameters,
@@ -49,6 +51,7 @@ interface AttributeNamespaces {
   /**
    * Creates a new attribute namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("action")
   create is ArmResourceActionSync<
     AttributeNamespace,

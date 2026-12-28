@@ -58,6 +58,7 @@ interface GroupIdInformations {
   /**
    * Get the specified private link resource for the given IotHub
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("Get the specified private link resource")
   @tag("GET")
   get is GroupIdInformationOps.Read<GroupIdInformation>;
@@ -65,6 +66,7 @@ interface GroupIdInformations {
   /**
    * List private link resources for the given IotHub
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @summary("List private link resources")
   @tag("GET")
   list is GroupIdInformationOps.ListSinglePage<

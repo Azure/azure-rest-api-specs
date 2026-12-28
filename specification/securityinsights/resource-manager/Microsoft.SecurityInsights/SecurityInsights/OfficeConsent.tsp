@@ -29,6 +29,7 @@ interface OfficeConsents {
   /**
    * Gets an office365 consent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Office Consents")
   get is Extension.Read<
     workspaceExternalResource,
@@ -39,6 +40,7 @@ interface OfficeConsents {
   /**
    * Delete the office365 consent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Office Consents")
   delete is Extension.DeleteSync<
     workspaceExternalResource,
@@ -49,6 +51,7 @@ interface OfficeConsents {
   /**
    * Gets all office365 consents.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Office Consents")
   list is Extension.ListByTarget<
     workspaceExternalResource,

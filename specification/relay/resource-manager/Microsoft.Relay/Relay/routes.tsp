@@ -21,6 +21,7 @@ interface ClustersOperationGroup {
   /**
    * Lists regions containing available pre-provisioned Relay clusters.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Clusters.listAvailableClusterRegion; renaming it would change the client API."
   @autoRoute
   @get
   @action("availableClusterRegions")

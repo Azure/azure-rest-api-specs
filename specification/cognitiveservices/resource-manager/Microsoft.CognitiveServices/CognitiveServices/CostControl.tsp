@@ -24,7 +24,7 @@ model AccountCostControl is ProxyResource<CostControlProperties> {
     Resource = AccountCostControl,
     KeyName = "costControlName",
     SegmentName = "costControls",
-    NamePattern = "^(?:[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}|[_-][a-zA-Z0-9_-]{0,62})$"
+    NamePattern = "^[a-zA-Z0-9_-]{1,63}$"
   >;
 
   /** The opaque entity tag used for optimistic concurrency. */
@@ -44,7 +44,7 @@ model ProjectCostControl is ProxyResource<CostControlProperties> {
     Resource = ProjectCostControl,
     KeyName = "costControlName",
     SegmentName = "costControls",
-    NamePattern = "^(?:[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}|[_-][a-zA-Z0-9_-]{0,62})$"
+    NamePattern = "^[a-zA-Z0-9_-]{1,63}$"
   >;
 
   /** The opaque entity tag used for optimistic concurrency. */
@@ -150,17 +150,17 @@ model CostControlPatchProperties {
 }
 
 /**
- * A partial budget update. Omitting properties preserves all existing budget properties.
- * Setting properties to null or an empty object ({}) clears all existing budget properties.
+ * A partial budget update. The properties member is required; omitting it returns HTTP 400.
+ * Setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.
  * A non-empty properties object updates the supplied fields according to their merge semantics; omitted fields retain their existing values.
  */
 @added(Versions.v2026_11_15_preview)
 model CostControlPatch {
   /**
-   * The budget properties to update. Omission preserves existing properties.
-   * Null or an empty object ({}) clears all existing properties.
+   * The budget properties to update. This member is required; omitting it returns HTTP 400.
+   * Null or an empty object ({}) resets optional settings while preserving required budget properties.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-nullable" "PATCH uses explicit null to clear all budget properties; omission preserves them."
+  #suppress "@azure-tools/typespec-azure-core/no-nullable" "PATCH uses explicit null to reset optional settings while preserving required budget properties."
   properties?: CostControlPatchProperties | null;
 }
 
@@ -490,7 +490,7 @@ interface AccountCostControls {
   >;
 
   /**
-   * Updates an account-owned cost control. Omitting properties preserves all existing cost control properties; setting properties to null or an empty object ({}) clears them all.
+   * Updates an account-owned cost control. Omitting properties returns HTTP 400; setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.
    * A non-empty properties object updates selected fields, preserving omitted fields; a successful update that leaves the cost control unchanged retains its entity tag.
    * The complete merged result may contain at most one notification, including disabled notifications, and one Block action.
    * Exceeding either limit returns HTTP 400 without changing the stored definition.
@@ -548,7 +548,7 @@ interface ProjectCostControls {
   >;
 
   /**
-   * Updates a Foundry project cost control. Omitting properties preserves all existing cost control properties; setting properties to null or an empty object ({}) clears them all.
+   * Updates a Foundry project cost control. Omitting properties returns HTTP 400; setting properties to null or an empty object ({}) resets optional settings while preserving required budget properties.
    * A non-empty properties object updates selected fields, preserving omitted fields; a successful update that leaves the cost control unchanged retains its entity tag.
    * The complete merged result may contain at most one notification, including disabled notifications, and one Block action.
    * Exceeding either limit returns HTTP 400 without changing the stored definition.
@@ -574,13 +574,13 @@ interface ProjectCostControls {
 }
 
 @@minLength(AccountCostControl.name, 1);
-@@maxLength(AccountCostControl.name, 64);
+@@maxLength(AccountCostControl.name, 63);
 @@doc(
   AccountCostControl.name,
   "The cost-control name. Names contain 1-63 ASCII letters, numbers, underscores, or hyphens, including a leading underscore or hyphen."
 );
 @@minLength(ProjectCostControl.name, 1);
-@@maxLength(ProjectCostControl.name, 64);
+@@maxLength(ProjectCostControl.name, 63);
 @@doc(
   ProjectCostControl.name,
   "The cost-control name. Names contain 1-63 ASCII letters, numbers, underscores, or hyphens, including a leading underscore or hyphen."

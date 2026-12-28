@@ -265,6 +265,7 @@ alias TelephonyCampaignNoStoreResponse = {
 };
 
 /** Campaign response. Dynamic progress is not cacheable; the body etag is used only for control-state concurrency. */
+#suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing Campaign response contract, which combines the Campaign body with no-store response headers."
 alias TelephonyCampaignResponse = TelephonyCampaign &
   TelephonyCampaignNoStoreResponse;
 
@@ -275,6 +276,7 @@ alias TelephonyCampaignResponse = TelephonyCampaign &
 scalar TelephonyCampaignOperationId extends string;
 
 /** Returns the created business resource; the asynchronous operation is polled separately. */
+#suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing Campaign creation response contract, which combines the Campaign body with status and location headers."
 alias TelephonyCampaignCreatedResponse<Status extends int32> = TypeSpec.Http.Response<Status> &
   TelephonyCampaignResponse & {
     @doc("URI of the Campaign business resource.")

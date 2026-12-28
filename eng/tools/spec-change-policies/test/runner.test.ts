@@ -102,59 +102,37 @@ describe("PR policy runner", () => {
     expect(generate).not.toHaveBeenCalled();
   });
 
-  it.each(["TypeSpecValidationAll", "TypeSpecValidation"])(
-    "does not let %s suppress Requirement",
-    async (tool) => {
-      const swagger = "specification/foo/data-plane/Foo/stable/2026-01-01/openapi.json";
-      const { root } = await createRepo(
-        {},
-        {
-          [swagger]: "{}",
-          "specification/foo/suppressions.yaml": `- tool: ${tool}\n  path: "**"\n  reason: Project exemption\n`,
-        },
-      );
-      const result = await validatePr({
-        cwd: root,
-        base: "HEAD^",
-        logger,
-        checkUpstream: () => Promise.resolve(404),
-      });
-      expect(result.success).toBe(false);
-      expect(
-        result.diagnostics.some((diagnostic) => diagnostic.code === "typespec-requirement"),
-      ).toBe(true);
-    },
-  );
-
-  it.each(["TypeSpecRequirement", "SpecChangePolicies"])(
-    "keeps migration safeguards for Requirement suppressions under %s",
-    async (tool) => {
-      const service = "specification/foo/data-plane/Foo";
-      const { root } = await createRepo(
-        {
-          [`${service}/stable/2025-01-01/generated.json`]: '{"info":{"x-typespec-generated":true}}',
-          [config]: "{}",
-        },
-        {
-          [`${service}/stable/2026-01-01/handwritten.json`]: "{}",
-          [`${service}/suppressions.yaml`]: `- tool: ${tool}\n  path: stable/2026-01-01/*.json\n  rules: [TypeSpecRequirement]\n  reason: Cannot bypass migration\n`,
-        },
-      );
-      const result = await validatePr({
-        cwd: root,
-        base: "HEAD^",
-        logger,
-        checkUpstream: () => Promise.resolve(404),
-      });
-      expect(result.success).toBe(false);
-      expect(
-        result.diagnostics.some(
-          (diagnostic) =>
-            diagnostic.code === "typespec-requirement" && diagnostic.severity === "error",
-        ),
-      ).toBe(true);
-    },
-  );
+  it.each([
+    { tool: "TypeSpecValidationAll", rules: "" },
+    { tool: "TypeSpecValidation", rules: "" },
+    { tool: "TypeSpecRequirement", rules: "" },
+    { tool: "SpecChangePolicies", rules: "  rules: [TypeSpecRequirement]\n" },
+  ])("does not let $tool suppress Requirement", async ({ tool, rules }) => {
+    const service = "specification/foo/data-plane/Foo";
+    const { root } = await createRepo(
+      {},
+      {
+        [`${service}/stable/2026-01-01/openapi.json`]: "{}",
+        [`${service}/suppressions.yaml`]: `- tool: ${tool}\n  path: ./stable/2026-01-01/*.json\n${rules}  reason: Exemption\n`,
+      },
+    );
+    const result = await validatePr({
+      cwd: root,
+      base: "HEAD^",
+      logger,
+      checkUpstream: () => Promise.resolve(404),
+    });
+    expect(result.success).toBe(false);
+    expect(result.summary).not.toContain("suppressed");
+    expect(
+      result.diagnostics.some(
+        (diagnostic) =>
+          diagnostic.code === "typespec-requirement" &&
+          diagnostic.severity === "error" &&
+          diagnostic.message.includes("cannot be suppressed"),
+      ),
+    ).toBe(true);
+  });
 
   it("reports independent files and projects after policy and prerequisite failures", async () => {
     const other = "specification/bar/Other";

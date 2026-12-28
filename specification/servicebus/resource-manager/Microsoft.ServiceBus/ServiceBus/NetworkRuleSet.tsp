@@ -39,12 +39,14 @@ interface NetworkRuleSets {
   /**
    * Gets NetworkRuleSet for a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
   getNetworkRuleSet is ArmResourceRead<NetworkRuleSet, Error = ErrorResponse>;
 
   /**
    * Create or update NetworkRuleSet for a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
   createOrUpdateNetworkRuleSet is ArmResourceCreateOrReplaceSync<
@@ -56,6 +58,7 @@ interface NetworkRuleSets {
   /**
    * Gets list of NetworkRuleSet for a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
   listNetworkRuleSets is ArmResourceListByParent<
     NetworkRuleSet,

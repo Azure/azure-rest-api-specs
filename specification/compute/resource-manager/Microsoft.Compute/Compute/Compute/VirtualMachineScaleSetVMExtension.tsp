@@ -92,6 +92,7 @@ interface VirtualMachineScaleSetVMExtensions {
   /**
    * The operation to get the VMSS VM extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMExtensions_Get")
   get is ComputeResourceRead<
@@ -100,6 +101,7 @@ interface VirtualMachineScaleSetVMExtensions {
       /**
        * The expand expression to apply on the operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VirtualMachineScaleSetVMExtensions.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -108,6 +110,7 @@ interface VirtualMachineScaleSetVMExtensions {
   /**
    * The operation to create or update the VMSS VM extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMExtensions_CreateOrUpdate")
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
@@ -119,6 +122,7 @@ interface VirtualMachineScaleSetVMExtensions {
   /**
    * The operation to update the VMSS VM extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @patch(#{ implicitOptionality: false })
   @operationId("VirtualMachineScaleSetVMExtensions_Update")
@@ -133,6 +137,7 @@ interface VirtualMachineScaleSetVMExtensions {
   /**
    * The operation to delete the VMSS VM extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
@@ -143,6 +148,7 @@ interface VirtualMachineScaleSetVMExtensions {
   /**
    * The operation to get all extensions of an instance in Virtual Machine Scaleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSetVMExtensions_List")
   list is VirtualMachineScaleSetVMExtensionsOps.ListSinglePage<

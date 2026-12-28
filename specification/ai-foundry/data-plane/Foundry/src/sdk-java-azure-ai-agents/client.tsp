@@ -658,6 +658,7 @@ using Azure.AI.Projects;
 );
 @@clientName(TelephonyCallRecord.duration_ms, "duration", "java");
 @@clientName(TelephonyCallSummary.duration_ms, "duration", "java");
+@@clientName(OpenAI.ImageGenTool.frame_duration_ms, "frameDuration", "java");
 @@clientName(
   VoiceAgentAzureSemanticVadEnTurnDetection.idle_timeout_ms,
   "idleTimeout",
@@ -1529,6 +1530,11 @@ union RealtimeConversationItemObject {
   FoundryDurationMilliseconds,
   "java"
 );
+@@alternateType(
+  OpenAI.ImageGenTool.frame_duration_ms,
+  FoundryDurationMilliseconds,
+  "java"
+);
 
 @@alternateType(
   OpenAI.ChatCompletionTool,
@@ -1644,6 +1650,20 @@ union RealtimeConversationItemObject {
   OpenAI.Reasoning,
   {
     identity: "com.openai.models.Reasoning",
+  },
+  "java"
+);
+@@alternateType(
+  OpenAI.CacheWriteTokensDetails,
+  {
+    identity: "com.openai.models.responses.ResponseUsage.InputTokensDetails.CacheWriteTokensDetails",
+  },
+  "java"
+);
+@@alternateType(
+  OpenAI.SvgParam,
+  {
+    identity: "com.openai.models.responses.Tool.ImageGeneration.Svg",
   },
   "java"
 );
@@ -2323,6 +2343,19 @@ union ImageGenToolSizeExpandable {
   "java"
 );
 @@alternateType(OpenAI.ImageGenTool.size, ImageGenToolSizeExpandable, "java");
+
+@alternateType(
+  {
+    identity: "com.openai.models.responses.Tool.ImageGeneration.Complexity",
+  },
+  "java"
+)
+model ImageGenToolComplexityExternal {}
+@@alternateType(
+  OpenAI.ImageGenTool.complexity,
+  ImageGenToolComplexityExternal,
+  "java"
+);
 
 // InputFidelity
 union InputFidelityExpandable {

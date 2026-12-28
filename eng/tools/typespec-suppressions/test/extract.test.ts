@@ -39,6 +39,28 @@ describe("extractTspconfigSuppressions", () => {
 });
 
 describe("extractInlineSuppressions", () => {
+  it("extracts block namespace and operation parameter directives once with their enclosing scopes", () => {
+    const suppressions = extractInlineSuppressions(
+      "demo",
+      "demo/main.tsp",
+      `#suppress "namespace-rule" "namespace reason"
+namespace Demo {
+  #suppress "operation-rule" "operation reason"
+  op read(
+    #suppress "parameter-rule" "parameter reason"
+    name: string
+  ): void;
+}
+`,
+    );
+
+    expect(suppressions.map(({ ruleName, anchorPath }) => ({ ruleName, anchorPath }))).toEqual([
+      { ruleName: "namespace-rule", anchorPath: "namespace:Demo" },
+      { ruleName: "operation-rule", anchorPath: "namespace:Demo/op:read" },
+      { ruleName: "parameter-rule", anchorPath: "namespace:Demo/op:read/property:name" },
+    ]);
+  });
+
   it("extracts inline suppressions with semantic-ish anchors", () => {
     const suppressions = extractInlineSuppressions(
       "specification/demo/resource-manager/Microsoft.Demo/Demo",

@@ -556,6 +556,13 @@ model AgentsEvaluationModelConfiguration {}
   "java"
 );
 @@alternateType(
+  UserConversationSimulationSimulatorType,
+  {
+    identity: "com.azure.ai.agents.models.UserConversationSimulationSimulatorType",
+  },
+  "java"
+);
+@@alternateType(
   UserConversationSimulationAudioEffectsConfiguration,
   {
     identity: "com.azure.ai.agents.models.UserConversationSimulationAudioEffectsConfiguration",

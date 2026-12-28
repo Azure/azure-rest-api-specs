@@ -66,6 +66,7 @@ interface Jobs {
   /**
    * Get the properties of a Container Apps Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @summary("Get the properties of a Container Apps Job.")
   get is ArmResourceRead<Job, Error = DefaultErrorResponse>;
@@ -73,6 +74,7 @@ interface Jobs {
   /**
    * Create or Update a Container Apps Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @summary("Create or Update a Container Apps Job.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -83,6 +85,7 @@ interface Jobs {
   /**
    * Patches a Container Apps Job using JSON Merge Patch
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @patch(#{ implicitOptionality: false })
   @summary("Update properties of a Container Apps Job")
@@ -95,6 +98,7 @@ interface Jobs {
   /**
    * Delete a Container Apps Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Jobs")
   @summary("Delete a Container Apps Job.")
@@ -110,6 +114,7 @@ interface Jobs {
   /**
    * Get the Container Apps Jobs in a given resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @summary("Get the Container Apps Jobs in a given resource group.")
   listByResourceGroup is ArmResourceListByParent<
@@ -121,6 +126,7 @@ interface Jobs {
   /**
    * Get the Container Apps Jobs in a given subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @summary("Get the Container Apps Jobs in a given subscription.")
   listBySubscription is ArmListBySubscription<
@@ -132,6 +138,7 @@ interface Jobs {
   /**
    * Start a Container Apps Job
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @summary("Start a Container Apps Job")
   start is ArmResourceActionAsyncBase<
@@ -148,6 +155,7 @@ interface Jobs {
   /**
    * Terminates execution of a running container apps job
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @action("stop")
   @summary("Terminates execution of a running container apps job")
@@ -164,6 +172,7 @@ interface Jobs {
   /**
    * List secrets for a container apps job
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @summary("List secrets for a container apps job")
   listSecrets is ArmResourceActionSync<
@@ -212,6 +221,7 @@ interface Jobs {
   /**
    * Get details of a single job execution
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Jobs")
   @operationId("JobExecution")
@@ -221,6 +231,7 @@ interface Jobs {
   /**
    * Get a Container Apps Job's executions
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @summary("Get a Container Apps Job's executions")
   list is ArmResourceListByParent<
@@ -239,6 +250,7 @@ interface Jobs {
   /**
    * Terminates execution of a running container apps job
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @action("stop")
   @summary("Terminates execution of a running container apps job")
@@ -255,6 +267,7 @@ interface Jobs {
   /**
    * Get the properties for a given Container App Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @tag("Diagnostics")
   @summary("Get the properties of a Container App Job.")
@@ -263,6 +276,7 @@ interface Jobs {
   /**
    * Get the list of diagnostics for a Container App Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @tag("Diagnostics")
   @summary("Get the list of diagnostics for a given Container App Job.")
@@ -274,6 +288,7 @@ interface Jobs {
   /**
    * Get the diagnostics data for a Container App Job.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @tag("Jobs")
   @tag("Diagnostics")
   @summary("Get the diagnostics data for a given Container App Job.")

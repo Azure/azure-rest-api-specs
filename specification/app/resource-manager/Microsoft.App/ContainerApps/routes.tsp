@@ -48,6 +48,7 @@ interface AvailableEnvironmentModesOperationGroup {
   /**
    * Gets the environment modes available to a subscription in a location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get available environment modes by location.")
   @autoRoute
   @get
@@ -67,6 +68,7 @@ interface BillingMetersOperationGroup {
   /**
    * Get all billingMeters for a location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get billing meters by location.")
   @autoRoute
   @get
@@ -83,6 +85,7 @@ interface BillingMetersOperationGroup {
 /**
  * Get the verification id of a subscription used for verifying custom domains
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @autoRoute
 @tag("Subscriptions")
@@ -103,6 +106,7 @@ interface UsagesOperationGroup {
   /**
    * Gets, for the specified location, the current resource usage information as well as the limits under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @autoRoute
   @get
   @list
@@ -121,6 +125,7 @@ interface ManagedEnvironmentUsagesOperationGroup {
   /**
    * Gets the current usage information as well as the limits for environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @autoRoute
   @get
   @list

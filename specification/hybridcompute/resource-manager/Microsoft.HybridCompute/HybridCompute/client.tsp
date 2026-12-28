@@ -394,6 +394,11 @@ union CustomPublicNetworkAccessType {
   "csharp"
 );
 @@clientName(SetupExtensionRequest, "SetupExtensionContent", "csharp");
+@@clientName(
+  VmApplicationProperties.treatFailureAsDeploymentFailure,
+  "ShouldTreatFailureAsDeploymentFailure",
+  "csharp"
+);
 
 // MachineRunCommandData backward compatibility with the existing SDK API.
 @@alternateType(MachineRunCommandProperties.outputBlobUri, url, "csharp");

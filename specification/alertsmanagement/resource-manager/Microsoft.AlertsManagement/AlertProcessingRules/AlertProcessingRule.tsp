@@ -28,6 +28,7 @@ interface AlertProcessingRules {
   /**
    * Get an alert processing rule by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published custom ErrorResponse payload."
   getByName is ArmResourceRead<
     AlertProcessingRule,
     Response = ArmResponse<AlertProcessingRule> &
@@ -38,6 +39,7 @@ interface AlertProcessingRules {
   /**
    * Create or update an alert processing rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published custom ErrorResponse payload."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     AlertProcessingRule,
     Response =
@@ -51,6 +53,7 @@ interface AlertProcessingRules {
   /**
    * Enable, disable, or update tags for an alert processing rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published custom ErrorResponse payload."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     AlertProcessingRule,
@@ -63,6 +66,7 @@ interface AlertProcessingRules {
   /**
    * Delete an alert processing rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published custom ErrorResponse payload."
   delete is ArmResourceDeleteSync<
     AlertProcessingRule,
     Response =
@@ -74,6 +78,7 @@ interface AlertProcessingRules {
   /**
    * List all alert processing rules in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published custom ErrorResponse payload."
   listByResourceGroup is ArmResourceListByParent<
     AlertProcessingRule,
     Response = ArmResponse<AlertProcessingRulesList> &
@@ -84,6 +89,7 @@ interface AlertProcessingRules {
   /**
    * List all alert processing rules in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: Preserve the published custom ErrorResponse payload."
   listBySubscription is ArmListBySubscription<
     AlertProcessingRule,
     Response = ArmResponse<AlertProcessingRulesList> &

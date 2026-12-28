@@ -45,11 +45,13 @@ interface Applications {
   /**
    * Gets information about the specified application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Application, Error = CloudError>;
 
   /**
    * Adds an application to the specified Batch account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Legacy behavior"
   create is Azure.ResourceManager.Legacy.CreateOrReplaceSync<
     Application,
@@ -61,6 +63,7 @@ interface Applications {
   /**
    * Updates settings for the specified application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     Application,
@@ -71,11 +74,13 @@ interface Applications {
   /**
    * Deletes an application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<Application, Error = CloudError>;
 
   /**
    * Lists all of the applications in the specified account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     Application,
     Parameters = {

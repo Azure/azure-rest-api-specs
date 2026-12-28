@@ -171,6 +171,7 @@ interface ManagedApplyMaintenanceWindow {
   /**
    * Action to Apply Maintenance window on the Service Fabric Managed Clusters, right now. Any pending update will be applied.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published managedApplyMaintenanceWindow_Post POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Backwards compatibility with non-standard operation id"
   @removed(Versions.v2026_05_01_preview)
   @action("applyMaintenanceWindow")
@@ -181,6 +182,7 @@ interface ManagedApplyMaintenanceWindow {
   /**
    * Action to Apply Maintenance window on the Service Fabric Managed Clusters. Any pending update will be applied.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published managedApplyMaintenanceWindow_Post POST response is HTTP 200 without a body."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Backwards compatibility with non-standard operation id"
   @added(Versions.v2026_05_01_preview)
   @action("applyMaintenanceWindow")

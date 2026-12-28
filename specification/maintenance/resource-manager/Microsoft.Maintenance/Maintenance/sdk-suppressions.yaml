@@ -1,0 +1,18 @@
+suppressions:
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-maintenance
+      breaking-changes:
+        - "`models.OperationInfo` was removed"
+        - "`models.ListMaintenanceConfigurationsResult` was removed"
+        - "`models.ListApplyUpdate` was removed"
+        - "`models.OperationsListResult` was removed"
+        - "`models.ListConfigurationAssignmentsResult` was removed"
+        - "`models.ListUpdatesResult` was removed"
+        - "`models.InputPatchConfiguration`: `validate()` was removed"
+        - "`models.TagSettingsProperties`: `validate()` was removed"
+        - "`models.Operation`: `java.lang.String origin()` -> `models.Origin origin()`"
+        - "`models.Operation`: `properties()` was removed"
+        - "`models.Operation`: `models.OperationInfo display()` -> `models.OperationDisplay display()`"
+        - "`models.ConfigurationAssignmentFilterProperties`: `validate()` was removed"
+        - "`models.InputLinuxParameters`: `validate()` was removed"
+        - "`models.InputWindowsParameters`: `validate()` was removed"

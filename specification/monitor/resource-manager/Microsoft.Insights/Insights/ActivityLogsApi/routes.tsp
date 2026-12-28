@@ -18,6 +18,7 @@ interface ActivityLogsOperationGroup {
   /**
    * Provides the list of records from the activity logs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @action("eventtypes/management/values")
@@ -48,6 +49,7 @@ interface EventCategoriesOperationGroup {
   /**
    * Get the list of available event categories supported in the Activity Logs Service.<br>The current list includes the following: Administrative, Security, ServiceHealth, Alert, Recommendation, Policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @action("eventcategories")
@@ -64,6 +66,7 @@ interface TenantActivityLogsOperationGroup {
   /**
    * Gets the Activity Logs for the Tenant.<br>Everything that is applicable to the API to get the Activity Logs for the subscription is applicable to this API (the parameters, $filter, etc.).<br>One thing to point out here is that this API does *not* retrieve the logs at the individual subscription of the tenant but only surfaces the logs that were generated at the tenant level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @action("eventtypes/management/values")

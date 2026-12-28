@@ -42,6 +42,7 @@ interface CurrentQuotaLimitBases {
   /**
    * Get the current quota (service limit) and usage of a resource. You can use the response from the GET operation to submit quota update request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   @tag("QuotaInformation")
   get is ArmResourceRead<
     CurrentQuotaLimitBase,
@@ -65,7 +66,9 @@ interface CurrentQuotaLimitBases {
    *   3. Submit the JSON to the quota request API to update the quota.
    *   The Create quota request may be constructed as follows. The PUT operation can be used to update the quota.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" ""
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("QuotaInformation")
   @Azure.Core.useFinalStateVia("original-uri")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -88,7 +91,9 @@ interface CurrentQuotaLimitBases {
    *   • To update the quota value, submit the JSON response to the quota request API to update the quota.
    *   • To update the quota. use the PATCH operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" ""
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("QuotaInformation")
   @patch(#{ implicitOptionality: false })
   @Azure.Core.useFinalStateVia("original-uri")
@@ -109,6 +114,7 @@ interface CurrentQuotaLimitBases {
   /**
    * Gets a list of current quotas (service limits) and usage for all resources. The response from the list quota operation can be leveraged to request quota updates.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   @tag("QuotaInformation")
   list is ArmResourceListByParent<
     CurrentQuotaLimitBase,

@@ -55,11 +55,13 @@ interface VirtualMachineScaleSetLifeCycleHookEvents {
   /**
    * Gets a virtual machine scale set lifecycle hook event.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<VMScaleSetLifecycleHookEvent>;
 
   /**
    * The operation to update a virtual machine scale set lifecycle hook event.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchSync<
     VMScaleSetLifecycleHookEvent,
@@ -70,6 +72,7 @@ interface VirtualMachineScaleSetLifeCycleHookEvents {
   /**
    * Gets a list of virtual machine scale set lifecycle hook events created for a virtual machine scale set resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeResourceListByParent<
     VMScaleSetLifecycleHookEvent,
     Response = VMScaleSetLifecycleHookEventListResult

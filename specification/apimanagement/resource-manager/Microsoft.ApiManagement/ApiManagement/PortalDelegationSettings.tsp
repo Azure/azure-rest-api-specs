@@ -63,6 +63,7 @@ interface DelegationSettings {
    * Create or Update Delegation settings.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: delegation settings use the existing portalsettings/delegation singleton PUT path."
   #deprecated "deprecated"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     PortalDelegationSettings,

@@ -37,12 +37,14 @@ interface LogicalNetworks {
   /**
    * Gets the details of a logical network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets a logical network with specified server id and logical network name.")
   get is ArmResourceRead<LogicalNetwork, Error = never>;
 
   /**
    * Lists all the logical networks of the Azure Site Recovery fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of logical networks under a fabric.")
   listByReplicationFabrics is ArmResourceListByParent<
     LogicalNetwork,

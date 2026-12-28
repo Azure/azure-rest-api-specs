@@ -107,6 +107,7 @@ interface Sites {
   /**
    * Description for Gets the details of a web, mobile, or API app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets the details of a web, mobile, or API app.")
   get is SiteOps.Read<
     Site,
@@ -117,6 +118,7 @@ interface Sites {
   /**
    * Description for Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.")
@@ -134,8 +136,10 @@ interface Sites {
   /**
    * Description for Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: App PATCH returns 202 without polling headers or an LRO extension."
   @summary("Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.")
   update is SiteOps.CustomPatchSync<
     Site,
@@ -152,6 +156,7 @@ interface Sites {
   /**
    * Description for Deletes a web, mobile, or API app, or one of the deployment slots.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a web, mobile, or API app, or one of the deployment slots.")
   delete is SiteOps.DeleteSync<
@@ -160,12 +165,14 @@ interface Sites {
       /**
        * If true, web app metrics are also deleted.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Sites.delete.deleteMetrics retains the deleteMetrics query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteMetrics")
       deleteMetrics?: boolean;
 
       /**
        * Specify false if you want to keep empty App Service plan. By default, empty App Service plan is deleted.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Sites.delete.deleteEmptyServerFarm retains the deleteEmptyServerFarm query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteEmptyServerFarm")
       deleteEmptyServerFarm?: boolean;
     },
@@ -181,6 +188,7 @@ interface Sites {
   /**
    * Description for Get all apps for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all apps for a subscription.")
   list is Azure.ResourceManager.Extension.ListByTarget<
     Extension.Subscription,
@@ -192,6 +200,7 @@ interface Sites {
   /**
    * Description for Analyze a custom hostname.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Analyze a custom hostname.")
   @get
   analyzeCustomHostname is SiteOps.ActionSync<
@@ -211,6 +220,7 @@ interface Sites {
   /**
    * Description for Applies the configuration settings from the target slot onto the current slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Applies the configuration settings from the target slot onto the current slot.")
   @action("applySlotConfig")
   applySlotConfigToProduction is SiteOps.ActionSync<
@@ -225,6 +235,7 @@ interface Sites {
   /**
    * Description for Creates a backup of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a backup of an app.")
   backup is SiteOps.ActionSync<
@@ -237,7 +248,10 @@ interface Sites {
   /**
    * Description for Replaces the application settings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateApplicationSettings retains the existing App Service PUT path sites/{name}/config/appsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the application settings of an app.")
   @put
   @action("config/appsettings")
@@ -251,6 +265,7 @@ interface Sites {
   /**
    * Description for Gets the application settings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the application settings of an app.")
   @action("config/appsettings/list")
   listApplicationSettings is SiteOps.ActionSync<
@@ -263,7 +278,10 @@ interface Sites {
   /**
    * Description for Updates the Authentication / Authorization settings associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAuthSettings retains the existing App Service PUT path sites/{name}/config/authsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Authentication / Authorization settings associated with web app.")
   @put
   @action("config/authsettings")
@@ -277,6 +295,7 @@ interface Sites {
   /**
    * Description for Gets the Authentication/Authorization settings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the Authentication/Authorization settings of an app.")
   @action("config/authsettings/list")
   getAuthSettings is SiteOps.ActionSync<
@@ -289,7 +308,10 @@ interface Sites {
   /**
    * Description for Updates the Azure storage account configurations of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAzureStorageAccounts retains the existing App Service PUT path sites/{name}/config/azurestorageaccounts."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Azure storage account configurations of an app.")
   @put
   @action("config/azurestorageaccounts")
@@ -303,6 +325,7 @@ interface Sites {
   /**
    * Description for Gets the Azure storage account configurations of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the Azure storage account configurations of an app.")
   @action("config/azurestorageaccounts/list")
   listAzureStorageAccounts is SiteOps.ActionSync<
@@ -315,7 +338,10 @@ interface Sites {
   /**
    * Description for Updates the backup configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateBackupConfiguration retains the existing App Service PUT path sites/{name}/config/backup."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the backup configuration of an app.")
   @put
   @action("config/backup")
@@ -329,6 +355,7 @@ interface Sites {
   /**
    * Description for Deletes the backup configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes the backup configuration of an app.")
   @delete
   @action("config/backup")
@@ -344,6 +371,7 @@ interface Sites {
   /**
    * Description for Gets the backup configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the backup configuration of an app.")
   @action("config/backup/list")
   getBackupConfiguration is SiteOps.ActionSync<
@@ -356,7 +384,10 @@ interface Sites {
   /**
    * Description for Replaces the connection strings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateConnectionStrings retains the existing App Service PUT path sites/{name}/config/connectionstrings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the connection strings of an app.")
   @put
   @action("config/connectionstrings")
@@ -370,6 +401,7 @@ interface Sites {
   /**
    * Description for Gets the connection strings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the connection strings of an app.")
   @action("config/connectionstrings/list")
   listConnectionStrings is SiteOps.ActionSync<
@@ -382,7 +414,10 @@ interface Sites {
   /**
    * Description for Replaces the metadata of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateMetadata retains the existing App Service PUT path sites/{name}/config/metadata."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the metadata of an app.")
   @put
   @action("config/metadata")
@@ -396,6 +431,7 @@ interface Sites {
   /**
    * Description for Gets the metadata of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the metadata of an app.")
   @action("config/metadata/list")
   listMetadata is SiteOps.ActionSync<
@@ -408,6 +444,7 @@ interface Sites {
   /**
    * Description for Gets the Git/FTP publishing credentials of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets the Git/FTP publishing credentials of an app.")
   @action("config/publishingcredentials/list")
@@ -422,7 +459,10 @@ interface Sites {
   /**
    * Description for Updates the Push settings associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateSitePushSettings retains the existing App Service PUT path sites/{name}/config/pushsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Push settings associated with web app.")
   @put
   @action("config/pushsettings")
@@ -436,6 +476,7 @@ interface Sites {
   /**
    * Description for Gets the Push settings associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the Push settings associated with web app.")
   @action("config/pushsettings/list")
   listSitePushSettings is SiteOps.ActionSync<
@@ -448,6 +489,7 @@ interface Sites {
   /**
    * Description for Gets the last lines of docker logs for the given site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets the last lines of docker logs for the given site")
   @action("containerlogs")
@@ -469,6 +511,7 @@ interface Sites {
   /**
    * Description for Gets the ZIP archived docker log files for the given site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets the ZIP archived docker log files for the given site")
   @action("containerlogs/zip/download")
@@ -490,6 +533,7 @@ interface Sites {
   /**
    * Description for Discovers an existing app backup that can be restored from a blob in Azure storage. Use this to get information about the databases stored in a backup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Discovers an existing app backup that can be restored from a blob in Azure storage. Use this to get information about the databases stored in a backup.")
   @action("discoverbackup")
   discoverBackup is SiteOps.ActionSync<
@@ -502,6 +546,7 @@ interface Sites {
   /**
    * Description for Invoke onedeploy status API /api/deployments and gets the deployment status for the site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Invoke onedeploy status API /api/deployments and gets the deployment status for the site")
   @get
   @action("extensions/onedeploy")
@@ -515,7 +560,10 @@ interface Sites {
   /**
    * Description for Invoke the OneDeploy publish web app extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOneDeployOperation retains the existing App Service PUT path sites/{name}/extensions/onedeploy."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Invoke the OneDeploy publish web app extension.")
   @put
   @action("extensions/onedeploy")
@@ -529,6 +577,7 @@ interface Sites {
   /**
    * Description for Fetch a short lived token that can be exchanged for a master key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Fetch a short lived token that can be exchanged for a master key.")
   @get
   @action("functions/admin/token")
@@ -542,6 +591,7 @@ interface Sites {
   /**
    * Description for Get host secrets for a function app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get host secrets for a function app.")
   @action("host/default/listkeys")
   listHostKeys is SiteOps.ActionSync<
@@ -554,6 +604,7 @@ interface Sites {
   /**
    * Description for This is to allow calling via powershell and ARM template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("This is to allow calling via powershell and ARM template.")
   @action("host/default/listsyncstatus")
   listSyncStatus is SiteOps.ActionSync<
@@ -566,6 +617,7 @@ interface Sites {
   /**
    * Description for Syncs function trigger metadata to the management database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Syncs function trigger metadata to the management database")
   @action("host/default/sync")
   syncFunctions is SiteOps.ActionSync<
@@ -578,6 +630,9 @@ interface Sites {
   /**
    * Description for Add or update a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateHostSecret retains the existing App Service PUT path sites/{name}/host/default/{keyType}/{keyName}."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Add or update a host level secret.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/host/default/{keyType}/{keyName}")
   @put
@@ -603,6 +658,7 @@ interface Sites {
   /**
    * Description for Delete a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a host level secret.")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/host/default/{keyType}/{keyName}")
@@ -630,6 +686,7 @@ interface Sites {
   /**
    * Description for Retrieves all Service Bus Hybrid Connections used by this Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Retrieves all Service Bus Hybrid Connections used by this Web App.")
   @get
@@ -644,6 +701,7 @@ interface Sites {
   /**
    * Description for Gets hybrid connections configured for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets hybrid connections configured for an app (or deployment slot, if specified).")
   @get
@@ -658,6 +716,7 @@ interface Sites {
   /**
    * Description for Shows whether an app can be cloned to another resource group or subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Shows whether an app can be cloned to another resource group or subscription.")
   @action("iscloneable")
   isCloneable is SiteOps.ActionSync<
@@ -670,6 +729,7 @@ interface Sites {
   /**
    * Description for Gets existing backups of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets existing backups of an app.")
   @action("listbackups")
   @list
@@ -683,6 +743,7 @@ interface Sites {
   /**
    * Description for This is to allow calling via powershell and ARM template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("This is to allow calling via powershell and ARM template.")
   @action("listsyncfunctiontriggerstatus")
   listSyncFunctionTriggers is SiteOps.ActionSync<
@@ -695,6 +756,7 @@ interface Sites {
   /**
    * Updates the machine key of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Updates the machine key of an app.")
   @action("updatemachinekey")
   updateMachineKey is SiteOps.ActionSync<
@@ -707,7 +769,10 @@ interface Sites {
   /**
    * Description for Restores a web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: web app storage migration uses its existing PUT action route."
   @summary("Restores a web app.")
   @put
   @action("migrate")
@@ -730,6 +795,7 @@ interface Sites {
   /**
    * Description for Migrates a local (in-app) MySql database to a remote MySql database.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Migrates a local (in-app) MySql database to a remote MySql database.")
   @action("migratemysql")
@@ -744,6 +810,7 @@ interface Sites {
   /**
    * Description for Gets all Network Security Perimeter Association Configurations for the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Lists all Network Security Perimeter Association Configurations for the site.")
   @get
@@ -760,6 +827,7 @@ interface Sites {
   /**
    * Description for Gets the Network Security Perimeter Association Configuration for the site for the specified Network Security Perimeter Association reference.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -784,6 +852,7 @@ interface Sites {
   /**
    * Description for Gets a named operation for a network trace capturing (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets a named operation for a network trace capturing (or deployment slot, if specified).")
@@ -812,6 +881,7 @@ interface Sites {
   /**
    * Description for Start capturing network packets for the site (To be deprecated).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Start capturing network packets for the site (To be deprecated).")
   @action("networkTrace/start")
   startWebSiteNetworkTrace is SiteOps.ActionSync<
@@ -847,6 +917,7 @@ interface Sites {
   /**
    * Description for Start capturing network packets for the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Start capturing network packets for the site.")
   @action("networkTrace/startOperation")
@@ -888,6 +959,7 @@ interface Sites {
   /**
    * Description for Stop ongoing capturing network packets for the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Stop ongoing capturing network packets for the site.")
   @action("networkTrace/stop")
@@ -904,6 +976,7 @@ interface Sites {
   /**
    * Description for Gets a named operation for a network trace capturing (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a named operation for a network trace capturing (or deployment slot, if specified).")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/networkTrace/{operationId}")
@@ -923,6 +996,7 @@ interface Sites {
   /**
    * Description for Gets a named operation for a network trace capturing (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets a named operation for a network trace capturing (or deployment slot, if specified).")
@@ -951,6 +1025,7 @@ interface Sites {
   /**
    * Description for Gets a named operation for a network trace capturing (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a named operation for a network trace capturing (or deployment slot, if specified).")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/networkTraces/{operationId}")
@@ -971,6 +1046,7 @@ interface Sites {
   /**
    * Description for Generates a new publishing password for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Generates a new publishing password for an app (or deployment slot, if specified).")
   @action("newpassword")
@@ -987,6 +1063,7 @@ interface Sites {
   /**
    * Description for Gets perfmon counters for web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets perfmon counters for web app.")
   @get
   @action("perfcounters")
@@ -1008,6 +1085,7 @@ interface Sites {
   /**
    * Description for Gets web app's event logs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets web app's event logs.")
   @get
   @action("phplogging")
@@ -1021,6 +1099,7 @@ interface Sites {
   /**
    * Description for Gets the premier add-ons of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets the premier add-ons of an app.")
   @get
@@ -1035,6 +1114,7 @@ interface Sites {
   /**
    * Description for Gets the private link resources
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the private link resources")
   @get
   @action("privateLinkResources")
@@ -1048,6 +1128,7 @@ interface Sites {
   /**
    * Description for Gets the publishing profile for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the publishing profile for an app (or deployment slot, if specified).")
   @action("publishxml")
   listPublishingProfileXmlWithSecrets is SiteOps.ActionSync<
@@ -1069,6 +1150,7 @@ interface Sites {
   /**
    * Description for Resets the configuration settings of the current slot if they were previously modified by calling the API with POST.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Resets the configuration settings of the current slot if they were previously modified by calling the API with POST.")
   @action("resetSlotConfig")
   resetProductionSlotConfig is SiteOps.ActionSync<
@@ -1083,6 +1165,7 @@ interface Sites {
   /**
    * Description for Restarts an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restarts an app (or deployment slot, if specified).")
   restart is SiteOps.ActionSync<
     Site,
@@ -1111,6 +1194,7 @@ interface Sites {
   /**
    * Description for Restores an app from a backup blob in Azure Storage.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restores an app from a backup blob in Azure Storage.")
   restoreFromBackupBlob is SiteOps.ActionAsync<
     Site,
@@ -1126,6 +1210,7 @@ interface Sites {
   /**
    * Description for Restores a deleted web app to this web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restores a deleted web app to this web app.")
   restoreFromDeletedApp is SiteOps.ActionAsync<
     Site,
@@ -1141,6 +1226,7 @@ interface Sites {
   /**
    * Description for Restores a web app from a snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restores a web app from a snapshot.")
   restoreSnapshot is SiteOps.ActionAsync<
     Site,
@@ -1156,6 +1242,7 @@ interface Sites {
   /**
    * Description for Get the difference in configuration settings between two web app slots.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the difference in configuration settings between two web app slots.")
   @action("slotsdiffs")
   @list
@@ -1169,6 +1256,7 @@ interface Sites {
   /**
    * Description for Swaps two deployment slots of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Swaps two deployment slots of an app.")
   @action("slotsswap")
   swapSlotWithProduction is SiteOps.ActionAsync<
@@ -1185,6 +1273,7 @@ interface Sites {
   /**
    * Description for Returns all Snapshots to the user.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns all Snapshots to the user.")
   @get
   @action("snapshots")
@@ -1199,6 +1288,7 @@ interface Sites {
   /**
    * Description for Returns all Snapshots to the user from DRSecondary endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Returns all Snapshots to the user from DRSecondary endpoint.")
   @get
@@ -1214,6 +1304,8 @@ interface Sites {
   /**
    * Description for Starts an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published WebApps_Start POST response is HTTP 200 without a body."
   @summary("Starts an app (or deployment slot, if specified).")
   start is ArmResourceActionSync<
     Site,
@@ -1227,6 +1319,7 @@ interface Sites {
   /**
    * Description for Start capturing network packets for the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Start capturing network packets for the site.")
@@ -1270,6 +1363,7 @@ interface Sites {
   /**
    * Description for Stops an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Stops an app (or deployment slot, if specified).")
   @action("stop")
   stop is SiteOps.ActionSync<
@@ -1284,6 +1378,7 @@ interface Sites {
   /**
    * Description for Stop ongoing capturing network packets for the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Stop ongoing capturing network packets for the site.")
   stopNetworkTrace is SiteOps.ActionSync<
@@ -1299,6 +1394,7 @@ interface Sites {
   /**
    * Description for Sync web app repository.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Sync web app repository.")
   @action("sync")
   syncRepository is SiteOps.ActionSync<
@@ -1313,6 +1409,7 @@ interface Sites {
   /**
    * Description for Syncs function trigger metadata to the management database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Syncs function trigger metadata to the management database")
   @action("syncfunctiontriggers")
   syncFunctionTriggers is SiteOps.ActionSync<
@@ -1325,6 +1422,7 @@ interface Sites {
   /**
    * Description for Gets the quota usage information of an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the quota usage information of an app (or deployment slot, if specified).")
   @get
   @action("usages")
@@ -1346,6 +1444,7 @@ interface Sites {
   /**
    * Description for Creates the artifacts for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates the artifacts for web site, or a deployment slot.")
   deployWorkflowArtifacts is SiteOps.ActionSync<
     Site,
@@ -1360,6 +1459,7 @@ interface Sites {
   /**
    * Lists logic app's connections for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Lists logic app's connections for web site, or a deployment slot.")
   listWorkflowsConnections is SiteOps.ActionSync<
@@ -1376,6 +1476,7 @@ interface SiteRecommendations {
   /**
    * Description for Get past recommendations for an app, optionally specified by the time range.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get past recommendations for an app, optionally specified by the time range.")
   @Azure.ResourceManager.Legacy.renamePathParameter("name", "siteName")
@@ -1405,6 +1506,7 @@ interface SiteRecommendations {
   /**
    * Description for Get all recommendations for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Get all recommendations for an app.")
   @Azure.ResourceManager.Legacy.renamePathParameter("name", "siteName")
@@ -1434,6 +1536,7 @@ interface SiteRecommendations {
   /**
    * Description for Disable all recommendations for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Disable all recommendations for an app.")
   @post
@@ -1449,6 +1552,7 @@ interface SiteRecommendations {
   /**
    * Description for Reset all recommendation opt-out settings for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @post
   @summary("Reset all recommendation opt-out settings for an app.")
@@ -1468,6 +1572,7 @@ interface SiteWorkflows {
   /**
    * Regenerates the callback URL access key for request triggers.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   regenerateAccessKey is WorkflowRegenerateAccessKeyOps.ActionSync<
     Site,
     RegenerateActionParameter,
@@ -1480,6 +1585,7 @@ interface SiteWorkflows {
   /**
    * Validates the workflow definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   validate is WorkflowRegenerateAccessKeyOps.ActionSync<
     Site,
     Workflow,
@@ -1559,6 +1665,7 @@ alias ActionParameterSiteWebAppOps = Azure.ResourceManager.Legacy.RoutedOperatio
 
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface WebApps {
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets an app's deployment slots.")
   @doc("Description for Gets an app's deployment slots.")
   listSlots is WebAppOps.List<
@@ -1570,6 +1677,7 @@ interface WebApps {
   /**
    * Description for Gets the details of a web, mobile, or API app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets the details of a web, mobile, or API app.")
   getSlot is WebAppOps.Read<
     Site,
@@ -1580,6 +1688,7 @@ interface WebApps {
   /**
    * Description for Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.")
@@ -1597,8 +1706,10 @@ interface WebApps {
   /**
    * Description for Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: App slot PATCH returns 202 without polling headers or an LRO extension."
   @summary("Creates a new web, mobile, or API app in an existing resource group, or updates an existing app.")
   @patch(#{ implicitOptionality: false })
   updateSlot is WebAppOps.CustomPatchSync<
@@ -1616,6 +1727,7 @@ interface WebApps {
   /**
    * Description for Deletes a web, mobile, or API app, or one of the deployment slots.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Deletes a web, mobile, or API app, or one of the deployment slots.")
   deleteSlot is WebAppOps.DeleteSync<
     Site,
@@ -1623,12 +1735,14 @@ interface WebApps {
       /**
        * If true, web app metrics are also deleted.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WebApps.deleteSlot.deleteMetrics retains the deleteMetrics query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteMetrics")
       deleteMetrics?: boolean;
 
       /**
        * Specify false if you want to keep empty App Service plan. By default, empty App Service plan is deleted.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing WebApps.deleteSlot.deleteEmptyServerFarm retains the deleteEmptyServerFarm query parameter for DELETE operations; preserve wire compatibility."
       @query("deleteEmptyServerFarm")
       deleteEmptyServerFarm?: boolean;
     },
@@ -1644,6 +1758,7 @@ interface WebApps {
   /**
    * Description for Gets all web, mobile, and API apps in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets all web, mobile, and API apps in the specified resource group.")
   listByResourceGroup is ArmResourceListByParent<
     Site,
@@ -1661,6 +1776,7 @@ interface WebApps {
   /**
    * Description for Analyze a custom hostname.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Analyze a custom hostname.")
   @get
   @action("analyzeCustomHostname")
@@ -1681,6 +1797,7 @@ interface WebApps {
   /**
    * Description for Applies the configuration settings from the target slot onto the current slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Applies the configuration settings from the target slot onto the current slot.")
   @action("applySlotConfig")
   applySlotConfigurationSlot is WebAppOps.ActionSync<
@@ -1695,6 +1812,7 @@ interface WebApps {
   /**
    * Description for Creates a backup of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a backup of an app.")
   @action("backup")
@@ -1708,7 +1826,10 @@ interface WebApps {
   /**
    * Description for Replaces the application settings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateApplicationSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/appsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the application settings of an app.")
   @put
   @action("config/appsettings")
@@ -1722,6 +1843,7 @@ interface WebApps {
   /**
    * Description for Gets the application settings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the application settings of an app.")
   @action("config/appsettings/list")
   listApplicationSettingsSlot is WebAppOps.ActionSync<
@@ -1734,7 +1856,10 @@ interface WebApps {
   /**
    * Description for Updates the Authentication / Authorization settings associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAuthSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/authsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Authentication / Authorization settings associated with web app.")
   @put
   @action("config/authsettings")
@@ -1748,6 +1873,7 @@ interface WebApps {
   /**
    * Description for Gets the Authentication/Authorization settings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the Authentication/Authorization settings of an app.")
   @action("config/authsettings/list")
   getAuthSettingsSlot is WebAppOps.ActionSync<
@@ -1760,7 +1886,10 @@ interface WebApps {
   /**
    * Description for Updates the Azure storage account configurations of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateAzureStorageAccountsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/azurestorageaccounts."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Azure storage account configurations of an app.")
   @put
   @action("config/azurestorageaccounts")
@@ -1774,6 +1903,7 @@ interface WebApps {
   /**
    * Description for Gets the Azure storage account configurations of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the Azure storage account configurations of an app.")
   @action("config/azurestorageaccounts/list")
   listAzureStorageAccountsSlot is WebAppOps.ActionSync<
@@ -1786,7 +1916,10 @@ interface WebApps {
   /**
    * Description for Updates the backup configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateBackupConfigurationSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/backup."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the backup configuration of an app.")
   @put
   @action("config/backup")
@@ -1800,6 +1933,7 @@ interface WebApps {
   /**
    * Description for Deletes the backup configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes the backup configuration of an app.")
   @delete
   @action("config/backup")
@@ -1815,6 +1949,7 @@ interface WebApps {
   /**
    * Description for Gets the backup configuration of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the backup configuration of an app.")
   @action("config/backup/list")
   getBackupConfigurationSlot is WebAppOps.ActionSync<
@@ -1827,7 +1962,10 @@ interface WebApps {
   /**
    * Description for Replaces the connection strings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateConnectionStringsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/connectionstrings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the connection strings of an app.")
   @put
   @action("config/connectionstrings")
@@ -1841,6 +1979,7 @@ interface WebApps {
   /**
    * Description for Gets the connection strings of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the connection strings of an app.")
   @action("config/connectionstrings/list")
   listConnectionStringsSlot is WebAppOps.ActionSync<
@@ -1853,7 +1992,10 @@ interface WebApps {
   /**
    * Description for Replaces the metadata of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateMetadataSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/metadata."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Replaces the metadata of an app.")
   @put
   @action("config/metadata")
@@ -1867,6 +2009,7 @@ interface WebApps {
   /**
    * Description for Gets the metadata of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the metadata of an app.")
   @action("config/metadata/list")
   listMetadataSlot is WebAppOps.ActionSync<
@@ -1879,6 +2022,7 @@ interface WebApps {
   /**
    * Description for Gets the Git/FTP publishing credentials of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets the Git/FTP publishing credentials of an app.")
   @action("config/publishingcredentials/list")
@@ -1901,7 +2045,10 @@ interface WebApps {
   /**
    * Description for Updates the Push settings associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: updateSitePushSettingsSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/config/pushsettings."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @summary("Updates the Push settings associated with web app.")
   @put
   @action("config/pushsettings")
@@ -1915,6 +2062,7 @@ interface WebApps {
   /**
    * Description for Gets the Push settings associated with web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the Push settings associated with web app.")
   @action("config/pushsettings/list")
   listSitePushSettingsSlot is WebAppOps.ActionSync<
@@ -1927,6 +2075,7 @@ interface WebApps {
   /**
    * Description for Gets the last lines of docker logs for the given site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets the last lines of docker logs for the given site")
@@ -1949,6 +2098,7 @@ interface WebApps {
   /**
    * Description for Gets the ZIP archived docker log files for the given site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets the ZIP archived docker log files for the given site")
@@ -1971,6 +2121,7 @@ interface WebApps {
   /**
    * Description for Discovers an existing app backup that can be restored from a blob in Azure storage. Use this to get information about the databases stored in a backup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Discovers an existing app backup that can be restored from a blob in Azure storage. Use this to get information about the databases stored in a backup.")
   @action("discoverbackup")
   discoverBackupSlot is WebAppOps.ActionSync<
@@ -1983,6 +2134,7 @@ interface WebApps {
   /**
    * Description for Fetch a short lived token that can be exchanged for a master key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Fetch a short lived token that can be exchanged for a master key.")
   @get
   @action("functions/admin/token")
@@ -1996,6 +2148,7 @@ interface WebApps {
   /**
    * Description for Get host secrets for a function app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get host secrets for a function app.")
   @action("host/default/listkeys")
   listHostKeysSlot is WebAppOps.ActionSync<
@@ -2008,6 +2161,7 @@ interface WebApps {
   /**
    * Description for This is to allow calling via powershell and ARM template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("This is to allow calling via powershell and ARM template.")
   @action("host/default/listsyncstatus")
   listSyncStatusSlot is WebAppOps.ActionSync<
@@ -2020,6 +2174,7 @@ interface WebApps {
   /**
    * Description for Syncs function trigger metadata to the management database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Syncs function trigger metadata to the management database")
   @action("host/default/sync")
   syncFunctionsSlot is WebAppOps.ActionSync<
@@ -2032,6 +2187,9 @@ interface WebApps {
   /**
    * Description for Add or update a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: createOrUpdateHostSecretSlot retains the existing App Service PUT path sites/{name}/slots/{slot}/host/default/{keyType}/{keyName}."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Add or update a host level secret.")
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/host/default/{keyType}/{keyName}")
@@ -2061,6 +2219,7 @@ interface WebApps {
   /**
    * Description for Delete a host level secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a host level secret.")
   @delete
@@ -2088,6 +2247,7 @@ interface WebApps {
   /**
    * Description for Retrieves all Service Bus Hybrid Connections used by this Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Retrieves all Service Bus Hybrid Connections used by this Web App.")
   @get
@@ -2102,6 +2262,7 @@ interface WebApps {
   /**
    * Description for Gets hybrid connections configured for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets hybrid connections configured for an app (or deployment slot, if specified).")
   @get
@@ -2116,6 +2277,7 @@ interface WebApps {
   /**
    * Description for Shows whether an app can be cloned to another resource group or subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Shows whether an app can be cloned to another resource group or subscription.")
   @action("iscloneable")
   isCloneableSlot is WebAppOps.ActionSync<
@@ -2128,6 +2290,7 @@ interface WebApps {
   /**
    * Description for Gets existing backups of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets existing backups of an app.")
   @list
   @action("listbackups")
@@ -2141,6 +2304,7 @@ interface WebApps {
   /**
    * Description for This is to allow calling via powershell and ARM template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("This is to allow calling via powershell and ARM template.")
   @action("listsyncfunctiontriggerstatus")
   listSyncFunctionTriggersSlot is WebAppOps.ActionSync<
@@ -2153,6 +2317,7 @@ interface WebApps {
   /**
    * Description for Gets a named operation for a network trace capturing (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets a named operation for a network trace capturing (or deployment slot, if specified).")
@@ -2181,6 +2346,7 @@ interface WebApps {
   /**
    * Description for Start capturing network packets for the site (To be deprecated).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Start capturing network packets for the site (To be deprecated).")
   @action("networkTrace/start")
   startWebSiteNetworkTraceSlot is WebAppOps.ActionSync<
@@ -2216,6 +2382,7 @@ interface WebApps {
   /**
    * Description for Start capturing network packets for the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Start capturing network packets for the site.")
   @action("networkTrace/startOperation")
@@ -2257,6 +2424,7 @@ interface WebApps {
   /**
    * Description for Stop ongoing capturing network packets for the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Stop ongoing capturing network packets for the site.")
   @action("networkTrace/stop")
@@ -2273,6 +2441,7 @@ interface WebApps {
   /**
    * Description for Gets a named operation for a network trace capturing (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a named operation for a network trace capturing (or deployment slot, if specified).")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/networkTrace/{operationId}")
@@ -2291,6 +2460,7 @@ interface WebApps {
   /**
    * Description for Gets a named operation for a network trace capturing (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets a named operation for a network trace capturing (or deployment slot, if specified).")
@@ -2319,6 +2489,7 @@ interface WebApps {
   /**
    * Description for Gets a named operation for a network trace capturing (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a named operation for a network trace capturing (or deployment slot, if specified).")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/sites/{name}/slots/{slot}/networkTraces/{operationId}")
@@ -2337,6 +2508,7 @@ interface WebApps {
   /**
    * Description for Generates a new publishing password for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Generates a new publishing password for an app (or deployment slot, if specified).")
   @action("newpassword")
@@ -2353,6 +2525,7 @@ interface WebApps {
   /**
    * Description for Gets perfmon counters for web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets perfmon counters for web app.")
   @get
   @action("perfcounters")
@@ -2374,6 +2547,7 @@ interface WebApps {
   /**
    * Description for Gets web app's event logs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets web app's event logs.")
   @get
   @action("phplogging")
@@ -2387,6 +2561,7 @@ interface WebApps {
   /**
    * Description for Gets the premier add-ons of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Gets the premier add-ons of an app.")
   @get
@@ -2401,6 +2576,7 @@ interface WebApps {
   /**
    * Description for Gets the private link resources
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the private link resources")
   @get
   @action("privateLinkResources")
@@ -2414,6 +2590,7 @@ interface WebApps {
   /**
    * Description for Gets the publishing profile for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the publishing profile for an app (or deployment slot, if specified).")
   @action("publishxml")
   listPublishingProfileXmlWithSecretsSlot is WebAppOps.ActionSync<
@@ -2435,6 +2612,7 @@ interface WebApps {
   /**
    * Description for Resets the configuration settings of the current slot if they were previously modified by calling the API with POST.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Resets the configuration settings of the current slot if they were previously modified by calling the API with POST.")
   @action("resetSlotConfig")
   resetSlotConfigurationSlot is WebAppOps.ActionSync<
@@ -2449,6 +2627,7 @@ interface WebApps {
   /**
    * Description for Restarts an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restarts an app (or deployment slot, if specified).")
   @action("restart")
   restartSlot is WebAppOps.ActionSync<
@@ -2478,6 +2657,7 @@ interface WebApps {
   /**
    * Description for Restores an app from a backup blob in Azure Storage.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restores an app from a backup blob in Azure Storage.")
   @action("restoreFromBackupBlob")
   restoreFromBackupBlobSlot is WebAppOps.ActionAsync<
@@ -2494,6 +2674,7 @@ interface WebApps {
   /**
    * Description for Restores a deleted web app to this web app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restores a deleted web app to this web app.")
   @action("restoreFromDeletedApp")
   restoreFromDeletedAppSlot is WebAppOps.ActionAsync<
@@ -2510,6 +2691,7 @@ interface WebApps {
   /**
    * Description for Restores a web app from a snapshot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Restores a web app from a snapshot.")
   @action("restoreSnapshot")
   restoreSnapshotSlot is WebAppOps.ActionAsync<
@@ -2526,6 +2708,7 @@ interface WebApps {
   /**
    * Description for Get the difference in configuration settings between two web app slots.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the difference in configuration settings between two web app slots.")
   @action("slotsdiffs")
   @list
@@ -2539,6 +2722,7 @@ interface WebApps {
   /**
    * Description for Swaps two deployment slots of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Swaps two deployment slots of an app.")
   @action("slotsswap")
   swapSlotSlot is WebAppOps.ActionAsync<
@@ -2555,6 +2739,7 @@ interface WebApps {
   /**
    * Description for Returns all Snapshots to the user.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns all Snapshots to the user.")
   @get
   @action("snapshots")
@@ -2569,6 +2754,7 @@ interface WebApps {
   /**
    * Description for Returns all Snapshots to the user from DRSecondary endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Returns all Snapshots to the user from DRSecondary endpoint.")
   @get
@@ -2584,6 +2770,7 @@ interface WebApps {
   /**
    * Description for Starts an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Starts an app (or deployment slot, if specified).")
   @action("start")
   startSlot is WebAppOps.ActionSync<
@@ -2598,6 +2785,7 @@ interface WebApps {
   /**
    * Description for Start capturing network packets for the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Start capturing network packets for the site.")
   @action("startNetworkTrace")
@@ -2640,6 +2828,7 @@ interface WebApps {
   /**
    * Description for Stops an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Stops an app (or deployment slot, if specified).")
   @action("stop")
   stopSlot is WebAppOps.ActionSync<
@@ -2654,6 +2843,7 @@ interface WebApps {
   /**
    * Description for Stop ongoing capturing network packets for the site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Stop ongoing capturing network packets for the site.")
   @action("stopNetworkTrace")
@@ -2670,6 +2860,7 @@ interface WebApps {
   /**
    * Description for Sync web app repository.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Sync web app repository.")
   @action("sync")
   syncRepositorySlot is WebAppOps.ActionSync<
@@ -2684,6 +2875,7 @@ interface WebApps {
   /**
    * Description for Syncs function trigger metadata to the management database
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Syncs function trigger metadata to the management database")
   @action("syncfunctiontriggers")
   syncFunctionTriggersSlot is WebAppOps.ActionSync<
@@ -2696,6 +2888,7 @@ interface WebApps {
   /**
    * Description for Gets the quota usage information of an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the quota usage information of an app (or deployment slot, if specified).")
   @get
   @action("usages")
@@ -2717,6 +2910,7 @@ interface WebApps {
   /**
    * Description for Creates the artifacts for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Creates the artifacts for web site, or a deployment slot.")
   @action("deployWorkflowArtifacts")
   deployWorkflowArtifactsSlot is WebAppOps.ActionSync<
@@ -2732,6 +2926,7 @@ interface WebApps {
   /**
    * Lists logic app's connections for web site, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Lists logic app's connections for web site, or a deployment slot.")
   @action("listWorkflowsConnections")

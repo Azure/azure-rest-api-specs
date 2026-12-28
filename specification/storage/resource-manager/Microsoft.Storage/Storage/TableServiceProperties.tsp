@@ -32,6 +32,7 @@ interface TableServices {
   /**
    * Gets the properties of a storage account’s Table service, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getServiceProperties is ArmResourceRead<
     TableServiceProperties,
     Error = CloudError
@@ -40,6 +41,7 @@ interface TableServices {
   /**
    * Sets the properties of a storage account’s Table service, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   setServiceProperties is ArmResourceCreateOrReplaceSync<
     TableServiceProperties,
@@ -50,6 +52,7 @@ interface TableServices {
   /**
    * List all table services for the storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     TableServiceProperties,
     Response = ArmResponse<ListTableServices>,

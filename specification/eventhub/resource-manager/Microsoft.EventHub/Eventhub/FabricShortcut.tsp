@@ -165,11 +165,13 @@ interface FabricShortcuts {
   /**
    * Gets a Microsoft Fabric shortcut.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<FabricShortcut, Error = ErrorResponse>;
 
   /**
    * Creates or updates a Microsoft Fabric shortcut.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The service returns 200 for both create and update."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     FabricShortcut,
@@ -180,6 +182,7 @@ interface FabricShortcuts {
   /**
    * Lists Microsoft Fabric shortcuts for an Event Hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByEventHub is ArmResourceListByParent<
     FabricShortcut,
     Error = ErrorResponse
@@ -188,6 +191,7 @@ interface FabricShortcuts {
   /**
    * Deletes a Microsoft Fabric shortcut.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "The service returns 200 when the shortcut is deleted."
   delete is ArmResourceDeleteSync<
     FabricShortcut,
@@ -198,6 +202,7 @@ interface FabricShortcuts {
   /**
    * Approves a Microsoft Fabric shortcut.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("approve")
   approve is ArmResourceActionSync<
     FabricShortcut,
@@ -209,6 +214,7 @@ interface FabricShortcuts {
   /**
    * Rejects a Microsoft Fabric shortcut.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("reject")
   reject is ArmResourceActionSync<
     FabricShortcut,

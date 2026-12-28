@@ -293,8 +293,11 @@ union MetricUnit {
   @doc("No unit specified.") "NotSpecified",
   @doc("Percentage.") "Percent",
   @doc("Value count.") "Count",
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("Seconds.") "Seconds",
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("Milliseconds") "Milliseconds",
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("Bytes") "Bytes",
   @doc("Bytes per second") "BytesPerSecond",
   @doc("Count per second") "CountPerSecond",
@@ -539,6 +542,7 @@ model PassFailServerMetric {
   result?: PassFailResult;
 }
 
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 @doc("Secret")
 model Secret {
   @doc("The value of the secret for the respective type")
@@ -1089,6 +1093,7 @@ model TestRunStatistics {
   @visibility(Lifecycle.Read)
   pct9999ResTime?: float64;
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("Throughput.")
   @visibility(Lifecycle.Read)
   throughput?: float64;

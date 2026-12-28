@@ -50,6 +50,7 @@ interface ManagedTrafficConfigResources {
   /**
    * Lists managed traffic configuration resources for a Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   listManagedTrafficConfigs is ArmResourceListByParent<
     ManagedTrafficConfigResource,
     Parameters = ManagedTrafficConfigExpandParameter,
@@ -60,6 +61,7 @@ interface ManagedTrafficConfigResources {
   /**
    * Gets managed traffic configuration for a Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   getManagedTrafficConfig is ArmResourceRead<
     ManagedTrafficConfigResource,
     Error = DefaultErrorResponse
@@ -68,6 +70,7 @@ interface ManagedTrafficConfigResources {
   /**
    * Updates managed traffic configuration for a Web App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   updateManagedTrafficConfig is ArmResourceCreateOrReplaceSync<
     ManagedTrafficConfigResource,
     Error = DefaultErrorResponse

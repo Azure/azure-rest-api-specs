@@ -38,6 +38,7 @@ export interface ReleasePlanData extends Record<string, unknown> {
 
 export interface SdkInfo {
   Language?: string;
+  IsProvisioning?: boolean;
   GenerationPipelineUrl?: string;
   SdkPullRequestUrl?: string;
   PackageName?: string;

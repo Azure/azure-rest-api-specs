@@ -22,6 +22,7 @@ interface PrivateEndpointConnections {
   /**
    * Gets a private endpoint connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   get is PrivateEndpointOperations.Read<
     AzureMonitorPrivateLinkScope,
     PrivateEndpointConnection
@@ -30,6 +31,7 @@ interface PrivateEndpointConnections {
   /**
    * Approve or reject a private endpoint connection with a given name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is PrivateEndpointOperations.CreateOrReplaceAsync<
     AzureMonitorPrivateLinkScope,
@@ -43,6 +45,7 @@ interface PrivateEndpointConnections {
   /**
    * Deletes a private endpoint connection with a given name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is PrivateEndpointOperations.DeleteAsync<
     AzureMonitorPrivateLinkScope,
@@ -56,6 +59,7 @@ interface PrivateEndpointConnections {
   /**
    * Gets all private endpoint connections on a private link scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   #suppress "deprecated" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("privateEndpointConnections")
   listByPrivateLinkScope is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<

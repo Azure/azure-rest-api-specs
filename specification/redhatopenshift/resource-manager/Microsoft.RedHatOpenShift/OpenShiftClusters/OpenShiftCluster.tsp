@@ -29,12 +29,14 @@ interface OpenShiftClusters {
   /**
    * The operation returns properties of a OpenShift cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets a OpenShift cluster with the specified subscription, resource group and resource name.")
   get is ArmResourceRead<OpenShiftCluster, Error = CloudError>;
 
   /**
    * The operation returns properties of a OpenShift cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Creates or updates a OpenShift cluster with the specified subscription, resource group and resource name.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     OpenShiftCluster,
@@ -46,6 +48,7 @@ interface OpenShiftClusters {
   /**
    * The operation returns properties of a OpenShift cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Creates or updates a OpenShift cluster with the specified subscription, resource group and resource name.")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -64,6 +67,7 @@ interface OpenShiftClusters {
   /**
    * The operation returns nothing.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Deletes a OpenShift cluster with the specified subscription, resource group and resource name.")
   delete is ArmResourceDeleteWithoutOkAsync<
     OpenShiftCluster,
@@ -73,6 +77,7 @@ interface OpenShiftClusters {
   /**
    * The operation returns properties of each OpenShift cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Lists OpenShift clusters in the specified subscription and resource group.")
   listByResourceGroup is ArmResourceListByParent<
     OpenShiftCluster,
@@ -83,6 +88,7 @@ interface OpenShiftClusters {
   /**
    * The operation returns properties of each OpenShift cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Lists OpenShift clusters in the specified subscription.")
   list is ArmListBySubscription<
     OpenShiftCluster,
@@ -93,6 +99,7 @@ interface OpenShiftClusters {
   /**
    * The operation returns the admin kubeconfig.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Lists admin kubeconfig of an OpenShift cluster with the specified subscription, resource group and resource name.")
   listAdminCredentials is ArmResourceActionSync<
     OpenShiftCluster,
@@ -104,6 +111,7 @@ interface OpenShiftClusters {
   /**
    * The operation returns the credentials.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Lists credentials of an OpenShift cluster with the specified subscription, resource group and resource name.")
   listCredentials is ArmResourceActionSync<
     OpenShiftCluster,

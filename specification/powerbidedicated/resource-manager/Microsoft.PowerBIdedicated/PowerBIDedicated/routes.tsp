@@ -16,6 +16,7 @@ interface CapacitiesOperationGroup {
   /**
    * Lists eligible SKUs for PowerBI Dedicated resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   @get
   @action("skus")
@@ -28,6 +29,7 @@ interface CapacitiesOperationGroup {
   /**
    * Check the name availability in the target location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @autoRoute
   checkNameAvailability is ArmProviderActionSync<
     Request = CheckCapacityNameAvailabilityParameters,

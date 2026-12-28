@@ -36,12 +36,14 @@ interface Networks {
   /**
    * Gets the details of a network.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets a network with specified server id and network name.")
   get is ArmResourceRead<Network, Error = never>;
 
   /**
    * Lists the networks available for a fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of networks under a fabric.")
   listByReplicationFabrics is ArmResourceListByParent<
     Network,

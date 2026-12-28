@@ -65,6 +65,7 @@ interface DiskRestorePoints {
   /**
    * Get disk restorePoint resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("IncrementalRestorePoints")
   @operationId("DiskRestorePoint_Get")
@@ -73,6 +74,7 @@ interface DiskRestorePoints {
   /**
    * Lists diskRestorePoints under a vmRestorePoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("IncrementalRestorePoints")
   @operationId("DiskRestorePoint_ListByRestorePoint")
@@ -83,6 +85,7 @@ interface DiskRestorePoints {
   >;
 
   /** Grants access to a diskRestorePoint. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("IncrementalRestorePoints")
   @operationId("DiskRestorePoint_GrantAccess")
@@ -96,6 +99,7 @@ interface DiskRestorePoints {
   /**
    * Revokes access to a diskRestorePoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @tag("IncrementalRestorePoints")
   @operationId("DiskRestorePoint_RevokeAccess")

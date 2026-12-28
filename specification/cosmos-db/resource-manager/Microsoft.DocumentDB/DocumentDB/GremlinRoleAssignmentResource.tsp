@@ -27,7 +27,7 @@ model GremlinRoleAssignmentResource
   >;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface GremlinRoleAssignmentResources {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB Gremlin Role Assignment with the given Id.

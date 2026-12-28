@@ -18,6 +18,7 @@ interface AppServiceCertificateOrdersOperationGroup {
   /**
    * Description for Validate information for a certificate order.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published certificate order operation uses DefaultErrorResponse."
   @summary("Validate information for a certificate order.")
   @autoRoute
   @action("validateCertificateRegistrationInformation")

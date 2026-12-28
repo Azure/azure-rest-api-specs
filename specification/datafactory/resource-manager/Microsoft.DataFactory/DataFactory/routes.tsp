@@ -27,6 +27,7 @@ interface FactoriesOperationGroup {
   /**
    * Updates a factory's repo information.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("factories")
   @autoRoute
   configureFactoryRepo is ArmProviderActionSync<
@@ -43,6 +44,7 @@ interface ExposureControlOperationGroup {
   /**
    * Get exposure control feature for specific location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("exposureControl")
   @autoRoute
   getFeatureValue is ArmProviderActionSync<

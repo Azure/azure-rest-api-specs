@@ -25,7 +25,7 @@ model FleetspaceResource
   >;
 }
 
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface FleetspaceResources {
   /**
    * Retrieves the properties of an existing Azure Cosmos DB fleetspace under a fleet

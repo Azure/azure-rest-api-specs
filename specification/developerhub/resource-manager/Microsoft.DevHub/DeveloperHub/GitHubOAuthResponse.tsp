@@ -59,12 +59,14 @@ interface GitHubOAuthResponses {
       /**
        * The code response from authenticating the GitHub App.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing GitHubOAuthResponses.gitHubOAuthCallback.code retains the code query parameter for GET operations; preserve wire compatibility."
       @query("code")
       code: string;
 
       /**
        * The state response from authenticating the GitHub App.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing GitHubOAuthResponses.gitHubOAuthCallback.state retains the state query parameter for GET operations; preserve wire compatibility."
       @query("state")
       state: string;
     }

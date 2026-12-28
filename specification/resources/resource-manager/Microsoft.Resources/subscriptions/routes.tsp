@@ -18,6 +18,7 @@ interface Subscriptions {
   /**
    * This operation provides all the locations that are available for resource providers; however, each resource provider may support a subset of this list.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets all available geo-locations.")
   @route("/subscriptions/{subscriptionId}/locations")
   @list
@@ -36,6 +37,7 @@ interface Subscriptions {
   /**
    * Gets details about a specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -49,6 +51,7 @@ interface Subscriptions {
   /**
    * Gets all subscriptions for a tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @route("/subscriptions")
   @list
   @tag("Subscriptions")
@@ -74,6 +77,7 @@ interface Tenants {
   /**
    * Gets the tenants for your account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Tenants")
   @route("/tenants")
   @list
@@ -83,6 +87,7 @@ interface Tenants {
 /**
  * A resource name is valid if it is not a reserved word, does not contains a reserved word and does not start with a reserved word
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "For backward compatibility"
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
 @summary("Checks resource name validity")

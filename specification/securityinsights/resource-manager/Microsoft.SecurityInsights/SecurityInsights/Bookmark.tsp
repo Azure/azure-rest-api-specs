@@ -35,12 +35,14 @@ interface Bookmarks {
   /**
    * Gets a bookmark.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Bookmarks")
   get is Extension.Read<OperationalInsights, Bookmark, Error = CloudError>;
 
   /**
    * Creates or updates the bookmark.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Bookmarks")
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -51,6 +53,7 @@ interface Bookmarks {
   /**
    * Delete the bookmark.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Bookmarks")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -61,6 +64,7 @@ interface Bookmarks {
   /**
    * Gets all bookmarks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Bookmarks")
   list is Extension.ListByTarget<
     OperationalInsights,
@@ -72,6 +76,7 @@ interface Bookmarks {
   /**
    * Expand an bookmark
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Bookmark")
   @added(Versions.v2025_10_01_preview)
   expand is Extension.ActionSync<

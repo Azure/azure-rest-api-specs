@@ -1,0 +1,117 @@
+{
+  "title": "StoragePools_Create_DefaultEncryption",
+  "operationId": "StoragePools_Create",
+  "parameters": {
+    "api-version": "2026-11-01-preview",
+    "subscriptionId": "11111111-1111-1111-1111-111111111111",
+    "resourceGroupName": "rgpurestorage",
+    "storagePoolName": "storagepool-01",
+    "resource": {
+      "properties": {
+        "availabilityZone": "1",
+        "vnetInjection": {
+          "subnetId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/Microsoft.Network/virtualNetworks/vnet-01/subnets/subnet-01",
+          "vnetId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/Microsoft.Network/virtualNetworks/vnet-01"
+        },
+        "provisionedBandwidthMbPerSec": 17,
+        "reservationResourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/PureStorage.Block/reservations/reservation-01"
+      },
+      "identity": {
+        "type": "None"
+      },
+      "tags": {
+        "environment": "production"
+      },
+      "location": "eastus"
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "properties": {
+          "storagePoolInternalId": "pool-abc123",
+          "availabilityZone": "1",
+          "vnetInjection": {
+            "subnetId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/Microsoft.Network/virtualNetworks/vnet-01/subnets/subnet-01",
+            "vnetId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/Microsoft.Network/virtualNetworks/vnet-01"
+          },
+          "dataRetentionPeriod": 23,
+          "provisionedBandwidthMbPerSec": 17,
+          "provisionedIops": 3,
+          "avs": {
+            "avsEnabled": true,
+            "sddcResourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/Microsoft.AVS/privateClouds/avs-cloud-01"
+          },
+          "provisioningState": "Succeeded",
+          "reservationResourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/PureStorage.Block/reservations/reservation-01",
+          "encryption": {
+            "encryptionType": "MicrosoftManaged"
+          }
+        },
+        "identity": {
+          "type": "None"
+        },
+        "tags": {
+          "environment": "production"
+        },
+        "location": "eastus",
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/PureStorage.Block/storagePools/storagepool-01",
+        "name": "storagepool-01",
+        "type": "PureStorage.Block/storagePools",
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-01-16T07:25:56.721Z",
+          "lastModifiedBy": "admin@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-01-16T07:25:56.721Z"
+        }
+      }
+    },
+    "201": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/11111111-1111-1111-1111-111111111111/providers/PureStorage.Block/locations/eastus/operationStatuses/op-123456?api-version=2026-11-01-preview"
+      },
+      "body": {
+        "properties": {
+          "storagePoolInternalId": "pool-abc123",
+          "availabilityZone": "1",
+          "vnetInjection": {
+            "subnetId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/Microsoft.Network/virtualNetworks/vnet-01/subnets/subnet-01",
+            "vnetId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/Microsoft.Network/virtualNetworks/vnet-01"
+          },
+          "dataRetentionPeriod": 23,
+          "provisionedBandwidthMbPerSec": 17,
+          "provisionedIops": 3,
+          "avs": {
+            "avsEnabled": true,
+            "sddcResourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/Microsoft.AVS/privateClouds/avs-cloud-01"
+          },
+          "provisioningState": "Succeeded",
+          "reservationResourceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/PureStorage.Block/reservations/reservation-01",
+          "encryption": {
+            "encryptionType": "MicrosoftManaged"
+          }
+        },
+        "identity": {
+          "type": "None"
+        },
+        "tags": {
+          "environment": "production"
+        },
+        "location": "eastus",
+        "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rgpurestorage/providers/PureStorage.Block/storagePools/storagepool-01",
+        "name": "storagepool-01",
+        "type": "PureStorage.Block/storagePools",
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-01-16T07:25:56.721Z",
+          "lastModifiedBy": "admin@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-01-16T07:25:56.721Z"
+        }
+      }
+    }
+  }
+}

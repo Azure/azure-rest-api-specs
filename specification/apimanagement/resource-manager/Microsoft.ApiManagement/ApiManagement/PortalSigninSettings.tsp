@@ -64,6 +64,7 @@ interface SignInSettings {
    */
   #deprecated "deprecated"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: sign-in settings use the existing portalsettings/signin singleton PUT path."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     PortalSigninSettings,
     Parameters = {

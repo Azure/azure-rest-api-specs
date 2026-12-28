@@ -63,8 +63,12 @@ enum Versions {
 
   @doc("Microsoft.AzureResilienceManagement Resource Provider management API version 2026-12-30-preview.")
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
-  @Azure.Core.previewVersion
   v2026_12_30_preview: "2026-12-30-preview",
+
+  @doc("Microsoft.AzureResilienceManagement Resource Provider management API version 2026-12-31-preview.")
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
+  @Azure.Core.previewVersion
+  v2026_12_31_preview: "2026-12-31-preview",
 }
 
 @armResourceOperations

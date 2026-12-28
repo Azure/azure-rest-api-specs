@@ -68,6 +68,7 @@ interface VMSizeResources {
   /**
    * Get unsupported vm size for Service Fabric Clusters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Get unsupported vm size for Service Fabric Clusters.")
   @tag("VMSizes")
   @get
@@ -76,6 +77,7 @@ interface VMSizeResources {
   /**
    * Get the lists of unsupported vm sizes for Service Fabric Clusters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Get the lists of unsupported vm sizes for Service Fabric Clusters.")
   @tag("VMSizes")
   @get

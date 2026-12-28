@@ -31,12 +31,14 @@ interface GalleryApplicationVersions {
   /**
    * Retrieves information about a gallery Application Version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     GalleryApplicationVersion,
     Parameters = {
       /**
        * The expand expression to apply on the operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing GalleryApplicationVersions.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: ReplicationStatusTypes;
     }
@@ -45,6 +47,7 @@ interface GalleryApplicationVersions {
   /**
    * Create or update a gallery Application Version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
@@ -66,6 +69,7 @@ interface GalleryApplicationVersions {
   /**
    * Update a gallery Application Version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     GalleryApplicationVersion,
@@ -79,6 +83,7 @@ interface GalleryApplicationVersions {
   /**
    * Delete a gallery Application Version.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   delete is ComputeResourceDeleteAsync<
     GalleryApplicationVersion,
@@ -91,6 +96,7 @@ interface GalleryApplicationVersions {
   /**
    * List gallery Application Versions in a gallery Application Definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByGalleryApplication is ComputeResourceListByParent<
     GalleryApplicationVersion,
     Response = ArmResponse<GalleryApplicationVersionList>

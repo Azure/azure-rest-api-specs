@@ -2,9 +2,11 @@ import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
 import "@typespec/openapi";
 import "@typespec/rest";
+import "@typespec/versioning";
 import "./models.tsp";
 
 using TypeSpec.Rest;
+using TypeSpec.Versioning;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
@@ -52,11 +54,13 @@ interface EHNamespaces {
   /**
    * Gets the description of the specified namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<EHNamespace, Error = ErrorResponse>;
 
   /**
    * Creates or updates a namespace. Once created, this namespace's resource manifest is immutable. This operation is idempotent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Existing PUT operation response codes match the original OpenAPI specification. Changing would be a breaking change for existing clients."
   @Azure.Core.useFinalStateVia("azure-async-operation")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -74,9 +78,14 @@ interface EHNamespaces {
   /**
    * Creates or updates a namespace. Once created, this namespace's resource manifest is immutable. This operation is idempotent.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Existing long-running operation does not use the standard location header pattern as defined in the original OpenAPI specification."
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-missing-polling-metadata" "Back compat: Legacy namespace PATCH versions return 202 without polling headers or an LRO extension."
+  @removed(Versions.v2026_01_01)
+  @renamedFrom(Versions.v2026_01_01, "update")
+  @sharedRoute
   @patch(#{ implicitOptionality: false })
-  update is ArmCustomPatchSync<
+  updateLegacy is ArmCustomPatchSync<
     EHNamespace,
     PatchModel = EHNamespace,
     Response =
@@ -87,8 +96,27 @@ interface EHNamespaces {
   >;
 
   /**
+   * Creates or updates a namespace. Once created, this namespace's resource manifest is immutable. This operation is idempotent.
+   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  @added(Versions.v2026_01_01)
+  @sharedRoute
+  @Azure.Core.useFinalStateVia("azure-async-operation")
+  @patch(#{ implicitOptionality: false })
+  update is ArmCustomPatchAsync<
+    EHNamespace,
+    PatchModel = EHNamespace,
+    Response =
+      | ArmResponse<EHNamespace>
+      | ArmAcceptedLroResponse<LroHeaders = ArmCombinedLroHeaders<FinalResult = EHNamespace> &
+          Azure.Core.Foundations.RetryAfterHeader>,
+    Error = ErrorResponse
+  >;
+
+  /**
    * Deletes an existing namespace. This operation also removes all associated resources under the namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Existing long-running operation does not use the standard location header pattern as defined in the original OpenAPI specification."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Existing DELETE operation response codes match the original OpenAPI specification. Changing would be a breaking change for existing clients."
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -104,6 +132,7 @@ interface EHNamespaces {
   /**
    * Lists the available Namespaces within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByResourceGroup is ArmResourceListByParent<
     EHNamespace,
     Error = ErrorResponse
@@ -112,11 +141,13 @@ interface EHNamespaces {
   /**
    * Lists all the available Namespaces within a subscription, irrespective of the resource groups.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmListBySubscription<EHNamespace, Error = ErrorResponse>;
 
   /**
    * GeoDR Failover
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @Azure.Core.useFinalStateVia("azure-async-operation")
   failover is ArmResourceActionAsyncBase<
     EHNamespace,
@@ -130,6 +161,7 @@ interface EHNamespaces {
   /**
    * Gets lists of resources that supports Privatelinks.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "OpenAPI decorator is required to preserve the original API behavior defined in the OpenAPI specification."
   @get
   @action("privateLinkResources")
@@ -144,6 +176,7 @@ interface EHNamespaces {
   /**
    * Check the give Namespace name availability.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @action("disasterRecoveryConfigs/checkNameAvailability")
   checkNameAvailability is ArmResourceActionSync<
     EHNamespace,
@@ -163,6 +196,10 @@ interface EHNamespaces {
 @@doc(
   EHNamespaces.createOrUpdate::parameters.resource,
   "Parameters for creating a namespace resource."
+);
+@@doc(
+  EHNamespaces.updateLegacy::parameters.properties,
+  "Parameters for updating a namespace resource."
 );
 @@doc(
   EHNamespaces.update::parameters.properties,

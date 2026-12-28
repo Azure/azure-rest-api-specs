@@ -445,7 +445,6 @@ union VoiceAgentSubagentType {
   delegate configurations, the service treats an omitted `subagent_type` as `delegate`.
   """)
 @discriminator("subagent_type")
-@extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
 model VoiceAgentSubagentConfig {
   @doc("The subagent mode.")
   subagent_type: VoiceAgentSubagentType;
