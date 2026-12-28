@@ -998,6 +998,9 @@ namespace Azure.AI.Projects {
     @doc("Twilio supplied the observation.")
     twilio: "twilio",
 
+    @doc("Infobip supplied the observation.")
+    infobip: "infobip",
+
     @doc("The voice-agent runtime supplied the observation.")
     voice_agent: "voice_agent",
   }
@@ -1293,7 +1296,7 @@ namespace Azure.AI.Projects {
     @maxLength(64)
     caller_number?: string;
 
-    @doc("The Teams Phone extensibility or Twilio number that received the call.")
+    @doc("The Teams Phone extensibility, Twilio, or Infobip number that received the call.")
     @maxLength(64)
     provider_number?: string;
 
