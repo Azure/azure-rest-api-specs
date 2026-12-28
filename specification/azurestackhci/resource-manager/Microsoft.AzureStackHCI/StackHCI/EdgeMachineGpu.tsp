@@ -27,7 +27,7 @@ model EdgeMachineGpu
 }
 
 /**
- * CRUD + List operations for Edge Machine GPUs.
+ * Read-only inventory of GPUs discovered on an Edge Machine.
  */
 @added(Versions.v2027_01_01)
 @armResourceOperations
@@ -44,14 +44,6 @@ interface EdgeMachineGpus {
     EdgeMachineGpu,
     Response = ArmResponse<GpuList>
   >;
-
-  /**
-   * Create or update a GPU on an Edge Machine.
-   */
-  createOrUpdate is ArmResourceCreateOrUpdateAsync<EdgeMachineGpu>;
-
-  @doc("Delete a EdgeMachineGpu")
-  delete is ArmResourceDeleteWithoutOkAsync<EdgeMachineGpu>;
 }
 
 // ==================== GpuJobs Resource ====================
