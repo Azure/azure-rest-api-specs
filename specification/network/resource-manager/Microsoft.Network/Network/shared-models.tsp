@@ -22,6 +22,7 @@ union ExtendedLocationTypes {
   /**
    * EdgeZone
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   EdgeZone: "EdgeZone",
 }
 
@@ -34,31 +35,37 @@ union ProvisioningState {
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 
   /**
    * Succeeded
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /**
    * Canceled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Canceled: "Canceled",
 
   /**
    * Creating
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Creating: "Creating",
 
   /**
    * Updating
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Updating: "Updating",
 
   /**
    * Deleting
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Deleting: "Deleting",
 }
 
@@ -71,21 +78,25 @@ union RouteNextHopType {
   /**
    * VirtualNetworkGateway
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   VirtualNetworkGateway: "VirtualNetworkGateway",
 
   /**
    * VnetLocal
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   VnetLocal: "VnetLocal",
 
   /**
    * Internet
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Internet: "Internet",
 
   /**
    * VirtualAppliance
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   VirtualAppliance: "VirtualAppliance",
 
   /**
@@ -162,16 +173,19 @@ union LoadBalancerSkuName {
   /**
    * Basic
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Basic: "Basic",
 
   /**
    * Standard
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Standard: "Standard",
 
   /**
    * Gateway
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Gateway: "Gateway",
 
   /**
@@ -190,11 +204,13 @@ union LoadBalancerSkuTier {
   /**
    * Regional
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Regional: "Regional",
 
   /**
    * Global
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Global: "Global",
 }
 
@@ -207,11 +223,13 @@ union LoadBalancerScope {
   /**
    * Public
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Public: "Public",
 
   /**
    * Private
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Private: "Private",
 }
 
@@ -237,11 +255,13 @@ union VirtualNetworkEncryptionEnforcement {
   /**
    * DropUnencrypted
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DropUnencrypted: "DropUnencrypted",
 
   /**
    * AllowUnencrypted
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AllowUnencrypted: "AllowUnencrypted",
 }
 
@@ -254,11 +274,13 @@ union PrivateEndpointVNetPolicies {
   /**
    * Disabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Disabled: "Disabled",
 
   /**
    * Basic
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Basic: "Basic",
 }
 
@@ -271,11 +293,13 @@ union IPAllocationMethod {
   /**
    * Static
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Static: "Static",
 
   /**
    * Dynamic
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Dynamic: "Dynamic",
 }
 
@@ -288,16 +312,19 @@ union PublicIPAddressSkuName {
   /**
    * Basic
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Basic: "Basic",
 
   /**
    * Standard
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Standard: "Standard",
 
   /**
    * StandardV2
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StandardV2: "StandardV2",
 }
 
@@ -310,11 +337,13 @@ union PublicIPAddressSkuTier {
   /**
    * Regional
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Regional: "Regional",
 
   /**
    * Global
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Global: "Global",
 }
 
@@ -327,11 +356,13 @@ union IPVersion {
   /**
    * IPv4
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   IPv4: "IPv4",
 
   /**
    * IPv6
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   IPv6: "IPv6",
 }
 
@@ -344,16 +375,19 @@ union DdosSettingsProtectionMode {
   /**
    * VirtualNetworkInherited
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   VirtualNetworkInherited: "VirtualNetworkInherited",
 
   /**
    * Enabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Enabled: "Enabled",
 
   /**
    * Disabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Disabled: "Disabled",
 }
 
@@ -366,11 +400,13 @@ union NatGatewaySkuName {
   /**
    * Standard
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Standard: "Standard",
 
   /**
    * StandardV2
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StandardV2: "StandardV2",
 }
 
@@ -406,26 +442,31 @@ union PublicIPAddressMigrationPhase {
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /**
    * Prepare
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Prepare: "Prepare",
 
   /**
    * Commit
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Commit: "Commit",
 
   /**
    * Abort
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Abort: "Abort",
 
   /**
    * Committed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Committed: "Committed",
 }
 
@@ -438,11 +479,13 @@ union DeleteOptions {
   /**
    * Delete
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Delete: "Delete",
 
   /**
    * Detach
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Detach: "Detach",
 }
 
@@ -455,21 +498,25 @@ union VirtualNetworkPrivateEndpointNetworkPolicies {
   /**
    * Enabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Enabled: "Enabled",
 
   /**
    * Disabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Disabled: "Disabled",
 
   /**
    * NetworkSecurityGroupEnabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NetworkSecurityGroupEnabled: "NetworkSecurityGroupEnabled",
 
   /**
    * RouteTableEnabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RouteTableEnabled: "RouteTableEnabled",
 }
 
@@ -482,11 +529,13 @@ union VirtualNetworkPrivateLinkServiceNetworkPolicies {
   /**
    * Enabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Enabled: "Enabled",
 
   /**
    * Disabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Disabled: "Disabled",
 }
 
@@ -499,11 +548,13 @@ union SharingScope {
   /**
    * Tenant
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Tenant: "Tenant",
 
   /**
    * DelegatedServices
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DelegatedServices: "DelegatedServices",
 }
 
@@ -516,6 +567,7 @@ union FlowLogFormatType {
   /**
    * JSON
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   JSON: "JSON",
 }
 
@@ -528,16 +580,19 @@ union GatewayLoadBalancerTunnelProtocol {
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /**
    * Native
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Native: "Native",
 
   /**
    * VXLAN
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   VXLAN: "VXLAN",
 }
 
@@ -550,16 +605,19 @@ union GatewayLoadBalancerTunnelInterfaceType {
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /**
    * Internal
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Internal: "Internal",
 
   /**
    * External
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   External: "External",
 }
 
@@ -572,16 +630,19 @@ union LoadBalancerBackendAddressAdminState {
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /**
    * Up
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Up: "Up",
 
   /**
    * Down
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Down: "Down",
 }
 
@@ -594,11 +655,13 @@ union SyncMode {
   /**
    * Automatic
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Automatic: "Automatic",
 
   /**
    * Manual
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Manual: "Manual",
 }
 
@@ -611,21 +674,25 @@ union TransportProtocol {
   /**
    * Udp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Udp: "Udp",
 
   /**
    * Tcp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Tcp: "Tcp",
 
   /**
    * All
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   All: "All",
 
   /**
    * Quic
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Quic: "Quic",
 }
 
@@ -638,11 +705,13 @@ union NetworkInterfaceNicType {
   /**
    * Standard
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Standard: "Standard",
 
   /**
    * Elastic
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Elastic: "Elastic",
 }
 
@@ -672,26 +741,31 @@ union NetworkInterfaceMigrationPhase {
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /**
    * Prepare
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Prepare: "Prepare",
 
   /**
    * Commit
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Commit: "Commit",
 
   /**
    * Abort
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Abort: "Abort",
 
   /**
    * Committed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Committed: "Committed",
 }
 
@@ -704,21 +778,25 @@ union NetworkInterfaceAuxiliaryMode {
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /**
    * MaxConnections
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   MaxConnections: "MaxConnections",
 
   /**
    * Floating
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Floating: "Floating",
 
   /**
    * AcceleratedConnections
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AcceleratedConnections: "AcceleratedConnections",
 }
 
@@ -731,26 +809,31 @@ union NetworkInterfaceAuxiliarySku {
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /**
    * A1
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   A1: "A1",
 
   /**
    * A2
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   A2: "A2",
 
   /**
    * A4
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   A4: "A4",
 
   /**
    * A8
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   A8: "A8",
 }
 
@@ -763,21 +846,25 @@ enum PublicIpAddressDnsSettingsDomainNameLabelScope {
   /**
    * TenantReuse
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   TenantReuse,
 
   /**
    * SubscriptionReuse
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SubscriptionReuse,
 
   /**
    * ResourceGroupReuse
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ResourceGroupReuse,
 
   /**
    * NoReuse
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NoReuse,
 }
 
@@ -789,21 +876,25 @@ enum ResourceIdentityType {
   /**
    * SystemAssigned
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SystemAssigned,
 
   /**
    * UserAssigned
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   UserAssigned,
 
   /**
    * SystemAssigned, UserAssigned
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `SystemAssigned, UserAssigned`,
 
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None,
 }
 
@@ -2407,21 +2498,25 @@ union SecurityRuleProtocol {
   /**
    * Tcp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Tcp: "Tcp",
 
   /**
    * Udp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Udp: "Udp",
 
   /**
    * Icmp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Icmp: "Icmp",
 
   /**
    * Esp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Esp: "Esp",
 
   /**
@@ -2432,6 +2527,7 @@ union SecurityRuleProtocol {
   /**
    * Ah
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Ah: "Ah",
 }
 
@@ -2444,11 +2540,13 @@ union SecurityRuleAccess {
   /**
    * Allow
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Allow: "Allow",
 
   /**
    * Deny
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Deny: "Deny",
 }
 
@@ -2461,11 +2559,13 @@ union SecurityRuleDirection {
   /**
    * Inbound
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Inbound: "Inbound",
 
   /**
    * Outbound
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Outbound: "Outbound",
 }
 
@@ -4131,16 +4231,19 @@ union LoadDistribution {
   /**
    * Default
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Default: "Default",
 
   /**
    * SourceIP
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SourceIP: "SourceIP",
 
   /**
    * SourceIPProtocol
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SourceIPProtocol: "SourceIPProtocol",
 }
 
@@ -4153,16 +4256,19 @@ union ProbeProtocol {
   /**
    * Http
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Http: "Http",
 
   /**
    * Tcp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Tcp: "Tcp",
 
   /**
    * Https
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Https: "Https",
 }
 
@@ -4192,16 +4298,19 @@ union LoadBalancerOutboundRuleProtocol {
   /**
    * Tcp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Tcp: "Tcp",
 
   /**
    * Udp
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Udp: "Udp",
 
   /**
    * All
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   All: "All",
 }
 
@@ -4214,16 +4323,19 @@ union VirtualNetworkPeeringState {
   /**
    * Initiated
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Initiated: "Initiated",
 
   /**
    * Connected
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Connected: "Connected",
 
   /**
    * Disconnected
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Disconnected: "Disconnected",
 }
 
@@ -4236,21 +4348,25 @@ union VirtualNetworkPeeringLevel {
   /**
    * FullyInSync
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   FullyInSync: "FullyInSync",
 
   /**
    * RemoteNotInSync
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RemoteNotInSync: "RemoteNotInSync",
 
   /**
    * LocalNotInSync
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LocalNotInSync: "LocalNotInSync",
 
   /**
    * LocalAndRemoteNotInSync
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   LocalAndRemoteNotInSync: "LocalAndRemoteNotInSync",
 }
 

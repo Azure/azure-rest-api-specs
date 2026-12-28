@@ -46,6 +46,7 @@ union AssociationEntityProvisioningState {
   /**
    * Created.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Created: "created",
 }
 
@@ -219,6 +220,7 @@ op replaceGetByName(
 /**
  * override for DeletedServiceContracts.purge
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only purge parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "customization"

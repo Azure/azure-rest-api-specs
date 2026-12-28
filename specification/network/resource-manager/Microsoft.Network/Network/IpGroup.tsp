@@ -36,12 +36,14 @@ interface IpGroups {
   /**
    * Gets the specified ipGroups.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   get is ArmResourceRead<
     IpGroup,
     Parameters = {
       /**
        * Expands resourceIds (of Firewalls/Network Security Groups etc.) back referenced by the IpGroups resource.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing IpGroups.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -51,11 +53,13 @@ interface IpGroups {
   /**
    * Creates or updates an ipGroups in a specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<IpGroup, Error = Error>;
 
   /**
    * Updates tags of an IpGroups resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @patch(#{ implicitOptionality: false })
   updateGroups is ArmCustomPatchSync<
     IpGroup,
@@ -66,6 +70,7 @@ interface IpGroups {
   /**
    * Deletes the specified ipGroups.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     IpGroup,
@@ -79,11 +84,13 @@ interface IpGroups {
   /**
    * Gets all IpGroups in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   listByResourceGroup is ArmResourceListByParent<IpGroup, Error = Error>;
 
   /**
    * Gets all IpGroups in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   list is ArmListBySubscriptionWithResourceName<
     IpGroup,
     OverrideResourceName = "IpGroup",

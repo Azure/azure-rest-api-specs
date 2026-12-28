@@ -46,12 +46,14 @@ interface ApplicationGateways {
   /**
    * Gets the specified application gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   get is ArmResourceRead<ApplicationGateway, Error = CloudError>;
 
   /**
    * Creates or updates the specified application gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ApplicationGateway,
@@ -61,6 +63,7 @@ interface ApplicationGateways {
   /**
    * Updates the specified application gateway tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
@@ -72,6 +75,7 @@ interface ApplicationGateways {
   /**
    * Deletes the specified application gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ApplicationGateways")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -86,12 +90,14 @@ interface ApplicationGateways {
   /**
    * Lists all application gateways in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   list is ArmResourceListByParent<ApplicationGateway, Error = CloudError>;
 
   /**
    * Gets all the application gateways in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   listAll is ArmListBySubscriptionWithResourceName<
     ApplicationGateway,
@@ -102,6 +108,7 @@ interface ApplicationGateways {
   /**
    * Starts the specified application gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   start is ArmResourceActionAsync<
     ApplicationGateway,
@@ -117,6 +124,7 @@ interface ApplicationGateways {
   /**
    * Stops the specified application gateway in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   stop is ArmResourceActionAsync<
     ApplicationGateway,
@@ -132,6 +140,7 @@ interface ApplicationGateways {
   /**
    * Gets the backend health of the specified application gateway in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   @action("backendhealth")
   backendHealth is ArmResourceActionAsync<
@@ -152,6 +161,7 @@ interface ApplicationGateways {
   /**
    * Gets the backend health for given combination of backend pool and http setting of the specified application gateway in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   @action("getBackendHealthOnDemand")
   backendHealthOnDemand is ArmResourceActionAsync<
@@ -172,6 +182,7 @@ interface ApplicationGateways {
   /**
    * Lists all private link resources on an application gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGatewayPrivateLinkResources")
   @list
   @get

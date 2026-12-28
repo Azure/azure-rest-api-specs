@@ -81,14 +81,29 @@ that installation because the coordinator is always the first command.
 Separate invocation retries, dependency setup, compilation, analyzer work,
 Agent/tool waits, and finalization when reporting elapsed time. The preparation
 manifest's `totalMs` includes dependency setup, not just compiler work.
-Preparation detects npm or pnpm from `package.json` and the repository
-lockfile. npm retains the shared cached `node_modules` path; pnpm requires an
-exact `packageManager` version, installs once per sparse worktree with a frozen
-lockfile, and reuses a shared content-addressed store. Both modes disable
-lifecycle scripts and verify required TypeSpec package versions against the
-selected revision's lockfile. The dependency fingerprint includes package
-metadata, lockfile and workspace configuration, platform, and architecture.
-Do not skip compatibility checks or reuse a mismatched toolchain for speed.
+Preparation always installs with pnpm and a frozen lockfile, with lifecycle
+scripts and pnpm hooks disabled. Historical npm lockfiles are imported using
+the host workspace's exact pnpm version; native pnpm revisions retain their own
+package manager version. Conversion rejects package versions outside the
+original lockfile and verifies required toolchain versions before installation.
+It does not promise identical npm and pnpm peer layouts or artifact output.
+Cold/warm compilation must be compared before declaring regression parity.
+
+Dependency identities include Node/platform/libc, exact pnpm version, install
+profile, configuration/environment hashes, workspace manifests, patches, and
+the complete local-package source closure. All non-specification files remain
+available in non-cone sparse worktrees; only requested specification roots are
+populated. Local dependencies are never dropped to make installation succeed.
+
+Prepared environments live in an OS user cache (overridable with `--cache-dir`
+or `AZSDK_ASSESSMENT_CACHE_DIR`). Matching worktrees attach directory links to
+one environment, without copying its node_modules. A per-identity lock
+serializes installation; completed environments are published through an atomic
+ready marker. Installs use permanent generation paths because renaming pnpm
+trees breaks Windows junctions. Invalid/incomplete entries are diagnosed and
+rebuilt in a new generation without deleting environments used by other runs.
+Dead same-host process locks can be recovered; unknown/live owners time out
+with a diagnostic. Retention is manual and cleanup requires stopping consumers.
 
 ## End-to-end flow
 
@@ -219,23 +234,29 @@ File: `preparation-manifest.json`
     }
   },
   "sparseCheckout": {
-    "mode": "cone",
+    "mode": "non-cone",
     "roots": ["specification/<service>"],
     "verified": true
   },
   "dependencySetup": {
     "baseline": {
-      "manager": "npm|pnpm",
-      "managerVersion": "11.8.0|null",
-      "lockFile": "package-lock.json|pnpm-lock.yaml",
+      "manager": "pnpm",
+      "managerVersion": "11.8.0",
+      "lockFile": "pnpm-lock.yaml",
+      "sourceLockFile": "pnpm-lock.yaml",
+      "installMode": "native-pnpm",
+      "cacheState": "miss",
       "fingerprint": "<sha256>",
       "reused": false,
       "durationMs": 1000
     },
     "target": {
-      "manager": "npm|pnpm",
-      "managerVersion": "11.8.0|null",
-      "lockFile": "package-lock.json|pnpm-lock.yaml",
+      "manager": "pnpm",
+      "managerVersion": "11.8.0",
+      "lockFile": "pnpm-lock.yaml",
+      "sourceLockFile": "pnpm-lock.yaml",
+      "installMode": "native-pnpm",
+      "cacheState": "hit",
       "fingerprint": "<sha256>",
       "reused": true,
       "durationMs": 100
@@ -347,7 +368,7 @@ Preparation rules:
    package as a checkout-only support root. Artifact roles may both use the
    current worktree.
 5. Apply dirty overlays only to the temporary current worktree.
-6. Detect and prepare the locked npm or pnpm toolchain for each worktree.
+6. Prepare each revision's locked toolchain using the shared pnpm installer.
 7. Select one source revision and API version for each artifact-comparison
    role.
 8. Compile AutoRest and TCGC with the same source revision and API version for
@@ -356,20 +377,24 @@ Preparation rules:
 
 Dependency setup rules:
 
-1. Select npm when `package-lock.json` is the sole lockfile and no package
-   manager is declared. An exact npm declaration may also select it.
-2. Select pnpm only when `packageManager` declares an exact pnpm version and
-   `pnpm-lock.yaml` is present. Reject missing, ambiguous, or unsupported
-   package-manager inputs.
-3. Run npm with `npm ci`; cache the resulting `node_modules` by dependency
-   fingerprint and junction it into matching sparse worktrees.
-4. Run the declared pnpm version through `npx`, with `--frozen-lockfile`,
-   `--ignore-scripts`, and a shared store. Install separately in each sparse
-   worktree so workspace links resolve in that revision.
-5. Preflight the required TypeSpec packages against the applicable npm or pnpm
-   lockfile before compilation. Multi-document pnpm lockfiles are supported.
-6. On Windows, invoke npm, pnpm, and TypeSpec JavaScript CLIs directly through
-   Node rather than passing `.cmd` arguments through a shell.
+1. Detect the revision's source lockfile. Native pnpm requires an exact
+   `packageManager`; legacy npm v2/v3 package locks are conversion inputs only,
+   never an instruction to run npm ci. Reject ambiguous/unsupported inputs.
+2. Snapshot install configuration, workspace manifests, and local dependency
+   sources before hashing and staging. Preserve local `file:`/`workspace:`
+   dependencies, including their transitive source dependencies.
+3. Under the identity lock, validate the ready marker, snapshotted inputs,
+   installed pnpm lock hash/metadata, and required package versions.
+4. On a miss, stage a new immutable generation. Legacy revisions run pnpm import
+   first; reject changed toolchain versions and newly resolved package versions.
+   Install with `--frozen-lockfile --ignore-scripts --ignore-pnpmfile --prod=false`
+   and a shared store, then preflight before atomically publishing the marker.
+5. Link worktree node_modules to that generation. Never replace a different
+   existing node_modules, silently use stale packages, or borrow head versions.
+6. Use pinned pnpm through npx for cold population and direct Node invocation
+   of its JavaScript CLI on Windows. Warm hits launch no package manager.
+7. Record dependency lookup/import/install/link times and reused logical file
+   counts/bytes separately from compiler evidence and artifact compilation.
 
 API-version policy:
 
@@ -2676,7 +2701,7 @@ Never label a head-source artifact as a base-commit artifact.
 | Azure Guidelines retrieval       | `references/agentic-search.md`, `references/reference-document-links.md`                                        |
 | Source-only documentation checks | `references/document-quality.md`, `scripts/document-quality-input.ts`, `scripts/document-quality-assessment.ts` |
 | Output contract                  | `references/output-contract.md`, `scripts/*.schema.json`                                                        |
-| Skill dependency bootstrap       | `scripts/skill-dependencies.ts`, `scripts/npm-command.ts`                                                       |
+| Skill dependency bootstrap       | `scripts/skill-dependencies.ts`, `scripts/pnpm-command.ts`, `scripts/dependency-lock.ts`                        |
 | Deterministic preparation        | `scripts/prepare-assessment.ts`, `scripts/package-manager.ts`, `scripts/run-assessment-analysis.ts`             |
 | Dimension analyzers              | `scripts/analyze-*.ts`                                                                                          |
 | Assembly and validation          | `scripts/assemble-assessment.ts`, `scripts/validate-assessment.ts`                                              |

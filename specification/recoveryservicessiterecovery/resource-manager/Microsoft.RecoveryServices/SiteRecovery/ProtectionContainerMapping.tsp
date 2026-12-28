@@ -37,13 +37,16 @@ interface ProtectionContainerMappings {
   /**
    * Gets the details of a protection container mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets a protection container mapping.")
   get is ArmResourceRead<ProtectionContainerMapping, Error = never>;
 
   /**
    * The operation to create a protection container mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @summary("Create protection container mapping.")
   create is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     ProtectionContainerMapping,
@@ -58,6 +61,7 @@ interface ProtectionContainerMappings {
   /**
    * The operation to update protection container mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @patch(#{ implicitOptionality: false })
   @summary("Update protection container mapping.")
   update is ArmCustomPatchAsync<
@@ -69,6 +73,7 @@ interface ProtectionContainerMappings {
   /**
    * The operation to purge(force delete) a protection container mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Purge protection container mapping.")
   purge is ArmResourceDeleteWithoutOkAsync<
@@ -79,6 +84,7 @@ interface ProtectionContainerMappings {
   /**
    * Lists the protection container mappings for a protection container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of protection container mappings for a protection container.")
   listByReplicationProtectionContainers is ArmResourceListByParent<
     ProtectionContainerMapping,
@@ -89,6 +95,7 @@ interface ProtectionContainerMappings {
   /**
    * The operation to delete or remove a protection container mapping.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("remove")
   @summary("Remove protection container mapping.")

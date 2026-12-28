@@ -50,6 +50,7 @@ interface AccessReviewHistoryDefinitions {
   /**
    * Get access review history definition by definition Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewHistoryDefinition")
   getById is AccessReviewHistoryDefinitionOps.Read<
     AccessReviewHistoryDefinition,
@@ -59,8 +60,10 @@ interface AccessReviewHistoryDefinitions {
   /**
    * Create a scheduled or one-time Access Review History Definition
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @tag("PutAccessReviewHistoryDefinition")
   create is AccessReviewHistoryDefinitionOps.CreateOrUpdateSync<
     AccessReviewHistoryDefinition,
@@ -72,6 +75,7 @@ interface AccessReviewHistoryDefinitions {
   /**
    * Delete an access review history definition
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("DeleteAccessReviewHistoryDefinition")
   deleteById is AccessReviewHistoryDefinitionOps.DeleteSync<
     AccessReviewHistoryDefinition,
@@ -81,6 +85,7 @@ interface AccessReviewHistoryDefinitions {
   /**
    * Lists the accessReviewHistoryDefinitions available from this provider, definition instances are only available for 30 days after creation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewHistoryDefinitions")
   list is AccessReviewHistoryDefinitionOps.List<
     AccessReviewHistoryDefinition,
@@ -97,6 +102,7 @@ interface AccessReviewHistoryDefinitions {
   /**
    * Generates a uri which can be used to retrieve review history data. This URI has a TTL of 1 day and can be retrieved by fetching the accessReviewHistoryDefinition object.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("PostAccessReviewHistoryDefinitionInstance")
   generateDownloadUri is AccessReviewHistoryDefinitionOps.ActionSync<
     AccessReviewHistoryDefinition,
@@ -116,6 +122,7 @@ interface AccessReviewHistoryDefinitions {
   /**
    * Get access review history definition instances by definition Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewHistoryDefinitionInstances")
   @list
   @get
@@ -158,6 +165,7 @@ interface ScopeAccessReviewHistoryDefinitions {
   /**
    * Get access review history definition by definition Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewHistoryDefinition")
   getById is ScopeAccessReviewHistoryDefinitionOps.Read<
     AccessReviewHistoryDefinition,
@@ -167,8 +175,10 @@ interface ScopeAccessReviewHistoryDefinitions {
   /**
    * Create a scheduled or one-time Access Review History Definition
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @tag("PutAccessReviewHistoryDefinition")
   create is ScopeAccessReviewHistoryDefinitionOps.CreateOrUpdateSync<
     AccessReviewHistoryDefinition,
@@ -180,6 +190,7 @@ interface ScopeAccessReviewHistoryDefinitions {
   /**
    * Delete an access review history definition
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("DeleteAccessReviewHistoryDefinition")
   deleteById is ScopeAccessReviewHistoryDefinitionOps.DeleteSync<
     AccessReviewHistoryDefinition,
@@ -189,6 +200,7 @@ interface ScopeAccessReviewHistoryDefinitions {
   /**
    * Lists the accessReviewHistoryDefinitions available from this provider, definition instances are only available for 30 days after creation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("GetAccessReviewHistoryDefinitions")
   list is ScopeAccessReviewHistoryDefinitionOps.List<
     AccessReviewHistoryDefinition,
@@ -205,6 +217,7 @@ interface ScopeAccessReviewHistoryDefinitions {
   /**
    * Generates a uri which can be used to retrieve review history data. This URI has a TTL of 1 day and can be retrieved by fetching the accessReviewHistoryDefinition object.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("PostAccessReviewHistoryDefinitionInstance")
   generateDownloadUri is ScopeAccessReviewHistoryDefinitionOps.ActionSync<
     AccessReviewHistoryDefinition,
@@ -224,6 +237,7 @@ interface ScopeAccessReviewHistoryDefinitions {
   /**
    * Get access review history definition instances by definition Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDefinition for its error response."
   @tag("ScopeGetAccessReviewHistoryDefinitionInstances")
   @list
   @get

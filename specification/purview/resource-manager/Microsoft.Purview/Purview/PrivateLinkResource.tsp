@@ -30,6 +30,7 @@ interface PrivateLinkResources {
   /**
    * Gets a privately linkable resources for an account with given group identifier
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets a privately linkable resources for an account with given group identifier.")
   getByGroupId is ArmResourceRead<
     PrivateLinkResource,
@@ -39,6 +40,7 @@ interface PrivateLinkResources {
   /**
    * Gets a list of privately linkable resources for an account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets a list of privately linkable resources for an account.")
   listByAccount is ArmResourceListByParent<
     PrivateLinkResource,

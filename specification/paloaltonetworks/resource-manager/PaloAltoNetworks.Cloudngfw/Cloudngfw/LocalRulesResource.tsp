@@ -56,6 +56,7 @@ interface LocalRulesResources {
   /**
    * List LocalRulesResource resources by LocalRulestacks
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LocalRules.listByLocalRulestacks; renaming it would change the client API."
   listByLocalRulestacks is ArmResourceListByParent<LocalRulesResource>;
 
   /**

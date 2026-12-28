@@ -10,7 +10,9 @@ using Azure.ClientGenerator.Core;
   autoMergeService: true,
 })
 namespace NetworkSecurityManagementClient {
-
+  // Keep integer-second encoding while exposing the cache interval as TimeSpan in C#.
+  @encode(DurationKnownEncoding.seconds, int32)
+  scalar CacheValidityDuration extends duration;
 }
 
 // NeuroShield and Agent Fabric both declare the provider-wide
@@ -20,6 +22,8 @@ namespace NetworkSecurityManagementClient {
   Microsoft.NetworkSecurity.Operations.list,
   "!(csharp, python, java, javascript, go)"
 );
+
+@@scope(Microsoft.NetworkSecurity.OperationStatus.get, "!csharp");
 
 @@clientName(
   NetworkSecurityManagementClient,
@@ -394,5 +398,16 @@ namespace NetworkSecurityManagementClient {
 @@alternateType(
   Microsoft.NetworkSecurity.AgentIdentity.tenantId,
   Azure.Core.uuid,
+  "csharp"
+);
+
+@@alternateType(
+  Microsoft.NetworkSecurity.EgressTrustBundleProperties.cacheValiditySeconds,
+  NetworkSecurityManagementClient.CacheValidityDuration,
+  "csharp"
+);
+@@clientName(
+  Microsoft.NetworkSecurity.EgressTrustBundleProperties.cacheValiditySeconds,
+  "CacheValidity",
   "csharp"
 );

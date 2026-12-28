@@ -101,6 +101,7 @@ interface ApplicationDefinitionOpsById {
   /**
    * Creates or updates a managed application definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: this application definition override retains its existing shared-route disambiguation suffix."
   @sharedRoute
   createOrUpdateById is ApplicationDefinitionOps.CreateOrUpdateSync<ApplicationDefinition>;
 

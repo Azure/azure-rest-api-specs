@@ -20,6 +20,7 @@ interface AlertsOperationGroup {
   /**
    * Refresh all alerts for a resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Alerts")
   @autoRoute
@@ -41,6 +42,7 @@ interface AlertOperationOperationGroup {
   /**
    * Get the specified alert operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AlertOperations")
   @route("/{+scope}/providers/Microsoft.Authorization/roleManagementAlertOperations/{+operationId}")
   @get

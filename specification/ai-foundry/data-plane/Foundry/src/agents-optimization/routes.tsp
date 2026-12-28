@@ -60,6 +60,7 @@ interface AgentOptimizationJobs {
   /**
    * Lists optimization jobs with cursor pagination and optional status or agent name filters.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing list response contract for backward compatibility."
   @summary("List agent optimization jobs")
   @route("agent_optimization_jobs")
   list is listJobs<
@@ -100,6 +101,7 @@ interface AgentOptimizationJobCandidates {
   /**
    * Lists candidates for the given optimization job with cursor pagination. Agent optimization can include the original baseline and multiple generated candidates; prompt and skill optimization generate a single candidate. Evaluated skill jobs also expose the original baseline for reporting through the existing evaluation field; the baseline is not a generated alternative. A generated skill candidate contains zero or more skill outcomes, not one candidate per skill. Each `output.mutations` item identifies a changed attribute by `type`; mutation `value` fields are omitted unless the client passes `expand=mutations`.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listCandidates response contract for backward compatibility."
   @summary("List candidates for an agent optimization job")
   @route("agent_optimization_jobs/{jobId}/candidates")
   @list

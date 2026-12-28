@@ -43,11 +43,13 @@ interface VirtualNetworkGatewayNatRules {
   /**
    * Retrieves the details of a nat rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VirtualNetworkGatewayNatRule, Error = CloudError>;
 
   /**
    * Creates a nat rule to a scalable virtual network gateway if it doesn't exist else updates the existing nat rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualNetworkGatewayNatRule,
     Error = CloudError
@@ -56,6 +58,7 @@ interface VirtualNetworkGatewayNatRules {
   /**
    * Deletes a nat rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     VirtualNetworkGatewayNatRule,
@@ -69,6 +72,7 @@ interface VirtualNetworkGatewayNatRules {
   /**
    * Retrieves all nat rules for a particular virtual network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByVirtualNetworkGateway is ArmResourceListByParent<
     VirtualNetworkGatewayNatRule,
     Response = ArmResponse<ListVirtualNetworkGatewayNatRulesResult>,

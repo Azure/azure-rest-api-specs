@@ -564,6 +564,7 @@ interface Pools {
     CheckNameAvailabilityResult
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published Pools_DeleteResources POST response is HTTP 200 without a body."
   @added(Microsoft.DevOpsInfrastructure.Versions.v2025_09_20)
   @action("resources")
   @post

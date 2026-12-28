@@ -56,6 +56,7 @@ interface ContainerGroupProfiles {
   /**
    * Get the properties of the specified container group profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Display information about a specified ContainerGroupProfile.")
   get is ArmResourceRead<ContainerGroupProfile, Error = CloudError>;
 
@@ -102,6 +103,7 @@ interface ContainerGroupProfiles {
   /**
    * Gets a list of all container group profiles under a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List container group profiles in a subscription.")
   listBySubscription is ArmListBySubscription<
     ContainerGroupProfile,
@@ -111,6 +113,7 @@ interface ContainerGroupProfiles {
   /**
    * Gets a list of all container group profiles under a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List container group profiles in a resource group.")
   listByResourceGroup is ArmResourceListByParent<
     ContainerGroupProfile,
@@ -150,12 +153,14 @@ interface CGProfile {
   /**
    * Gets the properties of the specified revision of the container group profile in the given subscription and resource group. The operation returns the properties of container group profile including containers, image registry credentials, restart policy, IP address type, OS type, volumes, current revision number, etc.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get the properties of the specified revision of the container group profile.")
   getByRevisionNumber is CGProfileOps.Read<ContainerGroupProfile>;
 
   /**
    * Get a list of all the revisions of the specified container group profile in the given subscription and resource group. This operation returns properties of each revision of the specified container group profile including containers, image registry credentials, restart policy, IP address type, OS type volumes, revision number, etc.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get a list of all the revisions of the specified container group profile in the given subscription and resource group.")
   listAllRevisions is CGProfileOps.List<ContainerGroupProfile>;
 }

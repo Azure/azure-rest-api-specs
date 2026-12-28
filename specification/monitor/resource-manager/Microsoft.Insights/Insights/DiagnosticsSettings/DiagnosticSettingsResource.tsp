@@ -30,6 +30,7 @@ interface DiagnosticSettingsResources {
   /**
    * Gets the active diagnostic settings for the specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("DiagnosticSettings")
   get is Extension.Read<
     Extension.ScopeParameter,
@@ -40,6 +41,7 @@ interface DiagnosticSettingsResources {
   /**
    * Creates or updates diagnostic settings for the specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DiagnosticSettings")
   createOrUpdate is Extension.CreateOrReplaceSync<
@@ -52,6 +54,7 @@ interface DiagnosticSettingsResources {
   /**
    * Deletes existing diagnostic settings for the specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("DiagnosticSettings")
   delete is Extension.DeleteSync<
     Extension.ScopeParameter,
@@ -62,6 +65,7 @@ interface DiagnosticSettingsResources {
   /**
    * Gets the active diagnostic settings list for the specified resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("DiagnosticSettings")
   list is Extension.ListByTarget<
     Extension.ScopeParameter,

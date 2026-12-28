@@ -35,11 +35,13 @@ interface DiskEncryptionSets {
   /**
    * Gets information about a disk encryption set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<DiskEncryptionSet>;
 
   /**
    * Creates or updates a disk encryption set
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
@@ -55,6 +57,7 @@ interface DiskEncryptionSets {
   /**
    * Updates (patches) a disk encryption set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
@@ -71,6 +74,7 @@ interface DiskEncryptionSets {
   /**
    * Deletes a disk encryption set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
@@ -79,6 +83,7 @@ interface DiskEncryptionSets {
   /**
    * Lists all the disk encryption sets under a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ComputeResourceListByParent<
     DiskEncryptionSet,
     Response = DiskEncryptionSetList
@@ -87,6 +92,7 @@ interface DiskEncryptionSets {
   /**
    * Lists all the disk encryption sets under a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeListBySubscription<
     DiskEncryptionSet,
     Response = DiskEncryptionSetList
@@ -95,6 +101,7 @@ interface DiskEncryptionSets {
   /**
    * Lists all resources that are encrypted with this disk encryption set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-action-verb"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @get

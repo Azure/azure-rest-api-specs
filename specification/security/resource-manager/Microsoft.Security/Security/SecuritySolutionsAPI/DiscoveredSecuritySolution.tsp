@@ -41,11 +41,13 @@ interface DiscoveredSecuritySolutions {
   /**
    * Gets a specific discovered Security Solution.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<DiscoveredSecuritySolution, Error = CloudError>;
 
   /**
    * Gets a list of discovered Security Solutions for the subscription and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByHomeRegion is Azure.ResourceManager.Extension.ListByTarget<
     Azure.ResourceManager.Extension.Subscription,
     DiscoveredSecuritySolution,

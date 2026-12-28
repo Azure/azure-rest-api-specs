@@ -39,11 +39,13 @@ interface VirtualNetworkAppliances {
   /**
    * Gets information about the specified virtual network appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VirtualNetworkAppliance, Error = CloudError>;
 
   /**
    * Creates or updates a virtual network appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualNetworkAppliance,
     Error = CloudError
@@ -52,6 +54,7 @@ interface VirtualNetworkAppliances {
   /**
    * Updates a virtual network appliance tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     VirtualNetworkAppliance,
@@ -62,6 +65,7 @@ interface VirtualNetworkAppliances {
   /**
    * Deletes the specified virtual network appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<
     VirtualNetworkAppliance,
     Error = CloudError
@@ -70,11 +74,13 @@ interface VirtualNetworkAppliances {
   /**
    * Gets all virtual network appliances in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<VirtualNetworkAppliance, Error = CloudError>;
 
   /**
    * Gets all virtual network appliances in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listAll is ArmListBySubscriptionWithResourceName<
     VirtualNetworkAppliance,
     OverrideResourceName = "VirtualNetworkAppliance",

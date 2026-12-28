@@ -32,6 +32,7 @@ interface QueueServices {
   /**
    * Gets the properties of a storage account’s Queue service, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getServiceProperties is ArmResourceRead<
     QueueServiceProperties,
     Error = CloudError
@@ -40,6 +41,7 @@ interface QueueServices {
   /**
    * Sets the properties of a storage account’s Queue service, including properties for Storage Analytics and CORS (Cross-Origin Resource Sharing) rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   setServiceProperties is ArmResourceCreateOrReplaceSync<
     QueueServiceProperties,
@@ -50,6 +52,7 @@ interface QueueServices {
   /**
    * List all queue services for the storage account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     QueueServiceProperties,
     Response = ArmResponse<ListQueueServices>,
@@ -59,6 +62,7 @@ interface QueueServices {
   /**
    * Gets a list of all the queues under the specified storage account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @list
   @action("queues")

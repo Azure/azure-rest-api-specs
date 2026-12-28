@@ -17,6 +17,7 @@ interface LocationOperationGroup {
   /**
    * Gets the Batch service quotas for the specified subscription at the given location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
   @action("quotas")
@@ -29,6 +30,7 @@ interface LocationOperationGroup {
   /**
    * Gets the list of Batch supported Virtual Machine VM sizes available at the given location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @list
   @get
@@ -56,6 +58,7 @@ interface LocationOperationGroup {
   /**
    * Checks whether the Batch account name is available in the specified region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   checkNameAvailability is ArmProviderActionSync<
     Request = CheckNameAvailabilityParameters,

@@ -48,6 +48,7 @@ interface BackupResourceVaultConfigs {
    * Updates vault security config.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: vault security configuration uses the existing backupconfig/vaultconfig singleton PUT path."
   put is ArmResourceCreateOrReplaceSync<
     BackupResourceVaultConfigResource,
     Parameters = {

@@ -66,6 +66,7 @@ interface ExpressRoutePorts {
   /**
    * Retrieves the requested ExpressRoutePort resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRoutePorts")
   @autoRoute
   get is ArmResourceRead<ExpressRoutePort, Error = CloudError>;
@@ -73,6 +74,7 @@ interface ExpressRoutePorts {
   /**
    * Creates or updates the specified ExpressRoutePort resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRoutePorts")
   @autoRoute
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -83,6 +85,7 @@ interface ExpressRoutePorts {
   /**
    * Update ExpressRoutePort tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRoutePorts")
   @autoRoute
   @patch(#{ implicitOptionality: false })
@@ -95,6 +98,7 @@ interface ExpressRoutePorts {
   /**
    * Deletes the specified ExpressRoutePort resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ExpressRoutePorts")
@@ -113,6 +117,7 @@ interface ExpressRoutePorts {
   /**
    * List all the ExpressRoutePort resources in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRoutePorts")
   @autoRoute
   listByResourceGroup is ArmResourceListByParent<
@@ -124,6 +129,7 @@ interface ExpressRoutePorts {
   /**
    * List all the ExpressRoutePort resources in the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRoutePorts")
   @autoRoute
   list is ArmListBySubscriptionWithResourceName<
@@ -136,6 +142,7 @@ interface ExpressRoutePorts {
   /**
    * Generate a letter of authorization for the requested ExpressRoutePort resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ExpressRoutePorts")
   @action("generateLoa")
@@ -150,6 +157,7 @@ interface ExpressRoutePorts {
   /**
    * Retrieves the specified ExpressRouteLink resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLinks")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/ExpressRoutePorts/{expressRoutePortName}/links/{linkName}")
@@ -163,6 +171,7 @@ interface ExpressRoutePorts {
   /**
    * Retrieve the ExpressRouteLink sub-resources of the specified ExpressRoutePort resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteLinks")
   @list
   @get

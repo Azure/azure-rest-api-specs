@@ -306,6 +306,7 @@ using TypeSpec.Rest;
 );
 
 /** Get a report for the guest configuration assignment, by reportId. */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "SDK customization override operation."
@@ -335,6 +336,7 @@ op guestConfigurationAssignmentReportsGetCustomized(
   | ErrorResponse;
 
 /** List all reports for the guest configuration assignment, latest report first. */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "SDK customization override operation."
@@ -368,6 +370,7 @@ op guestConfigurationAssignmentReportsListCustomized(
   | ErrorResponse;
 
 /** Creates an association between a VM and guest configuration */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "SDK customization override operation."
@@ -403,6 +406,7 @@ op guestConfigurationAssignmentsCreateOrUpdateCustomized(
   | Microsoft.GuestConfiguration.ErrorResponse;
 
 /** Delete a guest configuration assignment */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "SDK customization override operation."
@@ -433,6 +437,7 @@ op guestConfigurationAssignmentsDeleteCustomized(
   | Microsoft.GuestConfiguration.ErrorResponse;
 
 /** Get information about a guest configuration assignment */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "SDK customization override operation."
@@ -462,6 +467,7 @@ op guestConfigurationAssignmentsGetCustomized(
   | Microsoft.GuestConfiguration.ErrorResponse;
 
 /** Get a report for the guest configuration assignment, by reportId. */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "SDK customization override operation."
@@ -493,6 +499,7 @@ op guestConfigurationHCRPAssignmentReportsGetCustomized(
   | Microsoft.GuestConfiguration.ErrorResponse;
 
 /** List all reports for the guest configuration assignment, latest report first. */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "SDK customization override operation."
@@ -530,6 +537,7 @@ op guestConfigurationHCRPAssignmentReportsListCustomized(
   | Microsoft.GuestConfiguration.ErrorResponse;
 
 /** Creates an association between a ARC machine and guest configuration */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "SDK customization override operation."
@@ -569,6 +577,7 @@ op guestConfigurationHCRPAssignmentsCreateOrUpdateCustomized(
   | Microsoft.GuestConfiguration.ErrorResponse;
 
 /** Delete a guest configuration assignment */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "SDK customization override operation."
@@ -603,6 +612,7 @@ op guestConfigurationHCRPAssignmentsDeleteCustomized(
   | Microsoft.GuestConfiguration.ErrorResponse;
 
 /** Get information about a guest configuration assignment */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "SDK customization override operation."

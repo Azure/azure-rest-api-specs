@@ -38,6 +38,7 @@ interface DataConnectorDefinitions {
   /**
    * Gets a data connector definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ConnectorDefinitions")
   get is Extension.Read<
     OperationalInsights,
@@ -48,6 +49,7 @@ interface DataConnectorDefinitions {
   /**
    * Creates or updates the data connector definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ConnectorDefinitions")
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -58,6 +60,7 @@ interface DataConnectorDefinitions {
   /**
    * Delete the data connector definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ConnectorDefinitions")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -68,6 +71,7 @@ interface DataConnectorDefinitions {
   /**
    * Gets all data connector definitions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ConnectorDefinitions")
   list is Extension.ListByTarget<
     OperationalInsights,

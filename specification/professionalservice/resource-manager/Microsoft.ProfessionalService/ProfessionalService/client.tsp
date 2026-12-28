@@ -7,7 +7,7 @@ using Microsoft.ProfessionalService;
 
 @@clientName(
   Microsoft.ProfessionalService,
-  "ProfessionalServiceMgmtClient",
+  "MarketPlaceProfessionalServiceMgmtClient",
   "python"
 );
 

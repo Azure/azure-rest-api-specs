@@ -138,6 +138,7 @@ model PrivateStoreProperties {
   /**
    * Private Store id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only private store ID; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   privateStoreId?: string;
 
@@ -365,6 +366,7 @@ model OfferProperties {
   /**
    * Private store unique id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only private store ID; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   privateStoreId?: string;
 
@@ -599,6 +601,7 @@ model CollectionProperties {
   /**
    * Gets collection Id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only collection ID; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   collectionId?: string;
 

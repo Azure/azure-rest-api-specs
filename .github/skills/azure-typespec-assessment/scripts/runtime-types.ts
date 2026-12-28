@@ -819,6 +819,26 @@ export interface AssessmentPackageManager {
   packagePath: string;
 }
 
+export interface DependencySetup {
+  manager: "pnpm";
+  managerVersion: string;
+  lockFile: "pnpm-lock.yaml";
+  sourceLockFile: string;
+  installMode: "native-pnpm" | "imported-package-lock";
+  fingerprint: string;
+  cacheState: "hit" | "miss" | "rebuilt";
+  invalidatedReason?: string;
+  reused: boolean;
+  lookupMs: number;
+  lockWaitMs: number;
+  importMs: number;
+  installMs: number;
+  linkMs: number;
+  reusedFiles: number;
+  reusedBytes: number;
+  durationMs: number;
+}
+
 export interface ProcessCommand {
   executable: string;
   args: string[];
@@ -1114,7 +1134,7 @@ export interface PreparationManifest {
   projects: PreparationProject[];
   blockers: PreparationBlocker[];
   timings: Record<string, number>;
-  dependencySetup?: Record<string, unknown>;
+  dependencySetup?: Partial<Record<"baseline" | "target", DependencySetup>>;
   status?: string;
 }
 

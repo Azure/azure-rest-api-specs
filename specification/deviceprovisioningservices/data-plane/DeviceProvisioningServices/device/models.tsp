@@ -20,28 +20,33 @@ union EnrollmentStatus {
   /**
    * unassigned
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   unassigned: "unassigned",
 
   /**
    * assigning
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   assigning: "assigning",
 
   /**
    * assigned
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @lroSucceeded
   assigned: "assigned",
 
   /**
    * failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @lroFailed
   failed: "failed",
 
   /**
    * disabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   disabled: "disabled",
 }
 
@@ -62,21 +67,25 @@ union AssignedDeviceSubstatus {
   /**
    * initialAssignment
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   initialAssignment: "initialAssignment",
 
   /**
    * deviceDataMigrated
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   deviceDataMigrated: "deviceDataMigrated",
 
   /**
    * deviceDataReset
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   deviceDataReset: "deviceDataReset",
 
   /**
    * reprovisionedToInitialAssignment
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   reprovisionedToInitialAssignment: "reprovisionedToInitialAssignment",
 }
 

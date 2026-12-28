@@ -72,22 +72,27 @@ describe("publishResultInComment", () => {
         {
           id: 10,
           user: { login: "github-actions[bot]" },
-          body: "/azsdk sdk-breaking-analysis Go\n\nold",
+          body: "/azsdk sdk-breaking-analysis Go\n\nold\n<!-- /azsdk sdk-breaking-analysis Go -->",
         },
         {
           id: 20,
           user: { login: "github-actions[bot]" },
-          body: "  /azsdk sdk-breaking-analysis Go\n\nnewer",
+          body: "  /azsdk sdk-breaking-analysis Go\n\nnewer\n<!-- /azsdk sdk-breaking-analysis Go -->",
+        },
+        {
+          id: 25,
+          user: { login: "github-actions[bot]" },
+          body: "/azsdk sdk-breaking-analysis Go\n\nmarkerless",
         },
         {
           id: 30,
           user: { login: "github-actions[bot]" },
-          body: "/azsdk sdk-breaking-analysis Python",
+          body: "/azsdk sdk-breaking-analysis Python\n<!-- /azsdk sdk-breaking-analysis Python -->",
         },
         {
           id: 40,
           user: { login: "contributor" },
-          body: "/azsdk sdk-breaking-analysis Go\n\nuser-authored",
+          body: "/azsdk sdk-breaking-analysis Go\n\nuser-authored\n<!-- /azsdk sdk-breaking-analysis Go -->",
         },
       ],
     });
@@ -122,7 +127,7 @@ describe("publishResultInComment", () => {
         {
           id: 10,
           user: { login: "github-actions[bot]" },
-          body: "/azsdk sdk-breaking-analysis Go",
+          body: "/azsdk sdk-breaking-analysis Go\n<!-- /azsdk sdk-breaking-analysis Go -->",
         },
       ],
     });

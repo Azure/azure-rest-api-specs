@@ -42,11 +42,13 @@ interface VpnGatewayNatRules {
   /**
    * Retrieves the details of a nat ruleGet.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VpnGatewayNatRule, Error = CloudError>;
 
   /**
    * Creates a nat rule to a scalable vpn gateway if it doesn't exist else updates the existing nat rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VpnGatewayNatRule,
     Error = CloudError
@@ -55,6 +57,7 @@ interface VpnGatewayNatRules {
   /**
    * Deletes a nat rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     VpnGatewayNatRule,
@@ -68,6 +71,7 @@ interface VpnGatewayNatRules {
   /**
    * Retrieves all nat rules for a particular virtual wan vpn gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByVpnGateway is ArmResourceListByParent<
     VpnGatewayNatRule,
     Response = ArmResponse<ListVpnGatewayNatRulesResult>,

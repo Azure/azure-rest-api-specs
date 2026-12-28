@@ -30,6 +30,7 @@ model NetworkSecurityPerimeter
 
 @@doc(NetworkSecurityPerimeter.name, "The name of the resource");
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operations use CloudError for their error responses."
 @featureFile(Features.networkSecurityPerimeter)
 @armResourceOperations
 interface NetworkSecurityPerimeters {
@@ -67,6 +68,7 @@ interface NetworkSecurityPerimeters {
       /**
        * Deletes the resource even if it contains any child associations.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing NetworkSecurityPerimeters.delete.forceDeletion retains the forceDeletion query parameter for DELETE operations; preserve wire compatibility."
       @query("forceDeletion")
       forceDeletion?: boolean;
     },

@@ -19,11 +19,13 @@ interface FlowLogs {
   /**
    * Gets a flow log resource by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<FlowLog, Error = ErrorResponse>;
 
   /**
    * Create or update a flow log for the specified network security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     FlowLog,
     Error = ErrorResponse
@@ -32,6 +34,7 @@ interface FlowLogs {
   /**
    * Update tags of the specified flow log.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     FlowLog,
@@ -42,11 +45,13 @@ interface FlowLogs {
   /**
    * Deletes the specified flow log resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<FlowLog, Error = ErrorResponse>;
 
   /**
    * Lists all flow log resources for the specified Network Watcher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<FlowLog, Error = ErrorResponse>;
 }
 

@@ -135,6 +135,22 @@ model JobExtendedInfo {
   @doc("Non localized error message on job execution.")
   @visibility(Lifecycle.Read)
   dynamicErrorMessage?: string;
+
+  @added(Versions.v2026_12_31_preview)
+  @identifiers(#["name"])
+  @doc("Additional job details as name-value pairs. The service can add new names without an API version change; clients should ignore unrecognized names.")
+  @visibility(Lifecycle.Read)
+  additionalDetails?: JobAdditionalDetail[];
+}
+
+@added(Versions.v2026_12_31_preview)
+@doc("A name-value pair that provides an additional job detail.")
+model JobAdditionalDetail {
+  @doc("The name of the job detail.")
+  name: string;
+
+  @doc("The value of the job detail.")
+  value: string;
 }
 
 @doc("Job Error information.")

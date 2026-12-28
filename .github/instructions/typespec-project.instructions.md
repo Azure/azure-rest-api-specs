@@ -293,7 +293,7 @@ interface Operations extends Azure.ResourceManager.Operations {}
 
 ## 6. Converting a Specification from Swagger to TypeSpec
 
-Users can convert a specification from swagger to typespec by using `tsp-client` a CLI designed to help developers throughout various stages of typespec development.
+Users can scaffold TypeSpec from Swagger using the AutoRest OpenAPI-to-TypeSpec plugin. AutoRest is deprecated, so use this as a migration aid and review the generated TypeSpec.
 
 ### Instructions for converting a specification from swagger to typespec
 
@@ -303,9 +303,17 @@ Users can convert a specification from swagger to typespec by using `tsp-client`
 pnpm ci
 ```
 
-2. `tsp-client` is installed as part of the dependencies specified at the root of this repository. To convert a swagger to typespec, run the following command: `pnpm tsp-client convert --swagger-readme <path to your readme>`
-3. Now that you have a newly converted typespec project, you should go through all files to verify the accuracy of the converted spec when compared to the original swagger definitions.
-4. For both data plane and management plane specifications, you should update the implementation according to the information provided under the Initial migration checklist section below.
+2. From the repository root, convert the Swagger readme into a new TypeSpec project:
+
+   ```bash
+   npx autorest --openapi-to-typespec --csharp=false \
+     --use=@autorest/openapi-to-typespec \
+     --output-folder="<output-dir>" "<path-to-readme>"
+   ```
+
+   AutoRest downloads the plugin if needed. For management plane specifications, add `--isArm --isFullCompatible` and remove the generated `resources.json` file.
+3. Review all generated files for accuracy against the original Swagger definitions.
+4. For both data plane and management plane specifications, update the implementation according to the initial migration checklist below.
 
 ### Initial migration checklist
 

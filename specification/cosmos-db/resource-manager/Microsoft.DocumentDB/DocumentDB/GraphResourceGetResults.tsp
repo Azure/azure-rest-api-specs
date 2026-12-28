@@ -48,7 +48,7 @@ model GraphResourceGetResults
 @added(Versions.v2026_09_01_preview)
 @removed(Versions.v2026_07_15)
 @added(Versions.v2026_04_01_preview)
-@armResourceOperations(#{ omitTags: true })
+@armResourceOperations
 interface GraphResources {
   /**
    * Gets the Graph resource under an existing Azure Cosmos DB database account with the provided name.
@@ -59,6 +59,7 @@ interface GraphResources {
    * Create or update an Azure Cosmos DB Graph.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createUpdateGraph is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     GraphResourceGetResults,
     Request = GraphResourceCreateUpdateParameters,
@@ -71,6 +72,7 @@ interface GraphResources {
   /**
    * Deletes an existing Azure Cosmos DB Graph Resource.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method GraphResources.deleteGraphResource; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   deleteGraphResource is ArmResourceDeleteWithoutOkAsync<
     GraphResourceGetResults,

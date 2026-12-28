@@ -60,6 +60,7 @@ interface Devices {
   /**
    * List Device resources by DeviceGroup. '.default' and '.unassigned' are system defined values and cannot be used for product or device group name.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Devices.listByDeviceGroup; renaming it would change the client API."
   listByDeviceGroup is ArmResourceListByParent<Device>;
 
   /**

@@ -46,11 +46,6 @@ using Microsoft.Mission;
   "csharp"
 );
 @@clientName(
-  CommunityPropertiesPolicyOverride,
-  "CommunityPolicyOverride",
-  "csharp"
-);
-@@clientName(
   Azure.ResourceManager.CommonTypes.MoboBrokerResource,
   "VirtualEnclaveManagedOnBehalfOfBroker",
   "csharp"
@@ -170,6 +165,9 @@ using Microsoft.Mission;
   "csharp"
 );
 @@clientName(ServiceIdentifier.AKS, "Aks", "csharp");
+@@clientName(SubnetPurpose, "VirtualEnclaveSubnetPurpose", "csharp");
+@@clientName(SubnetPurpose.AKS, "Aks", "csharp");
+@@clientName(SubnetPurpose.AKSApiServer, "AksApiServer", "csharp");
 @@clientName(
   MaintenanceModeConfigurationModel,
   "VirtualEnclaveMaintenanceModeConfiguration",
@@ -303,5 +301,33 @@ using Microsoft.Mission;
 );
 @@clientName(TransitOptionType, "VirtualEnclaveTransitOptionType", "csharp");
 @@clientName(UpdateMode, "VirtualEnclaveUpdateMode", "csharp");
+@@clientName(
+  RuleDirection,
+  "VirtualEnclaveCommunityEndpointRuleDirection",
+  "csharp"
+);
+@@clientName(SyncStatus, "CommunityEndpointSyncStatus", "csharp");
+@@clientName(
+  SyncDestinationStatus,
+  "CommunityEndpointSyncDestinationStatus",
+  "csharp"
+);
+@@clientName(SyncDestinationStatus.lastSyncTime, "LastSyncedOn", "csharp");
+@@clientName(SyncPerformedBy, "CommunityEndpointSyncPrincipal", "csharp");
+@@clientName(
+  CommunityEndpointProperties.syncTo,
+  "SyncDestinationCommunityIds",
+  "csharp"
+);
+@@clientName(
+  CommunityEndpointPatchProperties.syncTo,
+  "SyncDestinationCommunityIds",
+  "csharp"
+);
+@@clientName(
+  CommunityEndpointProperties.syncFrom,
+  "SyncSourceEndpointId",
+  "csharp"
+);
 
 @@clientName(Microsoft.Mission, "EnclaveMgmtClient", "python");

@@ -2538,6 +2538,7 @@ model RegisteredServerCreateParametersProperties {
   /**
    * Registered Server serverId
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published registered server PUT accepts serverId in both the path and the request body."
   serverId?: string;
 
   /**

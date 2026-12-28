@@ -159,6 +159,7 @@ op getSubscriptionCustomized is Azure.ResourceManager.Foundations.ArmReadOperati
  * Associates existing subscription with the management group.
  *
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: this SDK-only override exposes subscriptionId as a method parameter."
 @put
 op putSubscriptionCustomized is Azure.ResourceManager.Legacy.CreateOperation<
   Azure.ResourceManager.Extension.ExtensionProviderNamespace<SubscriptionUnderManagementGroup> & {

@@ -65,16 +65,19 @@ interface Bots {
   /**
    * Returns a BotService specified by the parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   get is ArmResourceRead<Bot, Error = Error>;
 
   /**
    * Creates a Bot Service. Bot Service is a resource group wide resource type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   create is ArmResourceCreateOrReplaceSync<Bot, Error = Error>;
 
   /**
    * Updates a Bot Service
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     Bot,
@@ -86,11 +89,13 @@ interface Bots {
   /**
    * Deletes a Bot Service from the resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   delete is ArmResourceDeleteSync<Bot, Error = Error>;
 
   /**
    * Returns all the resources of a particular type belonging to a resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   listByResourceGroup is ArmResourceListByParent<
     Bot,
     Response = ArmResponse<BotResponseList>,
@@ -100,6 +105,7 @@ interface Bots {
   /**
    * Returns all the resources of a particular type belonging to a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   list is ArmListBySubscription<
     Bot,
     Response = ArmResponse<BotResponseList>,
@@ -109,6 +115,7 @@ interface Bots {
   /**
    * Creates an email channel sign in url for a Bot Service
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("createEmailSignInUrl")
   createSignInUrl is ArmResourceActionSync<
@@ -121,6 +128,7 @@ interface Bots {
   /**
    * Gets the private link resources that need to be created for a Bot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
   @action("privateLinkResources")

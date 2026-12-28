@@ -36,6 +36,7 @@ interface Relations {
   /**
    * Gets a relation for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("IncidentRelations")
   get is Extension.Read<
     OperationalInsights,
@@ -47,6 +48,7 @@ interface Relations {
   /**
    * Creates or updates a relation for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("IncidentRelations")
   createOrUpdate is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -58,6 +60,7 @@ interface Relations {
   /**
    * Deletes a relation for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("IncidentRelations")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -69,6 +72,7 @@ interface Relations {
   /**
    * Gets all relations for a given incident.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("IncidentRelations")
   list is Extension.ListByTarget<
     OperationalInsights,
@@ -164,11 +168,13 @@ interface BookmarkRelations {
   /**
    * Gets a bookmark relation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is BookmarkRelationsOps.Read<Relation, ErrorType = CloudError>;
 
   /**
    * Creates the bookmark relation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is BookmarkRelationsOps.CreateOrUpdateSync<
     Relation,
     Request = Relation,
@@ -178,11 +184,13 @@ interface BookmarkRelations {
   /**
    * Delete the bookmark relation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is BookmarkRelationsOps.DeleteSync<Relation, ErrorType = CloudError>;
 
   /**
    * Gets all bookmark relations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is BookmarkRelationsOps.List<
     Relation,
     Parameters = {
@@ -273,11 +281,13 @@ interface EntityRelations {
   /**
    * Gets an entity relation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getRelation is EntityRelationOps.Read<Relation, ErrorType = CloudError>;
 
   /**
    * Gets all relations of an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is EntityRelationOps.List<
     Relation,
     Parameters = {

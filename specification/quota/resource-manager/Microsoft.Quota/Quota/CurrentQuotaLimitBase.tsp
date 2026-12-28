@@ -29,6 +29,7 @@ interface CurrentQuotaLimitBases {
   /**
    * Get the quota limit of a resource. The response can be used to determine the remaining quota to calculate a new quota limit that can be submitted with a PUT request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   get is Extension.Read<
     Extension.ScopeParameter,
     CurrentQuotaLimitBase,
@@ -41,6 +42,7 @@ interface CurrentQuotaLimitBases {
    * 1. Use the GET operation for quotas and usages to determine how much quota remains for the specific resource and to calculate the new quota limit. These steps are detailed in [this example](https://techcommunity.microsoft.com/t5/azure-governance-and-management/using-the-new-quota-rest-api/ba-p/2183670).
    * 2. Use this PUT operation to update the quota limit. Please check the URI in location header for the detailed status of the request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.Core.useFinalStateVia("original-uri")
   createOrUpdate is Extension.CreateOrReplaceAsync<
@@ -58,6 +60,7 @@ interface CurrentQuotaLimitBases {
    * 1. Use the Usages-GET and Quota-GET operations to determine the remaining quota for the specific resource and to calculate the new quota limit. These steps are detailed in [this example](https://techcommunity.microsoft.com/t5/azure-governance-and-management/using-the-new-quota-rest-api/ba-p/2183670).
    * 2. Use this PUT operation to update the quota limit. Please check the URI in location header for the detailed status of the request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is Extension.CustomPatchAsync<
@@ -73,6 +76,7 @@ interface CurrentQuotaLimitBases {
   /**
    * Get a list of current quota limits of all resources for the specified scope. The response from this GET operation can be leveraged to submit requests to update a quota.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ExceptionResponse for its error response."
   list is Extension.ListByTarget<
     Extension.ScopeParameter,
     CurrentQuotaLimitBase,

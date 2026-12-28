@@ -36,11 +36,13 @@ interface ConnectedEnvironments {
   /**
    * Get the properties of an connectedEnvironment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   get is ArmResourceRead<ConnectedEnvironment, Error = DefaultErrorResponse>;
 
   /**
    * Creates or updates an connectedEnvironment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     ConnectedEnvironment,
     Error = DefaultErrorResponse
@@ -49,6 +51,7 @@ interface ConnectedEnvironments {
   /**
    * Patches a Managed Environment. Only patching of tags is supported currently
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Update connected Environment's properties.")
   @patch(#{ implicitOptionality: false })
   update is Azure.ResourceManager.Legacy.CustomPatchSync<
@@ -60,6 +63,7 @@ interface ConnectedEnvironments {
   /**
    * Delete an connectedEnvironment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete an connectedEnvironment.")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -74,6 +78,7 @@ interface ConnectedEnvironments {
   /**
    * Get all connectedEnvironments in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   listByResourceGroup is ArmResourceListByParent<
     ConnectedEnvironment,
     Response = ArmResponse<ConnectedEnvironmentCollection>,
@@ -83,6 +88,7 @@ interface ConnectedEnvironments {
   /**
    * Get all connectedEnvironments for a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all connectedEnvironments for a subscription.")
   listBySubscription is ArmListBySubscription<
     ConnectedEnvironment,
@@ -93,6 +99,7 @@ interface ConnectedEnvironments {
   /**
    * Checks if resource connectedEnvironmentName is available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Checks the resource connectedEnvironmentName availability.")
   checkNameAvailability is ArmResourceActionSync<
     ConnectedEnvironment,

@@ -51,6 +51,7 @@ interface ApplicationGatewayAvailableSslOptionsOperationGroup {
   /**
    * Lists available Ssl options for configuring Ssl policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   @autoRoute
   listAvailableSslOptions is ArmResourceRead<
@@ -62,6 +63,7 @@ interface ApplicationGatewayAvailableSslOptionsOperationGroup {
   /**
    * Lists all SSL predefined policies for configuring Ssl policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   @list
   @get
@@ -78,6 +80,7 @@ interface ApplicationGatewayAvailableSslOptionsOperationGroup {
   /**
    * Gets Ssl predefined policy with the specified policy name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ApplicationGateways")
   @get
   @route("/subscriptions/{subscriptionId}/providers/Microsoft.Network/applicationGatewayAvailableSslOptions/default/predefinedPolicies/{predefinedPolicyName}")

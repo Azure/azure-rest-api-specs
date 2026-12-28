@@ -150,6 +150,7 @@ interface ExtensiveModels {
 
 interface Migration {
   /** Start a migration operation. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Migration.startMigration; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing non-standard API."
   @route("/modelregistry/v1.0/meta/migration")
   @post
@@ -251,6 +252,7 @@ interface Models {
   >;
 
   /** Create an unregistered input model. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Models.createUnregisteredInputModel; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing non-standard API."
   @route("/modelregistry/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models/createUnregisteredInput")
   @post
@@ -265,6 +267,7 @@ interface Models {
   >;
 
   /** Create an unregistered output model. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Models.createUnregisteredOutputModel; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing non-standard API."
   @route("/modelregistry/v1.0/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models/createUnregisteredOutput")
   @post

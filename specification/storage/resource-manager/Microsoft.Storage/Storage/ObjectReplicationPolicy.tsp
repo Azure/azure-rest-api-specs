@@ -30,11 +30,13 @@ interface ObjectReplicationPolicyOperationGroup {
   /**
    * Get the object replication policy of the storage account by policy ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<ObjectReplicationPolicy, Error = ErrorResponse>;
 
   /**
    * Create or update the object replication policy of the storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ObjectReplicationPolicy,
@@ -45,6 +47,7 @@ interface ObjectReplicationPolicyOperationGroup {
   /**
    * Deletes the object replication policy associated with the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<
     ObjectReplicationPolicy,
     Error = ErrorResponse
@@ -53,6 +56,7 @@ interface ObjectReplicationPolicyOperationGroup {
   /**
    * List the object replication policies associated with the storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<
     ObjectReplicationPolicy,
     Response = ArmResponse<ObjectReplicationPolicies>,

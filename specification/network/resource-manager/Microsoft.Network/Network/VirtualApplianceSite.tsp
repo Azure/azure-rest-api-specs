@@ -43,11 +43,13 @@ interface VirtualApplianceSites {
   /**
    * Gets the specified Virtual Appliance Site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VirtualApplianceSite, Error = CloudError>;
 
   /**
    * Creates or updates the specified Network Virtual Appliance Site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualApplianceSite,
     Error = CloudError
@@ -56,6 +58,7 @@ interface VirtualApplianceSites {
   /**
    * Deletes the specified site from a Virtual Appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     VirtualApplianceSite,
@@ -69,6 +72,7 @@ interface VirtualApplianceSites {
   /**
    * Lists all Network Virtual Appliance Sites in a Network Virtual Appliance resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     VirtualApplianceSite,
     Response = NetworkVirtualApplianceSiteListResult,

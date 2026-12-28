@@ -127,6 +127,8 @@ stages:
               $releasePlanMetadata = if (${{ parameters.ReleasePlanWorkItemId }} -ne 0) { '{"unavailable":true}' } else { '{}' }
               Write-Host "##vso[task.setvariable variable=ReleasePlanMetadata]$releasePlanMetadata"
               Write-Host "##vso[task.setvariable variable=GeneratedSDKApiVersionsJson][]"
+              Write-Host "##vso[task.setvariable variable=GeneratedSDKApiVersionsComplete]false"
+              Write-Host "##vso[task.setvariable variable=SpecApiVersionsChangedLabelAction]none"
               $prUrl = ""
               Write-Host "##vso[task.setvariable variable=PullRequestUrl]$prUrl"
               $buildFailedLabel = ""
@@ -360,6 +362,55 @@ stages:
                         Write-Host "##vso[task.setvariable variable=ReleasePlanMetadata]$escapedMetadata"
                         Write-Host "Release Plan Metadata: $releasePlanMetadata"
 
+              - ${{ if ne(parameters.ForceCreateEvenWithFailures, true) }}:
+                  # Skip creating/updating the SDK PR when the only change is the spec commit SHA in tsp-location.yaml
+                  # and the SHA already in the SDK branch is on the spec repo's main branch. Any error falls back to normal behavior.
+                  - pwsh: |
+                      try {
+                        git add -A
+                        $files = @(git diff --cached --name-only)
+                        $nonTsp = @($files | Where-Object { (Split-Path $_ -Leaf) -ne 'tsp-location.yaml' })
+                        $lines = @(git diff --cached -U0 | Where-Object { $_ -match '^[+-]' -and $_ -notmatch '^(\+\+\+|---) (a/|b/|/dev/null)' })
+                        $nonSha = @($lines | Where-Object { $_ -notmatch '^[+-]commit:\s*[0-9a-fA-F]{40}\s*$' })
+                        $skip = $files.Count -gt 0 -and $nonTsp.Count -eq 0 -and $lines.Count -gt 0 -and $nonSha.Count -eq 0
+
+                        if ($skip) {
+                          $oldShas = @($lines | Where-Object { $_ -like '-*' } | ForEach-Object { ($_ -split ':', 2)[1].Trim() } | Sort-Object -Unique)
+                          if ($oldShas.Count -eq 0) { $skip = $false }
+                          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+                          foreach ($sha in $oldShas) {
+                            try {
+                              $cmp = Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/$env:SPEC_REPO/compare/$sha...main?per_page=1"
+                              if ($cmp.status -notin 'ahead', 'identical') {
+                                Write-Host "Existing spec commit $sha is not on main (status: $($cmp.status)). Will update SDK PR."
+                                $skip = $false
+                              }
+                            } catch {
+                              Write-Host "Could not verify spec commit ${sha}: $_. Will update SDK PR."
+                              $skip = $false
+                            }
+                          }
+                        }
+
+                        if ($skip) {
+                          Write-Host "Only the commit SHA in tsp-location.yaml changed and the existing SHA is on main. Skipping SDK PR create/update."
+                          git reset -q --hard HEAD
+                          # An empty status tells the release plan update to keep the existing SDK PR status
+                          Write-Host "##vso[task.setvariable variable=SdkPrStatus]"
+                        } else {
+                          git reset -q
+                        }
+                      } catch {
+                        Write-Host "Failed to check for commit-SHA-only changes: $_. Will continue with normal behavior."
+                        git reset -q
+                      }
+                      exit 0
+                    workingDirectory: $(SdkRepoDirectory)
+                    displayName: "Skip commit-SHA-only tsp-location.yaml changes"
+                    env:
+                      GH_TOKEN: $(GH_TOKEN)
+                      SPEC_REPO: $(SpecRepoOwner)/$(SpecRepoName)
+
               - template: /eng/common/pipelines/templates/steps/git-push-changes.yml
                 parameters:
                   BaseRepoBranch: $(SdkPullRequestSourceBranch)
@@ -397,8 +448,12 @@ stages:
                       SdkReleaseType = $env:SDK_PR_RELEASE_TYPE
                       ApiVersionsJson = $env:GENERATED_SDK_API_VERSIONS_JSON
                       ReleasePlanJson = $env:RELEASE_PLAN_METADATA
+                      CompareApiVersions = $true
+                      ApiVersionsComplete = ($env:GENERATED_SDK_API_VERSIONS_COMPLETE -eq 'true')
+                      PassThru = $true
                     }
-                    $prBody = & "$(SpecRepoDirectory)/eng/scripts/New-SdkPullRequestBody.ps1" @bodyParameters
+                    $description = & "$(SpecRepoDirectory)/eng/scripts/New-SdkPullRequestBody.ps1" @bodyParameters
+                    $prBody = $description.Body
 
                     $prParameters = @{
                       RepoOwner = "azure"
@@ -406,7 +461,7 @@ stages:
                       BaseBranch = "main"
                       PROwner = "$(SdkRepoOwner)"
                       PRBranch = "$(SdkPullRequestSourceBranch)"
-                      AuthToken = "$(GH_TOKEN)"
+                      AuthToken = $env:SDK_PR_GITHUB_TOKEN
                       PRTitle = "$(PrTitle)-generated-from-$(Build.DefinitionName)-$(Build.BuildId)"
                       PRBody = $prBody
                       PRLabels = "$(BuildFailedLabel)"
@@ -415,6 +470,23 @@ stages:
                     }
 
                     & "$(SdkRepoDirectory)/eng/common/scripts/Submit-PullRequest.ps1" @prParameters
+                    # Adding a label is idempotent; read labels only to avoid removing an absent label.
+                    $versionLabelAction = $description.ApiVersionsLabelAction
+                    if ($versionLabelAction -eq 'remove') {
+                      $versionLabelAction = 'none'
+                      try {
+                        . "$(SdkRepoDirectory)/eng/common/scripts/Invoke-GitHubAPI.ps1"
+                        # Invoke-RestMethod emits a JSON array as one object; pipe it to enumerate PRs.
+                        $pullRequestResponse = Get-GitHubPullRequests -RepoOwner "azure" -RepoName "$(SdkRepoName)" -Head "$(SdkRepoOwner):$(SdkPullRequestSourceBranch)" -Base "main" -AuthToken $env:SDK_PR_GITHUB_TOKEN
+                        $pullRequests = @($pullRequestResponse | Where-Object { $null -ne $_ })
+                        if ($pullRequests.Count -eq 1 -and @($pullRequests[0].labels | ForEach-Object { $_.name }) -contains 'spec-api-versions-changed') {
+                          $versionLabelAction = 'remove'
+                        }
+                      } catch {
+                        Write-Host "##vso[task.logissue type=warning]Could not read SDK PR labels; the spec-api-versions-changed label was not removed."
+                      }
+                    }
+                    Write-Host "##vso[task.setvariable variable=SpecApiVersionsChangedLabelAction]$versionLabelAction"
                 env:
                   SDK_PR_CONFIG_TYPE: ${{ parameters.ConfigType }}
                   SDK_PR_CONFIG_PATH: ${{ parameters.ConfigPath }}
@@ -423,7 +495,34 @@ stages:
                   SDK_PR_PIPELINE_RUN: $(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)
                   SDK_PR_RELEASE_TYPE: ${{ parameters.SdkReleaseType }}
                   GENERATED_SDK_API_VERSIONS_JSON: $(GeneratedSDKApiVersionsJson)
+                  GENERATED_SDK_API_VERSIONS_COMPLETE: $(GeneratedSDKApiVersionsComplete)
+                  SDK_PR_GITHUB_TOKEN: $(GH_TOKEN)
                   RELEASE_PLAN_METADATA: $(ReleasePlanMetadata)
+
+              - task: PowerShell@2
+                displayName: Update API versions changed label
+                condition: and(succeeded(), eq(variables['HasChanges'], 'true'), ne(variables['SpecApiVersionsChangedLabelAction'], 'none'), ne(variables['Build.Reason'], 'PullRequest'), not(endsWith(variables['SdkRepoName'], '-pr')))
+                continueOnError: true
+                inputs:
+                  pwsh: true
+                  workingDirectory: $(SdkRepoDirectory)
+                  targetType: inline
+                  script: |
+                    . "$(SdkRepoDirectory)/eng/common/scripts/Invoke-GitHubAPI.ps1"
+                    $labelParameters = @{
+                      RepoOwner = "azure"
+                      RepoName = "$(SdkRepoName)"
+                      IssueNumber = "$(Submitted.PullRequest.Number)"
+                      AuthToken = $env:SDK_PR_GITHUB_TOKEN
+                    }
+                    if ($env:LABEL_ACTION -eq 'add') {
+                      Add-GitHubIssueLabels @labelParameters -Labels 'spec-api-versions-changed' | Out-Null
+                    } elseif ($env:LABEL_ACTION -eq 'remove') {
+                      Remove-GitHubIssueLabel @labelParameters -LabelName 'spec-api-versions-changed' | Out-Null
+                    }
+                env:
+                  LABEL_ACTION: $(SpecApiVersionsChangedLabelAction)
+                  SDK_PR_GITHUB_TOKEN: $(GH_TOKEN)
 
               - ${{ if endsWith(parameters.TriggerSource, '-release') }}:
                   - task: PowerShell@2
@@ -432,13 +531,16 @@ stages:
                     inputs:
                       pwsh: true
                       workingDirectory: $(SdkRepoDirectory)
-                      filePath: $(SdkRepoDirectory)/eng/common/scripts/Add-IssueLabels.ps1
-                      arguments: >
-                        -RepoOwner "azure"
-                        -RepoName "$(SdkRepoName)"
-                        -IssueNumber "$(Submitted.PullRequest.Number)"
-                        -Labels "auto-release"
-                        -AuthToken "$(GH_TOKEN)"
+                      targetType: inline
+                      script: |
+                        & "$(SdkRepoDirectory)/eng/common/scripts/Add-IssueLabels.ps1" `
+                          -RepoOwner "azure" `
+                          -RepoName "$(SdkRepoName)" `
+                          -IssueNumber "$(Submitted.PullRequest.Number)" `
+                          -Labels "auto-release" `
+                          -AuthToken $env:SDK_PR_GITHUB_TOKEN
+                    env:
+                      SDK_PR_GITHUB_TOKEN: $(GH_TOKEN)
 
               - ${{ if ne(parameters.ReleasePlanWorkItemId, 0) }}:
                   - pwsh: |

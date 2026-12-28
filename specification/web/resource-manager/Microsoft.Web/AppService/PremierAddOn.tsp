@@ -62,6 +62,7 @@ interface PremierAddOns {
   /**
    * Description for Gets a named add-on of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a named add-on of an app.")
   getPremierAddOn is PremierAddOnOps.Read<
     PremierAddOn,
@@ -71,6 +72,7 @@ interface PremierAddOns {
   /**
    * Description for Updates a named add-on of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates a named add-on of an app.")
   addPremierAddOn is PremierAddOnOps.CreateOrUpdateSync<
@@ -82,6 +84,7 @@ interface PremierAddOns {
   /**
    * Description for Updates a named add-on of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Updates a named add-on of an app.")
   @patch(#{ implicitOptionality: false })
   updatePremierAddOn is PremierAddOnOps.CustomPatchSync<
@@ -93,6 +96,7 @@ interface PremierAddOns {
   /**
    * Description for Delete a premier add-on from an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a premier add-on from an app.")
   deletePremierAddOn is PremierAddOnOps.DeleteSync<
@@ -138,6 +142,7 @@ interface PremierAddOnOperationGroup {
   /**
    * Description for Gets a named add-on of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a named add-on of an app.")
   getPremierAddOnSlot is PremierAddOnOperationGroupOps.Read<
     PremierAddOn,
@@ -147,6 +152,7 @@ interface PremierAddOnOperationGroup {
   /**
    * Description for Updates a named add-on of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Updates a named add-on of an app.")
   addPremierAddOnSlot is PremierAddOnOperationGroupOps.CreateOrUpdateSync<
@@ -158,6 +164,7 @@ interface PremierAddOnOperationGroup {
   /**
    * Description for Updates a named add-on of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Updates a named add-on of an app.")
   @patch(#{ implicitOptionality: false })
   updatePremierAddOnSlot is PremierAddOnOperationGroupOps.CustomPatchSync<
@@ -169,6 +176,7 @@ interface PremierAddOnOperationGroup {
   /**
    * Description for Delete a premier add-on from an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete a premier add-on from an app.")
   deletePremierAddOnSlot is PremierAddOnOperationGroupOps.DeleteSync<

@@ -37,11 +37,13 @@ interface BlobContainers {
   /**
    * Gets properties of a specified container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<BlobContainer, Error = ErrorResponse>;
 
   /**
    * Creates a new container under the specified account as described by request body. The container resource includes metadata and properties for that container. It does not include a list of the blobs contained by the container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   create is ArmResourceCreateOrReplaceSync<
     BlobContainer,
     Error = ErrorResponse
@@ -50,6 +52,7 @@ interface BlobContainers {
   /**
    * Updates container properties as specified in request body. Properties not mentioned in the request will be unchanged. Update fails if the specified container doesn't already exist.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     BlobContainer,
@@ -60,11 +63,13 @@ interface BlobContainers {
   /**
    * Deletes specified container under its account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<BlobContainer, Error = ErrorResponse>;
 
   /**
    * Sets legal hold tags. Setting the same tag results in an idempotent operation. SetLegalHold follows an append pattern and does not clear out the existing tags that are not specified in the request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   setLegalHold is ArmResourceActionSync<
     BlobContainer,
     LegalHold,
@@ -75,6 +80,7 @@ interface BlobContainers {
   /**
    * Clears legal hold tags. Clearing the same or non-existent tag results in an idempotent operation. ClearLegalHold clears out only the specified tags in the request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   clearLegalHold is ArmResourceActionSync<
     BlobContainer,
     LegalHold,
@@ -85,6 +91,7 @@ interface BlobContainers {
   /**
    * The Lease Container operation establishes and manages a lock on a container for delete operations. The lock duration can be 15 to 60 seconds, or can be infinite.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   lease is ArmResourceActionSync<
     BlobContainer,
     LeaseContainerRequest,
@@ -96,6 +103,7 @@ interface BlobContainers {
   /**
    * This operation migrates a blob container from container level WORM to object level immutability enabled container. Prerequisites require a container level immutability policy either in locked or unlocked state, Account level versioning must be enabled and there should be no Legal hold on the container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("migrate")
   objectLevelWorm is ArmResourceActionAsync<
     BlobContainer,

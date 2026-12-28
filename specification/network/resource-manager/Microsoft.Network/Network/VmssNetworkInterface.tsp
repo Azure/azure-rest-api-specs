@@ -57,6 +57,7 @@ interface VmssNetworkInterfacesOperationGroup {
   /**
    * Gets all network interfaces in a virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserve the released VMSS OpenAPI operation ID after consolidating the Microsoft.Compute service into Microsoft.Network."
   @featureFile(Features.vmssNetworkConfiguration)
   @tag("NetworkInterfaces")
@@ -88,6 +89,7 @@ interface VmssNetworkInterfaces {
   /**
    * Get the specified network interface in a virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserve the released VMSS OpenAPI operation ID after consolidating the Microsoft.Compute service into Microsoft.Network."
   @featureFile(Features.vmssNetworkConfiguration)
   @operationId("NetworkInterfaces_GetVirtualMachineScaleSetNetworkInterface")
@@ -115,6 +117,7 @@ interface VmssNetworkInterfaces {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VmssNetworkInterfaces.getVirtualMachineScaleSetNetworkInterface.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -125,6 +128,7 @@ interface VmssNetworkInterfaces {
   /**
    * Gets information about all network interfaces in a virtual machine in a virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserve the released VMSS OpenAPI operation ID after consolidating the Microsoft.Compute service into Microsoft.Network."
   @featureFile(Features.vmssNetworkConfiguration)

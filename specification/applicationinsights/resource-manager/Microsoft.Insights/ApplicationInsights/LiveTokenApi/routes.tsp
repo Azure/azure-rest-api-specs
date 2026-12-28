@@ -20,6 +20,7 @@ interface LiveTokenOperationGroup {
   /**
    * **Gets an access token for live metrics stream data.**
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published live token operation uses ErrorResponseLinkedStorage."
   @tag("LiveToken")
   @autoRoute
   @action("generatelivetoken")

@@ -20,6 +20,7 @@ interface UsageOperationGroup {
   /**
    * Gets, for the specified location, the current compute resource usage information as well as the limits for compute resources under the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("Usage_List")
   @autoRoute
@@ -39,6 +40,7 @@ interface VirtualMachineSizesOperationGroup {
   /**
    * This API is deprecated. Use [Resources Skus](https://docs.microsoft.com/rest/api/compute/resourceskus/list)
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineSizes_List")
   @autoRoute
@@ -58,6 +60,7 @@ interface VirtualMachineScaleSetsOperationGroup {
   /**
    * Gets all the VM scale sets under the specified subscription for the specified location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineScaleSets_ListByLocation")
   @autoRoute
@@ -77,6 +80,7 @@ interface VirtualMachinesOperationGroup {
   /**
    * Gets all the virtual machines under the specified subscription for the specified location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachines_ListByLocation")
   @autoRoute
@@ -96,6 +100,7 @@ interface VirtualMachineImagesEdgeZoneOperationGroup {
   /**
    * Gets a list of virtual machine image publishers for the specified Azure location and edge zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineImagesEdgeZone_ListPublishers")
@@ -119,6 +124,7 @@ interface VirtualMachineImagesEdgeZoneOperationGroup {
   /**
    * Gets a list of virtual machine image offers for the specified location, edge zone and publisher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineImagesEdgeZone_ListOffers")
@@ -149,6 +155,7 @@ interface VirtualMachineImagesEdgeZoneOperationGroup {
   /**
    * Gets a list of virtual machine image SKUs for the specified location, edge zone, publisher, and offer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineImagesEdgeZone_ListSkus")
@@ -193,6 +200,7 @@ interface VirtualMachineImagesEdgeZoneOperationGroup {
   /**
    * Gets a list of all virtual machine image versions for the specified location, edge zone, publisher, offer, and SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineImagesEdgeZone_List")
@@ -262,6 +270,7 @@ interface VirtualMachineImagesEdgeZoneOperationGroup {
   /**
    * Gets a virtual machine image in an edge zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineImagesEdgeZone_Get")
@@ -311,6 +320,7 @@ interface VirtualMachineImagesOperationGroup {
   /**
    * Gets a list of all virtual machine image versions for the specified edge zone
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineImages_ListByEdgeZone")
@@ -334,6 +344,7 @@ interface VirtualMachineImagesOperationGroup {
   /**
    * Gets a list of virtual machine image publishers for the specified Azure location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineImages_ListPublishers")
   @autoRoute
@@ -347,6 +358,7 @@ interface VirtualMachineImagesOperationGroup {
   /**
    * Gets a list of virtual machine image offers for the specified location and publisher.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineImages_ListOffers")
@@ -370,6 +382,7 @@ interface VirtualMachineImagesOperationGroup {
   /**
    * Gets a list of virtual machine image SKUs for the specified location, publisher, and offer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineImages_ListSkus")
@@ -407,6 +420,7 @@ interface VirtualMachineImagesOperationGroup {
   /**
    * Gets a list of all virtual machine image versions for the specified location, publisher, offer, and SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineImages_List")
@@ -463,6 +477,7 @@ interface VirtualMachineImagesOperationGroup {
     }
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/documentation-required"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("VirtualMachineImages_ListWithProperties")
@@ -511,6 +526,7 @@ interface VirtualMachineImagesOperationGroup {
   /**
    * Gets a virtual machine image.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineImages_Get")
@@ -554,6 +570,7 @@ interface LogAnalyticsOperationGroup {
   /**
    * Export logs that show Api requests made by this subscription in the given time window to show throttling activities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("LogAnalytics_ExportRequestRateByInterval")
@@ -571,6 +588,7 @@ interface LogAnalyticsOperationGroup {
   /**
    * Export logs that show total throttled Api requests for this subscription in the given time window.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("LogAnalytics_ExportThrottledRequests")
@@ -592,6 +610,7 @@ interface VirtualMachineRunCommandsOperationGroup {
   /**
    * Lists all available run commands for a subscription in a location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineRunCommands_List")
@@ -607,6 +626,7 @@ interface VirtualMachineRunCommandsOperationGroup {
   /**
    * Gets specific run command for a subscription in a location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"
   @operationId("VirtualMachineRunCommands_Get")

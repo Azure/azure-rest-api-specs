@@ -52,7 +52,7 @@ using PureStorage.Block;
 );
 @@clientName(
   PerformanceParameters,
-  "PureStorageBlockPerformanceParametersContent",
+  "PureStorageVolumeGroupPerformanceSettings",
   "csharp"
 );
 @@clientName(
@@ -67,7 +67,7 @@ using PureStorage.Block;
 );
 @@clientName(
   ProtectionParameters,
-  "PureStorageBlockProtectionParametersContent",
+  "PureStorageVolumeGroupProtectionSettings",
   "csharp"
 );
 @@clientName(
@@ -97,6 +97,17 @@ using PureStorage.Block;
 );
 @@clientName(StoragePool, "PureStoragePool", "csharp");
 @@clientName(StoragePoolProperties, "PureStoragePoolProperties", "csharp");
+@@clientName(StoragePoolEncryption.keyUrl, "keyUri", "csharp");
+@@clientName(
+  TelemetryTargetProperties.logIngestionUrl,
+  "logIngestionUri",
+  "csharp"
+);
+@@clientName(
+  TelemetryTargetProperties.metricIngestionUrl,
+  "metricIngestionUri",
+  "csharp"
+);
 @@alternateType(
   StoragePoolProperties.reservationResourceId,
   armResourceIdentifier,
@@ -246,6 +257,7 @@ using PureStorage.Block;
   "csharp"
 );
 @@clientName(LinkSaaSRequest, "PureStorageBlockLinkSaaSContent", "csharp");
+@@clientName(Reservations.latestLinkedSaaS, "getLatestLinkedSaaS", "csharp");
 @@clientName(
   SaaSOperationGroup.activateResource,
   "activatePureStorageSaaSResource",
@@ -268,7 +280,7 @@ using PureStorage.Block;
   "csharp"
 );
 @@clientName(VolumeGroupSnapshotListRequest.orderby, "OrderBy", "csharp");
-@@access(VolumeGroupSnapshotPostListResult, Access.internal, "csharp");
+@@clientName(VolumeGroupSnapshotsListParameters.orderby, "orderBy", "csharp");
 @@clientName(
   VolumeGroupSnapshotProperties.createdByPolicy,
   "IsCreatedByPolicy",
@@ -279,6 +291,144 @@ using PureStorage.Block;
   "PureStorageBlockVolumeOverwriteContent",
   "csharp"
 );
+@@clientName(
+  AzureVolumeProperties,
+  "PureStorageBlockVolumeProperties",
+  "csharp"
+);
+@@clientName(
+  DestroyedStateProperties.eradicationTimestamp,
+  "EradicatedOn",
+  "csharp"
+);
+@@alternateType(
+  LatestLinkedSaaSResponse.saaSResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  LinkSaaSRequest.saaSResourceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleSubnet.serviceBackendIps,
+  "ServiceBackendIPs",
+  "csharp"
+);
+@@clientName(VolumeSnapshotInfo, "PureStorageVolumeSnapshot", "csharp");
+@@clientName(
+  VolumeGroupProperties.performanceParameters,
+  "performanceSettings",
+  "csharp"
+);
+@@clientName(
+  VolumeGroupProperties.protectionParameters,
+  "protectionSettings",
+  "csharp"
+);
+@@clientName(
+  RecoverableVolumeGroupProperties.performanceParameters,
+  "performanceSettings",
+  "csharp"
+);
+@@clientName(
+  RecoverableVolumeGroupProperties.protectionParameters,
+  "protectionSettings",
+  "csharp"
+);
+@@clientName(PlatformConsoleSettings.enabled, "isEnabled", "csharp");
+@@clientName(PlatformConsoleSettings.gui, "isGui", "csharp");
+@@clientName(PlatformConsoleSettings.api, "isApi", "csharp");
+@@clientName(PlatformConsoleSettings.cli, "isCli", "csharp");
+@@clientName(
+  StoragePools.configurePlatformConsoleAuth,
+  "configurePlatformConsoleAuthentication",
+  "csharp"
+);
+@@clientName(
+  StoragePools.configurePlatformConsoleAuth::parameters.config,
+  "configuration",
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleAuthType,
+  "PlatformConsoleAuthenticationType",
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleAuthConfig,
+  "PlatformConsoleAuthenticationConfiguration",
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleAuthConfig.authType,
+  "authenticationType",
+  "csharp"
+);
+@@clientName(
+  SshPlatformConsoleAuthConfig,
+  "SshPlatformConsoleAuthenticationConfiguration",
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleAuthResult,
+  "PlatformConsoleAuthenticationResult",
+  "csharp"
+);
+@@clientName(
+  PlatformConsoleAuthResult.authType,
+  "authenticationType",
+  "csharp"
+);
+@@clientName(
+  SshPlatformConsoleAuthResult,
+  "SshPlatformConsoleAuthenticationResult",
+  "csharp"
+);
+@@clientName(VolumeGroup, "PureStorageVolumeGroup", "csharp");
+@@clientName(
+  VolumeGroupProperties,
+  "PureStorageVolumeGroupProperties",
+  "csharp"
+);
+@@clientName(VolumeGroupStatus, "PureStorageVolumeGroupStatus", "csharp");
+@@clientName(
+  VolumeGroupSourceType,
+  "PureStorageVolumeGroupSourceType",
+  "csharp"
+);
+@@clientName(VolumeSourceType, "PureStorageVolumeSourceType", "csharp");
+@@clientName(VolumeSnapshotSource, "PureStorageVolumeSnapshotSource", "csharp");
+@@clientName(
+  RecoverableVolumeGroup,
+  "PureStorageRecoverableVolumeGroup",
+  "csharp"
+);
+@@clientName(
+  RecoverableVolumeGroupProperties,
+  "PureStorageRecoverableVolumeGroupProperties",
+  "csharp"
+);
+@@clientName(VolumeGroupSnapshot, "PureStorageVolumeGroupSnapshot", "csharp");
+@@clientName(
+  VolumeGroupSnapshotProperties,
+  "PureStorageVolumeGroupSnapshotProperties",
+  "csharp"
+);
+@@clientName(
+  VolumeGroupSnapshotPostListResult,
+  "PureStorageVolumeGroupSnapshotPostListResult",
+  "csharp"
+);
+@@clientName(
+  DestroyedStateProperties,
+  "PureStorageDestroyedStateProperties",
+  "csharp"
+);
+@@clientName(ActivateSaaSRequest.saasGuid, "SaaSId", "csharp");
+@@clientName(SaaSResourceDetailsResponse.saasId, "SaaSId", "csharp");
+@@clientName(VolumeGroupSnapshotListRequest.top, "MaxCount", "csharp");
 @@clientName(Versions.v1_preview, "V20241001Preview", "javascript");
 @@clientName(Versions.v2_preview, "V20241101Preview", "javascript");
 @@clientName(Versions.v1_stable, "V20241101", "javascript");

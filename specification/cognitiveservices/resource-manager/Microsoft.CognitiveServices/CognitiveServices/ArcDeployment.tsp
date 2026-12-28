@@ -97,6 +97,7 @@ interface ArcDeployments {
       /**
        * Whether to delete the Arc deployment even when its associated extension is disconnected. Defaults to false.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Arc deployment DELETE requests use force to allow deletion when the associated extension is disconnected."
       @added(Versions.v2026_11_15_preview)
       @query("force")
       force?: boolean = false;

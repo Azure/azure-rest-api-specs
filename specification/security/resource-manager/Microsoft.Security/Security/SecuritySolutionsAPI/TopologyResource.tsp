@@ -39,6 +39,7 @@ interface TopologyResources {
   /**
    * Gets a specific topology component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserve existing stable swagger operationId."
   @operationId("Topology_Get")
   get is ArmResourceRead<
@@ -58,6 +59,7 @@ interface TopologyResources {
   /**
    * Gets a list that allows to build a topology view of a subscription and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserve existing stable swagger operationId."
   @operationId("Topology_ListByHomeRegion")
   listByHomeRegion is Azure.ResourceManager.Extension.ListByTarget<

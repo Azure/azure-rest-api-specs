@@ -8,10 +8,12 @@ options:
     namespace: "Azure.ResourceManager.AppService"
     emitter-output-dir: "{output-dir}/sdk/websites/{namespace}"
     enable-wire-path-attribute: true
+    # Temporary: holds Azure.ResourceManager.AppService 1.6.0 at 2026-03-15 (Azure/azure-sdk-for-net#63545).
+    # Remove after 1.6.0 ships, before generating the .NET SDK for 2026-09-01.
+    api-version: "2026-03-15"
   "@azure-typespec/http-client-csharp-provisioning":
     namespace: "Azure.Provisioning.AppService"
     emitter-output-dir: "{output-dir}/sdk/websites/{namespace}"
-    api-version: "2025-03-01"
   "@azure-tools/typespec-autorest":
     omit-unreachable-types: true
     emitter-output-dir: "{project-root}"

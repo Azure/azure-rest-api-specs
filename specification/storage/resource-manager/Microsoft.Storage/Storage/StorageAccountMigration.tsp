@@ -33,6 +33,7 @@ interface StorageAccountMigrations {
   /**
    * Gets the status of the ongoing migration for the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getCustomerInitiatedMigration is ArmResourceRead<
     StorageAccountMigration,
     Error = ErrorResponse

@@ -307,6 +307,7 @@ model TilerInfo {
   /**
    * Bounds
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @minItems(4)
   @maxItems(4)
   @summary("Bounds")
@@ -348,52 +349,62 @@ model TilerInfo {
   /**
    * Driver
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   driver?: string;
 
   /**
    * Count
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   count?: int32;
 
   /**
    * Width
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   width?: int32;
 
   /**
    * Height
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   height?: int32;
 
   /**
    * Overviews
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   overviews?: int32[];
 
   /**
    * Scales
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   scales?: int32[];
 
   /**
    * Offsets
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   offsets?: int32[];
 
   /**
    * Colormap
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   colormap?: Record<string[]>;
 
   /**
    * Minzoom
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @encodedName("application/json", "minzoom")
   minZoom?: int32;
 
   /**
    * Maxzoom
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @encodedName("application/json", "maxzoom")
   maxZoom?: int32;
 
@@ -417,6 +428,7 @@ union BandMetadataElement {
 /**
  * NoDataType
  */
+#suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
 union NoDataType {
   string,
 

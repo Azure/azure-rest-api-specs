@@ -40,20 +40,25 @@ model WidgetSuite {
 }
 
 interface Widgets {
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the sample SDK method Widgets.getWidget."
   @doc("Fetch a Widget by name.")
   getWidget is ResourceRead<WidgetSuite>;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the sample SDK method Widgets.getWidgetOperationStatus."
   @doc("Gets status of a Widget operation.")
   getWidgetOperationStatus is GetResourceOperationStatus<WidgetSuite>;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the sample SDK method Widgets.createOrUpdateWidget."
   @doc("Creates or updates a Widget asynchronously.")
   @pollingOperation(Widgets.getWidgetOperationStatus)
   createOrUpdateWidget is StandardResourceOperations.LongRunningResourceCreateOrUpdate<WidgetSuite>;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the sample SDK method Widgets.deleteWidget."
   @doc("Delete a Widget asynchronously.")
   @pollingOperation(Widgets.getWidgetOperationStatus)
   deleteWidget is LongRunningResourceDelete<WidgetSuite>;
 
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the sample SDK method Widgets.listWidgets."
   @doc("List Widget resources")
   listWidgets is ResourceList<
     WidgetSuite,

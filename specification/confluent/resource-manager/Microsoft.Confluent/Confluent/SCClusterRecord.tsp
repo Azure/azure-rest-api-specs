@@ -46,6 +46,7 @@ interface SCClusterRecords {
   /**
    * Get cluster by Id
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   getClusterById is ArmResourceRead<
     SCClusterRecord,
@@ -55,6 +56,7 @@ interface SCClusterRecords {
   /**
    * Create confluent clusters
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is Azure.ResourceManager.Legacy.CreateOrReplaceSync<
     SCClusterRecord,
@@ -75,6 +77,7 @@ interface SCClusterRecords {
   /**
    * Lists of all the clusters in a environment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   listClusters is ArmResourceListByParent<
     SCClusterRecord,
@@ -98,6 +101,7 @@ interface SCClusterRecords {
   /**
    * Creates API key for a schema registry Cluster ID or Kafka Cluster ID under a environment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("Organization_CreateAPIKey")

@@ -39,6 +39,7 @@ interface SecuritySolutions {
   /**
    * Gets a specific Security Solution.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<SecuritySolution, Error = CloudError>;
 }
 

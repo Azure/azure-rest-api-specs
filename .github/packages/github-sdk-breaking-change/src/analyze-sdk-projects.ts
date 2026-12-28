@@ -72,6 +72,7 @@ export async function analyzeSdkProjects({
     analysisWorkflowUrl: workflowUrl,
     status: "success",
     projects: [],
+    HasUnsuppressedBreakingChange: true,
   };
   const azureSdkCli = join(azureSdkCliPath, process.platform === "win32" ? "azsdk.exe" : "azsdk");
   let azsdkOptions = undefined;
@@ -104,6 +105,7 @@ export async function analyzeSdkProjects({
           sdkPackage: "",
           analysisStatus: "skipped",
           breakingChanges: [],
+          HasUnsuppressedBreakingChange: false,
         });
         blocks.push(`**Analysis is skipped:** ${escapeMarkdown(message)}`);
         continue;
@@ -118,6 +120,7 @@ export async function analyzeSdkProjects({
           sdkPackage: "",
           analysisStatus: "skipped",
           breakingChanges: [],
+          HasUnsuppressedBreakingChange: false,
         });
         blocks.push(`**Analysis is skipped:** ${escapeMarkdown(message)}`);
         continue;
@@ -131,6 +134,7 @@ export async function analyzeSdkProjects({
           sdkPackage: "",
           analysisStatus: "skipped",
           breakingChanges: [],
+          HasUnsuppressedBreakingChange: false,
         });
         blocks.push(`**Analysis is skipped:** ${escapeMarkdown(message)}`);
         continue;
@@ -159,6 +163,7 @@ export async function analyzeSdkProjects({
           sdkPackage: "",
           analysisStatus: "failure",
           breakingChanges: [],
+          HasUnsuppressedBreakingChange: false,
         });
         blocks.push(`**Analysis failed:** ${escapeMarkdown(message)}`);
         continue;
@@ -186,6 +191,7 @@ export async function analyzeSdkProjects({
             sdkPackage: "",
             analysisStatus: "failure",
             breakingChanges: [],
+            HasUnsuppressedBreakingChange: false,
           });
           blocks.push(`**Analysis failed:** ${escapeMarkdown(message)}`);
           continue;
@@ -232,6 +238,7 @@ export async function analyzeSdkProjects({
           sdkPackage: "",
           analysisStatus: "failure",
           breakingChanges: [],
+          HasUnsuppressedBreakingChange: false,
         });
         continue;
       }
@@ -242,6 +249,7 @@ export async function analyzeSdkProjects({
             category: string;
             resolution?: string;
             originBreaks: string[];
+            suppressionStatus: "none" | "suppressed" | "partiallySuppressed";
           };
           return {
             id: toEightDigitId(typedChange.breakingChange),
@@ -249,6 +257,7 @@ export async function analyzeSdkProjects({
             category: typedChange.category,
             suggestedFix: typedChange.resolution ?? "",
             originBreaks: typedChange.originBreaks,
+            suppressionStatus: typedChange.suppressionStatus,
           };
         }) ?? [];
       if (breakingChangesResponse.result) {
@@ -267,8 +276,14 @@ export async function analyzeSdkProjects({
         sdkPackage: packageName,
         analysisStatus: "success",
         breakingChanges: breakingChanges,
+        HasUnsuppressedBreakingChange: breakingChanges.some(
+          (change) => change.suppressionStatus !== "suppressed",
+        ),
       });
     }
+    analyzeResult.HasUnsuppressedBreakingChange = analyzeResult.projects.some(
+      (project) => project.HasUnsuppressedBreakingChange,
+    );
     await writeFile(resultFilePath, `${JSON.stringify(analyzeResult, null, 2)}\n`);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

@@ -86,6 +86,7 @@ interface VirtualMachineInstances {
       ...QueryForceDelete;
 
       /** Whether to disable the VM from azure and also delete it from Vmm. */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing virtual machine instance DELETE requests use deleteFromHost to control whether the VM is also deleted from VMM."
       @query("deleteFromHost")
       deleteFromHost?: DeleteFromHost;
     },

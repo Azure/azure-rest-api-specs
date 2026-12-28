@@ -19,6 +19,7 @@ interface ServiceOperationGroup {
   /**
    * This API provides configuration details specific to given region/location at Subscription level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   @autoRoute
   regionConfiguration is ArmProviderActionSync<
     Request = RegionConfigurationRequest,
@@ -31,6 +32,7 @@ interface ServiceOperationGroup {
   /**
    * [DEPRECATED NOTICE: This operation will soon be removed]. This method validates the customer shipping address and provide alternate addresses if any.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   #deprecated "This operation will soon be removed"
   @autoRoute
   validateAddress is ArmProviderActionSync<
@@ -44,6 +46,7 @@ interface ServiceOperationGroup {
   /**
    * This method does all necessary pre-job creation validation under subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   @autoRoute
   validateInputs is ArmProviderActionSync<
     Request = ValidationRequest,
@@ -56,6 +59,7 @@ interface ServiceOperationGroup {
   /**
    * This method provides the list of available skus for the given subscription, resource group and location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/locations/{location}/availableSkus")
   @post
   @list
@@ -75,6 +79,7 @@ interface ServiceOperationGroup {
   /**
    * This API provides configuration details specific to given region/location at Resource group level.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/locations/{location}/regionConfiguration")
   @post
   regionConfigurationByResourceGroup(
@@ -93,6 +98,7 @@ interface ServiceOperationGroup {
   /**
    * This method does all necessary pre-job creation validation under resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ApiError for its error response."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBox/locations/{location}/validateInputs")
   @post
   validateInputsByResourceGroup(

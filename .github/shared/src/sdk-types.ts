@@ -159,10 +159,10 @@ export const sdkLabels = {
     buildFailed: undefined,
   },
   "azure-sdk-for-java": {
-    breakingChange: undefined,
-    breakingChangeApproved: undefined,
-    breakingChangeSuppression: undefined,
-    breakingChangeSuppressionApproved: undefined,
+    breakingChange: "BreakingChange-Java-Sdk",
+    breakingChangeApproved: "BreakingChange-Java-Sdk-Approved",
+    breakingChangeSuppression: "BreakingChange-Java-Sdk-Suppression",
+    breakingChangeSuppressionApproved: "BreakingChange-Java-Sdk-Suppression-Approved",
     buildFailed: undefined,
   },
   "azure-sdk-for-js": {
@@ -173,10 +173,10 @@ export const sdkLabels = {
     buildFailed: undefined,
   },
   "azure-sdk-for-net": {
-    breakingChange: undefined,
-    breakingChangeApproved: undefined,
-    breakingChangeSuppression: undefined,
-    breakingChangeSuppressionApproved: undefined,
+    breakingChange: "BreakingChange-Net-Sdk",
+    breakingChangeApproved: "BreakingChange-Net-Sdk-Approved",
+    breakingChangeSuppression: "BreakingChange-Net-Sdk-Suppression",
+    breakingChangeSuppressionApproved: "BreakingChange-Net-Sdk-Suppression-Approved",
     buildFailed: "auto-sdk-build-fix",
   },
   "azure-sdk-for-python": {

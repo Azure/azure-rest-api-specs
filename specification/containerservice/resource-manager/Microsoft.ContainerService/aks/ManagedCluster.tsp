@@ -339,6 +339,7 @@ interface ManagedClusters {
        * ignore-pod-disruption-budget=true to delete those pods on a node without considering Pod Disruption Budget
        */
       #suppress "@azure-tools/typespec-azure-core/casing-style" "Property name maintained for backward compatibility with existing API versions"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ManagedClusters.delete.ignore-pod-disruption-budget retains the ignore-pod-disruption-budget query parameter for DELETE operations; preserve wire compatibility."
       @added(Versions.v2026_09_02_preview)
       @query("ignore-pod-disruption-budget")
       `ignore-pod-disruption-budget`?: boolean;
@@ -604,6 +605,7 @@ interface ManagedClusters {
   /**
    * See [supported Kubernetes versions](https://docs.microsoft.com/azure/aks/supported-kubernetes-versions) for more details about the version lifecycle.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentPools.getAvailableAgentPoolVersions; renaming it would change the client API."
   @tag("AgentPools")
   @get
   @action("availableAgentPoolVersions")

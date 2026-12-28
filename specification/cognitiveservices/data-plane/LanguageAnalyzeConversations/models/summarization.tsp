@@ -21,6 +21,7 @@ model AnalyzeCustomConversationSummarizationTask
   kind: AnalyzeConversationLROTaskKind.CustomConversationalSummarizationTask;
 
   /** parameters */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   parameters?: CustomConversationSummarizationTaskParameters;
 }
 
@@ -31,6 +32,7 @@ model AnalyzeConversationSummarizationTask extends AnalyzeConversationLROTask {
   kind: AnalyzeConversationLROTaskKind.ConversationalSummarizationTask;
 
   /** parameters */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   parameters?: ConversationSummarizationTaskParameters;
 }
 
@@ -102,6 +104,7 @@ model AnalyzeConversationSummarizationResult
   kind: AnalyzeConversationResultsKind.ConversationalSummarizationResults;
 
   /** results */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   results: SummaryResult;
 }
 
@@ -150,9 +153,11 @@ model ConversationsSummaryResult {
 @added(Versions.v2023_04_01)
 model SummaryResultItem {
   /** aspect */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   aspect: string;
 
   /** text */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   text: string;
 
   /** Context list of the summary. */

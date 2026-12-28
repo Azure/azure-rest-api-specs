@@ -35,12 +35,14 @@ interface DscpConfigurations {
   /**
    * Gets a DSCP Configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DscpConfiguration")
   get is ArmResourceRead<DscpConfiguration, Error = CloudError>;
 
   /**
    * Creates or updates a DSCP Configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DscpConfiguration")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     DscpConfiguration,
@@ -52,6 +54,7 @@ interface DscpConfigurations {
   /**
    * Deletes a DSCP Configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("DscpConfiguration")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -66,12 +69,14 @@ interface DscpConfigurations {
   /**
    * Gets a DSCP Configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DscpConfigurations")
   list is ArmResourceListByParent<DscpConfiguration, Error = CloudError>;
 
   /**
    * Gets all dscp configurations in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DscpConfigurations")
   listAll is ArmListBySubscriptionWithResourceName<
     DscpConfiguration,

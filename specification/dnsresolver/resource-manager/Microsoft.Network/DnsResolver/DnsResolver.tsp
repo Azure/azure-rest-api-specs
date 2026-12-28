@@ -32,11 +32,13 @@ interface DnsResolvers {
   /**
    * Gets properties of a DNS resolver.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<DnsResolver, Error = CloudError>;
 
   /**
    * Creates or updates a DNS resolver.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     DnsResolver,
@@ -67,6 +69,7 @@ interface DnsResolvers {
   /**
    * Updates a DNS resolver.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     DnsResolver,
@@ -84,6 +87,7 @@ interface DnsResolvers {
   /**
    * Deletes a DNS resolver. WARNING: This operation cannot be undone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     DnsResolver,
@@ -104,6 +108,7 @@ interface DnsResolvers {
   /**
    * Lists DNS resolvers within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     DnsResolver,
     Parameters = {
@@ -119,6 +124,7 @@ interface DnsResolvers {
   /**
    * Lists DNS resolvers in all resource groups of a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscription<
     DnsResolver,
     Parameters = {

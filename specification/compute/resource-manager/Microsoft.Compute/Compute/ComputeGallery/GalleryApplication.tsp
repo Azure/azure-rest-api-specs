@@ -31,11 +31,13 @@ interface GalleryApplications {
   /**
    * Retrieves information about a gallery Application Definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<GalleryApplication>;
 
   /**
    * Create or update a gallery Application Definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
@@ -57,6 +59,7 @@ interface GalleryApplications {
   /**
    * Update a gallery Application Definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
     GalleryApplication,
@@ -69,6 +72,7 @@ interface GalleryApplications {
   /**
    * Delete a gallery Application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   delete is ComputeResourceDeleteAsync<
     GalleryApplication,
@@ -81,6 +85,7 @@ interface GalleryApplications {
   /**
    * List gallery Application Definitions in a gallery.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByGallery is ComputeResourceListByParent<
     GalleryApplication,
     Response = ArmResponse<GalleryApplicationList>

@@ -30,6 +30,7 @@ interface ResourceGuardProxyBaseResources {
   /**
    * Returns the ResourceGuardProxy object associated with the vault, and that matches the name in the request
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     Resource = ResourceGuardProxyBaseResource,
     Error = CloudError
@@ -38,6 +39,7 @@ interface ResourceGuardProxyBaseResources {
   /**
    * Creates or Updates a ResourceGuardProxy
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ResourceGuardProxyBaseResource,
@@ -48,6 +50,7 @@ interface ResourceGuardProxyBaseResources {
   /**
    * Deletes the ResourceGuardProxy
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<
     Resource = ResourceGuardProxyBaseResource,
     Error = CloudError
@@ -56,6 +59,7 @@ interface ResourceGuardProxyBaseResources {
   /**
    * Returns the list of ResourceGuardProxies associated with the vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   list is ArmResourceListByParent<
     ResourceGuardProxyBaseResource,
@@ -66,6 +70,7 @@ interface ResourceGuardProxyBaseResources {
   /**
    * UnlockDelete call for ResourceGuardProxy, executed before one can delete it
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   unlockDelete is ArmResourceActionSync<
     ResourceGuardProxyBaseResource,
     UnlockDeleteRequest,

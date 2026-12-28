@@ -36,11 +36,13 @@ interface Eventhubs {
   /**
    * Gets an Event Hubs description for the specified Event Hub.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<Eventhub, Error = ErrorResponse>;
 
   /**
    * Creates or updates a new Event Hub as a nested resource within a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Existing PUT operation response codes match the original OpenAPI specification. Changing would be a breaking change for existing clients."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Eventhub,
@@ -51,11 +53,13 @@ interface Eventhubs {
   /**
    * Deletes an Event Hub from the specified Namespace and resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<Eventhub, Error = ErrorResponse>;
 
   /**
    * Gets all the Event Hubs in a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByNamespace is ArmResourceListByParent<
     Eventhub,
     Parameters = {

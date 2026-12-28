@@ -117,6 +117,7 @@ interface DefenderForStorageSettings {
   /**
    * Gets the Defender for Storage settings for the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DefenderForStorage")
   get is DefenderForStorageSettingsOps.Read<
     DefenderForStorageSetting,
@@ -125,6 +126,7 @@ interface DefenderForStorageSettings {
   /**
    * Creates or updates the Defender for Storage settings on a specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DefenderForStorage")
   create is DefenderForStorageSettingsOps.CreateOrUpdateSync<
     DefenderForStorageSetting,
@@ -134,6 +136,7 @@ interface DefenderForStorageSettings {
   /**
    * Lists the Defender for Storage settings for the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DefenderForStorage")
   list is DefenderForStorageSettingsOps.List<
     DefenderForStorageSetting,
@@ -144,6 +147,7 @@ interface DefenderForStorageSettings {
   /**
    * Cancels a Defender for Storage malware scan for the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "The legacy ExtensionOperations.ActionSync template registers actions in the list-operation collection, so the CRUD/list response rule also checks this POST action. Cancellation intentionally returns MalwareScan rather than the parent DefenderForStorageSetting."
   @tag("DefenderForStorage")
   @tag("Antimalware")
@@ -161,6 +165,7 @@ interface DefenderForStorageSettings {
    */
   // Declare the action inline so only its optional body is added in 2026-01-01-preview.
   // Keep the legacy path parameters to preserve resourceId scope naming and route assembly.
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DefenderForStorage")
   @tag("Antimalware")
   @tag("Scan")
@@ -196,6 +201,7 @@ interface DefenderForStorageSettings {
   /**
    * Gets the Defender for Storage malware scan for the specified storage resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("DefenderForStorage")
   @tag("Antimalware")
   @tag("Scan")

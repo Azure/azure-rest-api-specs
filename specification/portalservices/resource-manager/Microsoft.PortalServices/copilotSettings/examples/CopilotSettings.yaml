@@ -1,0 +1,99 @@
+$namespace: Microsoft.PortalServices
+
+CopilotSettings.createOrUpdate:
+  - title: Create a new Copilot settings or update an existing one
+    id: CopilotSettings_CreateOrUpdate
+    request:
+      query:
+        name: default
+      body:
+        properties:
+          accessControlEnabled: true
+    responses:
+      200:
+        body:
+          properties:
+            accessControlEnabled: true
+          id: /providers/Microsoft.Portal/copilotSettings/default
+          name: default
+          type: Microsoft.PortalServices/copilotSettings
+      201:
+        body:
+          properties:
+            accessControlEnabled: true
+          id: /providers/Microsoft.Portal/copilotSettings/default
+          name: default
+          type: Microsoft.PortalServices/copilotSettings
+CopilotSettings.delete:
+  - title: Delete Copilot Settings
+    id: CopilotSettings_Delete
+    request:
+      query:
+        name: default
+    responses:
+      200: {}
+      204: {}
+CopilotSettings.get:
+  - title: Get Copilot Settings
+    id: CopilotSettings_Get
+    request:
+      query:
+        name: default
+    responses:
+      200:
+        body:
+          properties:
+            accessControlEnabled: true
+          id: /providers/Microsoft.Portal/copilotSettings/default
+          name: default
+          type: Microsoft.PortalServices/copilotSettings
+CopilotSettings.update:
+  - title: Update Copilot Settings
+    id: CopilotSettings_Update
+    request:
+      query:
+        name: default
+      body:
+        properties:
+          accessControlEnabled: true
+    responses:
+      200:
+        body:
+          properties:
+            accessControlEnabled: true
+          id: /providers/Microsoft.Portal/copilotSettings/default
+          name: default
+          type: Microsoft.PortalServices/copilotSettings
+Operations.list:
+  - title: List the operations for the Microsoft.PortalServices provider.
+    id: Operations_List
+    request: {}
+    responses:
+      200:
+        body:
+          value:
+            - name: Microsoft.PortalServices/copilotSettings/read
+              display:
+                provider: Azure Portal
+                resource: CopilotSettings
+                operation: Read copilotsettings
+                description: Read copilotsettings
+            - name: Microsoft.PortalServices/copilotSettings/write
+              display:
+                provider: Azure Portal
+                resource: CopilotSettings
+                operation: Update copilotsettings
+                description: Update copilotsettings
+            - name: Microsoft.PortalServices/copilotSettings/delete
+              display:
+                provider: Azure Portal
+                resource: CopilotSettings
+                operation: Delete copilotsettings
+                description: Delete copilotsettings
+            - isDataAction: true
+              name: Microsoft.PortalServices/copilotSettings/conversations/action
+              display:
+                provider: Azure Portal
+                resource: CopilotSettings
+                operation: Conversations
+                description: Conversations

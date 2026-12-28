@@ -68,6 +68,7 @@ interface VnetGateways {
   /**
    * Description for Get a Virtual Network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a Virtual Network gateway.")
   getVnetGateway is VnetGatewayOps.Read<
     VnetGateway,
@@ -77,6 +78,7 @@ interface VnetGateways {
   /**
    * Description for Update a Virtual Network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Update a Virtual Network gateway.")
   updateVnetGateway is VnetGatewayOps.CreateOrUpdateSync<
@@ -128,6 +130,7 @@ interface VnetGatewayOperationGroup {
   /**
    * Description for Gets an app's Virtual Network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets an app's Virtual Network gateway.")
   getVnetConnectionGatewaySlot is VnetGatewayOperationGroupOps.Read<
     VnetGateway,
@@ -138,6 +141,7 @@ interface VnetGatewayOperationGroup {
   /**
    * Description for Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).")
   createOrUpdateVnetConnectionGatewaySlot is VnetGatewayOperationGroupOps.CreateOrUpdateSync<
@@ -149,6 +153,7 @@ interface VnetGatewayOperationGroup {
   /**
    * Description for Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).")
   @patch(#{ implicitOptionality: false })
   updateVnetConnectionGatewaySlot is VnetGatewayOperationGroupOps.CustomPatchSync<
@@ -195,6 +200,7 @@ interface VnetConnectionGatewayOperationGroup {
   /**
    * Description for Gets an app's Virtual Network gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse and returns HTTP 404 without an error response body."
   @summary("Gets an app's Virtual Network gateway.")
   getVnetConnectionGateway is VnetConnectionGatewayOperationGroupOps.Read<
     VnetGateway,
@@ -205,6 +211,7 @@ interface VnetConnectionGatewayOperationGroup {
   /**
    * Description for Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).")
   createOrUpdateVnetConnectionGateway is VnetConnectionGatewayOperationGroupOps.CreateOrUpdateSync<
@@ -216,6 +223,7 @@ interface VnetConnectionGatewayOperationGroup {
   /**
    * Description for Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Adds a gateway to a connected Virtual Network (PUT) or updates it (PATCH).")
   @patch(#{ implicitOptionality: false })
   updateVnetConnectionGateway is VnetConnectionGatewayOperationGroupOps.CustomPatchSync<

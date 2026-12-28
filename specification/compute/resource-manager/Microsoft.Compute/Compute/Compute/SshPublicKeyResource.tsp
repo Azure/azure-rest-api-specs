@@ -30,6 +30,7 @@ interface SshPublicKeyResources {
   /**
    * Retrieves information about an SSH public key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("SshPublicKeys_Get")
   get is ComputeResourceRead<SshPublicKeyResource>;
@@ -37,6 +38,7 @@ interface SshPublicKeyResources {
   /**
    * Creates a new SSH public key resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("SshPublicKeys_Create")
   create is ComputeResourceCreateOrReplaceSync<SshPublicKeyResource>;
@@ -44,6 +46,7 @@ interface SshPublicKeyResources {
   /**
    * Updates a new SSH public key resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @patch(#{ implicitOptionality: false })
   @operationId("SshPublicKeys_Update")
@@ -55,6 +58,7 @@ interface SshPublicKeyResources {
   /**
    * Delete an SSH public key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
   @operationId("SshPublicKeys_Delete")
@@ -63,6 +67,7 @@ interface SshPublicKeyResources {
   /**
    * Lists all of the SSH public keys in the specified resource group. Use the nextLink property in the response to get the next page of SSH public keys.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("SshPublicKeys_ListByResourceGroup")
   listByResourceGroup is ComputeResourceListByParent<
@@ -73,6 +78,7 @@ interface SshPublicKeyResources {
   /**
    * Lists all of the SSH public keys in the subscription. Use the nextLink property in the response to get the next page of SSH public keys.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("SshPublicKeys_ListBySubscription")
   listBySubscription is ComputeListBySubscription<
@@ -83,6 +89,7 @@ interface SshPublicKeyResources {
   /**
    * Generates and returns a public/private key pair and populates the SSH public key resource with the public key. The length of the key will be 3072 bits. This operation can only be performed once per SSH public key resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   @operationId("SshPublicKeys_GenerateKeyPair")
   generateKeyPair is ComputeResourceActionSync<

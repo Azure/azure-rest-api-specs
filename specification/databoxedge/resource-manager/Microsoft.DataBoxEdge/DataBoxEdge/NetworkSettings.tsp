@@ -31,6 +31,7 @@ interface Devices {
   /**
    * Gets the network settings of the specified Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getNetworkSettings is ArmResourceRead<NetworkSettings, Error = CloudError>;
 }
 

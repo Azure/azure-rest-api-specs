@@ -43,6 +43,7 @@ interface TrafficManagerGeographicHierarchies {
   /**
    * Gets the default Geographic Hierarchy used by the Geographic traffic routing method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDefault is TrafficManagerGeographicHierarchyOps.Read<TrafficManagerGeographicHierarchy>;
 }
 

@@ -37,6 +37,7 @@ interface ExpressRouteProviderPorts {
   /**
    * Retrieves detail of a provider port.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("ExpressRouteProviderPort")
   expressRouteProviderPort is ArmResourceRead<
@@ -48,6 +49,7 @@ interface ExpressRouteProviderPorts {
   /**
    * Retrieves all the ExpressRouteProviderPorts in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Legacy.ArmListSinglePageByParent<
     ExpressRouteProviderPort,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

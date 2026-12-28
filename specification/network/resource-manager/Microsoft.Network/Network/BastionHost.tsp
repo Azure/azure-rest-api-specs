@@ -54,11 +54,13 @@ interface BastionHosts {
   /**
    * Gets the specified Bastion Host.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<BastionHost, Error = CloudError>;
 
   /**
    * Creates or updates the specified Bastion Host.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     BastionHost,
     Error = CloudError
@@ -67,6 +69,7 @@ interface BastionHosts {
   /**
    * Updates Tags or identity for BastionHost resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Rename of previous updateTags operation which uses a legacy async polling pattern"
   @added(Versions.v2026_01_01)
   @sharedRoute
@@ -83,6 +86,7 @@ interface BastionHosts {
   /**
    * Updates Tags for BastionHost resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @removed(Versions.v2026_01_01)
   @sharedRoute
@@ -98,6 +102,7 @@ interface BastionHosts {
   /**
    * Deletes the specified Bastion Host.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     BastionHost,
@@ -111,6 +116,7 @@ interface BastionHosts {
   /**
    * Lists all Bastion Hosts in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     BastionHost,
     Error = CloudError
@@ -119,6 +125,7 @@ interface BastionHosts {
   /**
    * Lists all Bastion Hosts in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscriptionWithResourceName<
     BastionHost,
     OverrideResourceName = "BastionHost",
@@ -128,6 +135,7 @@ interface BastionHosts {
   /**
    * Creates a Bastion Shareable Links for all the VMs specified in the request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("PutBastionShareableLink")
   @tag("BastionHosts")
@@ -144,6 +152,7 @@ interface BastionHosts {
   /**
    * Deletes the Bastion Shareable Links for all the VMs specified in the request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("DeleteBastionShareableLink")
   @tag("BastionHosts")
@@ -163,6 +172,7 @@ interface BastionHosts {
   /**
    * Deletes the Bastion Shareable Links for all the tokens specified in the request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("DeleteBastionShareableLinkByToken")
   @tag("BastionHosts")
@@ -179,6 +189,7 @@ interface BastionHosts {
   /**
    * Return the Bastion Shareable Links for all the VMs specified in the request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("GetBastionShareableLink")
   @tag("BastionHosts")
@@ -195,6 +206,7 @@ interface BastionHosts {
   /**
    * Returns the list of currently active sessions on the Bastion.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("GetActiveSessions")
   @list
@@ -208,6 +220,7 @@ interface BastionHosts {
   /**
    * Returns the list of currently active sessions on the Bastion.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("DisconnectActiveSessions")
   @list

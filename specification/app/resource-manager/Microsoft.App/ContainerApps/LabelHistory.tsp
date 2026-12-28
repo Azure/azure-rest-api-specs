@@ -106,18 +106,21 @@ interface ContainerAppsLabelHistoryPreview {
   /**
    * Gets the revision history associated with a Container App label.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the history of a label.")
   getLabelHistory is LabelHistoryPreviewOps.Read<LabelHistoryPreview>;
 
   /**
    * Deletes the revision history associated with a Container App label.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete the history of a label.")
   deleteLabelHistory is LabelHistoryPreviewOps.DeleteSync<LabelHistoryPreview>;
 
   /**
    * Lists the label revision histories for a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the Label History for a given Container App.")
   listLabelHistory is LabelHistoryPreviewOps.List<
     LabelHistoryPreview,
@@ -138,18 +141,21 @@ interface ContainerAppsLabelHistory {
   /**
    * Gets the revision history associated with a Container App label.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the history of a label.")
   getLabelHistory is LabelHistoryOps.Read<LabelHistory>;
 
   /**
    * Deletes the revision history associated with a Container App label.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete the history of a label.")
   deleteLabelHistory is LabelHistoryOps.DeleteSync<LabelHistory>;
 
   /**
    * Lists the label revision histories for a Container App.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the Label History for a given Container App.")
   listLabelHistory is LabelHistoryOps.List<
     LabelHistory,

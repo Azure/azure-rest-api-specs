@@ -43,11 +43,13 @@ interface WebTests {
   /**
    * Get a specific Application Insights web test definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   get is ArmResourceRead<WebTest, Error = never>;
 
   /**
    * Creates or updates an Application Insights web test definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     WebTest,
@@ -58,6 +60,7 @@ interface WebTests {
   /**
    * Updates the tags associated with an Application Insights web test.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     WebTest,
@@ -68,11 +71,13 @@ interface WebTests {
   /**
    * Deletes an Application Insights web test.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   delete is ArmResourceDeleteSync<WebTest, Error = never>;
 
   /**
    * Get all Application Insights web tests defined for the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   listByResourceGroup is ArmResourceListByParent<
     WebTest,
     Response = webTestListResult,
@@ -82,6 +87,7 @@ interface WebTests {
   /**
    * Get all Application Insights web test definitions for the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   list is ArmListBySubscription<
     WebTest,
     Response = webTestListResult,

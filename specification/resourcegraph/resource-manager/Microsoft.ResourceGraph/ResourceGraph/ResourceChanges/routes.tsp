@@ -15,6 +15,7 @@ namespace ResourceChanges;
 /**
  * List changes to a resource for a given time interval.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceGraphCommon.ErrorResponse for its error response."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "For backward compatibility"
 @autoRoute
 @tag("Changes")
@@ -26,6 +27,7 @@ op resourceChanges is ArmProviderActionSync<
 /**
  * Get resource change details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceGraphCommon.ErrorResponse for its error response."
 @autoRoute
 @tag("Changes")
 op resourceChangeDetails is ArmProviderActionSync<
