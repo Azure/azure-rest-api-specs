@@ -1345,10 +1345,11 @@ model ResourceUpdate {
 /**
  * The minimum RSA key size, in bits, for TPM-backed machine identity keys. If omitted on creation, the service uses 2048. If omitted when updating an existing machine, the stored value is preserved.
  */
-#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "The service rejects any value other than 2048, 3072, or 4096."
-#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "The stable service contract is a closed numeric enum and this project does not enable experimental union inheritance."
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Numeric union; this project does not enable experimental union inheritance."
 @added(Versions.v2026_12_01)
 union MinimumIdentityKeySize {
+  int32,
+
   @doc("Allows 2048-bit, 3072-bit, and 4096-bit keys.")
   Bits2048: 2048,
 
