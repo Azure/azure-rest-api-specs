@@ -1,0 +1,19 @@
+parameters:
+  service-dir:
+    default: sdk/resources
+emit:
+  - "@azure-typespec/http-client-csharp-mgmt"
+options:
+  "@azure-typespec/http-client-csharp-mgmt":
+    namespace: Azure.ResourceManager.Resources
+    emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
+    api-version:
+      DeploymentScriptsClient: "2023-08-01"
+      Microsoft:
+        Resources: "2025-04-01"
+      DataBoundariesClient: "2024-08-01"
+    enable-wire-path-attribute: true
+linter:
+  extends:
+    - "@azure-tools/typespec-azure-rulesets/resource-manager"
+    - "@azure-tools/typespec-azure-rulesets/client-sdk"

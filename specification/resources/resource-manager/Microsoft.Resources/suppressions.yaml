@@ -1,0 +1,14 @@
+- tool: TypeSpecValidation
+  paths:
+    - tspconfig.yaml
+  rules:
+    - SdkTspConfigValidation
+  sub-rules:
+    - options.@azure-tools/typespec-java.*
+    - options.@azure-tools/typespec-python.*
+    - options.@azure-tools/typespec-ts.*
+    - options.@azure-tools/typespec-go.*
+  reason: >
+    This combined project preserves the existing .NET Resources SDK, which spans
+    resources, deployment scripts, and data boundaries. Other languages continue
+    to generate from the individual service projects.
