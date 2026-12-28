@@ -39,7 +39,7 @@ alias PrivateEndpointConnectionLegacyOps = Azure.ResourceManager.Legacy.LegacyOp
     @key
     privateEndpointConnectionName: string;
   },
-  ResourceName = "ApiManagementServiceResourcePrivateEndpointConnection"
+  ResourceName = "ApiManagementPrivateEndpointConnection"
 >;
 
 @armResourceOperations

@@ -1449,6 +1449,12 @@ enum GatewayRegenerateKeyType {
   "ApiManagementPrivateEndpointConnection",
   "csharp"
 );
+@@clientOption(
+  PrivateEndpointConnections.getByName,
+  "resource-name",
+  "ApiManagementPrivateEndpointConnection",
+  "csharp"
+);
 @@clientName(ApiVersionSetCollection, "ApiVersionSetListResult", "csharp");
 @@clientName(
   AccessInformationCreateParameters,
