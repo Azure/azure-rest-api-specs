@@ -45447,16 +45447,16 @@
           "response.video.delta",
           "response.system_tool_arguments.delta",
           "response.system_tool_arguments.done",
+          "input_collection.status",
+          "session.handoff.started",
+          "session.handoff.completed",
+          "session.handoff.aborted",
           "system_tool_preparation.in_progress",
           "system_tool_preparation.completed",
           "system_tool_preparation.failed",
           "response.system_tool.in_progress",
           "response.system_tool.completed",
-          "response.system_tool.failed",
-          "input_collection.status",
-          "session.handoff.started",
-          "session.handoff.completed",
-          "session.handoff.aborted"
+          "response.system_tool.failed"
         ],
         "x-ms-foundry-meta": {
           "conditional_previews": [
@@ -95623,12 +95623,6 @@
             "response.function_call_arguments.done": "#/components/schemas/OpenAI.RealtimeServerEventResponseFunctionCallArgumentsDone",
             "response.system_tool_arguments.delta": "#/components/schemas/VoiceAgentServerEventSystemToolArgumentsDelta",
             "response.system_tool_arguments.done": "#/components/schemas/VoiceAgentServerEventSystemToolArgumentsDone",
-            "system_tool_preparation.in_progress": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationInProgress",
-            "system_tool_preparation.completed": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationCompleted",
-            "system_tool_preparation.failed": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationFailed",
-            "response.system_tool.in_progress": "#/components/schemas/VoiceAgentServerEventSystemToolInProgress",
-            "response.system_tool.completed": "#/components/schemas/VoiceAgentServerEventSystemToolCompleted",
-            "response.system_tool.failed": "#/components/schemas/VoiceAgentServerEventSystemToolFailed",
             "input_collection.status": "#/components/schemas/VoiceAgentServerEventInputCollectionStatus",
             "response.mcp_call_arguments.delta": "#/components/schemas/OpenAI.RealtimeServerEventResponseMCPCallArgumentsDelta",
             "response.mcp_call_arguments.done": "#/components/schemas/OpenAI.RealtimeServerEventResponseMCPCallArgumentsDone",
@@ -95657,6 +95651,12 @@
             "response.animation_viseme.delta": "#/components/schemas/VoiceAgentServerEventResponseAnimationVisemeDelta",
             "response.animation_viseme.done": "#/components/schemas/VoiceAgentServerEventResponseAnimationVisemeDone",
             "response.video.delta": "#/components/schemas/VoiceAgentServerEventResponseVideoDelta",
+            "system_tool_preparation.in_progress": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationInProgress",
+            "system_tool_preparation.completed": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationCompleted",
+            "system_tool_preparation.failed": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationFailed",
+            "response.system_tool.in_progress": "#/components/schemas/VoiceAgentServerEventSystemToolInProgress",
+            "response.system_tool.completed": "#/components/schemas/VoiceAgentServerEventSystemToolCompleted",
+            "response.system_tool.failed": "#/components/schemas/VoiceAgentServerEventSystemToolFailed",
             "conversation.created": "#/components/schemas/OpenAI.RealtimeServerEventConversationCreated",
             "input_audio_buffer.dtmf_event_received": "#/components/schemas/OpenAI.RealtimeServerEventInputAudioBufferDtmfEventReceived",
             "error": "#/components/schemas/OpenAI.RealtimeServerEventRealtimeServerEventError",
@@ -123730,8 +123730,8 @@
           "language": {
             "type": "string",
             "minLength": 2,
-            "pattern": "\\S",
-            "description": "BCP 47 language tag of the name list, not the caller's language. Defaults to `en`. The service uses spelling-based matching when phonetic matching is unavailable.",
+            "pattern": "^(?:[A-Za-z]{2,8}(?:-(?:[0-9A-WY-Za-wy-z]-)?[A-Za-z0-9]{2,8})*(?:-[xX](?:-[A-Za-z0-9]{1,8})+)?|[xX](?:-[A-Za-z0-9]{1,8})+|[iI]-[A-Za-z]{3,8})$",
+            "description": "BCP 47 language tag of the name list, not the caller's language. Defaults to `en`.\nThe pattern checks subtag structure. The service validates the full tag, including grandfathered tags\nand duplicate variants or extension singletons. Each subtag is at most eight characters.\nThe service uses spelling-based matching when phonetic matching is unavailable.",
             "default": "en"
           },
           "default_max_choices": {
@@ -124372,24 +124372,6 @@
             "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolArgumentsDone"
           },
           {
-            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationInProgress"
-          },
-          {
-            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationCompleted"
-          },
-          {
-            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationFailed"
-          },
-          {
-            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolInProgress"
-          },
-          {
-            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolCompleted"
-          },
-          {
-            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolFailed"
-          },
-          {
             "$ref": "#/components/schemas/VoiceAgentServerEventInputCollectionStatus"
           },
           {
@@ -124484,6 +124466,24 @@
           },
           {
             "$ref": "#/components/schemas/VoiceAgentServerEventSessionHandoffAborted"
+          },
+          {
+            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationInProgress"
+          },
+          {
+            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationCompleted"
+          },
+          {
+            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolPreparationFailed"
+          },
+          {
+            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolInProgress"
+          },
+          {
+            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolCompleted"
+          },
+          {
+            "$ref": "#/components/schemas/VoiceAgentServerEventSystemToolFailed"
           }
         ],
         "description": "A stable v1 message sent by the service over a voice-agent transport. In WebSocket transport mode, messages are JSON text frames on the WebSocket. In WebRTC transport mode, JSON event messages are exchanged over the peer-to-peer data channel while the signaling WebSocket carries only SDP.",
@@ -126646,12 +126646,12 @@
               "end_conversation",
               "language_detection",
               "digit_recognition",
-              "name_lookup",
               "transfer",
               "collect_sms",
               "collect_dtmf",
               "send_dtmf",
-              "send_sms"
+              "send_sms",
+              "name_lookup"
             ]
           }
         ],

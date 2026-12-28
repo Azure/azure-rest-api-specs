@@ -43,19 +43,18 @@ namespace Azure.AI.ProjectsInternal {
     @doc("The complete model-generated system-tool arguments, not a provider outcome.")
     response_system_tool_arguments_done: "response.system_tool_arguments.done",
 
-    system_tool_preparation_in_progress: "system_tool_preparation.in_progress",
-    system_tool_preparation_completed: "system_tool_preparation.completed",
-    system_tool_preparation_failed: "system_tool_preparation.failed",
-    response_system_tool_in_progress: "response.system_tool.in_progress",
-    response_system_tool_completed: "response.system_tool.completed",
-    response_system_tool_failed: "response.system_tool.failed",
-
     @doc("An asynchronous collection or telephony-operation outcome.")
     input_collection_status: "input_collection.status",
 
     session_handoff_started: "session.handoff.started",
     session_handoff_completed: "session.handoff.completed",
     session_handoff_aborted: "session.handoff.aborted",
+    system_tool_preparation_in_progress: "system_tool_preparation.in_progress",
+    system_tool_preparation_completed: "system_tool_preparation.completed",
+    system_tool_preparation_failed: "system_tool_preparation.failed",
+    response_system_tool_in_progress: "response.system_tool.in_progress",
+    response_system_tool_completed: "response.system_tool.completed",
+    response_system_tool_failed: "response.system_tool.failed",
   }
 
   #suppress "@azure-tools/typespec-autorest/union-unsupported" "A WebSocket message may be sent by either the client or the server."
@@ -240,13 +239,6 @@ namespace Azure.AI.Projects {
     @doc("The complete model-generated system-tool arguments, not a provider outcome.")
     response_system_tool_arguments_done: VoiceAgentServerEventSystemToolArgumentsDone,
 
-    system_tool_preparation_in_progress: VoiceAgentServerEventSystemToolPreparationInProgress,
-    system_tool_preparation_completed: VoiceAgentServerEventSystemToolPreparationCompleted,
-    system_tool_preparation_failed: VoiceAgentServerEventSystemToolPreparationFailed,
-    response_system_tool_in_progress: VoiceAgentServerEventSystemToolInProgress,
-    response_system_tool_completed: VoiceAgentServerEventSystemToolCompleted,
-    response_system_tool_failed: VoiceAgentServerEventSystemToolFailed,
-
     @doc("An asynchronous collection or telephony-operation outcome.")
     input_collection_status: VoiceAgentServerEventInputCollectionStatus,
 
@@ -281,6 +273,12 @@ namespace Azure.AI.Projects {
     session_handoff_started: VoiceAgentServerEventSessionHandoffStarted,
     session_handoff_completed: VoiceAgentServerEventSessionHandoffCompleted,
     session_handoff_aborted: VoiceAgentServerEventSessionHandoffAborted,
+    system_tool_preparation_in_progress: VoiceAgentServerEventSystemToolPreparationInProgress,
+    system_tool_preparation_completed: VoiceAgentServerEventSystemToolPreparationCompleted,
+    system_tool_preparation_failed: VoiceAgentServerEventSystemToolPreparationFailed,
+    response_system_tool_in_progress: VoiceAgentServerEventSystemToolInProgress,
+    response_system_tool_completed: VoiceAgentServerEventSystemToolCompleted,
+    response_system_tool_failed: VoiceAgentServerEventSystemToolFailed,
   }
 
   @doc("An animation output produced by a voice-agent session.")

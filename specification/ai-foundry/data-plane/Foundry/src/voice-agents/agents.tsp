@@ -737,9 +737,14 @@ model VoiceAgentNameLookupSystemTool extends VoiceAgentSystemTool {
   @doc("The dataset name and pinned version, for example `employees` and `7`. Both must be nonblank and at most 255 characters each. The service rejects `latest` regardless of case.")
   dataset: VersionedDatasetReference;
 
-  @doc("BCP 47 language tag of the name list, not the caller's language. Defaults to `en`. The service uses spelling-based matching when phonetic matching is unavailable.")
+  @doc("""
+    BCP 47 language tag of the name list, not the caller's language. Defaults to `en`.
+    The pattern checks subtag structure. The service validates the full tag, including grandfathered tags
+    and duplicate variants or extension singletons. Each subtag is at most eight characters.
+    The service uses spelling-based matching when phonetic matching is unavailable.
+    """)
   @minLength(2)
-  @pattern("\\S")
+  @pattern("^(?:[A-Za-z]{2,8}(?:-(?:[0-9A-WY-Za-wy-z]-)?[A-Za-z0-9]{2,8})*(?:-[xX](?:-[A-Za-z0-9]{1,8})+)?|[xX](?:-[A-Za-z0-9]{1,8})+|[iI]-[A-Za-z]{3,8})$")
   language?: string = "en";
 
   @doc("Maximum number of people to return when the model omits `max_choices` on an invocation. Defaults to 3.")
@@ -761,9 +766,6 @@ union VoiceAgentSystemToolName {
   @doc("Retrieves the unchanged transcript of the last user audio turn.")
   digit_recognition: "digit_recognition",
 
-  @doc("Finds people by spoken name in a project dataset.")
-  name_lookup: "name_lookup",
-
   @doc("Requests a transfer to an explicitly configured logical target.")
   transfer: "transfer",
 
@@ -778,6 +780,9 @@ union VoiceAgentSystemToolName {
 
   @doc("Sends a text message from the Agent's SMS-capable number.")
   send_sms: "send_sms",
+
+  @doc("Finds people by spoken name in a project dataset.")
+  name_lookup: "name_lookup",
 }
 
 @doc("Bare session variable name, such as `verification_code`, without a namespace or braces. Tool arguments reference it with `{{name}}`.")
