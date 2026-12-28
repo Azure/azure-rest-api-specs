@@ -19816,6 +19816,32 @@
         ]
       }
     },
+    "ConnectivityConfig": {
+      "type": "object",
+      "description": "Connectivity configuration for the EdgeConnector.",
+      "properties": {
+        "tunnelType": {
+          "$ref": "#/definitions/TunnelType",
+          "description": "How connectivity is established. Starting value: direct."
+        },
+        "customLocationId": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "ARM resource ID of the Custom Location where the RP projects CRDs.",
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.ExtendedLocation/customLocations"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "tunnelType",
+        "customLocationId"
+      ]
+    },
     "ConnectivityState": {
       "type": "string",
       "description": "Connectivity state of the EdgeConnector.",
@@ -20895,7 +20921,7 @@
       "description": "EdgeConnectorProperties defines the resource properties.",
       "properties": {
         "connectivity": {
-          "$ref": "#/definitions/PatchConnectivityConfig",
+          "$ref": "#/definitions/ConnectivityConfig",
           "description": "Connectivity configuration."
         },
         "description": {
@@ -30973,7 +30999,7 @@
         },
         "isMatchConfigurationUpdated": {
           "$ref": "#/definitions/BooleanEnumProperty",
-          "description": "Match configuration update types. If the configuration type is not provided, then both static and dynamic match configurations will be updated."
+          "description": "Controls whether user-provided updates to matchConfigurations are applied to the Network Tap Rule. When set to True, the updates are applied. When set to False or omitted, the updates are ignored."
         },
         "matchConfigurations": {
           "type": "array",
@@ -31025,7 +31051,7 @@
         },
         "isMatchConfigurationUpdated": {
           "$ref": "#/definitions/BooleanEnumProperty",
-          "description": "Match configuration update types. If the configuration type is not provided, then both static and dynamic match configurations will be updated."
+          "description": "Controls whether user-provided updates to matchConfigurations are applied to the Network Tap Rule. When set to True, the updates are applied. When set to False or omitted, the updates are ignored."
         },
         "matchConfigurations": {
           "type": "array",

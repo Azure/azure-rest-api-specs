@@ -107,7 +107,22 @@ model EdgeConnectorPatch {
 @doc("EdgeConnectorProperties defines the resource properties.")
 @added(Versions.v2026_01_15_preview)
 model EdgeConnectorProperties {
-  ...EdgeConnectorPatchableProperties;
+  @doc("How the EdgeConnector establishes connectivity to on-prem infrastructure.")
+  @removed(Versions.v2026_07_15_preview)
+  connectivityModel?: ConnectivityModel;
+
+  @doc("Software version of the control plane.")
+  @removed(Versions.v2026_07_15_preview)
+  version?: string;
+
+  @doc("Connectivity configuration.")
+  @added(Versions.v2026_07_15_preview)
+  connectivity?: ConnectivityConfig;
+
+  @doc("Free-text description. Max 1024 characters.")
+  @added(Versions.v2026_07_15_preview)
+  @maxLength(1024)
+  description?: string;
 
   @doc("ARM resource IDs of Fabric resources managed by this EdgeConnector.")
   @removed(Versions.v2026_07_15_preview)

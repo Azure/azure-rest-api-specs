@@ -29,6 +29,473 @@ using Microsoft.ManagedNetworkFabric;
 @@clientName(ConfigurationState, "NetworkFabricConfigurationState", "csharp");
 @@clientName(ConfigurationType, "NetworkFabricConfigurationType", "csharp");
 @@clientName(ControllerServices, "NetworkFabricControllerServices", "csharp");
+@@clientName(OperationType, "NetworkFabricOperationType", "csharp");
+@@clientName(OperationStatus, "NetworkFabricOperationStatus", "csharp");
+@@clientName(ValidationType, "NetworkFabricValidationType", "csharp");
+@@clientName(ValidationResult, "NetworkFabricValidationResult", "csharp");
+@@clientName(ConnectionState, "FabricControllerConnectionState", "csharp");
+@@clientName(ConnectivityState, "EdgeConnectorConnectivityState", "csharp");
+@@clientName(ManagementPolicy, "NetworkFabricManagementPolicy", "csharp");
+@@clientName(
+  AuthorizationState,
+  "FabricDelegationAuthorizationState",
+  "csharp"
+);
+@@clientName(AttachmentState, "ServicePeerAttachmentState", "csharp");
+@@clientName(
+  OperationAcknowledged,
+  "ServicePeerOperationAcknowledgedResult",
+  "csharp"
+);
+@@clientName(
+  RunDiagnosticsRequest,
+  "NetworkFabricRunDiagnosticsContent",
+  "csharp"
+);
+@@clientName(
+  RunDiagnosticsResponse,
+  "NetworkFabricRunDiagnosticsResult",
+  "csharp"
+);
+@@clientName(
+  NetworkFabricRunValidationResponseProperties.validationTime,
+  "ValidatedOn",
+  "csharp"
+);
+@@clientName(
+  NetworkDeviceRunValidationResponseProperties.validationTime,
+  "ValidatedOn",
+  "csharp"
+);
+@@clientName(HydrationSource.lastSyncTime, "LastSyncedOn", "csharp");
+@@clientName(RoutePolicyReference.routePolicyResourceId, "Id", "csharp");
+@@clientName(ValidationOperator.Equals, "EqualsValue", "csharp");
+@@clientName(NetworkDefinition, "FabricInfrastructureNetwork", "csharp");
+@@clientName(
+  PatchNetworkDefinition,
+  "FabricInfrastructureNetworkPatch",
+  "csharp"
+);
+@@clientName(TenantNetworkDefinition, "FabricTenantNetwork", "csharp");
+@@clientName(
+  PatchTenantNetworkDefinition,
+  "FabricTenantNetworkPatch",
+  "csharp"
+);
+@@clientName(Vrf, "NetworkFabricVrfInstance", "csharp");
+@@clientName(Peering, "NetworkFabricPeering", "csharp");
+@@clientName(PeeringPatch, "NetworkFabricPeeringPatch", "csharp");
+@@clientName(PeeringKind, "VrfPeeringKind", "csharp");
+@@clientName(StaticRoute, "NetworkStaticRoute", "csharp");
+@@clientName(NetworkDefinition.ipv4StartAddr, "IPv4StartAddress", "csharp");
+@@clientName(NetworkDefinition.ipv4EndAddr, "IPv4EndAddress", "csharp");
+@@clientName(NetworkDefinition.ipv6StartAddr, "IPv6StartAddress", "csharp");
+@@clientName(NetworkDefinition.ipv6EndAddr, "IPv6EndAddress", "csharp");
+@@clientName(
+  PatchNetworkDefinition.ipv4StartAddr,
+  "IPv4StartAddress",
+  "csharp"
+);
+@@clientName(PatchNetworkDefinition.ipv4EndAddr, "IPv4EndAddress", "csharp");
+@@clientName(
+  PatchNetworkDefinition.ipv6StartAddr,
+  "IPv6StartAddress",
+  "csharp"
+);
+@@clientName(PatchNetworkDefinition.ipv6EndAddr, "IPv6EndAddress", "csharp");
+@@clientName(
+  TenantNetworkDefinition.ipv4StartAddr,
+  "IPv4StartAddress",
+  "csharp"
+);
+@@clientName(TenantNetworkDefinition.ipv4EndAddr, "IPv4EndAddress", "csharp");
+@@clientName(
+  TenantNetworkDefinition.ipv6StartAddr,
+  "IPv6StartAddress",
+  "csharp"
+);
+@@clientName(TenantNetworkDefinition.ipv6EndAddr, "IPv6EndAddress", "csharp");
+@@clientName(
+  PatchTenantNetworkDefinition.ipv4StartAddr,
+  "IPv4StartAddress",
+  "csharp"
+);
+@@clientName(
+  PatchTenantNetworkDefinition.ipv4EndAddr,
+  "IPv4EndAddress",
+  "csharp"
+);
+@@clientName(
+  PatchTenantNetworkDefinition.ipv6StartAddr,
+  "IPv6StartAddress",
+  "csharp"
+);
+@@clientName(
+  PatchTenantNetworkDefinition.ipv6EndAddr,
+  "IPv6EndAddress",
+  "csharp"
+);
+@@clientName(NetworkPurpose.storageMgmt, "StorageManagement", "csharp");
+@@clientName(
+  NetworkFabricPublicConnectivity.infraVpnTunnels,
+  "InfrastructureVpnTunnels",
+  "csharp"
+);
+@@clientName(ConnectivityConfig, "ConnectivityConfiguration", "csharp");
+@@clientName(
+  PatchConnectivityConfig,
+  "ConnectivityConfigurationPatch",
+  "csharp"
+);
+@@clientName(
+  ControllerManagedConfig,
+  "ControllerManagedConfiguration",
+  "csharp"
+);
+@@clientName(CiscoAciConfig, "CiscoAciConfiguration", "csharp");
+@@clientName(AciVlanPoolConfig, "AciVlanPoolConfiguration", "csharp");
+@@clientName(
+  AristaCloudVisionConfig,
+  "AristaCloudVisionConfiguration",
+  "csharp"
+);
+@@clientName(
+  PatchControllerManagedConfig,
+  "ControllerManagedConfigurationPatch",
+  "csharp"
+);
+@@clientName(PatchCiscoAciConfig, "CiscoAciConfigurationPatch", "csharp");
+@@clientName(PatchAciVlanPoolConfig, "AciVlanPoolConfigurationPatch", "csharp");
+@@clientName(
+  PatchAristaCloudVisionConfig,
+  "AristaCloudVisionConfigurationPatch",
+  "csharp"
+);
+@@clientName(ProxyConfigEntry, "ProxyConfigurationEntry", "csharp");
+@@clientName(TenantProxyConfig, "TenantProxyConfiguration", "csharp");
+@@clientName(InfrastructureConfig, "InfrastructureConfiguration", "csharp");
+@@clientName(TenantConfig, "TenantConfiguration", "csharp");
+@@clientName(PatchProxyConfigEntry, "ProxyConfigurationEntryPatch", "csharp");
+@@clientName(
+  PatchInfrastructureConfig,
+  "InfrastructureConfigurationPatch",
+  "csharp"
+);
+@@clientName(PatchTenantProxyConfig, "TenantProxyConfigurationPatch", "csharp");
+@@clientName(PatchTenantConfig, "TenantConfigurationPatch", "csharp");
+@@clientName(
+  PatchRoutingDomainGrantLimits,
+  "RoutingDomainGrantLimitsPatch",
+  "csharp"
+);
+@@clientName(
+  NetworkPlatformManagedConfig,
+  "NetworkPlatformManagedConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkPlatformManagedConfigPatch,
+  "NetworkPlatformManagedConfigurationPatch",
+  "csharp"
+);
+@@clientName(
+  NetworkUserManagedConfig,
+  "NetworkUserManagedConfiguration",
+  "csharp"
+);
+@@clientName(NetworkCiscoAciConfig, "NetworkCiscoAciConfiguration", "csharp");
+@@clientName(
+  NetworkAristaCloudVisionConfig,
+  "NetworkAristaCloudVisionConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkAristaCloudVisionConfigPatch,
+  "NetworkAristaCloudVisionConfigurationPatch",
+  "csharp"
+);
+@@clientName(
+  PeeringPlatformManagedConfig,
+  "PeeringPlatformManagedConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringPlatformManagedConfigPatch,
+  "PeeringPlatformManagedConfigurationPatch",
+  "csharp"
+);
+@@clientName(PeeringCiscoAciConfig, "PeeringCiscoAciConfiguration", "csharp");
+@@clientName(
+  PeeringAristaCloudVisionConfig,
+  "PeeringAristaCloudVisionConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringAristaCloudVisionConfigPatch,
+  "PeeringAristaCloudVisionConfigurationPatch",
+  "csharp"
+);
+@@clientName(VrfToVrfConfig, "VrfToVrfConfiguration", "csharp");
+@@clientName(VrfToVrfConfigPatch, "VrfToVrfConfigurationPatch", "csharp");
+@@clientName(LabeledVpnConfig, "LabeledVpnConfiguration", "csharp");
+@@clientName(
+  MultihopLabeledVpnConfig,
+  "MultihopLabeledVpnConfiguration",
+  "csharp"
+);
+@@clientName(
+  MultihopLabeledVpnConfigPatch,
+  "MultihopLabeledVpnConfigurationPatch",
+  "csharp"
+);
+@@clientName(
+  ControllerManagedConfig.ciscoAciConfig,
+  "CiscoAciConfiguration",
+  "csharp"
+);
+@@clientName(
+  ControllerManagedConfig.aristaCloudVisionConfig,
+  "AristaCloudVisionConfiguration",
+  "csharp"
+);
+@@clientName(
+  PatchControllerManagedConfig.ciscoAciConfig,
+  "CiscoAciConfiguration",
+  "csharp"
+);
+@@clientName(
+  PatchControllerManagedConfig.aristaCloudVisionConfig,
+  "AristaCloudVisionConfiguration",
+  "csharp"
+);
+@@clientName(
+  InfrastructureConfig.proxyConfigs,
+  "ProxyConfigurations",
+  "csharp"
+);
+@@clientName(
+  PatchInfrastructureConfig.proxyConfigs,
+  "ProxyConfigurations",
+  "csharp"
+);
+@@clientName(TenantConfig.proxyConfig, "ProxyConfiguration", "csharp");
+@@clientName(PatchTenantConfig.proxyConfig, "ProxyConfiguration", "csharp");
+@@clientName(
+  FabricProperties.controllerManagedConfig,
+  "ControllerManagedConfiguration",
+  "csharp"
+);
+@@clientName(
+  FabricPatchableProperties.controllerManagedConfig,
+  "ControllerManagedConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkProperties.platformManagedConfig,
+  "PlatformManagedConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkProperties.userManagedConfig,
+  "UserManagedConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkProperties.ciscoAciConfig,
+  "CiscoAciConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkProperties.aristaCloudVisionConfig,
+  "AristaCloudVisionConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkPatchableProperties.platformManagedConfig,
+  "PlatformManagedConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkPatchableProperties.userManagedConfig,
+  "UserManagedConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkPatchableProperties.ciscoAciConfig,
+  "CiscoAciConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkPatchableProperties.aristaCloudVisionConfig,
+  "AristaCloudVisionConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringProperties.platformManagedConfig,
+  "PlatformManagedConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringProperties.ciscoAciConfig,
+  "CiscoAciConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringProperties.aristaCloudVisionConfig,
+  "AristaCloudVisionConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringPatchableProperties.platformManagedConfig,
+  "PlatformManagedConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringPatchableProperties.ciscoAciConfig,
+  "CiscoAciConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringPatchableProperties.aristaCloudVisionConfig,
+  "AristaCloudVisionConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringPlatformManagedConfig.vrfToVrfConfig,
+  "VrfToVrfConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringPlatformManagedConfig.labeledVpnConfig,
+  "LabeledVpnConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringPlatformManagedConfig.multihopLabeledVpnConfig,
+  "MultihopLabeledVpnConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringPlatformManagedConfigPatch.vrfToVrfConfig,
+  "VrfToVrfConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringPlatformManagedConfigPatch.labeledVpnConfig,
+  "LabeledVpnConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringPlatformManagedConfigPatch.multihopLabeledVpnConfig,
+  "MultihopLabeledVpnConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringAristaCloudVisionConfig.vrfToVrfConfig,
+  "VrfToVrfConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringAristaCloudVisionConfig.labeledVpnConfig,
+  "LabeledVpnConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringAristaCloudVisionConfig.multihopLabeledVpnConfig,
+  "MultihopLabeledVpnConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringAristaCloudVisionConfigPatch.vrfToVrfConfig,
+  "VrfToVrfConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringAristaCloudVisionConfigPatch.labeledVpnConfig,
+  "LabeledVpnConfiguration",
+  "csharp"
+);
+@@clientName(
+  PeeringAristaCloudVisionConfigPatch.multihopLabeledVpnConfig,
+  "MultihopLabeledVpnConfiguration",
+  "csharp"
+);
+@@clientName(LastOperationProperties.details, "LastOperationDetails", "csharp");
+@@clientName(
+  LastOperationProperties.operationType,
+  "LastOperationType",
+  "csharp"
+);
+@@clientName(LastOperationProperties.status, "LastOperationStatus", "csharp");
+@@clientName(
+  LastOperationProperties.startedAt,
+  "LastOperationStartedOn",
+  "csharp"
+);
+@@clientName(
+  LastOperationProperties.completedAt,
+  "LastOperationCompletedOn",
+  "csharp"
+);
+@@clientName(
+  LastOperationProperties.resultBlobUrl,
+  "LastOperationResultBlobUri",
+  "csharp"
+);
+@@clientName(
+  LastOperationProperties.correlationId,
+  "LastOperationCorrelationId",
+  "csharp"
+);
+
+// Preserve the GA .NET LastOperationDetails property while exposing the new fields.
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(AccessControlListProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(ExternalNetworkProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(InternalNetworkProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(InternetGatewayProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(InternetGatewayRuleProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(IpCommunityProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(IpExtendedCommunityProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(IpPrefixProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(L2IsolationDomainProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(L3IsolationDomainProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(NeighborGroupProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(NetworkDeviceProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(NetworkFabricProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(NetworkFabricControllerProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(NetworkInterfaceProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(NetworkMonitorProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(NetworkPacketBrokerProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(NetworkRackProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(NetworkTapProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(NetworkTapRuleProperties.lastOperation, "csharp");
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(
+  NetworkToNetworkInterconnectProperties.lastOperation,
+  "csharp"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keeps the GA .NET LastOperationDetails property."
+@@flattenProperty(RoutePolicyProperties.lastOperation, "csharp");
 @@clientName(
   DestinationProperties,
   "NetworkTapDestinationProperties",
@@ -623,6 +1090,11 @@ using Microsoft.ManagedNetworkFabric;
 @@clientName(
   NetworkTapRulePatchProperties.dynamicMatchConfigurations,
   "DynamicMatchConfigurationSettings",
+  "csharp"
+);
+@@alternateType(
+  FabricDelegationProperties.customerTenantId,
+  Azure.Core.uuid,
   "csharp"
 );
 @@alternateType(
