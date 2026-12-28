@@ -13,6 +13,7 @@ namespace Microsoft.Automation;
 /**
  * Definition of the automation account type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AutomationAccount resource does not expose the standard ARM LIST operation."
 model AutomationAccount
   is Azure.ResourceManager.TrackedResource<AutomationAccountProperties> {
   ...ResourceNameParameter<
@@ -57,6 +58,7 @@ alias SoftwareUpdateConfigurationRunIdParameter = {
   softwareUpdateConfigurationRunId: string;
 };
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published AutomationAccount tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface AutomationAccounts {
   /**

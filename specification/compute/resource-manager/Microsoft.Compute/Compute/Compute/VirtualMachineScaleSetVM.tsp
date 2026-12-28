@@ -99,6 +99,7 @@ interface VirtualMachineScaleSetVMSOps
       CloudError
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published VirtualMachineScaleSetVM tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ omitTags: true })
 @tag("VirtualMachineScaleSetVMs")
 interface VirtualMachineScaleSetVMS {

@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Full view of network features for an app (presently VNET integration and Hybrid Connections).
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published NetworkFeatures resource does not expose the standard ARM LIST operation."
 @parentResource(Site)
 model NetworkFeatures
   is Azure.ResourceManager.ProxyResource<NetworkFeaturesProperties> {

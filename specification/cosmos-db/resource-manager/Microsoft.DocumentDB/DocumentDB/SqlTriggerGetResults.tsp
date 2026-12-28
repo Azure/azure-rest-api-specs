@@ -41,6 +41,7 @@ model SqlTriggerGetResults
   identity?: ManagedServiceIdentity;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SqlTriggerGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface SqlTriggerGetResultsOperationGroup {
   /**

@@ -13,6 +13,7 @@ namespace Microsoft.HanaOnAzure;
 /**
  * SAP monitor info on Azure (ARM properties and SAP monitor properties)
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SapMonitor resource does not expose the standard ARM LIST operation."
 model SapMonitor
   is Azure.ResourceManager.TrackedResource<SapMonitorProperties> {
   ...ResourceNameParameter<

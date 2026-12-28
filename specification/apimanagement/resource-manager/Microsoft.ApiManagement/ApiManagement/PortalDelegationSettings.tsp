@@ -14,6 +14,7 @@ namespace Microsoft.ApiManagement;
 /**
  * Delegation settings for a developer portal.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PortalDelegationSettings resource does not expose the standard ARM LIST operation."
 @singleton("delegation")
 @parentResource(ApiManagementServiceResource)
 model PortalDelegationSettings

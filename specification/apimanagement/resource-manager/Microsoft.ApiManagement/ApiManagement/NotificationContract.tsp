@@ -14,6 +14,7 @@ namespace Microsoft.ApiManagement;
 /**
  * Notification details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published NotificationContract resource does not expose the standard ARM LIST operation."
 @parentResource(ApiManagementServiceResource)
 model NotificationContract
   is Azure.ResourceManager.ProxyResource<NotificationContractProperties> {

@@ -15,6 +15,7 @@ namespace Microsoft.Web;
  * Configuration settings for the Azure App Service Authentication / Authorization V2 feature.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SiteAuthSettingsV2 resource does not expose the standard ARM LIST operation."
 @singleton("authsettingsV2")
 @parentResource(Site)
 model SiteAuthSettingsV2

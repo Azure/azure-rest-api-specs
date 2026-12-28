@@ -32,6 +32,7 @@ model Job is Azure.ResourceManager.ProxyResource<JobProperties> {
 alias JobAcceptedLroResponse = ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = Job> &
   Azure.Core.Foundations.RetryAfterHeader>;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Job tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 @tag("ReplicationJobs")
 interface Jobs {

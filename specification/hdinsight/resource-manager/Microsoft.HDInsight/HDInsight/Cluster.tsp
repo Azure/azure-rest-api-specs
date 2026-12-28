@@ -13,6 +13,7 @@ namespace Microsoft.HDInsight;
 /**
  * The HDInsight cluster.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Cluster resource does not expose the standard ARM LIST operation."
 model Cluster is Azure.ResourceManager.TrackedResource<ClusterGetProperties> {
   ...ResourceNameParameter<
     Resource = Cluster,
@@ -36,6 +37,7 @@ model Cluster is Azure.ResourceManager.TrackedResource<ClusterGetProperties> {
   identity?: ClusterIdentity;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Cluster tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface Clusters {
   /**

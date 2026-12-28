@@ -11,6 +11,7 @@ namespace Microsoft.Management;
 /**
  * The management group details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ManagementGroup resource does not expose the standard ARM LIST operation."
 model ManagementGroup
   is Azure.ResourceManager.ProxyResource<ManagementGroupProperties> {
   ...ResourceNameParameter<

@@ -41,6 +41,7 @@ model SqlStoredProcedureGetResults
   identity?: ManagedServiceIdentity;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SqlStoredProcedureGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface SqlStoredProcedureGetResultsOperationGroup {
   /**

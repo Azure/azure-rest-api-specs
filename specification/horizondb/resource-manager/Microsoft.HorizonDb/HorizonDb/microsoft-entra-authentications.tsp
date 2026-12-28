@@ -16,6 +16,7 @@ union MicrosoftEntraAuthenticationName {
   MicrosoftEntra: "microsoftEntra",
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published MicrosoftEntraAuthentication resource does not expose the standard ARM LIST operation."
 @doc("The service-created Microsoft Entra authentication method for a HorizonDB cluster.")
 @singleton("microsoftEntra")
 @parentResource(Cluster)

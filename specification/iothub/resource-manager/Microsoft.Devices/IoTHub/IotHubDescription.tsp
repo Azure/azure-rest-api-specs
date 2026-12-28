@@ -13,6 +13,7 @@ namespace Microsoft.Devices;
 /**
  * The description of the IoT hub.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published IotHubDescription resource does not expose the standard ARM LIST operation."
 model IotHubDescription
   is Azure.ResourceManager.TrackedResource<IotHubProperties> {
   ...ResourceNameParameter<
@@ -57,6 +58,7 @@ alias IotHubDescriptionOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published IotHubDescription tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface IotHubDescriptions {
   /**

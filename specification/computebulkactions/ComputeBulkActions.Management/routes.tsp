@@ -14,6 +14,7 @@ namespace Microsoft.ComputeBulkActions;
 
 interface Operations extends Azure.ResourceManager.Operations {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published LocationBasedLaunchBulkInstancesOperation tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface BulkActions {
   @doc("Gets an instance of LaunchBulkInstancesOperations.")

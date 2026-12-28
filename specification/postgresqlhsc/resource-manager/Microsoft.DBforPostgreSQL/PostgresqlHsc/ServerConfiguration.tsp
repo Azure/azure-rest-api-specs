@@ -14,6 +14,7 @@ namespace Microsoft.DBforPostgreSQL;
 /**
  * Represents a configuration.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ServerConfiguration resource does not expose the standard ARM LIST operation."
 @parentResource(Cluster)
 model ServerConfiguration
   is Azure.ResourceManager.ProxyResource<ServerConfigurationProperties> {

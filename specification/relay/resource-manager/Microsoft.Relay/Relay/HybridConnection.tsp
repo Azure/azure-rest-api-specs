@@ -39,6 +39,7 @@ model HybridConnectionNameParameter is ResourceNameParameter<
   NamePattern = ""
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published HybridConnection tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface HybridConnectionOperationGroup {
   /**

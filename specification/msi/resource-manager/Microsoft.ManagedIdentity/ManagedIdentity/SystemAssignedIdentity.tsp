@@ -9,6 +9,7 @@ namespace Microsoft.ManagedIdentity;
 /**
  * Describes a system assigned identity resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SystemAssignedIdentity resource does not expose the standard ARM LIST operation."
 @singleton("default")
 model SystemAssignedIdentity
   is Azure.ResourceManager.ExtensionResource<SystemAssignedIdentityProperties> {
@@ -32,6 +33,7 @@ model SystemAssignedIdentity
 }
 @@visibility(SystemAssignedIdentity.properties, Lifecycle.Read);
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SystemAssignedIdentity tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface SystemAssignedIdentities {
   /**

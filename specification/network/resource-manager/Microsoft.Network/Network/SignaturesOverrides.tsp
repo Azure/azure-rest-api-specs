@@ -16,6 +16,7 @@ namespace Microsoft.Network;
  * Contains all specific policy signatures overrides for the IDPS
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SignaturesOverrides resource does not expose the standard ARM LIST operation."
 @featureFile(Features.firewallPolicy)
 @singleton("default")
 @parentResource(FirewallPolicy)

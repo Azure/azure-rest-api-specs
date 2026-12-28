@@ -74,6 +74,7 @@ alias PublicIPAddressSubscriptionOps = Azure.ResourceManager.Legacy.LegacyOperat
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published PublicIPAddress tracked resource does not expose a PATCH/PUT operation."
 @featureFile(Features.virtualNetwork)
 @armResourceOperations(#{ omitTags: true })
 interface PublicIPAddresses {

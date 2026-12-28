@@ -31,6 +31,7 @@ model StorageClassification
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published StorageClassification tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 @tag("ReplicationStorageClassifications")
 interface StorageClassifications {

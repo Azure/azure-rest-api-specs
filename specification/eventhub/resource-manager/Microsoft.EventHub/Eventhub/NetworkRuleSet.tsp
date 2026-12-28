@@ -59,6 +59,7 @@ alias NetworkRuleSetsOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published NetworkRuleSet tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "This resource does not support a DELETE operation as defined in the original OpenAPI specification."
 @armResourceOperations
 interface NetworkRuleSets {

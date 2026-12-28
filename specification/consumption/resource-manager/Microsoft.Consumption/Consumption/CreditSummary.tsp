@@ -13,6 +13,7 @@ namespace Microsoft.Consumption;
 /**
  * A credit summary resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published CreditSummary resource does not expose the standard ARM LIST operation."
 @singleton("balanceSummary")
 model CreditSummary
   is Azure.ResourceManager.ProxyResource<CreditSummaryProperties> {

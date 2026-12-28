@@ -14,6 +14,7 @@ namespace Microsoft.HDInsight;
 /**
  * The HDInsight cluster application
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Application resource does not expose the standard ARM LIST operation."
 @parentResource(Cluster)
 model Application
   is Azure.ResourceManager.ProxyResource<ApplicationProperties> {

@@ -15,6 +15,7 @@ namespace Microsoft.Automation;
 /**
  * Definition of a DscNode
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DscNode resource does not expose the standard ARM LIST operation."
 @parentResource(AutomationAccount)
 model DscNode is Azure.ResourceManager.ProxyResource<DscNodeProperties> {
   ...ResourceNameParameter<

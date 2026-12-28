@@ -25,6 +25,7 @@ model MachineRunCommand
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published MachineRunCommand tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface MachineRunCommands {
   /**

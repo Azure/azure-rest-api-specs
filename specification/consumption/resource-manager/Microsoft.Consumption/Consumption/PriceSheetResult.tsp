@@ -13,6 +13,7 @@ namespace Microsoft.Consumption;
 /**
  * An pricesheet resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PriceSheetResult resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @subscriptionResource
 model PriceSheetResult is Azure.ResourceManager.ProxyResource<PriceSheetModel> {

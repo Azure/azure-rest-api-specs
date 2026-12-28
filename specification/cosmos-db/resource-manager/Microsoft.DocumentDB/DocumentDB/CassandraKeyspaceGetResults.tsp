@@ -40,6 +40,7 @@ model CassandraKeyspaceGetResults
   identity?: ManagedServiceIdentity;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published CassandraKeyspaceGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface CassandraKeyspaceGetResultsOperationGroup {
   /**

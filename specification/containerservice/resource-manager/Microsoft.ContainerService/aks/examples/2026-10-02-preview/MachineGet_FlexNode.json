@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "agentPoolName": "flexnode1",
+    "api-version": "2026-10-02-preview",
+    "machineName": "flexnode-machine1",
+    "resourceGroupName": "rg1",
+    "resourceName": "clustername1",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "name": "flexnode-machine1",
+        "type": "Microsoft.ContainerService/managedClusters/agentPools/machines",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.ContainerService/managedClusters/clustername1/agentPools/flexnode1/machines/flexnode-machine1",
+        "properties": {
+          "eTag": "beb6dc6a-a542-4e3e-9e33-aa3d0ae5da43",
+          "provisioningState": "Succeeded",
+          "kubernetes": {
+            "nodeName": "flexnode-machine1",
+            "orchestratorVersion": "1.32",
+            "currentOrchestratorVersion": "1.32.7",
+            "maxPods": 110,
+            "nodeLabels": {
+              "node-role": "edge"
+            }
+          },
+          "flexNodesProfile": {
+            "disconnectTolerance": {
+              "enabled": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "operationId": "Machines_Get",
+  "title": "Get a FlexNode Machine"
+}

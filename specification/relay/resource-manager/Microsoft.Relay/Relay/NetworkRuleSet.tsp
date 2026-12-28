@@ -14,6 +14,7 @@ namespace Microsoft.Relay;
 /**
  * Description of topic resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published NetworkRuleSet resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(RelayNamespace)
 model NetworkRuleSet

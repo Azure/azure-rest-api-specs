@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Source control configuration for an app.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SiteSourceControl resource does not expose the standard ARM LIST operation."
 @singleton("web")
 @parentResource(Site)
 model SiteSourceControl

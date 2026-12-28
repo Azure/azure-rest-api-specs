@@ -14,6 +14,7 @@ namespace Microsoft.Billing;
 /**
  * An invoice.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Invoice resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/improper-subscription-list-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @tenantResource
 @parentResource(BillingAccount)

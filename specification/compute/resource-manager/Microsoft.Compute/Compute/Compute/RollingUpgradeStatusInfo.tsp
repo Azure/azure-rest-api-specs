@@ -15,6 +15,7 @@ namespace Compute;
 /**
  * The status of the latest virtual machine scale set rolling upgrade.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published RollingUpgradeStatusInfo resource does not expose the standard ARM LIST operation."
 @singleton("latest")
 @parentResource(VirtualMachineScaleSet)
 model RollingUpgradeStatusInfo
@@ -27,6 +28,7 @@ model RollingUpgradeStatusInfo
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RollingUpgradeStatusInfo tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 @tag("VirtualMachineScaleSetRollingUpgrades")
 interface RollingUpgradeStatusInfos {

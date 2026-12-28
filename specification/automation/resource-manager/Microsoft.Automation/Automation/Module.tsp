@@ -14,6 +14,7 @@ namespace Microsoft.Automation;
 /**
  * Definition of the module type.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Module resource does not expose the standard ARM LIST operation."
 @parentResource(AutomationAccount)
 model Module is Azure.ResourceManager.TrackedResource<ModuleProperties> {
   ...ResourceNameParameter<
@@ -52,6 +53,7 @@ alias ModuleOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Module tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface Modules {
   /**

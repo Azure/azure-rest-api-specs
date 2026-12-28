@@ -63,18 +63,21 @@ interface DeploymentStackWhatIfCommon<
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStacksWhatIfResult tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @added(Versions.v2025_07_01)
 @tag("DeploymentStacksWhatIfResultsAtResourceGroup")
 interface DeploymentStacksWhatIfResultsAtResourceGroup
   extends DeploymentStackWhatIfCommon<Extension.ResourceGroup> {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStacksWhatIfResult tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @added(Versions.v2025_07_01)
 @tag("DeploymentStacksWhatIfResultsAtSubscription")
 interface DeploymentStacksWhatIfResultsAtSubscription
   extends DeploymentStackWhatIfCommon<Extension.Subscription> {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStacksWhatIfResult tracked resource does not expose a PATCH operation."
 @armResourceOperations
 @added(Versions.v2025_07_01)
 @tag("DeploymentStacksWhatIfResultsAtManagementGroup")

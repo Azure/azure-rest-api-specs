@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Swift Virtual Network Contract. This is used to enable the new Swift way of doing virtual network integration.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SwiftVirtualNetwork resource does not expose the standard ARM LIST operation."
 @singleton("virtualNetwork")
 @parentResource(Site)
 model SwiftVirtualNetwork

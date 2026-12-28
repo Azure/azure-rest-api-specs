@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * SwapResource to represent slot type on the specified cloud service.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SwapResource resource does not expose the standard ARM LIST operation."
 @featureFile(Features.virtualNetwork)
 model SwapResource
   is ProxyResourceWithReadOnlyIDInstance<SwapResourceProperties> {

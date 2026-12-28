@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * The Virtual Network gateway contract. This is used to give the Virtual Network gateway access to the VPN package.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published VnetGateway resource does not expose the standard ARM LIST operation."
 @parentResource(VnetInfoResource)
 model VnetGateway
   is Azure.ResourceManager.ProxyResource<VnetGatewayProperties> {

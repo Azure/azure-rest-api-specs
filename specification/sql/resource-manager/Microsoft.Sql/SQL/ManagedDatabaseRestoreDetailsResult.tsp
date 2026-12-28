@@ -14,6 +14,7 @@ namespace Microsoft.Sql;
 /**
  * A managed database restore details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ManagedDatabaseRestoreDetailsResult resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @parentResource(ManagedDatabase)
 @Azure.ResourceManager.Legacy.feature(Features.ManagedDatabaseRestoreDetails)

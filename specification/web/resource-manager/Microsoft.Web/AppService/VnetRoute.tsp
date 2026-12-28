@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Virtual Network route contract used to pass routing information for a Virtual Network.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published VnetRoute resource does not expose the standard ARM LIST operation."
 @parentResource(VnetInfoResource)
 model VnetRoute is Azure.ResourceManager.ProxyResource<VnetRouteProperties> {
   ...ResourceNameParameter<

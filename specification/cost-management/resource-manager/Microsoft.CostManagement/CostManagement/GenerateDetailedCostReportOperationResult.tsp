@@ -13,6 +13,7 @@ namespace Microsoft.CostManagement;
 /**
  * The result of the long running operation for cost detailed report.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published GenerateDetailedCostReportOperationResult resource does not expose the standard ARM LIST operation."
 model GenerateDetailedCostReportOperationResult
   is Azure.ResourceManager.ExtensionResource<DownloadURL> {
   ...ResourceNameParameter<

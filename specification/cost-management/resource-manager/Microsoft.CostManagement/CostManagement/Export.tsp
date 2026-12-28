@@ -57,6 +57,7 @@ interface ExportsOps
       {}
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Export tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface Exports {
   /**

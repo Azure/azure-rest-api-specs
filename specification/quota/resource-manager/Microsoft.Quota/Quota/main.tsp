@@ -65,6 +65,7 @@ enum Versions {
   v2026_12_01_preview: "2026-12-01-preview",
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
 @armResourceOperations
 interface QuotaOperation
   extends Azure.ResourceManager.Legacy.Operations<

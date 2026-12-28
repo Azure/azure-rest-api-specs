@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * MSDeploy ARM response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published MSDeployStatus resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @singleton("MSDeploy")
 @parentResource(Site)

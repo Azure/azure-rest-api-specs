@@ -41,6 +41,7 @@ namespace Microsoft.Resources.DeploymentStacks {
   @@scope(DeploymentStacksAtManagementGroup.delete, "!csharp");
 
   @@armResourceOperations(DeploymentStacksAtScope);
+  #suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStack tracked resource does not expose a PATCH operation."
   interface DeploymentStacksAtScope
     extends DeploymentStackCommonOps<
         Extension.ScopeParameter,
@@ -82,6 +83,7 @@ namespace Microsoft.Resources.DeploymentStacks {
 
   @@armResourceOperations(DeploymentStacksWhatIfAtScope);
   @@added(DeploymentStacksWhatIfAtScope, Versions.v2025_07_01);
+  #suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DeploymentStacksWhatIfResult tracked resource does not expose a PATCH operation."
   interface DeploymentStacksWhatIfAtScope
     extends DeploymentStackWhatIfCommon<
         Extension.ScopeParameter,

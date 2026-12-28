@@ -15,6 +15,7 @@ namespace Microsoft.Network;
  * Response for ApplicationGatewayAvailableSslOptions API service call.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ApplicationGatewayAvailableSslOptions resource does not expose the standard ARM LIST operation."
 @featureFile(Features.applicationGateway)
 @singleton("default")
 @subscriptionResource
@@ -46,6 +47,7 @@ alias ApplicationGatewayAvailableSslOptionsOps = Azure.ResourceManager.Legacy.Ro
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ApplicationGatewayAvailableSslOptions tracked resource does not expose a PATCH/PUT operation."
 @featureFile(Features.applicationGateway)
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface ApplicationGatewayAvailableSslOptionsOperationGroup {

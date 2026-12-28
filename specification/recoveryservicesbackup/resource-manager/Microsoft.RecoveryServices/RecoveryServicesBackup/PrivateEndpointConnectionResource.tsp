@@ -12,6 +12,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Private Endpoint Connection Response Properties
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PrivateEndpointConnectionResource resource does not expose the standard ARM LIST operation."
 @parentResource(VaultResource)
 model PrivateEndpointConnectionResource
   is ProxyResource<PrivateEndpointConnection> {
@@ -35,6 +36,7 @@ model PrivateEndpointConnectionResource
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published PrivateEndpointConnectionResource tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface PrivateEndpointConnectionResources {
   /**
@@ -91,6 +93,7 @@ interface PrivateEndpointOperationStatusOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published PrivateEndpointConnectionResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface PrivateEndpointOperationStatuses {
   /**

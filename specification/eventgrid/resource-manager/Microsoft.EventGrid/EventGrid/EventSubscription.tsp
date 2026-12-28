@@ -14,6 +14,7 @@ namespace Microsoft.EventGrid;
 /**
  * Event Subscription.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published EventSubscription resource does not expose the standard ARM LIST operation."
 model EventSubscription
   is Azure.ResourceManager.ProxyResource<EventSubscriptionProperties> {
   ...ResourceNameParameter<

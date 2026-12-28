@@ -1,0 +1,13 @@
+suppressions:
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-enclave
+      breaking-changes:
+        - "`models.EnclaveVirtualNetworkModel` was removed"
+        - "`models.EnclaveAddressSpacesModel` was removed"
+        - "`models.CheckAddressSpaceAvailabilityRequest`: `withEnclaveVirtualNetwork(models.EnclaveVirtualNetworkModel)` was removed"
+        - "`models.CheckAddressSpaceAvailabilityRequest`: `enclaveVirtualNetwork()` was removed"
+        - "`models.VirtualEnclavePatchProperties`: `enclaveVirtualNetwork()` was removed"
+        - "`models.VirtualEnclavePatchProperties`: `withEnclaveVirtualNetwork(models.EnclaveVirtualNetworkModel)` was removed"
+        - "`models.VirtualEnclaveProperties`: `enclaveAddressSpaces()` was removed"
+        - "`models.VirtualEnclaveProperties`: `withEnclaveVirtualNetwork(models.EnclaveVirtualNetworkModel)` was removed"
+        - "`models.VirtualEnclaveProperties`: `enclaveVirtualNetwork()` was removed"

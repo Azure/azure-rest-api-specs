@@ -13,6 +13,7 @@ namespace Microsoft.Help;
 /**
  * Solution response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SolutionResource resource does not expose the standard ARM LIST operation."
 model SolutionResource
   is Azure.ResourceManager.ExtensionResource<SolutionResourceProperties> {
   ...ResourceNameParameter<

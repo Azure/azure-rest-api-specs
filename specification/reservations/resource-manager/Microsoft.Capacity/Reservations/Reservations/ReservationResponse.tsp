@@ -49,6 +49,7 @@ model ReservationResponse
   kind?: "Microsoft.Compute";
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ReservationResponse tracked resource does not expose a PUT operation."
 @armResourceOperations(#{ omitTags: true })
 interface ReservationResponses {
   /**

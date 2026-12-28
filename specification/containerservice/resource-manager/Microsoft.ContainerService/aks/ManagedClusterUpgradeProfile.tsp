@@ -18,6 +18,7 @@ namespace Microsoft.ContainerService;
 /**
  * The list of available upgrades for compute pools.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ManagedClusterUpgradeProfile resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(ManagedCluster)
 model ManagedClusterUpgradeProfile is Azure.ResourceManager.ProxyResource<
@@ -96,7 +97,7 @@ model ManagedClusterPoolUpgradeProfile {
   /**
    * List of components grouped by kubernetes major.minor version.
    */
-  @added(Versions.v2026_09_02_preview)
+  @added(Versions.v2026_10_02_preview)
   @identifiers(#[])
   componentsByReleases?: ComponentsByRelease[];
 }
@@ -116,6 +117,6 @@ model ManagedClusterPoolUpgradeProfileUpgradesItem {
   /**
    * Whether the Kubernetes version is out of support.
    */
-  @added(Versions.v2026_09_02_preview)
+  @added(Versions.v2026_10_02_preview)
   isOutOfSupport?: boolean;
 }

@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Full view of the custom domain suffix configuration for ASEv3.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published CustomDnsSuffixConfiguration resource does not expose the standard ARM LIST operation."
 @singleton("customdnssuffix")
 @parentResource(AppServiceEnvironmentResource)
 model CustomDnsSuffixConfiguration

@@ -31,6 +31,7 @@ model ExpressRouteProviderPort
   etag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ExpressRouteProviderPort tracked resource does not expose a PATCH/PUT operation."
 @featureFile(Features.expressRoute)
 @armResourceOperations
 interface ExpressRouteProviderPorts {

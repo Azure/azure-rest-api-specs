@@ -184,5 +184,6 @@ enum Versions {
   v2026_10_15_preview: "2026-10-15-preview",
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
 interface Operations
   extends Azure.ResourceManager.Legacy.Operations<OperationListResult> {}

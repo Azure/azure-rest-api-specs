@@ -13,6 +13,7 @@ namespace Microsoft.App;
 /**
  * Configuration settings for the Azure ContainerApp Service Authentication / Authorization feature.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AuthConfig resource does not expose the standard ARM LIST operation."
 @parentResource(ContainerApp)
 model AuthConfig is Azure.ResourceManager.ProxyResource<AuthConfigProperties> {
   ...ResourceNameParameter<

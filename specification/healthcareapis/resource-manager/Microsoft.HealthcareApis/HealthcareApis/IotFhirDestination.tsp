@@ -40,6 +40,7 @@ model IotFhirDestination is Azure.ResourceManager.ProxyResource<
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published IotFhirDestination tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ omitTags: true })
 interface IotFhirDestinations {
   /**

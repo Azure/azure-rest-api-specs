@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Web app configuration ARM resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SiteConfigResource resource does not expose the standard ARM LIST operation."
 @singleton("web")
 @parentResource(Site)
 model SiteConfigResource is Azure.ResourceManager.ProxyResource<SiteConfig> {

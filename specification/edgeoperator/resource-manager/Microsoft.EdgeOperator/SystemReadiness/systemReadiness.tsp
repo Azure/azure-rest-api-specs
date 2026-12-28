@@ -58,6 +58,7 @@ model SystemReadinessCategory {
  * have access to the Operator subscription and can therefore invoke the Microsoft.EdgeOperator APIs.
  * Requests scoped to any other subscription are rejected.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SystemReadiness resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @singleton("default")
 model SystemReadiness is ProxyResource<SystemReadinessProperties> {

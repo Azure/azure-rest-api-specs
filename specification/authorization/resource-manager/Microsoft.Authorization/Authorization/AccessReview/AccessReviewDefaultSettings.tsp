@@ -13,6 +13,7 @@ namespace Microsoft.AttributeNamespaces;
 /**
  * Access Review Default Settings.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AccessReviewDefaultSettings resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @subscriptionResource
 model AccessReviewDefaultSettings
