@@ -23,7 +23,7 @@ Build an explicit candidate inventory of every new or confirmed-unshipped SDK-vi
 
 Match the same term and meaning, not an unrelated substring. If the TypeSpec evidence is missing or conflicting, ask rather than guess.
 
-Use naming evidence in this order: the target declaration and its local documentation; related declarations and Go-scoped overrides in the same TypeSpec project; then shipped names in the same Go SDK package. Code from other SDK packages may corroborate a term already established by local evidence, but must not determine the proposed name on its own.
+Use naming evidence in this order: the target declaration and its local documentation; related declarations and Go-scoped overrides in the same TypeSpec project; then supplied release or API evidence for the same Go SDK package. Do not assume the SDK repository is available. Code from other SDK packages may corroborate a term already established by local evidence, but must not determine the proposed name on its own.
 
 ## Uppercase Acronyms in Other New Names
 
