@@ -12,6 +12,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Base class for backup policy. Workload-specific backup policies are derived from this class.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ProtectionPolicyResource resource does not expose the standard ARM LIST operation."
 @parentResource(VaultResource)
 model ProtectionPolicyResource is ProxyResource<ProtectionPolicy> {
   ...ResourceNameParameter<
@@ -34,6 +35,7 @@ model ProtectionPolicyResource is ProxyResource<ProtectionPolicy> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectionPolicyResource tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ProtectionPolicies {
   /**
@@ -123,6 +125,7 @@ interface ProtectionPolicyOperationResultOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectionPolicyResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ProtectionPolicyOperationResults {
   /**

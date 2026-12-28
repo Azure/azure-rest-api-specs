@@ -1075,31 +1075,37 @@ model ExportPolicyRule {
   /**
    * Kerberos5 Read only access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5ReadOnly?: boolean = false;
 
   /**
    * Kerberos5 Read and write access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5ReadWrite?: boolean = false;
 
   /**
    * Kerberos5i Read only access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5iReadOnly?: boolean = false;
 
   /**
    * Kerberos5i Read and write access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5iReadWrite?: boolean = false;
 
   /**
    * Kerberos5p Read only access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5pReadOnly?: boolean = false;
 
   /**
    * Kerberos5p Read and write access. To be use with swagger version 2020-05-01 or later
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kerberos5pReadWrite?: boolean = false;
 
   /**
@@ -1125,11 +1131,13 @@ model ExportPolicyRule {
   /**
    * Has root access to volume
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   hasRootAccess?: boolean = true;
 
   /**
    * This parameter specifies who is authorized to change the ownership of a file. restricted - Only root user can change the ownership of the file. unrestricted - Non-root users can change ownership of files that they own.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   chownMode?: ChownMode = ChownMode.Restricted;
 }
 
@@ -1435,6 +1443,7 @@ model VolumePatch {
   /**
    * Resource location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
@@ -1479,6 +1488,7 @@ model VolumePatchProperties {
   /**
    * Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB. For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB. Values expressed in bytes as multiples of 1 GiB.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @removed(Versions.v2025_12_15_preview)
   @renamedFrom(Versions.v2025_12_15_preview, "usageThreshold")
   @added(Versions.v2026_01_01)
@@ -1760,6 +1770,7 @@ model ReestablishReplicationRequest {
 /**
  * Replication status
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReplicationStatus {
   /**
    * Replication health check
@@ -2865,6 +2876,7 @@ interface Volumes {
   /**
    * Get the status of the replication
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   replicationStatus is ArmResourceActionSync<
     Volume,

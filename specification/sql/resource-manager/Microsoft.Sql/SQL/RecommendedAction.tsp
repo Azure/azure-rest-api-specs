@@ -39,6 +39,7 @@ model RecommendedAction
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RecommendedAction tracked resource does not expose a PUT operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations(#{ omitTags: true })
 @Azure.ResourceManager.Legacy.feature(Features.DatabaseRecommendedActions)
@@ -62,6 +63,7 @@ interface RecommendedActions {
   /**
    * Gets list of Database Recommended Actions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published collection GET operation predates standard list response envelope rules."
   @tag("DatabaseRecommendedActions")
   listByDatabaseAdvisor is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     RecommendedAction,

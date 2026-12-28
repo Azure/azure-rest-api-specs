@@ -2,6 +2,7 @@ import "@azure-tools/typespec-azure-core";
 import "@azure-tools/typespec-azure-resource-manager";
 import "@typespec/openapi";
 import "@typespec/rest";
+import "@typespec/versioning";
 import "./models.tsp";
 import "./shared-models.tsp";
 
@@ -9,6 +10,7 @@ using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Microsoft.Network;
 /**
@@ -30,6 +32,7 @@ model NetworkSecurityPerimeter
 
 @@doc(NetworkSecurityPerimeter.name, "The name of the resource");
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operations use CloudError for their error responses."
 @featureFile(Features.networkSecurityPerimeter)
 @armResourceOperations
 interface NetworkSecurityPerimeters {
@@ -41,8 +44,41 @@ interface NetworkSecurityPerimeters {
   /**
    * Creates or updates a Network Security Perimeter.
    */
-  createOrUpdate is ArmResourceCreateOrReplaceSync<
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The service returns 202 Accepted because perimeter creation is asynchronous when business continuity and disaster recovery is enabled for the subscription."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "The service includes the network security perimeter in its 202 Accepted response."
+  #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "API versions before 2026-07-01 are synchronous and return no Azure-AsyncOperation header; final-state-via applies only to the 2026-07-01 long-running PUT."
+  @returnTypeChangedFrom(
+    Versions.v2026_07_01,
+
+      | ArmResourceUpdatedResponse<NetworkSecurityPerimeter>
+      | ArmResourceCreatedSyncResponse<NetworkSecurityPerimeter>
+      | CloudError
+  )
+  @Azure.Core.useFinalStateVia("azure-async-operation")
+  createOrUpdate is ArmResourceCreateOrReplaceAsync<
     NetworkSecurityPerimeter,
+    Response =
+      | ArmResourceUpdatedResponse<NetworkSecurityPerimeter>
+      | ArmResourceCreatedSyncResponse<NetworkSecurityPerimeter>
+      | {
+          ...ArmAcceptedLroResponse<
+            "Network security perimeter creation accepted.",
+            ArmAsyncOperationHeader<FinalResult = NetworkSecurityPerimeter> &
+              Azure.Core.Foundations.RetryAfterHeader
+          >;
+
+          /**
+           * The URL where the status of the long-running operation can be checked.
+           */
+          @header("Location")
+          location?: string;
+
+          /**
+           * The network security perimeter being created.
+           */
+          @bodyRoot
+          body: NetworkSecurityPerimeter;
+        },
     Error = CloudError
   >;
 

@@ -10,6 +10,7 @@ namespace PolicyInsightsApi;
 /**
  * Policy metadata resource definition.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PolicyMetadata resource does not expose the standard ARM LIST operation."
 @tenantResource
 model PolicyMetadata
   is Azure.ResourceManager.ProxyResource<PolicyMetadataProperties> {
@@ -41,6 +42,7 @@ interface PolicyMetadataOperationGroup {
   /**
    * Get policy metadata resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   getResource is PolicyMetadataOps.Read<
     PolicyMetadata,
     Response = PolicyMetadata

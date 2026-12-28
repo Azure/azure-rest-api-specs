@@ -85,6 +85,7 @@ interface WorkflowTriggerHistories {
   /**
    * Gets a workflow trigger history.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is WorkflowTriggerHistoriesOps.Read<
     WorkflowTriggerHistory,
     OverrideErrorType = ErrorResponse
@@ -93,6 +94,7 @@ interface WorkflowTriggerHistories {
   /**
    * Gets a list of workflow trigger histories.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is WorkflowTriggerHistoriesOps.List<
     WorkflowTriggerHistory,
     Parameters = {
@@ -114,6 +116,7 @@ interface WorkflowTriggerHistories {
   /**
    * Resubmits a workflow run based on the trigger history.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   resubmit is WorkflowTriggerHistoriesOps.ActionAsync<
     WorkflowTriggerHistory,
     Request = void,

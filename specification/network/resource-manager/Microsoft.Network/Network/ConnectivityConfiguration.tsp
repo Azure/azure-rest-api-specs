@@ -40,11 +40,13 @@ interface ConnectivityConfigurations {
   /**
    * Gets a Network Connectivity Configuration, specified by the resource group, network manager name, and connectivity Configuration name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<ConnectivityConfiguration, Error = CloudError>;
 
   /**
    * Creates/Updates a new network manager connectivity configuration
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ConnectivityConfiguration,
     Error = CloudError
@@ -53,6 +55,7 @@ interface ConnectivityConfigurations {
   /**
    * Deletes a network manager connectivity configuration, specified by the resource group, network manager name, and connectivity configuration name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     ConnectivityConfiguration,
@@ -74,6 +77,7 @@ interface ConnectivityConfigurations {
   /**
    * Lists all the network manager connectivity configuration in a specified network manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     ConnectivityConfiguration,
     Parameters = {

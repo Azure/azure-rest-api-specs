@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * SharedKey Resource .
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualWAN)
 @singleton("default")
 @parentResource(VpnSiteLinkConnection)
@@ -70,6 +71,7 @@ interface ConnectionSharedKeyResults {
   /**
    * Gets the shared key of VpnLink connection specified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDefaultSharedKey is VpnLinkConnectionSharedKeyOps.Read<
     ConnectionSharedKeyResult,
     OverrideErrorType = CloudError
@@ -78,6 +80,7 @@ interface ConnectionSharedKeyResults {
   /**
    * Sets or auto generates the shared key based on the user input. If users give a shared key value, it does the set operation. If key length is given, the operation creates a random key of the pre-defined length.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   setOrInitDefaultSharedKey is VpnLinkConnectionSharedKeyOps.CreateOrUpdateAsync<
     ConnectionSharedKeyResult,
     OverrideErrorType = CloudError
@@ -86,6 +89,7 @@ interface ConnectionSharedKeyResults {
   /**
    * Lists all shared keys of VpnLink connection specified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getAllSharedKeys is VpnLinkConnectionSharedKeyOps.List<
     ConnectionSharedKeyResult,
     Response = ArmResponse<ConnectionSharedKeyResultList>,
@@ -95,6 +99,7 @@ interface ConnectionSharedKeyResults {
   /**
    * Gets the value of the shared key of VpnLink connection specified.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("listSharedKey")
   listDefaultSharedKey is VpnLinkConnectionSharedKeyOps.ActionSync<
     ConnectionSharedKeyResult,

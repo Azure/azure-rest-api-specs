@@ -50,11 +50,13 @@ interface CollectorPolicies {
   /**
    * Gets the collector policy in a specified Traffic Collector
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<CollectorPolicy, Error = CloudError>;
 
   /**
    * Creates or updates a Collector Policy resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     CollectorPolicy,
     Error = CloudError
@@ -63,6 +65,7 @@ interface CollectorPolicies {
   /**
    * Updates the specified Collector Policy tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     CollectorPolicy,
@@ -73,6 +76,7 @@ interface CollectorPolicies {
   /**
    * Deletes a specified Collector Policy resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     CollectorPolicy,
@@ -86,6 +90,7 @@ interface CollectorPolicies {
   /**
    * Return list of Collector policies in a Azure Traffic Collector
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<CollectorPolicy, Error = CloudError>;
 }
 

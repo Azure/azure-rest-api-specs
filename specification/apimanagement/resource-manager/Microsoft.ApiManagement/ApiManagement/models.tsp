@@ -2065,6 +2065,7 @@ model AllPoliciesContractProperties {
 /**
  * Paged API list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApiCollection {
   /**
    * Page values.
@@ -2479,6 +2480,7 @@ model ApiContractUpdateProperties extends ApiEntityBaseContract {
 /**
  * Paged API Revision list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApiRevisionCollection {
   /**
    * Page values.
@@ -2563,6 +2565,7 @@ model ApiRevisionContract {
 /**
  * Paged ApiRelease list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApiReleaseCollection {
   /**
    * Page values.
@@ -2618,6 +2621,7 @@ model ApiReleaseContractProperties {
 /**
  * Paged Operation list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model OperationCollection {
   /**
    * Page values.
@@ -2910,6 +2914,7 @@ model OperationUpdateContractProperties extends OperationEntityBaseContract {
 /**
  * The response of the list policy operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PolicyCollection {
   /**
    * Policy Contract value.
@@ -2948,6 +2953,7 @@ model PolicyContractProperties {
 /**
  * Paged Tag list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagCollection {
   /**
    * Page values.
@@ -2975,6 +2981,7 @@ model TagContractProperties {
   /**
    * Tag name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(160)
   @minLength(1)
   displayName: string;
@@ -2983,6 +2990,7 @@ model TagContractProperties {
 /**
  * Paged Resolver list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ResolverCollection {
   /**
    * Page values.
@@ -3068,6 +3076,7 @@ model ResolverUpdateContractProperties {
 /**
  * Paged Products list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ProductCollection {
   /**
    * Page values.
@@ -3184,6 +3193,7 @@ model ProductApplicationContractEntra {
 /**
  * The response of the list schema operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SchemaCollection {
   /**
    * API Schema Contract value.
@@ -3252,6 +3262,7 @@ model SchemaDocumentProperties {
 /**
  * Paged Diagnostic list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model DiagnosticCollection {
   /**
    * Page values.
@@ -3284,6 +3295,7 @@ model DiagnosticContractProperties {
   /**
    * Resource Id of a target logger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   loggerId: string;
 
   /**
@@ -3466,6 +3478,7 @@ model LLMMessageDiagnosticSettings {
 /**
  * Paged Issue list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model IssueCollection {
   /**
    * Issue values.
@@ -3565,6 +3578,7 @@ model IssueUpdateContractProperties extends IssueContractBaseProperties {
 /**
  * Paged Issue Comment list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model IssueCommentCollection {
   /**
    * Issue Comment values.
@@ -3611,6 +3625,7 @@ model IssueCommentContractProperties {
 /**
  * Paged Issue Attachment list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model IssueAttachmentCollection {
   /**
    * Issue Attachment values.
@@ -3656,6 +3671,7 @@ model IssueAttachmentContractProperties {
 /**
  * Paged TagDescription list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagDescriptionCollection {
   /**
    * Page values.
@@ -3729,6 +3745,7 @@ model TagDescriptionCreateParameters {
 /**
  * Paged Tag list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagResourceCollection {
   /**
    * Page values.
@@ -4030,6 +4047,7 @@ model ApiExportResultValue {
 /**
  * Paged API Version Set list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApiVersionSetCollection {
   /**
    * Page values.
@@ -4294,6 +4312,7 @@ model AuthorizationProviderKeyVaultCreateProperties {
 /**
  * Paged Authorization list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AuthorizationCollection {
   /**
    * Page values.
@@ -4394,6 +4413,7 @@ model AuthorizationConfirmConsentCodeRequestContract {
 /**
  * Paged Authorization Access Policy list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AuthorizationAccessPolicyCollection {
   /**
    * Page values.
@@ -4437,6 +4457,7 @@ model AuthorizationAccessPolicyContractProperties {
 /**
  * Paged OAuth2 Authorization Servers list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AuthorizationServerCollection {
   /**
    * Page values.
@@ -4677,6 +4698,7 @@ model AuthorizationServerSecretsContract {
 /**
  * Paged Backend list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model BackendCollection {
   /**
    * Backend values.
@@ -4815,6 +4837,7 @@ model BackendServiceFabricClusterProperties {
   /**
    * The cluster management endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   managementEndpoints: string[];
 
   /**
@@ -4887,6 +4910,7 @@ model BackendAuthorizationHeaderCredentials {
   /**
    * Authentication Scheme name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(100)
   @minLength(1)
   scheme: string;
@@ -4894,6 +4918,7 @@ model BackendAuthorizationHeaderCredentials {
   /**
    * Authentication Parameter value.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(300)
   @minLength(1)
   parameter: string;
@@ -4911,6 +4936,7 @@ model BackendProxyContract {
   /**
    * WebProxy Server AbsoluteUri property which includes the entire URI stored in the Uri instance, including all fragments and query strings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(2000)
   @minLength(1)
   url: string;
@@ -4933,11 +4959,13 @@ model BackendTlsProperties {
   /**
    * Flag indicating whether SSL certificate chain validation should be done when using self-signed certificates for this backend host.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   validateCertificateChain?: boolean = true;
 
   /**
    * Flag indicating whether SSL certificate name validation should be done when using self-signed certificates for this backend host.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   validateCertificateName?: boolean = true;
 
   /**
@@ -5192,6 +5220,7 @@ model BackendReconnectProperties {
 /**
  * Paged Caches list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CacheCollection {
   /**
    * Page values.
@@ -5283,6 +5312,7 @@ model CacheUpdateProperties {
 /**
  * Paged Certificates list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model CertificateCollection {
   /**
    * Page values.
@@ -6066,11 +6096,13 @@ model ApiManagementServiceBaseProperties {
   /**
    * Property only meant to be used for Consumption SKU Service. This enforces a client certificate to be presented on each request to the gateway. This also enables the ability to authenticate the certificate in the policy on the gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableClientCertificate?: boolean = false;
 
   /**
    * Property can be used to enable NAT Gateway for this API Management service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   natGatewayState?: NatGatewayState = NatGatewayState.Disabled;
 
   /**
@@ -6083,11 +6115,13 @@ model ApiManagementServiceBaseProperties {
   /**
    * Property only valid for an Api Management service deployed in multiple locations. This can be used to disable the gateway in master region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   disableGateway?: boolean = false;
 
   /**
    * The type of VPN in which API Management service needs to be configured in. None (Default Value) means the API Management service is not part of any Virtual Network, External means the API Management deployment is set up inside a Virtual Network having an Internet Facing Endpoint, and Internal means that API Management deployment is setup inside a Virtual Network having an Intranet Facing Endpoint only.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   virtualNetworkType?: VirtualNetworkType = VirtualNetworkType.None;
 
   /**
@@ -6098,6 +6132,7 @@ model ApiManagementServiceBaseProperties {
   /**
    * Undelete Api Management Service if it was previously soft-deleted. If this flag is specified and set to True all other properties will be ignored.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   restore?: boolean = false;
 
   /**
@@ -6114,11 +6149,13 @@ model ApiManagementServiceBaseProperties {
   /**
    * Status of legacy portal in the API Management service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   legacyPortalStatus?: LegacyPortalStatus = LegacyPortalStatus.Enabled;
 
   /**
    * Status of developer portal in this API Management service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   developerPortalStatus?: DeveloperPortalStatus = DeveloperPortalStatus.Enabled;
 
   /**
@@ -6129,6 +6166,7 @@ model ApiManagementServiceBaseProperties {
   /**
    * Zone Redundant Requirement when creating StandardV2 and PremiumV2. If this flag is set to True, will return a APIM service with Zone redundant or fail the request if any underneath component cannot be zone redundant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   zoneRedundant?: boolean = false;
 }
 
@@ -6169,11 +6207,13 @@ model HostnameConfiguration {
   /**
    * Specify true to setup the certificate associated with this Hostname as the Default SSL Certificate. If a client does not send the SNI header, then this will be the certificate that will be challenged. The property is useful if a service has multiple custom hostname enabled and it needs to decide on the default ssl certificate. The setting only applied to gateway Hostname Type.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   defaultSslBinding?: boolean = false;
 
   /**
    * Specify true to always negotiate client certificate on the hostname. Default Value is false.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   negotiateClientCertificate?: boolean = false;
 
   /**
@@ -6220,6 +6260,7 @@ model ConfigurationApi {
   /**
    * Indication whether or not the legacy Configuration API (v1) should be exposed on the API Management service. Value is optional but must be 'Enabled' or 'Disabled'. If 'Disabled', legacy Configuration API (v1) will not be available for self-hosted gateways. Default value is 'Enabled'
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   legacyApi?: LegacyApiState = LegacyApiState.Enabled;
 }
 
@@ -6299,6 +6340,7 @@ model AdditionalLocation {
   /**
    * Property can be used to enable NAT Gateway for this API Management service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   natGatewayState?: NatGatewayState = NatGatewayState.Disabled;
 
   /**
@@ -6311,6 +6353,7 @@ model AdditionalLocation {
   /**
    * Property only valid for an Api Management service deployed in multiple locations. This can be used to disable the gateway in this additional location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   disableGateway?: boolean = false;
 
   /**
@@ -6327,11 +6370,13 @@ model ApiManagementServiceSkuProperties {
   /**
    * Name of the Sku.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuType;
 
   /**
    * Capacity of the SKU (number of deployed units of the SKU). For Consumption SKU capacity must be specified as 0.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   capacity: int32;
 }
 
@@ -6654,6 +6699,7 @@ model DocumentationUpdateContract {
 /**
  * Paged email template list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model EmailTemplateCollection {
   /**
    * Page values.
@@ -6908,6 +6954,7 @@ model GatewayHostnameBindingCertificate {
 /**
  * Paged Gateway list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model GatewayCollection {
   /**
    * Page values.
@@ -6953,6 +7000,7 @@ model ResourceLocationDataContract {
   /**
    * A canonical name for the geographic or physical location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxLength(256)
   name: string;
 
@@ -7185,6 +7233,7 @@ model GatewayListTraceContract {
 /**
  * Paged Group list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model GroupCollection {
   /**
    * Page values.
@@ -7317,6 +7366,7 @@ model GroupUpdateParametersProperties {
 /**
  * Paged Users list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model UserCollection {
   /**
    * Page values.
@@ -7379,6 +7429,7 @@ model UserEntityBaseParameters {
   /**
    * Account state. Specifies whether the user is active or not. Blocked users are unable to sign into the developer portal or call any APIs of subscribed products. Default state is Active.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   state?: UserState = UserState.active;
 
   /**
@@ -7410,6 +7461,7 @@ model UserIdentityContract {
 /**
  * List of all the Identity Providers configured on the service instance.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model IdentityProviderList {
   /**
    * Identity Provider configuration values.
@@ -7610,6 +7662,7 @@ model ClientSecretContract {
 /**
  * Paged Logger list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model LoggerCollection {
   /**
    * Logger values.
@@ -7702,6 +7755,7 @@ model LoggerUpdateParameters {
 /**
  * Paged NamedValue list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model NamedValueCollection {
   /**
    * Page values.
@@ -7873,6 +7927,7 @@ model NetworkStatusContractByLocation {
 /**
  * Network Status details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model NetworkStatusContract {
   /**
    * Gets the list of DNS servers IPV4 addresses.
@@ -7934,6 +7989,7 @@ model ConnectivityStatusContract {
 /**
  * Paged Notification list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model NotificationCollection {
   /**
    * Page values.
@@ -7994,6 +8050,7 @@ model RecipientsContractProperties {
 /**
  * Paged Recipient User list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RecipientUserCollection {
   /**
    * Page values.
@@ -8036,6 +8093,7 @@ model RecipientUsersContractProperties {
 /**
  * Paged Recipient User list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RecipientEmailCollection {
   /**
    * Page values.
@@ -8078,6 +8136,7 @@ model RecipientEmailContractProperties {
 /**
  * Paged OpenIdProviders list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model OpenIdConnectProviderCollection {
   /**
    * Page values.
@@ -8259,6 +8318,7 @@ model EndpointDetail {
 /**
  * Descriptions of API Management policies.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PolicyDescriptionCollection {
   /**
    * Descriptions of API Management policies.
@@ -8303,6 +8363,7 @@ model PolicyDescriptionContractProperties {
 /**
  * The response of the get policy fragments operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PolicyFragmentCollection {
   /**
    * Policy fragment contract value.
@@ -8407,6 +8468,7 @@ model PolicyRestrictionContractProperties {
   /**
    * Indicates if base policy should be enforced for the policy document.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   requireBase?: PolicyRestrictionRequireBase = PolicyRestrictionRequireBase.`false`;
 }
 
@@ -8566,6 +8628,7 @@ model PortalConfigProperties {
   /**
    * Enable or disable Basic authentication method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enableBasicAuth?: boolean = true;
 
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -8594,6 +8657,7 @@ model PortalConfigPropertiesSignin {
   /**
    * Redirect anonymous users to the sign-in page.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   require?: boolean = false;
 }
 
@@ -8617,6 +8681,7 @@ model PortalConfigTermsOfServiceProperties {
   /**
    * Ask user for consent to the terms of service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   requireConsent?: boolean = false;
 }
 
@@ -8625,11 +8690,13 @@ model PortalConfigDelegationProperties {
   /**
    * Enable or disable delegation for user registration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   delegateRegistration?: boolean = false;
 
   /**
    * Enable or disable delegation for product subscriptions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   delegateSubscription?: boolean = false;
 
   /**
@@ -8662,6 +8729,7 @@ model PortalConfigCspProperties {
   /**
    * The mode of the developer portal Content Security Policy (CSP).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   mode?: PortalSettingsCspMode = PortalSettingsCspMode.disabled;
 
   /**
@@ -8859,6 +8927,7 @@ model PortalRevisionContractProperties {
 /**
  * Descriptions of API Management policies.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PortalSettingsCollection {
   /**
    * Descriptions of API Management policies.
@@ -9075,6 +9144,7 @@ model ProductUpdateProperties extends ProductEntityBaseParameters {
 /**
  * Paged Subscriptions list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model SubscriptionCollection {
   /**
    * Page values.
@@ -9187,6 +9257,7 @@ model SubscriptionContractProperties {
 /**
  * Paged Product-API link list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ProductApiLinkCollection {
   /**
    * Page values.
@@ -9220,6 +9291,7 @@ model ProductApiLinkContractProperties {
 /**
  * Paged Product-group link list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ProductGroupLinkCollection {
   /**
    * Page values.
@@ -9316,11 +9388,13 @@ model QuotaCounterValueContractProperties {
   /**
    * Number of times Counter was called.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   callsCount?: int32;
 
   /**
    * Data Transferred in KiloBytes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   kbTransferred?: float64;
 }
 
@@ -9337,6 +9411,7 @@ model QuotaCounterValueUpdateContract {
 /**
  * Lists Regions operation response details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RegionListResult {
   /**
    * Lists of Regions.
@@ -9381,6 +9456,7 @@ model RegionContract {
 /**
  * Paged Report records list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ReportCollection {
   /**
    * Page values.
@@ -9543,6 +9619,7 @@ model ReportRecordContract {
 /**
  * Paged Report records list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model RequestReportCollection {
   /**
    * Page values.
@@ -9664,6 +9741,7 @@ model RequestReportRecordContract {
 /**
  * The response of the list schema operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model GlobalSchemaCollection {
   /**
    * Global Schema Contract value.
@@ -10165,6 +10243,7 @@ model TagCreateUpdateParameters {
 /**
  * Paged Tag-API link list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagApiLinkCollection {
   /**
    * Page values.
@@ -10198,6 +10277,7 @@ model TagApiLinkContractProperties {
 /**
  * Paged Tag-operation link list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagOperationLinkCollection {
   /**
    * Page values.
@@ -10231,6 +10311,7 @@ model TagOperationLinkContractProperties {
 /**
  * Paged Tag-product link list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model TagProductLinkCollection {
   /**
    * Page values.
@@ -10264,6 +10345,7 @@ model TagProductLinkContractProperties {
 /**
  * Paged AccessInformation list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model AccessInformationCollection {
   /**
    * Page values.
@@ -10449,6 +10531,7 @@ model SaveConfigurationParameterProperties {
 /**
  * Result of Tenant Configuration Sync State.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 model TenantConfigurationSyncStateContract
   extends Azure.ResourceManager.CommonTypes.ProxyResource {
@@ -10584,6 +10667,7 @@ model UserUpdateParametersProperties extends UserEntityBaseParameters {
   /**
    * User Password.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   password?: string;
 
   /**
@@ -10614,6 +10698,7 @@ model GenerateSsoUrlResult {
 /**
  * List of Users Identity list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model UserIdentityCollection {
   /**
    * User Identity values.
@@ -10778,6 +10863,7 @@ model WorkspaceLinksGateway {
 /**
  * Paged workspace list representation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model WorkspaceCollection {
   /**
    * Page values.
@@ -10805,6 +10891,7 @@ model WorkspaceContractProperties {
   /**
    * Name of the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   displayName: string;
 
   /**

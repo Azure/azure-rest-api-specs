@@ -2,6 +2,7 @@ import { exit } from "node:process";
 import {
   getSuppressions,
   getSuppressionsForTools,
+  isWholeToolSuppression,
   type Suppression,
   type SuppressionOptions,
 } from "./suppressions.ts";
@@ -34,4 +35,10 @@ export async function main() {
   }
 }
 
-export { getSuppressions, getSuppressionsForTools, type Suppression, type SuppressionOptions };
+export {
+  getSuppressions,
+  getSuppressionsForTools,
+  isWholeToolSuppression,
+  type Suppression,
+  type SuppressionOptions,
+};

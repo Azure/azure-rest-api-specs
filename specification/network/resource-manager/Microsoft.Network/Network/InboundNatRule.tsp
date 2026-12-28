@@ -19,6 +19,7 @@ interface InboundNatRules {
   /**
    * Gets the specified load balancer inbound NAT rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   get is ArmResourceRead<
     InboundNatRule,
@@ -36,6 +37,7 @@ interface InboundNatRules {
   /**
    * Creates or updates a load balancer inbound NAT rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     InboundNatRule,
@@ -45,6 +47,7 @@ interface InboundNatRules {
   /**
    * Deletes the specified load balancer inbound NAT rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("LoadBalancers")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -59,6 +62,7 @@ interface InboundNatRules {
   /**
    * Gets all the inbound NAT rules in a load balancer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   list is ArmResourceListByParent<InboundNatRule, Error = CloudError>;
 }

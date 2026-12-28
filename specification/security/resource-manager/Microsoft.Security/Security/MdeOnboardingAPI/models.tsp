@@ -16,6 +16,7 @@ namespace MdeOnboardingAPI;
 /**
  * List of all MDE onboarding data resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model MdeOnboardingDataList {
   /**
    * List of the resources of the configuration or data needed to onboard the machine to MDE

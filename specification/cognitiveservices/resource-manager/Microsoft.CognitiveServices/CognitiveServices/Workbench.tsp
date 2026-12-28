@@ -163,6 +163,7 @@ interface Workbenches {
   /**
    * Updates a workbench associated with the project.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-patch-body" "Published preview versions retain the full Workbench PATCH body for backward compatibility"
   @sharedRoute
   @added(Versions.v2026_03_15_preview)

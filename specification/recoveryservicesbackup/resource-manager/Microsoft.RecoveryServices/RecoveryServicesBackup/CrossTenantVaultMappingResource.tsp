@@ -24,6 +24,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Cross-tenant vault mapping resource for cross-tenant restore.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published CrossTenantVaultMapping resource does not expose the standard ARM LIST operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -280,6 +281,7 @@ interface BackupProtectedItemsFromCrossTenantVault {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectedItemResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -353,6 +355,7 @@ interface CrossTenantVaultRecoveryPoints {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RecoveryPointResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -499,6 +502,7 @@ alias RecoveryPointOperationResultsFromCrossTenantVaultOps = Azure.ResourceManag
   ResourceName = "RecoveryPointOperationResultsFromCrossTenantVault"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RecoveryPointResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -512,6 +516,7 @@ interface RecoveryPointOperationResultsFromCrossTenantVault {
   /**
    * Fetches the result of a bulk recovery point discovery operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @added(Versions.v2026_08_31_preview)
   @removed(Versions.v2026_10_01)
   @added(Versions.v2026_10_31_preview)
@@ -621,6 +626,7 @@ alias ProtectedItemOperationResultsFromCrossTenantVaultOps = Azure.ResourceManag
   ResourceName = "ProtectedItemOperationResultsFromCrossTenantVault"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectedItemResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -727,6 +733,7 @@ interface BackupJobsFromCrossTenantVault {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published JobResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -788,6 +795,7 @@ interface BackupChildJobsFromCrossTenantVault {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published JobResource tracked resource does not expose a PATCH/PUT operation."
 @added(Versions.v2026_03_31_preview)
 @removed(Versions.v2026_05_01)
 @added(Versions.v2026_05_31_preview)
@@ -889,6 +897,7 @@ interface ValidateOperationResultFromCrossTenantVault {
    * either 200 OK with the final ValidateOperationsResponse body, or 204 No Content if
    * there is no body to return.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("CrossTenant")
   get is ValidateOperationResultFromCrossTenantVaultOps.Read<
     CrossTenantVaultMapping,

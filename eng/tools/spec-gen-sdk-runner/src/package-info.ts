@@ -62,9 +62,11 @@ export async function getGeneratedSdkApiVersions(
       continue;
     }
 
-    let outputDir: string | undefined;
     try {
-      outputDir = fs.mkdtempSync(path.join(os.tmpdir(), "sdk-package-info-"));
+      using temporaryDirectory = fs.mkdtempDisposableSync(
+        path.join(os.tmpdir(), "sdk-package-info-"),
+      );
+      const outputDir = temporaryDirectory.path;
       await runCommandWithOutput(process.env.AZSDK || "azsdk", [
         "eng",
         "package-info",
@@ -101,10 +103,6 @@ export async function getGeneratedSdkApiVersions(
         `Unable to collect API versions for ${pkg.packageName ?? pkg.packageRootPath}: ${inspect(error)}`,
         LogIssueType.Warning,
       );
-    } finally {
-      if (outputDir) {
-        fs.rmSync(outputDir, { recursive: true, force: true });
-      }
     }
   }
   setVsoVariable("GeneratedSDKApiVersionsJson", JSON.stringify([...versions.values()]));

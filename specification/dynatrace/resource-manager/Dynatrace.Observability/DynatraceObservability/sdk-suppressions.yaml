@@ -5,3 +5,37 @@ suppressions:
         - Interface DynatraceSingleSignOnResource no longer has parameter systemData
         - Interface MonitorResource no longer has parameter systemData
         - Interface TagRule no longer has parameter systemData
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-dynatrace
+      breaking-changes:
+        - "`models.LinkableEnvironmentListResponse` was removed"
+        - "`models.AppServiceListResponse` was removed"
+        - "`models.TagRuleListResult` was removed"
+        - "`models.MonitorResourceListResult` was removed"
+        - "`models.VMHostsListResponse` was removed"
+        - "`models.OperationListResult` was removed"
+        - "`models.DynatraceSingleSignOnResourceListResult` was removed"
+        - "`models.MonitoredResourceListResponse` was removed"
+        - "`models.UserAssignedIdentity`: `validate()` was removed"
+        - "`models.UserAssignedIdentity`: `withClientId(java.lang.String)` was removed"
+        - "`models.UserAssignedIdentity`: `withPrincipalId(java.lang.String)` was removed"
+        - "`models.Monitors`: `getMetricStatusWithResponse(java.lang.String,java.lang.String,com.azure.core.util.Context)` was removed"
+        - "`models.Monitors`: `listMonitoredResources(java.lang.String,java.lang.String,com.azure.core.util.Context)` was removed"
+        - "`models.FilteringTag`: `validate()` was removed"
+        - "`models.UserInfo`: `validate()` was removed"
+        - "`models.DynatraceEnvironmentProperties`: `validate()` was removed"
+        - "`models.OperationDisplay`: `OperationDisplay()` was changed to private access"
+        - "`models.OperationDisplay`: `validate()` was removed"
+        - "`models.SsoDetailsRequest`: `validate()` was removed"
+        - "`models.LogRules`: `validate()` was removed"
+        - "`models.LinkableEnvironmentRequest`: `validate()` was removed"
+        - "`models.EnvironmentInfo`: `validate()` was removed"
+        - "`models.IdentityProperties`: `validate()` was removed"
+        - "`models.MonitorResourceUpdate`: `validate()` was removed"
+        - "`DynatraceManager`: `fluent.DynatraceObservability serviceClient()` -> `fluent.DynatraceManagementClient serviceClient()`"
+        - "`models.MonitorResource`: `listMonitoredResources(com.azure.core.util.Context)` was removed"
+        - "`models.MonitorResource`: `getMetricStatusWithResponse(com.azure.core.util.Context)` was removed"
+        - "`models.AccountInfo`: `validate()` was removed"
+        - "`models.PlanData`: `validate()` was removed"
+        - "`models.MarketplaceSaaSResourceDetailsRequest`: `validate()` was removed"
+        - "`models.MetricRules`: `validate()` was removed"

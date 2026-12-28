@@ -16,6 +16,7 @@ namespace Microsoft.Network;
 /**
  * Address prefix set child resource of an application security group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @added(Versions.v2025_09_01)
 @featureFile(Features.virtualNetwork)
 @parentResource(ApplicationSecurityGroup)
@@ -52,12 +53,14 @@ interface AddressPrefixSets {
   /**
    * Gets the specified address prefix set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AddressPrefixSets")
   get is ArmResourceRead<AddressPrefixSet, Error = CloudError>;
 
   /**
    * Creates or updates an address prefix set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AddressPrefixSets")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     AddressPrefixSet,
@@ -67,6 +70,7 @@ interface AddressPrefixSets {
   /**
    * Deletes the specified address prefix set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "Network RP delete operations use 202+204 pattern without 200, matching existing ASG and other resource delete conventions"
   @tag("AddressPrefixSets")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -78,6 +82,7 @@ interface AddressPrefixSets {
   /**
    * Gets all address prefix sets in an application security group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("AddressPrefixSets")
   list is ArmResourceListByParent<AddressPrefixSet, Error = CloudError>;
 }

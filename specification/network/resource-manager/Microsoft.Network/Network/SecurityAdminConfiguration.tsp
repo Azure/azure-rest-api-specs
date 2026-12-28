@@ -40,6 +40,7 @@ interface SecurityAdminConfigurations {
   /**
    * Retrieves a network manager security admin configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   get is ArmResourceRead<
     SecurityAdminConfiguration,
     Error = CommonErrorResponse
@@ -48,6 +49,7 @@ interface SecurityAdminConfigurations {
   /**
    * Creates or updates a network manager security admin configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     SecurityAdminConfiguration,
     Error = CommonErrorResponse
@@ -56,6 +58,7 @@ interface SecurityAdminConfigurations {
   /**
    * Deletes a network manager security admin configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     SecurityAdminConfiguration,
@@ -77,6 +80,7 @@ interface SecurityAdminConfigurations {
   /**
    * Lists all the network manager security admin configurations in a network manager, in a paginated format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CommonErrorResponse for its error response."
   list is ArmResourceListByParent<
     SecurityAdminConfiguration,
     Parameters = {

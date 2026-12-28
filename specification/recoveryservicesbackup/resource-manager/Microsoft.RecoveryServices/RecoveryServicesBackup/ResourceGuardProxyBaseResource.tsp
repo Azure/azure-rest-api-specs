@@ -33,6 +33,7 @@ model ResourceGuardProxyBaseResource is ProxyResource<ResourceGuardProxyBase> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ResourceGuardProxyBaseResource tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ResourceGuardProxy {
   /**

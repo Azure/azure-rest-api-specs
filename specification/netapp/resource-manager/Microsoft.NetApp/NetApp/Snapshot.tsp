@@ -112,6 +112,7 @@ interface Snapshots {
   /**
    * Patch a snapshot
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<Snapshot, PatchModel = SnapshotPatch>;
 

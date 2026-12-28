@@ -30,6 +30,7 @@ model ApiSource is ProxyResource<ApiSourceProperties> {
 interface ApiSources {
   @doc("Returns details of the API source.")
   get is ArmResourceRead<ApiSource>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
   @doc("Checks if specified API source exists.")
   @head
   head(

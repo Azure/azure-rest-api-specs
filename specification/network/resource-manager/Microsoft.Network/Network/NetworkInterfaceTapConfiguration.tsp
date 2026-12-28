@@ -19,12 +19,14 @@ interface NetworkInterfaceTapConfigurations {
   /**
    * Get the specified tap configuration on a network interface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   get is ArmResourceRead<NetworkInterfaceTapConfiguration, Error = CloudError>;
 
   /**
    * Creates or updates a Tap configuration in the specified NetworkInterface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Network Interfaces")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     NetworkInterfaceTapConfiguration,
@@ -34,6 +36,7 @@ interface NetworkInterfaceTapConfigurations {
   /**
    * Deletes the specified tap configuration from the NetworkInterface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Network Interfaces")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -48,6 +51,7 @@ interface NetworkInterfaceTapConfigurations {
   /**
    * Get all Tap configurations in a network interface.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkInterfaces")
   list is ArmResourceListByParent<
     NetworkInterfaceTapConfiguration,

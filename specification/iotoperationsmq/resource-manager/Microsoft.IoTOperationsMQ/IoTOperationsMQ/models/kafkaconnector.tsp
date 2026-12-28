@@ -50,6 +50,7 @@ model KafkaConnectorProperties {
   @doc("The details for connecting with Local Broker.")
   localBrokerConnection?: LocalBrokerConnectionSpec;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The log level of the Bridge Connector instances.")
   logLevel?: string = "info";
 
@@ -189,6 +190,7 @@ model KafkaTopicMapProperties {
   @doc("The batching settings for kafka messages.")
   batching?: KafkaTopicMapBatching;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The compression to use for kafka messages.")
   compression?: KafkaMessageCompressionType = KafkaMessageCompressionType.none;
 
@@ -201,6 +203,7 @@ model KafkaTopicMapProperties {
   @doc("The partition to use for Kafka.")
   partitionKeyProperty?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The partition strategy to use for Kafka.")
   partitionStrategy?: KafkaPartitionStrategy = KafkaPartitionStrategy.default;
 
@@ -216,19 +219,23 @@ model KafkaTopicMapProperties {
 // Add KafkaTopicMapBatching properties.
 @doc("Kafka TopicMap Batching properties")
 model KafkaTopicMapBatching {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The setting to enable or disable batching.")
   enabled?: boolean = false;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The latency of message batching.")
   @minValue(0)
   @maxValue(65535)
   latencyMs?: int32 = 5;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The maximum bytes to send in a batch.")
   @minValue(0)
   @maxValue(4294967295)
   maxBytes?: int64 = 1000000;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The maximum messages to send in a batch.")
   @minValue(0)
   @maxValue(4294967295)
@@ -296,6 +303,7 @@ model KafkaToMqttRoutes {
   @doc("The name of the route.")
   name: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The qos to use for mqtt.")
   @minValue(0)
   @maxValue(1)
@@ -317,6 +325,7 @@ model MqttToKafkaRoutes {
   @doc("The name of the route.")
   name: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The qos to use for mqtt.")
   @minValue(0)
   @maxValue(1)

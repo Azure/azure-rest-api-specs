@@ -34,12 +34,14 @@ interface PackageModels {
   /**
    * Gets an installed packages by its id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentPackages")
   get is Extension.Read<OperationalInsights, PackageModel, Error = CloudError>;
 
   /**
    * Install a package to the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentPackages")
   install is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -50,6 +52,7 @@ interface PackageModels {
   /**
    * Uninstall a package from the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentPackages")
   uninstall is Extension.DeleteSync<
     OperationalInsights,
@@ -60,6 +63,7 @@ interface PackageModels {
   /**
    * Gets all installed packages.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentPackages")
   list is Extension.ListByTarget<
     OperationalInsights,

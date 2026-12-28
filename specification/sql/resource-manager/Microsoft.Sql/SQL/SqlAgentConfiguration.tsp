@@ -14,6 +14,7 @@ namespace Microsoft.Sql;
 /**
  * A recoverable managed database resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SqlAgentConfiguration resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @singleton("current")
 @parentResource(ManagedInstance)

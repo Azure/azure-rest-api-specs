@@ -62,6 +62,7 @@ interface HostNameBindings {
   /**
    * Description for Get the named hostname binding for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the named hostname binding for an app (or deployment slot, if specified).")
   getHostNameBinding is HostNameBindingOps.Read<
     HostNameBinding,
@@ -71,6 +72,7 @@ interface HostNameBindings {
   /**
    * Description for Creates a hostname binding for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a hostname binding for an app.")
   createOrUpdateHostNameBinding is HostNameBindingOps.CreateOrUpdateSync<
@@ -82,6 +84,7 @@ interface HostNameBindings {
   /**
    * Description for Deletes a hostname binding for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes a hostname binding for an app.")
   deleteHostNameBinding is HostNameBindingOps.DeleteSync<
     HostNameBinding,
@@ -91,6 +94,7 @@ interface HostNameBindings {
   /**
    * Description for Get hostname bindings for an app or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get hostname bindings for an app or a deployment slot.")
   listHostNameBindings is HostNameBindingOps.List<
     HostNameBinding,
@@ -135,6 +139,7 @@ interface HostNameBindingOperationGroup {
   /**
    * Description for Get the named hostname binding for an app (or deployment slot, if specified).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the named hostname binding for an app (or deployment slot, if specified).")
   getHostNameBindingSlot is HostNameBindingOperationGroupOps.Read<
     HostNameBinding,
@@ -144,6 +149,7 @@ interface HostNameBindingOperationGroup {
   /**
    * Description for Creates a hostname binding for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates a hostname binding for an app.")
   @summary("Creates a hostname binding for an app.")
@@ -156,6 +162,7 @@ interface HostNameBindingOperationGroup {
   /**
    * Description for Deletes a hostname binding for an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Deletes a hostname binding for an app.")
   deleteHostNameBindingSlot is HostNameBindingOperationGroupOps.DeleteSync<
     HostNameBinding,
@@ -165,6 +172,7 @@ interface HostNameBindingOperationGroup {
   /**
    * Description for Get hostname bindings for an app or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get hostname bindings for an app or a deployment slot.")
   listHostNameBindingsSlot is HostNameBindingOperationGroupOps.List<
     HostNameBinding,

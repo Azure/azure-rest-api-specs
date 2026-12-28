@@ -729,7 +729,7 @@ using Microsoft.NetApp;
 );
 @@clientName(
   SetupInformation,
-  "NetAppExternalCacheConnectionSetupInfo",
+  "NetAppExternalCacheConnectionSetupInformation",
   "csharp"
 );
 @@clientName(
@@ -742,6 +742,15 @@ using Microsoft.NetApp;
   "NetAppExternalNetworkInterface",
   "csharp"
 );
+@@clientName(ExternalSvm, "NetAppExternalSvm", "csharp");
+@@clientName(ExternalSvmProperties, "NetAppExternalSvmProperties", "csharp");
+@@clientName(ExternalSvmList, "NetAppExternalSvmList", "csharp");
+@@clientName(SvmPeer, "NetAppSvmPeer", "csharp");
+@@clientName(SvmPeerProperties, "NetAppSvmPeerProperties", "csharp");
+@@clientName(SvmPeerList, "NetAppSvmPeerList", "csharp");
+@@clientName(SvmPeerStatus, "NetAppSvmPeerStatus", "csharp");
+@@clientName(SvmPeerType, "NetAppSvmPeerType", "csharp");
+@@clientName(OriginVolume, "NetAppOriginVolumeState", "csharp");
 
 // C# property name renames
 @@clientName(
@@ -752,6 +761,16 @@ using Microsoft.NetApp;
 @@clientName(
   KeyVaultPropertiesPatch.keyVaultResourceId,
   "KeyVaultArmResourceId",
+  "csharp"
+);
+@@clientName(
+  KeyVaultClusterPeerPassphraseProperties.userAssignedIdentityResourceId,
+  "UserAssignedIdentity",
+  "csharp"
+);
+@@clientName(
+  KeyVaultClusterPeerPassphrasePatchProperties.userAssignedIdentityResourceId,
+  "UserAssignedIdentity",
   "csharp"
 );
 

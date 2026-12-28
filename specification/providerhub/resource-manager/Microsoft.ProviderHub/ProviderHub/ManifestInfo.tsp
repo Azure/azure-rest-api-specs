@@ -14,6 +14,7 @@ using TypeSpec.OpenAPI;
 
 namespace Microsoft.ProviderHub;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ManifestInfo resource does not expose the standard ARM LIST operation."
 @added(Versions.v2025_10_01)
 @parentResource(ProviderRegistration)
 model ManifestInfo

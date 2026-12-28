@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * RouteTable resource in a virtual hub.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualWAN)
 @parentResource(VirtualHub)
 model HubRouteTable is SubResourceInstance<HubRouteTableProperties> {
@@ -40,11 +41,13 @@ interface HubRouteTables {
   /**
    * Retrieves the details of a RouteTable.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<HubRouteTable, Error = CloudError>;
 
   /**
    * Creates a RouteTable resource if it doesn't exist else updates the existing RouteTable.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     HubRouteTable,
     Error = CloudError
@@ -53,6 +56,7 @@ interface HubRouteTables {
   /**
    * Deletes a RouteTable.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     HubRouteTable,
@@ -66,6 +70,7 @@ interface HubRouteTables {
   /**
    * Retrieves the details of all RouteTables.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     HubRouteTable,
     Response = ArmResponse<ListHubRouteTablesResult>,

@@ -228,6 +228,7 @@ model DataLakeConnectorMap {
   @doc("Mqtt source topic.")
   mqttSourceTopic: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Quality of Service.")
   @minValue(0)
   @maxValue(2)

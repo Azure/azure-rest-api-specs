@@ -14,6 +14,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Replication protection Cluster.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ReplicationProtectionCluster resource does not expose the standard ARM LIST operation."
 @parentResource(ProtectionContainer)
 model ReplicationProtectionCluster
   is Azure.ResourceManager.ProxyResource<ReplicationProtectionClusterProperties> {

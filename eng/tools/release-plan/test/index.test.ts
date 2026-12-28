@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -82,6 +82,114 @@ describe("release plan CLI", () => {
       mocks.runner,
       false,
     );
+    expect(mocks.createComment).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { outcome: "created", message: "Created release plan." },
+    {
+      outcome: "existing_by_path",
+      message:
+        "An existing release plan (ID: 123) was found for TypeSpec project with the same API version. No new release plan was created.",
+    },
+  ])(
+    "publishes the $outcome plan for an unlabeled same-version patch",
+    async ({ outcome, message }) => {
+      const { ensureReleasePlan } =
+        await vi.importActual<typeof import("../src/release-plan.ts")>("../src/release-plan.ts");
+      const discovery: CommitProjectInfoResult = {
+        projectInfo: {
+          tspProjectPath: projectPath,
+          apiVersion: "2026-01-01-preview",
+          isPreview: true,
+        },
+        changedFiles: [{ filename: `${projectPath}/main.tsp`, status: "modified" }],
+        prNumber: 42,
+        hasNewApiVersionLabel: false,
+      };
+      const plan = {
+        release_plan_link: "https://example.test/plan/123",
+        release_plan_details: {
+          ReleasePlanId: 123,
+          WorkItemId: 234,
+          APISpecProjectPath: projectPath,
+          Status: "In Progress",
+        },
+      };
+      mocks.getTypeSpecProjectInfoFromCommit.mockResolvedValue(discovery);
+      mocks.ensureReleasePlan.mockImplementationOnce(ensureReleasePlan);
+      mocks.runner
+        .mockReturnValueOnce({
+          exitCode: 1,
+          stdout: "",
+          stderr: "Failed to get release plan details.",
+        })
+        .mockReturnValueOnce({
+          exitCode: 0,
+          stdout: JSON.stringify({
+            release_plan_details: {
+              ...plan.release_plan_details,
+              ReleasePlanId: 99,
+              Status: "Finished",
+            },
+          }),
+          stderr: "",
+        })
+        .mockReturnValueOnce({ exitCode: 0, stdout: "0.6.61", stderr: "" })
+        .mockReturnValueOnce({
+          exitCode: 0,
+          stdout: JSON.stringify({ ...plan, message }),
+          stderr: "",
+        });
+
+      await main();
+
+      expect(mocks.runner).toHaveBeenLastCalledWith(
+        expect.arrayContaining(["release-plan", "create", "--spec-commit-sha", "abc123"]),
+      );
+      expect(JSON.parse(readFileSync(outputFile, "utf8"))).toMatchObject({
+        outcome,
+        releasePlan: plan,
+        details: { apiVersion: discovery.projectInfo?.apiVersion, specCommitSha: "abc123" },
+      });
+      if (outcome === "created") {
+        expect(mocks.createComment).toHaveBeenCalledOnce();
+        const [comment] = mocks.createComment.mock.calls[0];
+        expect(comment.issue_number).toBe(42);
+        expect(comment.body).toContain("| **Release Plan ID** | 123 |");
+        expect(comment.body).toContain(plan.release_plan_link);
+      } else {
+        expect(mocks.createComment).not.toHaveBeenCalled();
+      }
+    },
+  );
+
+  it("retrieves a Finished plan directly by ID without discovering or creating one", async () => {
+    const plan = { release_plan_details: { ReleasePlanId: 99, Status: "Finished" } };
+    mocks.parseCliArguments.mockReturnValue({
+      commitSha: "abc123",
+      releasePlanId: "99",
+      outputFile,
+    });
+    mocks.runner.mockReturnValueOnce({ exitCode: 0, stdout: JSON.stringify(plan), stderr: "" });
+
+    await main();
+
+    expect(mocks.getTypeSpecProjectInfoFromCommit).not.toHaveBeenCalled();
+    expect(mocks.ensureReleasePlan).not.toHaveBeenCalled();
+    expect(mocks.runner).toHaveBeenCalledExactlyOnceWith([
+      "release-plan",
+      "get",
+      "--release-plan-id",
+      "99",
+      "--output",
+      "json",
+    ]);
+    expect(JSON.parse(readFileSync(outputFile, "utf8"))).toEqual({
+      outcome: "existing_by_id",
+      releasePlan: plan,
+      details: { releasePlanId: "99" },
+    });
     expect(mocks.createComment).not.toHaveBeenCalled();
   });
 

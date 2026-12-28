@@ -54,6 +54,7 @@ model Pool is TrackedResource<PoolProperties> {
 
 @doc("Pool properties")
 model PoolProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "Existing SDK"
   @doc("The status of the current operation.")
   provisioningState?: ProvisioningState;
@@ -462,6 +463,7 @@ model ResourcePredictions {}
 @doc("Determines how the stand-by scheme should be provided.")
 @discriminator("kind")
 model ResourcePredictionsProfile {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Determines how the stand-by scheme should be provided.")
   kind: ResourcePredictionsProfileType;
 }

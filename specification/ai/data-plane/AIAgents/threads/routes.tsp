@@ -21,6 +21,7 @@ namespace Azure.AI.Agents {
      *
      * @returns Information about the newly created thread.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.createThread; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -40,6 +41,7 @@ namespace Azure.AI.Agents {
      *
      * @returns The requested list of threads.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.listThreads; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-names" "mirrored API responds with a container"
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
@@ -58,6 +60,7 @@ namespace Azure.AI.Agents {
      * @param threadId The ID of the thread to retrieve information about.
      * @returns Information about the requested thread.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.getThread; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -79,6 +82,7 @@ namespace Azure.AI.Agents {
      * @param threadId The ID of the thread to modify.
      * @returns Information about the modified thread.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.updateThread; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -100,6 +104,7 @@ namespace Azure.AI.Agents {
      * @param threadId The ID of the thread to delete.
      * @returns Status information about the requested thread deletion operation.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Threads.deleteThread; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"

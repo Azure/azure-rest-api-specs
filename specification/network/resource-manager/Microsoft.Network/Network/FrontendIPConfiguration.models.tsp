@@ -12,6 +12,7 @@ namespace Microsoft.Network;
 /**
  * Frontend IP address of the load balancer.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.loadBalancer)
 @parentResource(LoadBalancer)
 model FrontendIPConfiguration

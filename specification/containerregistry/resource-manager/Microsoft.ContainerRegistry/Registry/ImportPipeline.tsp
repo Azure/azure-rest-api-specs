@@ -39,6 +39,7 @@ model ImportPipeline
   identity?: IdentityProperties;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ImportPipeline tracked resource does not expose a PATCH operation."
 @added(Versions.vLatestPreview)
 @armResourceOperations
 interface ImportPipelines {

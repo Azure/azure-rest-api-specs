@@ -21,6 +21,7 @@ union Name {
   /**
    * G2
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   G2: "G2",
 }
 
@@ -33,6 +34,7 @@ union Kind {
   /**
    * Gen2
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Gen2: "Gen2",
 }
 
@@ -45,11 +47,13 @@ union PublicNetworkAccess {
   /**
    * enabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   enabled: "enabled",
 
   /**
    * disabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   disabled: "disabled",
 }
 
@@ -62,16 +66,19 @@ union SigningKey {
   /**
    * primaryKey
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   primaryKey: "primaryKey",
 
   /**
    * secondaryKey
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   secondaryKey: "secondaryKey",
 
   /**
    * managedIdentity
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   managedIdentity: "managedIdentity",
 }
 
@@ -84,11 +91,13 @@ union KeyType {
   /**
    * primary
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   primary: "primary",
 
   /**
    * secondary
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   secondary: "secondary",
 }
 
@@ -99,6 +108,7 @@ model Sku {
   /**
    * The name of the SKU, in standard format (such as G2).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: Name;
 
   /**
@@ -132,6 +142,7 @@ model MapsAccountProperties {
   /**
    * Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   disableLocalAuth?: boolean = false;
 
   /**
@@ -442,6 +453,7 @@ model CreatorProperties {
   /**
    * The storage units to be allocated. Integer values from 1 to 100, inclusive.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(100)
   @minValue(1)
   storageUnits: int32;

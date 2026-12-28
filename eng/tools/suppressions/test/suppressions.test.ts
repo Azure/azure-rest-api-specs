@@ -1,7 +1,20 @@
 import { resolve } from "node:path";
 import process from "node:process";
 import { expect, test, vi } from "vitest";
-import { type Suppression, getSuppressionsFromYaml } from "../src/suppressions.ts";
+import {
+  type Suppression,
+  getSuppressionsFromYaml,
+  isWholeToolSuppression,
+} from "../src/suppressions.ts";
+
+test.each([
+  [{}, true],
+  [{ rules: [], subRules: [] }, true],
+  [{ rules: ["ExampleRule"] }, false],
+  [{ subRules: ["ExampleRule/example"] }, false],
+])("isWholeToolSuppression(%j) returns %s", (suppression, expected) => {
+  expect(isWholeToolSuppression(suppression)).toBe(expected);
+});
 
 test("source locations are opt-in and retain positions after filtering", () => {
   const yaml = `# Existing exemptions
@@ -336,6 +349,18 @@ test("globstar matching", () => {
       reason: "all files under spec",
     },
   ]);
+});
+
+test("glob patterns match absolute paths", () => {
+  const specRoot = resolve("/tmp/spec");
+  const suppressions: Suppression[] = getSuppressionsFromYaml(
+    "TestTool",
+    resolve(specRoot, "data-plane/Foo/stable/2024-01-01/foo.json"),
+    resolve(specRoot, "suppressions.yaml"),
+    '- tool: TestTool\n  path: "data-plane/**/*.json"\n  reason: all swagger under spec\n',
+  );
+
+  expect(suppressions.map(({ reason }) => reason)).toEqual(["all swagger under spec"]);
 });
 
 test("tool matching", () => {

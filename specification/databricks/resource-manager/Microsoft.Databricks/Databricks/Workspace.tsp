@@ -36,12 +36,14 @@ interface Workspaces {
   /**
    * Gets the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Workspaces")
   get is ArmResourceRead<Workspace, Error = ErrorResponse>;
 
   /**
    * Creates a new workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Workspaces")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     Workspace,
@@ -53,6 +55,7 @@ interface Workspaces {
   /**
    * Updates a workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Workspaces")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -64,6 +67,7 @@ interface Workspaces {
   /**
    * Deletes the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   @tag("Workspaces")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -79,6 +83,7 @@ interface Workspaces {
   /**
    * Gets all the workspaces within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Workspaces")
   listByResourceGroup is ArmResourceListByParent<
     Workspace,
@@ -88,6 +93,7 @@ interface Workspaces {
   /**
    * Gets all the workspaces within a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("Workspaces")
   listBySubscription is ArmListBySubscription<Workspace, Error = ErrorResponse>;
 }

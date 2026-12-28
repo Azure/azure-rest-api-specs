@@ -612,8 +612,16 @@ using Azure.ClientGenerator.Core;
   "PostgreSqlFlexibleServersValidationState",
   "csharp"
 );
-@@clientName(MigrateNetworkStatus, "DbMigrateNetworkStatus", "csharp");
-@@clientName(NetworkMigrationState, "DbNetworkMigrationState", "csharp");
+@@clientName(
+  MigrateNetworkStatus,
+  "PostgreSqlFlexibleServerNetworkMigrationStatus",
+  "csharp"
+);
+@@clientName(
+  NetworkMigrationState,
+  "PostgreSqlFlexibleServerNetworkMigrationState",
+  "csharp"
+);
 
 // Restore public constructors and property setters for models treated as output-only
 @@usage(ObjectRecommendation, Usage.input, "csharp");
@@ -802,22 +810,22 @@ using Azure.ClientGenerator.Core;
 // --- Blocking: Type suffix violations (SUFFIX003/SUFFIX005) ---
 @@clientName(
   MaintenanceEventActionResponse,
-  "MaintenanceEventActionResult",
+  "PostgreSqlFlexibleServerMaintenanceEventActionResult",
   "csharp"
 );
 @@clientName(
   MaintenanceEventRescheduleRequest,
-  "MaintenanceEventRescheduleContent",
+  "PostgreSqlFlexibleServerMaintenanceEventRescheduleContent",
   "csharp"
 );
 @@clientName(
   StartMajorVersionUpgradePrecheckRequest,
-  "StartMajorVersionUpgradePrecheckContent",
+  "PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent",
   "csharp"
 );
 @@clientName(
   StartMajorVersionUpgradePrecheckResponse,
-  "StartMajorVersionUpgradePrecheckResult",
+  "PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult",
   "csharp"
 );
 
@@ -835,10 +843,14 @@ using Azure.ClientGenerator.Core;
 @@clientName(PolicyDetail.passed, "IsPassed", "csharp");
 
 // --- Non-blocking: Resource infix in Data/Collection types (RESINFIX001) ---
-@@clientName(MaintenanceEventResource, "MaintenanceEvent", "csharp");
+@@clientName(
+  MaintenanceEventResource,
+  "PostgreSqlFlexibleServerMaintenanceEvent",
+  "csharp"
+);
 @@clientName(
   MajorVersionUpgradePrecheckResource,
-  "MajorVersionUpgradePrecheck",
+  "PostgreSqlFlexibleServerMajorVersionUpgradePrecheck",
   "csharp"
 );
 
@@ -853,15 +865,34 @@ using Azure.ClientGenerator.Core;
   "RescheduledFromOn",
   "csharp"
 );
-
-// --- Non-blocking: Generic/ambiguous type names (contextual naming) ---
-@@clientName(PolicyDetail, "MajorVersionUpgradePrecheckPolicyDetail", "csharp");
 @@clientName(
-  PrecheckErrorInfo,
-  "MajorVersionUpgradePrecheckErrorInfo",
+  MajorVersionUpgradePrecheckResourceProperties.createTime,
+  "CreatedOn",
   "csharp"
 );
-@@clientName(PrecheckResult, "MajorVersionUpgradePrecheckResult", "csharp");
+@@clientName(
+  StartMajorVersionUpgradePrecheckResponse.createTime,
+  "CreatedOn",
+  "csharp"
+);
+
+// --- Non-blocking: Generic/ambiguous type names (contextual naming) ---
+@@clientName(
+  PolicyDetail,
+  "PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail",
+  "csharp"
+);
+@@clientName(
+  PrecheckErrorInfo,
+  "PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError",
+  "csharp"
+);
+@@clientName(
+  PrecheckResult,
+  "PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult",
+  "csharp"
+);
+@@clientName(PrecheckResult.errorInfo, "Errors", "csharp");
 @@clientName(
   UpgradeSequence,
   "PostgreSqlMajorVersionUpgradeSequence",
@@ -874,11 +905,32 @@ using Azure.ClientGenerator.Core;
 );
 @@clientName(
   MaintenanceEventResourceProperties,
-  "MaintenanceEventProperties",
+  "PostgreSqlFlexibleServerMaintenanceEventProperties",
+  "csharp"
+);
+@@clientName(
+  MaintenanceEventStatus,
+  "PostgreSqlFlexibleServerMaintenanceEventStatus",
+  "csharp"
+);
+@@clientName(
+  MaintenanceEventStatusFilter,
+  "PostgreSqlFlexibleServerMaintenanceEventStatusFilter",
   "csharp"
 );
 @@clientName(
   MajorVersionUpgradePrecheckResourceProperties,
-  "MajorVersionUpgradePrecheckProperties",
+  "PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties",
+  "csharp"
+);
+@@clientName(
+  MajorVersionUpgradePrecheckStatus,
+  "PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus",
+  "csharp"
+);
+@@clientName(Storage.autoGrowMaxThresholdMb, "AutoGrowMaxSizeInMB", "csharp");
+@@alternateType(
+  MaintenanceEventResourceProperties.estimatedDowntime,
+  duration,
   "csharp"
 );

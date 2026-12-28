@@ -13,6 +13,7 @@ namespace Microsoft.Quota;
 /**
  * Subscription quota list.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SubscriptionQuotaAllocationsList resource does not expose the standard ARM LIST operation."
 model SubscriptionQuotaAllocationsList
   is Azure.ResourceManager.ExtensionResource<SubscriptionQuotaAllocationsListProperties> {
   ...ResourceNameParameter<

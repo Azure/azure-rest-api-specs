@@ -3,10 +3,9 @@ import path from "node:path";
 import process from "node:process";
 import { parseArgs, type ParseArgsConfig } from "node:util";
 import { createAzdskRunner, getReleasePlanById } from "./release-plan.ts";
-import { resolveTypespecProjectPath, toStringValue } from "./sdk-workflow-common.ts";
+import { getReleasePlanArtifactInfo } from "./sdk-workflow-common.ts";
 import type {
   AzsdkRunner,
-  EnsureReleasePlanResult,
   OctokitLike,
   ReleasePlanData,
   ReleasePlanDetails,
@@ -239,20 +238,10 @@ export async function runGenerateSdk(
   const { readArtifact, runner, octokit } = deps;
 
   const artifactRaw = readArtifact(args.artifactFile);
-  const artifact = JSON.parse(artifactRaw) as EnsureReleasePlanResult;
-
-  const outcome = artifact.outcome;
-  const artifactReleasePlan = artifact.releasePlan;
-  const artifactPlanDetails = artifactReleasePlan?.release_plan_details;
-
-  const typespecProjectPath = resolveTypespecProjectPath(
-    artifactPlanDetails?.APISpecProjectPath ?? "",
+  const { outcome, releasePlanId, workItemId, typespecProjectPath } = getReleasePlanArtifactInfo(
+    artifactRaw,
     args.workspace,
   );
-
-  const releasePlanId = toStringValue(artifactPlanDetails?.ReleasePlanId);
-
-  const workItemId = toStringValue(artifactPlanDetails?.WorkItemId) || releasePlanId;
 
   console.log(`Outcome: ${outcome}`);
   console.log(`TypeSpec Project Path: ${typespecProjectPath}`);

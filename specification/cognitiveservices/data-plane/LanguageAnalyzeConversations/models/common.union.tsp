@@ -683,6 +683,7 @@ union AnalyzeConversationLROTaskKind {
 
   /** Custom Conversational Summarization Task */
   @added(Versions.v2025_05_15_preview)
+  @removed(Versions.v2026_11_15_preview)
   CustomConversationalSummarizationTask: "CustomConversationalSummarizationTask",
 }
 
@@ -701,6 +702,7 @@ union AnalyzeConversationResultsKind {
 
   /** Custom Conversational Summarization Results */
   @added(Versions.v2025_05_15_preview)
+  @removed(Versions.v2026_11_15_preview)
   CustomConversationalSummarizationResults: "customConversationalSummarizationResults",
 }
 

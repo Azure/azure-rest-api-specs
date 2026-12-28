@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * The Managed Network resource
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.networkManager)
 model NetworkManager is ResourceInstance<NetworkManagerProperties> {
   @visibility(Lifecycle.Read)
@@ -42,12 +43,14 @@ interface NetworkManagers {
   /**
    * Gets the specified Network Manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagers")
   get is ArmResourceRead<NetworkManager, Error = CloudError>;
 
   /**
    * Creates or updates a Network Manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagers")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     NetworkManager,
@@ -57,6 +60,7 @@ interface NetworkManagers {
   /**
    * Patch NetworkManager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagers")
   @patch(#{ implicitOptionality: false })
   patch is ArmCustomPatchSync<
@@ -68,6 +72,7 @@ interface NetworkManagers {
   /**
    * Deletes a network manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkManagers")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -90,6 +95,7 @@ interface NetworkManagers {
   /**
    * List network managers in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagers")
   list is ArmResourceListByParent<
     NetworkManager,
@@ -114,6 +120,7 @@ interface NetworkManagers {
   /**
    * List all network managers in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagers")
   listBySubscription is ArmListBySubscriptionWithResourceName<
     NetworkManager,
@@ -139,6 +146,7 @@ interface NetworkManagers {
   /**
    * Lists active connectivity configurations in a network manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("ListActiveConnectivityConfigurations")
   @tag("NetworkManagerActiveConnectivityConfigurations")
@@ -162,6 +170,7 @@ interface NetworkManagers {
   /**
    * Lists active security admin rules in a network manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("ListActiveSecurityAdminRules")
   @tag("NetworkManagerActiveConfigurations")
@@ -185,6 +194,7 @@ interface NetworkManagers {
   /**
    * Post a Network Manager Commit.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("NetworkManagers")
   @action("commit")
@@ -205,6 +215,7 @@ interface NetworkManagers {
   /**
    * Post to List of Network Manager Deployment Status.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkManagers")
   @action("listDeploymentStatus")
   networkManagerDeploymentStatusList is ArmResourceActionSync<

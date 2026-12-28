@@ -36,6 +36,7 @@ interface VirtualMachineSizesOperationGroup {
   /**
    * Returns supported VM Sizes in a location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @autoRoute
   @get
   @action("vmSizes")
@@ -88,6 +89,7 @@ interface QuotasOperationGroup {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_11_01)
 interface PTUQuotaOperationGroup {
   /**
    * List available MaaS PTU quota.

@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * ExpressRoutePort Authorization resource definition.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.expressRoute)
 @summary("ExpressRoute Port Authorization")
 model ExpressRoutePortAuthorization
@@ -63,6 +64,7 @@ interface ExpressRoutePortAuthorizations {
   /**
    * Gets the specified authorization from the specified express route port.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ExpressRoutePortAuthorizationOps.Read<
     ExpressRoutePortAuthorization,
     OverrideErrorType = CloudError
@@ -71,6 +73,7 @@ interface ExpressRoutePortAuthorizations {
   /**
    * Creates or updates an authorization in the specified express route port.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ExpressRoutePortAuthorizationOps.CreateOrUpdateAsync<
     ExpressRoutePortAuthorization,
     OverrideErrorType = CloudError
@@ -79,6 +82,7 @@ interface ExpressRoutePortAuthorizations {
   /**
    * Deletes the specified authorization from the specified express route port.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.Core.useFinalStateVia("azure-async-operation")
@@ -95,6 +99,7 @@ interface ExpressRoutePortAuthorizations {
   /**
    * Gets all authorizations in an express route port.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ExpressRoutePortAuthorizationOps.List<
     ExpressRoutePortAuthorization,
     Response = ExpressRoutePortAuthorizationListResult,
@@ -104,6 +109,7 @@ interface ExpressRoutePortAuthorizations {
   /**
    * Gets the authorization key associated with the specified express route port authorization.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @added(Versions.v2026_01_01)
   @action("listKeys")
   listKeys is ExpressRoutePortAuthorizationOps.ActionSync<

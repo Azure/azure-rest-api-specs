@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtempDisposable, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import * as z from "zod";
@@ -48,8 +48,8 @@ export async function generateTypeSpecMetadata(
   options: TypeSpecMetadataOptions = {},
 ): Promise<TypeSpecMetadata> {
   const absoluteFolder = resolve(folder);
-  const temporaryDirectory = await mkdtemp(join(tmpdir(), "typespec-metadata-"));
-  const metadataFile = join(temporaryDirectory, "typespec-metadata.json");
+  await using temporaryDirectory = await mkdtempDisposable(join(tmpdir(), "typespec-metadata-"));
+  const metadataFile = join(temporaryDirectory.path, "typespec-metadata.json");
 
   const mainTspPath = join(absoluteFolder, "main.tsp");
   const clientTspPath = join(absoluteFolder, "client.tsp");
@@ -61,50 +61,44 @@ export async function generateTypeSpecMetadata(
   }
 
   try {
-    try {
-      await execNodeBin(
-        "@typespec/compiler",
-        [
-          "tsp",
-          "compile",
-          tspCompileTarget,
-          "--emit",
-          "@azure-tools/typespec-metadata",
-          "--option",
-          `@azure-tools/typespec-metadata.outputFile=${metadataFile}`,
-          "--option",
-          "@azure-tools/typespec-metadata.format=json",
-        ],
-        {
-          cwd: absoluteFolder,
-          logger: options.logger,
-          timeout: options.timeout,
-          maxBuffer: 64 * 1024 * 1024,
-        },
-      );
-    } catch (error) {
-      // The TypeSpec compiler writes its diagnostics to stdout, not stderr.
-      let details = String(error);
-      if (isExecError(error)) {
-        for (const output of [error.stdout, error.stderr]) {
-          const text = output?.trim();
-          if (text && !details.includes(text)) {
-            details += `\n${text}`;
-          }
+    await execNodeBin(
+      "@typespec/compiler",
+      [
+        "tsp",
+        "compile",
+        tspCompileTarget,
+        "--emit",
+        "@azure-tools/typespec-metadata",
+        "--option",
+        `@azure-tools/typespec-metadata.outputFile=${metadataFile}`,
+        "--option",
+        "@azure-tools/typespec-metadata.format=json",
+      ],
+      {
+        cwd: absoluteFolder,
+        logger: options.logger,
+        timeout: options.timeout,
+        maxBuffer: 64 * 1024 * 1024,
+      },
+    );
+  } catch (error) {
+    // The TypeSpec compiler writes its diagnostics to stdout, not stderr.
+    let details = String(error);
+    if (isExecError(error)) {
+      for (const output of [error.stdout, error.stderr]) {
+        const text = output?.trim();
+        if (text && !details.includes(text)) {
+          details += `\n${text}`;
         }
       }
-
-      throw new Error(`Failed to generate TypeSpec metadata: ${details}`, { cause: error });
     }
 
-    const parsed = TypeSpecMetadataSchema.safeParse(
-      JSON.parse(await readFile(metadataFile, "utf8")),
-    );
-    if (!parsed.success) {
-      throw new Error(`TypeSpec metadata has an unexpected format: ${parsed.error.message}`);
-    }
-    return parsed.data;
-  } finally {
-    await rm(temporaryDirectory, { recursive: true, force: true });
+    throw new Error(`Failed to generate TypeSpec metadata: ${details}`, { cause: error });
   }
+
+  const parsed = TypeSpecMetadataSchema.safeParse(JSON.parse(await readFile(metadataFile, "utf8")));
+  if (!parsed.success) {
+    throw new Error(`TypeSpec metadata has an unexpected format: ${parsed.error.message}`);
+  }
+  return parsed.data;
 }

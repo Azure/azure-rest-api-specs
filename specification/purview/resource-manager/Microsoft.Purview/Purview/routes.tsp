@@ -18,6 +18,7 @@ interface AccountsOperationGroup {
   /**
    * Checks if account name is available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Checks the account name availability.")
   @autoRoute
   checkNameAvailability is ArmProviderActionSync<
@@ -44,6 +45,8 @@ interface DefaultAccountsOperationGroup {
   /**
    * Get the default account for the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the default account information set for the scope.")
   @autoRoute
   @get
@@ -70,6 +73,7 @@ interface DefaultAccountsOperationGroup {
   /**
    * Removes the default account from the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Removes the default account from the scope.")
   @autoRoute
   @action("removeDefaultAccount")
@@ -101,6 +105,7 @@ interface DefaultAccountsOperationGroup {
   /**
    * Sets the default account for the scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Sets the default account for the scope.")
   @autoRoute
   @action("setDefaultAccount")
@@ -116,6 +121,7 @@ interface FeaturesOperationGroup {
   /**
    * Gets details from a list of feature names.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("""
     Gets a list of features and their status for the location and subscription.
     Status of enabled features will be true. Status of disabled features will be false.
@@ -144,6 +150,8 @@ interface UsagesOperationGroup {
   /**
    * Get the usage quota configuration
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseModel for its error response."
   @summary("Gets the Usage quota configuration.")
   @autoRoute
   @get

@@ -33,6 +33,7 @@ interface Webhooks {
   /**
    * Creates a webhook for a container registry with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   create is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     Webhook,
     Request = WebhookCreateParameters
@@ -41,6 +42,7 @@ interface Webhooks {
   /**
    * Updates a webhook with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     Webhook,

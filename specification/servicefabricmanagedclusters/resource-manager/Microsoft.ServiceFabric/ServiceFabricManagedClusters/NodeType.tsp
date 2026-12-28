@@ -771,6 +771,7 @@ model NodeTypeSku {
   /**
    * The number of nodes in the node type. If present in request it will override properties.vmInstanceCount.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(2147483647)
   @minValue(1)
   capacity: int32;
@@ -1194,6 +1195,7 @@ model VmImagePlan {
  * Managed data disk type. IOPS and throughput are given by the disk size, to see more information go to https://docs.microsoft.com/en-us/azure/virtual-machines/disks-types.
  *
  */
+#suppress "@azure-tools/typespec-azure-core/no-localized-doc-links" "Back compat: Existing documentation link contains a locale segment; kept unchanged to avoid emitted OpenAPI diffs."
 union DiskType {
   string,
 

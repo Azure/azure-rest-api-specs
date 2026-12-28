@@ -15,6 +15,7 @@ namespace Microsoft.Network;
 /**
  * Rule Collection Group resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.firewallPolicy)
 @parentResource(FirewallPolicy)
 model FirewallPolicyRuleCollectionGroup
@@ -41,11 +42,13 @@ interface FirewallPolicyRuleCollectionGroups {
   /**
    * Gets the specified FirewallPolicyRuleCollectionGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<FirewallPolicyRuleCollectionGroup, Error = CloudError>;
 
   /**
    * Creates or updates the specified FirewallPolicyRuleCollectionGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     FirewallPolicyRuleCollectionGroup,
     Error = CloudError
@@ -54,6 +57,7 @@ interface FirewallPolicyRuleCollectionGroups {
   /**
    * Deletes the specified FirewallPolicyRuleCollectionGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     FirewallPolicyRuleCollectionGroup,
@@ -67,6 +71,7 @@ interface FirewallPolicyRuleCollectionGroups {
   /**
    * Lists all FirewallPolicyRuleCollectionGroups in a FirewallPolicy resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     FirewallPolicyRuleCollectionGroup,
     Error = CloudError

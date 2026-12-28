@@ -30,11 +30,13 @@ interface FederatedIdentityCredentials {
   /**
    * Gets the federated identity credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<FederatedIdentityCredential, Error = CloudError>;
 
   /**
    * Create or update a federated identity credential under the specified user assigned identity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     FederatedIdentityCredential,
     Error = CloudError
@@ -43,6 +45,7 @@ interface FederatedIdentityCredentials {
   /**
    * Deletes the federated identity credential.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<
     FederatedIdentityCredential,
     Error = CloudError
@@ -51,6 +54,7 @@ interface FederatedIdentityCredentials {
   /**
    * Lists all the federated identity credentials under the specified user assigned identity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     FederatedIdentityCredential,
     Parameters = {

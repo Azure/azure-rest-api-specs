@@ -54,6 +54,7 @@ interface PartnerConfigurations {
   /**
    * Synchronously updates a partner configuration with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @summary("Update a partner configuration.")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<

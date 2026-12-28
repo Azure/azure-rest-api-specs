@@ -15,6 +15,7 @@ namespace Microsoft.HybridCompute;
 /**
  * A VM application installed on a hybrid machine.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @added(Versions.v2026_09_01)
 @parentResource(Machine)
 model VmApplication
@@ -41,6 +42,7 @@ interface VmApplications {
   /**
    * Gets the instance view of a VM application.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "The established ARM instance view pattern is a GET action."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "The established ARM instance view pattern is a GET action."
   @get

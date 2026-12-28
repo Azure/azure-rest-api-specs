@@ -53,6 +53,7 @@ interface SecurityAssessmentMetadataResponses {
   /**
    * Get metadata information on an assessment type
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Assessments Metadata")
   get is SecurityAssessmentMetadataResponseOps.Read<
     SecurityAssessmentMetadataResponse,
@@ -62,6 +63,7 @@ interface SecurityAssessmentMetadataResponses {
   /**
    * Get metadata information on all assessment types
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Assessments Metadata")
   list is SecurityAssessmentMetadataResponseOps.List<
     SecurityAssessmentMetadataResponse,
@@ -96,6 +98,7 @@ interface AssessmentsMetadata {
   /**
    * Get metadata information on an assessment type in a specific subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Assessments Metadata")
   getInSubscription is AssessmentsMetadatumOps.Read<
     SecurityAssessmentMetadataResponse,
@@ -105,6 +108,7 @@ interface AssessmentsMetadata {
   /**
    * Create metadata information on an assessment type in a specific subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Assessments Metadata")
   createInSubscription is AssessmentsMetadatumOps.CreateOrUpdateSync<
@@ -116,6 +120,7 @@ interface AssessmentsMetadata {
   /**
    * Delete metadata information on an assessment type in a specific subscription, will cause the deletion of all the assessments of that type in that subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("Assessments Metadata")
   deleteInSubscription is AssessmentsMetadatumOps.DeleteSync<
@@ -127,6 +132,7 @@ interface AssessmentsMetadata {
   /**
    * Get metadata information on all assessment types in a specific subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Assessments Metadata")
   listBySubscription is AssessmentsMetadatumOps.List<
     SecurityAssessmentMetadataResponse,

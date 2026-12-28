@@ -86,6 +86,7 @@ interface ExpressRouteLagAuthorizations {
   /**
    * Gets the specified authorization from the specified express route LAG.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ExpressRouteLagAuthorizationOps.Read<
     ExpressRouteLagAuthorization,
     OverrideErrorType = CloudError
@@ -95,6 +96,7 @@ interface ExpressRouteLagAuthorizations {
    * Creates or updates an authorization in the specified express route LAG.
    */
   // The status monitor returns only operation status; retrieve the resource from its original URI.
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @Azure.Core.useFinalStateVia("original-uri")
   createOrUpdate is ExpressRouteLagAuthorizationOps.CreateOrUpdateAsync<
     ExpressRouteLagAuthorization,
@@ -110,6 +112,7 @@ interface ExpressRouteLagAuthorizations {
   /**
    * Deletes the specified authorization from the specified express route LAG.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ExpressRouteLagAuthorizationOps.DeleteWithoutOkAsync<
     ExpressRouteLagAuthorization,
     Response =
@@ -125,6 +128,7 @@ interface ExpressRouteLagAuthorizations {
   /**
    * Gets all authorizations in an express route LAG.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ExpressRouteLagAuthorizationOps.List<
     ExpressRouteLagAuthorization,
     Response = ExpressRouteLagAuthorizationListResult,
@@ -134,6 +138,7 @@ interface ExpressRouteLagAuthorizations {
   /**
    * Gets the authorization key associated with the specified express route LAG authorization.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("listKeys")
   listKeys is ExpressRouteLagAuthorizationOps.ActionSync<
     ExpressRouteLagAuthorization,

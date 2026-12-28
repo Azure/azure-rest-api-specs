@@ -13,6 +13,7 @@ namespace Microsoft.Consumption;
 /**
  * A credit summary resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published CreditSummary resource does not expose the standard ARM LIST operation."
 @singleton("balanceSummary")
 model CreditSummary
   is Azure.ResourceManager.ProxyResource<CreditSummaryProperties> {
@@ -57,6 +58,7 @@ interface CreditSummaries {
   /**
    * The credit summary by billingAccountId and billingProfileId.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published credit summary GET returns HTTP 204 when no results are available."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @externalDocs("https://docs.microsoft.com/en-us/rest/api/consumption/")
   get is Extension.Read<

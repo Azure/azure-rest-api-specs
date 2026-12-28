@@ -32,6 +32,7 @@ interface PrivateLinkResources {
   /**
    * Gets the private link resources
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/legacy-type-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   listPrivateLinkResources is PrivateLinkOperations.ListSinglePageByParent<ApiManagementServiceResource>;
 }

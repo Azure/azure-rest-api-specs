@@ -761,6 +761,7 @@ model NginxDeploymentScalingProperties {
  * The settings for enabling automatic scaling of the deployment. If this field is specified, 'scale.capacity' must be empty.
  */
 model NginxDeploymentScalingPropertiesAutoScaleSettings {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @identifiers(#[])
   profiles: ScaleProfile[];
@@ -801,6 +802,7 @@ model AutoUpgradeProfile {
   /**
    * Channel used for autoupgrade.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   upgradeChannel: string;
 }
 
@@ -913,6 +915,7 @@ model ResourceSku {
   /**
    * Name of the SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 }
 

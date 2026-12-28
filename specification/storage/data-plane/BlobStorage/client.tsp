@@ -458,6 +458,7 @@ model BlobFlatListSegment {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "Existing API"
 enum BlobDeleteTypeCustom {
   /** None. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /** Permanently delete the blob. */
@@ -634,6 +635,7 @@ enum EncryptionAlgorithmTypeCustom {
   None: "None",
 
   /** AES256 */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AES256: "AES256",
 }
 /** The list blob includes parameter values. */

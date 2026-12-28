@@ -63,6 +63,7 @@ interface ResourceHealthMetadataOperationGroup {
   /**
    * Description for Gets the category of ResourceHealthMetadata to use for the given site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the category of ResourceHealthMetadata to use for the given site")
   getBySite is ResourceHealthMetadataOperationGroupOps.Read<
     ResourceHealthMetadata,
@@ -72,6 +73,7 @@ interface ResourceHealthMetadataOperationGroup {
   /**
    * Description for Gets the category of ResourceHealthMetadata to use for the given site as a collection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the category of ResourceHealthMetadata to use for the given site as a collection")
   listBySite is ResourceHealthMetadataOperationGroupOps.List<
     ResourceHealthMetadata,
@@ -116,6 +118,7 @@ interface BySiteSlotOperationGroup {
   /**
    * Description for Gets the category of ResourceHealthMetadata to use for the given site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the category of ResourceHealthMetadata to use for the given site")
   getBySiteSlot is BySiteSlotOperationGroupOps.Read<
     ResourceHealthMetadata,
@@ -125,6 +128,7 @@ interface BySiteSlotOperationGroup {
   /**
    * Description for Gets the category of ResourceHealthMetadata to use for the given site as a collection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the category of ResourceHealthMetadata to use for the given site as a collection")
   @segment("resourceHealthMetadata")
   listBySiteSlot is BySiteSlotOperationGroupOps.List<

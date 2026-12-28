@@ -40,6 +40,7 @@ model CassandraKeyspaceGetResults
   identity?: ManagedServiceIdentity;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published CassandraKeyspaceGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface CassandraKeyspaceGetResultsOperationGroup {
   /**
@@ -51,6 +52,7 @@ interface CassandraKeyspaceGetResultsOperationGroup {
    * Create or update an Azure Cosmos DB Cassandra keyspace
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createUpdateCassandraKeyspace is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     CassandraKeyspaceGetResults,
     Request = CassandraKeyspaceCreateUpdateParameters,

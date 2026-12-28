@@ -447,6 +447,7 @@ model GatewayConfiguration {
 /**
  * The Get Telemetry Config Result appliance.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model ApplianceGetTelemetryConfigResult {
   /**
    * Telemetry instrumentation key.

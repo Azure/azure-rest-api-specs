@@ -18,6 +18,7 @@ interface ContainerGroupsOperationGroup {
   /**
    * Get a list of container groups in the specified subscription. This operation returns properties of each container group including containers, image registry credentials, restart policy, IP address type, OS type, state, and volumes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get a list of container groups in the specified subscription.")
   @autoRoute
   @get
@@ -31,6 +32,7 @@ interface ContainerGroupsOperationGroup {
   /**
    * Get a list of container groups in a specified subscription and resource group. This operation returns properties of each container group including containers, image registry credentials, restart policy, IP address type, OS type, state, and volumes.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get a list of container groups in the specified subscription and resource group.")
   @autoRoute
   @get
@@ -48,6 +50,7 @@ interface LocationOperationGroup {
   /**
    * Get the usage for a subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
   @list
@@ -61,6 +64,7 @@ interface LocationOperationGroup {
   /**
    * Get the list of cached images on specific OS type for a subscription in a region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get the list of cached images.")
   @autoRoute
   @list
@@ -75,6 +79,7 @@ interface LocationOperationGroup {
   /**
    * Get the list of CPU/memory/GPU capabilities of a region.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get the list of capabilities of the location.")
   @autoRoute
   @get
@@ -107,6 +112,7 @@ interface SubnetServiceAssociationLinkOperationGroup {
   /**
    * Delete container group virtual network association links. The operation does not delete other resources provided by the user.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "For backward compatibility"

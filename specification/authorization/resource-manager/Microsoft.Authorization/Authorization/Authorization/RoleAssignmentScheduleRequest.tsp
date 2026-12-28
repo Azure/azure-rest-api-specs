@@ -34,6 +34,7 @@ interface RoleAssignmentScheduleRequests {
   /**
    * Get the specified role assignment schedule request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RoleAssignmentScheduleRequests")
   get is Extension.Read<
     Extension.ScopeParameter,
@@ -44,6 +45,7 @@ interface RoleAssignmentScheduleRequests {
   /**
    * Creates a role assignment schedule request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("RoleAssignmentScheduleRequests")
   create is Extension.CreateOrReplaceSync<
@@ -56,6 +58,7 @@ interface RoleAssignmentScheduleRequests {
   /**
    * Gets role assignment schedule requests for a scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RoleAssignmentScheduleRequests")
   listForScope is Extension.ListByTarget<
     Extension.ScopeParameter,
@@ -73,6 +76,7 @@ interface RoleAssignmentScheduleRequests {
   /**
    * Cancels a pending role assignment schedule request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: The published role assignment schedule request cancel operation returns HTTP 200 without a response body."
   @tag("RoleAssignmentScheduleRequests")
   cancel is Extension.ActionSync<
@@ -86,6 +90,7 @@ interface RoleAssignmentScheduleRequests {
   /**
    * Validates a new role assignment schedule request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("RoleAssignmentScheduleRequests")
   validate is Extension.ActionSync<
     Extension.ScopeParameter,

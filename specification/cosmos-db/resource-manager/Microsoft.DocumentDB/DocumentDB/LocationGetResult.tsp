@@ -29,6 +29,7 @@ interface LocationGetResults {
   /**
    * Get the properties of an existing Cosmos DB location
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     LocationGetResult,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,
@@ -38,6 +39,7 @@ interface LocationGetResults {
   /**
    * List Cosmos DB locations and their properties
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     LocationGetResult,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

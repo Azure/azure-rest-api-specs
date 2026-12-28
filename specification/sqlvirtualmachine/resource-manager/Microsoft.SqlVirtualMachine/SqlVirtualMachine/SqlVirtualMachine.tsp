@@ -56,6 +56,7 @@ interface SqlVirtualMachines {
   /**
    * Updates SQL virtual machine tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     SqlVirtualMachine,

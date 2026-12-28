@@ -33,11 +33,13 @@ interface VirtualNetworkLinks {
   /**
    * Gets properties of a virtual network link to a DNS forwarding ruleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VirtualNetworkLink, Error = CloudError>;
 
   /**
    * Creates or updates a virtual network link to a DNS forwarding ruleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualNetworkLink,
@@ -68,6 +70,7 @@ interface VirtualNetworkLinks {
   /**
    * Updates a virtual network link to a DNS forwarding ruleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     VirtualNetworkLink,
@@ -85,6 +88,7 @@ interface VirtualNetworkLinks {
   /**
    * Deletes a virtual network link to a DNS forwarding ruleset. WARNING: This operation cannot be undone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     VirtualNetworkLink,
@@ -105,6 +109,7 @@ interface VirtualNetworkLinks {
   /**
    * Lists virtual network links to a DNS forwarding ruleset.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     VirtualNetworkLink,
     Parameters = {

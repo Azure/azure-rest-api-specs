@@ -31,7 +31,9 @@ interface EvaluationSuites
     > {
   // POST /evaluation_suites/{name}/versions
   /** Creates a new evaluation suite version with an auto-incremented version identifier. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method EvaluationSuites.createEvaluationSuiteVersion; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing createEvaluationSuiteVersion response contract, which combines the status code with the EvaluationSuiteVersion body."
   @summary("Create an evaluation suite version")
   @post
   @route("/evaluation_suites/{name}/versions")
@@ -101,6 +103,7 @@ interface EvaluationSuiteGenerationJobs {
   >;
 
   /** Lists evaluation suite generation jobs for the project. */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing list response contract for backward compatibility."
   @summary("List evaluation suite generation jobs")
   @route("evaluation_suite_generation_jobs")
   @extension("x-ms-foundry-meta", EvaluationSuiteGenerationJobsRequiredPreviews)

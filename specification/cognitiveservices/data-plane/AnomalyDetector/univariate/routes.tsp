@@ -15,6 +15,7 @@ op UnivariateServiceAction<TParams, TResponse>(...TParams):
   | TResponse
   | AnomalyDetectorError;
 
+#suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Univariate.detectUnivariateEntireSeries; renaming it would change the client API."
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Azure core RpcOperation does not support custom error response"
 // https://github.com/Azure/typespec-azure/issues/2795
 @route("timeseries/entire/detect")
@@ -36,6 +37,7 @@ op detectUnivariateEntireSeries is UnivariateServiceAction<
   UnivariateEntireDetectionResult
 >;
 
+#suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Univariate.detectUnivariateLastPoint; renaming it would change the client API."
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Azure core RpcOperation does not support custom error response"
 // https://github.com/Azure/typespec-azure/issues/2795
 @route("timeseries/last/detect")
@@ -55,6 +57,7 @@ op detectUnivariateLastPoint is UnivariateServiceAction<
   UnivariateLastDetectionResult
 >;
 
+#suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Univariate.detectUnivariateChangePoint; renaming it would change the client API."
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Azure core RpcOperation does not support custom error response"
 // https://github.com/Azure/typespec-azure/issues/2795
 @route("timeseries/changepoint/detect")

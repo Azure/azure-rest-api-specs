@@ -278,6 +278,7 @@ model StorageTaskAction {
   /**
    * The if block of storage task operation
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   `if`: IfCondition;
 
   /**
@@ -293,11 +294,13 @@ model IfCondition {
   /**
    * Condition predicate to evaluate each object. See https://aka.ms/storagetaskconditions for valid properties and operators.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   condition: string;
 
   /**
    * List of operations to execute when the condition predicate satisfies.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#[])
   operations: StorageTaskOperation[];
 }
@@ -335,6 +338,7 @@ model ElseCondition {
   /**
    * List of operations to execute in the else block
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#[])
   operations: StorageTaskOperation[];
 }

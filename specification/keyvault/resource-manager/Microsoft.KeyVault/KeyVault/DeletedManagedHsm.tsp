@@ -11,6 +11,7 @@ using TypeSpec.OpenAPI;
 
 namespace Microsoft.KeyVault;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedManagedHsm resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @parentResource(SubscriptionLocationResource)
 model DeletedManagedHsm
@@ -28,11 +29,13 @@ interface DeletedManagedHsms {
   /**
    * Gets the specified deleted managed HSM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   getDeleted is ArmResourceRead<DeletedManagedHsm, Error = ManagedHsmError>;
 
   /**
    * Permanently deletes the specified managed HSM.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   @action("purge")
   purgeDeleted is ArmResourceActionAsyncBase<
     DeletedManagedHsm,

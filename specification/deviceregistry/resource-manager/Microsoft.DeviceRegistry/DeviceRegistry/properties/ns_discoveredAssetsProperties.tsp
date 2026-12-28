@@ -252,6 +252,7 @@ model NamespaceDiscoveredManagementGroup {
   @doc("Default MQTT topic path on which a client will receive the request for all actions that are part of the management group.")
   defaultTopic?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Default response timeout for all actions that are part of the management group.")
   defaultTimeoutInSeconds?: int32 = 100;
 
@@ -281,6 +282,7 @@ model NamespaceDiscoveredManagementAction {
   @doc("The MQTT topic path on which a client will receive the request for the action.")
   topic?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The type of the action.")
   actionType?: NamespaceDiscoveredManagementActionType = NamespaceDiscoveredManagementActionType.Call;
 

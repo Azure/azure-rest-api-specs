@@ -41,7 +41,7 @@ export async function main(): Promise<void> {
 
   try {
     args = parseCliArguments();
-    const runner = createAzdskRunner();
+    const runner = createAzdskRunner(!args.releasePlanId && args.testReleasePlan);
 
     if (args.releasePlanId) {
       console.log(`Getting release plan by id: ${args.releasePlanId}`);
@@ -157,7 +157,9 @@ export async function main(): Promise<void> {
     if (result.outcome === "created" && resolvedPrNumber) {
       try {
         const planLinkValue = result.releasePlan?.release_plan_link;
-        const planIdValue = result.releasePlan?.ReleasePlanId;
+        const planIdValue =
+          result.releasePlan?.release_plan_details?.ReleasePlanId ??
+          result.releasePlan?.ReleasePlanId;
         const planLink = typeof planLinkValue === "string" ? planLinkValue : "";
         const planId =
           typeof planIdValue === "string" || typeof planIdValue === "number" ? planIdValue : "";

@@ -13,6 +13,7 @@ namespace Microsoft.Resources;
 /**
  * Wrapper resource for tags API requests and responses.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published TagsResource resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-base-parameter" "For backward compatibility"
 @singleton("default")
 @extensionResource
@@ -30,6 +31,7 @@ interface TagsResources {
   /**
    * Gets the entire set of tags on a resource or subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Tags")
   @summary("Gets the entire set of tags on a resource or subscription.")
   getAtScope is Extension.Read<
@@ -41,6 +43,7 @@ interface TagsResources {
   /**
    * This operation allows adding or replacing the entire set of tags on the specified resource or subscription. The specified entity can have a maximum of 50 tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Extension decorator for LRO options"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   @tag("Tags")
@@ -58,6 +61,7 @@ interface TagsResources {
   /**
    * This operation allows replacing, merging or selectively deleting tags on the specified resource or subscription. The specified entity can have a maximum of 50 tags at the end of the operation. The 'replace' option replaces the entire set of existing tags with a new set. The 'merge' option allows adding tags with new names and updating the values of tags with existing names. The 'delete' option allows selectively deleting tags based on given names or name/value pairs.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-patch" "For backward compatibility"
   @tag("Tags")
   @summary("Selectively updates the set of tags on a resource or subscription.")
@@ -72,6 +76,7 @@ interface TagsResources {
   /**
    * Deletes the entire set of tags on a resource or subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   @tag("Tags")
   @summary("Deletes the entire set of tags on a resource or subscription.")

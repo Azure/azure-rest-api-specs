@@ -12,6 +12,7 @@ namespace Microsoft.Network;
 /**
  * An application security group in a resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 model ApplicationSecurityGroup
   is ResourceInstance<ApplicationSecurityGroupPropertiesFormat> {

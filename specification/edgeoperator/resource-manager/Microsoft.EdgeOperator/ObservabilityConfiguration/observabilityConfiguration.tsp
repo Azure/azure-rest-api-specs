@@ -61,6 +61,7 @@ model ObservabilityConfigurationProperties {
  * The active observability configuration for a subscription.
  * This is a singleton resource; the only accepted resource name is `default`.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ObservabilityConfiguration resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @singleton("default")
 model ObservabilityConfiguration

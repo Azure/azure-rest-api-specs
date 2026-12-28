@@ -30,6 +30,7 @@ interface ProximityPlacementGroups {
   /**
    * Retrieves information about a proximity placement group .
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     ProximityPlacementGroup,
     Parameters = {
@@ -45,11 +46,13 @@ interface ProximityPlacementGroups {
   /**
    * Create or update a proximity placement group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ComputeResourceCreateOrReplaceSync<ProximityPlacementGroup>;
 
   /**
    * Update a proximity placement group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchSync<
     ProximityPlacementGroup,
@@ -59,6 +62,7 @@ interface ProximityPlacementGroups {
   /**
    * Delete a proximity placement group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes"
   delete is ComputeResourceDeleteSync<
@@ -69,6 +73,7 @@ interface ProximityPlacementGroups {
   /**
    * Lists all proximity placement groups in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ComputeResourceListByParent<
     ProximityPlacementGroup,
     Response = ProximityPlacementGroupListResult
@@ -77,6 +82,7 @@ interface ProximityPlacementGroups {
   /**
    * Lists all proximity placement groups in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscription is ComputeListBySubscription<
     ProximityPlacementGroup,
     Response = ProximityPlacementGroupListResult

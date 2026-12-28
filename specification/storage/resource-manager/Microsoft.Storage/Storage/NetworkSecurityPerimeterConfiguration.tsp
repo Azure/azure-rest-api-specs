@@ -30,6 +30,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Gets effective NetworkSecurityPerimeterConfiguration for association
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<
     NetworkSecurityPerimeterConfiguration,
     Error = ErrorResponse
@@ -38,6 +39,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Gets list of effective NetworkSecurityPerimeterConfiguration for storage account
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<
     NetworkSecurityPerimeterConfiguration,
     Response = ArmResponse<NetworkSecurityPerimeterConfigurationList>,
@@ -47,6 +49,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Refreshes any information about the association.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   reconcile is ArmResourceActionAsyncBase<
     NetworkSecurityPerimeterConfiguration,
     void,

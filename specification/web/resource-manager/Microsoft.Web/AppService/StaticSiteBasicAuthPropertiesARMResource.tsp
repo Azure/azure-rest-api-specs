@@ -41,6 +41,7 @@ interface StaticSiteBasicAuthPropertiesARMResources {
   /**
    * Description for Gets the basic auth properties for a static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the basic auth properties for a static site.")
   getBasicAuth is ArmResourceRead<
     StaticSiteBasicAuthPropertiesARMResource,
@@ -50,6 +51,7 @@ interface StaticSiteBasicAuthPropertiesARMResources {
   /**
    * Description for Adds or updates basic auth for a static site.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Adds or updates basic auth for a static site.")
   createOrUpdateBasicAuth is ArmResourceCreateOrReplaceSync<
@@ -61,6 +63,7 @@ interface StaticSiteBasicAuthPropertiesARMResources {
   /**
    * Description for Gets the basic auth properties for a static site as a collection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the basic auth properties for a static site as a collection.")
   listBasicAuth is ArmResourceListByParent<
     StaticSiteBasicAuthPropertiesARMResource,

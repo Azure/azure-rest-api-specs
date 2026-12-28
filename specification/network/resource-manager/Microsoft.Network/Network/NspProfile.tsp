@@ -38,12 +38,14 @@ interface NspProfiles {
   /**
    * Gets the specified NSP profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterProfiles")
   get is ArmResourceRead<NspProfile, Error = CloudError>;
 
   /**
    * Creates or updates a network profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterProfiles")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     NspProfile,
@@ -53,12 +55,14 @@ interface NspProfiles {
   /**
    * Deletes an NSP profile.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterProfiles")
   delete is ArmResourceDeleteSync<NspProfile, Error = CloudError>;
 
   /**
    * Lists the NSP profiles in the specified network security perimeter.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterProfiles")
   list is ArmResourceListByParent<
     NspProfile,

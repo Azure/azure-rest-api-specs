@@ -13,6 +13,8 @@ interface AgentInvocations {
    * Retrieves the OpenAPI specification for an agent version's invocation contract.
    * Returns 404 if the agent does not expose an OpenAPI specification.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing getAgentInvocationOpenApiSpec response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentInvocations.getAgentInvocationOpenApiSpec; renaming it would change the client API."
   @summary("Get an agent invocation OpenAPI spec")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/invocations/docs/openapi.json")
@@ -33,6 +35,7 @@ interface AgentInvocations {
   /**
    * Creates an invocation for the specified agent version.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentInvocations.createAgentInvocation; renaming it would change the client API."
   @summary("Create an agent invocation")
   @post
   @route("/agents/{agent_name}/endpoint/protocols/invocations")
@@ -71,6 +74,7 @@ interface AgentInvocations {
    * Retrieves the invocation with the given ID.
    * Returns 404 if the agent does not support this operation or if the invocation ID is not found.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentInvocations.getAgentInvocation; renaming it would change the client API."
   @summary("Get an agent invocation")
   @get
   @route("/agents/{agent_name}/endpoint/protocols/invocations/{invocation_id}")
@@ -100,6 +104,7 @@ interface AgentInvocations {
    * Cancels an invocation.
    * Returns 404 if the agent does not support this operation or if the invocation ID is not found.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentInvocations.cancelAgentInvocation; renaming it would change the client API."
   @summary("Cancel an agent invocation")
   @post
   @route("/agents/{agent_name}/endpoint/protocols/invocations/{invocation_id}/cancel")

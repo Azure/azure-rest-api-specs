@@ -14,6 +14,7 @@ namespace Microsoft.Storage;
 /**
  * Properties of the file share, including Id, resource name, resource type, Etag.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published FileShare resource does not expose the standard ARM LIST operation."
 @parentResource(FileServiceProperties)
 model FileShare is Azure.ResourceManager.ProxyResource<FileShareProperties> {
   ...ResourceNameParameter<
@@ -36,6 +37,7 @@ interface FileShares {
   /**
    * Gets properties of a specified share.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     FileShare,
     Parameters = {
@@ -59,6 +61,7 @@ interface FileShares {
   /**
    * Creates a new share under the specified account as described by request body. The share resource includes metadata and properties for that share. It does not include a list of the files contained by the share.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   create is ArmResourceCreateOrReplaceSync<
     FileShare,
     Parameters = {
@@ -75,6 +78,7 @@ interface FileShares {
   /**
    * Updates share properties as specified in request body. Properties not mentioned in the request will not be changed. Update fails if the specified share does not already exist.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     FileShare,
@@ -85,6 +89,7 @@ interface FileShares {
   /**
    * Deletes specified share under its account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<
     FileShare,
     Parameters = {
@@ -108,6 +113,7 @@ interface FileShares {
   /**
    * Restore a file share within a valid retention days if share soft delete is enabled
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published FileShares_Restore POST response is HTTP 200 without a body."
   restore is ArmResourceActionSync<
     FileShare,
@@ -119,6 +125,7 @@ interface FileShares {
   /**
    * The Lease Share operation establishes and manages a lock on a share for delete operations. The lock duration can be 15 to 60 seconds, or can be infinite.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   lease is ArmResourceActionSync<
     FileShare,
     LeaseShareRequest,

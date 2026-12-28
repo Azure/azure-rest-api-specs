@@ -83,6 +83,7 @@ type AssessmentAnalysisOptions = {
   specification?: string;
   invocation?: Record<string, unknown>;
   model_input_budget_bytes?: string | number;
+  cache_dir?: string;
   [key: string]: unknown;
 };
 type InputAccounting = {
@@ -635,6 +636,9 @@ function contractNeutralSupportingChange(source: SourceChange | undefined, hunkI
     .split("\n")
     .map((line) => line.slice(1).trim())
     .filter(Boolean);
+  if (/(?:^|\/)tspconfig\.ya?ml$/i.test(source?.path ?? "")) {
+    return changed.length > 0;
+  }
   return (
     changed.length > 0 &&
     changed.every(
@@ -869,6 +873,7 @@ function inferenceGapReason(source: SourceChange | undefined, hunkId: string) {
     "@pattern",
     "@pollingOperation",
     "@post",
+    "@previewVersion",
     "@put",
     "@query",
     "@removed",
@@ -885,14 +890,17 @@ function inferenceGapReason(source: SourceChange | undefined, hunkId: string) {
     "@typeChangedFrom",
     "@uniqueItems",
     "@useDependency",
+    "@versioned",
     "@visibility",
     "@Azure.ClientGenerator.Core.Legacy.flattenProperty",
+    "@Azure.Core.previewVersion",
     "@Azure.Core.useFinalStateVia",
     "@Azure.ResourceManager.Legacy.customAzureResource",
     "@Azure.ResourceManager.Legacy.feature",
     "@Http.Private.includeInapplicableMetadataInPayload",
     "@Xml.name",
     "@Xml.unwrapped",
+    "@TypeSpec.Versioning.versioned",
     "@armCommonTypesVersion",
     "@nextLink",
     "@@doc",
@@ -1685,6 +1693,9 @@ export async function runAssessmentAnalysis(options: AssessmentAnalysisOptions) 
     failure: undefined,
   });
   const manifest = await prepareAssessment({ ...resolvedOptions, output });
+  transitionWorkflowState(output, "preparing", {
+    telemetry: { dependencySetup: manifest.dependencySetup, ...manifest.timings },
+  });
   if (manifest.status === "no-changes") {
     const result = {
       schemaVersion: 1,
@@ -1816,6 +1827,7 @@ function assessmentOptionsFromArgs(args: CliArguments): AssessmentAnalysisOption
     "head",
     "specification",
     "model_input_budget_bytes",
+    "cache_dir",
   ]) {
     if (args[name] !== undefined && typeof args[name] !== "string") {
       throw new TypeError(`--${name.replaceAll("_", "-")} requires a value.`);

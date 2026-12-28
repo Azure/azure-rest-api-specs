@@ -34,6 +34,7 @@ interface InformationProtectionPolicies {
   /**
    * Details of the information protection policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Azure.ResourceManager.Extension.Read<
     Azure.ResourceManager.Extension.ScopeParameter,
     InformationProtectionPolicy,
@@ -43,6 +44,7 @@ interface InformationProtectionPolicies {
   /**
    * Details of the information protection policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is Azure.ResourceManager.Extension.CreateOrReplaceSync<
     Azure.ResourceManager.Extension.ScopeParameter,
     InformationProtectionPolicy,
@@ -52,6 +54,7 @@ interface InformationProtectionPolicies {
   /**
    * Information protection policies of a specific management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Azure.ResourceManager.Extension.ListByTarget<
     Azure.ResourceManager.Extension.ScopeParameter,
     InformationProtectionPolicy,
