@@ -6,6 +6,7 @@ import "./scenario.models.tsp";
 import "./put-preconditions.tsp";
 
 using Azure.ResourceManager;
+using TypeSpec.Http;
 using TypeSpec.Versioning;
 
 namespace Microsoft.Chaos;
@@ -23,7 +24,18 @@ interface Scenarios {
    */
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Scenario,
-    Parameters = PutPreconditionHeaders
+    Parameters = {
+      ...PutPreconditionHeaders;
+
+      /**
+       * When true, validate the request without saving changes and return the proposed scenario with HTTP 200.
+       * Validation and precondition failures return the same errors as a normal PUT.
+       * When false or omitted, create or update the scenario.
+       */
+      @added(Versions.v2027_01_01_preview)
+      @query("whatIf")
+      whatIf?: boolean;
+    }
   >;
 
   /**
