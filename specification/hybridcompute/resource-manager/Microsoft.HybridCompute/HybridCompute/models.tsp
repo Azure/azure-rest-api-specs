@@ -1351,8 +1351,10 @@ model ResourceUpdate {
 union MinimumIdentityKeySize {
   @doc("Allows 2048-bit, 3072-bit, and 4096-bit keys.")
   Bits2048: 2048,
+
   @doc("Allows 3072-bit and 4096-bit keys.")
   Bits3072: 3072,
+
   @doc("Allows only 4096-bit keys.")
   Bits4096: 4096,
 }
