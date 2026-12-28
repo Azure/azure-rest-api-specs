@@ -21846,7 +21846,7 @@
         },
         "kind": {
           "$ref": "#/definitions/FabricKind",
-          "description": "Fabric kind: which party drives the switches. Set at create time and immutable.",
+          "description": "Identifies which party manages the switches. Required in create-or-replace requests and immutable after creation. Replaces properties.managementMode from 2026-01-15-preview: managed maps to PlatformManaged and unmanaged maps to UserManaged. The service automatically projects existing Fabric state into kind. ControllerManaged is a new mode selected explicitly when creating a Fabric.",
           "x-ms-mutability": [
             "read",
             "create"
@@ -30058,7 +30058,7 @@
         },
         "userManagedConfig": {
           "$ref": "#/definitions/NetworkUserManagedConfig",
-          "description": "User-managed configuration."
+          "description": "Optional user-managed configuration marker. Omitting this property means no value was supplied. An empty object is accepted without any configuration fields. The parent Fabric's kind determines the management mode; this property does not change it and is ignored when kind is PlatformManaged or ControllerManaged."
         },
         "ciscoAciConfig": {
           "$ref": "#/definitions/NetworkCiscoAciConfig",
@@ -30197,7 +30197,7 @@
         },
         "userManagedConfig": {
           "$ref": "#/definitions/NetworkUserManagedConfig",
-          "description": "User-managed configuration. Applicable when the parent Fabric's root-level kind is userManaged."
+          "description": "Optional user-managed configuration marker. Omitting this property means no value was supplied. An empty object is accepted without any configuration fields. The parent Fabric's kind determines the management mode; this property does not change it and is ignored when kind is PlatformManaged or ControllerManaged."
         },
         "ciscoAciConfig": {
           "$ref": "#/definitions/NetworkCiscoAciConfig",
@@ -31499,7 +31499,7 @@
     },
     "NetworkUserManagedConfig": {
       "type": "object",
-      "description": "User-managed network configuration."
+      "description": "Empty user-managed configuration marker accepted on PUT and PATCH. No configuration fields are defined. Omission means no value was supplied, and an empty object supplies the marker. The marker does not select or change the parent Fabric's management mode and is ignored for PlatformManaged and ControllerManaged Fabrics."
     },
     "NniBmpPatchProperties": {
       "type": "object",

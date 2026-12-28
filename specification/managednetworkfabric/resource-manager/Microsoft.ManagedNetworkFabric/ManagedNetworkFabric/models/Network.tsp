@@ -46,7 +46,7 @@ model NetworkProperties {
   @doc("Platform-managed configuration. Applicable when the parent Fabric's root-level kind is platformManaged.")
   platformManagedConfig?: NetworkPlatformManagedConfig;
 
-  @doc("User-managed configuration. Applicable when the parent Fabric's root-level kind is userManaged.")
+  @doc("Optional user-managed configuration marker. Omitting this property means no value was supplied. An empty object is accepted without any configuration fields. The parent Fabric's kind determines the management mode; this property does not change it and is ignored when kind is PlatformManaged or ControllerManaged.")
   userManagedConfig?: NetworkUserManagedConfig;
 
   @doc("Cisco ACI controller-managed configuration. Applicable when the parent Fabric's root-level kind is controllerManaged and controllerKind is CiscoACI.")
@@ -111,7 +111,7 @@ model NetworkPatchableProperties {
   @doc("Platform-managed configuration.")
   platformManagedConfig?: NetworkPlatformManagedConfigPatch;
 
-  @doc("User-managed configuration.")
+  @doc("Optional user-managed configuration marker. Omitting this property means no value was supplied. An empty object is accepted without any configuration fields. The parent Fabric's kind determines the management mode; this property does not change it and is ignored when kind is PlatformManaged or ControllerManaged.")
   userManagedConfig?: NetworkUserManagedConfig;
 
   @doc("Cisco ACI controller-managed configuration.")
@@ -195,8 +195,8 @@ model NetworkPlatformManagedConfigPatch {
   egressAclResourceId?: armResourceIdentifier;
 }
 
-#suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "User-managed networks intentionally carry no provider-managed settings; the empty object is the explicit configuration marker."
-@doc("User-managed network configuration.")
+#suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "Retains the optional user-managed configuration marker without provider-managed fields. The parent Fabric kind selects the mode; the marker is ignored for other kinds."
+@doc("Empty user-managed configuration marker accepted on PUT and PATCH. No configuration fields are defined. Omission means no value was supplied, and an empty object supplies the marker. The marker does not select or change the parent Fabric's management mode and is ignored for PlatformManaged and ControllerManaged Fabrics.")
 @added(Versions.v2026_07_15_preview)
 model NetworkUserManagedConfig {}
 

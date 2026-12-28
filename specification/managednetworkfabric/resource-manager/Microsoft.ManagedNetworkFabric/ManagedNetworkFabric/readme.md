@@ -73,6 +73,27 @@ suppressions:
 
 ```
 
+#### Fabric migration from 2026-01-15-preview
+
+The July preview intentionally replaces the required `properties.managementMode`
+field with required resource-envelope `kind`. This is a preview contract
+transition, not preservation of the January request shape.
+
+| January `properties.managementMode` | July `kind` |
+| --- | --- |
+| `managed` | `PlatformManaged` |
+| `unmanaged` | `UserManaged` |
+
+The RP automatically projects existing Fabric state into `kind`; this transition
+does not require recreating existing Fabrics. Clients using `2026-07-15-preview`
+must send top-level `kind` in create-or-replace (PUT) requests instead of
+`properties.managementMode`. For existing Fabrics, use the projected `kind`
+returned by GET and do not change it. `kind` is immutable and is not a PATCH field.
+`ControllerManaged` is a new mode selected explicitly when creating a Fabric.
+
+The required-envelope-`kind` rule exception and public preview-transition approval
+remain to be confirmed. The suppression is not evidence of approval.
+
 ### Tag: package-2026-01-15-preview
 
 These settings apply only when `--tag=package-2026-01-15-preview` is specified on the command line.
