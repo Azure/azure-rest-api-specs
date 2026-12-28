@@ -16,7 +16,7 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: CASE_ID-mode-smoke-forced
+  - name: CASE_ID-mode-placeholder-forced
     tags:
       mode: forced
     prompt: "Reply with only FORCED_OK as plain text. Do not use any tools."
@@ -24,7 +24,7 @@ stimuli:
       - type: output-matches
         config:
           pattern: '^\s*FORCED_OK\s*$'
-  - name: CASE_ID-mode-smoke-trigger
+  - name: CASE_ID-mode-placeholder-trigger
     tags:
       mode: trigger
     prompt: "Reply with only TRIGGER_OK as plain text. Do not use any tools."
@@ -32,7 +32,7 @@ stimuli:
       - type: output-matches
         config:
           pattern: '^\s*TRIGGER_OK\s*$'
-  - name: CASE_ID-mode-smoke-no-skill
+  - name: CASE_ID-mode-placeholder-no-skill
     tags:
       mode: no-skill
     prompt: "Reply with only NO_SKILL_OK as plain text. Do not use any tools."
