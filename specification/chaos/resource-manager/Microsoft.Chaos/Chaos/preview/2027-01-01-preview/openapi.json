@@ -3361,13 +3361,6 @@
             "$ref": "#/parameters/PutPreconditionHeaders.ifMatch"
           },
           {
-            "name": "whatIf",
-            "in": "query",
-            "description": "When true, validate the request without saving changes and return the proposed scenario with HTTP 200.\nValidation and precondition failures return the same errors as a normal PUT.\nWhen false or omitted, create or update the scenario.",
-            "required": false,
-            "type": "boolean"
-          },
-          {
             "name": "resource",
             "in": "body",
             "description": "Resource create parameters.",
@@ -3412,9 +3405,6 @@
           },
           "Update a scenario only when present, or return 412 when it does not exist": {
             "$ref": "./examples/Scenarios_CreateOrUpdate_UpdateOnly.json"
-          },
-          "Validate a proposed scenario without saving changes": {
-            "$ref": "./examples/Scenarios_CreateOrUpdate_WhatIf.json"
           }
         }
       },
