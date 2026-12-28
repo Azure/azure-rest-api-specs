@@ -186,11 +186,6 @@ using Microsoft.Carbon;
   "csharp"
 );
 @@alternateType(
-  BillingAccountQueryFilter.locationList,
-  azureLocation[],
-  "csharp"
-);
-@@alternateType(
   BillingAccountQueryFilter.resourceTypeList,
   armResourceType[],
   "csharp"
