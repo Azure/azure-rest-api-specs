@@ -96635,8 +96635,7 @@ components:
           format: int32
           minimum: 1
           maximum: 2
-          description: The number of input channels. Use two interleaved channels when `reference_source` is `client`.
-          default: 1
+          description: 'The number of input channels: 1 for a `server` reference, or 2 interleaved channels for a `client` reference. Saving a realtime voice agent definition without it uses the count for its reference. Everywhere else, state 2 with a `client` reference.'
       description: Server-side echo cancellation settings for input audio.
     VoiceAgentEchoCancellationReferenceSource:
       type: string
