@@ -1,5 +1,24 @@
 # Output Contract
 
+## Assessment mode
+
+`--assessment-mode full|fast` defaults to full. New artifacts persist
+`assessmentMode`; missing mode in historical artifacts means full.
+Full reports retain the existing dimensions and Guidelines evidence.
+Fast reports present exactly REST, downstream SDK, and Documentation
+Completeness, with direct canonical source links and explicit omissions.
+Semantic facts/summaries and source association remain internal and complete.
+
+Fast compliance is `status: not-assessed`, `skippedReason: fast-mode`,
+with zero assessed intents/documents and exact applicable
+`unassessedIntentIds` (excluding informational intents). Findings, judgments,
+retrievals, blockers, and Guidelines provenance are empty. There is no
+`compliance-search-evidence.json`; the index advertises null evidence paths.
+Do not silently discard supplied Guidelines requests/results/judgments.
+Runtime binding, successful phase provenance, canonical hashes and frozen
+source association are mandatory in both modes. Only the trusted explicitly
+fast index advertising null evidence can omit its materialization evidence hash.
+
 ## Agent workspace
 
 Artifact comparison provenance must retain each role's exact API version and
@@ -21,7 +40,7 @@ or inference and no no-impact conclusions. A wholly unavailable comparison has
 compatibility dimensions and their safety summary. Semantic intents reuse the
 target-only path with real base-to-head source evidence; absent before facts
 are unknown, not proof operations were added or historically absent. Continue
-Azure Guidelines and compiler-driven Documentation Completeness independently.
+Azure Guidelines (full only) and compiler-driven Documentation Completeness independently.
 Available projects retain their findings and partial compatibility coverage.
 
 Both top compatibility cards and detailed sections use exactly
@@ -108,7 +127,7 @@ operations. They do not require inference or Azure Guidelines decisions,
 create findings, or receive
 relationships from other findings.
 
-## Azure Guidelines search evidence
+## Azure Guidelines search evidence (full only)
 
 The materializer writes `compliance-search-evidence.json` conforming to
 `scripts\compliance-search-evidence.schema.json`. Preserve one unchanged query
@@ -192,11 +211,11 @@ The materializer writes one `assessment-judgment.json` conforming to `scripts\as
 
 Coverage must be exact: one concise semantic result per supplied review unit,
 one decision per supplied deterministic or inferred REST/downstream candidate,
-and one Azure Guidelines decision per Semantic intent. Applicable Azure Guidelines
+and, in full mode, one Azure Guidelines decision per supplied compliance request. Applicable Azure Guidelines
 decisions cite fetched guidance sections and synthesize their expected pattern.
 Use `no-applicable-guidance` when search completed but no fetched section
-governs the intent; use `not-assessed` only for incomplete or blocked
-the Azure Guidelines assessment.
+governs the intent; in full mode, use `not-assessed` only for an incomplete or
+blocked Azure Guidelines assessment. Fast always leaves compliance decisions empty.
 All IDs and URLs must come from the bounded inputs or validated inference
 output. Every `applicable-fail` decision must also provide a concise finding
 title and `high`, `medium`, or `low` severity for structured assessment data.
@@ -218,9 +237,11 @@ incomplete, or success-shaped results.
 
 Every confirmed REST finding must contain actual and expected behavior, rationale, severity, affected operation, deterministic evidence, and exact changed TypeSpec source. Every confirmed downstream finding requires the same fields plus an SDK symbol or cross-language definition ID. User-facing output must say detected or confirmed, never approved. Semantic items require title, summary, affected operations, and changed source.
 
-Downstream SDK method and SDK type cards must not repeat `Changed TypeSpec`
+In full mode, downstream SDK method and SDK type cards must not repeat `Changed TypeSpec`
 source links. Keep that evidence in `assessment.json`, Semantic intents, and
 the appendix; retain only related Semantic intent links in the cards.
+Fast uses direct canonical TypeSpec source links instead of Semantic intent
+anchors, because the Semantic presentation is omitted.
 Method cards represent direct method changes only. Red impact links
 are reserved for confirmed REST/downstream impacts and failed documentation
 findings; guideline links are separate.
@@ -239,7 +260,8 @@ Dimension statuses are derived, not authored:
 - semantic: `assessed` or `not-assessed`;
 - REST/downstream: `passed`, `failed`, or `not-assessed`;
 - Azure Guidelines: `passed`, `failed`, or `not-assessed`, derived from
-  Semantic intent coverage and applicable fetched guidance;
+  Semantic intent coverage and applicable fetched guidance in full mode;
+  always `not-assessed` with `skippedReason: fast-mode` in fast mode;
 - Documentation Completeness (`documentQuality`): `passed`, `failed`,
   `not-assessed`, or `not-applicable`, with `assessmentVersion: 5` and
   declaration/documented/missing coverage;
@@ -253,11 +275,18 @@ compiler document, `not-assessed` when compiler evidence is incomplete,
 valid legacy data.
 A completed Azure Guidelines search with no governing guidance is represented by an
 intent-level `no-applicable-guidance` decision. It counts as assessed and does
-not create a blocker. `not-assessed` is reserved for missing evidence,
+not create a blocker. In full mode, `not-assessed` is reserved for missing evidence,
 retrieval failures, blocked Semantic analysis, or otherwise incomplete
 the Azure Guidelines assessment.
 
 ## HTML
+
+Fast mode shows exactly three dimension cards/sections: REST breaking changes,
+downstream breaking changes, and Documentation Completeness. Keep comparison,
+findings, compiler provenance and limits, direct source links, and an explicit
+notice that Guidelines work was skipped and is not a pass. Do not emit Semantic
+or Guidelines cards/sections, fetched-guidance appendices, or dangling intent
+anchors. The following five-dimension layout applies to full mode only.
 
 `assessment.html` must show comparison identity, overall finding count with a
 finding-based status icon, REST/downstream code-safety findings, semantic

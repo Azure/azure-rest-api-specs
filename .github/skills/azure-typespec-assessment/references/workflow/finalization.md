@@ -9,13 +9,15 @@ node (Join-Path $Skill "scripts\finalize-assessment.ts") --work $Work
 ```
 
 The finalizer re-verifies canonical artifact hashes; validates inference,
-shared guideline evidence, and judgment coverage; assembles and validates the
+shared guideline evidence (full only), and judgment coverage; assembles and validates the
 complete assessment; and atomically writes `assessment.json` and
 `assessment.html`. Failure to produce both valid artifacts is failure.
 `workflow-state.json` records preparation, Agent artifact, finalization,
 completion, blockers, artifact hashes, and phase timings. Pipeline-version-2
 finalization checks the frozen judgment, source input, queries, and result before
 joining display source. It refuses missing or stale source results.
+Fast mode retains every guard but requires explicit skipped compliance and no
+Guidelines evidence; an absent mode is full, not permission to skip provenance.
 
 After rendering, start the report server through the host's attached background
 or long-lived process mechanism:

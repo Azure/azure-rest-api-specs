@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { resolveAssessmentMode, skippedGuidelines } from "./assessment-mode.ts";
 import { ensureSkillDependencies } from "./skill-dependencies.ts";
 import { hasUnavailableHeadBaseline } from "./comparison-execution.ts";
 
@@ -105,6 +106,7 @@ type InputAccounting = {
   omittedRedundant: Record<string, boolean>;
 };
 type AnalysisModelInput = {
+  assessmentMode: import("./assessment-mode.ts").AssessmentMode;
   schemaVersion: number;
   pipelineVersion: 2;
   context: Record<string, unknown>;
@@ -153,8 +155,8 @@ const ARTIFACT_REFERENCES = {
   semanticReviewUnits: "dimensions/semantic-intents-input.json",
   restCandidates: "dimensions/rest-breaking-input.json",
   downstreamCandidates: "dimensions/downstream-breaking-input.json",
-  complianceSearchRequests: "dimensions/compliance-search-requests.json",
 };
+const COMPLIANCE_REQUESTS_ARTIFACT = "dimensions/compliance-search-requests.json";
 const QUALIFIED_NAME_LIMIT = 24;
 const CHANGED_CONSTRUCT_LIMIT = 40;
 const QUERY_TERM_LIMIT = 40;
@@ -1334,6 +1336,7 @@ export function buildModelInput({
   downstream: DownstreamAnalysis;
   maximumBytes?: number;
 }): AnalysisModelInput {
+  const assessmentMode = resolveAssessmentMode(manifest.assessmentMode);
   const semanticUnits = semantic.status === "ready" ? semantic.reviewUnits : [];
   const { assessed: assessedSemanticUnits, informational: informationalSemanticUnits } =
     partitionSemanticIntents(semanticUnits);
@@ -1342,10 +1345,13 @@ export function buildModelInput({
     reviewUnits: assessedSemanticUnits,
   };
   const sourceChanges = compactSources(sourceIndex, assessedSemantic, rest, downstream);
-  const fullComplianceSearchRequests = buildComplianceSearchRequests({
-    semanticReviewUnits: assessedSemanticUnits,
-    sourceChanges,
-  });
+  const fullComplianceSearchRequests =
+    assessmentMode === "fast"
+      ? []
+      : buildComplianceSearchRequests({
+          semanticReviewUnits: assessedSemanticUnits,
+          sourceChanges,
+        });
   const complianceRequestsByUnit = new Map(
     fullComplianceSearchRequests.map((request) => [request.reviewUnitId, request]),
   );
@@ -1474,7 +1480,7 @@ export function buildModelInput({
     evidenceSetId: evidenceSet(
       evidenceSets,
       request,
-      ARTIFACT_REFERENCES.complianceSearchRequests,
+      COMPLIANCE_REQUESTS_ARTIFACT,
       request.requestId,
     ),
     querySummary: compactQuerySummary(request.queryProfile),
@@ -1495,6 +1501,7 @@ export function buildModelInput({
 
   const input: AnalysisModelInput = {
     schemaVersion: 1,
+    assessmentMode,
     pipelineVersion: 2,
     context: {
       sourceComparison: {
@@ -1525,7 +1532,12 @@ export function buildModelInput({
         }),
       ),
     },
-    artifactReferences: ARTIFACT_REFERENCES,
+    artifactReferences: {
+      ...ARTIFACT_REFERENCES,
+      ...(assessmentMode === "full"
+        ? { complianceSearchRequests: COMPLIANCE_REQUESTS_ARTIFACT }
+        : {}),
+    },
     evidenceSets,
     facts: referencedFacts(semantic, rest, downstream, retainedFactIds),
     semanticReviewUnits,
@@ -1553,6 +1565,7 @@ export function blockedAssessment(
 ): AssessmentOutput {
   return requireAssessmentOutput({
     schemaVersion: 1,
+    assessmentMode: resolveAssessmentMode(manifest.assessmentMode),
     generatedAt: new Date().toISOString(),
     title: `TypeSpec assessment: ${manifest.projects.map((project) => project.path).join(", ")}`,
     repository: manifest.repository,
@@ -1608,20 +1621,27 @@ export function blockedAssessment(
         findings: [],
         blockers: downstream.blockers,
       },
-      compliance: {
-        status: "not-assessed",
-        summary: "Azure Guidelines could not run because deterministic analysis was blocked.",
-        coverage: {
-          semanticIntentCount: 0,
-          assessedIntentCount: 0,
-          selectedDocumentCount: 0,
-          unassessedIntentIds: [],
-        },
-        intentAssessments: [],
-        findings: [],
-        retrievalFailures: [],
-        blockers: [...manifest.blockers, ...semantic.blockers],
-      },
+      compliance:
+        manifest.assessmentMode === "fast"
+          ? skippedGuidelines(
+              partitionSemanticIntents(
+                semantic.status === "ready" ? semantic.reviewUnits : [],
+              ).assessed.map((unit) => unit.id),
+            )
+          : {
+              status: "not-assessed",
+              summary: "Azure Guidelines could not run because deterministic analysis was blocked.",
+              coverage: {
+                semanticIntentCount: 0,
+                assessedIntentCount: 0,
+                selectedDocumentCount: 0,
+                unassessedIntentIds: [],
+              },
+              intentAssessments: [],
+              findings: [],
+              retrievalFailures: [],
+              blockers: [...manifest.blockers, ...semantic.blockers],
+            },
       documentQuality: {
         status: "not-assessed",
         summary:
@@ -1684,6 +1704,7 @@ function readSourceIndex(file: string): SourceIndex {
 }
 
 export async function runAssessmentAnalysis(options: AssessmentAnalysisOptions) {
+  const assessmentMode = resolveAssessmentMode(options.assessment_mode);
   const output = path.resolve(options.output);
   assertFreshOutput(output);
   const resolvedOptions = options.invocation ? options : resolveAssessmentInput(options);
@@ -1692,13 +1713,18 @@ export async function runAssessmentAnalysis(options: AssessmentAnalysisOptions) 
     invocation: resolvedOptions.invocation,
     failure: undefined,
   });
-  const manifest = await prepareAssessment({ ...resolvedOptions, output });
+  const manifest = await prepareAssessment({
+    ...resolvedOptions,
+    assessment_mode: assessmentMode,
+    output,
+  });
   transitionWorkflowState(output, "preparing", {
     telemetry: { dependencySetup: manifest.dependencySetup, ...manifest.timings },
   });
   if (manifest.status === "no-changes") {
     const result = {
       schemaVersion: 1,
+      assessmentMode,
       status: "no-changes",
       message: "No changed TypeSpec was found in the selected specification.",
       comparison: manifest.comparison,
@@ -1791,25 +1817,28 @@ export async function runAssessmentAnalysis(options: AssessmentAnalysisOptions) 
     downstream,
     maximumBytes: configuredMaximum,
   });
-  writeJson(path.join(output, "dimensions", "compliance-search-requests.json"), {
-    schemaVersion: 1,
-    requests: buildComplianceSearchRequests({
-      semanticReviewUnits:
-        semantic.status === "ready" ? partitionSemanticIntents(semantic.reviewUnits).assessed : [],
-      sourceChanges: compactSources(
-        sourceIndex,
-        {
-          ...semantic,
-          reviewUnits:
-            semantic.status === "ready"
-              ? partitionSemanticIntents(semantic.reviewUnits).assessed
-              : [],
-        },
-        rest,
-        downstream,
-      ),
-    }),
-  });
+  if (assessmentMode === "full")
+    writeJson(path.join(output, COMPLIANCE_REQUESTS_ARTIFACT), {
+      schemaVersion: 1,
+      requests: buildComplianceSearchRequests({
+        semanticReviewUnits:
+          semantic.status === "ready"
+            ? partitionSemanticIntents(semantic.reviewUnits).assessed
+            : [],
+        sourceChanges: compactSources(
+          sourceIndex,
+          {
+            ...semantic,
+            reviewUnits:
+              semantic.status === "ready"
+                ? partitionSemanticIntents(semantic.reviewUnits).assessed
+                : [],
+          },
+          rest,
+          downstream,
+        ),
+      }),
+    });
   fs.writeFileSync(path.join(output, "model-input.json"), JSON.stringify(modelInput));
   const workspace = buildAgentWorkspace({ work: output });
   return {

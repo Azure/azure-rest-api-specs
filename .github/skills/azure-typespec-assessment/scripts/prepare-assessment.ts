@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { resolveAssessmentMode } from "./assessment-mode.ts";
 import {
   resolveNewProjectApiVersions,
   resolveProjectApiVersions,
@@ -274,6 +275,7 @@ export async function prepareAssessment({
   pullRequest,
   invocation,
   cache_dir,
+  assessment_mode,
 }: {
   repo?: string;
   base?: string;
@@ -286,11 +288,13 @@ export async function prepareAssessment({
   sparseRoots?: string | string[];
   pullRequest?: unknown;
   cache_dir?: string;
+  assessment_mode?: unknown;
   invocation?: {
     timings?: Record<string, number>;
     [key: string]: unknown;
   };
 }): Promise<PreparationManifest> {
+  const assessmentMode = resolveAssessmentMode(assessment_mode);
   const started = performance.now();
   const repository = path.resolve(repo ?? process.cwd());
   if (!specification) {
@@ -333,6 +337,7 @@ export async function prepareAssessment({
 
   const manifest: PreparationManifest = {
     schemaVersion: 1,
+    assessmentMode,
     repository: { root: repository, remoteUrl: comparison.remoteUrl },
     ...(pullRequest ? { pullRequest } : {}),
     ...(invocation ? { invocation } : {}),

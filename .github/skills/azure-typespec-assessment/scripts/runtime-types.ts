@@ -1008,6 +1008,7 @@ export interface ComplianceModelInputRequest extends ModelInputItem {
 }
 
 export interface AssessmentModelInput {
+  assessmentMode?: import("./assessment-mode.ts").AssessmentMode;
   pipelineVersion?: 2;
   context?: {
     sourceComparison?: unknown;
@@ -1029,8 +1030,11 @@ export interface AssessmentModelInput {
   facts?: Record<string, AssessmentFact>;
   artifactReferences: {
     sourceIndex: string;
-    complianceSearchRequests: string;
-    [key: string]: string;
+    semanticReviewUnits: string;
+    restCandidates: string;
+    downstreamCandidates: string;
+    complianceSearchRequests?: string;
+    [key: string]: string | undefined;
   };
   comparison?: Record<string, unknown>;
   documentQualityAssessmentVersion?: number;
@@ -1108,6 +1112,7 @@ export interface PreparationProject {
 }
 
 export interface PreparationManifest {
+  assessmentMode?: import("./assessment-mode.ts").AssessmentMode;
   schemaVersion: number;
   repository: { root: string; remoteUrl: string };
   pullRequest?: unknown;
@@ -1571,6 +1576,7 @@ export interface ComplianceIntentAssessment {
 }
 
 export interface FinalComplianceAssessment {
+  skippedReason?: "fast-mode";
   status: "passed" | "failed" | "not-assessed";
   summary: string;
   coverage: {
@@ -1805,6 +1811,7 @@ export interface LegacyAssessmentInput {
 }
 
 export interface AssessmentOutput {
+  assessmentMode?: import("./assessment-mode.ts").AssessmentMode;
   schemaVersion: 1;
   displayTitle?: string;
   title?: string;

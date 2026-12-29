@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { assertNoFastGuidelines, resolveAssessmentMode } from "./assessment-mode.ts";
 import {
   captureAssessmentRuntime,
   createRuntimePhaseProvenance,
@@ -65,9 +66,9 @@ function declarationNamesByIntent(
   modelInput: AssessmentModelInput,
 ): Map<string, string[]> {
   if (!modelInput.complianceSearchRequests.length) return new Map();
-  const requestsValue = readJsonObject(
-    resolveWorkPath(root, modelInput.artifactReferences.complianceSearchRequests),
-  ).requests;
+  const requestPath = modelInput.artifactReferences.complianceSearchRequests;
+  if (!requestPath) throw new Error("Missing canonical compliance search request artifact.");
+  const requestsValue = readJsonObject(resolveWorkPath(root, requestPath)).requests;
   if (!Array.isArray(requestsValue)) {
     throw new Error("Compliance search requests must contain a requests array.");
   }
@@ -190,10 +191,18 @@ function canonicalPaths(modelInput: AssessmentModelInput) {
 export function buildAgentWorkspace({ work }: { work: string }) {
   const started = performance.now();
   const root = path.resolve(work);
-  const runtime = captureAssessmentRuntime(import.meta.url);
   const modelInputPath = path.join(root, "model-input.json");
   if (!fs.existsSync(modelInputPath)) throw new Error("Missing model-input.json.");
   const modelInput = readJsonObject(modelInputPath) as AssessmentModelInput;
+  const assessmentMode = resolveAssessmentMode(modelInput.assessmentMode);
+  const manifest = readJsonObject(path.join(root, "preparation-manifest.json"));
+  if (resolveAssessmentMode(manifest.assessmentMode) !== assessmentMode) {
+    throw new Error("Assessment mode differs between preparation manifest and model input.");
+  }
+  if (assessmentMode === "fast") {
+    assertNoFastGuidelines({ requests: modelInput.complianceSearchRequests });
+  }
+  const runtime = captureAssessmentRuntime(import.meta.url, assessmentMode);
   validateBoundedEvidence(modelInput);
 
   fs.mkdirSync(path.join(root, "agent-workspace"), { recursive: true });
@@ -231,6 +240,7 @@ export function buildAgentWorkspace({ work }: { work: string }) {
   const modelInputBytes = fs.statSync(modelInputPath).size;
   const index = {
     schemaVersion: 1,
+    assessmentMode,
     preparationId: randomUUID(),
     runtime,
     ...(modelInput.pipelineVersion === 2 ? { pipelineVersion: 2 } : {}),
@@ -258,7 +268,7 @@ export function buildAgentWorkspace({ work }: { work: string }) {
         : {}),
       materialized: {
         inference: modelInput.inferenceRequests.length > 0 ? "inference.json" : null,
-        guidelineEvidence: "compliance-search-evidence.json",
+        guidelineEvidence: assessmentMode === "fast" ? null : "compliance-search-evidence.json",
         judgment: "assessment-judgment.json",
         ...(modelInput.pipelineVersion === 2
           ? { sourceAssociation: "source-association.json" }
@@ -274,7 +284,8 @@ export function buildAgentWorkspace({ work }: { work: string }) {
             }
           : {}),
         inference: "scripts/inference.schema.json",
-        guidelineEvidence: "scripts/compliance-search-evidence.schema.json",
+        guidelineEvidence:
+          assessmentMode === "fast" ? null : "scripts/compliance-search-evidence.schema.json",
         judgment: "scripts/assessment-judgment.schema.json",
       },
       resolvedSchemas: {
@@ -289,11 +300,10 @@ export function buildAgentWorkspace({ work }: { work: string }) {
             }
           : {}),
         inference: path.join(runtime.root, "scripts", "inference.schema.json"),
-        guidelineEvidence: path.join(
-          runtime.root,
-          "scripts",
-          "compliance-search-evidence.schema.json",
-        ),
+        guidelineEvidence:
+          assessmentMode === "fast"
+            ? null
+            : path.join(runtime.root, "scripts", "compliance-search-evidence.schema.json"),
         judgment: path.join(runtime.root, "scripts", "assessment-judgment.schema.json"),
         assessment: path.join(runtime.root, "scripts", "assessment.schema.json"),
       },
@@ -362,7 +372,7 @@ export function buildAgentWorkspace({ work }: { work: string }) {
         : []),
       ...(modelInput.pipelineVersion === 2
         ? [
-            "Step 2a (Judgment): complete semanticSummaries, restDecisions, downstreamDecisions, inferenceResults (if any), and Azure Guidelines judgments in agent-workspace/agent-decisions.json without sourceReviews.",
+            `Step 2a (Judgment): complete semanticSummaries, restDecisions, downstreamDecisions, inferenceResults (if any)${assessmentMode === "full" ? ", and Azure Guidelines judgments" : ""} in agent-workspace/agent-decisions.json without sourceReviews.`,
           ]
         : [
             "Review deterministic TypeSpec source proposals for every candidate, including inferred candidates; select only canonical declaration IDs.",
@@ -370,6 +380,11 @@ export function buildAgentWorkspace({ work }: { work: string }) {
       ...(modelInput.complianceSearchRequests.length
         ? [
             "Score the full catalog, fetch the first four retrievable documents with fallback, and complete the compact Agent decisions; use only prefilled intent-scoped declarationNames in complianceJudgments.",
+          ]
+        : []),
+      ...(assessmentMode === "fast"
+        ? [
+            "Fast mode: do not read the Guidelines catalog, rank, retrieve, or judge Guidelines. Keep catalogScores, fetchedDocuments, failedRetrievals, searchBlockers, and complianceJudgments empty; do not create compliance-search-evidence.json.",
           ]
         : []),
       "Execute materialization.command using its exact executable and args, without substituting another runtime; require all materialized Agent artifacts.",

@@ -1,4 +1,4 @@
-import { assert, test } from "vitest";
+import { assert, expect, test } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -7,7 +7,25 @@ import {
   assertFreshOutput,
   blockedAssessment,
   buildModelInput,
+  runAssessmentAnalysis,
 } from "../scripts/run-assessment-analysis.ts";
+import { prepareAssessment } from "../scripts/prepare-assessment.ts";
+import { resolveAssessmentMode } from "../scripts/assessment-mode.ts";
+
+void test("invalid assessment modes fail before output creation or Git resolution", async () => {
+  const output = path.join(process.cwd(), ".invalid-assessment-mode-output");
+  assert.equal(fs.existsSync(output), false);
+  for (const assessment_mode of ["", "FAST", "quick", true, null, ["fast"]]) {
+    await expect(
+      runAssessmentAnalysis({ output, repo: "missing-repo", assessment_mode }),
+    ).rejects.toThrow(/assessment-mode must be full or fast/);
+    await expect(
+      prepareAssessment({ output, repo: "missing-repo", assessment_mode }),
+    ).rejects.toThrow(/assessment-mode must be full or fast/);
+    assert.equal(fs.existsSync(output), false);
+  }
+  assert.equal(resolveAssessmentMode(undefined), "full");
+});
 
 type ModelInputOptions = Parameters<typeof buildModelInput>[0];
 
@@ -181,31 +199,40 @@ void test("requires a fresh assessment output directory", () => {
   }
 });
 
-void test("blocked assessments preserve pull request metadata", () => {
-  const pullRequest = {
-    number: 123,
-    url: "https://github.com/Azure/azure-rest-api-specs/pull/123",
-  };
-  const assessment = blockedAssessmentFromFixture(
-    {
-      repository: { remoteUrl: "https://github.com/Azure/azure-rest-api-specs" },
-      pullRequest,
-      comparison: {
-        baseRef: "main",
-        mergeBaseCommit: "base",
-        headCommit: "head",
-        workingTree: {},
+void test.each(["full", "fast"] as const)(
+  "blocked assessments preserve mode and pull request metadata (%s)",
+  (assessmentMode) => {
+    const pullRequest = {
+      number: 123,
+      url: "https://github.com/Azure/azure-rest-api-specs/pull/123",
+    };
+    const assessment = blockedAssessmentFromFixture(
+      {
+        assessmentMode,
+        repository: { remoteUrl: "https://github.com/Azure/azure-rest-api-specs" },
+        pullRequest,
+        comparison: {
+          baseRef: "main",
+          mergeBaseCommit: "base",
+          headCommit: "head",
+          workingTree: {},
+        },
+        projects: [],
+        blockers: [],
       },
-      projects: [],
-      blockers: [],
-    },
-    { blockers: [] },
-    { blockers: [] },
-    { blockers: [] },
-  );
+      { blockers: [] },
+      { blockers: [] },
+      { blockers: [] },
+    );
 
-  assert.deepEqual(assessment.pullRequest, pullRequest);
-});
+    assert.deepEqual(assessment.pullRequest, pullRequest);
+    assert.equal(assessment.assessmentMode, assessmentMode);
+    if (assessmentMode === "fast") {
+      assert.equal(assessment.dimensions.compliance.status, "not-assessed");
+      assert.equal(assessment.dimensions.compliance.skippedReason, "fast-mode");
+    }
+  },
+);
 
 void test("model input references canonical evidence without embedding sources", () => {
   const input = buildModelInputFromFixture({
@@ -536,8 +563,8 @@ void test("documentation completeness is omitted from bounded Agent input", () =
   assert.deepEqual(input.inferenceRequests, []);
 });
 
-void test("model input requests inference only for unknown hunks", () => {
-  const input = buildModelInputFromFixture({
+void test("fast retains bounded semantic, inference, and compatibility input while full remains the default", () => {
+  const options = {
     manifest: {
       comparison: {
         mergeBaseCommit: "base",
@@ -620,7 +647,27 @@ void test("model input requests inference only for unknown hunks", () => {
       candidates: [],
       blockers: [],
     },
+  };
+  const input = buildModelInputFromFixture(options);
+  const full = buildModelInputFromFixture({
+    ...options,
+    manifest: { ...options.manifest, assessmentMode: "full" },
   });
+  assert.deepEqual(input, full);
+  assert.isNotEmpty(full.complianceSearchRequests);
+  const fast = buildModelInputFromFixture({
+    ...options,
+    manifest: { ...options.manifest, assessmentMode: "fast" },
+  });
+  assert.equal(fast.assessmentMode, "fast");
+  assert.deepEqual(fast.complianceSearchRequests, []);
+  assert.deepEqual(fast.inferenceRequests, input.inferenceRequests);
+  assert.deepEqual(fast.restCandidates, input.restCandidates);
+  assert.deepEqual(fast.downstreamCandidates, input.downstreamCandidates);
+  assert.deepEqual(
+    fast.semanticReviewUnits.map(({ deterministicCoverage: _coverage, ...unit }) => unit),
+    input.semanticReviewUnits.map(({ deterministicCoverage: _coverage, ...unit }) => unit),
+  );
 
   assert.equal(input.semanticReviewUnits[0].inferenceRequired, true);
   const coverage = deterministicCoverage(input.semanticReviewUnits[0]);

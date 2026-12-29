@@ -24,8 +24,8 @@ Also read only:
 - [classification guidance](../classification.md), including
   [downstream cases](../downstream-breaking-cases.md) and
   [candidate rules](../downstream-candidate-rules.md);
-- the [agentic search procedure](../agentic-search.md);
-- the [official document catalog](../reference-document-links.md);
+- in full mode only, the [agentic search procedure](../agentic-search.md);
+- in full mode only, the [official document catalog](../reference-document-links.md);
 - the [documentation checks](../document-quality.md).
 
 Do not recursively list the work directory, broadly search report artifacts,
@@ -60,7 +60,7 @@ evidence omitted from the bounded input is available only through declared
 canonical artifact references; do not scan unrelated artifact entries.
 
 For `pipelineVersion: 2`, use schema-version-2 Agent decisions without
-`sourceReviews`. Step 2a judges compatibility and guidelines only; after
+`sourceReviews`. Step 2a judges compatibility (and Guidelines in full mode only); after
 materializing and freezing `assessment-judgment.json`, the same AI agent
 immediately completes Step 2b post-judgment source association for confirmed
 REST/downstream breakings as documented in

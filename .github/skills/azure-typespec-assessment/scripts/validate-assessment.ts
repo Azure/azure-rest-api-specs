@@ -1,4 +1,5 @@
 import path from "node:path";
+import { resolveAssessmentMode, skippedGuidelines } from "./assessment-mode.ts";
 import { isDeepStrictEqual } from "node:util";
 import {
   deriveLegacySafety,
@@ -480,6 +481,12 @@ export function validateAssessment(assessment: AssessmentOutput | LegacyAssessme
   if (assessment?.schemaVersion !== 1) return validateLegacy(assessment);
 
   const errors: string[] = [];
+  let fast = false;
+  try {
+    fast = resolveAssessmentMode(assessment.assessmentMode) === "fast";
+  } catch (error) {
+    errors.push(error instanceof Error ? error.message : String(error));
+  }
   if (!assessment.comparison?.baseCommit) errors.push("comparison.baseCommit is required.");
   if (!assessment.comparison?.headCommit) errors.push("comparison.headCommit is required.");
   if (assessment.pullRequest) {
@@ -776,7 +783,29 @@ export function validateAssessment(assessment: AssessmentOutput | LegacyAssessme
   const downstreamGroupIds = new Set(methodGroups.map((item) => item.id));
   uniqueIds(methodGroups, "downstream method groups", errors);
   uniqueIds(typeImpacts, "SDK type impacts", errors);
-  validateComplianceDimension(dimensions.compliance, dimensions.semantic?.items ?? [], errors);
+  if (fast) {
+    const expected = skippedGuidelines(
+      (dimensions.semantic?.items ?? [])
+        .filter((item) => !item.informational)
+        .map((item) => item.id),
+    );
+    if (!isDeepStrictEqual(dimensions.compliance, expected)) {
+      errors.push(
+        "Fast mode requires unassessed Azure Guidelines with exact intent coverage and no evidence.",
+      );
+    }
+    if (
+      Object.keys(assessment.provenance ?? {}).some((key) => /compliance|guideline/i.test(key)) ||
+      assessment.inputAccounting?.compliance !== undefined
+    ) {
+      errors.push("Fast mode rejects Azure Guidelines provenance.");
+    }
+  } else {
+    if (dimensions.compliance.skippedReason !== undefined) {
+      errors.push("Full mode must not skip Azure Guidelines for fast-mode.");
+    }
+    validateComplianceDimension(dimensions.compliance, dimensions.semantic?.items ?? [], errors);
+  }
   for (const impact of typeImpacts) {
     downstreamGroupIds.add(impact.id);
   }

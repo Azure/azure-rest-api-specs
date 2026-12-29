@@ -1,4 +1,8 @@
-# Agentic Search
+# Agentic Search (full mode only)
+
+Do not read this procedure or the official document catalog in fast mode.
+Fast creates no Guidelines requests or evidence and reports Guidelines as
+`not-assessed` with `skippedReason: fast-mode`.
 
 ## Input
 

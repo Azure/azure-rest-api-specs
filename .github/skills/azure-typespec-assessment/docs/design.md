@@ -2793,3 +2793,15 @@ Goal: repeatable and traceble report
 4. so many edge cases
    The deterministic coverage ledger and completeness invariant are defined in
    [Deterministic coverage and optional inference](#71-deterministic-coverage-and-optional-inference).
+
+## Runtime modes
+
+`--assessment-mode full|fast` defaults to full; missing mode in historical
+artifacts is full. Fast shares pipeline-v2 preparation, semantic/inference
+analysis, unified judgment, post-judgment source association, runtime provenance
+and guarded finalization. It skips Guidelines request generation, catalog
+reading, ranking, retrieval, judgment and evidence. The index advertises null
+Guidelines paths; only a verified fast index can omit the Guidelines evidence
+output hash. Fast compatibility and deterministic documentation contracts match
+full. Its report omits Semantic/Guidelines presentation, uses direct source
+links and explicitly discloses Guidelines as not assessed.

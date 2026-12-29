@@ -3,16 +3,17 @@
 Stage 2 runs inside a single AI agent context with two sequential steps:
 **Step 2a** (compatibility + guidelines judgment and materialization) followed
 immediately in the same AI turn by **Step 2b** (post-judgment TypeSpec source
-association for confirmed REST and downstream breaking findings).
+association for confirmed REST and downstream breaking findings). Both modes
+use the same source-association and guarded-finalization contracts.
 
 ## Step 2a — Guidelines Search and Judgment Materialization
 
 Complete `agent-workspace\agent-decisions.json` and convert it into validated
-frozen judgment artifacts. Follow the
+frozen judgment artifacts. In full mode only, follow the
 [agentic search procedure](../agentic-search.md) and use only the
 [official document catalog](../reference-document-links.md).
 
-Resolve every `complianceSearchRequest` through the referenced
+In full mode, resolve every `complianceSearchRequest` through the referenced
 `dimensions/compliance-search-requests.json`. Combine query profiles, score the
 complete catalog once, fetch the four highest-ranked retrievable documents once
 with `web_fetch`, and record compact scores, retrieval provenance and bytes,
@@ -23,6 +24,13 @@ specifies.
 When there are no compliance search requests, skip catalog scoring and document
 retrieval. Leave catalog scores, retrieval results, search blockers, and
 compliance judgments empty.
+
+In fast mode, do not read the search procedure or official document catalog,
+rank, retrieve, or judge Guidelines. All five Guidelines arrays must be empty;
+nonempty requests, results, judgments or supplied evidence are errors.
+`guidelineEvidence` and the returned `guidelineEvidencePath` are null, and no
+Guidelines evidence file is produced. Internal semantic summaries, inference
+and REST/downstream decisions remain required.
 
 Do not place declaration IDs on guidance excerpts or reconstruct opaque IDs.
 Declaration linkage uses the prefilled qualified `declarationNames` in the
@@ -47,7 +55,7 @@ It verifies canonical hashes and exact ID ownership; calculates score totals,
 ranks, and accounting; resolves each qualified declaration name uniquely in
 its canonical request; derives retained guidance applicability from citing
 judgments; drops uncited excerpts; atomically writes `inference.json` when
-required, `compliance-search-evidence.json`, and frozen `assessment-judgment.json`;
+required, `compliance-search-evidence.json` (full only), and frozen `assessment-judgment.json`;
 and automatically performs the pipeline-version-2 source-association handoff:
 
 - **Zero confirmed REST/downstream breakings (`sourceAssociationRequired: false`, `itemCount: 0`):**

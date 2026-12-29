@@ -81,7 +81,7 @@ role, not just the HTTP verb and route. Use supplied TypeSpec declarations,
 template applications, and decorator evidence: `TypeSpec.Rest` associates
 resources with create, read, update, delete, list, and action operations; ARM
 templates and `@armResource*` decorators identify ARM lifecycle roles.
-Consult the [resource semantics references](reference-document-links.md#resource-semantics)
+In full mode only, consult the [resource semantics references](reference-document-links.md#resource-semantics)
 for Azure Guidelines requirements, including resource-kind-specific ARM
 requirements. Do not infer a lifecycle role solely from an operation name or
 HTTP verb, or invent required operations absent from the bounded evidence.
@@ -97,7 +97,9 @@ Set `overallConfidence` to the lowest confidence warranted by ready dimensions a
 
 List concrete blockers already supported by the input. Blocked dimensions
 remain `not-assessed`; do not turn missing evidence into a pass. Azure
-Guidelines follows the fetched-document evidence contract. A completed search
+Guidelines follows the fetched-document evidence contract in full mode only.
+Fast skips Guidelines entirely and reports `not-assessed` with
+`skippedReason: fast-mode`. In full mode, a completed search
 with no governing document is assessed as `no-applicable-guidance`, not blocked
 or `not-assessed`. Documentation Completeness follows the separate
 [compiler-resolved presence criterion](document-quality.md) for newly added

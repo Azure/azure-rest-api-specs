@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { isMain, readJson } from "../scripts/cli.ts";
 
 type NoChangeManifest = {
+  assessmentMode: string;
   status: string;
   sparseCheckout: {
     roots: string[];
@@ -14,6 +15,7 @@ type NoChangeManifest = {
 };
 
 type NoChangeInput = {
+  assessmentMode: string;
   status: string;
 };
 
@@ -105,9 +107,9 @@ void test("linked assessment CLI accepts absolute scope and writes its no-change
   const missing = spawnSync(process.execPath, [script], { encoding: "utf8" });
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /Missing required argument --output/);
-  for (const [name, specification] of [
-    ["absolute", scope],
-    ["relative", "specification/widget"],
+  for (const [name, specification, mode] of [
+    ["absolute", scope, "full"],
+    ["relative", "specification/widget", "fast"],
   ]) {
     const output = path.join(root, name);
     const result = spawnSync(
@@ -122,6 +124,8 @@ void test("linked assessment CLI accepts absolute scope and writes its no-change
         specification,
         "--output",
         output,
+        "--assessment-mode",
+        mode,
       ],
       { cwd: root, encoding: "utf8" },
     );
@@ -129,9 +133,11 @@ void test("linked assessment CLI accepts absolute scope and writes its no-change
     assert.match(result.stdout, /no-changes:/);
     const manifest = readJson(path.join(output, "preparation-manifest.json")) as NoChangeManifest;
     assert.equal(manifest.status, "no-changes");
+    assert.equal(manifest.assessmentMode, mode);
     assert.deepEqual(manifest.sparseCheckout.roots, ["specification/widget"]);
     const input = readJson(path.join(output, "model-input.json")) as NoChangeInput;
     assert.equal(input.status, "no-changes");
+    assert.equal(input.assessmentMode, mode);
   }
 
   const commit = git(repo, "rev-parse", "HEAD");
