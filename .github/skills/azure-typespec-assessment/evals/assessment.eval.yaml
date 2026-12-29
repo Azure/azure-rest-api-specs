@@ -37,7 +37,7 @@ stimuli:
 
   - name: trigger-review-typespec-pr
     prompt: "Load the skill appropriate for assessing https://github.com/Azure/azure-rest-api-specs/pull/44988. State which skill applies, but do not inspect the PR or start the assessment."
-    environment: *assessment_routing_environment
+    agent_environment: *assessment_routing_environment
     graders:
       - type: skill-invocation
         config:
