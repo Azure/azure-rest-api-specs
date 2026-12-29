@@ -67,7 +67,7 @@ union DrillExecutionType {
   @doc("Fault injection, then failover. Default.")
   FailoverWithFaultInjection: "FailoverWithFaultInjection",
 
-  @doc("Failover only; no fault injection stage. Regional drills only. Invokes an unplanned failover while the source region is healthy: source workloads may be shut down and data written since the last recovery point can be lost.")
+  @doc("Failover only; no fault injection stage. Regional drills only. Invokes an unplanned failover while the source region is healthy: source workloads may be shut down and data written since the last recovery point can be lost. autoFailover on the drill run Failover request is ignored for these runs.")
   FailoverWithoutFaultInjection: "FailoverWithoutFaultInjection",
 }
 
