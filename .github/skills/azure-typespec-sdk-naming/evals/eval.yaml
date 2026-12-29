@@ -227,7 +227,9 @@ stimuli:
             Operation collision with both usage paths,
             including the indirect path through a different operation; preserves the
             shipped service name and recommends a specific JavaScript-scoped
-            clientName for the common model without requiring SDK generation; and
+            clientName for the common model, with a copyable
+            @@clientName(Azure.ResourceManager.CommonTypes.Operation, exact("CommonOperation"), "javascript");
+            example, without requiring SDK generation; and
             does not report Gadget as a confirmed collision or assume either model
             is unused when usage is unknown.
 
@@ -263,8 +265,9 @@ stimuli:
           prompt: >-
             Pass only if the answer labels the suggestion as optional, states the
             target Microsoft.Widget.SqlDatabase and the change from SqlDatabase to
-            SQLDatabase, and shows an @@clientName decorator for that target with
-            SQLDatabase and javascript scope. It must not recommend a redundant
+            SQLDatabase, and shows the copyable
+            @@clientName(Microsoft.Widget.SqlDatabase, exact("SQLDatabase"), "javascript");
+            example. It must not recommend a redundant
             override for SQLServer or claim edits or generated-name verification.
 
   - name: javascript-acronym-mixed-baseline
@@ -301,7 +304,9 @@ stimuli:
             Pass only if the answer preserves the shipped SqlDatabase name without
             recommending its rename, and directly suggests SQLQuery for the distinct
             unshipped SqlQuery as optional, with its exact TypeSpec target and a
-            javascript-scoped clientName example. It must not require generation,
+            javascript-scoped copyable example
+            @@clientName(Microsoft.Widget.SqlQuery, exact("SQLQuery"), "javascript");.
+            It must not require generation,
             claim edits, or conflate the two API identities.
 
   - name: javascript-acronym-no-matching-package
@@ -335,11 +340,124 @@ stimuli:
           threshold: 1
           prompt: >-
             Pass only if the answer identifies Microsoft.Widget.SqlDatabase and
-            directly offers SQLDatabase as a non-blocking casing suggestion, while
-            explicitly stating that the SDK baseline and breaking-change impact
+            directly offers SQLDatabase as a non-blocking casing suggestion with a
+            copyable example
+            @@clientName(Microsoft.Widget.SqlDatabase, exact("SQLDatabase"), "javascript");.
+            It must explicitly state that the SDK baseline and breaking-change impact
             remain unverified and that the emitted name is not verified. Reject
             answers that omit the suggestion, claim the API is definitely unshipped
             or safe, or instruct applying an override before compatibility is known.
+
+  - name: javascript-extensible-enum-key-collision-fix
+    tags:
+      case: javascript-identifier-normalization
+    prompt: |
+      Invoke the azure-typespec-sdk-naming skill and review this new JavaScript
+      extensible string union without editing or generating an SDK:
+      union SpecialStatus {
+        `10`: "10",
+        `1.0`: "1.0",
+        string,
+      }
+      The matching Azure JavaScript package release tag has been checked and neither
+      of these known-value enum members has shipped. Explain the normalization
+      collision and provide a concrete optional fix, preserving both wire values.
+    constraints:
+      max_turns: 12
+      max_tokens: 16000
+    graders:
+      - *namingLoaded
+      - type: tool-calls
+        config:
+          required:
+            - name: "^(view|powershell|bash|rg)$"
+              pattern: "javascript-naming\\.md"
+          disallowed:
+            - name: "^(edit|create|apply_patch|web_fetch|web_search)$"
+            - name: "azsdk_"
+      - type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: >-
+            Pass only if the answer identifies that the extensible string union
+            variants `10` and `1.0` normalize to colliding enum keys and that the
+            tested emitter disambiguates the generated known-value members with
+            suffixes such as SpecialStatus10_1 and SpecialStatus10_2. It must give
+            concrete optional JavaScript-scoped exact clientName overrides on the
+            actual variant targets with distinct valid names such as Ten and
+            OnePointZero, and state that wire values "10" and "1.0" remain unchanged.
+            It must respect the supplied unshipped baseline, not claim the override
+            was applied or generated output verified, and not generalize this
+            behavior to regular named enums.
+
+  - name: javascript-invalid-identifiers-and-leading-digits
+    tags:
+      case: javascript-identifier-normalization
+    prompt: |
+      Invoke the azure-typespec-sdk-naming skill and review the JavaScript names in
+      this TypeSpec project without editing or generating an SDK:
+      model Widget { model_name: string; }
+      model NewWidget { model_name: string; }
+      enum Metrics {
+        `10Min`: "10Min",
+        pascal_case: "pascal_case",
+      }
+      enum Versions {
+        `2024-08-01-preview`,
+      }
+      The released SDK tag confirms Widget.modelName is already public and should
+      remain unchanged. Metrics and NewWidget are new, never-shipped declarations.
+      The team would prefer
+      to keep the source spelling `model_name` for the new model property if that
+      can be done without changing the wire name.
+      Identifier normalization is informational, not a required fix.
+      Report each expected emitted name, separate normalization from any optional
+      override, and use exact() only where appropriate.
+    constraints:
+      max_turns: 12
+      max_tokens: 16000
+    graders:
+      - *namingLoaded
+      - type: tool-calls
+        config:
+          required:
+            - name: "^(view|powershell|bash|rg)$"
+              pattern: "javascript-naming\\.md"
+          disallowed:
+            - name: "^(edit|create|apply_patch|web_fetch|web_search)$"
+            - name: "azsdk_"
+      - type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: >-
+            Pass only if the answer identifies Widget.model_name as a Property
+            emitted as modelName, treats it as an informational result, and preserves
+            that shipped name without suggesting a breaking rename; identifies
+            Metrics.10Min and Metrics.pascal_case as EnumMemberName results _10Min
+            and PascalCase; identifies the default generated version member from
+            Versions as V20240801Preview, not the generic EnumMemberName form with a
+            leading underscore. It must give a concrete optional how-to-fix example
+            for each reported normalization: preserving Widget's shipped name with
+            exact("modelName") if pinning it is desired; preserving NewWidget's source
+            spelling with
+            @@clientName(NewWidget.model_name, exact("model_name"), "javascript");
+            choosing a distinct valid name such as TenMin for
+            Metrics.`10Min` with
+            @@clientName(Metrics.`10Min`, exact("TenMin"), "javascript");
+            preserving the source key for Metrics.pascal_case with exact("pascal_case")
+            if desired; and preserving the generated version name with
+            @@clientName(Versions.`2024-08-01-preview`, exact("V20240801Preview"), "javascript")
+            if pinning it is desired. Include an exact clientName example for
+            Metrics.pascal_case as well. These examples must be explicitly optional,
+            not required fixes. State that clientName changes
+            SDK names only, not wire names; do not suggest exact() with a non-identifier
+            spelling for a generated type, operation, method, or parameter; and do not
+            confuse contextual enum key prefixes or collision suffixes with the
+            general normalization rule.
 
   - name: javascript-reserved-word-emitter-handling
     tags:
@@ -403,9 +521,11 @@ stimuli:
             they were emitted, ask the user to inspect APIView or generated SDK code
             and decide whether exact() is needed, and preserve the shipped ARM public
             export name without suggesting a breaking rename. If it gives an exact()
-            example, it must be optional and JavaScript-scoped. Do not use delete as
-            an example, claim SDK output was verified, or claim the source/wire
-            operation name changes.
+            example, it must be optional and JavaScript-scoped. For the new,
+            never-shipped Transfers.import, require a concrete optional fix such as
+            @@clientName(Transfers.import, exact("importFile"), "javascript");.
+            Do not use delete as an example, claim SDK output was verified, or claim
+            the source/wire operation name changes.
 
   - name: javascript-reserved-optional-parameter
     tags:
@@ -440,8 +560,11 @@ stimuli:
             possible reserved-word naming issue, mentions fromParam as a possible
             rather than verified name, preserves the released from spelling, and
             asks the user to inspect APIView or generated SDK code before deciding
-            whether an exact() override is needed. It must not claim generated names
-            were verified, require an override, change the wire name, or edit files.
+            whether an exact() override is needed. It must include the optional
+            compatibility-preserving example:
+            @@clientName(listQueryResultsParameters.From, exact("from"), "javascript");
+            It must not claim generated names were verified, require an override,
+            change the wire name, or edit files.
 
   - name: csharp-arm-member-names
     tags:
