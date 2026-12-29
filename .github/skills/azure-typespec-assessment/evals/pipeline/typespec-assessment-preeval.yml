@@ -39,3 +39,23 @@ steps:
     displayName: "Overlay skill source from SkillBranch (if set)"
     env:
       SKILL_BRANCH: $(SkillBranch)
+
+  - script: |
+      set -e
+      echo "##vso[task.setvariable variable=ASSESSMENT_EVAL_STAGE_WORKSPACE_INPUTS]false"
+      case "$EVAL_ARGS" in
+        *001001.eval.yaml*|*001002.eval.yaml*|*002001.eval.yaml*|*002002.eval.yaml*|*003001.eval.yaml*|*005001.eval.yaml*) ;;
+        *) exit 0 ;;
+      esac
+      export NPM_CONFIG_USERCONFIG="$(resolvedNpmrcPath)"
+      node eng/scripts/install-pnpm.mts
+      pnpm install --frozen-lockfile
+      echo "##vso[task.setvariable variable=ASSESSMENT_EVAL_STAGE_WORKSPACE_INPUTS]true"
+    displayName: "Install assessment dependencies"
+    env:
+      EVAL_ARGS: $(evalArgs)
+
+  - script: |
+      node --experimental-strip-types .github/skills/azure-typespec-assessment/evals/pipeline/stage-workspace-inputs.ts
+    displayName: "Stage assessment workspace dependency inputs"
+    condition: and(succeeded(), eq(variables['ASSESSMENT_EVAL_STAGE_WORKSPACE_INPUTS'], 'true'))
