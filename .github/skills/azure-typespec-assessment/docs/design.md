@@ -212,6 +212,16 @@ source, or an explicitly represented artifact-only change, it remains
 prevents the candidate rule catalog from acting as an accidental compatibility
 whitelist.
 
+Deterministic hunk coverage treats version-lifecycle decorators
+(`@previewVersion`, `@Azure.Core.previewVersion`, `@versioned`, and
+`@TypeSpec.Versioning.versioned`) as represented in compiled contracts, so they
+do not trigger `unsupported-customization-not-represented` inference. Supporting
+emitter or project configuration hunks in `tspconfig.yaml`, including
+language-specific flags such as `experimental-split-models-by-visibility`
+outside AutoRest and language-neutral TCGC contract comparison, are classified
+as `semantic-only` (`contract-neutral-supporting-change`) when compiler artifacts
+succeed instead of becoming unmapped `unknown` compatibility inference blockers.
+
 ## 1. Preparation manifest
 
 File: `preparation-manifest.json`
