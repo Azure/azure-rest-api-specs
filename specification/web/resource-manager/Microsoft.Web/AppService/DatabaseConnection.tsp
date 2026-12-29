@@ -70,6 +70,7 @@ interface DatabaseConnections {
   /**
    * Returns overview of a database connection for a static site build by name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns overview of a database connection for a static site build by name")
   getBuildDatabaseConnection is DatabaseConnectionOps.Read<
     DatabaseConnection,
@@ -79,6 +80,7 @@ interface DatabaseConnections {
   /**
    * Description for Create or update a database connection for a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create or update a database connection for a static site build")
   createOrUpdateBuildDatabaseConnection is DatabaseConnectionOps.CreateOrUpdateSync<
@@ -90,6 +92,7 @@ interface DatabaseConnections {
   /**
    * Description for Create or update a database connection for a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Create or update a database connection for a static site build")
   @patch(#{ implicitOptionality: false })
   updateBuildDatabaseConnection is DatabaseConnectionOps.CustomPatchSync<
@@ -101,6 +104,7 @@ interface DatabaseConnections {
   /**
    * Delete a database connection for a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a database connection for a static site build")
   deleteBuildDatabaseConnection is DatabaseConnectionOps.DeleteSync<
     DatabaseConnection,
@@ -110,6 +114,7 @@ interface DatabaseConnections {
   /**
    * Returns overviews of database connections for a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns overviews of database connections for a static site build")
   getBuildDatabaseConnections is DatabaseConnectionOps.List<
     DatabaseConnection,
@@ -120,6 +125,7 @@ interface DatabaseConnections {
   /**
    * Returns details of a database connection for a static site build by name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns details of a database connection for a static site build by name")
   @action("show")
   getBuildDatabaseConnectionWithDetails is DatabaseConnectionOps.ActionSync<
@@ -161,6 +167,7 @@ interface DatabaseConnectionOperationGroup {
   /**
    * Returns overview of a database connection for a static site by name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns overview of a database connection for a static site by name")
   getDatabaseConnection is DatabaseConnectionOperationGroupOps.Read<
     DatabaseConnection,
@@ -170,6 +177,7 @@ interface DatabaseConnectionOperationGroup {
   /**
    * Description for Create or update a database connection for a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create or update a database connection for a static site")
   createOrUpdateDatabaseConnection is DatabaseConnectionOperationGroupOps.CreateOrUpdateSync<
@@ -181,6 +189,7 @@ interface DatabaseConnectionOperationGroup {
   /**
    * Description for Create or update a database connection for a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Create or update a database connection for a static site")
   @patch(#{ implicitOptionality: false })
   updateDatabaseConnection is DatabaseConnectionOperationGroupOps.CustomPatchSync<
@@ -192,6 +201,7 @@ interface DatabaseConnectionOperationGroup {
   /**
    * Delete a database connection for a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a database connection for a static site")
   deleteDatabaseConnection is DatabaseConnectionOperationGroupOps.DeleteSync<
     DatabaseConnection,
@@ -201,6 +211,7 @@ interface DatabaseConnectionOperationGroup {
   /**
    * Returns overviews of database connections for a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns overviews of database connections for a static site")
   getDatabaseConnections is DatabaseConnectionOperationGroupOps.List<
     DatabaseConnection,
@@ -211,6 +222,7 @@ interface DatabaseConnectionOperationGroup {
   /**
    * Returns details of a database connection for a static site by name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns details of a database connection for a static site by name")
   @action("show")
   getDatabaseConnectionWithDetails is DatabaseConnectionOperationGroupOps.ActionSync<

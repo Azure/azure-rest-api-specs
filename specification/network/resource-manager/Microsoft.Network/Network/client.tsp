@@ -2358,6 +2358,16 @@ union ProvisioningStateUnion {
   "csharp"
 );
 @@clientName(
+  Microsoft.Network.ApplicationGatewayBackendSettingsPropertiesFormat.validateCertChainAndExpiry,
+  "IsValidateCertChainAndExpiryEnabled",
+  "csharp"
+);
+@@clientName(
+  Microsoft.Network.ApplicationGatewayBackendSettingsPropertiesFormat.validateSNI,
+  "IsValidateSniEnabled",
+  "csharp"
+);
+@@clientName(
   Microsoft.Network.ConnectionMonitorHttpConfiguration.preferHTTPS,
   "PreferHttps",
   "csharp"
@@ -3931,6 +3941,7 @@ union ProvisioningStateUnion {
 );
 @@clientName(ExplicitProxy, "ExplicitProxySettings", "go");
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "This client-generation override target intentionally does not define a separate service operation decorator."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "The SDK override operation reuses the existing ApiVersionParameter spread to preserve the released operation signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "This standalone operation is an SDK override target and is not part of the service operation interface."
@@ -3964,6 +3975,7 @@ op availablePrivateEndpointTypesOperationGroupListByResourceGroup(
   "go,python,java"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "This client-generation override target intentionally does not define a separate service operation decorator."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "The SDK override operation reuses the existing ApiVersionParameter spread to preserve the released operation signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "This standalone operation is an SDK override target and is not part of the service operation interface."
@@ -3991,6 +4003,7 @@ op availablePrivateEndpointTypesOperationGroupList(
   "go,java"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "This client-generation override target intentionally does not define a separate service operation decorator."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "The SDK override operation reuses the existing ApiVersionParameter spread to preserve the released operation signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "This standalone operation is an SDK override target and is not part of the service operation interface."
@@ -4034,6 +4047,7 @@ op privateLinkServicesCheckPrivateLinkServiceVisibilityByResourceGroup(
   "go,python,java"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "This client-generation override target intentionally does not define a separate service operation decorator."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "The SDK override operation reuses the existing ApiVersionParameter spread to preserve the released operation signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "This standalone operation is an SDK override target and is not part of the service operation interface."
@@ -4067,6 +4081,7 @@ op privateLinkServicesOperationGrouplistAutoApprovedPrivateLinkServicesByResourc
   "go,python,java"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "This client-generation override target intentionally does not define a separate service operation decorator."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "The SDK override operation reuses the existing ApiVersionParameter spread to preserve the released operation signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "This standalone operation is an SDK override target and is not part of the service operation interface."
@@ -4100,6 +4115,7 @@ op replaceAvailableResourceGroupDelegationsOperationGroupList(
   "go,python,java"
 );
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: This SDK-only parameter override is not a REST operation and preserves the existing client signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "This client-generation override target intentionally does not define a separate service operation decorator."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "The SDK override operation reuses the existing ApiVersionParameter spread to preserve the released operation signature."
 #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "This standalone operation is an SDK override target and is not part of the service operation interface."
@@ -4298,6 +4314,11 @@ op replaceprivateDnsZoneGroupsList(
 );
 @@clientName(
   Microsoft.Network.ApplicationGatewayBackendHttpSettingsPropertiesFormat.validateSNI,
+  "validateSni",
+  "java"
+);
+@@clientName(
+  Microsoft.Network.ApplicationGatewayBackendSettingsPropertiesFormat.validateSNI,
   "validateSni",
   "java"
 );
@@ -5731,6 +5752,12 @@ model LoadBalancingRulePropertiesWithAdditionalProperties {
 @@clientName(
   Microsoft.Network.NspLinkStatus,
   "NetworkSecurityPerimeterLinkStatus",
+  "csharp"
+);
+
+@@clientName(
+  Microsoft.Network.NspCreateMode,
+  "NetworkSecurityPerimeterCreateMode",
   "csharp"
 );
 

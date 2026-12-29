@@ -46,12 +46,14 @@ interface BackendAddressPools {
   /**
    * Gets load balancer backend address pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   get is ArmResourceRead<BackendAddressPool, Error = CloudError>;
 
   /**
    * Creates or updates a load balancer backend address pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     BackendAddressPool,
@@ -61,6 +63,7 @@ interface BackendAddressPools {
   /**
    * Deletes the specified load balancer backend address pool.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("LoadBalancers")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -75,6 +78,7 @@ interface BackendAddressPools {
   /**
    * Gets all the load balancer backed address pools.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   list is ArmResourceListByParent<
     BackendAddressPool,
@@ -85,6 +89,7 @@ interface BackendAddressPools {
   /**
    * List of inbound NAT rule port mappings.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("LoadBalancers")
   @action("queryInboundNatRulePortMapping")

@@ -19,11 +19,13 @@ union CriterionType {
   /**
    * StaticThresholdCriterion
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   StaticThresholdCriterion: "StaticThresholdCriterion",
 
   /**
    * DynamicThresholdCriterion
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DynamicThresholdCriterion: "DynamicThresholdCriterion",
 }
 
@@ -35,16 +37,19 @@ enum IdentityType {
   /**
    * SystemAssigned
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SystemAssigned,
 
   /**
    * UserAssigned
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   UserAssigned,
 
   /**
    * None
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None,
 }
 
@@ -129,11 +134,13 @@ model RetentionPolicy {
   /**
    * a value indicating whether the retention policy is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enabled: boolean;
 
   /**
    * the number of days for the retention in days. A value of 0 will retain the events indefinitely.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   days: int32;
 }
@@ -146,16 +153,19 @@ enum ReceiverStatus {
   /**
    * NotSpecified
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NotSpecified,
 
   /**
    * Enabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Enabled,
 
   /**
    * Disabled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Disabled,
 }
 
@@ -253,6 +263,7 @@ model ActionGroupPatch {
   /**
    * Indicates whether this action group is enabled. If an action group is not enabled, then none of its actions will be activated.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enabled?: boolean = true;
 }
 

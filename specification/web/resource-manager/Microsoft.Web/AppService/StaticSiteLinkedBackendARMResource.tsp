@@ -65,6 +65,7 @@ interface StaticSiteLinkedBackendARMResources {
   /**
    * Returns the details of a linked backend linked to a static site by name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns the details of a linked backend linked to a static site by name")
   getLinkedBackend is StaticSiteLinkedBackendARMResourceOps.Read<
     StaticSiteLinkedBackendARMResource,
@@ -74,6 +75,7 @@ interface StaticSiteLinkedBackendARMResources {
   /**
    * Link backend to a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Link backend to a static site")
   linkBackend is StaticSiteLinkedBackendARMResourceOps.CreateOrUpdateAsync<
@@ -88,6 +90,7 @@ interface StaticSiteLinkedBackendARMResources {
   /**
    * Unlink a backend from a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Unlink a backend from a static site")
   unlinkBackend is StaticSiteLinkedBackendARMResourceOps.DeleteSync<
     StaticSiteLinkedBackendARMResource,
@@ -95,6 +98,7 @@ interface StaticSiteLinkedBackendARMResources {
       /**
        * Decides if Easy Auth configuration will be removed from backend configuration
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing StaticSiteLinkedBackendARMResources.unlinkBackend.isCleaningAuthConfig retains the isCleaningAuthConfig query parameter for DELETE operations; preserve wire compatibility."
       @query("isCleaningAuthConfig")
       isCleaningAuthConfig?: boolean;
     },
@@ -104,6 +108,7 @@ interface StaticSiteLinkedBackendARMResources {
   /**
    * Returns details of all backends linked to a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns details of all backends linked to a static site")
   getLinkedBackends is StaticSiteLinkedBackendARMResourceOps.List<
     StaticSiteLinkedBackendARMResource,
@@ -114,6 +119,7 @@ interface StaticSiteLinkedBackendARMResources {
   /**
    * Validates that a backend can be linked to a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Validates that a backend can be linked to a static site")
   @action("validate")
@@ -165,6 +171,7 @@ interface StaticSiteLinkedBackendARMResourceOperationGroup {
   /**
    * Returns the details of a linked backend linked to a static site build by name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns the details of a linked backend linked to a static site build by name")
   getLinkedBackendForBuild is StaticSiteLinkedBackendARMResourceOperationGroupOps.Read<
     StaticSiteLinkedBackendARMResource,
@@ -174,6 +181,7 @@ interface StaticSiteLinkedBackendARMResourceOperationGroup {
   /**
    * Link backend to a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Link backend to a static site build")
   linkBackendToBuild is StaticSiteLinkedBackendARMResourceOperationGroupOps.CreateOrUpdateAsync<
@@ -188,6 +196,7 @@ interface StaticSiteLinkedBackendARMResourceOperationGroup {
   /**
    * Unlink a backend from a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Unlink a backend from a static site build")
   unlinkBackendFromBuild is StaticSiteLinkedBackendARMResourceOperationGroupOps.DeleteSync<
     StaticSiteLinkedBackendARMResource,
@@ -195,6 +204,7 @@ interface StaticSiteLinkedBackendARMResourceOperationGroup {
       /**
        * Decides if auth will be removed from backend configuration
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing StaticSiteLinkedBackendARMResourceOperationGroup.unlinkBackendFromBuild.isCleaningAuthConfig retains the isCleaningAuthConfig query parameter for DELETE operations; preserve wire compatibility."
       @query("isCleaningAuthConfig")
       isCleaningAuthConfig?: boolean;
     },
@@ -204,6 +214,7 @@ interface StaticSiteLinkedBackendARMResourceOperationGroup {
   /**
    * Returns details of all backends linked to a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Returns details of all backends linked to a static site build")
   getLinkedBackendsForBuild is StaticSiteLinkedBackendARMResourceOperationGroupOps.List<
     StaticSiteLinkedBackendARMResource,
@@ -214,6 +225,7 @@ interface StaticSiteLinkedBackendARMResourceOperationGroup {
   /**
    * Validates that a backend can be linked to a static site build
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Validates that a backend can be linked to a static site build")
   @action("validate")

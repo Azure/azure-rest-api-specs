@@ -32,6 +32,7 @@ interface WorkspaceSettings {
   /**
    * Settings about where we should store your security data and logs. If the result is empty, it means that no custom-workspace configuration was set
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     WorkspaceSetting,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,
@@ -41,6 +42,7 @@ interface WorkspaceSettings {
   /**
    * creating settings about where we should store your security data and logs
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is ArmResourceCreateOrReplaceSync<
     WorkspaceSetting,
@@ -52,6 +54,7 @@ interface WorkspaceSettings {
   /**
    * Settings about where we should store your security data and logs
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     WorkspaceSetting,
@@ -63,6 +66,7 @@ interface WorkspaceSettings {
   /**
    * Deletes the custom workspace settings for this subscription. new VMs will report to the default workspace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteSync<
     WorkspaceSetting,
@@ -74,6 +78,7 @@ interface WorkspaceSettings {
   /**
    * Settings about where we should store your security data and logs. If the result is empty, it means that no custom-workspace configuration was set
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     WorkspaceSetting,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

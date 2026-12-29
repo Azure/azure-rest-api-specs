@@ -45,11 +45,13 @@ interface PrivateEndpointConnections {
   /**
    * Gets information about the specified private endpoint connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<PrivateEndpointConnection, Error = CloudError>;
 
   /**
    * Updates the properties of an existing private endpoint connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @Azure.Core.useFinalStateVia("azure-async-operation")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -71,6 +73,7 @@ interface PrivateEndpointConnections {
   /**
    * Deletes the specified private endpoint connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "Legacy design"
   @Azure.Core.useFinalStateVia("azure-async-operation")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -83,6 +86,7 @@ interface PrivateEndpointConnections {
   /**
    * Lists all of the private endpoint connections in the specified account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByBatchAccount is ArmResourceListByParent<
     PrivateEndpointConnection,
     Parameters = {

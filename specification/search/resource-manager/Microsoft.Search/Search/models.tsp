@@ -729,6 +729,7 @@ model SearchServiceProperties {
   /**
    * The number of replicas in the dedicated search service. If specified, it must be a value between 1 and 12 inclusive for standard SKUs or between 1 and 3 inclusive for basic SKU.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(12)
   @minValue(1)
   replicaCount?: int32 = 1;
@@ -736,6 +737,7 @@ model SearchServiceProperties {
   /**
    * The number of partitions in the dedicated search service; if specified, it can be 1, 2, 3, 4, 6, or 12. Values greater than 1 are only valid for standard SKUs. For 'standard3' services with hostingMode set to 'highDensity', the allowed values are between 1 and 3.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(12)
   @minValue(1)
   partitionCount?: int32 = 1;
@@ -743,21 +745,25 @@ model SearchServiceProperties {
   /**
    * The endpoint of the Azure AI Search service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   endpoint?: url;
 
   /**
    * Applicable only for the standard3 SKU. You can set this property to enable up to 3 high density partitions that allow up to 1000 indexes, which is much higher than the maximum indexes allowed for any other SKU. For the standard3 SKU, the value is either 'Default' or 'HighDensity'. For all other SKUs, this value must be 'Default'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   hostingMode?: HostingMode = HostingMode.Default;
 
   /**
    * Configure this property to support the search service using either the Default Compute or Azure Confidential Compute.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   computeType?: ComputeType;
 
   /**
    * This value can be set to 'Enabled' to avoid breaking changes on existing customer resources and templates. If set to 'Disabled', traffic over public interface is not allowed, and private endpoint connections would be the exclusive access method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
@@ -786,6 +792,7 @@ model SearchServiceProperties {
   /**
    * A list of data exfiltration scenarios that are explicitly disallowed for the search service. Currently, the only supported value is 'All' to disable all possible data export scenarios with more fine grained controls planned for the future.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   dataExfiltrationProtections?: SearchDataExfiltrationProtection[];
 
   /**
@@ -796,6 +803,7 @@ model SearchServiceProperties {
   /**
    * When set to true, calls to the search service will not be permitted to utilize API keys for authentication. This cannot be set to true if 'dataPlaneAuthOptions' are defined.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Pre-existing API contract: null denotes an unset value."
   disableLocalAuth?: boolean | null;
 
@@ -807,12 +815,14 @@ model SearchServiceProperties {
   /**
    * Specifies the availability and billing plan for semantic search on the Azure AI Search service. This configuration is only available for certain pricing tiers in certain regions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Pre-existing API contract: null denotes unset plan."
   semanticSearch?: SearchSemanticSearch | null;
 
   /**
    * Specifies the billing plan for agentic retrieval on the Azure AI Search service. This configuration is only available for certain pricing tiers in certain regions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "Pre-existing API contract: null denotes unset plan."
   @added(Versions.v2026_03_01_preview)
   knowledgeRetrieval?: KnowledgeRetrieval | null;
@@ -847,6 +857,7 @@ model SearchServiceProperties {
   /**
    * Indicates if the search service has an upgrade available.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   upgradeAvailable?: UpgradeAvailable;
 
   /**
@@ -864,12 +875,14 @@ model NetworkRuleSet {
   /**
    * A list of IP restriction rules that defines the inbound network(s) with allowing access to the search service endpoint. At the meantime, all other public IP networks are blocked by the firewall. These restriction rules are applied only when the 'publicNetworkAccess' of the search service is 'enabled'; otherwise, traffic over public interface is not allowed even with any public IP rules, and private endpoint connections would be the exclusive access method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-x-ms-identifiers" "No unique identifier; matched by value."
   ipRules?: IpRule[];
 
   /**
    * Possible origins of inbound traffic that can bypass the rules defined in the 'ipRules' section.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   bypass?: SearchBypass;
 }
 
@@ -890,6 +903,7 @@ model EncryptionWithCmk {
   /**
    * Describes how a search service should enforce compliance if it finds objects that aren't encrypted with the customer-managed key.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enforcement?: SearchEncryptionWithCmk;
 
   /**
@@ -915,16 +929,19 @@ model SearchResourceEncryptionKey {
   /**
    * The name of your Azure Key Vault key to be used to encrypt your data at rest.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keyVaultKeyName?: string;
 
   /**
    * The version of your Azure Key Vault key to be used to encrypt your data at rest.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keyVaultKeyVersion?: string;
 
   /**
    * The URI of your Azure Key Vault, also referred to as DNS name, that contains the key to be used to encrypt your data at rest. An example URI might be `https://my-keyvault-name.vault.azure.net`.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   keyVaultUri?: url;
 
   /**
@@ -949,6 +966,7 @@ model DataIdentity {
   /**
    * A URI fragment specifying the type of identity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "OData-style discriminator required for compatibility"
   #suppress "@azure-tools/typespec-azure-core/casing-style" "OData-style property name required"
   `@odata.type`: string;
@@ -997,11 +1015,13 @@ model AzureActiveDirectoryApplicationCredentials {
   /**
    * The application (client) ID of an App Registration in the tenant.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   applicationId?: string;
 
   /**
    * An AAD client secret that was generated for the App Registration used to authenticate with Azure Key Vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @secret
   applicationSecret?: string;
 }
@@ -1014,6 +1034,7 @@ model DataPlaneAuthOptions {
   /**
    * Indicates that only the API key can be used for authentication.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-unknown" "Pre-existing API contract: empty object flag."
   apiKeyOnly?: unknown;
 
@@ -1030,6 +1051,7 @@ model DataPlaneAadOrApiKeyAuthOption {
   /**
    * Describes what response the data plane API of a search service would send for requests that failed authentication.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   aadAuthFailureMode?: AadAuthFailureMode;
 }
 
@@ -1139,6 +1161,7 @@ model Sku {
   /**
    * The SKU of the search service. Valid values include: 'free': Shared service. 'basic': Dedicated service with up to 3 replicas. 'standard': Dedicated service with up to 12 partitions and 12 replicas. 'standard2': Similar to standard, but with more capacity per search unit. 'standard3': The largest Standard offering with up to 12 partitions and 12 replicas (or up to 3 partitions with more indexes if you also set the hostingMode property to 'highDensity'). 'storage_optimized_l1': Supports 1TB per partition, up to 12 partitions. 'storage_optimized_l2': Supports 2TB per partition, up to 12 partitions. 'serverless': Serverless tier with auto-scaling capabilities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name?: SkuName;
 }
 
@@ -1161,11 +1184,13 @@ model Identity {
   /**
    * The type of identity used for the resource. The type 'SystemAssigned, UserAssigned' includes both an identity created by the system and a set of user assigned identities. The type 'None' will remove all identities from the service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type: IdentityType;
 
   /**
    * The list of user identities associated with the resource. The user identity dictionary key references will be ARM resource IDs in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Pre-existing API contract: map keyed by ARM resource ID."
   userAssignedIdentities?: Record<UserAssignedIdentity>;
 }
@@ -1199,6 +1224,7 @@ model SearchServiceUpdate extends Azure.ResourceManager.CommonTypes.Resource {
   /**
    * Tags to help categorize the resource in the Azure portal.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Pre-existing API contract: string tag map."
   tags?: Record<string>;
 

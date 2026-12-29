@@ -1,0 +1,18 @@
+suppressions:
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-elasticsan
+      breaking-changes:
+        - "`models.ManagedByInfo` was removed"
+        - "`models.VolumeUpdate`: `withManagedBy(models.ManagedByInfo)` was removed"
+        - "`models.VolumeUpdate`: `models.ManagedByInfo managedBy()` -> `java.util.List managedBy()`"
+        - "`models.VolumeGroups`: `listByElasticSan(java.lang.String,java.lang.String,com.azure.core.util.Context)` was removed"
+        - "`models.ElasticSan`: `long extendedCapacitySizeTiB()` -> `java.lang.Long extendedCapacitySizeTiB()`"
+        - "`models.ElasticSan`: `long baseSizeTiB()` -> `java.lang.Long baseSizeTiB()`"
+        - "`models.Volume`: `models.ManagedByInfo managedBy()` -> `java.util.List managedBy()`"
+        - "`models.Volumes`: `deleteByIdWithResponse(java.lang.String,models.XMsDeleteSnapshots,models.XMsForceDelete,com.azure.core.util.Context)` was removed"
+        - "`models.Volumes`: `listByVolumeGroup(java.lang.String,java.lang.String,java.lang.String,com.azure.core.util.Context)` was removed"
+        - "`models.Volumes`: `delete(java.lang.String,java.lang.String,java.lang.String,java.lang.String,models.XMsDeleteSnapshots,models.XMsForceDelete,com.azure.core.util.Context)` was removed"
+        - "`models.Volume$Update`: `withManagedBy(models.ManagedByInfo)` was removed"
+        - "`models.Volume$Definition`: `withManagedBy(models.ManagedByInfo)` was removed"
+        - "`models.ElasticSan$Definition`: `withExtendedCapacitySizeTiB(long)` was removed"
+        - "`models.ElasticSan$Definition`: `withBaseSizeTiB(long)` was removed"

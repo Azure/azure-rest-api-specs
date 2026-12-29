@@ -52,6 +52,7 @@ model StandbyContainerGroupPoolResourceProperties {
 @added(Microsoft.StandbyPool.Versions.`2023-12-01-preview`)
 @doc("Specifies the elasticity profile of the standby container group pools.")
 model StandbyContainerGroupPoolElasticityProfile {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Specifies maximum number of standby container groups in the standby pool.")
   @minValue(0)
   @maxValue(2000)
@@ -59,6 +60,7 @@ model StandbyContainerGroupPoolElasticityProfile {
   @renamedFrom(Microsoft.StandbyPool.Versions.`2025-10-01`, "maxReadyCapacity")
   oldMaxReadyCapacity: int64;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Microsoft.StandbyPool.Versions.`2025-10-01`)
   @doc("Specifies maximum number of standby container groups in the standby pool.")
   @minValue(0)
@@ -75,6 +77,7 @@ model StandbyContainerGroupPoolElasticityProfile {
 @added(Microsoft.StandbyPool.Versions.`2023-12-01-preview`)
 @doc("Details of the ContainerGroupProperties.")
 model ContainerGroupProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Specifies container group profile of standby container groups.")
   containerGroupProfile: ContainerGroupProfile;
 
@@ -85,6 +88,7 @@ model ContainerGroupProperties {
 @added(Microsoft.StandbyPool.Versions.`2023-12-01-preview`)
 @doc("Details of the ContainerGroupProfile.")
 model ContainerGroupProfile {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Specifies container group profile id of standby container groups.")
   id: armResourceIdentifier<[
     {

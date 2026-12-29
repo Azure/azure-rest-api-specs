@@ -15,6 +15,8 @@ namespace Microsoft.Network;
 /**
  * FirewallPolicy Resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published FirewallPolicyDraft resource does not expose the standard ARM LIST operation."
 @featureFile(Features.firewallPolicy)
 @singleton("default")
 @parentResource(FirewallPolicy)
@@ -28,17 +30,20 @@ model FirewallPolicyDraft is ResourceInstance<FirewallPolicyDraftProperties> {
   name: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published FirewallPolicyDraft tracked resource does not expose a PATCH operation."
 @featureFile(Features.firewallPolicy)
 @armResourceOperations(#{ omitTags: true })
 interface FirewallPolicyDrafts {
   /**
    * Get a draft Firewall Policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<FirewallPolicyDraft, Error = CloudError>;
 
   /**
    * Create or update a draft Firewall Policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     FirewallPolicyDraft,
     Error = CloudError
@@ -47,6 +52,7 @@ interface FirewallPolicyDrafts {
   /**
    * Delete a draft policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<FirewallPolicyDraft, Error = CloudError>;
 }
 

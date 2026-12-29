@@ -11,6 +11,7 @@ import { unavailableHeadBaselineBlocker, usesTargetOnlyArtifacts } from "./compa
 import {
   collectChanges,
   createSparseWorktree,
+  deriveServiceRoot,
   discoverProjects,
   normalizeSparseRoots,
   normalizeSpecification,
@@ -272,6 +273,7 @@ export async function prepareAssessment({
   sparseRoots: requestedSparseRoots,
   pullRequest,
   invocation,
+  cache_dir,
 }: {
   repo?: string;
   base?: string;
@@ -283,6 +285,7 @@ export async function prepareAssessment({
   sparse_root?: string | string[];
   sparseRoots?: string | string[];
   pullRequest?: unknown;
+  cache_dir?: string;
   invocation?: {
     timings?: Record<string, number>;
     [key: string]: unknown;
@@ -305,16 +308,25 @@ export async function prepareAssessment({
   );
   const comparisonMs = Math.round(performance.now() - comparisonStarted);
   const rawSparseRoots = requestedSparseRoots ?? sparse_root;
-  const sparseRoots = normalizeSparseRoots(
+  let sparseRoots = normalizeSparseRoots(
     typeof rawSparseRoots === "string" ? [rawSparseRoots] : rawSparseRoots,
     scope,
   );
-  const checkoutRoots = workspaceSparseRoots(sparseRoots);
   const changeDiscoveryStarted = performance.now();
   const changedFiles = collectChanges(repository, comparison.mergeBaseCommit, sparseRoots, {
     headRef: comparison.headCommit,
     includeWorkingTree,
   }).filter((file) => sparseRoots.some((root) => changeTouchesRoot(file, root)));
+  if (sparseRoots.includes("specification")) {
+    sparseRoots = [
+      ...new Set(
+        changedFiles.flatMap((file) =>
+          [file.path, ...(file.previousPath ? [file.previousPath] : [])].map(deriveServiceRoot),
+        ),
+      ),
+    ].sort();
+  }
+  const checkoutRoots = workspaceSparseRoots(sparseRoots);
   const changeDiscoveryMs = Math.round(performance.now() - changeDiscoveryStarted);
 
   const blockers: PreparationBlocker[] = [];
@@ -336,7 +348,7 @@ export async function prepareAssessment({
       },
     },
     sparseCheckout: {
-      mode: "cone",
+      mode: "non-cone",
       roots: sparseRoots,
       supportRoots: [...WORKSPACE_SUPPORT_ROOTS],
       workspaceRoots: checkoutRoots,
@@ -441,24 +453,22 @@ export async function prepareAssessment({
     (manifest.timings.setupExcludingFetchMs ?? 0) +
     manifest.timings.workspacePreparationMs +
     manifest.timings.projectDiscoveryMs;
+  const dependencyStarted = performance.now();
+  manifest.dependencySetup = {};
   try {
     if (!blockers.length) {
-      manifest.dependencySetup = {
-        ...(existingProjects.length
-          ? {
-              baseline: ensureDependencies({
-                worktree: baseWorktree,
-                work,
-                reuseRoot: repository,
-              }),
-            }
-          : {}),
-        target: ensureDependencies({
-          worktree: currentWorktree,
+      if (existingProjects.length) {
+        manifest.dependencySetup.baseline = await ensureDependencies({
+          worktree: baseWorktree,
           work,
-          reuseRoot: repository,
-        }),
-      };
+          cacheDir: cache_dir,
+        });
+      }
+      manifest.dependencySetup.target = await ensureDependencies({
+        worktree: currentWorktree,
+        work,
+        cacheDir: cache_dir,
+      });
     }
   } catch (error) {
     blockers.push({
@@ -466,6 +476,16 @@ export async function prepareAssessment({
       message: error instanceof Error ? error.message : String(error),
     });
   }
+  manifest.timings.dependencySetupMs = Math.round(performance.now() - dependencyStarted);
+  const dependencyRecords = Object.values(manifest.dependencySetup);
+  for (const [timing, field] of [
+    ["dependencyLookupMs", "lookupMs"],
+    ["dependencyImportMs", "importMs"],
+    ["dependencyInstallMs", "installMs"],
+  ] as const) {
+    manifest.timings[timing] = dependencyRecords.reduce((sum, record) => sum + record[field], 0);
+  }
+  const compilerEvidenceStarted = performance.now();
   if (!blockers.length && projects.length) {
     await addCompilerEvidence({
       sourceIndex,
@@ -479,6 +499,8 @@ export async function prepareAssessment({
     });
     writeJson(path.join(work, "source", "source-index.json"), sourceIndex);
   }
+  manifest.timings.compilerEvidenceMs = Math.round(performance.now() - compilerEvidenceStarted);
+  const artifactStarted = performance.now();
   manifest.projects.push(
     ...prepareProjectRecords({
       projects,
@@ -493,6 +515,9 @@ export async function prepareAssessment({
       projectClassifications,
     }),
   );
+  manifest.timings.artifactCompilationMs = Math.round(performance.now() - artifactStarted);
+  manifest.timings.typeSpecCompilationMs =
+    manifest.timings.compilerEvidenceMs + manifest.timings.artifactCompilationMs;
   manifest.status = blockers.length ? "blocked" : "ready";
   manifest.timings.totalMs = Math.round(performance.now() - started);
   writeJson(path.join(work, "preparation-manifest.json"), manifest);

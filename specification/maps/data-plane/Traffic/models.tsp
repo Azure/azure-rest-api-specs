@@ -14,36 +14,43 @@ union IncidentType {
   /**
    * Accident
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Accident: "Accident",
 
   /**
    * Congestion
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Congestion: "Congestion",
 
   /**
    * DisabledVehicle
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   DisabledVehicle: "DisabledVehicle",
 
   /**
    * Miscellaneous
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Miscellaneous: "Miscellaneous",
 
   /**
    * RoadHazard
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RoadHazard: "RoadHazard",
 
   /**
    * Construction
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Construction: "Construction",
 
   /**
    * Weather
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Weather: "Weather",
 }
 

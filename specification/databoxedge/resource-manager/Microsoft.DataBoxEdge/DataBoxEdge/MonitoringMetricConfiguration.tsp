@@ -33,6 +33,7 @@ interface MonitoringMetricConfigurations {
   /**
    * Gets a  metric configuration of a role.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("monitoringConfig/default")
   @summary("Gets a  metric configuration of a role.")
   get is MonitoringMetricConfigurationsNonListOps.Read<
@@ -43,6 +44,7 @@ interface MonitoringMetricConfigurations {
   /**
    * Creates a new metric configuration or updates an existing one for a role.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("monitoringConfig/default")
   @summary("Creates a new metric configuration or updates an existing one for a role.")
@@ -58,6 +60,7 @@ interface MonitoringMetricConfigurations {
   /**
    * deletes a new metric configuration for a role.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("monitoringConfig/default")
   @summary("deletes a new metric configuration for a role.")
@@ -73,6 +76,7 @@ interface MonitoringMetricConfigurations {
   /**
    * Lists metric configurations in a role.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Lists metric configurations in a role.")
   list is MonitoringMetricConfigurationsListOps.List<
     MonitoringMetricConfiguration,

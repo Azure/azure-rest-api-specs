@@ -15,12 +15,14 @@ namespace Language.Conversations;
 
 /** Task definition for custom conversational summarization. */
 @added(Versions.v2025_05_15_preview)
+@removed(Versions.v2026_11_15_preview)
 model AnalyzeCustomConversationSummarizationTask
   extends AnalyzeConversationLROTask {
   /** discriminator kind */
   kind: AnalyzeConversationLROTaskKind.CustomConversationalSummarizationTask;
 
   /** parameters */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   parameters?: CustomConversationSummarizationTaskParameters;
 }
 
@@ -31,6 +33,7 @@ model AnalyzeConversationSummarizationTask extends AnalyzeConversationLROTask {
   kind: AnalyzeConversationLROTaskKind.ConversationalSummarizationTask;
 
   /** parameters */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   parameters?: ConversationSummarizationTaskParameters;
 }
 
@@ -54,6 +57,7 @@ model ConversationSummarizationTaskParameters is PreBuiltTaskParameters {
 
 /** Supported parameters for a custom conversation summarization task. */
 @added(Versions.v2025_05_15_preview)
+@removed(Versions.v2026_11_15_preview)
 model CustomConversationSummarizationTaskParameters is CustomTaskParameters {
   /** It controls the approximate number of sentences in the output summaries. */
   sentenceCount?: int32;
@@ -102,11 +106,13 @@ model AnalyzeConversationSummarizationResult
   kind: AnalyzeConversationResultsKind.ConversationalSummarizationResults;
 
   /** results */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   results: SummaryResult;
 }
 
 /** Result for the custom summarization task on the conversation. */
 @added(Versions.v2025_05_15_preview)
+@removed(Versions.v2026_11_15_preview)
 model AnalyzeCustomConversationSummarizationResult
   extends AnalyzeConversationJobResult {
   /** discriminator kind */
@@ -132,6 +138,7 @@ model SummaryResult {
 
 /** Custom Summary Results */
 @added(Versions.v2025_05_15_preview)
+@removed(Versions.v2026_11_15_preview)
 model CustomSummaryResult {
   ...SummaryResultBase;
   ...CustomResult;
@@ -150,9 +157,11 @@ model ConversationsSummaryResult {
 @added(Versions.v2023_04_01)
 model SummaryResultItem {
   /** aspect */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   aspect: string;
 
   /** text */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   text: string;
 
   /** Context list of the summary. */

@@ -36,6 +36,8 @@ interface VmssNetworkInterfaceIPConfigurations {
   /**
    * Get the specified network interface ip configuration in a virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserve the released VMSS OpenAPI operation ID after consolidating the Microsoft.Compute service into Microsoft.Network."
   @featureFile(Features.vmssNetworkConfiguration)
   @operationId("NetworkInterfaces_GetVirtualMachineScaleSetIpConfiguration")
@@ -70,6 +72,7 @@ interface VmssNetworkInterfaceIPConfigurations {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VmssNetworkInterfaceIPConfigurations.getVirtualMachineScaleSetIpConfiguration.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -80,6 +83,8 @@ interface VmssNetworkInterfaceIPConfigurations {
   /**
    * Get the specified network interface ip configuration in a virtual machine scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "Preserve the released VMSS OpenAPI operation ID after consolidating the Microsoft.Compute service into Microsoft.Network."
   @featureFile(Features.vmssNetworkConfiguration)
   @operationId("NetworkInterfaces_ListVirtualMachineScaleSetIpConfigurations")

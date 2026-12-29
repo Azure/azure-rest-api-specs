@@ -235,6 +235,7 @@ model IngestionRun {
   @doc("Run id which this run is associated to because it has been retried or rerun")
   parentRunId?: uuid;
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("Operation")
   operation: IngestionRunOperation;
 

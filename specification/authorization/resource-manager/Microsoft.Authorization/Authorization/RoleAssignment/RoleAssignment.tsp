@@ -79,6 +79,7 @@ alias RoleAssignmentQuerysOps = Azure.ResourceManager.Legacy.ExtensionOperations
     /**
      * Tenant ID for cross-tenant request
      */
+    #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing RoleAssignmentQuerysOps.tenantId retains the tenantId query parameter for DELETE and GET operations; preserve wire compatibility."
     @query("tenantId")
     tenantId?: string;
 
@@ -158,6 +159,7 @@ interface RoleAssignments {
   /**
    * Create or update a role assignment by scope and name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   create is RoleAssignmentsOps.CreateOrUpdateSync<
     RoleAssignment,
     Request = RoleAssignmentCreateParameters
@@ -291,6 +293,7 @@ interface RoleAssignmentsByIdOperations {
   /**
    * Get a role assignment by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @tag("RoleAssignments")
   getById is RoleAssignmentByIdOps.Read<
     RoleAssignment,
@@ -306,6 +309,9 @@ interface RoleAssignmentsByIdOperations {
   /**
    * Create or update a role assignment by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: role assignment creation accepts the complete role assignment ID as the PUT path."
   @tag("RoleAssignments")
   createById is RoleAssignmentByIdOps.CreateOrUpdateSync<
     RoleAssignment,
@@ -315,6 +321,7 @@ interface RoleAssignmentsByIdOperations {
   /**
    * Delete a role assignment by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   @tag("RoleAssignments")
   deleteById is RoleAssignmentByIdOps.DeleteSync<

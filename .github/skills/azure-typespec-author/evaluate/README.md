@@ -114,9 +114,23 @@ in the mounted copies before the agent starts; evaluator content is removed.
 
 Naming cases `007001` through `007008` compare trigger, forced, and no-skill behavior for
 client configuration planning, direct-edit handoffs, opt-outs, and documentation-only changes.
-Cases `007009` through `007014` check routing boundaries in trigger mode only.
+Cases `007101` through `007106` check routing boundaries in trigger mode.
 
-Go naming cases `008001` through `008006` run in forced mode through `azure-typespec-author` and the shared naming skill. They use the same `azsdk-mcp` environment and `naming-forced` suite as the .NET cases. They cover new acronym names, shipped/unshipped/unknown release status, related casing patterns, parameter names, and language isolation. Prompts are short naming-review requests with relevant naming evidence. Semantic rubrics check the recommendations without requiring JSON or a particular response format.
+Go naming cases `007201` through `007206` run in forced mode through `azure-typespec-author` and the shared naming skill. They use the same `azsdk-mcp` environment and `naming-forced` suite as the .NET cases. They cover new acronym names, shipped/unshipped/unknown release status, related casing patterns, parameter names, and language isolation. Prompts are short naming-review requests with relevant naming evidence. Semantic rubrics check the recommendations without requiring JSON or a particular response format.
+
+The shared benchmark pipeline selects eval files before Vally filters their stimuli by
+`mode`. A selected file with no matching stimulus produces `stimuliRun: 0`, which the
+shared shard verdict treats as a failure. The `0071` and `0072` files therefore fill their
+otherwise unsupported modes with smoke stimuli from `evalFileTemplate/temp.eval.yaml`,
+preserving the existing executor and real cases. This avoids empty-eval failures without
+pipeline-specific filtering; the smoke stimuli are excluded from the named `naming-*`
+suites and do not add routing or naming capability coverage.
+
+To create an eval, copy the full template to `evals/<case-id>.eval.yaml`. Fill in
+`EVAL_NAME`, `EVAL_DESCRIPTION`, and `EVAL_AREA`, then replace all occurrences of `CASE_ID`
+with the file's numeric ID. Replace the smoke stimulus in each mode you want to test with
+a real case, keeping its `mode` tag. To backfill an existing eval, copy only the missing
+mode blocks and replace `CASE_ID`.
 
 ### Local forced smoke test
 
@@ -144,6 +158,12 @@ Notes:
 - Use `--suite` for local mode-wide runs because `evaluate/.vally.yaml` defines the Azure TypeSpec
   Author suites.
 - Use `--eval-spec` + `--tag` for single-file targeted mode runs.
+
+### Benchmark pipeline file selection
+
+Both pipelines select `evals/*.eval.yaml`. The skill benchmark filters stimuli by the
+selected `Mode` (`forced` or `trigger`); the no-skill benchmark uses `no-skill`.
+Each eval file must contain a stimulus for each of those modes.
 
 ### Run a named forced suite
 

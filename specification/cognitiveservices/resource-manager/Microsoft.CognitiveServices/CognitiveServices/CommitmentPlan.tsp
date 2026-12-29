@@ -80,6 +80,7 @@ interface CommitmentPlanOps
       ResourceName = "CommitmentPlan"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published CommitmentPlan tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface CommitmentPlans {
   /**

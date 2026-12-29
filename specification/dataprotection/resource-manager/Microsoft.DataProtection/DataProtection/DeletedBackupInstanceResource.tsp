@@ -30,6 +30,7 @@ interface DeletedBackupInstanceResources {
   /**
    * Gets a deleted backup instance with name in a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     Resource = DeletedBackupInstanceResource,
     Error = CloudError
@@ -38,6 +39,7 @@ interface DeletedBackupInstanceResources {
   /**
    * Gets deleted backup instances belonging to a backup vault
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   list is ArmResourceListByParent<
     DeletedBackupInstanceResource,
@@ -45,6 +47,7 @@ interface DeletedBackupInstanceResources {
     Error = CloudError
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @doc("A long-running resource action.")
   undelete is ArmResourceActionAsync<
     DeletedBackupInstanceResource,

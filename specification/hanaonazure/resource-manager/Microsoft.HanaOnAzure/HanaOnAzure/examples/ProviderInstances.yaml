@@ -1,0 +1,105 @@
+$namespace: Microsoft.HanaOnAzure
+ProviderInstances.create:
+  - title: Create a SAP Monitor
+    id: ProviderInstances_Create
+    request:
+      path:
+        providerInstanceName: myProviderInstance
+        resourceGroupName: myResourceGroup
+        sapMonitorName: mySapMonitor
+        subscriptionId: 00000000-0000-0000-0000-000000000000
+      body:
+        properties:
+          type: hana
+          metadata: '{"key":"value"}'
+          properties: '{"hostname":"10.0.0.6","dbName":"SYSTEMDB","sqlPort":30013,"dbUsername":"SYSTEM","dbPassword":"PASSWORD"}'
+    responses:
+      200:
+        body:
+          name: myProviderInstance
+          type: Microsoft.HanaOnAzure/sapMonitors/providerInstances
+          id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/sapMonitors/mySapMonitor/providerInstances/myProviderInstance
+          properties:
+            type: SapHana
+            metadata: '{"key":"value"}'
+            properties: '{"hostname":"10.0.0.6","dbName":"SYSTEMDB","sqlPort":30013,"dbUsername":"SYSTEM"}'
+            provisioningState: Accepted
+      201:
+        headers:
+          Location: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/locations/eastus/operationStatus/default/operationId/00000000-0000-0000-0000-000000000000?api-version=2020-02-07-preview
+        body:
+          name: myProviderInstance
+          type: Microsoft.HanaOnAzure/sapMonitors/providerInstances
+          id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/sapMonitors/mySapMonitor/providerInstances/myProviderInstance
+          properties:
+            type: SapHana
+            metadata: '{"key":"value"}'
+            properties: '{"hostname":"10.0.0.6","dbName":"SYSTEMDB","sqlPort":30013,"dbUsername":"SYSTEM"}'
+            provisioningState: Accepted
+ProviderInstances.delete:
+  - title: Deletes a SAP monitor
+    id: ProviderInstances_Delete
+    request:
+      path:
+        providerInstanceName: myProviderInstance
+        resourceGroupName: myResourceGroup
+        sapMonitorName: mySapMonitor
+        subscriptionId: 00000000-0000-0000-0000-000000000000
+    responses:
+      200: {}
+      202:
+        headers:
+          Location: https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/locations/eastus/operationStatus/default/operationId/00000000-0000-0000-0000-000000000000?api-version=2020-02-07-preview
+      204: {}
+ProviderInstances.get:
+  - title: Get properties of a SAP monitor
+    id: ProviderInstances_Get
+    request:
+      path:
+        providerInstanceName: myProviderInstance
+        resourceGroupName: myResourceGroup
+        sapMonitorName: mySapMonitor
+        subscriptionId: 00000000-0000-0000-0000-000000000000
+    responses:
+      200:
+        body:
+          name: myProviderInstance
+          type: Microsoft.HanaOnAzure/sapMonitors/providerInstances
+          id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/sapMonitors/mySapMonitor/providerInstances/myProviderInstance
+          properties:
+            type: SapHana
+            metadata: '{"key":"value"}'
+            properties: '{"hostname":"10.0.0.6","dbName":"SYSTEMDB","sqlPort":30013,"dbUsername":"SYSTEM"}'
+ProviderInstances.list:
+  - title: List all SAP Monitors in a subscription
+    id: ProviderInstances_List
+    request:
+      path:
+        resourceGroupName: myResourceGroup
+        sapMonitorName: mySapMonitor
+        subscriptionId: 00000000-0000-0000-0000-000000000000
+    responses:
+      200:
+        body:
+          value:
+            - name: myProviderInstance1
+              type: Microsoft.HanaOnAzure/sapMonitors/providerInstances
+              id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/sapMonitors/mySapMonitor/providerInstances/myProviderInstance1
+              properties:
+                type: SapHana
+                metadata: '{"key":"value"}'
+                properties: '{"hostname":"10.0.0.6","dbName":"SYSTEMDB","sqlPort":30013,"dbUsername":"SYSTEM"}'
+            - name: myProviderInstance2
+              type: Microsoft.HanaOnAzure/sapMonitors/providerInstances
+              id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/sapMonitors/mySapMonitor/providerInstances/myProviderInstance2
+              properties:
+                type: PrometheusHaCluster
+                metadata: '{"key":"value"}'
+                properties: '{"prometheusUrl":"http://10.0.0.21:9664/metrics"}'
+            - name: myProviderInstance2
+              type: Microsoft.HanaOnAzure/sapMonitors/providerInstances
+              id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.HanaOnAzure/sapMonitors/mySapMonitor/providerInstances/myProviderInstance2
+              properties:
+                type: MsSqlServer
+                metadata: '{"key":"value"}'
+                properties: '{"sqlHostname":"10.0.0.6","sqlPort":1433,"sqlUsername":"sqladmin"}'

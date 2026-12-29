@@ -33,6 +33,7 @@ interface EvaluationTaxonomies {
   >;
 
   /** Returns the evaluation taxonomies available in the project, optionally filtered by input name or input type. */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method EvaluationTaxonomies.listEvaluationTaxonomies; renaming it would change the client API."
   @summary("List evaluation taxonomies")
   @Rest.listsResource(EvaluationTaxonomy)
   list is FoundryResourceList<
@@ -74,6 +75,7 @@ interface EvaluationTaxonomies {
 
   /** Modifies the specified evaluation taxonomy with the provided changes. */
   #suppress "@typespec/http/deprecated-implicit-optionality" "Legacy implicit optionality - DO NOT COPY"
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing update response contract, which combines the status code with the EvaluationTaxonomy body."
   @summary("Update an evaluation taxonomy")
   @patch(#{ implicitOptionality: true })
   @route("/evaluationtaxonomies/{name}")

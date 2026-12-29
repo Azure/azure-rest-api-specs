@@ -38,12 +38,14 @@ interface NspLoggingConfigurations {
   /**
    * Gets the NSP logging configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterLoggingConfigurations")
   get is ArmResourceRead<NspLoggingConfiguration, Error = CloudError>;
 
   /**
    * Creates or updates NSP logging configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterLoggingConfigurations")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     NspLoggingConfiguration,
@@ -53,12 +55,14 @@ interface NspLoggingConfigurations {
   /**
    * Deletes an NSP Logging configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterLoggingConfigurations")
   delete is ArmResourceDeleteSync<NspLoggingConfiguration, Error = CloudError>;
 
   /**
    * Lists the NSP logging configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("NetworkSecurityPerimeterLoggingConfigurations")
   list is ArmResourceListByParent<NspLoggingConfiguration, Error = CloudError>;
 }

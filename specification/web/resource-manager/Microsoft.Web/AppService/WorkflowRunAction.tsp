@@ -85,6 +85,7 @@ interface WorkflowRunActions {
   /**
    * Gets a workflow run action.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is WorkflowRunActionsOps.Read<
     WorkflowRunAction,
     OverrideErrorType = ErrorResponse
@@ -93,6 +94,7 @@ interface WorkflowRunActions {
   /**
    * Gets a list of workflow run actions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is WorkflowRunActionsOps.List<
     WorkflowRunAction,
     Parameters = {
@@ -114,6 +116,7 @@ interface WorkflowRunActions {
   /**
    * Lists a workflow run expression trace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @list
   listExpressionTraces is WorkflowRunActionsOps.ActionSync<
     WorkflowRunAction,

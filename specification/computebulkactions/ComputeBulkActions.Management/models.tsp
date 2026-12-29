@@ -53,6 +53,7 @@ alias LaunchBulkInstancesOperationId = {
 
 alias DeleteInstancesParameter = {
   /** When true, deletes all virtual machines created by this BulkAction Operation. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing bulk action DELETE requests use deleteInstances to control deletion of the virtual machines created by the operation."
   @query
   deleteInstances?: boolean;
 };
@@ -327,6 +328,7 @@ model LaunchBulkInstancesOperation {
   ...ResourcePlanProperty;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published LocationBasedLaunchBulkInstancesOperation resource does not expose the standard ARM LIST operation."
 @doc("Location based type.")
 model LocationBasedLaunchBulkInstancesOperation
   is ProxyResource<LaunchBulkInstancesOperationProperties> {

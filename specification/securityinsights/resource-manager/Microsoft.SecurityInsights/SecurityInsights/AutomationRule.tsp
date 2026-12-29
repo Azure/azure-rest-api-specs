@@ -35,6 +35,7 @@ interface AutomationRules {
   /**
    * Gets the automation rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("automationRules")
   get is Extension.Read<
     OperationalInsights,
@@ -45,6 +46,7 @@ interface AutomationRules {
   /**
    * Creates or updates the automation rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("automationRules")
   createOrUpdate is Azure.ResourceManager.Legacy.Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -56,6 +58,7 @@ interface AutomationRules {
   /**
    * Delete the automation rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-core/response-schema-problem" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("automationRules")
@@ -74,6 +77,7 @@ interface AutomationRules {
   /**
    * Gets all automation rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("automationRules")
   list is Extension.ListByTarget<
     OperationalInsights,

@@ -151,12 +151,15 @@ describe("runGenerateSdk orchestration", () => {
   });
 
   it.each([
-    { languages: [".NET"], dotnetExpected: true },
-    { languages: ["JavaScript"], dotnetExpected: false },
-    { languages: [".NET", "JavaScript"], dotnetExpected: true },
+    { languages: [".NET"], expectedProvisioningLanguages: [".NET"] },
+    { languages: ["JavaScript"], expectedProvisioningLanguages: ["JavaScript"] },
+    {
+      languages: [".NET", "JavaScript"],
+      expectedProvisioningLanguages: [".NET", "JavaScript"],
+    },
   ])(
-    "generates only configured .NET provisioning SDKs: $languages",
-    async ({ languages, dotnetExpected }) => {
+    "generates only configured .NET and JavaScript provisioning SDKs: $languages",
+    async ({ languages, expectedProvisioningLanguages }) => {
       const { deps, calls } = createHarness({
         getResponses: [
           buildPlan({
@@ -175,27 +178,27 @@ describe("runGenerateSdk orchestration", () => {
       await runGenerateSdk(cliArgs, deps);
 
       const generationCalls = calls.filter((args) => args[0] === "spec-workflow");
-      expect(generationCalls).toHaveLength(5 + Number(dotnetExpected));
+      expect(generationCalls).toHaveLength(5 + expectedProvisioningLanguages.length);
       expect(generationCalls.filter((args) => args.includes("--is-provisioning"))).toEqual(
-        dotnetExpected
-          ? [
-              [
-                "spec-workflow",
-                "generate-sdk",
-                "--typespec-project",
-                path.resolve(WORKSPACE, SPEC_PATH),
-                "--release-type",
-                "beta",
-                "--language",
-                ".NET",
-                "--workitem-id",
-                "9001",
-                "--is-provisioning",
-              ],
-            ]
-          : [],
+        expectedProvisioningLanguages.map((language) => [
+          "spec-workflow",
+          "generate-sdk",
+          "--typespec-project",
+          path.resolve(WORKSPACE, SPEC_PATH),
+          "--release-type",
+          "beta",
+          "--language",
+          language,
+          "--workitem-id",
+          "9001",
+          "--is-provisioning",
+        ]),
       );
-      expect(generationCalls.filter((args) => args.includes("JavaScript"))).toHaveLength(1);
+      expect(
+        generationCalls.filter(
+          (args) => args.includes("JavaScript") && !args.includes("--is-provisioning"),
+        ),
+      ).toHaveLength(1);
     },
   );
 
@@ -246,8 +249,9 @@ describe("runGenerateSdk orchestration", () => {
       expect.arrayContaining(["--language", ".NET", "--is-provisioning"]),
     ]);
     const jsCalls = calls.filter((args) => args.includes("JavaScript"));
-    expect(jsCalls).toHaveLength(1);
-    expect(jsCalls[0]).not.toContain("--is-provisioning");
+    expect(jsCalls).toHaveLength(2);
+    expect(jsCalls.filter((args) => args.includes("--is-provisioning"))).toHaveLength(1);
+    expect(jsCalls.filter((args) => !args.includes("--is-provisioning"))).toHaveLength(1);
   });
 
   it("reports provisioning failures separately and continues generating other SDKs", async () => {
@@ -265,17 +269,20 @@ describe("runGenerateSdk orchestration", () => {
           );
         }
         return args.includes("Java") ||
-          (args.includes(".NET") && args.includes("--is-provisioning"))
+          (args.includes(".NET") && args.includes("--is-provisioning")) ||
+          (args.includes("JavaScript") && args.includes("--is-provisioning"))
           ? fail()
           : ok();
       },
     });
 
     await expect(runGenerateSdk(cliArgs, deps)).rejects.toThrow(
-      "SDK generation failed for language(s): Java, .NET provisioning",
+      "SDK generation failed for language(s): Java, .NET provisioning, JavaScript provisioning",
     );
-    expect(calls.filter((args) => args[0] === "spec-workflow")).toHaveLength(6);
-    expect(calls.at(-1)).toEqual(expect.arrayContaining([".NET", "--is-provisioning"]));
+    expect(calls.filter((args) => args[0] === "spec-workflow")).toHaveLength(7);
+    expect(calls).toContainEqual(
+      expect.arrayContaining(["--language", ".NET", "--is-provisioning"]),
+    );
   });
 
   it("does nothing and never calls azsdk when the release plan id is absent", async () => {

@@ -56,12 +56,14 @@ interface VirtualMachineExtensions {
   /**
    * The operation to get the extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     VirtualMachineExtension,
     Parameters = {
       /**
        * The expand expression to apply on the operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VirtualMachineExtensions.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -70,6 +72,7 @@ interface VirtualMachineExtensions {
   /**
    * The operation to create or update the extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ComputeResourceCreateOrReplaceAsync<
     VirtualMachineExtension,
     LroHeaders = ArmLroLocationHeader<FinalResult = VirtualMachineExtension> &
@@ -79,6 +82,8 @@ interface VirtualMachineExtensions {
   /**
    * The operation to update the extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ComputeCustomPatchAsync<
     VirtualMachineExtension,
@@ -91,6 +96,7 @@ interface VirtualMachineExtensions {
   /**
    * The operation to delete the extension.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "deprecated" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "For backward compatibility"
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "For backward compatibility"
@@ -99,6 +105,8 @@ interface VirtualMachineExtensions {
   /**
    * The operation to get all extensions of a Virtual Machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is VirtualMachineExtensionOps.ListSinglePage<
     VirtualMachineExtension,
     Parameters = {

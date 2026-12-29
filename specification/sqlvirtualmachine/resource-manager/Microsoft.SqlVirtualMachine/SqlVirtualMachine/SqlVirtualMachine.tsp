@@ -42,6 +42,7 @@ interface SqlVirtualMachines {
       /**
        * The child resources to include in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing SqlVirtualMachines.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -55,6 +56,7 @@ interface SqlVirtualMachines {
   /**
    * Updates SQL virtual machine tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     SqlVirtualMachine,

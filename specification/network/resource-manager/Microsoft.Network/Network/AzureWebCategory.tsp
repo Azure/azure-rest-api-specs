@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * Azure Web Category Resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.azureWebCategory)
 @subscriptionResource
 model AzureWebCategory
@@ -35,6 +36,7 @@ interface AzureWebCategories {
   /**
    * Gets the specified Azure Web Category.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("WebCategories")
   get is ArmResourceRead<
     AzureWebCategory,
@@ -43,6 +45,7 @@ interface AzureWebCategories {
       /**
        * Expands resourceIds back referenced by the azureWebCategory resource.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing AzureWebCategories.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -52,6 +55,7 @@ interface AzureWebCategories {
   /**
    * Gets all the Azure Web Categories in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("WebCategories")
   listBySubscription is ArmResourceListByParent<
     AzureWebCategory,

@@ -92,12 +92,19 @@ model JobDetails extends ItemDetails {
   sessionId?: string;
 
   /** The blob container SAS uri, the container is used to host job data. */
+  @removed(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   containerUri: string;
 
   /** The input blob URI, if specified, it will override the default input blob in the container. */
+  @removed(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   inputDataUri?: string;
+
+  /** The ID of the job's input artifact. Use it as the path parameter when retrieving the artifact. */
+  @added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
+  @visibility(Lifecycle.Read)
+  inputArtifactId?: string;
 
   /** The format of the input data. */
   @visibility(Lifecycle.Read, Lifecycle.Create)
@@ -124,8 +131,14 @@ model JobDetails extends ItemDetails {
   inputParams?: {};
 
   /** The output blob uri. When a job finishes successfully, results will be uploaded to this blob. */
+  @removed(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   outputDataUri?: string;
+
+  /** The ID of the job's output artifact. Use it as the path parameter when retrieving the artifact. */
+  @added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
+  @visibility(Lifecycle.Read)
+  outputArtifactId?: string;
 
   /** The format of the output data. */
   @visibility(Lifecycle.Read, Lifecycle.Create)

@@ -14,6 +14,7 @@ using TypeSpec.OpenAPI;
 
 namespace Microsoft.ProviderHub;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published OperationsPutContent resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(ProviderRegistration)
 model OperationsPutContent

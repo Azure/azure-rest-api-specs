@@ -1710,9 +1710,11 @@ union VisualFeature {
   Brands: "brands",
 
   /** Categories. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Categories: "categories",
 
   /** Description. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Description: "description",
 
   /** Visual features recognized as people faces. */
@@ -1722,6 +1724,7 @@ union VisualFeature {
   Objects: "objects",
 
   /** Tags. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Tags: "tags",
 }
 

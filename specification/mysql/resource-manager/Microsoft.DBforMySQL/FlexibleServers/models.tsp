@@ -873,11 +873,13 @@ model MySQLServerSku {
   /**
    * The name of the sku, e.g. Standard_D32s_v3.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 
   /**
    * The tier of the particular SKU, e.g. GeneralPurpose.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   tier: ServerSkuTier;
 }
 
@@ -1071,11 +1073,13 @@ model Storage {
   /**
    * Enable Storage Auto Grow or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   autoGrow?: EnableStatusEnum = "Disabled";
 
   /**
    * Enable Log On Disk or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   logOnDisk?: EnableStatusEnum = "Disabled";
 
   /**
@@ -1087,6 +1091,7 @@ model Storage {
   /**
    * Enable IO Auto Scaling or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   autoIoScaling?: EnableStatusEnum = "Enabled";
 
   /**
@@ -1113,6 +1118,7 @@ model Backup {
   /**
    * Whether or not geo redundant backup is enabled.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   geoRedundantBackup?: EnableStatusEnum = "Disabled";
 
   /**
@@ -1322,6 +1328,7 @@ model ServerPropertiesForUpdate {
   /**
    * Network related properties of a server
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   network?: Network;
 }
 
@@ -1425,6 +1432,7 @@ model AdvancedThreatProtectionUpdateProperties {
   /**
    * Specifies the state of the Advanced Threat Protection, whether it is enabled or disabled or a state has not been applied yet on the specific database or server.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   state: AdvancedThreatProtectionState;
 }
 

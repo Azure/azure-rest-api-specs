@@ -39,11 +39,13 @@ interface StaticMembers {
   /**
    * Gets the specified static member.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<StaticMember, Error = CloudError>;
 
   /**
    * Creates or updates a static member.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     StaticMember,
     Error = CloudError
@@ -52,11 +54,13 @@ interface StaticMembers {
   /**
    * Deletes a static member.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<StaticMember, Error = CloudError>;
 
   /**
    * Lists the specified static member.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     StaticMember,
     Parameters = {

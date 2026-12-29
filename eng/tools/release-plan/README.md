@@ -44,7 +44,7 @@ pnpm exec create-release-plan `
 | `--repo`, `-r`        | Repository in `owner/repo` format. Defaults to `GITHUB_REPOSITORY`, then `Azure/azure-rest-api-specs`.                                                 |
 | `--workspace`, `-w`   | Local repository root; defaults to the current directory.                                                                                              |
 | `--output-file`       | Write the result as JSON, in addition to logging it.                                                                                                   |
-| `--test-release-plan` | Pass `true` to create a test release plan. Defaults to `false`; this is not a dry-run switch.                                                          |
+| `--test-release-plan` | Pass `true` to find or create test release plans. Defaults to `false`; this is not a dry-run switch.                                                   |
 | `--help`, `-h`        | Show command help.                                                                                                                                     |
 
 Use the private repository name for private-preview processing:
@@ -169,20 +169,31 @@ otherwise `GA`. SDK release type is independently `beta` for that suffix and
 PRs labeled `FolderMigrationV2` or `skip-releaseplan-automation` are skipped before
 changed files are fetched. Otherwise, the tool looks for an existing plan by PR
 and API release type, then by project path, API version, and API release type.
-Creation is allowed only when the PR has `new-api-version` or a `tspconfig.yaml`
-appears in the changed files. Creating a plan also requires an associated PR.
-The target release month is next month.
+An unfinished plan is reused. Without a matching plan, creation requires a
+`new-api-version` label or a changed `tspconfig.yaml`. If discovery finds a
+Finished plan for the same project, concrete API version, and release type, the
+tool can create a fresh plan for that version even without that label or config
+change. `all` and `multiple-versions` do not qualify for this exception.
+This requires [`azsdk` CLI 0.6.61](https://github.com/Azure/azure-sdk-tools/releases/tag/azsdk_0.6.61)
+or later: its create command reuses any matching unfinished plan instead of
+creating a duplicate, even when discovery found only
+Finished history. The finished plan is not changed and can still be retrieved
+with `--release-plan-id`. Creating a plan requires an associated PR and targets
+next month.
 
 Successful creation comments include the plan link/ID, API version, and resolved
 TypeSpec project path. Reusing an existing plan does not post a creation comment.
 API-version resolution errors are reported on the associated PR; failures from
-the subsequent plan operation are commented when creation was eligible.
+the subsequent plan operation are commented when the `new-api-version` label or a
+changed `tspconfig.yaml` is present.
 
 ### Pipeline integration
 
 [`eng/pipelines/release-plan.yml`](../../pipelines/release-plan.yml) runs after
 specification PRs merge into `main` or `RPSaaSMaster` when changes include `.tsp`
 files or `tspconfig.yaml` under `specification`. It does not run as PR validation.
+The shared CLI installer selects the latest available `azsdk` release; the
+replacement path checks the installed version before calling `release-plan create`.
 
 1. **ReleasePlanCreation** finds or creates a release plan using
    `create-release-plan`, refreshes eligible SDK details using `update-sdk-details`,

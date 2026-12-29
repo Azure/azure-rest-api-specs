@@ -48,6 +48,7 @@ interface AuthorizationRuleOps
       ResourceName = "RelayNamespaceAuthorizationRule"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published AuthorizationRule tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface AuthorizationRules {
   /**
@@ -107,6 +108,7 @@ interface HybridConnectionOps
       ResourceName = "RelayHybridConnectionAuthorizationRule"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published AuthorizationRule tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface HybridConnections {
   /**
@@ -166,6 +168,7 @@ interface WCFRelayOps
       KeysOf<AuthorizationRuleNameParameter>,
       ResourceName = "WcfRelayAuthorizationRule"
     > {}
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published AuthorizationRule tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface WCFRelays {

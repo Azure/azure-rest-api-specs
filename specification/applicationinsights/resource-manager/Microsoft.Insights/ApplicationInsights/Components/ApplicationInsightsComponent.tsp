@@ -50,6 +50,7 @@ interface ApplicationInsightsComponents {
   /**
    * Returns an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published component operation uses ErrorResponseComponents."
   get is ArmResourceRead<
     ApplicationInsightsComponent,
     Error = ErrorResponseComponents
@@ -58,6 +59,7 @@ interface ApplicationInsightsComponents {
   /**
    * Creates (or updates) an Application Insights component. Note: You cannot specify a different value for InstrumentationKey nor AppId in the Put operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published component operation uses ErrorResponseComponents."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     ApplicationInsightsComponent,
@@ -68,6 +70,7 @@ interface ApplicationInsightsComponents {
   /**
    * Updates an existing component's tags. To update other fields use the CreateOrUpdate method.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published component operation uses ErrorResponseComponents."
   @patch(#{ implicitOptionality: false })
   updateTags is ArmCustomPatchSync<
     ApplicationInsightsComponent,
@@ -78,6 +81,7 @@ interface ApplicationInsightsComponents {
   /**
    * Deletes an Application Insights component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published component operation uses ErrorResponseComponents."
   delete is ArmResourceDeleteSync<
     ApplicationInsightsComponent,
     Error = ErrorResponseComponents
@@ -86,6 +90,7 @@ interface ApplicationInsightsComponents {
   /**
    * Gets a list of Application Insights components within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published component operation uses ErrorResponseComponents."
   listByResourceGroup is ArmResourceListByParent<
     ApplicationInsightsComponent,
     Error = ErrorResponseComponents
@@ -94,6 +99,7 @@ interface ApplicationInsightsComponents {
   /**
    * Gets a list of all Application Insights components within a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published component operation uses ErrorResponseComponents."
   list is ArmListBySubscription<
     ApplicationInsightsComponent,
     Error = ErrorResponseComponents
@@ -105,6 +111,7 @@ interface ApplicationInsightsComponents {
    * In order to manage system resources, purge requests are throttled at 50 requests per hour. You should batch the execution of purge requests by sending a single command whose predicate includes all user identities that require purging. Use the in operator to specify multiple identities. You should run the query prior to using for a purge request to verify that the results are expected.
    * Note: this operation is intended for Classic resources, for  workspace-based Application Insights resource please run purge operation (directly on the workspace)(https://docs.microsoft.com/en-us/rest/api/loganalytics/workspace-purge/purge) , scoped to specific resource id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published component operation uses ErrorResponseComponents."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   purge is ArmResourceActionSync<
@@ -123,6 +130,7 @@ interface ComponentPurgeStatusOperationGroup {
   /**
    * Get status for an ongoing purge operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published component operation uses ErrorResponseComponents."
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/components/{resourceName}/operations/{purgeId}")
   @get
   getPurgeStatus(

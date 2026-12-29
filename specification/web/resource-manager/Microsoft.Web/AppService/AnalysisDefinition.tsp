@@ -68,6 +68,7 @@ interface AnalysisDefinitions {
   /**
    * Description for Get Site Analysis
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Site Analysis")
   getSiteAnalysis is AnalysisDefinitionOps.Read<
     AnalysisDefinition,
@@ -77,6 +78,7 @@ interface AnalysisDefinitions {
   /**
    * Description for Get Site Analyses
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Site Analyses")
   listSiteAnalyses is AnalysisDefinitionOps.List<
     AnalysisDefinition,
@@ -87,6 +89,7 @@ interface AnalysisDefinitions {
   /**
    * Description for Execute Analysis
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Execute Analysis")
   @action("execute")
   executeSiteAnalysis is AnalysisDefinitionOps.ActionSync<
@@ -162,6 +165,7 @@ interface AnalysisDefinitionOperationGroup {
   /**
    * Description for Get Site Analysis
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Site Analysis")
   getSiteAnalysisSlot is AnalysisDefinitionOperationGroupOps.Read<
     AnalysisDefinition,
@@ -171,6 +175,7 @@ interface AnalysisDefinitionOperationGroup {
   /**
    * Description for Get Site Analyses
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get Site Analyses")
   listSiteAnalysesSlot is AnalysisDefinitionOperationGroupOps.List<
     AnalysisDefinition,
@@ -181,6 +186,7 @@ interface AnalysisDefinitionOperationGroup {
   /**
    * Description for Execute Analysis
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Execute Analysis")
   @action("execute")
   executeSiteAnalysisSlot is AnalysisDefinitionOperationGroupOps.ActionSync<

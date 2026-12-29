@@ -44,6 +44,7 @@ alias LaunchBulkInstancesOperationId = {
 
 alias DeleteInstancesParameter = {
   /** When true, deletes all virtual machines created by this BulkAction Operation. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DeleteInstancesParameter.deleteInstances retains the deleteInstances query parameter for DELETE operations; preserve wire compatibility."
   @query
   deleteInstances?: boolean;
 };
@@ -327,6 +328,7 @@ model LaunchBulkInstancesOperationListResult {
 // Routes: BulkActions interface (8 operations)
 // ============================================================
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published LocationBasedLaunchBulkInstancesOperation tracked resource does not expose a PATCH operation."
 @removed(Versions.`2026-06-06`)
 @added(Versions.`2026-07-06-preview`)
 @removed(Versions.`2026-09-06-preview`)

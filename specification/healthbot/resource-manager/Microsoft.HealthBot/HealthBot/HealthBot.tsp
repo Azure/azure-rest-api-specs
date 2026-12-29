@@ -41,11 +41,13 @@ interface HealthBots {
   /**
    * Get a HealthBot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   get is ArmResourceRead<HealthBot, Error = Error>;
 
   /**
    * Create a new Azure Health Bot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   create is ArmResourceCreateOrReplaceAsync<
     HealthBot,
     Error = Error,
@@ -60,6 +62,8 @@ interface HealthBots {
   /**
    * Patch a HealthBot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     HealthBot,
@@ -77,6 +81,7 @@ interface HealthBots {
   /**
    * Delete a HealthBot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     HealthBot,
@@ -90,6 +95,7 @@ interface HealthBots {
   /**
    * Returns all the resources of a particular type belonging to a resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   listByResourceGroup is ArmResourceListByParent<
     HealthBot,
     Response = ArmResponse<BotResponseList>,
@@ -99,6 +105,7 @@ interface HealthBots {
   /**
    * Returns all the resources of a particular type belonging to a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   list is ArmListBySubscription<
     HealthBot,
     Response = ArmResponse<BotResponseList>,
@@ -108,6 +115,7 @@ interface HealthBots {
   /**
    * List all secrets of a HealthBot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   listSecrets is ArmResourceActionSync<
     HealthBot,
     void,
@@ -118,6 +126,7 @@ interface HealthBots {
   /**
    * Regenerate the API JWT Secret of a HealthBot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses Error for its error response."
   regenerateApiJwtSecret is ArmResourceActionSync<
     HealthBot,
     void,

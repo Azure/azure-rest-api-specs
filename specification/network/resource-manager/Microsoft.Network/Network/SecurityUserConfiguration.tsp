@@ -40,11 +40,13 @@ interface SecurityUserConfigurations {
   /**
    * Retrieves a network manager security user configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<SecurityUserConfiguration, Error = CloudError>;
 
   /**
    * Creates or updates a network manager security user configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     SecurityUserConfiguration,
     Error = CloudError
@@ -53,6 +55,7 @@ interface SecurityUserConfigurations {
   /**
    * Deletes a network manager security user configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     SecurityUserConfiguration,
@@ -60,6 +63,7 @@ interface SecurityUserConfigurations {
       /**
        * Deletes the resource even if it is part of a deployed configuration. If the configuration has been deployed, the service will do a cleanup deployment in the background, prior to the delete.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing SecurityUserConfigurations.delete.force retains the force query parameter for DELETE operations; preserve wire compatibility."
       @query("force")
       force?: boolean;
     },
@@ -73,6 +77,7 @@ interface SecurityUserConfigurations {
   /**
    * Lists all the network manager security user configurations in a network manager, in a paginated format.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     SecurityUserConfiguration,
     Parameters = {

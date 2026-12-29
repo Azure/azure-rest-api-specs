@@ -52,6 +52,7 @@ interface Rules {
   /**
    * Updates an existing delivery rule within a rule set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -85,6 +86,7 @@ interface Rules {
   /**
    * Lists all of the existing delivery rules within a rule set.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Rules.listByRuleSet; renaming it would change the client API."
   @list
   listByRuleSet is ArmResourceListByParent<Rule>;
 }

@@ -17,6 +17,7 @@ namespace Microsoft.Network;
 /**
  * ExpressRouteCrossConnection resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.expressRoute)
 model ExpressRouteCrossConnection
   is ResourceInstance<ExpressRouteCrossConnectionProperties> {
@@ -201,6 +202,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Gets details about the specified ExpressRouteCrossConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @autoRoute
   get is ArmResourceRead<ExpressRouteCrossConnection, Error = CloudError>;
@@ -208,6 +210,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Update the specified ExpressRouteCrossConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("ExpressRouteCrossConnections")
   @autoRoute
@@ -221,6 +224,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Updates an express route cross connection tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @patch(#{ implicitOptionality: false })
   @autoRoute
@@ -233,6 +237,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Retrieves all the ExpressRouteCrossConnections in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @autoRoute
   listByResourceGroup is ArmResourceListByParent<
@@ -243,6 +248,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Retrieves all the ExpressRouteCrossConnections in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @autoRoute
   list is ArmListBySubscriptionWithResourceName<
@@ -261,6 +267,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Gets the currently advertised ARP table associated with the express route cross connection in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnectionArpTable")
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings/{peeringName}/arpTables/{devicePath}")
@@ -279,6 +286,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Gets the route table summary associated with the express route cross connection in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnectionRouteTableSummary")
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings/{peeringName}/routeTablesSummary/{devicePath}")
@@ -297,6 +305,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Gets the currently advertised routes table associated with the express route cross connection in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnectionRouteTable")
   @post
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings/{peeringName}/routeTables/{devicePath}")
@@ -315,6 +324,8 @@ interface ExpressRouteCrossConnections {
   /**
    * Gets all peerings in a specified ExpressRouteCrossConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnectionPeerings")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings")
@@ -331,6 +342,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Deletes the specified peering from the ExpressRouteCrossConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnectionPeerings")
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings/{peeringName}")
@@ -348,6 +360,8 @@ interface ExpressRouteCrossConnections {
   /**
    * Gets the specified peering for the ExpressRouteCrossConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnectionPeerings")
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings/{peeringName}")
@@ -361,7 +375,9 @@ interface ExpressRouteCrossConnections {
   /**
    * Creates or updates a peering in the specified ExpressRouteCrossConnection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request and resource response contracts for backward compatibility."
   @tag("ExpressRouteCrossConnectionPeerings")
   @put
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/expressRouteCrossConnections/{crossConnectionName}/peerings/{peeringName}")
@@ -385,6 +401,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Validates express route circuit migration for a cross connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @action("validateCircuitMigration")
   @added(Versions.v2026_01_01)
@@ -400,6 +417,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Gets migration health information for an express route circuit cross connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @action("getCircuitMigrationInfo")
   @added(Versions.v2026_01_01)
@@ -415,6 +433,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Prepares an express route circuit migration for a cross connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @action("prepareCircuitMigration")
   @added(Versions.v2026_01_01)
@@ -430,6 +449,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Shuts down BGP sessions as part of an express route circuit migration for a cross connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @action("shutDownBgpForCircuitMigration")
   @added(Versions.v2026_01_01)
@@ -445,6 +465,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Restores BGP sessions as part of an express route circuit migration for a cross connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @action("restoreBgpForCircuitMigration")
   @added(Versions.v2026_01_01)
@@ -460,6 +481,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Executes the express route circuit migration for a cross connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @action("migrateCircuit")
   @added(Versions.v2026_01_01)
@@ -475,6 +497,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Commits the express route circuit migration for a cross connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @action("commitCircuitMigration")
   @added(Versions.v2026_01_01)
@@ -490,6 +513,7 @@ interface ExpressRouteCrossConnections {
   /**
    * Rolls back the express route circuit migration for a cross connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ExpressRouteCrossConnections")
   @action("rollbackCircuitMigration")
   @added(Versions.v2026_01_01)

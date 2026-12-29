@@ -35,12 +35,14 @@ interface FrontendEndpoints {
   /**
    * Gets a Frontend endpoint with the specified name within the specified Front Door.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("FrontDoors")
   get is ArmResourceRead<FrontendEndpoint, Error = ErrorResponse>;
 
   /**
    * Lists all of the frontend endpoints within a Front Door.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   @tag("FrontDoors")
   listByFrontDoor is ArmResourceListByParent<
     FrontendEndpoint,
@@ -51,6 +53,7 @@ interface FrontendEndpoints {
   /**
    * Enables a frontendEndpoint for HTTPS traffic
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("FrontDoors")
   enableHttps is ArmResourceActionAsync<
@@ -65,6 +68,7 @@ interface FrontendEndpoints {
   /**
    * Disables a frontendEndpoint for HTTPS traffic
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("FrontDoors")
   disableHttps is ArmResourceActionAsync<

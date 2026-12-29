@@ -42,12 +42,14 @@ interface GraphQueryResources {
   /**
    * Get a single graph query by its resourceName.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses GraphQueryError for its error response."
   @tag("GraphQuery")
   get is ArmResourceRead<GraphQueryResource, Error = GraphQueryError>;
 
   /**
    * Create a new graph query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses GraphQueryError for its error response."
   @tag("GraphQuery")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     GraphQueryResource,
@@ -57,6 +59,7 @@ interface GraphQueryResources {
   /**
    * Updates a graph query that has already been added.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses GraphQueryError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     GraphQueryResource,
@@ -67,12 +70,14 @@ interface GraphQueryResources {
   /**
    * Delete a graph query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses GraphQueryError for its error response."
   @tag("GraphQuery")
   delete is ArmResourceDeleteSync<GraphQueryResource, Error = GraphQueryError>;
 
   /**
    * Get all graph queries defined within a specified subscription and resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses GraphQueryError for its error response."
   @tag("GraphQuery")
   list is ArmResourceListByParent<
     GraphQueryResource,
@@ -83,6 +88,7 @@ interface GraphQueryResources {
   /**
    * Get all graph queries defined within a specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses GraphQueryError for its error response."
   @tag("GraphQuery")
   listBySubscription is ArmListBySubscription<
     GraphQueryResource,

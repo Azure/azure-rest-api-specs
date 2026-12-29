@@ -2773,6 +2773,7 @@ model AFDDomainUpdatePropertiesParameters {
   /**
    * The name of the profile which holds the domain.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -2808,6 +2809,7 @@ model AFDDomainHttpsParameters {
   /**
    * Defines the source of the SSL certificate.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   certificateType: AfdCertificateType;
 
   /**
@@ -2871,6 +2873,7 @@ model AFDDomainMtlsParameters {
   /**
    * Supported scenarios for establishing mTLS connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   scenario: MtlsScenarioType;
 }
 
@@ -2932,6 +2935,7 @@ model AFDEndpointPropertiesUpdateParameters {
   /**
    * The name of the profile which holds the endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -3034,6 +3038,7 @@ model AFDOriginGroupUpdatePropertiesParameters {
   /**
    * The name of the profile which holds the origin group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -3169,6 +3174,7 @@ model AFDOriginUpdatePropertiesParameters {
   /**
    * The name of the origin group which contains this origin.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only origin group name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   originGroupName?: string;
 
@@ -3185,6 +3191,7 @@ model AFDOriginUpdatePropertiesParameters {
   /**
    * The value of the HTTP port. Must be between 1 and 65535.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(65535)
   @minValue(1)
   httpPort?: int32 = 80;
@@ -3192,6 +3199,7 @@ model AFDOriginUpdatePropertiesParameters {
   /**
    * The value of the HTTPS port. Must be between 1 and 65535.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @maxValue(65535)
   @minValue(1)
   httpsPort?: int32 = 443;
@@ -3235,6 +3243,7 @@ model AFDOriginUpdatePropertiesParameters {
   /**
    * Whether to enable certificate name check at origin level
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   enforceCertificateNameCheck?: boolean = true;
 
   /**
@@ -3340,6 +3349,7 @@ model RouteUpdatePropertiesParameters {
   /**
    * The name of the endpoint which holds the route.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only endpoint name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   endpointName?: string;
 
@@ -3366,6 +3376,7 @@ model RouteUpdatePropertiesParameters {
   /**
    * List of supported protocols for this route.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   supportedProtocols?: AFDEndpointProtocols[] = #[
     AFDEndpointProtocols.Http,
     AFDEndpointProtocols.Https
@@ -3384,16 +3395,19 @@ model RouteUpdatePropertiesParameters {
   /**
    * Protocol this rule will use when forwarding traffic to backends.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   forwardingProtocol?: ForwardingProtocol = ForwardingProtocol.MatchRequest;
 
   /**
    * whether this route will be linked to the default endpoint domain.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   linkToDefaultDomain?: LinkToDefaultDomain = LinkToDefaultDomain.Disabled;
 
   /**
    * Whether to automatically redirect HTTP traffic to HTTPS traffic. Note that this is a easy way to set up this rule and it will be the first rule that gets executed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   httpsRedirect?: HttpsRedirect = HttpsRedirect.Disabled;
 
   /**
@@ -3481,6 +3495,7 @@ model RuleSetProperties extends AFDStateProperties {
   /**
    * The name of the profile which holds the rule set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -3533,6 +3548,7 @@ model RuleUpdatePropertiesParameters {
   /**
    * The name of the rule set containing the rule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only rule set name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   ruleSetName?: string;
 
@@ -3556,6 +3572,7 @@ model RuleUpdatePropertiesParameters {
   /**
    * If this rule is a match should the rules engine continue running the remaining rules or stop. If not present, defaults to Continue.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   matchProcessingBehavior?: MatchProcessingBehavior = MatchProcessingBehavior.Continue;
 }
 
@@ -3602,6 +3619,7 @@ model SecurityPolicyProperties extends AFDStateProperties {
   /**
    * The name of the profile which holds the security policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -3619,6 +3637,7 @@ model SecurityPolicyPropertiesParameters {
   /**
    * The type of the Security policy to create.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type: SecurityPolicyType;
 }
 
@@ -3653,6 +3672,7 @@ model SecretProperties extends AFDStateProperties {
   /**
    * The name of the profile which holds the secret.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published response includes this read-only profile name; the rule also checks response-only properties."
   @visibility(Lifecycle.Read)
   profileName?: string;
 
@@ -3691,6 +3711,7 @@ model KeyGroupUpdatePropertiesParameters {
   /**
    * Names of UrlSigningKey type secret objects
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#[])
   keyReferences?: ResourceReference[];
 }
@@ -3813,6 +3834,7 @@ model DeploymentVersionChange {
 /**
  * Metrics Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model MetricsResponse {
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.
@@ -3868,6 +3890,7 @@ model Components1Gs0LlpSchemasMetricsresponsePropertiesSeriesItemsPropertiesData
 /**
  * Rankings Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model RankingsResponse {
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.
@@ -3916,6 +3939,7 @@ model RankingsResponseTablesPropertiesItemsMetricsItem {
 /**
  * Continents Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model ContinentsResponse {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -3941,6 +3965,7 @@ model ContinentsResponseCountryOrRegionsItem {
 /**
  * Resources Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model ResourcesResponse {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -3988,6 +4013,7 @@ model ResourcesResponseCustomDomainsItem {
 /**
  * Waf Metrics Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model WafMetricsResponse {
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.
@@ -4043,6 +4069,7 @@ model Components18OrqelSchemasWafmetricsresponsePropertiesSeriesItemsPropertiesD
 /**
  * Waf Rankings Response
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
 model WafRankingsResponse {
   // FIXME: (utcDateTime) Please double check that this is the correct type for your scenario.
@@ -4607,16 +4634,19 @@ model EndpointPropertiesUpdateParameters {
   /**
    * Indicates whether HTTP traffic is allowed on the endpoint. Default value is true. At least one protocol (HTTP or HTTPS) must be allowed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isHttpAllowed?: boolean = true;
 
   /**
    * Indicates whether HTTPS traffic is allowed on the endpoint. Default value is true. At least one protocol (HTTP or HTTPS) must be allowed.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isHttpsAllowed?: boolean = true;
 
   /**
    * Defines how CDN caches requests that include query strings. You can ignore any query strings when caching, bypass caching to prevent requests that contain query strings from being cached, or cache every request with a unique URL.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   queryStringCachingBehavior?: QueryStringCachingBehavior = QueryStringCachingBehavior.NotSet;
 
   /**
@@ -4737,6 +4767,7 @@ model EndpointPropertiesUpdateParametersDeliveryPolicy {
   /**
    * A list of the delivery rules.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @identifiers(#["name"])
   rules: DeliveryRule[];
 }

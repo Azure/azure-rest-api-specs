@@ -19,12 +19,14 @@ interface FrontendIPConfigurations {
   /**
    * Gets load balancer frontend IP configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   get is ArmResourceRead<FrontendIPConfiguration, Error = CloudError>;
 
   /**
    * Gets all the load balancer frontend IP configurations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("LoadBalancers")
   list is ArmResourceListByParent<
     FrontendIPConfiguration,

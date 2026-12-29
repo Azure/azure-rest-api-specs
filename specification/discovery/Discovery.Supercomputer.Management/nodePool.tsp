@@ -100,6 +100,7 @@ model NodePoolProperties {
   @minValue(1)
   maxNodeCount: int32;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The minimum number of nodes.")
   @minValue(0)
   @visibility(Lifecycle.Read, Lifecycle.Create, Lifecycle.Update)

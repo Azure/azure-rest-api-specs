@@ -16,6 +16,7 @@ namespace Microsoft.DesktopVirtualization;
  * Schema for ActiveSessionHostConfiguration properties.
  * @Introduced in 2023-11-01-preview
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ActiveSessionHostConfiguration resource does not expose the standard ARM LIST operation."
 @added(Versions.vLatestPreview)
 @parentResource(HostPool)
 @singleton("default")

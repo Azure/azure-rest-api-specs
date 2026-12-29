@@ -61,18 +61,21 @@ interface AppResiliencies {
   /**
    * Get container app resiliency policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get an application's resiliency policy.")
   get is AppResiliencyOps.Read<AppResiliency>;
 
   /**
    * Create or update container app resiliency policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Create or update an application's resiliency policy.")
   createOrUpdate is AppResiliencyOps.CreateOrUpdateSync<AppResiliency>;
 
   /**
    * Update container app resiliency policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @patch(#{ implicitOptionality: false })
   @summary("Update an application's resiliency policy.")
   update is AppResiliencyOps.CustomPatchSync<
@@ -83,12 +86,14 @@ interface AppResiliencies {
   /**
    * Delete container app resiliency policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete an application's resiliency policy.")
   delete is AppResiliencyOps.DeleteSync<AppResiliency>;
 
   /**
    * List container app resiliency policies.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List an application's resiliency policies.")
   list is AppResiliencyOps.List<
     AppResiliency,

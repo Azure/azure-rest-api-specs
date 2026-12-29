@@ -52,6 +52,7 @@ interface ManagedInstances {
       /**
        * The child resources to include in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing ManagedInstances.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -176,6 +177,7 @@ interface ManagedInstances {
   /**
    * Gets the collection of outbound network dependencies for the given managed instance.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ManagedInstances.listOutboundNetworkDependenciesByManagedInstance; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @list
   @get
@@ -241,6 +243,7 @@ interface ManagedInstances {
   /**
    * Get top resource consuming queries of a managed instance.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method ManagedInstances.listByManagedInstance; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @list
   @get

@@ -31,6 +31,7 @@ interface SharedGalleries {
   /**
    * Get a shared gallery by subscription id or tenant id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ComputeResourceRead<
     SharedGallery,
     Azure.ResourceManager.Foundations.SubscriptionBaseParameters
@@ -39,6 +40,7 @@ interface SharedGalleries {
   /**
    * List shared galleries by subscription id or tenant id.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ComputeResourceListByParent<
     SharedGallery,
     Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

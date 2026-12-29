@@ -16,6 +16,7 @@ namespace Microsoft.Network;
 /**
  * Firewall Policy Kubernetes Selector Group resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.firewallPolicy)
 @parentResource(FirewallPolicy)
 @added(Versions.v2025_09_01)
@@ -44,11 +45,13 @@ interface FirewallPolicyKubeSelectorGroups {
   /**
    * Gets the specified FirewallPolicyKubeSelectorGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<FirewallPolicyKubeSelectorGroup, Error = CloudError>;
 
   /**
    * Creates or updates the specified FirewallPolicyKubeSelectorGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     FirewallPolicyKubeSelectorGroup,
     Error = CloudError
@@ -57,6 +60,7 @@ interface FirewallPolicyKubeSelectorGroups {
   /**
    * Deletes the specified FirewallPolicyKubeSelectorGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<
     FirewallPolicyKubeSelectorGroup,
     Error = CloudError
@@ -65,6 +69,7 @@ interface FirewallPolicyKubeSelectorGroups {
   /**
    * Lists all FirewallPolicyKubeSelectorGroups in a FirewallPolicy resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     FirewallPolicyKubeSelectorGroup,
     Error = CloudError

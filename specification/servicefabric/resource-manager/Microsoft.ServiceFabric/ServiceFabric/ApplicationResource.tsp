@@ -57,6 +57,7 @@ interface ApplicationResources {
   /**
    * Get a Service Fabric application resource created or in the process of being created in the Service Fabric cluster resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Gets a Service Fabric application resource.")
   @tag("Application")
   get is ArmResourceRead<ApplicationResource, Error = ErrorModel>;
@@ -64,6 +65,7 @@ interface ApplicationResources {
   /**
    * Create or update a Service Fabric application resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "servicefabric is brownfield service with existing non-standard 202 response body"
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "servicefabric is brownfield service with existing non-standard response codes"
   @summary("Creates or updates a Service Fabric application resource.")
@@ -80,6 +82,8 @@ interface ApplicationResources {
   /**
    * Update a Service Fabric application resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "servicefabric is brownfield service with existing non-standard 202 response body"
   @summary("Updates a Service Fabric application resource.")
   @tag("Application")
@@ -98,6 +102,7 @@ interface ApplicationResources {
   /**
    * Delete a Service Fabric application resource with the specified name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Deletes a Service Fabric application resource.")
   @tag("Application")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -108,6 +113,7 @@ interface ApplicationResources {
   /**
    * Gets all application resources created or in the process of being created in the Service Fabric cluster resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @summary("Gets the list of application resources created in the specified Service Fabric cluster resource.")
   @tag("Application")
   list is ArmResourceListByParent<
@@ -176,6 +182,7 @@ model ApplicationResourceUpdateProperties {
   /**
    * The maximum number of nodes where Service Fabric will reserve capacity for this application. Note that this does not mean that the services of this application will be placed on all of those nodes. By default, the value of this property is zero and it means that the services can be placed on any node.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   maximumNodes?: int64 = 0;
 
@@ -207,6 +214,7 @@ model ApplicationUpgradePolicy {
   /**
    * If true, then processes are forcefully restarted during upgrade even when the code version has not changed (the upgrade only changes configuration or data).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   forceRestart?: boolean = false;
 
   /**
@@ -223,6 +231,7 @@ model ApplicationUpgradePolicy {
   /**
    * The mode used to monitor health during a rolling upgrade. The values are UnmonitoredAuto, UnmonitoredManual, and Monitored.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   upgradeMode?: RollingUpgradeMode = RollingUpgradeMode.Monitored;
 
   /**
@@ -283,6 +292,7 @@ model ArmApplicationHealthPolicy {
   /**
    * Indicates whether warnings are treated with the same severity as errors.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   considerWarningAsError?: boolean = false;
 
   /**
@@ -292,6 +302,7 @@ model ArmApplicationHealthPolicy {
    * The computation rounds up to tolerate one failure on small numbers of nodes. Default percentage is zero.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   maxPercentUnhealthyDeployedApplications?: int32 = 0;
 
   /**
@@ -315,6 +326,7 @@ model ArmServiceTypeHealthPolicy {
    * The maximum percentage of services allowed to be unhealthy before your application is considered in error.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   @maxValue(100)
   maxPercentUnhealthyServices?: int32 = 0;
@@ -323,6 +335,7 @@ model ArmServiceTypeHealthPolicy {
    * The maximum percentage of partitions per service allowed to be unhealthy before your application is considered in error.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   @maxValue(100)
   maxPercentUnhealthyPartitionsPerService?: int32 = 0;
@@ -331,6 +344,7 @@ model ArmServiceTypeHealthPolicy {
    * The maximum percentage of replicas per partition allowed to be unhealthy before your application is considered in error.
    *
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @minValue(0)
   @maxValue(100)
   maxPercentUnhealthyReplicasPerPartition?: int32 = 0;

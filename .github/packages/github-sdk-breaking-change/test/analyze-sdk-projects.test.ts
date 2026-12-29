@@ -114,12 +114,14 @@ describe("analyzeSdkProjects", () => {
       sdkLanguage: "Go",
       analysisWorkflowUrl: "https://github.com/owner/repo/actions/runs/123",
       status: "success",
+      HasUnsuppressedBreakingChange: false,
       projects: [
         {
           typespecProject: "specification/service/Widget.Service",
           sdkPackage: "armwidget",
           analysisStatus: "success",
           breakingChanges: [],
+          HasUnsuppressedBreakingChange: false,
         },
       ],
     });
@@ -195,17 +197,20 @@ describe("analyzeSdkProjects", () => {
                 category: "spec change",
                 resolution: "Restore old_model",
                 originBreaks: ["- Model property removed", "- Model constructor changed"],
+                suppressionStatus: "none",
               },
               {
                 breakingChange: "Property removed",
                 category: "spec change",
                 originBreaks: ["- Property removed"],
+                suppressionStatus: "partiallySuppressed",
               },
               {
                 breakingChange: "Model changed",
                 category: "other",
                 resolution: "",
                 originBreaks: ["- Model type changed"],
+                suppressionStatus: "suppressed",
               },
             ],
           },
@@ -235,6 +240,7 @@ describe("analyzeSdkProjects", () => {
         category: "spec change",
         suggestedFix: "Restore old_model",
         originBreaks: ["- Model property removed", "- Model constructor changed"],
+        suppressionStatus: "none",
       },
       {
         id: "83349090",
@@ -242,6 +248,7 @@ describe("analyzeSdkProjects", () => {
         category: "spec change",
         suggestedFix: "",
         originBreaks: ["- Property removed"],
+        suppressionStatus: "partiallySuppressed",
       },
       {
         id: "89118517",
@@ -249,9 +256,12 @@ describe("analyzeSdkProjects", () => {
         category: "other",
         suggestedFix: "",
         originBreaks: ["- Model type changed"],
+        suppressionStatus: "suppressed",
       },
     ];
     expect(artifact.projects[0].breakingChanges).toEqual(changes);
+    expect(artifact.projects[0].HasUnsuppressedBreakingChange).toBe(true);
+    expect(artifact.HasUnsuppressedBreakingChange).toBe(true);
     expect(core.summary.addRaw).toHaveBeenCalledWith(
       expect.stringContaining(
         [
@@ -271,6 +281,66 @@ describe("analyzeSdkProjects", () => {
     );
     expect(core.setFailed).not.toHaveBeenCalled();
   });
+
+  it.each([
+    ["suppressed", "suppressed", false, false],
+    ["none", "suppressed", true, false],
+    ["suppressed", "partiallySuppressed", false, true],
+  ] as const)(
+    "aggregates unsuppressed changes across projects with statuses %s and %s",
+    async (firstStatus, secondStatus, firstHasUnsuppressed, secondHasUnsuppressed) => {
+      for (const suppressionStatus of [firstStatus, secondStatus]) {
+        execFileMock
+          .mockResolvedValueOnce({ stdout: JSON.stringify({ result: "succeeded" }), stderr: "" })
+          .mockResolvedValueOnce({ stdout: JSON.stringify({ result: "succeeded" }), stderr: "" })
+          .mockResolvedValueOnce({
+            stdout: JSON.stringify({
+              result: {
+                hasBreakingChange: true,
+                breakingChanges: [
+                  {
+                    breakingChange: "Model changed",
+                    category: "spec change",
+                    originBreaks: ["Model property removed"],
+                    suppressionStatus,
+                  },
+                ],
+              },
+            }),
+            stderr: "",
+          });
+      }
+
+      await analyzeSdkProjects({
+        core,
+        localSdkRepositoryPath: sdkRepositoryPath,
+        specificationRepositoryPath,
+        typeSpecConfigPaths: [
+          "specification/service/Widget.Service/tspconfig.yaml",
+          "specification/other/Other.Service/tspconfig.yaml",
+        ],
+        pullNumber: 42,
+        sdkLanguage: "Go",
+        sdkRepoName: "azure-sdk-for-go",
+        analyzedSha: "a".repeat(40),
+        workflowUrl: "https://github.com/owner/repo/actions/runs/123",
+        resultFilePath,
+        azureSdkCliPath,
+      });
+
+      const artifact = AnalysisResultSchema.parse(
+        JSON.parse(await readFile(resultFilePath, "utf8")),
+      );
+      expect(artifact.projects.map((project) => project.HasUnsuppressedBreakingChange)).toEqual([
+        firstHasUnsuppressed,
+        secondHasUnsuppressed,
+      ]);
+      expect(artifact.HasUnsuppressedBreakingChange).toBe(
+        firstHasUnsuppressed || secondHasUnsuppressed,
+      );
+      expect(core.setFailed).not.toHaveBeenCalled();
+    },
+  );
 
   it("records skipped projects without the requested SDK language", async () => {
     generateTypeSpecMetadataMock.mockResolvedValue({
@@ -308,6 +378,7 @@ describe("analyzeSdkProjects", () => {
         sdkPackage: "",
         analysisStatus: "skipped",
         breakingChanges: [],
+        HasUnsuppressedBreakingChange: false,
       },
     ]);
     expect(core.summary.addRaw).toHaveBeenCalledWith(expect.stringContaining(message));
@@ -352,6 +423,7 @@ describe("analyzeSdkProjects", () => {
         sdkPackage: "",
         analysisStatus: "skipped",
         breakingChanges: [],
+        HasUnsuppressedBreakingChange: false,
       },
     ]);
     expect(core.summary.addRaw).toHaveBeenCalledWith(expect.stringContaining(message));

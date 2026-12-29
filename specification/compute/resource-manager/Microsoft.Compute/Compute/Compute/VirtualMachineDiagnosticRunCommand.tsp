@@ -57,6 +57,7 @@ interface VirtualMachineDiagnosticRunCommands {
       /**
        * The expand expression to apply on the operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VirtualMachineDiagnosticRunCommands.getByVirtualMachine.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -74,6 +75,7 @@ interface VirtualMachineDiagnosticRunCommands {
   /**
    * The operation to update the diagnostic run command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @added(Versions.v2026_04_01)
   @patch(#{ implicitOptionality: false })
   update is VirtualMachineDiagnosticRunCommandOps.CustomPatchAsync<
@@ -145,6 +147,7 @@ interface VirtualMachineScaleSetVMDiagnosticRunCommands {
       /**
        * The expand expression to apply on the operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing VirtualMachineScaleSetVMDiagnosticRunCommands.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -164,6 +167,7 @@ interface VirtualMachineScaleSetVMDiagnosticRunCommands {
   /**
    * The operation to update the VMSS VM diagnostic run command.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@typespec/http/patch-implicit-optional" "non-standard operations"
   @added(Versions.v2026_04_01)

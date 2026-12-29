@@ -188,11 +188,13 @@ interface VirtualNetworkApplianceCapabilities {
   /**
    * Gets the specified capability of a virtual network appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<VirtualNetworkApplianceCapability, Error = CloudError>;
 
   /**
    * Creates or updates a capability on a virtual network appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VirtualNetworkApplianceCapability,
     Error = CloudError
@@ -201,6 +203,7 @@ interface VirtualNetworkApplianceCapabilities {
   /**
    * Deletes the specified capability of a virtual network appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteWithoutOkAsync<
     VirtualNetworkApplianceCapability,
     Error = CloudError
@@ -209,6 +212,7 @@ interface VirtualNetworkApplianceCapabilities {
   /**
    * Gets all capabilities of a virtual network appliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     VirtualNetworkApplianceCapability,
     Error = CloudError

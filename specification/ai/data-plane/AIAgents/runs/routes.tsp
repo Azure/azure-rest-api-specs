@@ -49,6 +49,7 @@ namespace Azure.AI.Agents {
      * @param createRunOptions The details for the run to create.
      * @returns Information about the new thread run.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Runs.createRun; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -82,6 +83,7 @@ namespace Azure.AI.Agents {
      * @param threadId The ID of the thread to list runs from.
      * @returns The requested list of thread runs.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Runs.listRuns; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-names" "mirrored API responds with a container"
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
@@ -108,6 +110,7 @@ namespace Azure.AI.Agents {
      * @param runId    The ID of the run to retrieve information about.
      * @returns The requested information about the specified thread run.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Runs.getRun; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -134,6 +137,7 @@ namespace Azure.AI.Agents {
      * @param runId    The ID of the run to modify.
      * @returns Information about the modified run.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Runs.updateRun; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -163,6 +167,7 @@ namespace Azure.AI.Agents {
      * @param stream     If `true`, returns a stream of SSE events until the run terminates.
      * @returns Updated information about the run.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Runs.submitToolOutputsToRun; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
@@ -202,6 +207,7 @@ namespace Azure.AI.Agents {
      * @param runId    The ID of the run to cancel.
      * @returns Updated information about the cancelled run.
      */
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Runs.cancelRun; renaming it would change the client API."
     #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
     #suppress "@azure-tools/typespec-azure-core/no-operation-id" "non-standard operations"
     #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"

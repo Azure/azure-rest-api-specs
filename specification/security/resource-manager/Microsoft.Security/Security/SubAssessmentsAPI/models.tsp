@@ -43,21 +43,25 @@ union AssessedResourceType {
   /**
    * SqlServerVulnerability
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SqlServerVulnerability: "SqlServerVulnerability",
 
   /**
    * ContainerRegistryVulnerability
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ContainerRegistryVulnerability: "ContainerRegistryVulnerability",
 
   /**
    * ServerVulnerability
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ServerVulnerability: "ServerVulnerability",
 
   /**
    * ServerVulnerabilityAssessment
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ServerVulnerabilityAssessment: "ServerVulnerabilityAssessment",
 }
 

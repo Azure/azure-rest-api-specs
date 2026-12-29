@@ -70,6 +70,7 @@ enum Versions {
 /**
  * Lists all the operations supported by Microsoft.ProviderHub.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
 interface Operations
   extends Azure.ResourceManager.Legacy.Operations<
       ArmResponse<OperationsDefinitionArrayResponseWithContinuation>,

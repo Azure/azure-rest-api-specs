@@ -41,6 +41,7 @@ interface Operations {
   /**
    * Get the list of available Service Fabric resource provider API operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
   @summary("Lists all of the available Service Fabric resource provider API operations.")
   @route("/providers/Microsoft.ServiceFabric/operations")
   @get

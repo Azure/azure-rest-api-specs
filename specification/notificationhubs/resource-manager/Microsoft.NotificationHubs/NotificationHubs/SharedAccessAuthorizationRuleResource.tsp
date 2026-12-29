@@ -75,6 +75,7 @@ interface SharedAccessAuthorizationRuleResourceOps
       ResourceName = "NotificationHubAuthorizationRule"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SharedAccessAuthorizationRuleResource tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface SharedAccessAuthorizationRuleResources {
   /**
@@ -151,6 +152,7 @@ interface NamespaceOps
       ResourceName = "NotificationHubNamespaceAuthorizationRule"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SharedAccessAuthorizationRuleResource tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface Namespaces {
   /**

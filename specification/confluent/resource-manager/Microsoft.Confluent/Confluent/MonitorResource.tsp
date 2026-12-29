@@ -38,6 +38,7 @@ interface MonitorResources {
   /**
    * Gets a monitor and its configured Confluent log destination.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   get is ArmResourceRead<
     MonitorResource,
     Error = ResourceProviderDefaultErrorResponse
@@ -70,6 +71,7 @@ interface MonitorResources {
   /**
    * Lists the monitors configured under a Confluent organization.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
   listByOrganization is ArmResourceListByParent<
     MonitorResource,
     Error = ResourceProviderDefaultErrorResponse

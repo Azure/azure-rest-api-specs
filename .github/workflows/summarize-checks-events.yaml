@@ -1,0 +1,23 @@
+name: "Summarize Checks - Events"
+
+on:
+  pull_request:
+    types:
+      - labeled
+      - unlabeled
+      - opened
+      - synchronize
+      - reopened
+      - edited
+      - ready_for_review
+      - converted_to_draft
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-slim
+    steps:
+      # Fork PR workflows cannot write to the PR. The trusted "Summarize Checks" workflow_run
+      # consumer resolves the PR from GitHub's run metadata, not PR code or uploaded artifacts.
+      - run: echo "Refresh Summarize Checks from the trusted workflow."

@@ -13,6 +13,7 @@ namespace Microsoft.Storage;
 /**
  * Deleted storage account
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedAccount resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @parentResource(SubscriptionLocationResource)
 model DeletedAccount
@@ -30,6 +31,7 @@ interface DeletedAccounts {
   /**
    * Get properties of specified deleted account resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<
     DeletedAccount,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

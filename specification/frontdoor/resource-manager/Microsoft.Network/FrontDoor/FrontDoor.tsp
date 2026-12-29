@@ -33,11 +33,13 @@ interface FrontDoors {
   /**
    * Gets a Front Door with the specified Front Door name under the specified subscription and resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<FrontDoor, Error = ErrorResponse>;
 
   /**
    * Creates a new Front Door with a Front Door name under the specified subscription and resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -61,6 +63,7 @@ interface FrontDoors {
   /**
    * Deletes an existing Front Door with the specified parameters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     FrontDoor,
@@ -72,6 +75,7 @@ interface FrontDoors {
   /**
    * Lists all of the Front Doors within a resource group under a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByResourceGroup is ArmResourceListByParent<
     FrontDoor,
     Response = FrontDoorListResult,
@@ -81,6 +85,7 @@ interface FrontDoors {
   /**
    * Lists all of the Front Doors within an Azure subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmListBySubscription<
     FrontDoor,
     Response = FrontDoorListResult,
@@ -90,6 +95,7 @@ interface FrontDoors {
   /**
    * Validates the custom domain mapping to ensure it maps to the correct Front Door endpoint in DNS.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   validateCustomDomain is ArmResourceActionSync<
     FrontDoor,
     ValidateCustomDomainInput,
@@ -100,6 +106,7 @@ interface FrontDoors {
   /**
    * Removes a content from Front Door.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("purge")
   purgeContent is ArmResourceActionAsync<

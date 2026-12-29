@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * Public IP address resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @parentResource(NetworkInterface)
 @featureFile(Features.virtualNetwork)
 model PublicIPAddress is ResourceInstance<PublicIPAddressPropertiesFormat> {

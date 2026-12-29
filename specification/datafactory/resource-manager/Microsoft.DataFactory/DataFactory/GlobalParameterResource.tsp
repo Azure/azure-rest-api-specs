@@ -34,12 +34,14 @@ interface GlobalParameterResources {
   /**
    * Gets a Global parameter
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("globalParameters")
   get is ArmResourceRead<GlobalParameterResource, Error = CloudError>;
 
   /**
    * Creates or updates a Global parameter
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("globalParameters")
   createOrUpdate is ArmResourceCreateOrReplaceSync<
@@ -51,12 +53,14 @@ interface GlobalParameterResources {
   /**
    * Deletes a Global parameter
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("globalParameters")
   delete is ArmResourceDeleteSync<GlobalParameterResource, Error = CloudError>;
 
   /**
    * Lists Global parameters
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("globalParameters")
   listByFactory is ArmResourceListByParent<
     GlobalParameterResource,

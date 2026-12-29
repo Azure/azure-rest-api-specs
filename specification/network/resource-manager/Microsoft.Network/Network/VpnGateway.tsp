@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * VpnGateway Resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualWAN)
 model VpnGateway
   is TrackedResourceWithSettableIdOptionalLocationInstance<VpnGatewayProperties> {
@@ -84,12 +85,14 @@ interface VpnGateways {
   /**
    * Retrieves the details of a virtual wan vpn gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   get is ArmResourceRead<VpnGateway, Error = CloudError>;
 
   /**
    * Creates a virtual wan vpn gateway if it doesn't exist else updates the existing gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     VpnGateway,
@@ -99,6 +102,7 @@ interface VpnGateways {
   /**
    * Updates virtual wan vpn gateway tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("VpnGateways")
   @autoRoute
@@ -114,6 +118,7 @@ interface VpnGateways {
   /**
    * Deletes a virtual wan vpn gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @autoRoute
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -128,6 +133,7 @@ interface VpnGateways {
   /**
    * Lists all the VpnGateways in a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   listByResourceGroup is ArmResourceListByParent<
     VpnGateway,
@@ -138,6 +144,7 @@ interface VpnGateways {
   /**
    * Lists all the VpnGateways in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   list is ArmListBySubscriptionWithResourceName<
     VpnGateway,
@@ -149,6 +156,7 @@ interface VpnGateways {
   /**
    * Resets the primary of the vpn gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VpnGateways")
   @autoRoute
   reset is ArmResourceActionAsync<
@@ -170,6 +178,7 @@ interface VpnGateways {
   /**
    * Starts packet capture on vpn gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VpnGateways")
   @action("startpacketcapture")
   @autoRoute
@@ -188,6 +197,7 @@ interface VpnGateways {
   /**
    * Stops packet capture on vpn gateway in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VpnGateways")
   @action("stoppacketcapture")
   @autoRoute
@@ -206,6 +216,7 @@ interface VpnGateways {
   /**
    * Retrieves the details of a vpn connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{connectionName}")
   vpnConnectionsGet is VpnConnectionOps.ActionSync<
@@ -218,7 +229,9 @@ interface VpnGateways {
   /**
    * Creates a vpn connection to a scalable vpn gateway if it doesn't exist else updates the existing connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/invalid-final-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @put
   @Azure.Core.useFinalStateVia("azure-async-operation")
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{connectionName}")
@@ -239,6 +252,7 @@ interface VpnGateways {
   /**
    * Deletes a vpn connection.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @delete
   @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/vpnGateways/{gatewayName}/vpnConnections/{connectionName}")
   vpnConnectionsDelete is VpnConnectionOps.ActionAsync<
@@ -258,6 +272,7 @@ interface VpnGateways {
   /**
    * Starts packet capture on Vpn connection in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("startpacketcapture")
   @autoRoute
   vpnConnectionsStartPacketCapture is VpnConnection2Ops.ActionAsync<
@@ -275,6 +290,7 @@ interface VpnGateways {
   /**
    * Stops packet capture on Vpn connection in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @action("stoppacketcapture")
   @autoRoute
   vpnConnectionsStopPacketCapture is VpnConnection2Ops.ActionAsync<
@@ -292,6 +308,7 @@ interface VpnGateways {
   /**
    * Retrieves all vpn connections for a particular virtual wan vpn gateway.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   @get
   @action("vpnConnections")

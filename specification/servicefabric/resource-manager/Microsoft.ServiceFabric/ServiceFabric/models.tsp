@@ -84,6 +84,7 @@ model PatchProxyResource {
   /**
    * Metadata pertaining to creation and last modification of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   systemData?: Azure.ResourceManager.Foundations.SystemData;
 }
 

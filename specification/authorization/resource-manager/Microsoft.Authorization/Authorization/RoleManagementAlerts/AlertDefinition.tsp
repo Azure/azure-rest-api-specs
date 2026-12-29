@@ -32,6 +32,7 @@ interface AlertDefinitions {
   /**
    * Get the specified alert definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Extension.Read<
     Extension.ScopeParameter,
     AlertDefinition,
@@ -41,6 +42,7 @@ interface AlertDefinitions {
   /**
    * Gets alert definitions for a resource scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listForScope is Extension.ListByTarget<
     Extension.ScopeParameter,
     AlertDefinition,

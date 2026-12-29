@@ -3,13 +3,8 @@ import path from "node:path";
 import process from "node:process";
 import { parseArgs, type ParseArgsConfig } from "node:util";
 import { createAzdskRunner, getReleasePlanById } from "./release-plan.ts";
-import { resolveTypespecProjectPath, toStringValue } from "./sdk-workflow-common.ts";
-import type {
-  AzsdkRunner,
-  EnsureReleasePlanResult,
-  ReleasePlanData,
-  ReleasePlanDetails,
-} from "./types.ts";
+import { getReleasePlanArtifactInfo } from "./sdk-workflow-common.ts";
+import type { AzsdkRunner, ReleasePlanData, ReleasePlanDetails } from "./types.ts";
 
 interface RefreshSdkDetailsCliArgs {
   artifactFile: string;
@@ -100,18 +95,8 @@ export function runUpdateSdkDetails(
   const { readArtifact, runner } = deps;
 
   const artifactRaw = readArtifact(args.artifactFile);
-  const artifact = JSON.parse(artifactRaw) as EnsureReleasePlanResult;
-
-  const outcome = artifact.outcome;
-  const artifactReleasePlan = artifact.releasePlan;
-  const artifactPlanDetails = artifactReleasePlan?.release_plan_details;
-
-  const releasePlanId = toStringValue(artifactPlanDetails?.ReleasePlanId);
-  const workItemId = toStringValue(artifactPlanDetails?.WorkItemId) || releasePlanId;
-  const typespecProjectPath = resolveTypespecProjectPath(
-    artifactPlanDetails?.APISpecProjectPath ?? "",
-    args.workspace,
-  );
+  const { outcome, releasePlanId, workItemId, typespecProjectPath, selection } =
+    getReleasePlanArtifactInfo(artifactRaw, args.workspace);
 
   if (!shouldRunForOutcome(outcome) || !releasePlanId) {
     console.log(
@@ -147,7 +132,6 @@ export function runUpdateSdkDetails(
     throw new Error("SDK release type could not be determined from release plan details.");
   }
 
-  const selection = artifact.details;
   const targetArgs =
     "specCommitSha" in selection && selection.apiReleaseType !== "Private Preview"
       ? ["--spec-commit-sha", selection.specCommitSha, "--pull-request", selection.prUrl]
