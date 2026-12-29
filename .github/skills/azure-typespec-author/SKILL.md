@@ -72,7 +72,7 @@ Install `azure-typespec-sdk-naming` alongside this skill. Invoke it by name for 
 
 ## Steps
 
-> Analyze → Intake → Plan TypeSpec source → Client configuration unless opted out → Apply → Validate → Output reference links
+> Analyze → Intake → Plan TypeSpec source → Client configuration unless opted out → Apply → Validate → Output reference links → Offer assessment
 
 - [ ] Step 1 — Analyze project
 - [ ] Step 2 — Intake
@@ -81,6 +81,7 @@ Install `azure-typespec-sdk-naming` alongside this skill. Invoke it by name for 
 - [ ] Step 5 — Apply changes
 - [ ] Step 6 — Validate
 - [ ] Step 7 — Output reference links
+- [ ] Step 8 — Offer optional assessment
 
 ### Step 1: Analyze Project
 
@@ -121,6 +122,43 @@ See [validation.md](references/validation.md). Run 6.1.1 TypeSpec validation whe
 ### Step 7: Output Reference Links
 
 Output all referenced document URLs from the source plan in Step 3 and any client configuration plan in Step 4. This gives the user direct links to the documentation that informed the changes.
+
+### Step 8: Offer Optional Assessment
+
+After source changes, successful required validation, and reference output, follow
+this optional completion step. Do not offer or run assessment for planning-only,
+unchanged, cancelled, or blocked authoring work.
+
+Unless the user already chose assessment or Skip for these changes, ask exactly
+**"Would you like to quickly assess your changes?"** with **Run fast assessment
+(Recommended)** and **Skip** choices through the host's user-question tool, then
+wait. If no question tool is available, present the choices and wait. Explain that
+fast is read-only and covers REST compatibility, downstream SDK compatibility,
+and compiler-derived Documentation Completeness; Semantic analysis stays internal
+and Azure Guidelines is skipped, not passed. A recommendation is not consent.
+An SDK/client-configuration opt-out is not an assessment opt-out. Respect Skip
+without asking again or performing an alternative ad hoc review.
+
+On acceptance, **invoke `azure-typespec-assessment`** with the authored project
+scope and fast mode. Preserve an explicit full assessment request instead of
+offering or selecting fast. Even for a handoff-plan-only request, load that skill
+to obtain its coordinator command; never invent a replacement `git diff` workflow.
+Respect requests not to execute the planned command.
+
+Follow the assessment skill's independent baseline confirmation: reuse only an
+explicitly supplied assessment baseline, never infer it from the authoring branch,
+API version, or successful compilation. Without confirmation, ask for the baseline
+before any assessment preflight or Git operation. After confirmation, its
+coordinator is the first operational command. Assess the complete scoped Git
+comparison (merge-base through HEAD, staged, unstaged, and relevant untracked
+changes), not just the last edit/commit or unrelated projects.
+
+Follow its source association, guarded finalization, and served-report delivery,
+including the report URL and absolute `assessment.json` path. If the companion
+skill cannot be invoked, report the optional handoff as unavailable; do not invent
+findings or mark successful authoring validation as failed. Assessment never edits
+source. Remediate findings only at the user's request through the normal authoring
+workflow and its required validation, not an automatic edit/review loop.
 
 ## Reference Files
 
