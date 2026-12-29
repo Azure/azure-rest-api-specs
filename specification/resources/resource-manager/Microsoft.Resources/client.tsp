@@ -24,15 +24,6 @@ using Azure.ClientGenerator.Core.Legacy;
   Azure.ResourceManager.CommonTypes.Versions.v5
 );
 
-@client({
-  name: "ResourceManagementClient",
-  service: [DeploymentScriptsClient, Microsoft.Resources, DataBoundariesClient],
-  autoMergeService: true,
-})
-namespace ResourcesSdk {
-
-}
-
 @@clientName(
   DeploymentScriptsClient.DeploymentScript,
   "ArmDeploymentScript",
