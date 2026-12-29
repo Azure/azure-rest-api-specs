@@ -107,6 +107,7 @@ using Microsoft.ContainerService;
   "csharp"
 );
 @@clientName(BootstrapKubeletConfig.clusterFQDN, "clusterFqdn", "csharp");
+@@clientName(BootstrapKubeletConfig.caCertData, "CACertificateData", "csharp");
 @@clientName(
   UpgradeIssueType.APIBreakingChange,
   exact("ApiBreakingChange"),
@@ -157,6 +158,12 @@ using Microsoft.ContainerService;
 @@alternateType(
   ResourceSkuLocationInfo.location,
   Azure.Core.azureLocation,
+  "csharp"
+);
+@@alternateType(ResourceSku.locations, Azure.Core.azureLocation[], "csharp");
+@@alternateType(
+  ResourceSkuRestrictionInfo.locations,
+  Azure.Core.azureLocation[],
   "csharp"
 );
 @@clientName(UpgradeContext, "ContainerServiceUpgradeContext", "csharp");
@@ -384,7 +391,7 @@ using Microsoft.ContainerService;
 @@clientName(ManagedClusterAddonProfile.enabled, "IsEnabled", "csharp");
 @@clientName(ManagedClusterPodIdentityProfile.enabled, "IsEnabled", "csharp");
 @@clientName(WindowsGmsaProfile.enabled, "IsEnabled", "csharp");
-@@clientName(UpgradeGateSettings.enabled, "IsEnabled", "csharp");
+@@clientName(UpgradeGateSettings.enabled, "IsUpgradeGatingEnabled", "csharp");
 @@clientName(TimeSpan.start, "StartOn", "csharp");
 @@clientName(TimeSpan.end, "EndOn", "csharp");
 @@clientName(KubeletConfig.failSwapOn, "ShouldFailStartWithSwapOn", "csharp");
@@ -776,14 +783,10 @@ using Microsoft.ContainerService;
   "ManagedClusterLoadBalancerProperties",
   "csharp"
 );
-@@clientName(
-  LabelSelector,
-  "ManagedClusterLoadBalancerLabelSelector",
-  "csharp"
-);
+@@clientName(LabelSelector, "ManagedClusterLabelSelector", "csharp");
 @@clientName(
   LabelSelectorRequirement,
-  "ManagedClusterLoadBalancerLabelSelectorRequirement",
+  "ManagedClusterLabelSelectorRequirement",
   "csharp"
 );
 @@clientName(
@@ -1005,6 +1008,7 @@ using Microsoft.ContainerService;
   "csharp"
 );
 @@clientName(ManagedClusters.post, "ResolvePrivateLinkServiceId", "csharp");
+@@clientName(UpgradeInsights.generate, "GenerateUpgradeInsights", "csharp");
 
 @@clientName(
   Azure.ResourceManager.CommonTypes.DelegatedResource,
@@ -1768,6 +1772,12 @@ namespace Azure.ResourceManager.Models {
   "csharp"
 );
 @@clientName(HardEvictionThreshold, "KubeletHardEvictionThreshold", "csharp");
+@@clientName(SoftEvictionThreshold, "KubeletSoftEvictionThreshold", "csharp");
+@@clientName(
+  SoftEvictionGracePeriod,
+  "KubeletSoftEvictionGracePeriod",
+  "csharp"
+);
 @@clientName(KubeReserved, "KubeletReservedResources", "csharp");
 @@clientName(
   ManagedClusterHostedSystemProfile.systemNodeSubnetID,
