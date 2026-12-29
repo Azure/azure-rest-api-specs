@@ -64,10 +64,7 @@ suppressed below to keep the spec at parity with its ARM-reviewed design. The
 `PostResponseCodes` suppression preserves the exact response shapes of the
 already-shipped `Microsoft.Resources/SoftDelete` OpenAPI baseline (top-level
 deletedResources ops) and of the ARM-reviewed DeletedResourceGroups design
-(deletedResourceGroups ops added in 2026-10-01-preview). The
-`GuidUsage` suppression covers the intentional consequences of modeling deleted
-resource groups as a subscription-scoped resource keyed by the ARM-assigned GUID,
-each explained in its own `reason` below.
+(deletedResourceGroups ops added in 2026-10-01-preview).
 
 ```yaml
 directive:
@@ -90,25 +87,4 @@ directive:
       return, but adding those would diverge from the response contracts already
       released to customers and blessed in api-review; the impl-accurate response
       codes are deferred to a future api-version.
-```
-
-```yaml $(tag) == 'package-softdelete-2026-10'
-directive:
-  - suppress: GuidUsage
-    from: openapi.json
-    where:
-      - $.definitions["Azure.Core.uuid"].format
-      - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}"].*.parameters[*].format
-      - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/undelete"].*.parameters[*].format
-      - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/purge"].*.parameters[*].format
-      - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources"].*.parameters[*].format
-      - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources/{deletedResourceId}"].*.parameters[*].format
-      - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources/{deletedResourceId}/purge"].*.parameters[*].format
-    reason: >-
-      Applies only to the deletedResourceGroupId identifier (the
-      DeletedResourceGroupProperties.deletedResourceGroupId property via the shared
-      Azure.Core.uuid definition, and the deletedResourceGroupId path parameters).
-      It is the immutable GUID that ARM assigns to each soft-deleted resource group
-      instance and is the key of the tracking resource in the ARM-reviewed design,
-      not a customer-supplied name.
 ```

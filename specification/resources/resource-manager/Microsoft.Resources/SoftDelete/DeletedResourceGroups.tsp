@@ -41,9 +41,10 @@ union DeletedResourceGroupProvisioningState {
 /** Deleted resource group properties. */
 @added(Versions.v2026_10_01_preview)
 model DeletedResourceGroupProperties {
-  /** Unique identifier for the soft-deleted resource group. */
+  /** Unique identifier (GUID) of the soft-deleted resource group, assigned by ARM. */
   @visibility(Lifecycle.Read)
-  deletedResourceGroupId: uuid;
+  @pattern("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+  deletedResourceGroupId: string;
 
   /** Name of the original resource group before it was soft deleted. */
   @visibility(Lifecycle.Read)

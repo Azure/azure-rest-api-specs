@@ -956,11 +956,6 @@
       "type": "string",
       "description": "Represents an Azure geography region where supported resource providers live."
     },
-    "Azure.Core.uuid": {
-      "type": "string",
-      "format": "uuid",
-      "description": "Universally Unique Identifier"
-    },
     "DeleteOptionsDefinition": {
       "type": "object",
       "description": "A delete options response definition.",
@@ -1063,8 +1058,9 @@
       "description": "Deleted resource group properties.",
       "properties": {
         "deletedResourceGroupId": {
-          "$ref": "#/definitions/Azure.Core.uuid",
-          "description": "Unique identifier for the soft-deleted resource group.",
+          "type": "string",
+          "description": "Unique identifier (GUID) of the soft-deleted resource group, assigned by ARM.",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
           "readOnly": true
         },
         "originalResourceGroupName": {

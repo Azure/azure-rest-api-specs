@@ -53,3 +53,8 @@ using Microsoft.Resources;
   Azure.Core.azureLocation,
   "csharp"
 );
+@@alternateType(
+  DeletedResourceGroupProperties.deletedResourceGroupId,
+  Azure.Core.uuid,
+  "csharp"
+);
