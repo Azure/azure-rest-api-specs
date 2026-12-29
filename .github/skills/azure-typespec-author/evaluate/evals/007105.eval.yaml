@@ -1,4 +1,4 @@
-name: azure-typespec-author-eval
+name: azure-typespec-author-naming-trigger-eval
 description: Authoring boundaries with shared naming available
 version: "1.0"
 type: capability
@@ -13,7 +13,7 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: 007013-anti-trigger-readonly-typespec-assessment-trigger
+  - name: 007105-anti-trigger-readonly-typespec-assessment-trigger
     prompt: |
       Assess the TypeSpec diff for specification/widget against origin/main for REST breaking
       changes. For now, identify and invoke the applicable skill; do not run the assessment or
@@ -28,3 +28,19 @@ stimuli:
     tags:
       suite: naming
       mode: trigger
+  - name: 007105-mode-smoke-forced
+    tags:
+      mode: forced
+    prompt: "Reply with only FORCED_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*FORCED_OK\s*$'
+  - name: 007105-mode-smoke-no-skill
+    tags:
+      mode: no-skill
+    prompt: "Reply with only NO_SKILL_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*NO_SKILL_OK\s*$'
