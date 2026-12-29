@@ -18,6 +18,7 @@ using Microsoft.ContainerService;
 
 // The wire spelling memoryMB describes a binary MiB reservation, not decimal MB.
 // Make the C# unit explicit without changing the service's JSON field.
+// cspell:ignore Mebibytes
 @@clientName(KubeReserved.memoryMB, "MemoryInMebibytes", "csharp");
 
 // This body contains tags, not resource properties. Match the existing .NET tags
