@@ -432,6 +432,31 @@ export async function applyBacklogTriage(
       core.warning(`Leaving reopened issue ${issue.html_url} for human review.`);
       continue;
     }
+    if (decision.action === "resolved") {
+      const prUrl = new URL(decision.evidence[0]);
+      const pullNumber = Number(prUrl.pathname.split("/").at(-1));
+      const isLocalPull =
+        prUrl.origin === "https://github.com" &&
+        Number.isSafeInteger(pullNumber) &&
+        pullNumber > 0 &&
+        prUrl.pathname.toLowerCase() ===
+          `/${context.repo.owner}/${context.repo.repo}/pull/${pullNumber}`.toLowerCase();
+      const pull = isLocalPull
+        ? (
+            await github.rest.pulls
+              .get({ ...context.repo, pull_number: pullNumber })
+              .catch((error: unknown) => {
+                if (status(error) !== 404) throw error;
+              })
+          )?.data
+        : undefined;
+      if (!pull?.merged || pull.base.ref !== "main") {
+        const message = `Issue ${decision.number}: resolved requires a PR merged into main in this repository as the first evidence URL.`;
+        errors.push(message);
+        core.error(message);
+        continue;
+      }
+    }
     if (decision.duplicateOf !== undefined) {
       const { data: canonical } = await github.rest.issues.get({
         ...context.repo,

@@ -4,6 +4,12 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.Migrate;
 
+@@clientName(
+  Microsoft.Migrate,
+  "MigrateAssessmentProjectsMgmtClient",
+  "python"
+);
+
 // JavaScript SDK: use update-specific models for AssessmentProjectsOperations.update to exclude
 // server-side read-only fields (e.g. provisioningState, createdTimestamp, updatedTimestamp,
 // serviceEndpoint, privateEndpointConnections)
