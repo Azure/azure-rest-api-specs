@@ -68,6 +68,98 @@ using Microsoft.ManagedNetworkFabric;
   "csharp"
 );
 @@clientName(HydrationSource.lastSyncTime, "LastSyncedOn", "csharp");
+@@clientName(NetworkOperationalState, "VrfNetworkOperationalState", "csharp");
+@@clientName(NetworkBgpConfiguration, "VrfNetworkBgpConfiguration", "csharp");
+@@clientName(
+  NetworkBgpConfigurationPatch,
+  "VrfNetworkBgpConfigurationPatch",
+  "csharp"
+);
+@@clientName(
+  NetworkStaticRouteConfiguration,
+  "VrfNetworkStaticRouteConfiguration",
+  "csharp"
+);
+@@clientName(
+  DiagnosticsOperationType,
+  "NetworkFabricDiagnosticsOperationType",
+  "csharp"
+);
+@@clientName(PeeringType, "PublicConnectivityPeeringType", "csharp");
+@@clientName(TunnelType, "EdgeConnectorTunnelType", "csharp");
+@@clientName(CiscoAciConfig.tenant, "tenantName", "csharp");
+@@clientName(CiscoAciConfig.appProfile, "applicationProfileName", "csharp");
+@@clientName(PatchCiscoAciConfig.tenant, "tenantName", "csharp");
+@@clientName(
+  PatchCiscoAciConfig.appProfile,
+  "applicationProfileName",
+  "csharp"
+);
+@@clientName(
+  MultihopLabeledVpnConfig.remotePeAddress,
+  "remotePEAddress",
+  "csharp"
+);
+@@clientName(MultihopLabeledVpnConfig.remotePeAsn, "remotePEAsn", "csharp");
+@@clientName(
+  MultihopLabeledVpnConfigPatch.remotePeAddress,
+  "remotePEAddress",
+  "csharp"
+);
+@@clientName(
+  MultihopLabeledVpnConfigPatch.remotePeAsn,
+  "remotePEAsn",
+  "csharp"
+);
+@@clientName(UpdateAdministrativeState.force, "isForced", "csharp");
+@@clientName(RevokeServicePeerAttachmentRequest.force, "isForced", "csharp");
+@@clientName(NetworkBgpConfiguration.bfdEnabled, "isBfdEnabled", "csharp");
+@@clientName(NetworkBgpConfigurationPatch.bfdEnabled, "isBfdEnabled", "csharp");
+@@clientName(PeeringProperties.bfdEnabled, "isBfdEnabled", "csharp");
+@@clientName(PeeringPatchableProperties.bfdEnabled, "isBfdEnabled", "csharp");
+@@clientName(ServicePeerProperties.bfdEnabled, "isBfdEnabled", "csharp");
+@@clientName(ServicePeerProperties.systemManaged, "isSystemManaged", "csharp");
+@@clientName(VlanProperties.systemManaged, "isSystemManaged", "csharp");
+@@clientName(NetworkProperties.systemManaged, "isSystemManaged", "csharp");
+@@clientName(
+  RoutingDomainGrantLimits.managedNatEnabled,
+  "isManagedNatEnabled",
+  "csharp"
+);
+@@clientName(
+  PatchRoutingDomainGrantLimits.managedNatEnabled,
+  "isManagedNatEnabled",
+  "csharp"
+);
+@@clientName(NetworkDefinition.useDhcp, "isDhcpEnabled", "csharp");
+@@clientName(PatchNetworkDefinition.useDhcp, "isDhcpEnabled", "csharp");
+@@clientName(
+  AristaCloudVisionConfig.autoApproveChangeControls,
+  "isChangeControlAutoApprovalEnabled",
+  "csharp"
+);
+@@clientName(
+  PatchAristaCloudVisionConfig.autoApproveChangeControls,
+  "isChangeControlAutoApprovalEnabled",
+  "csharp"
+);
+@@clientName(Vlan, "NetworkFabricVlan", "csharp");
+@@clientName(VlanPatch, "NetworkFabricVlanPatch", "csharp");
+@@clientName(ControllerKind, "FabricControllerKind", "csharp");
+@@clientName(ControllerEndpoint, "FabricControllerEndpoint", "csharp");
+@@clientName(ControllerStatus, "FabricControllerStatus", "csharp");
+@@clientName(
+  FabricProperties.infrastructure,
+  "infrastructureConfiguration",
+  "csharp"
+);
+@@clientName(FabricProperties.tenant, "tenantConfiguration", "csharp");
+@@clientName(
+  FabricPatchableProperties.infrastructure,
+  "infrastructureConfiguration",
+  "csharp"
+);
+@@clientName(FabricPatchableProperties.tenant, "tenantConfiguration", "csharp");
 @@clientName(Network, "VrfNetwork", "csharp");
 @@clientName(NetworkPatch, "VrfNetworkPatch", "csharp");
 @@clientName(NetworkProperties, "VrfNetworkProperties", "csharp");
@@ -126,7 +218,7 @@ using Microsoft.ManagedNetworkFabric;
 @@clientName(Peering, "NetworkFabricPeering", "csharp");
 @@clientName(PeeringPatch, "NetworkFabricPeeringPatch", "csharp");
 @@clientName(PeeringKind, "VrfPeeringKind", "csharp");
-@@clientName(StaticRoute, "NetworkStaticRoute", "csharp");
+@@clientName(StaticRoute, "VrfNetworkStaticRoute", "csharp");
 @@clientName(NetworkDefinition.ipv4StartAddr, "IPv4StartAddress", "csharp");
 @@clientName(NetworkDefinition.ipv4EndAddr, "IPv4EndAddress", "csharp");
 @@clientName(NetworkDefinition.ipv6StartAddr, "IPv6StartAddress", "csharp");
@@ -181,10 +273,14 @@ using Microsoft.ManagedNetworkFabric;
   "InfrastructureVpnTunnels",
   "csharp"
 );
-@@clientName(ConnectivityConfig, "ConnectivityConfiguration", "csharp");
+@@clientName(
+  ConnectivityConfig,
+  "EdgeConnectorConnectivityConfiguration",
+  "csharp"
+);
 @@clientName(
   PatchConnectivityConfig,
-  "ConnectivityConfigurationPatch",
+  "EdgeConnectorConnectivityConfigurationPatch",
   "csharp"
 );
 @@clientName(
@@ -212,17 +308,25 @@ using Microsoft.ManagedNetworkFabric;
   "csharp"
 );
 @@clientName(ProxyConfigEntry, "ProxyConfigurationEntry", "csharp");
-@@clientName(TenantProxyConfig, "TenantProxyConfiguration", "csharp");
-@@clientName(InfrastructureConfig, "InfrastructureConfiguration", "csharp");
-@@clientName(TenantConfig, "TenantConfiguration", "csharp");
+@@clientName(TenantProxyConfig, "FabricTenantProxyConfiguration", "csharp");
+@@clientName(
+  InfrastructureConfig,
+  "FabricInfrastructureConfiguration",
+  "csharp"
+);
+@@clientName(TenantConfig, "FabricTenantConfiguration", "csharp");
 @@clientName(PatchProxyConfigEntry, "ProxyConfigurationEntryPatch", "csharp");
 @@clientName(
   PatchInfrastructureConfig,
-  "InfrastructureConfigurationPatch",
+  "FabricInfrastructureConfigurationPatch",
   "csharp"
 );
-@@clientName(PatchTenantProxyConfig, "TenantProxyConfigurationPatch", "csharp");
-@@clientName(PatchTenantConfig, "TenantConfigurationPatch", "csharp");
+@@clientName(
+  PatchTenantProxyConfig,
+  "FabricTenantProxyConfigurationPatch",
+  "csharp"
+);
+@@clientName(PatchTenantConfig, "FabricTenantConfigurationPatch", "csharp");
 @@clientName(
   PatchRoutingDomainGrantLimits,
   "RoutingDomainGrantLimitsPatch",
@@ -230,28 +334,32 @@ using Microsoft.ManagedNetworkFabric;
 );
 @@clientName(
   NetworkPlatformManagedConfig,
-  "NetworkPlatformManagedConfiguration",
+  "VrfNetworkPlatformManagedConfiguration",
   "csharp"
 );
 @@clientName(
   NetworkPlatformManagedConfigPatch,
-  "NetworkPlatformManagedConfigurationPatch",
+  "VrfNetworkPlatformManagedConfigurationPatch",
   "csharp"
 );
 @@clientName(
   NetworkUserManagedConfig,
-  "NetworkUserManagedConfiguration",
+  "VrfNetworkUserManagedConfiguration",
   "csharp"
 );
-@@clientName(NetworkCiscoAciConfig, "NetworkCiscoAciConfiguration", "csharp");
+@@clientName(
+  NetworkCiscoAciConfig,
+  "VrfNetworkCiscoAciConfiguration",
+  "csharp"
+);
 @@clientName(
   NetworkAristaCloudVisionConfig,
-  "NetworkAristaCloudVisionConfiguration",
+  "VrfNetworkAristaCloudVisionConfiguration",
   "csharp"
 );
 @@clientName(
   NetworkAristaCloudVisionConfigPatch,
-  "NetworkAristaCloudVisionConfigurationPatch",
+  "VrfNetworkAristaCloudVisionConfigurationPatch",
   "csharp"
 );
 @@clientName(
