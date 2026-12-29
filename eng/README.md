@@ -26,8 +26,11 @@ to PackageFeedProxy.
 jobs to send complete results from trusted runs to the existing eval dashboard. Its
 Azure Storage network policy is declared only in that entrypoint; the shared
 1ES redirect does not configure storage access for other pipelines. TypeSpec
-authoring benchmarks are not included. Shared publishing changes reach this repo
-through the normal `eng/common` sync.
+authoring and assessment benchmarks are not included; assessment uses its
+[dedicated pipeline](pipelines/azure-typespec-assessment.yml) for the required setup.
+Nightly discovery uses explicit skill-family globs in the entrypoint. Add matching
+globs there when onboarding another nightly skill. Shared publishing changes reach
+this repo through the normal `eng/common` sync.
 
 Before enabling publication, the pipeline owner must authorize the publisher's
 service connection and set `EvalStorageAccountName` with queue-time override
