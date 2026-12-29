@@ -3361,13 +3361,6 @@
             "$ref": "#/parameters/PutPreconditionHeaders.ifMatch"
           },
           {
-            "name": "whatIf",
-            "in": "query",
-            "description": "When true, validate the request without saving changes and return the proposed scenario with HTTP 200.\nValidation and precondition failures return the same errors as a normal PUT.\nWhen false or omitted, create or update the scenario.",
-            "required": false,
-            "type": "boolean"
-          },
-          {
             "name": "resource",
             "in": "body",
             "description": "Resource create parameters.",
@@ -3412,9 +3405,6 @@
           },
           "Update a scenario only when present, or return 412 when it does not exist": {
             "$ref": "./examples/Scenarios_CreateOrUpdate_UpdateOnly.json"
-          },
-          "Validate a proposed scenario without saving changes": {
-            "$ref": "./examples/Scenarios_CreateOrUpdate_WhatIf.json"
           }
         }
       },
@@ -4421,6 +4411,78 @@
           "final-state-via": "location"
         },
         "x-ms-long-running-operation": true
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/whatIf": {
+      "post": {
+        "operationId": "Scenarios_WhatIf",
+        "tags": [
+          "Scenarios"
+        ],
+        "description": "Validate a proposed scenario create or update without saving changes or triggering side effects.\nReturn the proposed scenario on success. Apply the same validation, preconditions, and errors as PUT.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "workspaceName",
+            "in": "path",
+            "description": "String that represents a Workspace resource name.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^<>%&:?#/\\\\]+$"
+          },
+          {
+            "name": "scenarioName",
+            "in": "path",
+            "description": "Name of the scenario.",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^<>%&:?#/\\\\]+$"
+          },
+          {
+            "$ref": "#/parameters/PutPreconditionHeaders.ifNoneMatch"
+          },
+          {
+            "$ref": "#/parameters/PutPreconditionHeaders.ifMatch"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "The content of the action request",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Scenario"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/Scenario"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Validate a proposed scenario without saving changes": {
+            "$ref": "./examples/Scenarios_WhatIf.json"
+          }
+        }
       }
     }
   },
