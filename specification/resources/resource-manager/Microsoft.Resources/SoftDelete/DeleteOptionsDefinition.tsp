@@ -14,6 +14,8 @@ namespace Microsoft.Resources;
 /**
  * A delete options response definition.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeleteOptionsDefinition resource does not expose the standard ARM LIST operation."
+@singleton("default")
 model DeleteOptionsDefinition
   is Azure.ResourceManager.ProxyResource<DeleteOptionsProperties> {
   ...ResourceNameParameter<
