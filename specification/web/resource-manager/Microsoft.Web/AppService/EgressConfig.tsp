@@ -20,6 +20,7 @@ namespace Microsoft.Web;
  * This is a proxy-only configuration singleton following the established pattern
  * of other config sub-resources (authsettingsV2, azurestorageaccounts).
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published EgressConfig resource does not expose the standard ARM LIST operation."
 @added(Versions.v2026_09_01)
 @singleton("egress")
 @parentResource(Site)

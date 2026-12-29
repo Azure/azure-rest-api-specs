@@ -89,6 +89,7 @@ interface WorkflowRunActionRepetitionDefinitionOps
       ResourceName = "WorkflowRunActionRepetition"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published WorkflowRunActionRepetitionDefinition tracked resource does not expose a PATCH/PUT operation."
 @tag("WorkflowRunActions")
 @armResourceOperations(#{ omitTags: true })
 interface WorkflowRunActionRepetitionDefinitions {
@@ -184,6 +185,7 @@ interface WorkflowRunActionScopeRepetitionOps
       ResourceName = "WorkflowRunActionScopeRepetition"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published WorkflowRunActionRepetitionDefinition tracked resource does not expose a PATCH/PUT operation."
 @tag("WorkflowRunActions")
 @armResourceOperations(#{ omitTags: true })
 interface WorkflowRunActionScopeRepetitions {

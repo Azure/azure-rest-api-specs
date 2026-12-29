@@ -65,6 +65,7 @@ interface PrivateLinkResourceDescriptions {
   /**
    * Gets the private link resources that need to be created for a service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("PrivateLinkResources")
   listByService is PrivateLinkResourceDescriptionOps.ListSinglePage<

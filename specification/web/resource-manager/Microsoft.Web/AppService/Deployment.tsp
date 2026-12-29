@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * User credentials used for publishing activity.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @parentResource(Site)
 model Deployment is Azure.ResourceManager.ProxyResource<DeploymentProperties> {
   ...ResourceNameParameter<
@@ -104,6 +105,7 @@ interface Deployments {
   /**
    * Description for List deployment log for specific deployment for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List deployment log for specific deployment for an app, or a deployment slot.")
   @get
@@ -195,6 +197,7 @@ interface DeploymentOperationGroup {
   /**
    * Description for List deployment log for specific deployment for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List deployment log for specific deployment for an app, or a deployment slot.")
   @get

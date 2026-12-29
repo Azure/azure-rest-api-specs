@@ -15,6 +15,7 @@ namespace Microsoft.EventHub;
 /**
  * Upgrade preferences for an Event Hubs Dedicated cluster.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published UpgradePreferences resource does not expose the standard ARM LIST operation."
 @added(Versions.v2026_07_01_preview)
 @singleton("default")
 @parentResource(Cluster)

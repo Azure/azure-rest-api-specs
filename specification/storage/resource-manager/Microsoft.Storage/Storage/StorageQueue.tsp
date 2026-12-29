@@ -12,6 +12,7 @@ using TypeSpec.OpenAPI;
 
 namespace Microsoft.Storage;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published StorageQueue resource does not expose the standard ARM LIST operation."
 @parentResource(QueueServiceProperties)
 model StorageQueue is Azure.ResourceManager.ProxyResource<QueueProperties> {
   ...ResourceNameParameter<

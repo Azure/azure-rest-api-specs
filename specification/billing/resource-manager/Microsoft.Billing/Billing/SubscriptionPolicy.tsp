@@ -13,6 +13,7 @@ namespace Microsoft.Billing;
 /**
  * A policy at subscription scope.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SubscriptionPolicy resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @subscriptionResource
 model SubscriptionPolicy

@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * The routing intent child resource of a Virtual hub.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualWAN)
 @parentResource(VirtualHub)
 model RoutingIntent is SubResourceInstance<RoutingIntentProperties> {

@@ -12,6 +12,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Base class for container with backup items. Containers with specific workloads are derived from this class.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ProtectionContainerResource resource does not expose the standard ARM LIST operation."
 @parentResource(BackupFabricResource)
 model ProtectionContainerResource is ProxyResource<ProtectionContainer> {
   ...ResourceNameParameter<
@@ -34,6 +35,7 @@ model ProtectionContainerResource is ProxyResource<ProtectionContainer> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectionContainerResource tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface ProtectionContainers {
   /**
@@ -148,11 +150,13 @@ interface ProtectionContainerOperationResultOps
       >>
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectionContainerResource tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface ProtectionContainerOperationResults {
   /**
    * Fetches the result of any operation on the container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 204 response."
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   get is ProtectionContainerOperationResultOps.Read<
     ProtectionContainerResource,

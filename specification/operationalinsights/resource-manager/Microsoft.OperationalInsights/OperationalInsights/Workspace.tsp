@@ -15,6 +15,7 @@ namespace Microsoft.OperationalInsights;
 /**
  * The top level Workspace resource container.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published Workspace resource does not expose the standard ARM LIST operation."
 model Workspace is Azure.ResourceManager.TrackedResource<WorkspaceProperties> {
   ...ResourceNameParameter<
     Resource = Workspace,
@@ -156,6 +157,7 @@ alias IntelligencePackOps = Azure.ResourceManager.Legacy.RoutedOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Workspace tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ allowStaticRoutes: true, omitTags: true })
 interface Workspaces {
   /**
@@ -236,6 +238,7 @@ interface Workspaces {
   /**
    * Gets the available service tiers for the workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("AvailableServiceTiers")
   @get
   @action("availableServiceTiers")
@@ -288,6 +291,7 @@ interface Workspaces {
   /**
    * Lists all the intelligence packs possible and whether they are enabled or disabled for a given workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("Workspaces")
   @tag("IntelligencePacks")
   @get
@@ -386,6 +390,7 @@ interface Workspaces {
   /**
    * Gets status of an ongoing purge operation.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   @tag("Workspaces")
   @autoRoute
   getPurgeStatus is PurgeOps.Read<

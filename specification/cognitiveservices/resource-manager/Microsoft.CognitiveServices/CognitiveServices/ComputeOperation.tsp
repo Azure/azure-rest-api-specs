@@ -16,6 +16,7 @@ namespace Microsoft.CognitiveServices;
 /**
  * The status of an async compute operation.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ComputeOperationStatus resource does not expose the standard ARM LIST operation."
 @added(Versions.v2026_01_15_preview)
 @removed(Versions.v2026_03_01)
 @added(Versions.v2026_03_15_preview)

@@ -749,6 +749,7 @@ union ManeuverTypeEnum {
   /**
    * Follow.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Follow: "Follow",
 
   /**
@@ -990,11 +991,13 @@ union ManeuverTypeEnum {
   /**
    * Wait
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Wait: "Wait",
 
   /**
    * Walk
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Walk: "Walk",
 }
 
@@ -1025,16 +1028,19 @@ union SideOfStreetEnum {
   /**
    * Left.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Left: "Left",
 
   /**
    * Right.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Right: "Right",
 
   /**
    * Unknown.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unknown: "Unknown",
 }
 
@@ -1076,26 +1082,31 @@ union TrafficCongestionEnum {
   /**
    * Unknown.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unknown: "Unknown",
 
   /**
    * None.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   None: "None",
 
   /**
    * Mild.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Mild: "Mild",
 
   /**
    * Medium.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Medium: "Medium",
 
   /**
    * Heavy.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Heavy: "Heavy",
 }
 

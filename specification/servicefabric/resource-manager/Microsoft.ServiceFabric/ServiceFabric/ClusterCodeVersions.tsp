@@ -73,6 +73,7 @@ interface ClusterVersionsOperationGroup {
   /**
    * Gets all available code versions for Service Fabric cluster resources by location.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @tag("ClusterVersion")
   @summary("Gets the list of Service Fabric cluster code versions available for the specified location.")
@@ -87,6 +88,7 @@ interface ClusterVersionsOperationGroup {
   /**
    * Gets all available code versions for Service Fabric cluster resources by environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorModel for its error response."
   @tag("ClusterVersion")
   @summary("Gets the list of Service Fabric cluster code versions available for the specified environment.")

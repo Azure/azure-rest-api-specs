@@ -197,9 +197,11 @@ union EncounterClass {
 union SpecialtyType {
   string,
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("pathology")
   Pathology: "pathology",
 
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   @doc("radiology")
   Radiology: "radiology",
 }

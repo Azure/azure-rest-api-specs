@@ -328,6 +328,7 @@ model LaunchBulkInstancesOperationListResult {
 // Routes: BulkActions interface (8 operations)
 // ============================================================
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published LocationBasedLaunchBulkInstancesOperation tracked resource does not expose a PATCH operation."
 @removed(Versions.`2026-06-06`)
 @added(Versions.`2026-07-06-preview`)
 @removed(Versions.`2026-09-06-preview`)

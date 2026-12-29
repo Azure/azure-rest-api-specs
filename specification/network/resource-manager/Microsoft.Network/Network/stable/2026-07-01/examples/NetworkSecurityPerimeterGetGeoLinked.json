@@ -1,0 +1,35 @@
+{
+  "parameters": {
+    "api-version": "2026-07-01",
+    "networkSecurityPerimeterName": "nsp2",
+    "resourceGroupName": "rg1",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "title": "Get a geo-linked Network Security Perimeter",
+  "responses": {
+    "200": {
+      "body": {
+        "name": "nsp2",
+        "type": "Microsoft.Network/networkSecurityPerimeters",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp2",
+        "location": "westus2",
+        "properties": {
+          "perimeterGuid": "00000000-0000-0000-0000-000000000004",
+          "provisioningState": "Succeeded",
+          "createMode": "GeoLinkedPerimeter",
+          "remotePerimeterId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp1"
+        },
+        "systemData": {
+          "createdAt": "2026-07-01T18:07:36.3446713Z",
+          "createdBy": "user",
+          "createdByType": "User",
+          "lastModifiedAt": "2026-07-01T18:07:36.3446713Z",
+          "lastModifiedBy": "user",
+          "lastModifiedByType": "User"
+        },
+        "tags": {}
+      }
+    }
+  },
+  "operationId": "NetworkSecurityPerimeters_Get"
+}

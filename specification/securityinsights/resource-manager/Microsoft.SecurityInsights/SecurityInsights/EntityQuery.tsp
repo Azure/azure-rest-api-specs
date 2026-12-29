@@ -48,6 +48,7 @@ interface EntityQueries {
   /**
    * Creates or updates the entity query.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is Azure.ResourceManager.Legacy.Extension.CreateOrReplaceSync<
     workspaceExternalResource,

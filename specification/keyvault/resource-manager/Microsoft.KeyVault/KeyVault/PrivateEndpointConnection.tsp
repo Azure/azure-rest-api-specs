@@ -46,11 +46,13 @@ model PrivateEndpointConnection
   etag?: Azure.Core.eTag;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published PrivateEndpointConnection tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface PrivateEndpointConnections {
   /**
    * Gets the specified private endpoint connection associated with the key vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     PrivateEndpointConnection,

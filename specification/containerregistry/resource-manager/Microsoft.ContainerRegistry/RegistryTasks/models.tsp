@@ -490,12 +490,14 @@ model RunRequest {
   /**
    * The type of the run request.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   type: string;
 
   /**
    * The value that indicates whether archiving is enabled for the run or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isArchiveEnabled?: boolean = false;
 
   /**
@@ -817,6 +819,7 @@ model RunUpdateParameters {
   /**
    * The value that indicates whether archiving is enabled or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isArchiveEnabled?: boolean;
 }
 
@@ -927,11 +930,13 @@ model TaskRunUpdateParameters {
   /**
    * The location of the resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   location?: string;
 
   /**
    * The ARM resource tags.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "For backward compatibility"
   tags?: Record<string>;
 }
@@ -1417,6 +1422,7 @@ model TaskStepUpdateParameters {
   /**
    * The type of the step.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   type: StepType;
 
   /**
@@ -1464,6 +1470,7 @@ model TimerTriggerUpdateParameters {
   /**
    * The current status of trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status?: TriggerStatus = TriggerStatus.Enabled;
 
   /**
@@ -1489,6 +1496,7 @@ model SourceTriggerUpdateParameters {
   /**
    * The current status of trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status?: TriggerStatus = TriggerStatus.Enabled;
 
   /**
@@ -1576,11 +1584,13 @@ model BaseImageTriggerUpdateParameters {
   /**
    * The current status of trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   status?: TriggerStatus = TriggerStatus.Enabled;
 
   /**
    * The name of the trigger.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: string;
 }
 

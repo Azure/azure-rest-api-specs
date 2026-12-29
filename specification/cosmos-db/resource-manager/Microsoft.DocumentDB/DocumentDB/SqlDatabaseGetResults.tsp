@@ -42,6 +42,7 @@ model SqlDatabaseGetResults
   identity?: ManagedServiceIdentity;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SqlDatabaseGetResults tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface SqlResources {
   /**
@@ -53,6 +54,7 @@ interface SqlResources {
    * Create or update an Azure Cosmos DB SQL database
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createUpdateSqlDatabase is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     SqlDatabaseGetResults,
     Request = SqlDatabaseCreateUpdateParameters,

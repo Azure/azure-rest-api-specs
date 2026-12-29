@@ -47,6 +47,7 @@ interface DataTransferJobs {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   create is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
     DataTransferJobGetResults,
     Request = CreateJobRequest,

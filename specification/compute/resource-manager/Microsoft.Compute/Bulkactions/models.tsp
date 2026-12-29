@@ -963,6 +963,7 @@ model GetOperationStatusResponse {
   results: Array<ResourceOperation>;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @added(Microsoft.Compute.Versions.`2026-08-06-preview`)
 @doc("The paged response for virtual machine operation statuses in a BulkCreateCustom operation.")
 model BulkCreateCustomOperationStatusListResult {

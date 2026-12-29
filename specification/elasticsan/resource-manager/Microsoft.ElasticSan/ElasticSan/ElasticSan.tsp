@@ -78,6 +78,7 @@ interface ElasticSans {
   /**
    * Gets the private link resources that need to be created for a elastic San.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("privateLinkResources")
   listByElasticSan is ArmResourceActionSync<

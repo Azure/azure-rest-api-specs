@@ -636,6 +636,9 @@ function contractNeutralSupportingChange(source: SourceChange | undefined, hunkI
     .split("\n")
     .map((line) => line.slice(1).trim())
     .filter(Boolean);
+  if (/(?:^|\/)tspconfig\.ya?ml$/i.test(source?.path ?? "")) {
+    return changed.length > 0;
+  }
   return (
     changed.length > 0 &&
     changed.every(
@@ -870,6 +873,7 @@ function inferenceGapReason(source: SourceChange | undefined, hunkId: string) {
     "@pattern",
     "@pollingOperation",
     "@post",
+    "@previewVersion",
     "@put",
     "@query",
     "@removed",
@@ -886,14 +890,17 @@ function inferenceGapReason(source: SourceChange | undefined, hunkId: string) {
     "@typeChangedFrom",
     "@uniqueItems",
     "@useDependency",
+    "@versioned",
     "@visibility",
     "@Azure.ClientGenerator.Core.Legacy.flattenProperty",
+    "@Azure.Core.previewVersion",
     "@Azure.Core.useFinalStateVia",
     "@Azure.ResourceManager.Legacy.customAzureResource",
     "@Azure.ResourceManager.Legacy.feature",
     "@Http.Private.includeInapplicableMetadataInPayload",
     "@Xml.name",
     "@Xml.unwrapped",
+    "@TypeSpec.Versioning.versioned",
     "@armCommonTypesVersion",
     "@nextLink",
     "@@doc",

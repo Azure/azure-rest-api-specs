@@ -65,6 +65,7 @@ interface KeyOps
       }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Key tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface Keys {
   /**
@@ -78,6 +79,7 @@ interface Keys {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createIfNotExist is KeyOps.CreateOrUpdateSync<
     Key,
     Request = KeyCreateParameters,
@@ -124,6 +126,7 @@ interface KeyOperationGroupOps
       }
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Key tracked resource does not expose a PATCH/PUT operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface KeyOperationGroup {

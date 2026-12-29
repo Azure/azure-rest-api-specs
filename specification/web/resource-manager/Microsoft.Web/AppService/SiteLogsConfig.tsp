@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Configuration of App Service site logs.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SiteLogsConfig resource does not expose the standard ARM LIST operation."
 @singleton("logs")
 @parentResource(Site)
 model SiteLogsConfig

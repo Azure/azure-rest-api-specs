@@ -13,6 +13,7 @@ namespace Microsoft.Storage;
 /**
  * Deleted storage account
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedAccount resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @parentResource(SubscriptionLocationResource)
 model DeletedAccount

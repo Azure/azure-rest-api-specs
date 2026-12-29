@@ -35,6 +35,7 @@ interface DataGenerationJobs {
    * Each trace job includes its effective settings. Conversation jobs preserve
    * `type: conversations`. Listing existing jobs does not require preview opt-in.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing list response contract for backward compatibility."
   @summary("List data generation jobs")
   @route("data_generation_jobs")
   @get

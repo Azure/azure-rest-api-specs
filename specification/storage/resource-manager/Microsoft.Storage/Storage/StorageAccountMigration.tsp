@@ -14,6 +14,7 @@ namespace Microsoft.Storage;
 /**
  * The parameters or status associated with an ongoing or enqueued storage account migration in order to update its current SKU or region.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published StorageAccountMigration resource does not expose the standard ARM LIST operation."
 @parentResource(StorageAccount)
 model StorageAccountMigration is Azure.ResourceManager.ProxyResource<
   StorageAccountMigrationProperties,

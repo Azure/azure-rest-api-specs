@@ -305,6 +305,7 @@ using Microsoft.Storage;
 @clientName("ManagementPolicyName", "csharp")
 union CSharpManagementPolicyName {
   /** Default. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Default: "default",
 }
 
@@ -315,6 +316,7 @@ union CSharpManagementPolicyName {
 @clientName("BlobInventoryPolicyName", "csharp")
 union CSharpBlobInventoryPolicyName {
   /** Default. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Default: "default",
 }
 

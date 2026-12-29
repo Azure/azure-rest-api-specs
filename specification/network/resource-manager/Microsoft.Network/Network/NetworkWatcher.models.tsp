@@ -13,6 +13,7 @@ namespace Microsoft.Network;
 /**
  * Network watcher in a resource group.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.networkWatcher)
 model NetworkWatcher is ResourceInstance<NetworkWatcherPropertiesFormat> {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-name-pattern" "The generic resource marker exposes this legacy resource name without a pattern."

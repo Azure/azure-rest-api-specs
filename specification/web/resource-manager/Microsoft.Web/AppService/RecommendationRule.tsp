@@ -13,6 +13,7 @@ namespace Microsoft.Web;
 /**
  * Represents a recommendation rule that the recommendation engine can perform.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published RecommendationRule resource does not expose the standard ARM LIST operation."
 model RecommendationRule
   is Azure.ResourceManager.ProxyResource<RecommendationRuleProperties> {
   ...ResourceNameParameter<

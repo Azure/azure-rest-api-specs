@@ -32,6 +32,7 @@ model SBTopic is Azure.ResourceManager.ProxyResource<SBTopicProperties> {
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SBTopic tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-core/casing-style" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
 @armResourceOperations
 @tag("Topics")

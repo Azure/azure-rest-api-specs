@@ -38,11 +38,13 @@ model WcfRelayNameParameter is ResourceNameParameter<
   NamePattern = ""
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published WcfRelay tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface WcfRelaysOps {
   /**
    * Returns the description for the specified WCF relay.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: This GET operation retains its existing 204 response."
   get is ArmResourceRead<
     WcfRelay,
     Response = ArmResponse<WcfRelay> | ArmNoContentResponse

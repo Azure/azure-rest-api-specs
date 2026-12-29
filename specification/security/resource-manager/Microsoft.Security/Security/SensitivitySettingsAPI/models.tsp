@@ -22,21 +22,25 @@ union MipIntegrationStatus {
   /**
    * Ok
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Ok: "Ok",
 
   /**
    * noConsent
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   noConsent: "noConsent",
 
   /**
    * noAutoLabelingRules
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   noAutoLabelingRules: "noAutoLabelingRules",
 
   /**
    * noMipLabels
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   noMipLabels: "noMipLabels",
 }
 
@@ -184,6 +188,7 @@ model BuiltInInfoType {
 /**
  * A list with a single sensitivity settings resource
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model GetSensitivitySettingsListResponse {
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @pageItems

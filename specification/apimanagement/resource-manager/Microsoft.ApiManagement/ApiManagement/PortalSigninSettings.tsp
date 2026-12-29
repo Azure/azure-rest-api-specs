@@ -14,6 +14,7 @@ namespace Microsoft.ApiManagement;
 /**
  * Sign-In settings for the Developer Portal.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PortalSigninSettings resource does not expose the standard ARM LIST operation."
 @singleton("signin")
 @parentResource(ApiManagementServiceResource)
 model PortalSigninSettings
@@ -82,6 +83,7 @@ interface SignInSettings {
    * Update Sign-In settings.
    */
   #deprecated "deprecated"
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     PortalSigninSettings,

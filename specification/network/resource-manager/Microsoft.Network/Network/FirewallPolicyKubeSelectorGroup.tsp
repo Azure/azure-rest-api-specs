@@ -16,6 +16,7 @@ namespace Microsoft.Network;
 /**
  * Firewall Policy Kubernetes Selector Group resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.firewallPolicy)
 @parentResource(FirewallPolicy)
 @added(Versions.v2025_09_01)

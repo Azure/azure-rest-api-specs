@@ -38,6 +38,7 @@ model PrivateEndpointConnection
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published PrivateEndpointConnection tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface PrivateEndpointConnections {
   /**
@@ -76,6 +77,7 @@ interface PrivateEndpointConnections {
   /**
    * Gets the private endpoint connections associated with the Cognitive Services account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     PrivateEndpointConnection,
     Response = ArmResponse<PrivateEndpointConnectionListResult>

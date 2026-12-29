@@ -581,12 +581,14 @@ interface MosaicsAssetsForPoints {
       /**
        * Longitude
        */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
       @path
       longitude: float32;
 
       /**
        * Latitude
        */
+      #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
       @path
       latitude: float32;
 

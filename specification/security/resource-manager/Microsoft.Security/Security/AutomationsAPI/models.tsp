@@ -21,66 +21,79 @@ union EventSource {
   /**
    * Assessments
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Assessments: "Assessments",
 
   /**
    * AssessmentsSnapshot
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AssessmentsSnapshot: "AssessmentsSnapshot",
 
   /**
    * SubAssessments
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SubAssessments: "SubAssessments",
 
   /**
    * SubAssessmentsSnapshot
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SubAssessmentsSnapshot: "SubAssessmentsSnapshot",
 
   /**
    * Alerts
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Alerts: "Alerts",
 
   /**
    * SecureScores
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SecureScores: "SecureScores",
 
   /**
    * SecureScoresSnapshot
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SecureScoresSnapshot: "SecureScoresSnapshot",
 
   /**
    * SecureScoreControls
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SecureScoreControls: "SecureScoreControls",
 
   /**
    * SecureScoreControlsSnapshot
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   SecureScoreControlsSnapshot: "SecureScoreControlsSnapshot",
 
   /**
    * RegulatoryComplianceAssessment
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RegulatoryComplianceAssessment: "RegulatoryComplianceAssessment",
 
   /**
    * RegulatoryComplianceAssessmentSnapshot
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   RegulatoryComplianceAssessmentSnapshot: "RegulatoryComplianceAssessmentSnapshot",
 
   /**
    * AttackPaths
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AttackPaths: "AttackPaths",
 
   /**
    * AttackPathsSnapshot
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AttackPathsSnapshot: "AttackPathsSnapshot",
 }
 
@@ -93,21 +106,25 @@ union PropertyType {
   /**
    * String
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   String: "String",
 
   /**
    * Integer
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Integer: "Integer",
 
   /**
    * Number
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Number: "Number",
 
   /**
    * Boolean
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Boolean: "Boolean",
 }
 
@@ -172,11 +189,13 @@ union SourceType {
   /**
    * Alert
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Alert: "Alert",
 
   /**
    * AttackPath
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AttackPath: "AttackPath",
 }
 

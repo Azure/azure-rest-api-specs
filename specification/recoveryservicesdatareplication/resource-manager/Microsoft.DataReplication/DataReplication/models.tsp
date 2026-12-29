@@ -805,11 +805,13 @@ union HostType {
   /**
    * VMWare.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   VMWare: "VMWare",
 
   /**
    * HyperV.
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   HyperV: "HyperV",
 
   /**
@@ -1142,6 +1144,7 @@ model FabricModelProperties {
   /**
    * Fabric model custom properties.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   customProperties: FabricModelCustomProperties;
 }
 

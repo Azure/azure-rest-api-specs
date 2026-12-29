@@ -43,6 +43,7 @@ interface MdeOnboardings {
   /**
    * The configuration or data needed to onboard the machine to MDE
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("MdeOnboarding")
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<

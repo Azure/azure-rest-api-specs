@@ -13,6 +13,7 @@ namespace Microsoft.KeyVault;
 /**
  * Deleted vault information with extended details.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeletedVault resource does not expose the standard ARM LIST operation."
 @subscriptionResource
 @parentResource(SubscriptionLocationResource)
 model DeletedVault

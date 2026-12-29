@@ -34,6 +34,7 @@ model DiagnosticServiceResource
 
 @doc("MQ Diagnostic Services Resource properties")
 model DiagnosticServiceProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The frequency at which the data will be exported.")
   @minValue(0)
   @maxValue(65535)
@@ -42,17 +43,21 @@ model DiagnosticServiceProperties {
   @doc("The details of Diagnostic Service Docker Image.")
   image: ContainerImage;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The format for the logs generated.")
   logFormat?: string = "json";
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The format for the logs generated.")
   logLevel?: string = "info";
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The maximum data stored in MiB.")
   @minValue(0)
   @maxValue(4294967295)
   maxDataStorageSize?: int64 = 16;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The port at which metrics is exposed.")
   @minValue(0)
   @maxValue(65535)
@@ -65,6 +70,7 @@ model DiagnosticServiceProperties {
   @doc("The status of the last operation.")
   provisioningState?: ProvisioningState;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Metric inactivity timeout.")
   @minValue(0)
   @maxValue(65535)

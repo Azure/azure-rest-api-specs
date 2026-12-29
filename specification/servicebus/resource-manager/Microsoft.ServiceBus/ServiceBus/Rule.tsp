@@ -30,6 +30,7 @@ model Rule is Azure.ResourceManager.ProxyResource<Ruleproperties> {
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published Rule tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface Rules {
   /**

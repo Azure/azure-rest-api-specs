@@ -99,6 +99,7 @@ interface VirtualMachineScaleSetVMSOps
       CloudError
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published VirtualMachineScaleSetVM tracked resource does not expose a PATCH operation."
 @armResourceOperations(#{ omitTags: true })
 @tag("VirtualMachineScaleSetVMs")
 interface VirtualMachineScaleSetVMS {
@@ -231,6 +232,7 @@ interface VirtualMachineScaleSetVMS {
   /**
    * Gets the status of a virtual machine from a VM scale set.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "For backward compatibility"

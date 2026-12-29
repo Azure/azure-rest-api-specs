@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * VpnServerConfiguration Resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualWAN)
 model VpnServerConfiguration
   is TrackedResourceWithSettableNameInstance<VpnServerConfigurationProperties> {

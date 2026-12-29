@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * A common class for general resource information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.networkGateway)
 model VirtualNetworkGatewayConnection is ResourceInstance<
   VirtualNetworkGatewayConnectionPropertiesFormat,
@@ -112,6 +113,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * The Put VirtualNetworkGatewayConnectionSharedKey operation sets the virtual network gateway connection shared key for passed virtual network gateway connection in the specified resource group through Network resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: connection shared key replacement uses its existing PUT action route."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGatewayConnections")
@@ -133,6 +135,7 @@ interface VirtualNetworkGatewayConnections {
   /**
    * The Get VirtualNetworkGatewayConnectionSharedKey operation retrieves information about the specified virtual network gateway connection shared key through Network resource provider.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("VirtualNetworkGatewayConnections")
   @get

@@ -13,6 +13,7 @@ interface AgentInvocations {
    * Retrieves the OpenAPI specification for an agent version's invocation contract.
    * Returns 404 if the agent does not expose an OpenAPI specification.
    */
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing getAgentInvocationOpenApiSpec response contract for backward compatibility."
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method AgentInvocations.getAgentInvocationOpenApiSpec; renaming it would change the client API."
   @summary("Get an agent invocation OpenAPI spec")
   @get

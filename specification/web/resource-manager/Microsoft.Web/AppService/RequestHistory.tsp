@@ -93,6 +93,7 @@ interface RequestHistoryOps
       ResourceName = "WebAppRequestHistory"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RequestHistory tracked resource does not expose a PATCH/PUT operation."
 @tag("WorkflowRunActions")
 @armResourceOperations(#{ omitTags: true })
 interface RequestHistories {

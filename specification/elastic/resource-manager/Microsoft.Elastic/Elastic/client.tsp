@@ -315,6 +315,7 @@ using Microsoft.Elastic;
 /**
  * Delete an existing Elastic monitor resource from your Azure subscription, removing its observability and monitoring capabilities.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ResourceProviderDefaultErrorResponse for its error response."
 op elasticMonitorResourcesDeleteForCsharp is Azure.ResourceManager.ArmResourceActionSync<
   ElasticMonitorResource,
   void,

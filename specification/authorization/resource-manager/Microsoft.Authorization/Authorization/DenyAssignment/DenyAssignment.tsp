@@ -191,6 +191,7 @@ interface DenyAssignments {
   /**
    * Gets a deny assignment by ID.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @tag("DenyAssignments")
   getById is DenyAssignmentIdByIdOps.Read<DenyAssignment>;
 }

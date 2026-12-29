@@ -17,9 +17,11 @@ model TcpReceiver {
 @doc("Receiver using UDP as transport protocol.")
 @removed(Microsoft.Monitor.Versions.v2026_04_01)
 model UdpReceiver is TcpReceiver {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("The encoding of the stream being received.")
   encoding?: StreamEncodingType = StreamEncodingType.nop;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Max read queue length.")
   @minValue(100)
   @maxValue(100000)
@@ -76,6 +78,7 @@ model JsonMapperSourceField {
 @doc("JsonArrayMapper destination field used to describe the field to which the parsed output will be written.")
 @removed(Microsoft.Monitor.Versions.v2026_04_01)
 model JsonMapperDestinationField {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Define the destination's element. The element is the body or the attributes of the message, to which the json array mapper will write the output map.")
   destination?: JsonMapperElement = JsonMapperElement.Attributes;
 

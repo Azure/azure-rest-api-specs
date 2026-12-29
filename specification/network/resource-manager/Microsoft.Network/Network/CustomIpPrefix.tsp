@@ -14,6 +14,7 @@ namespace Microsoft.Network;
 /**
  * Custom IP prefix resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema" "Back compat: Published Microsoft.Network resource schema defines 'id' as mutable."
 @featureFile(Features.virtualNetwork)
 model CustomIpPrefix is ResourceInstance<CustomIpPrefixPropertiesFormat> {
   #suppress "@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms" "Name kept for backward compatibility"

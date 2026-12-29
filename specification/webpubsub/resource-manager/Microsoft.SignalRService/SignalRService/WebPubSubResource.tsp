@@ -135,6 +135,7 @@ interface WebPubSubResources {
   /**
    * List all available skus of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @get
   @action("skus")
   listSkus is ArmResourceActionSync<

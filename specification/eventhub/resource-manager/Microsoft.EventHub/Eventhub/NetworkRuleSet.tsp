@@ -59,6 +59,7 @@ alias NetworkRuleSetsOps = Azure.ResourceManager.Legacy.LegacyOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published NetworkRuleSet tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "This resource does not support a DELETE operation as defined in the original OpenAPI specification."
 @armResourceOperations
 interface NetworkRuleSets {
@@ -82,6 +83,7 @@ interface NetworkRuleSets {
   /**
    * Gets NetworkRuleSet for a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listNetworkRuleSet is NetworkRuleSetsOps.ListSinglePage<
     NetworkRuleSet,

@@ -42,6 +42,7 @@ interface Subscriptions {
   /**
    * Update an existing event subscription of a namespace topic.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Update event subscription of a namespace topic.")
   @Azure.Core.useFinalStateVia("azure-async-operation")

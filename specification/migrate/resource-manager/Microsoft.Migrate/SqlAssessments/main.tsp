@@ -10,6 +10,7 @@ import "./SqlApiVersions.tsp";
 
 // Add Sql Assessment service routes here.
 import "./sqlasmroutes.tsp";
+import "./client.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.Rest;

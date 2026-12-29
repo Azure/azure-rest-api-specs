@@ -183,6 +183,7 @@ model DataPointBase {
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance"
 @doc("Defines the data point properties.")
 model DataPoint extends DataPointBase {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("An indication of how the data point should be mapped to OpenTelemetry.")
   @added(Versions.v2024_09_01_preview)
   observabilityMode?: DataPointObservabilityMode = DataPointObservabilityMode.None;
@@ -259,6 +260,7 @@ model EventBase {
 #suppress "@azure-tools/typespec-azure-core/composition-over-inheritance"
 @doc("Defines the event properties.")
 model Event extends EventBase {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("An indication of how the event should be mapped to OpenTelemetry.")
   @added(Versions.v2024_09_01_preview)
   observabilityMode?: EventObservabilityMode = EventObservabilityMode.None;

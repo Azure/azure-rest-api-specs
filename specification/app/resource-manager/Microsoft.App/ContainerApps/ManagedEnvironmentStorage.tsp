@@ -60,6 +60,7 @@ interface ManagedEnvironmentsStorages {
   /**
    * Get all storages for a managedEnvironment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all storages for a managedEnvironment.")
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<

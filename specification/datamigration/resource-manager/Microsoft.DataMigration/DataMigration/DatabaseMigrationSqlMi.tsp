@@ -13,6 +13,7 @@ namespace Microsoft.DataMigration;
 /**
  * Database Migration Resource for SQL Managed Instance.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DatabaseMigrationSqlMi resource does not expose the standard ARM LIST operation."
 model DatabaseMigrationSqlMi
   is Azure.ResourceManager.ProxyResource<DatabaseMigrationPropertiesSqlMi> {
   ...ResourceNameParameter<
