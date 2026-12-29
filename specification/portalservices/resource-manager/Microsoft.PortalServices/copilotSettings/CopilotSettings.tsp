@@ -7,6 +7,7 @@ namespace Microsoft.PortalServices;
 // For more information about the proxy vs tracked, see https://armwiki.azurewebsites.net/rp_onboarding/tracked_vs_proxy_resources.html?q=proxy%20resource
 // For more information about tenant resources, see https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type#tenant-resources
 // For more inforamtion about singleton resources, see https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type#singleton-resource
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published CopilotSettingsResource resource does not expose the standard ARM LIST operation."
 @doc("The copilot settings tenant resource definition.")
 @singleton
 @tenantResource

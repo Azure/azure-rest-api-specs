@@ -32,16 +32,19 @@ model MigrationConfigProperties
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published MigrationConfigProperties tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface MigrationConfigs {
   /**
    * Retrieves Migration Config
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<MigrationConfigProperties, Error = ErrorResponse>;
 
   /**
    * Creates Migration configuration and starts migration of entities from Standard to Premium namespace
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   createAndStartMigration is ArmResourceCreateOrReplaceAsync<
     MigrationConfigProperties,
     LroHeaders = ArmLroLocationHeader<FinalResult = MigrationConfigProperties> &
@@ -52,6 +55,7 @@ interface MigrationConfigs {
   /**
    * Deletes a MigrationConfiguration
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<
     MigrationConfigProperties,
     Error = ErrorResponse
@@ -60,6 +64,7 @@ interface MigrationConfigs {
   /**
    * Gets all migrationConfigurations
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<
     MigrationConfigProperties,
     Response = ArmResponse<MigrationConfigListResult>,
@@ -68,6 +73,8 @@ interface MigrationConfigs {
   /**
    * This operation Completes Migration of entities by pointing the connection strings to Premium namespace and any entities created after the operation will be under Premium Namespace. CompleteMigration operation will fail when entity migration is in-progress.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published MigrationConfigs_CompleteMigration POST response is HTTP 200 without a body."
   @action("upgrade")
   completeMigration is ArmResourceActionSync<
     MigrationConfigProperties,
@@ -79,6 +86,8 @@ interface MigrationConfigs {
   /**
    * This operation reverts Migration
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published MigrationConfigs_Revert POST response is HTTP 200 without a body."
   revert is ArmResourceActionSync<
     MigrationConfigProperties,
     void,

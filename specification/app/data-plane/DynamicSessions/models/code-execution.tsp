@@ -93,12 +93,15 @@ union CodeInputType {
   string,
 
   /** Inline. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   inline: "Inline",
 
   /** InlineBase64. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   inlineBase64: "InlineBase64",
 
   /** InlineText. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   inlineText: "InlineText",
 }
 
@@ -107,8 +110,10 @@ union ExecutionType {
   string,
 
   /** Synchronous */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   synchronous: "Synchronous",
 
   /** Asynchronous */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   asynchronous: "Asynchronous",
 }

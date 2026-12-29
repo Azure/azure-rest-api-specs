@@ -41,7 +41,8 @@ model SqlStoredProcedureGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SqlStoredProcedureGetResults tracked resource does not expose a PATCH operation."
+@armResourceOperations
 interface SqlStoredProcedureGetResultsOperationGroup {
   /**
    * Gets the SQL storedProcedure under an existing Azure Cosmos DB database account.
@@ -52,6 +53,7 @@ interface SqlStoredProcedureGetResultsOperationGroup {
    * Create or update an Azure Cosmos DB SQL storedProcedure
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createUpdateSqlStoredProcedure is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     SqlStoredProcedureGetResults,
     Request = SqlStoredProcedureCreateUpdateParameters,
@@ -74,6 +76,7 @@ interface SqlStoredProcedureGetResultsOperationGroup {
   /**
    * Lists the SQL storedProcedure under an existing Azure Cosmos DB database account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listSqlStoredProcedures is ArmResourceListByParent<
     SqlStoredProcedureGetResults,
     Response = ArmResponse<SqlStoredProcedureListResult>,

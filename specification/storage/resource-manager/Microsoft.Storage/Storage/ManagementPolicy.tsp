@@ -14,6 +14,7 @@ namespace Microsoft.Storage;
 /**
  * The Get Storage Account ManagementPolicies operation response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ManagementPolicy resource does not expose the standard ARM LIST operation."
 @parentResource(StorageAccount)
 @singleton
 model ManagementPolicy
@@ -58,11 +59,13 @@ interface ManagementPolicies {
   /**
    * Gets the managementpolicy associated with the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ManagementPolicyOps.Read<ManagementPolicy>;
 
   /**
    * Sets the managementpolicy to the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   createOrUpdate is ManagementPolicyOps.CreateOrUpdateSync<
     ManagementPolicy,
@@ -72,6 +75,7 @@ interface ManagementPolicies {
   /**
    * Deletes the managementpolicy associated with the specified storage account.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ManagementPolicyOps.DeleteSync<ManagementPolicy>;
 }
 

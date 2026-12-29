@@ -14,6 +14,7 @@ namespace Microsoft.AppConfiguration;
 /**
  * The key-value resource along with all resource properties.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published KeyValue resource does not expose the standard ARM LIST operation."
 @parentResource(ConfigurationStore)
 model KeyValue is Azure.ResourceManager.ProxyResource<KeyValueProperties> {
   ...ResourceNameParameter<

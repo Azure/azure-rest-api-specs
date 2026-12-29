@@ -861,6 +861,7 @@ model DomainPatchResourceProperties {
   /**
    * <code>true</code> if the domain should be automatically renewed; otherwise, <code>false</code>.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   autoRenew?: boolean = true;
 
   /**

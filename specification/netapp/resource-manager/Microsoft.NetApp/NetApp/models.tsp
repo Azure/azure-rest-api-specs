@@ -278,6 +278,8 @@ union KeySource {
 @added(Versions.v2026_08_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
+@removed(Versions.v2026_10_01)
+@added(Versions.v2026_10_15_preview)
 union ElasticKeySource {
   string,
 
@@ -722,6 +724,7 @@ model UsageProperties {
 /**
  * Provides region specific information.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "For backward compatibility"
 model RegionInfo {
   /**

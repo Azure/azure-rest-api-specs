@@ -370,18 +370,21 @@ model PatchExtensionProperties {
   /**
    * Flag to note if this extension participates in auto upgrade of minor version, or not.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   autoUpgradeMinorVersion?: boolean = true;
 
   /**
    * The upgrade mode for auto upgrade.
    * The default is "compatible".
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v2025_03_01)
   autoUpgradeMode?: AutoUpgradeMode = AutoUpgradeMode.compatible;
 
   /**
    * ReleaseTrain this extension participates in for auto-upgrade (e.g. Stable, Preview, etc.) - only if autoUpgradeMinorVersion is 'true'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   releaseTrain?: string = "Stable";
 
   /**

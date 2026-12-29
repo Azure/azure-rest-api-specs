@@ -33,11 +33,13 @@ interface Zones {
   /**
    * Gets a DNS zone. Retrieves the zone properties, but not the record sets within the zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<Zone, Error = CloudError>;
 
   /**
    * Creates or updates a DNS zone. Does not modify DNS records within the zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Zone,
     Parameters = {
@@ -61,6 +63,7 @@ interface Zones {
   /**
    * Updates a DNS zone. Does not modify DNS records within the zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     Zone,
@@ -79,6 +82,7 @@ interface Zones {
   /**
    * Deletes a DNS zone. WARNING: All DNS records in the zone will also be deleted. This operation cannot be undone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     Zone,
@@ -100,6 +104,7 @@ interface Zones {
   /**
    * Lists the DNS zones within a resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     Zone,
     Parameters = {
@@ -115,6 +120,7 @@ interface Zones {
   /**
    * Lists the DNS zones in all resource groups in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @segment("dnszones")
   list is ArmListBySubscription<
     Zone,
@@ -131,6 +137,7 @@ interface Zones {
   /**
    * Lists all record sets in a DNS zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
   @action("recordsets")
@@ -158,6 +165,7 @@ interface Zones {
   /**
    * Lists all record sets in a DNS zone.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @get
   @list

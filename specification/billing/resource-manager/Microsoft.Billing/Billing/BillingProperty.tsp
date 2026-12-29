@@ -13,6 +13,7 @@ namespace Microsoft.Billing;
 /**
  * A billing property.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published BillingProperty resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @subscriptionResource
 model BillingProperty
@@ -64,12 +65,14 @@ alias BillingPropertyGetParameters = {
   /**
    * A flag that specifies whether or not to include billing country.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing BillingPropertyGetParameters.includeBillingCountry retains the includeBillingCountry query parameter for GET operations; preserve wire compatibility."
   @query("includeBillingCountry")
   includeBillingCountry?: boolean = false;
 
   /**
    * A flag that specifies whether or not to include transition status for billing accounts with agreement type Microsoft Customer Agreement.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing BillingPropertyGetParameters.includeTransitionStatus retains the includeTransitionStatus query parameter for GET operations; preserve wire compatibility."
   @query("includeTransitionStatus")
   includeTransitionStatus?: boolean = false;
 };

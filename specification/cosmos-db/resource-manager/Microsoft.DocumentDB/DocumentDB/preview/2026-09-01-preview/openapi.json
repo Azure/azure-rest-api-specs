@@ -43,6 +43,135 @@
       "name": "Operations"
     },
     {
+      "name": "ChaosFaultResources"
+    },
+    {
+      "name": "DatabaseAccounts"
+    },
+    {
+      "name": "CopyJobs"
+    },
+    {
+      "name": "GraphResources"
+    },
+    {
+      "name": "SqlResources"
+    },
+    {
+      "name": "ThroughputSettingsGetResultsOperationGroup"
+    },
+    {
+      "name": "SqlResourcesThroughputSettingsGetResultsOperationGroup"
+    },
+    {
+      "name": "MongoDBResources"
+    },
+    {
+      "name": "MongoDBResourcesThroughputSettingsGetResultsOperationGroup"
+    },
+    {
+      "name": "TableResources"
+    },
+    {
+      "name": "CassandraResources"
+    },
+    {
+      "name": "CassandraResourcesThroughputSettingsGetResultsOperationGroup"
+    },
+    {
+      "name": "ViewCassandraResourcesThroughputSettingsGetResultsOperationGroup"
+    },
+    {
+      "name": "GremlinResources"
+    },
+    {
+      "name": "GremlinResourcesThroughputSettingsGetResultsOperationGroup"
+    },
+    {
+      "name": "ClientEncryptionKeyGetResultsOperationGroup"
+    },
+    {
+      "name": "SqlContainerGetResultsOperationGroup"
+    },
+    {
+      "name": "SqlStoredProcedureGetResultsOperationGroup"
+    },
+    {
+      "name": "SqlUserDefinedFunctionGetResultsOperationGroup"
+    },
+    {
+      "name": "SqlTriggerGetResultsOperationGroup"
+    },
+    {
+      "name": "SqlRoleDefinitionGetResultsOperationGroup"
+    },
+    {
+      "name": "SqlRoleAssignmentGetResultsOperationGroup"
+    },
+    {
+      "name": "MongoDBDatabaseGetResultsOperationGroup"
+    },
+    {
+      "name": "MongoDBCollectionGetResultsOperationGroup"
+    },
+    {
+      "name": "MongoRoleDefinitionGetResultsOperationGroup"
+    },
+    {
+      "name": "MongoUserDefinitionGetResultsOperationGroup"
+    },
+    {
+      "name": "TableGetResultsOperationGroup"
+    },
+    {
+      "name": "TableRoleDefinitionResources"
+    },
+    {
+      "name": "TableRoleAssignmentResources"
+    },
+    {
+      "name": "CassandraKeyspaceGetResultsOperationGroup"
+    },
+    {
+      "name": "CassandraTableGetResultsOperationGroup"
+    },
+    {
+      "name": "CassandraViewGetResultsOperationGroup"
+    },
+    {
+      "name": "CassandraRoleDefinitionResources"
+    },
+    {
+      "name": "CassandraRoleAssignmentResources"
+    },
+    {
+      "name": "GremlinDatabaseGetResultsOperationGroup"
+    },
+    {
+      "name": "GremlinGraphGetResultsOperationGroup"
+    },
+    {
+      "name": "GremlinRoleDefinitionResources"
+    },
+    {
+      "name": "GremlinRoleAssignmentResources"
+    },
+    {
+      "name": "LocationGetResults"
+    },
+    {
+      "name": "DataTransferJobs"
+    },
+    {
+      "name": "ClusterResources"
+    },
+    {
+      "name": "GarnetClusters"
+    },
+    {
+      "name": "DataCenterResources"
+    },
+    {
       "name": "NetworkSecurityPerimeterConfigurations"
     },
     {
@@ -55,28 +184,64 @@
       "name": "PrivateLinkResources"
     },
     {
+      "name": "RestorableDatabaseAccountGetResults"
+    },
+    {
       "name": "DataTransfer"
     },
     {
-      "name": "SqlDedicatedGateway"
+      "name": "ServiceResources"
     },
     {
-      "name": "GraphAPICompute"
-    },
-    {
-      "name": "MaterializedViewsBuilder"
+      "name": "ThroughputPoolResources"
     },
     {
       "name": "ThroughputPools"
     },
     {
+      "name": "ThroughputPoolAccountResources"
+    },
+    {
+      "name": "MongoMIRoleDefinitionResources"
+    },
+    {
+      "name": "MongoMIRoleAssignmentResources"
+    },
+    {
+      "name": "FleetResources"
+    },
+    {
       "name": "Fleets"
+    },
+    {
+      "name": "FleetAnalyticsResources"
+    },
+    {
+      "name": "FleetspaceResources"
+    },
+    {
+      "name": "FleetspaceAccountResources"
+    },
+    {
+      "name": "SoftDeletedDatabaseAccounts"
+    },
+    {
+      "name": "SoftDeletedSqlDatabases"
+    },
+    {
+      "name": "SoftDeletedSqlContainers"
+    },
+    {
+      "name": "RestorableDatabaseAccounts"
     }
   ],
   "paths": {
     "/providers/Microsoft.DocumentDB/databaseAccountNames/{accountName}": {
       "head": {
         "operationId": "DatabaseAccounts_CheckNameExists",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Checks that the Azure Cosmos DB account name already exists. A valid account name may contain only lowercase letters, numbers, and the '-' character, and must be between 3 and 50 characters.",
         "parameters": [
           {
@@ -153,6 +318,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/cassandraClusters": {
       "get": {
         "operationId": "CassandraClusters_ListBySubscription",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "List all managed Cassandra clusters in this subscription.",
         "parameters": [
           {
@@ -189,6 +357,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/databaseAccounts": {
       "get": {
         "operationId": "DatabaseAccounts_List",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Lists all the Azure Cosmos DB database accounts available under the subscription.",
         "parameters": [
           {
@@ -225,6 +396,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/fleets": {
       "get": {
         "operationId": "Fleet_List",
+        "tags": [
+          "FleetResources"
+        ],
         "description": "Lists all the fleets under the subscription.",
         "parameters": [
           {
@@ -261,6 +435,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/garnetClusters": {
       "get": {
         "operationId": "GarnetClusters_ListBySubscription",
+        "tags": [
+          "GarnetClusters"
+        ],
         "description": "List all Garnet clusters in this subscription.",
         "parameters": [
           {
@@ -297,6 +474,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations": {
       "get": {
         "operationId": "Locations_List",
+        "tags": [
+          "LocationGetResults"
+        ],
         "description": "List Cosmos DB locations and their properties",
         "parameters": [
           {
@@ -333,6 +513,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}": {
       "get": {
         "operationId": "Locations_Get",
+        "tags": [
+          "LocationGetResults"
+        ],
         "description": "Get the properties of an existing Cosmos DB location",
         "parameters": [
           {
@@ -373,6 +556,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts": {
       "get": {
         "operationId": "RestorableDatabaseAccounts_ListByLocation",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Lists all the restorable Azure Cosmos DB database accounts available under the subscription and in a region.  This call requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/read' permission.",
         "parameters": [
           {
@@ -416,6 +602,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}": {
       "get": {
         "operationId": "RestorableDatabaseAccounts_GetByLocation",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB restorable database account.  This call requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/read/*' permission.",
         "parameters": [
           {
@@ -463,6 +652,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableGraphs": {
       "get": {
         "operationId": "RestorableGremlinGraphs_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Show the event feed of all mutations done on all the Azure Cosmos DB Gremlin graphs under a specific database. This helps in scenario where container was accidentally deleted. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission",
         "parameters": [
           {
@@ -534,6 +726,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableGremlinDatabases": {
       "get": {
         "operationId": "RestorableGremlinDatabases_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Show the event feed of all mutations done on all the Azure Cosmos DB Gremlin databases under the restorable account. This helps in scenario where database was accidentally deleted to get the deletion time. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission",
         "parameters": [
           {
@@ -584,6 +779,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableGremlinResources": {
       "get": {
         "operationId": "RestorableGremlinResources_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Return a list of gremlin database and graphs combo that exist on the account at the given timestamp and location. This helps in scenarios to validate what resources exist at given timestamp and location. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission.",
         "parameters": [
           {
@@ -648,6 +846,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableMongodbCollections": {
       "get": {
         "operationId": "RestorableMongodbCollections_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Show the event feed of all mutations done on all the Azure Cosmos DB MongoDB collections under a specific database.  This helps in scenario where container was accidentally deleted.  This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission",
         "parameters": [
           {
@@ -719,6 +920,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableMongodbDatabases": {
       "get": {
         "operationId": "RestorableMongodbDatabases_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Show the event feed of all mutations done on all the Azure Cosmos DB MongoDB databases under the restorable account.  This helps in scenario where database was accidentally deleted to get the deletion time.  This API requires  'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission",
         "parameters": [
           {
@@ -769,6 +973,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableMongodbResources": {
       "get": {
         "operationId": "RestorableMongodbResources_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Return a list of database and collection combo that exist on the account at the given timestamp and location. This helps in scenarios to validate what resources exist at given timestamp and location. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission.",
         "parameters": [
           {
@@ -833,6 +1040,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableSqlContainers": {
       "get": {
         "operationId": "RestorableSqlContainers_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Show the event feed of all mutations done on all the Azure Cosmos DB SQL containers under a specific database.  This helps in scenario where container was accidentally deleted.  This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission",
         "parameters": [
           {
@@ -904,6 +1114,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableSqlDatabases": {
       "get": {
         "operationId": "RestorableSqlDatabases_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Show the event feed of all mutations done on all the Azure Cosmos DB SQL databases under the restorable account.  This helps in scenario where database was accidentally deleted to get the deletion time.  This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission",
         "parameters": [
           {
@@ -954,6 +1167,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableSqlResources": {
       "get": {
         "operationId": "RestorableSqlResources_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Return a list of database and container combo that exist on the account at the given timestamp and location. This helps in scenarios to validate what resources exist at given timestamp and location. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission.",
         "parameters": [
           {
@@ -1018,6 +1234,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableTableResources": {
       "get": {
         "operationId": "RestorableTableResources_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Return a list of tables that exist on the account at the given timestamp and location. This helps in scenarios to validate what resources exist at given timestamp and location. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission.",
         "parameters": [
           {
@@ -1082,6 +1301,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/restorableDatabaseAccounts/{instanceId}/restorableTables": {
       "get": {
         "operationId": "RestorableTables_List",
+        "tags": [
+          "RestorableDatabaseAccountGetResults"
+        ],
         "description": "Show the event feed of all mutations done on all the Azure Cosmos DB Tables. This helps in scenario where table was accidentally deleted. This API requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/.../read' permission",
         "parameters": [
           {
@@ -1146,6 +1368,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts": {
       "get": {
         "operationId": "SoftDeletedDatabaseAccounts_ListByLocation",
+        "tags": [
+          "SoftDeletedDatabaseAccounts"
+        ],
         "description": "Lists all the soft-deleted Azure Cosmos DB database accounts available under the subscription and in a region. This call requires 'Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/read' permission.",
         "parameters": [
           {
@@ -1185,6 +1410,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/restorableDatabaseAccounts": {
       "get": {
         "operationId": "RestorableDatabaseAccounts_List",
+        "tags": [
+          "RestorableDatabaseAccounts"
+        ],
         "description": "Lists all the restorable Azure Cosmos DB database accounts available under the subscription. This call requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/read' permission.",
         "parameters": [
           {
@@ -1221,6 +1449,9 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.DocumentDB/throughputPools": {
       "get": {
         "operationId": "ThroughputPools_List",
+        "tags": [
+          "ThroughputPoolResources"
+        ],
         "description": "Lists all the Azure Cosmos DB Throughput Pools available under the subscription.",
         "parameters": [
           {
@@ -1257,6 +1488,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters": {
       "get": {
         "operationId": "CassandraClusters_ListByResourceGroup",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "List all managed Cassandra clusters in this resource group.",
         "parameters": [
           {
@@ -1296,6 +1530,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}": {
       "get": {
         "operationId": "CassandraClusters_Get",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Get the properties of a managed Cassandra cluster.",
         "parameters": [
           {
@@ -1340,6 +1577,9 @@
       },
       "put": {
         "operationId": "CassandraClusters_CreateUpdate",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Create or update a managed Cassandra cluster. When updating, you must specify all writable properties. To update only some properties, use PATCH.",
         "parameters": [
           {
@@ -1415,6 +1655,9 @@
       },
       "patch": {
         "operationId": "CassandraClusters_Update",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Updates some of the properties of a managed Cassandra cluster.",
         "parameters": [
           {
@@ -1490,6 +1733,9 @@
       },
       "delete": {
         "operationId": "CassandraClusters_Delete",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Deletes a managed Cassandra cluster.",
         "parameters": [
           {
@@ -1551,6 +1797,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups": {
       "get": {
         "operationId": "CassandraClusters_ListBackups",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "List the backups of this cluster that are available to restore.",
         "parameters": [
           {
@@ -1600,6 +1849,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/backups/{backupId}": {
       "get": {
         "operationId": "CassandraClusters_GetBackup",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Get the properties of an individual backup of this cluster that is available to restore.",
         "parameters": [
           {
@@ -1656,6 +1908,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands": {
       "get": {
         "operationId": "CassandraClusters_ListCommand",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "List all commands currently running on ring info",
         "parameters": [
           {
@@ -1705,6 +1960,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/commands/{commandId}": {
       "get": {
         "operationId": "CassandraClusters_GetCommandAsync",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Get details about a specified command that was run asynchronously.",
         "parameters": [
           {
@@ -1761,6 +2019,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/dataCenters": {
       "get": {
         "operationId": "CassandraDataCenters_List",
+        "tags": [
+          "DataCenterResources"
+        ],
         "description": "List all data centers in a particular managed Cassandra cluster.",
         "parameters": [
           {
@@ -1810,6 +2071,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/dataCenters/{dataCenterName}": {
       "get": {
         "operationId": "CassandraDataCenters_Get",
+        "tags": [
+          "DataCenterResources"
+        ],
         "description": "Get the properties of a managed Cassandra data center.",
         "parameters": [
           {
@@ -1864,6 +2128,9 @@
       },
       "put": {
         "operationId": "CassandraDataCenters_CreateUpdate",
+        "tags": [
+          "DataCenterResources"
+        ],
         "description": "Create or update a managed Cassandra data center. When updating, overwrite all properties. To update only some properties, use PATCH.",
         "parameters": [
           {
@@ -1949,6 +2216,9 @@
       },
       "patch": {
         "operationId": "CassandraDataCenters_Update",
+        "tags": [
+          "DataCenterResources"
+        ],
         "description": "Update some of the properties of a managed Cassandra data center.",
         "parameters": [
           {
@@ -2034,6 +2304,9 @@
       },
       "delete": {
         "operationId": "CassandraDataCenters_Delete",
+        "tags": [
+          "DataCenterResources"
+        ],
         "description": "Delete a managed Cassandra data center.",
         "parameters": [
           {
@@ -2105,6 +2378,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/deallocate": {
       "post": {
         "operationId": "CassandraClusters_Deallocate",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Deallocate the Managed Cassandra Cluster and Associated Data Centers. Deallocation will deallocate the host virtual machine of this cluster, and reserved the data disk. This won't do anything on an already deallocated cluster. Use Start to restart the cluster.",
         "parameters": [
           {
@@ -2170,6 +2446,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/invokeCommand": {
       "post": {
         "operationId": "CassandraClusters_InvokeCommand",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Invoke a command like nodetool for cassandra maintenance",
         "parameters": [
           {
@@ -2241,6 +2520,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/invokeCommandAsync": {
       "post": {
         "operationId": "CassandraClusters_InvokeCommandAsync",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Invoke a command like nodetool for cassandra maintenance asynchronously",
         "parameters": [
           {
@@ -2320,6 +2602,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/start": {
       "post": {
         "operationId": "CassandraClusters_Start",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Start the Managed Cassandra Cluster and Associated Data Centers. Start will start the host virtual machine of this cluster with reserved data disk. This won't do anything on an already running cluster. Use Deallocate to deallocate the cluster.",
         "parameters": [
           {
@@ -2378,6 +2663,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/cassandraClusters/{clusterName}/status": {
       "get": {
         "operationId": "CassandraClusters_Status",
+        "tags": [
+          "ClusterResources"
+        ],
         "description": "Gets the CPU, memory, and disk usage statistics for each Cassandra node in a cluster.",
         "parameters": [
           {
@@ -2424,6 +2712,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts": {
       "get": {
         "operationId": "DatabaseAccounts_ListByResourceGroup",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Lists all the Azure Cosmos DB database accounts available under the given resource group.",
         "parameters": [
           {
@@ -2463,6 +2754,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}": {
       "get": {
         "operationId": "DatabaseAccounts_Get",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -2507,6 +2801,9 @@
       },
       "put": {
         "operationId": "DatabaseAccounts_CreateOrUpdate",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Creates or updates an Azure Cosmos DB database account. The \"Update\" method is preferred when performing updates on an account.",
         "parameters": [
           {
@@ -2577,6 +2874,9 @@
       },
       "patch": {
         "operationId": "DatabaseAccounts_Update",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Updates the properties of an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -2641,6 +2941,9 @@
       },
       "delete": {
         "operationId": "DatabaseAccounts_Delete",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Deletes an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -2702,6 +3005,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces": {
       "get": {
         "operationId": "CassandraResources_ListCassandraKeyspaces",
+        "tags": [
+          "CassandraKeyspaceGetResultsOperationGroup"
+        ],
         "description": "Lists the Cassandra keyspaces under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -2751,6 +3057,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}": {
       "get": {
         "operationId": "CassandraResources_GetCassandraKeyspace",
+        "tags": [
+          "CassandraKeyspaceGetResultsOperationGroup"
+        ],
         "description": "Gets the Cassandra keyspaces under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -2802,6 +3111,9 @@
       },
       "put": {
         "operationId": "CassandraResources_CreateUpdateCassandraKeyspace",
+        "tags": [
+          "CassandraKeyspaceGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB Cassandra keyspace",
         "parameters": [
           {
@@ -2886,6 +3198,9 @@
       },
       "delete": {
         "operationId": "CassandraResources_DeleteCassandraKeyspace",
+        "tags": [
+          "CassandraKeyspaceGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Cassandra keyspace.",
         "parameters": [
           {
@@ -2954,6 +3269,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/tables": {
       "get": {
         "operationId": "CassandraResources_ListCassandraTables",
+        "tags": [
+          "CassandraTableGetResultsOperationGroup"
+        ],
         "description": "Lists the Cassandra table under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -3010,6 +3328,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/tables/{tableName}": {
       "get": {
         "operationId": "CassandraResources_GetCassandraTable",
+        "tags": [
+          "CassandraTableGetResultsOperationGroup"
+        ],
         "description": "Gets the Cassandra table under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -3068,6 +3389,9 @@
       },
       "put": {
         "operationId": "CassandraResources_CreateUpdateCassandraTable",
+        "tags": [
+          "CassandraTableGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB Cassandra Table",
         "parameters": [
           {
@@ -3159,6 +3483,9 @@
       },
       "delete": {
         "operationId": "CassandraResources_DeleteCassandraTable",
+        "tags": [
+          "CassandraTableGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Cassandra table.",
         "parameters": [
           {
@@ -3234,6 +3561,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/tables/{tableName}/throughputSettings/default": {
       "get": {
         "operationId": "CassandraResources_GetCassandraTableThroughput",
+        "tags": [
+          "CassandraResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Gets the RUs per second of the Cassandra table under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -3292,6 +3622,9 @@
       },
       "put": {
         "operationId": "CassandraResources_UpdateCassandraTableThroughput",
+        "tags": [
+          "CassandraResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Update RUs per second of an Azure Cosmos DB Cassandra table",
         "parameters": [
           {
@@ -3385,6 +3718,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/tables/{tableName}/throughputSettings/default/migrateToAutoscale": {
       "post": {
         "operationId": "CassandraResources_MigrateCassandraTableToAutoscale",
+        "tags": [
+          "CassandraResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB Cassandra table from manual throughput to autoscale",
         "parameters": [
           {
@@ -3469,6 +3805,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/tables/{tableName}/throughputSettings/default/migrateToManualThroughput": {
       "post": {
         "operationId": "CassandraResources_MigrateCassandraTableToManualThroughput",
+        "tags": [
+          "CassandraResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB Cassandra table from autoscale to manual throughput",
         "parameters": [
           {
@@ -3553,6 +3892,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/throughputSettings/default": {
       "get": {
         "operationId": "CassandraResources_GetCassandraKeyspaceThroughput",
+        "tags": [
+          "CassandraResources"
+        ],
         "description": "Gets the RUs per second of the Cassandra Keyspace under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -3604,6 +3946,9 @@
       },
       "put": {
         "operationId": "CassandraResources_UpdateCassandraKeyspaceThroughput",
+        "tags": [
+          "CassandraResources"
+        ],
         "description": "Update RUs per second of an Azure Cosmos DB Cassandra Keyspace",
         "parameters": [
           {
@@ -3690,6 +4035,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/throughputSettings/default/migrateToAutoscale": {
       "post": {
         "operationId": "CassandraResources_MigrateCassandraKeyspaceToAutoscale",
+        "tags": [
+          "CassandraResources"
+        ],
         "description": "Migrate an Azure Cosmos DB Cassandra Keyspace from manual throughput to autoscale",
         "parameters": [
           {
@@ -3767,6 +4115,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/throughputSettings/default/migrateToManualThroughput": {
       "post": {
         "operationId": "CassandraResources_MigrateCassandraKeyspaceToManualThroughput",
+        "tags": [
+          "CassandraResources"
+        ],
         "description": "Migrate an Azure Cosmos DB Cassandra Keyspace from autoscale to manual throughput",
         "parameters": [
           {
@@ -3844,6 +4195,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/views": {
       "get": {
         "operationId": "CassandraResources_ListCassandraViews",
+        "tags": [
+          "CassandraViewGetResultsOperationGroup"
+        ],
         "description": "Lists the Cassandra materialized views under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -3900,6 +4254,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/views/{viewName}": {
       "get": {
         "operationId": "CassandraResources_GetCassandraView",
+        "tags": [
+          "CassandraViewGetResultsOperationGroup"
+        ],
         "description": "Gets the Cassandra view under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -3958,6 +4315,9 @@
       },
       "put": {
         "operationId": "CassandraResources_CreateUpdateCassandraView",
+        "tags": [
+          "CassandraViewGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB Cassandra View",
         "parameters": [
           {
@@ -4049,6 +4409,9 @@
       },
       "delete": {
         "operationId": "CassandraResources_DeleteCassandraView",
+        "tags": [
+          "CassandraViewGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Cassandra view.",
         "parameters": [
           {
@@ -4132,6 +4495,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/views/{viewName}/throughputSettings/default": {
       "get": {
         "operationId": "CassandraResources_GetCassandraViewThroughput",
+        "tags": [
+          "ViewCassandraResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Gets the RUs per second of the Cassandra view under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -4190,6 +4556,9 @@
       },
       "put": {
         "operationId": "CassandraResources_UpdateCassandraViewThroughput",
+        "tags": [
+          "ViewCassandraResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Update RUs per second of an Azure Cosmos DB Cassandra view",
         "parameters": [
           {
@@ -4283,6 +4652,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/views/{viewName}/throughputSettings/default/migrateToAutoscale": {
       "post": {
         "operationId": "CassandraResources_MigrateCassandraViewToAutoscale",
+        "tags": [
+          "ViewCassandraResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB Cassandra view from manual throughput to autoscale",
         "parameters": [
           {
@@ -4367,6 +4739,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraKeyspaces/{keyspaceName}/views/{viewName}/throughputSettings/default/migrateToManualThroughput": {
       "post": {
         "operationId": "CassandraResources_MigrateCassandraViewToManualThroughput",
+        "tags": [
+          "ViewCassandraResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB Cassandra view from autoscale to manual throughput",
         "parameters": [
           {
@@ -4451,6 +4826,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraRoleAssignments": {
       "get": {
         "operationId": "CassandraResources_ListCassandraRoleAssignments",
+        "tags": [
+          "CassandraRoleAssignmentResources"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB Cassandra Role Assignments.",
         "parameters": [
           {
@@ -4500,6 +4878,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraRoleAssignments/{roleAssignmentId}": {
       "get": {
         "operationId": "CassandraResources_GetCassandraRoleAssignment",
+        "tags": [
+          "CassandraRoleAssignmentResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB Cassandra Role Assignment with the given Id.",
         "parameters": [
           {
@@ -4551,6 +4932,9 @@
       },
       "put": {
         "operationId": "CassandraResources_CreateUpdateCassandraRoleAssignment",
+        "tags": [
+          "CassandraRoleAssignmentResources"
+        ],
         "description": "Creates or updates an Azure Cosmos DB Cassandra Role Assignment.",
         "parameters": [
           {
@@ -4635,6 +5019,9 @@
       },
       "delete": {
         "operationId": "CassandraResources_DeleteCassandraRoleAssignment",
+        "tags": [
+          "CassandraRoleAssignmentResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Cassandra Role Assignment.",
         "parameters": [
           {
@@ -4706,6 +5093,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraRoleDefinitions": {
       "get": {
         "operationId": "CassandraResources_ListCassandraRoleDefinitions",
+        "tags": [
+          "CassandraRoleDefinitionResources"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB Cassandra Role Definitions.",
         "parameters": [
           {
@@ -4755,6 +5145,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/cassandraRoleDefinitions/{roleDefinitionId}": {
       "get": {
         "operationId": "CassandraResources_GetCassandraRoleDefinition",
+        "tags": [
+          "CassandraRoleDefinitionResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB Cassandra Role Definition with the given Id.",
         "parameters": [
           {
@@ -4806,6 +5199,9 @@
       },
       "put": {
         "operationId": "CassandraResources_CreateUpdateCassandraRoleDefinition",
+        "tags": [
+          "CassandraRoleDefinitionResources"
+        ],
         "description": "Creates or updates an Azure Cosmos DB Cassandra Role Definition.",
         "parameters": [
           {
@@ -4890,6 +5286,9 @@
       },
       "delete": {
         "operationId": "CassandraResources_DeleteCassandraRoleDefinition",
+        "tags": [
+          "CassandraRoleDefinitionResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Cassandra Role Definition.",
         "parameters": [
           {
@@ -4961,6 +5360,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/chaosFaults": {
       "get": {
         "operationId": "ChaosFault_List",
+        "tags": [
+          "ChaosFaultResources"
+        ],
         "description": "List Chaos Faults for CosmosDB account.",
         "parameters": [
           {
@@ -5010,6 +5412,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/chaosFaults/{chaosFault}": {
       "get": {
         "operationId": "ChaosFault_Get",
+        "tags": [
+          "ChaosFaultResources"
+        ],
         "description": "Get Chaos Fault for a CosmosdB account for a particular Chaos Fault.",
         "parameters": [
           {
@@ -5061,6 +5466,9 @@
       },
       "put": {
         "operationId": "ChaosFault_EnableDisable",
+        "tags": [
+          "ChaosFaultResources"
+        ],
         "description": "Enable, disable Chaos Fault in a CosmosDB account.",
         "parameters": [
           {
@@ -5145,6 +5553,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/copyJobs": {
       "get": {
         "operationId": "CopyJobs_ListByDatabaseAccount",
+        "tags": [
+          "CopyJobs"
+        ],
         "description": "Get a list of Copy jobs.",
         "parameters": [
           {
@@ -5194,6 +5605,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/copyJobs/{jobName}": {
       "get": {
         "operationId": "CopyJobs_Get",
+        "tags": [
+          "CopyJobs"
+        ],
         "description": "Get a Copy Job.",
         "parameters": [
           {
@@ -5246,6 +5660,9 @@
       },
       "put": {
         "operationId": "CopyJobs_Create",
+        "tags": [
+          "CopyJobs"
+        ],
         "description": "Creates a Copy Job.",
         "parameters": [
           {
@@ -5315,6 +5732,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/copyJobs/{jobName}/cancel": {
       "post": {
         "operationId": "CopyJobs_Cancel",
+        "tags": [
+          "CopyJobs"
+        ],
         "description": "Cancels a Copy Job.",
         "parameters": [
           {
@@ -5369,6 +5789,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/copyJobs/{jobName}/complete": {
       "post": {
         "operationId": "CopyJobs_Complete",
+        "tags": [
+          "CopyJobs"
+        ],
         "description": "Completes an Online Copy Job.",
         "parameters": [
           {
@@ -5423,6 +5846,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/copyJobs/{jobName}/pause": {
       "post": {
         "operationId": "CopyJobs_Pause",
+        "tags": [
+          "CopyJobs"
+        ],
         "description": "Pause a Copy Job.",
         "parameters": [
           {
@@ -5477,6 +5903,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/copyJobs/{jobName}/resume": {
       "post": {
         "operationId": "CopyJobs_Resume",
+        "tags": [
+          "CopyJobs"
+        ],
         "description": "Resumes a Copy Job.",
         "parameters": [
           {
@@ -5531,6 +5960,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/dataTransferJobs": {
       "get": {
         "operationId": "DataTransferJobs_ListByDatabaseAccount",
+        "tags": [
+          "DataTransferJobs"
+        ],
         "description": "Get a list of Data Transfer jobs.",
         "parameters": [
           {
@@ -5580,6 +6012,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/dataTransferJobs/{jobName}": {
       "get": {
         "operationId": "DataTransferJobs_Get",
+        "tags": [
+          "DataTransferJobs"
+        ],
         "description": "Get a Data Transfer Job.",
         "parameters": [
           {
@@ -5632,6 +6067,9 @@
       },
       "put": {
         "operationId": "DataTransferJobs_Create",
+        "tags": [
+          "DataTransferJobs"
+        ],
         "description": "Creates a Data Transfer Job.",
         "parameters": [
           {
@@ -5695,6 +6133,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/dataTransferJobs/{jobName}/cancel": {
       "post": {
         "operationId": "DataTransferJobs_Cancel",
+        "tags": [
+          "DataTransferJobs"
+        ],
         "description": "Cancels a Data Transfer Job.",
         "parameters": [
           {
@@ -5749,6 +6190,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/dataTransferJobs/{jobName}/complete": {
       "post": {
         "operationId": "DataTransferJobs_Complete",
+        "tags": [
+          "DataTransferJobs"
+        ],
         "description": "Completes a Data Transfer Online Job.",
         "parameters": [
           {
@@ -5803,6 +6247,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/dataTransferJobs/{jobName}/pause": {
       "post": {
         "operationId": "DataTransferJobs_Pause",
+        "tags": [
+          "DataTransferJobs"
+        ],
         "description": "Pause a Data Transfer Job.",
         "parameters": [
           {
@@ -5857,6 +6304,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/dataTransferJobs/{jobName}/resume": {
       "post": {
         "operationId": "DataTransferJobs_Resume",
+        "tags": [
+          "DataTransferJobs"
+        ],
         "description": "Resumes a Data Transfer Job.",
         "parameters": [
           {
@@ -5911,6 +6361,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/databases/{databaseRid}/collections/{collectionRid}/metricDefinitions": {
       "get": {
         "operationId": "Collection_ListMetricDefinitions",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves metric definitions for the given collection.",
         "parameters": [
           {
@@ -5974,6 +6427,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/databases/{databaseRid}/collections/{collectionRid}/metrics": {
       "get": {
         "operationId": "Collection_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given database account and collection.",
         "parameters": [
           {
@@ -6044,6 +6500,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/databases/{databaseRid}/collections/{collectionRid}/partitionKeyRangeId/{partitionKeyRangeId}/metrics": {
       "get": {
         "operationId": "PartitionKeyRangeId_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given partition key range id.",
         "parameters": [
           {
@@ -6121,6 +6580,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/databases/{databaseRid}/collections/{collectionRid}/partitions/metrics": {
       "get": {
         "operationId": "CollectionPartition_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given collection, split by partition.",
         "parameters": [
           {
@@ -6191,6 +6653,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/databases/{databaseRid}/collections/{collectionRid}/partitions/usages": {
       "get": {
         "operationId": "CollectionPartition_ListUsages",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the usages (most recent storage data) for the given collection, split by partition.",
         "parameters": [
           {
@@ -6261,6 +6726,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/databases/{databaseRid}/collections/{collectionRid}/usages": {
       "get": {
         "operationId": "Collection_ListUsages",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the usages (most recent storage data) for the given collection.",
         "parameters": [
           {
@@ -6331,6 +6799,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/databases/{databaseRid}/metricDefinitions": {
       "get": {
         "operationId": "Database_ListMetricDefinitions",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves metric definitions for the given database.",
         "parameters": [
           {
@@ -6387,6 +6858,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/databases/{databaseRid}/metrics": {
       "get": {
         "operationId": "Database_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given database account and database.",
         "parameters": [
           {
@@ -6450,6 +6924,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/databases/{databaseRid}/usages": {
       "get": {
         "operationId": "Database_ListUsages",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the usages (most recent data) for the given database.",
         "parameters": [
           {
@@ -6513,6 +6990,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/failoverPriorityChange": {
       "post": {
         "operationId": "DatabaseAccounts_FailoverPriorityChange",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Changes the failover priority for the Azure Cosmos DB database account. A failover priority of 0 indicates a write region. The maximum value for a failover priority = (total number of regions - 1). Failover priority values must be unique for each of the regions in which the database account exists.",
         "parameters": [
           {
@@ -6588,6 +7068,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/graphs": {
       "get": {
         "operationId": "GraphResources_ListGraphs",
+        "tags": [
+          "GraphResources"
+        ],
         "description": "Lists the graphs under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -6637,6 +7120,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/graphs/{graphName}": {
       "get": {
         "operationId": "GraphResources_GetGraph",
+        "tags": [
+          "GraphResources"
+        ],
         "description": "Gets the Graph resource under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -6688,6 +7174,9 @@
       },
       "put": {
         "operationId": "GraphResources_CreateUpdateGraph",
+        "tags": [
+          "GraphResources"
+        ],
         "description": "Create or update an Azure Cosmos DB Graph.",
         "parameters": [
           {
@@ -6772,6 +7261,9 @@
       },
       "delete": {
         "operationId": "GraphResources_DeleteGraphResource",
+        "tags": [
+          "GraphResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Graph Resource.",
         "parameters": [
           {
@@ -6843,6 +7335,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases": {
       "get": {
         "operationId": "GremlinResources_ListGremlinDatabases",
+        "tags": [
+          "GremlinDatabaseGetResultsOperationGroup"
+        ],
         "description": "Lists the Gremlin databases under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -6892,6 +7387,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}": {
       "get": {
         "operationId": "GremlinResources_GetGremlinDatabase",
+        "tags": [
+          "GremlinDatabaseGetResultsOperationGroup"
+        ],
         "description": "Gets the Gremlin databases under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -6943,6 +7441,9 @@
       },
       "put": {
         "operationId": "GremlinResources_CreateUpdateGremlinDatabase",
+        "tags": [
+          "GremlinDatabaseGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB Gremlin database",
         "parameters": [
           {
@@ -7027,6 +7528,9 @@
       },
       "delete": {
         "operationId": "GremlinResources_DeleteGremlinDatabase",
+        "tags": [
+          "GremlinDatabaseGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Gremlin database.",
         "parameters": [
           {
@@ -7095,6 +7599,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/graphs": {
       "get": {
         "operationId": "GremlinResources_ListGremlinGraphs",
+        "tags": [
+          "GremlinGraphGetResultsOperationGroup"
+        ],
         "description": "Lists the Gremlin graph under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -7151,6 +7658,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/graphs/{graphName}": {
       "get": {
         "operationId": "GremlinResources_GetGremlinGraph",
+        "tags": [
+          "GremlinGraphGetResultsOperationGroup"
+        ],
         "description": "Gets the Gremlin graph under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -7209,6 +7719,9 @@
       },
       "put": {
         "operationId": "GremlinResources_CreateUpdateGremlinGraph",
+        "tags": [
+          "GremlinGraphGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB Gremlin graph",
         "parameters": [
           {
@@ -7300,6 +7813,9 @@
       },
       "delete": {
         "operationId": "GremlinResources_DeleteGremlinGraph",
+        "tags": [
+          "GremlinGraphGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Gremlin graph.",
         "parameters": [
           {
@@ -7375,6 +7891,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/graphs/{graphName}/retrieveContinuousBackupInformation": {
       "post": {
         "operationId": "GremlinResources_RetrieveContinuousBackupInformation",
+        "tags": [
+          "GremlinGraphGetResultsOperationGroup"
+        ],
         "description": "Retrieves continuous backup information for a gremlin graph.",
         "parameters": [
           {
@@ -7463,6 +7982,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/graphs/{graphName}/throughputSettings/default": {
       "get": {
         "operationId": "GremlinResources_GetGremlinGraphThroughput",
+        "tags": [
+          "GremlinResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Gets the Gremlin graph throughput under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -7521,6 +8043,9 @@
       },
       "put": {
         "operationId": "GremlinResources_UpdateGremlinGraphThroughput",
+        "tags": [
+          "GremlinResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Update RUs per second of an Azure Cosmos DB Gremlin graph",
         "parameters": [
           {
@@ -7614,6 +8139,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/graphs/{graphName}/throughputSettings/default/migrateToAutoscale": {
       "post": {
         "operationId": "GremlinResources_MigrateGremlinGraphToAutoscale",
+        "tags": [
+          "GremlinResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB Gremlin graph from manual throughput to autoscale",
         "parameters": [
           {
@@ -7698,6 +8226,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/graphs/{graphName}/throughputSettings/default/migrateToManualThroughput": {
       "post": {
         "operationId": "GremlinResources_MigrateGremlinGraphToManualThroughput",
+        "tags": [
+          "GremlinResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB Gremlin graph from autoscale to manual throughput",
         "parameters": [
           {
@@ -7782,6 +8313,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/throughputSettings/default": {
       "get": {
         "operationId": "GremlinResources_GetGremlinDatabaseThroughput",
+        "tags": [
+          "GremlinResources"
+        ],
         "description": "Gets the RUs per second of the Gremlin database under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -7833,6 +8367,9 @@
       },
       "put": {
         "operationId": "GremlinResources_UpdateGremlinDatabaseThroughput",
+        "tags": [
+          "GremlinResources"
+        ],
         "description": "Update RUs per second of an Azure Cosmos DB Gremlin database",
         "parameters": [
           {
@@ -7919,6 +8456,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/throughputSettings/default/migrateToAutoscale": {
       "post": {
         "operationId": "GremlinResources_MigrateGremlinDatabaseToAutoscale",
+        "tags": [
+          "GremlinResources"
+        ],
         "description": "Migrate an Azure Cosmos DB Gremlin database from manual throughput to autoscale",
         "parameters": [
           {
@@ -7996,6 +8536,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinDatabases/{databaseName}/throughputSettings/default/migrateToManualThroughput": {
       "post": {
         "operationId": "GremlinResources_MigrateGremlinDatabaseToManualThroughput",
+        "tags": [
+          "GremlinResources"
+        ],
         "description": "Migrate an Azure Cosmos DB Gremlin database from autoscale to manual throughput",
         "parameters": [
           {
@@ -8073,6 +8616,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinRoleAssignments": {
       "get": {
         "operationId": "GremlinResources_ListGremlinRoleAssignments",
+        "tags": [
+          "GremlinRoleAssignmentResources"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB Gremlin Role Assignments.",
         "parameters": [
           {
@@ -8122,6 +8668,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinRoleAssignments/{roleAssignmentId}": {
       "get": {
         "operationId": "GremlinResources_GetGremlinRoleAssignment",
+        "tags": [
+          "GremlinRoleAssignmentResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB Gremlin Role Assignment with the given Id.",
         "parameters": [
           {
@@ -8173,6 +8722,9 @@
       },
       "put": {
         "operationId": "GremlinResources_CreateUpdateGremlinRoleAssignment",
+        "tags": [
+          "GremlinRoleAssignmentResources"
+        ],
         "description": "Creates or updates an Azure Cosmos DB Gremlin Role Assignment.",
         "parameters": [
           {
@@ -8257,6 +8809,9 @@
       },
       "delete": {
         "operationId": "GremlinResources_DeleteGremlinRoleAssignment",
+        "tags": [
+          "GremlinRoleAssignmentResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Gremlin Role Assignment.",
         "parameters": [
           {
@@ -8328,6 +8883,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinRoleDefinitions": {
       "get": {
         "operationId": "GremlinResources_ListGremlinRoleDefinitions",
+        "tags": [
+          "GremlinRoleDefinitionResources"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB Gremlin Role Definitions.",
         "parameters": [
           {
@@ -8377,6 +8935,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/gremlinRoleDefinitions/{roleDefinitionId}": {
       "get": {
         "operationId": "GremlinResources_GetGremlinRoleDefinition",
+        "tags": [
+          "GremlinRoleDefinitionResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB Gremlin Role Definition with the given Id.",
         "parameters": [
           {
@@ -8428,6 +8989,9 @@
       },
       "put": {
         "operationId": "GremlinResources_CreateUpdateGremlinRoleDefinition",
+        "tags": [
+          "GremlinRoleDefinitionResources"
+        ],
         "description": "Creates or updates an Azure Cosmos DB Gremlin Role Definition.",
         "parameters": [
           {
@@ -8512,6 +9076,9 @@
       },
       "delete": {
         "operationId": "GremlinResources_DeleteGremlinRoleDefinition",
+        "tags": [
+          "GremlinRoleDefinitionResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Gremlin Role Definition.",
         "parameters": [
           {
@@ -8583,6 +9150,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/listConnectionStrings": {
       "post": {
         "operationId": "DatabaseAccounts_ListConnectionStrings",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Lists the connection strings for the specified Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -8632,6 +9202,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/listKeys": {
       "post": {
         "operationId": "DatabaseAccounts_ListKeys",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Lists the access keys for the specified Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -8678,6 +9251,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/metricDefinitions": {
       "get": {
         "operationId": "DatabaseAccounts_ListMetricDefinitions",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves metric definitions for the given database account.",
         "parameters": [
           {
@@ -8727,6 +9303,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/metrics": {
       "get": {
         "operationId": "DatabaseAccounts_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given database account.",
         "parameters": [
           {
@@ -8783,6 +9362,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongoMIRoleAssignments": {
       "get": {
         "operationId": "MongoMIResources_ListMongoMIRoleAssignments",
+        "tags": [
+          "MongoMIRoleAssignmentResources"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB MongoMI Role Assignments.",
         "parameters": [
           {
@@ -8832,6 +9414,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongoMIRoleAssignments/{roleAssignmentId}": {
       "get": {
         "operationId": "MongoMIResources_GetMongoMIRoleAssignment",
+        "tags": [
+          "MongoMIRoleAssignmentResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB MongoMI Role Assignment with the given Id.",
         "parameters": [
           {
@@ -8883,6 +9468,9 @@
       },
       "put": {
         "operationId": "MongoMIResources_CreateUpdateMongoMIRoleAssignment",
+        "tags": [
+          "MongoMIRoleAssignmentResources"
+        ],
         "description": "Creates or updates an Azure Cosmos DB MongoMI Role Assignment.",
         "parameters": [
           {
@@ -8967,6 +9555,9 @@
       },
       "delete": {
         "operationId": "MongoMIResources_DeleteMongoMIRoleAssignment",
+        "tags": [
+          "MongoMIRoleAssignmentResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB MongoMI Role Assignment.",
         "parameters": [
           {
@@ -9038,6 +9629,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongoMIRoleDefinitions": {
       "get": {
         "operationId": "MongoMIResources_ListMongoMIRoleDefinitions",
+        "tags": [
+          "MongoMIRoleDefinitionResources"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB MongoMI Role Definitions.",
         "parameters": [
           {
@@ -9087,6 +9681,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongoMIRoleDefinitions/{roleDefinitionId}": {
       "get": {
         "operationId": "MongoMIResources_GetMongoMIRoleDefinition",
+        "tags": [
+          "MongoMIRoleDefinitionResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB MongoMI Role Definition with the given Id.",
         "parameters": [
           {
@@ -9138,6 +9735,9 @@
       },
       "put": {
         "operationId": "MongoMIResources_CreateUpdateMongoMIRoleDefinition",
+        "tags": [
+          "MongoMIRoleDefinitionResources"
+        ],
         "description": "Creates or updates an Azure Cosmos DB MongoMI Role Definition.",
         "parameters": [
           {
@@ -9222,6 +9822,9 @@
       },
       "delete": {
         "operationId": "MongoMIResources_DeleteMongoMIRoleDefinition",
+        "tags": [
+          "MongoMIRoleDefinitionResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB MongoMI Role Definition.",
         "parameters": [
           {
@@ -9293,6 +9896,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases": {
       "get": {
         "operationId": "MongoDBResources_ListMongoDBDatabases",
+        "tags": [
+          "MongoDBDatabaseGetResultsOperationGroup"
+        ],
         "description": "Lists the MongoDB databases under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -9342,6 +9948,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}": {
       "get": {
         "operationId": "MongoDBResources_GetMongoDBDatabase",
+        "tags": [
+          "MongoDBDatabaseGetResultsOperationGroup"
+        ],
         "description": "Gets the MongoDB databases under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -9393,6 +10002,9 @@
       },
       "put": {
         "operationId": "MongoDBResources_CreateUpdateMongoDBDatabase",
+        "tags": [
+          "MongoDBDatabaseGetResultsOperationGroup"
+        ],
         "description": "Create or updates Azure Cosmos DB MongoDB database",
         "parameters": [
           {
@@ -9480,6 +10092,9 @@
       },
       "delete": {
         "operationId": "MongoDBResources_DeleteMongoDBDatabase",
+        "tags": [
+          "MongoDBDatabaseGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB MongoDB database.",
         "parameters": [
           {
@@ -9548,6 +10163,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections": {
       "get": {
         "operationId": "MongoDBResources_ListMongoDBCollections",
+        "tags": [
+          "MongoDBCollectionGetResultsOperationGroup"
+        ],
         "description": "Lists the MongoDB collection under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -9604,6 +10222,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections/{collectionName}": {
       "get": {
         "operationId": "MongoDBResources_GetMongoDBCollection",
+        "tags": [
+          "MongoDBCollectionGetResultsOperationGroup"
+        ],
         "description": "Gets the MongoDB collection under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -9662,6 +10283,9 @@
       },
       "put": {
         "operationId": "MongoDBResources_CreateUpdateMongoDBCollection",
+        "tags": [
+          "MongoDBCollectionGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB MongoDB Collection",
         "parameters": [
           {
@@ -9756,6 +10380,9 @@
       },
       "delete": {
         "operationId": "MongoDBResources_DeleteMongoDBCollection",
+        "tags": [
+          "MongoDBCollectionGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB MongoDB Collection.",
         "parameters": [
           {
@@ -9831,6 +10458,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections/{collectionName}/partitionMerge": {
       "post": {
         "operationId": "MongoDBResources_ListMongoDBCollectionPartitionMerge",
+        "tags": [
+          "MongoDBCollectionGetResultsOperationGroup"
+        ],
         "description": "Merges the partitions of a MongoDB Collection",
         "parameters": [
           {
@@ -9924,6 +10554,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections/{collectionName}/retrieveContinuousBackupInformation": {
       "post": {
         "operationId": "MongoDBResources_RetrieveContinuousBackupInformation",
+        "tags": [
+          "MongoDBCollectionGetResultsOperationGroup"
+        ],
         "description": "Retrieves continuous backup information for a Mongodb collection.",
         "parameters": [
           {
@@ -10012,6 +10645,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections/{collectionName}/throughputSettings/default": {
       "get": {
         "operationId": "MongoDBResources_GetMongoDBCollectionThroughput",
+        "tags": [
+          "MongoDBResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Gets the RUs per second of the MongoDB collection under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -10070,6 +10706,9 @@
       },
       "put": {
         "operationId": "MongoDBResources_UpdateMongoDBCollectionThroughput",
+        "tags": [
+          "MongoDBResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Update the RUs per second of an Azure Cosmos DB MongoDB collection",
         "parameters": [
           {
@@ -10163,6 +10802,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections/{collectionName}/throughputSettings/default/migrateToAutoscale": {
       "post": {
         "operationId": "MongoDBResources_MigrateMongoDBCollectionToAutoscale",
+        "tags": [
+          "MongoDBResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB MongoDB collection from manual throughput to autoscale",
         "parameters": [
           {
@@ -10247,6 +10889,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections/{collectionName}/throughputSettings/default/migrateToManualThroughput": {
       "post": {
         "operationId": "MongoDBResources_MigrateMongoDBCollectionToManualThroughput",
+        "tags": [
+          "MongoDBResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB MongoDB collection from autoscale to manual throughput",
         "parameters": [
           {
@@ -10331,6 +10976,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections/{collectionName}/throughputSettings/default/redistributeThroughput": {
       "post": {
         "operationId": "MongoDBResources_MongoDBContainerRedistributeThroughput",
+        "tags": [
+          "MongoDBResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Redistribute throughput for an Azure Cosmos DB MongoDB container",
         "parameters": [
           {
@@ -10424,6 +11072,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/collections/{collectionName}/throughputSettings/default/retrieveThroughputDistribution": {
       "post": {
         "operationId": "MongoDBResources_MongoDBContainerRetrieveThroughputDistribution",
+        "tags": [
+          "MongoDBResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Retrieve throughput distribution for an Azure Cosmos DB MongoDB container",
         "parameters": [
           {
@@ -10517,6 +11168,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/partitionMerge": {
       "post": {
         "operationId": "MongoDBResources_MongoDBDatabasePartitionMerge",
+        "tags": [
+          "MongoDBDatabaseGetResultsOperationGroup"
+        ],
         "description": "Merges the partitions of a MongoDB database",
         "parameters": [
           {
@@ -10603,6 +11257,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/throughputSettings/default": {
       "get": {
         "operationId": "MongoDBResources_GetMongoDBDatabaseThroughput",
+        "tags": [
+          "MongoDBResources"
+        ],
         "description": "Gets the RUs per second of the MongoDB database under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -10654,6 +11311,9 @@
       },
       "put": {
         "operationId": "MongoDBResources_UpdateMongoDBDatabaseThroughput",
+        "tags": [
+          "MongoDBResources"
+        ],
         "description": "Update RUs per second of the an Azure Cosmos DB MongoDB database",
         "parameters": [
           {
@@ -10740,6 +11400,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/throughputSettings/default/migrateToAutoscale": {
       "post": {
         "operationId": "MongoDBResources_MigrateMongoDBDatabaseToAutoscale",
+        "tags": [
+          "MongoDBResources"
+        ],
         "description": "Migrate an Azure Cosmos DB MongoDB database from manual throughput to autoscale",
         "parameters": [
           {
@@ -10817,6 +11480,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/throughputSettings/default/migrateToManualThroughput": {
       "post": {
         "operationId": "MongoDBResources_MigrateMongoDBDatabaseToManualThroughput",
+        "tags": [
+          "MongoDBResources"
+        ],
         "description": "Migrate an Azure Cosmos DB MongoDB database from autoscale to manual throughput",
         "parameters": [
           {
@@ -10894,6 +11560,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/throughputSettings/default/redistributeThroughput": {
       "post": {
         "operationId": "MongoDBResources_MongoDBDatabaseRedistributeThroughput",
+        "tags": [
+          "MongoDBResources"
+        ],
         "description": "Redistribute throughput for an Azure Cosmos DB MongoDB database",
         "parameters": [
           {
@@ -10980,6 +11649,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbDatabases/{databaseName}/throughputSettings/default/retrieveThroughputDistribution": {
       "post": {
         "operationId": "MongoDBResources_MongoDBDatabaseRetrieveThroughputDistribution",
+        "tags": [
+          "MongoDBResources"
+        ],
         "description": "Retrieve throughput distribution for an Azure Cosmos DB MongoDB database",
         "parameters": [
           {
@@ -11066,6 +11738,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbRoleDefinitions": {
       "get": {
         "operationId": "MongoDBResources_ListMongoRoleDefinitions",
+        "tags": [
+          "MongoRoleDefinitionGetResultsOperationGroup"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB Mongo Role Definitions.",
         "parameters": [
           {
@@ -11115,6 +11790,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbRoleDefinitions/{mongoRoleDefinitionId}": {
       "get": {
         "operationId": "MongoDBResources_GetMongoRoleDefinition",
+        "tags": [
+          "MongoRoleDefinitionGetResultsOperationGroup"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB Mongo Role Definition with the given Id.",
         "parameters": [
           {
@@ -11166,6 +11844,9 @@
       },
       "put": {
         "operationId": "MongoDBResources_CreateUpdateMongoRoleDefinition",
+        "tags": [
+          "MongoRoleDefinitionGetResultsOperationGroup"
+        ],
         "description": "Creates or updates an Azure Cosmos DB Mongo Role Definition.",
         "parameters": [
           {
@@ -11245,6 +11926,9 @@
       },
       "delete": {
         "operationId": "MongoDBResources_DeleteMongoRoleDefinition",
+        "tags": [
+          "MongoRoleDefinitionGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Mongo Role Definition.",
         "parameters": [
           {
@@ -11316,6 +12000,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbUserDefinitions": {
       "get": {
         "operationId": "MongoDBResources_ListMongoUserDefinitions",
+        "tags": [
+          "MongoUserDefinitionGetResultsOperationGroup"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB Mongo User Definition.",
         "parameters": [
           {
@@ -11365,6 +12052,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/mongodbUserDefinitions/{mongoUserDefinitionId}": {
       "get": {
         "operationId": "MongoDBResources_GetMongoUserDefinition",
+        "tags": [
+          "MongoUserDefinitionGetResultsOperationGroup"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB Mongo User Definition with the given Id.",
         "parameters": [
           {
@@ -11416,6 +12106,9 @@
       },
       "put": {
         "operationId": "MongoDBResources_CreateUpdateMongoUserDefinition",
+        "tags": [
+          "MongoUserDefinitionGetResultsOperationGroup"
+        ],
         "description": "Creates or updates an Azure Cosmos DB Mongo User Definition.",
         "parameters": [
           {
@@ -11495,6 +12188,9 @@
       },
       "delete": {
         "operationId": "MongoDBResources_DeleteMongoUserDefinition",
+        "tags": [
+          "MongoUserDefinitionGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Mongo User Definition.",
         "parameters": [
           {
@@ -12271,6 +12967,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/offlineRegion": {
       "post": {
         "operationId": "DatabaseAccounts_OfflineRegion",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Offline the specified region for the specified Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -12346,6 +13045,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/onlineRegion": {
       "post": {
         "operationId": "DatabaseAccounts_OnlineRegion",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Online the specified region for the specified Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -12421,6 +13123,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/percentile/metrics": {
       "get": {
         "operationId": "Percentile_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given database account. This url is only for PBS and Replication Latency data",
         "parameters": [
           {
@@ -12844,6 +13549,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/readonlykeys": {
       "get": {
         "operationId": "DatabaseAccounts_GetReadOnlyKeys",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Lists the read-only access keys for the specified Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -12888,6 +13596,9 @@
       },
       "post": {
         "operationId": "DatabaseAccounts_ListReadOnlyKeys",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Lists the read-only access keys for the specified Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -12934,6 +13645,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/regenerateKey": {
       "post": {
         "operationId": "DatabaseAccounts_RegenerateKey",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Regenerates an access key for the specified Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -13009,6 +13723,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/region/{region}/databases/{databaseRid}/collections/{collectionRid}/metrics": {
       "get": {
         "operationId": "CollectionRegion_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given database account, collection and region.",
         "parameters": [
           {
@@ -13086,6 +13803,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/region/{region}/databases/{databaseRid}/collections/{collectionRid}/partitionKeyRangeId/{partitionKeyRangeId}/metrics": {
       "get": {
         "operationId": "PartitionKeyRangeIdRegion_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given partition key range id and region.",
         "parameters": [
           {
@@ -13170,6 +13890,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/region/{region}/databases/{databaseRid}/collections/{collectionRid}/partitions/metrics": {
       "get": {
         "operationId": "CollectionPartitionRegion_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given collection and region, split by partition.",
         "parameters": [
           {
@@ -13247,6 +13970,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/region/{region}/metrics": {
       "get": {
         "operationId": "DatabaseAccountRegion_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given database account and region.",
         "parameters": [
           {
@@ -13310,6 +14036,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/services": {
       "get": {
         "operationId": "Service_List",
+        "tags": [
+          "ServiceResources"
+        ],
         "description": "Gets the status of service.",
         "parameters": [
           {
@@ -13360,10 +14089,7 @@
       "get": {
         "operationId": "Service_Get",
         "tags": [
-          "DataTransfer",
-          "SqlDedicatedGateway",
-          "GraphAPICompute",
-          "MaterializedViewsBuilder"
+          "DataTransfer"
         ],
         "description": "Gets the status of service.",
         "parameters": [
@@ -13428,10 +14154,7 @@
       "put": {
         "operationId": "Service_Create",
         "tags": [
-          "DataTransfer",
-          "SqlDedicatedGateway",
-          "GraphAPICompute",
-          "MaterializedViewsBuilder"
+          "DataTransfer"
         ],
         "description": "Creates a service.",
         "parameters": [
@@ -13524,10 +14247,7 @@
       "delete": {
         "operationId": "Service_Delete",
         "tags": [
-          "DataTransfer",
-          "SqlDedicatedGateway",
-          "GraphAPICompute",
-          "MaterializedViewsBuilder"
+          "DataTransfer"
         ],
         "description": "Deletes service with the given serviceName.",
         "parameters": [
@@ -13611,6 +14331,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sourceRegion/{sourceRegion}/targetRegion/{targetRegion}/percentile/metrics": {
       "get": {
         "operationId": "PercentileSourceTarget_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given account, source and target region. This url is only for PBS and Replication Latency data",
         "parameters": [
           {
@@ -13681,6 +14404,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases": {
       "get": {
         "operationId": "SqlResources_ListSqlDatabases",
+        "tags": [
+          "SqlResources"
+        ],
         "description": "Lists the SQL databases under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -13730,6 +14456,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}": {
       "get": {
         "operationId": "SqlResources_GetSqlDatabase",
+        "tags": [
+          "SqlResources"
+        ],
         "description": "Gets the SQL database under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -13781,6 +14510,9 @@
       },
       "put": {
         "operationId": "SqlResources_CreateUpdateSqlDatabase",
+        "tags": [
+          "SqlResources"
+        ],
         "description": "Create or update an Azure Cosmos DB SQL database",
         "parameters": [
           {
@@ -13868,6 +14600,9 @@
       },
       "delete": {
         "operationId": "SqlResources_DeleteSqlDatabase",
+        "tags": [
+          "SqlResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB SQL database.",
         "parameters": [
           {
@@ -13936,6 +14671,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/clientEncryptionKeys": {
       "get": {
         "operationId": "SqlResources_ListClientEncryptionKeys",
+        "tags": [
+          "ClientEncryptionKeyGetResultsOperationGroup"
+        ],
         "description": "Lists the ClientEncryptionKeys under an existing Azure Cosmos DB SQL database.",
         "parameters": [
           {
@@ -13992,6 +14730,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/clientEncryptionKeys/{clientEncryptionKeyName}": {
       "get": {
         "operationId": "SqlResources_GetClientEncryptionKey",
+        "tags": [
+          "ClientEncryptionKeyGetResultsOperationGroup"
+        ],
         "description": "Gets the ClientEncryptionKey under an existing Azure Cosmos DB SQL database.",
         "parameters": [
           {
@@ -14050,6 +14791,9 @@
       },
       "put": {
         "operationId": "SqlResources_CreateUpdateClientEncryptionKey",
+        "tags": [
+          "ClientEncryptionKeyGetResultsOperationGroup"
+        ],
         "description": "Create or update a ClientEncryptionKey. This API is meant to be invoked via tools such as the Azure Powershell (instead of directly).",
         "parameters": [
           {
@@ -14143,6 +14887,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers": {
       "get": {
         "operationId": "SqlResources_ListSqlContainers",
+        "tags": [
+          "SqlContainerGetResultsOperationGroup"
+        ],
         "description": "Lists the SQL container under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -14199,6 +14946,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}": {
       "get": {
         "operationId": "SqlResources_GetSqlContainer",
+        "tags": [
+          "SqlContainerGetResultsOperationGroup"
+        ],
         "description": "Gets the SQL container under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -14257,6 +15007,9 @@
       },
       "put": {
         "operationId": "SqlResources_CreateUpdateSqlContainer",
+        "tags": [
+          "SqlContainerGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB SQL container",
         "parameters": [
           {
@@ -14354,6 +15107,9 @@
       },
       "delete": {
         "operationId": "SqlResources_DeleteSqlContainer",
+        "tags": [
+          "SqlContainerGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB SQL container.",
         "parameters": [
           {
@@ -14429,6 +15185,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/partitionMerge": {
       "post": {
         "operationId": "SqlResources_ListSqlContainerPartitionMerge",
+        "tags": [
+          "SqlContainerGetResultsOperationGroup"
+        ],
         "description": "Merges the partitions of a SQL Container",
         "parameters": [
           {
@@ -14517,6 +15276,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/retrieveContinuousBackupInformation": {
       "post": {
         "operationId": "SqlResources_RetrieveContinuousBackupInformation",
+        "tags": [
+          "SqlContainerGetResultsOperationGroup"
+        ],
         "description": "Retrieves continuous backup information for a container resource.",
         "parameters": [
           {
@@ -14605,6 +15367,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/storedProcedures": {
       "get": {
         "operationId": "SqlResources_ListSqlStoredProcedures",
+        "tags": [
+          "SqlStoredProcedureGetResultsOperationGroup"
+        ],
         "description": "Lists the SQL storedProcedure under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -14668,6 +15433,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/storedProcedures/{storedProcedureName}": {
       "get": {
         "operationId": "SqlResources_GetSqlStoredProcedure",
+        "tags": [
+          "SqlStoredProcedureGetResultsOperationGroup"
+        ],
         "description": "Gets the SQL storedProcedure under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -14733,6 +15501,9 @@
       },
       "put": {
         "operationId": "SqlResources_CreateUpdateSqlStoredProcedure",
+        "tags": [
+          "SqlStoredProcedureGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB SQL storedProcedure",
         "parameters": [
           {
@@ -14831,6 +15602,9 @@
       },
       "delete": {
         "operationId": "SqlResources_DeleteSqlStoredProcedure",
+        "tags": [
+          "SqlStoredProcedureGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB SQL storedProcedure.",
         "parameters": [
           {
@@ -14913,6 +15687,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/throughputSettings/default": {
       "get": {
         "operationId": "SqlResources_GetSqlContainerThroughput",
+        "tags": [
+          "SqlResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Gets the RUs per second of the SQL container under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -14971,6 +15748,9 @@
       },
       "put": {
         "operationId": "SqlResources_UpdateSqlContainerThroughput",
+        "tags": [
+          "SqlResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Update RUs per second of an Azure Cosmos DB SQL container",
         "parameters": [
           {
@@ -15064,6 +15844,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/throughputSettings/default/migrateToAutoscale": {
       "post": {
         "operationId": "SqlResources_MigrateSqlContainerToAutoscale",
+        "tags": [
+          "SqlResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB SQL container from manual throughput to autoscale",
         "parameters": [
           {
@@ -15143,6 +15926,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/throughputSettings/default/migrateToManualThroughput": {
       "post": {
         "operationId": "SqlResources_MigrateSqlContainerToManualThroughput",
+        "tags": [
+          "SqlResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB SQL container from autoscale to manual throughput",
         "parameters": [
           {
@@ -15222,6 +16008,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/throughputSettings/default/redistributeThroughput": {
       "post": {
         "operationId": "SqlResources_SqlContainerRedistributeThroughput",
+        "tags": [
+          "SqlResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Redistribute throughput for an Azure Cosmos DB SQL container",
         "parameters": [
           {
@@ -15310,6 +16099,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/throughputSettings/default/retrieveThroughputDistribution": {
       "post": {
         "operationId": "SqlResources_SqlContainerRetrieveThroughputDistribution",
+        "tags": [
+          "SqlResourcesThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Retrieve throughput distribution for an Azure Cosmos DB SQL container",
         "parameters": [
           {
@@ -15398,6 +16190,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/triggers": {
       "get": {
         "operationId": "SqlResources_ListSqlTriggers",
+        "tags": [
+          "SqlTriggerGetResultsOperationGroup"
+        ],
         "description": "Lists the SQL trigger under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -15461,6 +16256,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/triggers/{triggerName}": {
       "get": {
         "operationId": "SqlResources_GetSqlTrigger",
+        "tags": [
+          "SqlTriggerGetResultsOperationGroup"
+        ],
         "description": "Gets the SQL trigger under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -15526,6 +16324,9 @@
       },
       "put": {
         "operationId": "SqlResources_CreateUpdateSqlTrigger",
+        "tags": [
+          "SqlTriggerGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB SQL trigger",
         "parameters": [
           {
@@ -15624,6 +16425,9 @@
       },
       "delete": {
         "operationId": "SqlResources_DeleteSqlTrigger",
+        "tags": [
+          "SqlTriggerGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB SQL trigger.",
         "parameters": [
           {
@@ -15706,6 +16510,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/userDefinedFunctions": {
       "get": {
         "operationId": "SqlResources_ListSqlUserDefinedFunctions",
+        "tags": [
+          "SqlUserDefinedFunctionGetResultsOperationGroup"
+        ],
         "description": "Lists the SQL userDefinedFunction under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -15769,6 +16576,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/containers/{containerName}/userDefinedFunctions/{userDefinedFunctionName}": {
       "get": {
         "operationId": "SqlResources_GetSqlUserDefinedFunction",
+        "tags": [
+          "SqlUserDefinedFunctionGetResultsOperationGroup"
+        ],
         "description": "Gets the SQL userDefinedFunction under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -15834,6 +16644,9 @@
       },
       "put": {
         "operationId": "SqlResources_CreateUpdateSqlUserDefinedFunction",
+        "tags": [
+          "SqlUserDefinedFunctionGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB SQL userDefinedFunction",
         "parameters": [
           {
@@ -15932,6 +16745,9 @@
       },
       "delete": {
         "operationId": "SqlResources_DeleteSqlUserDefinedFunction",
+        "tags": [
+          "SqlUserDefinedFunctionGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB SQL userDefinedFunction.",
         "parameters": [
           {
@@ -16014,6 +16830,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/partitionMerge": {
       "post": {
         "operationId": "SqlResources_SqlDatabasePartitionMerge",
+        "tags": [
+          "SqlResources"
+        ],
         "description": "Merges the partitions of a SQL database",
         "parameters": [
           {
@@ -16100,6 +16919,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/throughputSettings/default": {
       "get": {
         "operationId": "SqlResources_GetSqlDatabaseThroughput",
+        "tags": [
+          "ThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Gets the RUs per second of the SQL database under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -16151,6 +16973,9 @@
       },
       "put": {
         "operationId": "SqlResources_UpdateSqlDatabaseThroughput",
+        "tags": [
+          "ThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Update RUs per second of an Azure Cosmos DB SQL database",
         "parameters": [
           {
@@ -16237,6 +17062,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/throughputSettings/default/migrateToAutoscale": {
       "post": {
         "operationId": "SqlResources_MigrateSqlDatabaseToAutoscale",
+        "tags": [
+          "ThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB SQL database from manual throughput to autoscale",
         "parameters": [
           {
@@ -16314,6 +17142,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/throughputSettings/default/migrateToManualThroughput": {
       "post": {
         "operationId": "SqlResources_MigrateSqlDatabaseToManualThroughput",
+        "tags": [
+          "ThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Migrate an Azure Cosmos DB SQL database from autoscale to manual throughput",
         "parameters": [
           {
@@ -16391,6 +17222,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/throughputSettings/default/redistributeThroughput": {
       "post": {
         "operationId": "SqlResources_SqlDatabaseRedistributeThroughput",
+        "tags": [
+          "ThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Redistribute throughput for an Azure Cosmos DB SQL database",
         "parameters": [
           {
@@ -16477,6 +17311,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlDatabases/{databaseName}/throughputSettings/default/retrieveThroughputDistribution": {
       "post": {
         "operationId": "SqlResources_SqlDatabaseRetrieveThroughputDistribution",
+        "tags": [
+          "ThroughputSettingsGetResultsOperationGroup"
+        ],
         "description": "Retrieve throughput distribution for an Azure Cosmos DB SQL database",
         "parameters": [
           {
@@ -16563,6 +17400,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlRoleAssignments": {
       "get": {
         "operationId": "SqlResources_ListSqlRoleAssignments",
+        "tags": [
+          "SqlRoleAssignmentGetResultsOperationGroup"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB SQL Role Assignments.",
         "parameters": [
           {
@@ -16612,6 +17452,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlRoleAssignments/{roleAssignmentId}": {
       "get": {
         "operationId": "SqlResources_GetSqlRoleAssignment",
+        "tags": [
+          "SqlRoleAssignmentGetResultsOperationGroup"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB SQL Role Assignment with the given Id.",
         "parameters": [
           {
@@ -16663,6 +17506,9 @@
       },
       "put": {
         "operationId": "SqlResources_CreateUpdateSqlRoleAssignment",
+        "tags": [
+          "SqlRoleAssignmentGetResultsOperationGroup"
+        ],
         "description": "Creates or updates an Azure Cosmos DB SQL Role Assignment.",
         "parameters": [
           {
@@ -16742,6 +17588,9 @@
       },
       "delete": {
         "operationId": "SqlResources_DeleteSqlRoleAssignment",
+        "tags": [
+          "SqlRoleAssignmentGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB SQL Role Assignment.",
         "parameters": [
           {
@@ -16813,6 +17662,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlRoleDefinitions": {
       "get": {
         "operationId": "SqlResources_ListSqlRoleDefinitions",
+        "tags": [
+          "SqlRoleDefinitionGetResultsOperationGroup"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB SQL Role Definitions.",
         "parameters": [
           {
@@ -16862,6 +17714,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/sqlRoleDefinitions/{roleDefinitionId}": {
       "get": {
         "operationId": "SqlResources_GetSqlRoleDefinition",
+        "tags": [
+          "SqlRoleDefinitionGetResultsOperationGroup"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB SQL Role Definition with the given Id.",
         "parameters": [
           {
@@ -16913,6 +17768,9 @@
       },
       "put": {
         "operationId": "SqlResources_CreateUpdateSqlRoleDefinition",
+        "tags": [
+          "SqlRoleDefinitionGetResultsOperationGroup"
+        ],
         "description": "Creates or updates an Azure Cosmos DB SQL Role Definition.",
         "parameters": [
           {
@@ -16992,6 +17850,9 @@
       },
       "delete": {
         "operationId": "SqlResources_DeleteSqlRoleDefinition",
+        "tags": [
+          "SqlRoleDefinitionGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB SQL Role Definition.",
         "parameters": [
           {
@@ -17063,6 +17924,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tableRoleAssignments": {
       "get": {
         "operationId": "TableResources_ListTableRoleAssignments",
+        "tags": [
+          "TableRoleAssignmentResources"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB Table Role Assignments.",
         "parameters": [
           {
@@ -17112,6 +17976,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tableRoleAssignments/{roleAssignmentId}": {
       "get": {
         "operationId": "TableResources_GetTableRoleAssignment",
+        "tags": [
+          "TableRoleAssignmentResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB Table Role Assignment with the given Id.",
         "parameters": [
           {
@@ -17163,6 +18030,9 @@
       },
       "put": {
         "operationId": "TableResources_CreateUpdateTableRoleAssignment",
+        "tags": [
+          "TableRoleAssignmentResources"
+        ],
         "description": "Creates or updates an Azure Cosmos DB Table Role Assignment.",
         "parameters": [
           {
@@ -17247,6 +18117,9 @@
       },
       "delete": {
         "operationId": "TableResources_DeleteTableRoleAssignment",
+        "tags": [
+          "TableRoleAssignmentResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Table Role Assignment.",
         "parameters": [
           {
@@ -17318,6 +18191,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tableRoleDefinitions": {
       "get": {
         "operationId": "TableResources_ListTableRoleDefinitions",
+        "tags": [
+          "TableRoleDefinitionResources"
+        ],
         "description": "Retrieves the list of all Azure Cosmos DB Table Role Definitions.",
         "parameters": [
           {
@@ -17367,6 +18243,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tableRoleDefinitions/{roleDefinitionId}": {
       "get": {
         "operationId": "TableResources_GetTableRoleDefinition",
+        "tags": [
+          "TableRoleDefinitionResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB Table Role Definition with the given Id.",
         "parameters": [
           {
@@ -17418,6 +18297,9 @@
       },
       "put": {
         "operationId": "TableResources_CreateUpdateTableRoleDefinition",
+        "tags": [
+          "TableRoleDefinitionResources"
+        ],
         "description": "Creates or updates an Azure Cosmos DB Table Role Definition.",
         "parameters": [
           {
@@ -17497,6 +18379,9 @@
       },
       "delete": {
         "operationId": "TableResources_DeleteTableRoleDefinition",
+        "tags": [
+          "TableRoleDefinitionResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Table Role Definition.",
         "parameters": [
           {
@@ -17568,6 +18453,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tables": {
       "get": {
         "operationId": "TableResources_ListTables",
+        "tags": [
+          "TableGetResultsOperationGroup"
+        ],
         "description": "Lists the Tables under an existing Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -17617,6 +18505,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tables/{tableName}": {
       "get": {
         "operationId": "TableResources_GetTable",
+        "tags": [
+          "TableGetResultsOperationGroup"
+        ],
         "description": "Gets the Tables under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -17668,6 +18559,9 @@
       },
       "put": {
         "operationId": "TableResources_CreateUpdateTable",
+        "tags": [
+          "TableGetResultsOperationGroup"
+        ],
         "description": "Create or update an Azure Cosmos DB Table",
         "parameters": [
           {
@@ -17752,6 +18646,9 @@
       },
       "delete": {
         "operationId": "TableResources_DeleteTable",
+        "tags": [
+          "TableGetResultsOperationGroup"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Table.",
         "parameters": [
           {
@@ -17820,6 +18717,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tables/{tableName}/retrieveContinuousBackupInformation": {
       "post": {
         "operationId": "TableResources_RetrieveContinuousBackupInformation",
+        "tags": [
+          "TableGetResultsOperationGroup"
+        ],
         "description": "Retrieves continuous backup information for a table.",
         "parameters": [
           {
@@ -17901,6 +18801,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tables/{tableName}/throughputSettings/default": {
       "get": {
         "operationId": "TableResources_GetTableThroughput",
+        "tags": [
+          "TableResources"
+        ],
         "description": "Gets the RUs per second of the Table under an existing Azure Cosmos DB database account with the provided name.",
         "parameters": [
           {
@@ -17952,6 +18855,9 @@
       },
       "put": {
         "operationId": "TableResources_UpdateTableThroughput",
+        "tags": [
+          "TableResources"
+        ],
         "description": "Update RUs per second of an Azure Cosmos DB Table",
         "parameters": [
           {
@@ -18038,6 +18944,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tables/{tableName}/throughputSettings/default/migrateToAutoscale": {
       "post": {
         "operationId": "TableResources_MigrateTableToAutoscale",
+        "tags": [
+          "TableResources"
+        ],
         "description": "Migrate an Azure Cosmos DB Table from manual throughput to autoscale",
         "parameters": [
           {
@@ -18115,6 +19024,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/tables/{tableName}/throughputSettings/default/migrateToManualThroughput": {
       "post": {
         "operationId": "TableResources_MigrateTableToManualThroughput",
+        "tags": [
+          "TableResources"
+        ],
         "description": "Migrate an Azure Cosmos DB Table from autoscale to manual throughput",
         "parameters": [
           {
@@ -18192,6 +19104,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/targetRegion/{targetRegion}/percentile/metrics": {
       "get": {
         "operationId": "PercentileTarget_ListMetrics",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the metrics determined by the given filter for the given account target region. This url is only for PBS and Replication Latency data",
         "parameters": [
           {
@@ -18255,6 +19170,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/databaseAccounts/{accountName}/usages": {
       "get": {
         "operationId": "DatabaseAccounts_ListUsages",
+        "tags": [
+          "DatabaseAccounts"
+        ],
         "description": "Retrieves the usages (most recent data) for the given database account.",
         "parameters": [
           {
@@ -18353,6 +19271,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}": {
       "get": {
         "operationId": "Fleet_Get",
+        "tags": [
+          "FleetResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB fleet under a subscription",
         "parameters": [
           {
@@ -18397,6 +19318,9 @@
       },
       "put": {
         "operationId": "Fleet_Create",
+        "tags": [
+          "FleetResources"
+        ],
         "description": "Creates an Azure Cosmos DB fleet under a subscription.",
         "parameters": [
           {
@@ -18456,6 +19380,9 @@
       },
       "patch": {
         "operationId": "Fleet_Update",
+        "tags": [
+          "FleetResources"
+        ],
         "description": "Updates the properties of an existing Azure Cosmos DB Fleet.",
         "parameters": [
           {
@@ -18509,6 +19436,9 @@
       },
       "delete": {
         "operationId": "Fleet_Delete",
+        "tags": [
+          "FleetResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Fleet.",
         "parameters": [
           {
@@ -18575,6 +19505,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetAnalytics": {
       "get": {
         "operationId": "FleetAnalytics_List",
+        "tags": [
+          "FleetAnalyticsResources"
+        ],
         "description": "Lists all the FleetAnalytics under a fleet.",
         "parameters": [
           {
@@ -18624,6 +19557,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetAnalytics/{fleetAnalyticsName}": {
       "get": {
         "operationId": "FleetAnalytics_Get",
+        "tags": [
+          "FleetAnalyticsResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB FleetAnalytics under a fleet",
         "parameters": [
           {
@@ -18678,6 +19614,9 @@
       },
       "put": {
         "operationId": "FleetAnalytics_Create",
+        "tags": [
+          "FleetAnalyticsResources"
+        ],
         "description": "Creates an Azure Cosmos DB FleetAnalytics under a fleet.",
         "parameters": [
           {
@@ -18747,6 +19686,9 @@
       },
       "delete": {
         "operationId": "FleetAnalytics_Delete",
+        "tags": [
+          "FleetAnalyticsResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB FleetAnalytics.",
         "parameters": [
           {
@@ -18823,6 +19765,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetspaces": {
       "get": {
         "operationId": "Fleetspace_List",
+        "tags": [
+          "FleetspaceResources"
+        ],
         "description": "Lists all the fleetspaces under a fleet.",
         "parameters": [
           {
@@ -18872,6 +19817,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetspaces/{fleetspaceName}": {
       "get": {
         "operationId": "Fleetspace_Get",
+        "tags": [
+          "FleetspaceResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB fleetspace under a fleet",
         "parameters": [
           {
@@ -18926,6 +19874,9 @@
       },
       "put": {
         "operationId": "Fleetspace_Create",
+        "tags": [
+          "FleetspaceResources"
+        ],
         "description": "Creates an Azure Cosmos DB fleetspace under a fleet.",
         "parameters": [
           {
@@ -19011,6 +19962,9 @@
       },
       "patch": {
         "operationId": "Fleetspace_Update",
+        "tags": [
+          "FleetspaceResources"
+        ],
         "description": "Update the properties of an existing Azure Cosmos DB fleetspace under a fleet.",
         "parameters": [
           {
@@ -19098,6 +20052,9 @@
       },
       "delete": {
         "operationId": "Fleetspace_Delete",
+        "tags": [
+          "FleetspaceResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Fleetspace.",
         "parameters": [
           {
@@ -19174,6 +20131,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetspaces/{fleetspaceName}/fleetspaceAccounts": {
       "get": {
         "operationId": "FleetspaceAccount_List",
+        "tags": [
+          "FleetspaceAccountResources"
+        ],
         "description": "Lists all the fleetspaces accounts  under a fleetspace.",
         "parameters": [
           {
@@ -19233,6 +20193,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetspaces/{fleetspaceName}/fleetspaceAccounts/{fleetspaceAccountName}": {
       "get": {
         "operationId": "FleetspaceAccount_Get",
+        "tags": [
+          "FleetspaceAccountResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB fleetspace account under a fleetspace",
         "parameters": [
           {
@@ -19297,6 +20260,9 @@
       },
       "put": {
         "operationId": "FleetspaceAccount_Create",
+        "tags": [
+          "FleetspaceAccountResources"
+        ],
         "description": "Creates an Azure Cosmos DB fleetspace account under a fleetspace.",
         "parameters": [
           {
@@ -19392,6 +20358,9 @@
       },
       "delete": {
         "operationId": "FleetspaceAccount_Delete",
+        "tags": [
+          "FleetspaceAccountResources"
+        ],
         "description": "Removes an existing Azure Cosmos DB fleetspace account from a fleetspace.",
         "parameters": [
           {
@@ -19478,6 +20447,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/garnetClusters": {
       "get": {
         "operationId": "GarnetClusters_ListByResourceGroup",
+        "tags": [
+          "GarnetClusters"
+        ],
         "description": "List all Garnet clusters in this resource group.",
         "parameters": [
           {
@@ -19517,6 +20489,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/garnetClusters/{clusterName}": {
       "get": {
         "operationId": "GarnetClusters_Get",
+        "tags": [
+          "GarnetClusters"
+        ],
         "description": "Get the properties of a Garnet cache cluster.",
         "parameters": [
           {
@@ -19561,6 +20536,9 @@
       },
       "put": {
         "operationId": "GarnetClusters_CreateUpdate",
+        "tags": [
+          "GarnetClusters"
+        ],
         "description": "Create or update a Garnet cache cluster. When updating, you must specify all writable properties.",
         "parameters": [
           {
@@ -19636,6 +20614,9 @@
       },
       "patch": {
         "operationId": "GarnetClusters_Update",
+        "tags": [
+          "GarnetClusters"
+        ],
         "description": "Updates some of the properties of a garnet cluster.",
         "parameters": [
           {
@@ -19713,6 +20694,9 @@
       },
       "delete": {
         "operationId": "GarnetClusters_Delete",
+        "tags": [
+          "GarnetClusters"
+        ],
         "description": "Deletes a Garnet cluster.",
         "parameters": [
           {
@@ -19779,6 +20763,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts": {
       "get": {
         "operationId": "SoftDeletedDatabaseAccounts_ListByResourceGroupAndLocation",
+        "tags": [
+          "SoftDeletedDatabaseAccounts"
+        ],
         "description": "Lists all the soft-deleted Azure Cosmos DB database accounts available under the given resource group and in a region. This call requires 'Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/read' permission.",
         "parameters": [
           {
@@ -19821,6 +20808,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}": {
       "get": {
         "operationId": "SoftDeletedDatabaseAccounts_Get",
+        "tags": [
+          "SoftDeletedDatabaseAccounts"
+        ],
         "description": "Retrieves the properties of a soft-deleted Azure Cosmos DB database account by location and accountName. This call requires 'Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/read' permission.",
         "parameters": [
           {
@@ -19870,6 +20860,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}/softDeletedSqlDatabases": {
       "get": {
         "operationId": "SoftDeletedSqlDatabases_List",
+        "tags": [
+          "SoftDeletedSqlDatabases"
+        ],
         "description": "Lists all the soft-deleted Azure Cosmos DB SQL databases under a soft-deleted database account. This call requires 'Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases/read' permission.",
         "parameters": [
           {
@@ -19922,6 +20915,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}/softDeletedSqlDatabases/{databaseName}": {
       "get": {
         "operationId": "SoftDeletedSqlDatabases_Get",
+        "tags": [
+          "SoftDeletedSqlDatabases"
+        ],
         "description": "Retrieves the properties of a soft-deleted Azure Cosmos DB SQL database. This call requires 'Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases/read' permission.",
         "parameters": [
           {
@@ -19979,6 +20975,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}/softDeletedSqlDatabases/{databaseName}/softDeletedSqlContainers": {
       "get": {
         "operationId": "SoftDeletedSqlContainers_List",
+        "tags": [
+          "SoftDeletedSqlContainers"
+        ],
         "description": "Lists all the soft-deleted Azure Cosmos DB SQL containers under a soft-deleted SQL database. This call requires 'Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases/softDeletedSqlContainers/read' permission.",
         "parameters": [
           {
@@ -20039,6 +21038,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}/softDeletedSqlDatabases/{databaseName}/softDeletedSqlContainers/{containerName}": {
       "get": {
         "operationId": "SoftDeletedSqlContainers_Get",
+        "tags": [
+          "SoftDeletedSqlContainers"
+        ],
         "description": "Retrieves the properties of a soft-deleted Azure Cosmos DB SQL container. This call requires 'Microsoft.DocumentDB/locations/softDeletedDatabaseAccounts/softDeletedSqlDatabases/softDeletedSqlContainers/read' permission.",
         "parameters": [
           {
@@ -20146,6 +21148,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/throughputPools/{throughputPoolName}": {
       "get": {
         "operationId": "ThroughputPool_Get",
+        "tags": [
+          "ThroughputPoolResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB Throughput Pool",
         "parameters": [
           {
@@ -20190,6 +21195,9 @@
       },
       "put": {
         "operationId": "ThroughputPool_CreateOrUpdate",
+        "tags": [
+          "ThroughputPoolResources"
+        ],
         "description": "Creates or updates an Azure Cosmos DB ThroughputPool account. The \"Update\" method is preferred when performing updates on an account.",
         "parameters": [
           {
@@ -20265,6 +21273,9 @@
       },
       "patch": {
         "operationId": "ThroughputPool_Update",
+        "tags": [
+          "ThroughputPoolResources"
+        ],
         "description": "Updates the properties of an existing Azure Cosmos DB Throughput Pool.",
         "parameters": [
           {
@@ -20342,6 +21353,9 @@
       },
       "delete": {
         "operationId": "ThroughputPool_Delete",
+        "tags": [
+          "ThroughputPoolResources"
+        ],
         "description": "Deletes an existing Azure Cosmos DB Throughput Pool.",
         "parameters": [
           {
@@ -20403,6 +21417,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/throughputPools/{throughputPoolName}/throughputPoolAccounts": {
       "get": {
         "operationId": "ThroughputPoolAccounts_List",
+        "tags": [
+          "ThroughputPoolAccountResources"
+        ],
         "description": "Lists all the Azure Cosmos DB accounts available under the subscription.",
         "parameters": [
           {
@@ -20452,6 +21469,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/throughputPools/{throughputPoolName}/throughputPoolAccounts/{throughputPoolAccountName}": {
       "get": {
         "operationId": "ThroughputPoolAccount_Get",
+        "tags": [
+          "ThroughputPoolAccountResources"
+        ],
         "description": "Retrieves the properties of an existing Azure Cosmos DB Throughput Pool",
         "parameters": [
           {
@@ -20506,6 +21526,9 @@
       },
       "put": {
         "operationId": "ThroughputPoolAccount_Create",
+        "tags": [
+          "ThroughputPoolAccountResources"
+        ],
         "description": "Creates or updates an Azure Cosmos DB ThroughputPool account. The \"Update\" method is preferred when performing updates on an account.",
         "parameters": [
           {
@@ -20591,6 +21614,9 @@
       },
       "delete": {
         "operationId": "ThroughputPoolAccount_Delete",
+        "tags": [
+          "ThroughputPoolAccountResources"
+        ],
         "description": "Removes an existing Azure Cosmos DB database account from a throughput pool.",
         "parameters": [
           {
@@ -20664,6 +21690,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}?softDeleteActionKind=PermanentDeleteResource": {
       "delete": {
         "operationId": "SoftDeletedDatabaseAccounts_Purge",
+        "tags": [
+          "SoftDeletedDatabaseAccounts"
+        ],
         "description": "Permanently deletes (purges) a soft-deleted Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -20755,6 +21784,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}?softDeleteActionKind=RestoreSoftDeletedResource": {
       "delete": {
         "operationId": "SoftDeletedDatabaseAccounts_Restore",
+        "tags": [
+          "SoftDeletedDatabaseAccounts"
+        ],
         "description": "Restores a soft-deleted Azure Cosmos DB database account.",
         "parameters": [
           {
@@ -20846,6 +21878,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}/softDeletedSqlDatabases/{databaseName}?softDeleteActionKind=PermanentDeleteResource": {
       "delete": {
         "operationId": "SoftDeletedSqlDatabases_Purge",
+        "tags": [
+          "SoftDeletedSqlDatabases"
+        ],
         "description": "Permanently deletes a soft-deleted Azure Cosmos DB SQL database.",
         "parameters": [
           {
@@ -20945,6 +21980,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}/softDeletedSqlDatabases/{databaseName}?softDeleteActionKind=RestoreSoftDeletedResource": {
       "delete": {
         "operationId": "SoftDeletedSqlDatabases_Restore",
+        "tags": [
+          "SoftDeletedSqlDatabases"
+        ],
         "description": "Restores a soft-deleted Azure Cosmos DB SQL database.",
         "parameters": [
           {
@@ -21044,6 +22082,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}/softDeletedSqlDatabases/{databaseName}/softDeletedSqlContainers/{containerName}?softDeleteActionKind=PermanentDeleteResource": {
       "delete": {
         "operationId": "SoftDeletedSqlContainers_Purge",
+        "tags": [
+          "SoftDeletedSqlContainers"
+        ],
         "description": "Permanently deletes a soft-deleted Azure Cosmos DB SQL container.",
         "parameters": [
           {
@@ -21151,6 +22192,9 @@
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/locations/{location}/softDeletedDatabaseAccounts/{accountName}/softDeletedSqlDatabases/{databaseName}/softDeletedSqlContainers/{containerName}?softDeleteActionKind=RestoreSoftDeletedResource": {
       "delete": {
         "operationId": "SoftDeletedSqlContainers_Restore",
+        "tags": [
+          "SoftDeletedSqlContainers"
+        ],
         "description": "Restores a soft-deleted Azure Cosmos DB SQL container to active state.",
         "parameters": [
           {

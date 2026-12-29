@@ -42,6 +42,7 @@ interface Settings {
   /**
    * Settings of different configurations in Microsoft Defender for Cloud
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     Setting,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,
@@ -51,6 +52,7 @@ interface Settings {
   /**
    * updating settings about different configurations in Microsoft Defender for Cloud
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   update is ArmResourceCreateOrReplaceSync<
     Setting,
@@ -62,6 +64,7 @@ interface Settings {
   /**
    * Settings about different configurations in Microsoft Defender for Cloud
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmResourceListByParent<
     Setting,
     BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters,

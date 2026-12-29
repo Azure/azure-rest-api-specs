@@ -406,6 +406,11 @@ using Microsoft.ContainerInstance;
 
 // Category D: Property renames for backward compat
 @@clientName(AzureFileVolume.readOnly, "IsReadOnly", "csharp");
+@@clientName(
+  AzureFileVolume.userManagedIdentityClientId,
+  "UserAssignedIdentityClientId",
+  "csharp"
+);
 @@clientName(VolumeMount.readOnly, "IsReadOnly", "csharp");
 @@clientName(SecurityContextDefinition.privileged, "IsPrivileged", "csharp");
 
@@ -428,3 +433,21 @@ using Microsoft.ContainerInstance;
   "csharp"
 );
 @@clientName(SandboxGroupAccessToken.notAfter, "NotAfterOn", "csharp");
+
+// C# naming customizations for preview versions (2026-08-01-preview+)
+@@clientName(AiAgentsGroupAccessToken.notAfter, "NotAfterOn", "csharp");
+@@clientName(
+  ManagedVirtualNodePoolProperties.aiAgentGroupResourceId,
+  "AIAgentsGroupResourceId",
+  "csharp"
+);
+@@clientName(
+  ManagedVirtualNodePoolProperties.targetCount,
+  "TargetContainerGroupCount",
+  "csharp"
+);
+@@clientName(
+  ManagedVirtualNodePoolProperties.readyCount,
+  "ReadyContainerGroupCount",
+  "csharp"
+);

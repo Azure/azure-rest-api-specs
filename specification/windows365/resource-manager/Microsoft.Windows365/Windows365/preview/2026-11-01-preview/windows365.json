@@ -1,0 +1,562 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Windows365",
+    "version": "2026-11-01-preview",
+    "description": "Windows 365 Resource Provider management API.",
+    "x-typespec-generated": [
+      {
+        "emitter": "@azure-tools/typespec-autorest"
+      }
+    ]
+  },
+  "schemes": [
+    "https"
+  ],
+  "host": "management.azure.com",
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "azure_auth": [
+        "user_impersonation"
+      ]
+    }
+  ],
+  "securityDefinitions": {
+    "azure_auth": {
+      "type": "oauth2",
+      "description": "Azure Active Directory OAuth2 Flow.",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "impersonate your user account"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Operations"
+    },
+    {
+      "name": "ServiceConnectors"
+    }
+  ],
+  "paths": {
+    "/providers/Microsoft.Windows365/operations": {
+      "get": {
+        "operationId": "Operations_List",
+        "tags": [
+          "Operations"
+        ],
+        "description": "List the operations for the provider",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/OperationListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "List resource provider operations": {
+            "$ref": "./examples/Operations_List.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Windows365/serviceConnectors": {
+      "get": {
+        "operationId": "ServiceConnector_ListBySubscription",
+        "tags": [
+          "ServiceConnectors"
+        ],
+        "description": "List service connector resources by subscription.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ServiceConnectorListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "List service connectors by subscription": {
+            "$ref": "./examples/ServiceConnectors_ListBySubscription.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Windows365/serviceConnectors": {
+      "get": {
+        "operationId": "ServiceConnector_ListByResourceGroup",
+        "tags": [
+          "ServiceConnectors"
+        ],
+        "description": "List service connector resources by resource group.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ServiceConnectorListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "List service connectors by resource group": {
+            "$ref": "./examples/ServiceConnectors_ListByResourceGroup.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Windows365/serviceConnectors/{serviceConnectorName}": {
+      "get": {
+        "operationId": "ServiceConnector_Get",
+        "tags": [
+          "ServiceConnectors"
+        ],
+        "description": "Get a service connector resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "serviceConnectorName",
+            "in": "path",
+            "description": "The name of the ServiceConnector",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ServiceConnector"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get a service connector": {
+            "$ref": "./examples/ServiceConnectors_Get.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "ServiceConnector_CreateOrUpdate",
+        "tags": [
+          "ServiceConnectors"
+        ],
+        "description": "Create or replace a service connector resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "serviceConnectorName",
+            "in": "path",
+            "description": "The name of the ServiceConnector",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "Resource create parameters.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ServiceConnector"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'ServiceConnector' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/ServiceConnector"
+            }
+          },
+          "201": {
+            "description": "Resource 'ServiceConnector' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/ServiceConnector"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Create a service connector with a system-assigned identity": {
+            "$ref": "./examples/ServiceConnectors_CreateWithSystemAssignedIdentity.json"
+          },
+          "Create a service connector with a user-assigned identity": {
+            "$ref": "./examples/ServiceConnectors_CreateWithUserAssignedIdentity.json"
+          },
+          "Create a service connector with multiple user-assigned identities": {
+            "$ref": "./examples/ServiceConnectors_CreateWithMultipleUserAssignedIdentities.json"
+          },
+          "Create a service connector with system-assigned and multiple user-assigned identities": {
+            "$ref": "./examples/ServiceConnectors_CreateWithSystemAndUserAssignedIdentities.json"
+          },
+          "Create or update a service connector with existing user-assigned identities and target resource mappings": {
+            "$ref": "./examples/ServiceConnectors_CreateOrUpdateWithTargetResourceIdentityMappings.json"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "ServiceConnector_Update",
+        "tags": [
+          "ServiceConnectors"
+        ],
+        "description": "Update a service connector resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "serviceConnectorName",
+            "in": "path",
+            "description": "The name of the ServiceConnector",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+          },
+          {
+            "name": "properties",
+            "in": "body",
+            "description": "The resource properties to be updated.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ServiceConnectorUpdate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ServiceConnector"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Update a service connector to clear all target resource identity mappings": {
+            "$ref": "./examples/ServiceConnectors_ClearTargetResourceIdentityMappings.json"
+          },
+          "Update service connector tags without changing identity mappings": {
+            "$ref": "./examples/ServiceConnectors_Update.json"
+          },
+          "Update target resource mappings using existing system-assigned and user-assigned identities": {
+            "$ref": "./examples/ServiceConnectors_UpdateWithSystemAndUserAssignedIdentityMappings.json"
+          },
+          "Update target resource mappings using existing user-assigned identities": {
+            "$ref": "./examples/ServiceConnectors_UpdateTargetResourceIdentityMappings.json"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "ServiceConnector_Delete",
+        "tags": [
+          "ServiceConnectors"
+        ],
+        "description": "Delete a service connector resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "serviceConnectorName",
+            "in": "path",
+            "description": "The name of the ServiceConnector",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{3,24}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Delete a service connector": {
+            "$ref": "./examples/ServiceConnectors_Delete.json"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Azure.ResourceManager.ResourceProvisioningState": {
+      "type": "string",
+      "description": "The provisioning state of a resource type.",
+      "enum": [
+        "Succeeded",
+        "Failed",
+        "Canceled"
+      ],
+      "x-ms-enum": {
+        "name": "ResourceProvisioningState",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "Resource has been created."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "Resource creation failed."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "Resource creation was canceled."
+          }
+        ]
+      },
+      "readOnly": true
+    },
+    "ServiceConnector": {
+      "type": "object",
+      "description": "A Windows 365 service connector resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/ServiceConnectorProperties",
+          "description": "The resource-specific properties for this resource."
+        },
+        "identity": {
+          "$ref": "../../../../../../common-types/resource-management/v5/managedidentity.json#/definitions/ManagedServiceIdentity",
+          "description": "The managed service identities assigned to this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/TrackedResource"
+        }
+      ]
+    },
+    "ServiceConnectorListResult": {
+      "type": "object",
+      "description": "The response of a ServiceConnector list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The ServiceConnector items on this page",
+          "items": {
+            "$ref": "#/definitions/ServiceConnector"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ServiceConnectorProperties": {
+      "type": "object",
+      "description": "Properties of a Windows 365 service connector.",
+      "properties": {
+        "provisioningState": {
+          "$ref": "#/definitions/Azure.ResourceManager.ResourceProvisioningState",
+          "description": "The provisioning state of the resource.",
+          "readOnly": true
+        },
+        "targetResourceIdentityMappings": {
+          "type": "array",
+          "description": "The mappings from target resources to managed identities assigned to this service connector.\nExisting user-assigned identities can be assigned and mapped in the same PUT request using their known principal IDs.\nConfigure mappings for a system-assigned identity after its principal ID is available.\nEach target resource can appear only once.\nA PUT or PATCH request replaces the entire supplied list; an empty list clears all mappings.\nOmitting this property in a PATCH request leaves existing mappings unchanged.",
+          "items": {
+            "$ref": "#/definitions/TargetResourceIdentityMapping"
+          },
+          "x-ms-identifiers": [
+            "targetResourceId"
+          ],
+          "x-ms-mutability": [
+            "read",
+            "update",
+            "create"
+          ]
+        }
+      }
+    },
+    "ServiceConnectorUpdate": {
+      "type": "object",
+      "description": "The ServiceConnector resource properties that can be updated.",
+      "properties": {
+        "tags": {
+          "type": "object",
+          "description": "Resource tags.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "identity": {
+          "$ref": "../../../../../../common-types/resource-management/v5/managedidentity.json#/definitions/ManagedServiceIdentity",
+          "description": "The managed service identities assigned to this resource."
+        },
+        "properties": {
+          "$ref": "#/definitions/ServiceConnectorUpdateProperties",
+          "description": "The service connector configuration to update."
+        }
+      }
+    },
+    "ServiceConnectorUpdateProperties": {
+      "type": "object",
+      "description": "The service connector configuration that can be updated.",
+      "properties": {
+        "targetResourceIdentityMappings": {
+          "type": "array",
+          "description": "The mappings from target resources to managed identities assigned to this service connector.\nExisting user-assigned identities can be assigned and mapped in the same PUT request using their known principal IDs.\nConfigure mappings for a system-assigned identity after its principal ID is available.\nEach target resource can appear only once.\nA PUT or PATCH request replaces the entire supplied list; an empty list clears all mappings.\nOmitting this property in a PATCH request leaves existing mappings unchanged.",
+          "items": {
+            "$ref": "#/definitions/TargetResourceIdentityMapping"
+          },
+          "x-ms-identifiers": [
+            "targetResourceId"
+          ],
+          "x-ms-mutability": [
+            "read",
+            "update",
+            "create"
+          ]
+        }
+      }
+    },
+    "TargetResourceIdentityMapping": {
+      "type": "object",
+      "description": "Maps a target resource to a managed identity assigned to the service connector.",
+      "properties": {
+        "targetResourceId": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "The fully qualified Azure resource ID of the target resource.",
+          "x-ms-mutability": [
+            "read",
+            "update",
+            "create"
+          ]
+        },
+        "principalId": {
+          "type": "string",
+          "description": "The Microsoft Entra ID principal ID, as a GUID, of a managed identity assigned to the service connector.\nAn existing user-assigned identity can be assigned in the same PUT request as its mapping.\nThe service validates that this principal ID belongs to the connector's system-assigned identity or one of its user-assigned identities.",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        }
+      },
+      "required": [
+        "targetResourceId",
+        "principalId"
+      ]
+    }
+  },
+  "parameters": {}
+}

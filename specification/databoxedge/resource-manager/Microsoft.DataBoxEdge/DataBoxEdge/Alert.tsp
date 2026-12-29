@@ -29,12 +29,14 @@ interface Alerts {
   /**
    * Gets an alert by name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets an alert by name.")
   get is ArmResourceRead<Alert, Error = CloudError>;
 
   /**
    * Gets all the alerts for a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByDataBoxEdgeDevice is ArmResourceListByParent<
     Alert,
     Response = ArmResponse<AlertList>,

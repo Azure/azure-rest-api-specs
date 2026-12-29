@@ -32,6 +32,7 @@ interface Entities {
   /**
    * Gets an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Entities")
   @added(Versions.v2025_10_01_preview)
   get is Extension.Read<workspaceExternalResource, Entity, Error = CloudError>;
@@ -39,6 +40,7 @@ interface Entities {
   /**
    * Gets all entities.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Entities")
   @added(Versions.v2025_10_01_preview)
   list is Extension.ListByTarget<
@@ -51,6 +53,7 @@ interface Entities {
   /**
    * Triggers playbook on a specific entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @Azure.ResourceManager.Legacy.renamePathParameter(
     "entityId",
@@ -69,6 +72,7 @@ interface Entities {
   /**
    * Expands an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Entities")
   @added(Versions.v2025_10_01_preview)
   expand is Extension.ActionSync<
@@ -82,6 +86,7 @@ interface Entities {
   /**
    * Get Insights and Activities for an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @get
   @list
   @tag("Entities")
@@ -104,6 +109,7 @@ interface Entities {
   /**
    * Execute Insights for an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("Entities")
   @added(Versions.v2025_10_01_preview)
   getInsights is Extension.ActionSync<
@@ -117,6 +123,7 @@ interface Entities {
   /**
    * Timeline for an entity.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @operationId("EntitiesGetTimeline_list")
   @action("getTimeline")

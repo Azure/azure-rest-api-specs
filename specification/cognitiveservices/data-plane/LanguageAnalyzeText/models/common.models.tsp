@@ -526,9 +526,11 @@ model JobState {
   lastUpdatedDateTime: utcDateTime;
 
   /** status */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   status: State;
 
   /** errors */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   errors?: Error[];
 
   /** next link */
@@ -538,6 +540,7 @@ model JobState {
 /** job errors */
 model JobErrors {
   /** errors */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   errors?: Error[];
 }
 

@@ -14,6 +14,7 @@ namespace Microsoft.DataBoxEdge;
 /**
  * Object for Capturing DeviceCapacityInfo
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DeviceCapacityInfo resource does not expose the standard ARM LIST operation."
 @singleton("default")
 @parentResource(DataBoxEdgeDevice)
 model DeviceCapacityInfo
@@ -31,6 +32,8 @@ interface DeviceCapacityInfos {
   /**
    * Gets the properties of the specified device capacity info.
    */
+  #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method DeviceCapacityInfo.getDeviceCapacityInfo; renaming it would change the client API."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   getDeviceCapacityInfo is ArmResourceRead<
     DeviceCapacityInfo,
     Error = CloudError

@@ -58,6 +58,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Gets a network security perimeter configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is NetworkSecurityPerimeterConfigurationOperations.Read<
     SearchService,
     Error = CloudError
@@ -66,6 +67,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Gets a list of network security perimeter configurations for a search service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByService is NetworkSecurityPerimeterConfigurationOperations.ListByParent<
     SearchService,
     Error = CloudError
@@ -74,6 +76,7 @@ interface NetworkSecurityPerimeterConfigurations {
   /**
    * Reconcile network security perimeter configuration for the Azure AI Search resource provider. This triggers a manual resync with network security perimeter configurations by ensuring the search service carries the latest configuration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   reconcile is NetworkSecurityPerimeterConfigurationOperations.Action<
     SearchService,
     void,

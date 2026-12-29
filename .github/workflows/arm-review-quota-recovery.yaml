@@ -1,0 +1,95 @@
+name: ARM Review Quota Recovery
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate candidates without reserving or dispatching a review"
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: arm-review-quota-recovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: >-
+      (github.repository == 'Azure/azure-rest-api-specs' ||
+       github.repository == 'Azure/azure-rest-api-specs-pr') &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (vars.ARM_QUOTA_RECOVERY_ENABLED == 'true' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      runs: ${{ steps.discover.outputs.runs }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Discover confirmed quota startup failures
+        id: discover
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { findArmQuotaRecoveryRuns } = await import(
+              `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-review/arm-review-quota-recovery.ts`
+            );
+            const runs = await findArmQuotaRecoveryRuns({ github, context, core });
+            core.setOutput("runs", JSON.stringify(runs));
+
+  recover:
+    needs: discover
+    if: needs.discover.outputs.runs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        source_run: ${{ fromJSON(needs.discover.outputs.runs) }}
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Download trusted quota evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.source_run }}
+          name: arm-review-quota-recovery
+          path: ${{ runner.temp }}/arm-review-quota-recovery
+      - name: Recover one still-current automatic request
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          SOURCE_RUN_ID: ${{ matrix.source_run }}
+          RECOVERY_ENABLED: ${{ vars.ARM_QUOTA_RECOVERY_ENABLED }}
+          DRY_RUN: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run }}
+        with:
+          script: |
+            const { readFile } = await import("node:fs/promises");
+            const { recoverArmQuotaReview } = await import(
+              `${process.env.GITHUB_WORKSPACE}/.github/workflows/src/arm-review/arm-review-quota-recovery.ts`
+            );
+            const record = JSON.parse(await readFile(
+              `${process.env.RUNNER_TEMP}/arm-review-quota-recovery/arm-review-quota-recovery.json`, "utf8"
+            ));
+            const dryRun = process.env.RECOVERY_ENABLED !== "true" ||
+              (context.eventName === "workflow_dispatch" && process.env.DRY_RUN !== "false");
+            await recoverArmQuotaReview(
+              { github, context, core }, record, Number(process.env.SOURCE_RUN_ID), dryRun
+            );

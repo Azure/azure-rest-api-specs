@@ -13,6 +13,7 @@ namespace Microsoft.EdgeOrder;
 /**
  * Specifies the properties or parameters for an order. Order is a grouping of one or more order items.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published OrderResource resource does not expose the standard ARM LIST operation."
 @parentResource(ResourceGroupLocationResource)
 model OrderResource is Azure.ResourceManager.ProxyResource<
   OrderProperties,

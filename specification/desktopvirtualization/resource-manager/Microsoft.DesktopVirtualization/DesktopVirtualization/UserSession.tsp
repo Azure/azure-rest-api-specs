@@ -40,6 +40,7 @@ interface UserSessions {
       /**
        * Force flag to login off userSession.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing UserSessions.delete.force retains the force query parameter for DELETE operations; preserve wire compatibility."
       @query("force")
       force?: boolean;
     }
@@ -109,6 +110,7 @@ interface UserSessions {
   /**
    * Disconnect a userSession.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published UserSessions_Disconnect POST response is HTTP 200 without a body."
   disconnect is ArmResourceActionSync<
     UserSession,
     void,
@@ -120,6 +122,7 @@ interface UserSessions {
   /**
    * Send a message to a user.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published UserSessions_SendMessage POST response is HTTP 200 without a body."
   sendMessage is ArmResourceActionSync<
     UserSession,
     Request = SendMessageRequest,

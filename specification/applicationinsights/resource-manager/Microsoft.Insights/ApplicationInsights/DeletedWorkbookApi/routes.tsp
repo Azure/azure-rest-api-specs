@@ -20,6 +20,7 @@ interface DeletedWorkbooksOperationGroup {
   /**
    * Get all recently deleted Workbooks in a specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published deleted workbooks operation uses DeletedWorkbookError."
   @autoRoute
   @get
   @list

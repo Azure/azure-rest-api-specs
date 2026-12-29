@@ -64,4 +64,103 @@ namespace Microsoft.Migrate {
   }
 }
 
+// Go acronym naming customizations.
+@@clientName(
+  MigrationEntityProperties.partnerResourceArmId,
+  "PartnerResourceARMID",
+  "go"
+);
+@@clientName(
+  MigrationEntityProperties.targetAzureResourceArmId,
+  "TargetAzureResourceARMID",
+  "go"
+);
+@@clientName(
+  MigrationEntityProperties.assessedEntityArmId,
+  "AssessedEntityARMID",
+  "go"
+);
+@@clientName(FetchSasUriRequest, "FetchSASURIRequest", "go");
+@@clientName(FetchSasUriResponse, "FetchSASURIResponse", "go");
+@@clientName(MigrateProjects.fetchSasUri, "FetchSASURI", "go");
+@@clientName(FetchSasUriRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(FetchSasUriRequest.sasVersionId, "SASVersionID", "go");
+@@clientName(FetchSasUriResponse.sasUri, "SASURI", "go");
+@@clientName(
+  CreateWavesFromPlanRequest.assessmentArmId,
+  "AssessmentARMID",
+  "go"
+);
+@@clientName(CreateWavesFromPlanResponse.sasUri, "SASURI", "go");
+@@clientName(GenerateWavePlanRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(GenerateWavePlanResponse.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(GetWavePlansRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(ImportWavePlanRequest.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(ImportWavePlanRequest.sasVersionId, "SASVersionID", "go");
+@@clientName(WavePlanListItemBase.assessmentArmId, "AssessmentARMID", "go");
+@@clientName(WaveProperties.arg, "ARG", "go");
+@@clientName(Arg, "ARG", "go");
+
+// C# client naming customizations.
+@@clientName(ArtifactUploadUrlRequest, "ArtifactUploadUrlContent", "csharp");
+@@clientName(ArtifactUploadUrlResponse, "ArtifactUploadUrlResult", "csharp");
+@@clientName(ArtifactUploadUrlResponse.uploadUrl, "uploadUri", "csharp");
+@@clientName(
+  ArtifactDownloadUrlRequest,
+  "ArtifactDownloadUrlContent",
+  "csharp"
+);
+@@clientName(
+  ArtifactDirectoryDownloadUrlRequest,
+  "ArtifactDirectoryDownloadUrlContent",
+  "csharp"
+);
+@@clientName(
+  ArtifactFileDownloadUrlRequest,
+  "ArtifactFileDownloadUrlContent",
+  "csharp"
+);
+@@clientName(
+  ArtifactDownloadUrlResponse,
+  "ArtifactDownloadUrlResult",
+  "csharp"
+);
+@@clientName(ArtifactDownloadUrlResponse.downloadUrl, "downloadUri", "csharp");
+@@clientName(RunbookStepAddRequest, "RunbookStepAddContent", "csharp");
+@@clientName(
+  RunbookManualStepAddRequest,
+  "RunbookManualStepAddContent",
+  "csharp"
+);
+@@clientName(
+  RunbookApprovalStepAddRequest,
+  "RunbookApprovalStepAddContent",
+  "csharp"
+);
+@@clientName(
+  RunbookScriptStepAddRequest,
+  "RunbookScriptStepAddContent",
+  "csharp"
+);
+@@clientName(RunbookStepUpdateRequest, "RunbookStepUpdateContent", "csharp");
+@@clientName(RunbookStepDeleteRequest, "RunbookStepDeleteContent", "csharp");
+@@clientName(
+  RunbookWorkstreamsMergeRequest,
+  "RunbookWorkstreamsMergeContent",
+  "csharp"
+);
+@@clientName(
+  RunbookWorkstreamSplitRequest,
+  "RunbookWorkstreamSplitContent",
+  "csharp"
+);
+@@clientName(
+  RunbookExecutionActionRequest,
+  "RunbookExecutionActionContent",
+  "csharp"
+);
+
 @@alternateType(Tasks.create::parameters.resource, TaskCreate, "javascript");
+
+@@clientName(Microsoft.Migrate, "MigrateWavesManagementClient", "javascript");
+@@clientName(Microsoft.Migrate, "MigrateWavesMgmtClient", "python");

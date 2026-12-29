@@ -58,12 +58,15 @@ interface PrivateLinkResourceDescriptions {
   /**
    * Gets a private link resource that need to be created for a service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("PrivateLinkResources")
   get is PrivateLinkResourceDescriptionOps.Read<PrivateLinkResourceDescription>;
 
   /**
    * Gets the private link resources that need to be created for a service.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   @tag("PrivateLinkResources")
   listByService is PrivateLinkResourceDescriptionOps.ListSinglePage<
     PrivateLinkResourceDescription,
@@ -100,11 +103,13 @@ interface WorkspacePrivateLinkResources {
   /**
    * Gets a private link resource that need to be created for a workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   get is WorkspacePrivateLinkResourceOps.Read<PrivateLinkResourceDescription>;
 
   /**
    * Gets the private link resources that need to be created for a workspace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorDetails for its error response."
   listByWorkspace is WorkspacePrivateLinkResourceOps.List<
     PrivateLinkResourceDescription,
     Response = ArmResponse<PrivateLinkResourceListResultDescription>

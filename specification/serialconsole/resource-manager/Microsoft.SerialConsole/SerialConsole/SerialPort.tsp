@@ -61,6 +61,8 @@ interface SerialPorts {
   /**
    * Gets the configured settings for a serial port
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published serial port operations use the resourcegroups path segment."
   get is ArmResourceRead<
     SerialPort,
     BaseParameters = ParentResourceParameters,
@@ -70,6 +72,8 @@ interface SerialPorts {
   /**
    * Creates or updates a serial port
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published serial port operations use the resourcegroups path segment."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   create is ArmResourceCreateOrReplaceSync<
     SerialPort,
@@ -81,6 +85,9 @@ interface SerialPorts {
   /**
    * Lists all of the configured serial ports for a parent resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published serial port operations use the resourcegroups path segment."
   list is Azure.ResourceManager.Legacy.ArmListSinglePageByParent<
     SerialPort,
     BaseParameters = ParentResourceParameters,
@@ -91,6 +98,8 @@ interface SerialPorts {
   /**
    * Handles requests to list all SerialPort resources in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listBySubscriptions is Azure.ResourceManager.Legacy.ArmListSinglePageBySubscription<
     SerialPort,
     Response = ArmResponse<SerialPortListResult>,
@@ -100,6 +109,8 @@ interface SerialPorts {
   /**
    * Connect to serial port of the target resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published serial port operations use the resourcegroups path segment."
   connect is ArmResourceActionSync<
     SerialPort,
     void,

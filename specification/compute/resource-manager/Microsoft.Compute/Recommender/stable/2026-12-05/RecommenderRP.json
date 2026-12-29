@@ -1,0 +1,577 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "ComputeRecommenderResourceProviderClient",
+    "version": "2026-12-05",
+    "description": "The Compute Recommender Resource Provider Client",
+    "x-typespec-generated": [
+      {
+        "emitter": "@azure-tools/typespec-autorest"
+      }
+    ]
+  },
+  "schemes": [
+    "https"
+  ],
+  "host": "management.azure.com",
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "azure_auth": [
+        "user_impersonation"
+      ]
+    }
+  ],
+  "securityDefinitions": {
+    "azure_auth": {
+      "type": "oauth2",
+      "description": "Azure Active Directory OAuth2 Flow.",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "impersonate your user account"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Operations"
+    },
+    {
+      "name": "SpotPlacementScores"
+    },
+    {
+      "name": "ComputePlacementScores"
+    }
+  ],
+  "paths": {
+    "/providers/Microsoft.Compute/operations": {
+      "get": {
+        "operationId": "Operations_List",
+        "tags": [
+          "Operations"
+        ],
+        "description": "List the operations for the provider",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/OperationListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Operations_List_MaximumSet_Gen": {
+            "$ref": "./examples/Operations_List_MaximumSet_Gen.json"
+          },
+          "Operations_List_MinimumSet_Gen": {
+            "$ref": "./examples/Operations_List_MinimumSet_Gen.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/placementScores/regular": {
+      "get": {
+        "operationId": "ComputePlacementScores_Get",
+        "tags": [
+          "ComputePlacementScores"
+        ],
+        "description": "Gets Compute Placement Scores metadata.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/LocationParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ComputePlacementScoresBase"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Gets the metadata of Compute Placement Scores.": {
+            "$ref": "./examples/GetComputePlacementScores.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/placementScores/regular/generate": {
+      "post": {
+        "operationId": "ComputePlacementScores_Post",
+        "tags": [
+          "ComputePlacementScores"
+        ],
+        "description": "Generates placement scores for Compute VM skus.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/LocationParameter"
+          },
+          {
+            "name": "computePlacementScoresInput",
+            "in": "body",
+            "description": "ComputePlacementScores object supplied in the body of the Post compute placement scores operation.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ComputePlacementScoresInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ComputePlacementScoresResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Returns compute VM placement scores for given configurations.": {
+            "$ref": "./examples/GenerateComputePlacementScores.json"
+          },
+          "Returns compute VM placement scores using the request URI location as the desired location when desiredLocations is not specified.": {
+            "$ref": "./examples/GenerateComputePlacementScoresWithoutDesiredLocation.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/placementScores/spot": {
+      "get": {
+        "operationId": "SpotPlacementScores_Get",
+        "tags": [
+          "SpotPlacementScores"
+        ],
+        "description": "Gets Spot Placement Scores metadata.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/LocationParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SpotPlacementScoresBase"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Gets the metadata of Spot Placement Scores.": {
+            "$ref": "./examples/GetSpotPlacementScores.json"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.Compute/locations/{location}/placementScores/spot/generate": {
+      "post": {
+        "operationId": "SpotPlacementScores_Post",
+        "tags": [
+          "SpotPlacementScores"
+        ],
+        "description": "Generates placement scores for Spot VM skus.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/LocationParameter"
+          },
+          {
+            "name": "spotPlacementScoresInput",
+            "in": "body",
+            "description": "SpotPlacementScores object supplied in the body of the Post spot placement scores operation.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SpotPlacementScoresInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SpotPlacementScoresResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Returns Spot Plus VM placement scores for given configurations.": {
+            "$ref": "./examples/GenerateSpotPlacementScoresWithSpotPlusPriority.json"
+          },
+          "Returns spot VM placement scores for given configurations.": {
+            "$ref": "./examples/GenerateSpotPlacementScores.json"
+          },
+          "Returns spot VM placement scores using the request URI location as the desired location when desiredLocations is not specified.": {
+            "$ref": "./examples/GenerateSpotPlacementScoresWithoutDesiredLocation.json"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "ComputePlacementScoresBase": {
+      "type": "object",
+      "description": "Contains metadata of the compute placement scoring resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/PlacementScoresProperties",
+          "description": "Contains additional properties of a placement scores resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "ComputePlacementScoresInput": {
+      "type": "object",
+      "description": "ComputePlacementScores API Input.",
+      "properties": {
+        "desiredLocations": {
+          "type": "array",
+          "description": "The desired regions. If not set, the location from the request URI is used as the desired location. Each location in this list must be a valid Azure region.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "desiredSizes": {
+          "type": "array",
+          "description": "The desired virtual machine SKU sizes.",
+          "items": {
+            "$ref": "#/definitions/ResourceSize"
+          }
+        },
+        "desiredCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Desired instance count per region/zone based on the scope. If not set, defaults to 1."
+        },
+        "availabilityZones": {
+          "type": "boolean",
+          "description": "Defines if the scope is zonal or regional."
+        }
+      },
+      "required": [
+        "desiredSizes"
+      ]
+    },
+    "ComputePlacementScoresResponse": {
+      "type": "object",
+      "description": "The results of scoring placement for regular virtual machines.",
+      "properties": {
+        "desiredLocations": {
+          "type": "array",
+          "description": "The desired regions",
+          "items": {
+            "type": "string"
+          }
+        },
+        "desiredSizes": {
+          "type": "array",
+          "description": "The desired virtual machine SKU sizes.",
+          "items": {
+            "$ref": "#/definitions/ResourceSize"
+          }
+        },
+        "desiredCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Desired instance count per region/zone based on the scope."
+        },
+        "availabilityZones": {
+          "type": "boolean",
+          "description": "Defines if the scope is zonal or regional."
+        },
+        "placementScores": {
+          "type": "array",
+          "description": "Placement scores indicating the likelihood of successfully allocating the specified regular virtual machines.",
+          "items": {
+            "$ref": "#/definitions/PlacementScore"
+          }
+        }
+      }
+    },
+    "PlacementScore": {
+      "type": "object",
+      "description": "The placement score for a virtual machine SKU, region, and availability zone combination.",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "description": "The resource's CRP virtual machine SKU size."
+        },
+        "region": {
+          "type": "string",
+          "description": "The region."
+        },
+        "availabilityZone": {
+          "type": "string",
+          "description": "The availability zone."
+        },
+        "score": {
+          "$ref": "#/definitions/PlacementScoreValue",
+          "description": "A placement score indicating the likelihood of successfully allocating the specified virtual machines."
+        },
+        "placementPreference": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Placement preference from 0 to 10 (inclusive). Higher is better.",
+          "minimum": 0,
+          "maximum": 10
+        }
+      }
+    },
+    "PlacementScoreValue": {
+      "type": "string",
+      "description": "Placement score value indicating the likelihood of successfully allocating the requested VM(s).",
+      "enum": [
+        "High",
+        "Medium",
+        "Low",
+        "RestrictedSkuNotAvailable",
+        "InsufficientQuota",
+        "DataNotFoundOrStale"
+      ],
+      "x-ms-enum": {
+        "name": "PlacementScoreValue",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "High",
+            "value": "High",
+            "description": "High likelihood of successful allocation."
+          },
+          {
+            "name": "Medium",
+            "value": "Medium",
+            "description": "Medium likelihood of successful allocation."
+          },
+          {
+            "name": "Low",
+            "value": "Low",
+            "description": "Low likelihood of successful allocation."
+          },
+          {
+            "name": "RestrictedSkuNotAvailable",
+            "value": "RestrictedSkuNotAvailable",
+            "description": "The requested SKU is restricted and not available."
+          },
+          {
+            "name": "InsufficientQuota",
+            "value": "InsufficientQuota",
+            "description": "Insufficient quota is available to fulfill the request."
+          },
+          {
+            "name": "DataNotFoundOrStale",
+            "value": "DataNotFoundOrStale",
+            "description": "Data was not found or is stale."
+          }
+        ]
+      }
+    },
+    "PlacementScoresProperties": {
+      "type": "object",
+      "description": "Contains additional properties of a placement scores resource.",
+      "properties": {
+        "supportedResourceTypes": {
+          "type": "array",
+          "description": "Describes the supported resource types for placement scoring.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ResourceSize": {
+      "type": "object",
+      "description": "SpotPlacementRecommender API response.",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "description": "The resource's CRP virtual machine SKU size."
+        }
+      }
+    },
+    "SpotPlacementPriority": {
+      "type": "string",
+      "description": "The virtual machine priority to generate Spot placement scores for. Values match the virtual machine `priority` values in Microsoft.Compute.",
+      "enum": [
+        "Spot",
+        "SpotPlus"
+      ],
+      "x-ms-enum": {
+        "name": "SpotPlacementPriority",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Spot",
+            "value": "Spot",
+            "description": "Score Classic Spot capacity."
+          },
+          {
+            "name": "SpotPlus",
+            "value": "SpotPlus",
+            "description": "Score Spot Plus capacity."
+          }
+        ]
+      }
+    },
+    "SpotPlacementScoresBase": {
+      "type": "object",
+      "description": "Contains metadata of the Spot Placement Scores resource.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/PlacementScoresProperties",
+          "description": "Contains additional properties of a placement scores resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "SpotPlacementScoresInput": {
+      "type": "object",
+      "description": "SpotPlacementScores API Input.",
+      "properties": {
+        "desiredLocations": {
+          "type": "array",
+          "description": "The desired regions. If not set, the location from the request URI is used as the desired location. Each location in this list must be a valid Azure region.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "desiredSizes": {
+          "type": "array",
+          "description": "The desired virtual machine SKU sizes.",
+          "items": {
+            "$ref": "#/definitions/ResourceSize"
+          }
+        },
+        "desiredCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Desired instance count per region/zone based on the scope. If not set, defaults to 1."
+        },
+        "availabilityZones": {
+          "type": "boolean",
+          "description": "Defines if the scope is zonal or regional."
+        },
+        "priority": {
+          "$ref": "#/definitions/SpotPlacementPriority",
+          "description": "The virtual machine priority to generate placement scores for: `Spot` scores Classic Spot capacity and `SpotPlus` scores Spot Plus capacity. The value is matched case-insensitively and leading or trailing whitespace is not trimmed. An explicit value is honored whether or not Spot Plus placement scores are enabled for the subscription. If omitted or null, `SpotPlus` is used when Spot Plus placement scores are enabled for the subscription; otherwise `Spot` is used. Any other value, including an empty or whitespace-only string or a non-string value, is rejected with HTTP status 400 and error code `ParameterValueInvalid`; the error message lists the allowed values."
+        }
+      },
+      "required": [
+        "desiredSizes"
+      ]
+    },
+    "SpotPlacementScoresResponse": {
+      "type": "object",
+      "description": "SpotPlacementScores API response.",
+      "properties": {
+        "desiredLocations": {
+          "type": "array",
+          "description": "The desired regions",
+          "items": {
+            "type": "string"
+          }
+        },
+        "desiredSizes": {
+          "type": "array",
+          "description": "The desired virtual machine SKU sizes.",
+          "items": {
+            "$ref": "#/definitions/ResourceSize"
+          }
+        },
+        "desiredCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Desired instance count per region/zone based on the scope."
+        },
+        "availabilityZones": {
+          "type": "boolean",
+          "description": "Defines if the scope is zonal or regional."
+        },
+        "placementScores": {
+          "type": "array",
+          "description": "A placement score indicating the likelihood of successfully allocating the specified Spot VM(s), as well as the expected lifetimes of the Spot VM(s) after allocation.",
+          "items": {
+            "$ref": "#/definitions/PlacementScore"
+          }
+        },
+        "priority": {
+          "$ref": "#/definitions/SpotPlacementPriority",
+          "description": "The virtual machine priority the placement scores were generated for, either `Spot` or `SpotPlus`. Always returned, including when the request omitted `priority`."
+        }
+      }
+    }
+  },
+  "parameters": {}
+}

@@ -32,6 +32,7 @@ namespace Customizations;
 @@clientName(TypeDefinition.get, "GetTypeDefinition", "csharp");
 
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Preserve existing Atlas Entity client signatures for DELETE operations with metadata or label removal bodies."
 @operationGroup
 interface Entity {
   createOrUpdate is PurviewDataMap.Entity.createOrUpdate;
@@ -73,6 +74,7 @@ interface Entity {
 }
 
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Preserve the existing Atlas Glossary client signature that deletes term assignments using a list of related objects."
 @operationGroup
 interface Glossary {
   batchGet is PurviewDataMap.Glossary.list;
@@ -83,6 +85,7 @@ interface Glossary {
   updateCategory is PurviewDataMap.Glossary.updateCategory;
   deleteCategory is PurviewDataMap.Glossary.deleteCategory;
   partialUpdateCategory is PurviewDataMap.Glossary.partialUpdateCategory;
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing getRelatedCategories response contract for backward compatibility."
   getRelatedCategories is PurviewDataMap.Glossary.listRelatedCategories;
   getCategoryTerms is PurviewDataMap.Glossary.listCategoryTerms;
   createTerm is PurviewDataMap.Glossary.createTerm;
@@ -94,6 +97,7 @@ interface Glossary {
   getEntitiesAssignedWithTerm is PurviewDataMap.Glossary.listEntitiesAssignedWithTerm;
   assignTermToEntities is PurviewDataMap.Glossary.assignTermToEntities;
   deleteTermAssignmentFromEntities is PurviewDataMap.Glossary.deleteTermAssignmentFromEntities;
+  #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing getRelatedTerms response contract for backward compatibility."
   getRelatedTerms is PurviewDataMap.Glossary.listRelatedTerms;
   get is PurviewDataMap.Glossary.get;
   update is PurviewDataMap.Glossary.update;
@@ -132,6 +136,7 @@ interface Relationship {
 }
 
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations"
+#suppress "@azure-tools/typespec-azure-core/no-request-body" "Back compatibility: Preserve the existing Atlas Type Definition client signature for bulk deletion using an AtlasTypesDef body."
 @operationGroup
 interface TypeDefinition {
   getBusinessMetadataById is PurviewDataMap.Type.getBusinessMetadataDefByGuid;

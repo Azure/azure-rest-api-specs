@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * User credentials used for publishing activity.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 @parentResource(Site)
 model Deployment is Azure.ResourceManager.ProxyResource<DeploymentProperties> {
   ...ResourceNameParameter<
@@ -61,6 +62,7 @@ interface Deployments {
   /**
    * Description for Get a deployment by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a deployment by its ID for an app, or a deployment slot.")
   getDeployment is DeploymentOps.Read<
     Deployment,
@@ -70,6 +72,7 @@ interface Deployments {
   /**
    * Description for Create a deployment for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create a deployment for an app, or a deployment slot.")
   createDeployment is DeploymentOps.CreateOrUpdateSync<
@@ -81,6 +84,7 @@ interface Deployments {
   /**
    * Description for Delete a deployment by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a deployment by its ID for an app, or a deployment slot.")
   deleteDeployment is DeploymentOps.DeleteSync<
     Deployment,
@@ -90,6 +94,7 @@ interface Deployments {
   /**
    * Description for List deployments for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List deployments for an app, or a deployment slot.")
   listDeployments is DeploymentOps.List<
     Deployment,
@@ -100,6 +105,8 @@ interface Deployments {
   /**
    * Description for List deployment log for specific deployment for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List deployment log for specific deployment for an app, or a deployment slot.")
   @get
   @action("log")
@@ -147,6 +154,7 @@ interface DeploymentOperationGroup {
   /**
    * Description for Get a deployment by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a deployment by its ID for an app, or a deployment slot.")
   getDeploymentSlot is DeploymentOperationGroupOps.Read<
     Deployment,
@@ -156,6 +164,7 @@ interface DeploymentOperationGroup {
   /**
    * Description for Create a deployment for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Create a deployment for an app, or a deployment slot.")
   createDeploymentSlot is DeploymentOperationGroupOps.CreateOrUpdateSync<
@@ -167,6 +176,7 @@ interface DeploymentOperationGroup {
   /**
    * Description for Delete a deployment by its ID for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a deployment by its ID for an app, or a deployment slot.")
   deleteDeploymentSlot is DeploymentOperationGroupOps.DeleteSync<
     Deployment,
@@ -176,6 +186,7 @@ interface DeploymentOperationGroup {
   /**
    * Description for List deployments for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List deployments for an app, or a deployment slot.")
   listDeploymentsSlot is DeploymentOperationGroupOps.List<
     Deployment,
@@ -186,6 +197,8 @@ interface DeploymentOperationGroup {
   /**
    * Description for List deployment log for specific deployment for an app, or a deployment slot.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List deployment log for specific deployment for an app, or a deployment slot.")
   @get
   @action("log")

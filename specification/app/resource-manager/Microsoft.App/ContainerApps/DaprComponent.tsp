@@ -44,7 +44,8 @@ alias DaprComponentOps = Azure.ResourceManager.Legacy.LegacyOperations<
     @segment("daprComponents")
     @key
     componentName: string;
-  }
+  },
+  ResourceName = "DaprComponent"
 >;
 
 alias DaprComponentCustomErrorOps = Azure.ResourceManager.Legacy.LegacyOperations<
@@ -67,7 +68,8 @@ alias DaprComponentCustomErrorOps = Azure.ResourceManager.Legacy.LegacyOperation
     @key
     componentName: string;
   },
-  ErrorType = DefaultErrorResponse
+  ErrorType = DefaultErrorResponse,
+  ResourceName = "DaprComponent"
 >;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -77,6 +79,7 @@ interface ConnectedEnvironmentsDaprComponents {
   /**
    * Get a dapr component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a dapr component.")
   get is DaprComponentCustomErrorOps.Read<DaprComponent>;
 
@@ -95,6 +98,7 @@ interface ConnectedEnvironmentsDaprComponents {
   /**
    * Get the Dapr Components for a connected environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the Dapr Components for a connected environment.")
   list is DaprComponentCustomErrorOps.List<
     DaprComponent,
@@ -104,6 +108,7 @@ interface ConnectedEnvironmentsDaprComponents {
   /**
    * List secrets for a dapr component
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List secrets for a dapr component")
   listSecrets is DaprComponentCustomErrorOps.ActionSync<
     DaprComponent,
@@ -140,12 +145,14 @@ interface DaprComponents {
   /**
    * Get a dapr component.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get a dapr component.")
   get is DaprComponentOperationGroupOps.Read<DaprComponent>;
 
   /**
    * Creates or updates a Dapr Component in a Managed Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Creates or updates a Dapr Component.")
   createOrUpdate is DaprComponentOperationGroupOps.CreateOrUpdateSync<
@@ -156,12 +163,14 @@ interface DaprComponents {
   /**
    * Delete a Dapr Component from a Managed Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Delete a Dapr Component.")
   delete is DaprComponentOperationGroupOps.DeleteSync<DaprComponent>;
 
   /**
    * Get the Dapr Components for a managed environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get the Dapr Components for a managed environment.")
   list is DaprComponentOperationGroupOps.List<
     DaprComponent,
@@ -171,6 +180,7 @@ interface DaprComponents {
   /**
    * List secrets for a dapr component
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("List secrets for a dapr component")
   listSecrets is DaprComponentOperationGroupOps.ActionSync<
     DaprComponent,

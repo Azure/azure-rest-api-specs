@@ -10,6 +10,7 @@ using TypeSpec.Http;
 
 namespace Microsoft.RecoveryServices;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published BackupResourceEncryptionConfigExtendedResource resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Empty documentation for back compatibility"
 @singleton("backupResourceEncryptionConfig")
 @parentResource(VaultResource)
@@ -57,6 +58,7 @@ model BackupResourceEncryptionConfigResource extends Foundations.Resource {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published BackupResourceEncryptionConfigExtendedResource tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 interface BackupResourceEncryptionConfigs {
@@ -71,6 +73,8 @@ interface BackupResourceEncryptionConfigs {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/lro-location-header" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put" "Back compat: vault encryption configuration uses the existing backupEncryptionConfigs/backupResourceEncryptionConfig singleton PUT path."
   update is Legacy.CreateOrReplaceSync<
     BackupResourceEncryptionConfigExtendedResource,
     BackupResourceEncryptionConfigResource,

@@ -12,18 +12,22 @@ model SyslogReceiver {
   @pattern("^[a-zA-Z0-9-\\.]+:[0-9]+$")
   endpoint: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Protocol to parse syslog messages. Default rfc3164")
   @removed(Microsoft.Monitor.Versions.v2026_04_01)
   protocol?: SyslogProtocol = "rfc3164";
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("List of allowed message formats for syslog/CEF ingestion. Default 'all'.")
   @added(Microsoft.Monitor.Versions.v2026_04_01)
   allowedFormats?: AllowedFormats[] = #["all"];
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Transport protocol. Default tcp.")
   @added(Microsoft.Monitor.Versions.v2025_03_01_preview)
   transportProtocol?: TransportProtocol = TransportProtocol.tcp;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Configure the receiver to allow parsing of messages without the PRI header. Default false.")
   @added(Microsoft.Monitor.Versions.v2025_03_01_preview)
   allowSkipPriHeader?: boolean = false;

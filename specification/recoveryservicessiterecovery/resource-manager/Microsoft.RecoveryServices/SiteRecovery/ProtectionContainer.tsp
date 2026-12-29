@@ -72,6 +72,7 @@ model ProtectionContainerAcceptedLroResponse<
   is ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = FinalResult> &
     Azure.Core.Foundations.RetryAfterHeader>;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published ProtectionContainer tracked resource does not expose a PATCH operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 @tag("ReplicationProtectionContainers")
@@ -79,13 +80,18 @@ interface ProtectionContainers {
   /**
    * Gets the details of a protection container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the protection container details.")
   get is ArmResourceRead<ProtectionContainer, Error = never>;
 
   /**
    * Operation to create a protection container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @summary("Create a protection container.")
   create is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     ProtectionContainer,
@@ -100,6 +106,8 @@ interface ProtectionContainers {
   /**
    * Lists the protection containers in the specified fabric.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of protection container for a fabric.")
   listByReplicationFabrics is ArmResourceListByParent<
     ProtectionContainer,
@@ -110,6 +118,8 @@ interface ProtectionContainers {
   /**
    * The operation to a add a protectable item to a protection container(Add physical server).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Adds a protectable item to the replication protection container.")
   discoverProtectableItem is ArmResourceActionAsyncBase<
@@ -123,6 +133,8 @@ interface ProtectionContainers {
   /**
    * Operation to remove a protection container.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("remove")
   @summary("Removes a protection container.")
@@ -150,6 +162,8 @@ interface ProtectionContainers {
   /**
    * Operation to switch protection from one container to another or one replication provider to another.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @action("switchprotection")
   @summary("Switches protection from one container to another or one replication provider to another.")

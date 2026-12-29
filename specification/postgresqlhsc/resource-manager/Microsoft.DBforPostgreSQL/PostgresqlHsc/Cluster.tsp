@@ -47,6 +47,7 @@ interface Clusters {
   /**
    * Updates an existing cluster. The request body can contain one or several properties from the cluster definition.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "For backward compatibility"
   @patch(#{ implicitOptionality: false })
   @Azure.Core.useFinalStateVia("location")

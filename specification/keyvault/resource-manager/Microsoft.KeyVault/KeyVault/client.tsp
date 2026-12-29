@@ -64,9 +64,49 @@ using Azure.Core;
   "KeyVaultNetworkSecurityPerimeterResourceAssociationAccessMode",
   "csharp"
 );
+@@clientName(
+  Azure.ResourceManager.CommonTypes.NetworkSecurityPerimeter,
+  "KeyVaultNetworkSecurityPerimeter",
+  "csharp"
+);
+@@clientName(
+  Azure.ResourceManager.CommonTypes.NetworkSecurityPerimeterConfiguration,
+  "KeyVaultNetworkSecurityPerimeterConfiguration",
+  "csharp"
+);
+@@clientName(
+  Azure.ResourceManager.CommonTypes.NetworkSecurityPerimeterConfigurationProperties,
+  "KeyVaultNetworkSecurityPerimeterConfigurationProperties",
+  "csharp"
+);
+@@clientName(
+  Azure.ResourceManager.CommonTypes.NetworkSecurityPerimeterConfigurationProvisioningState,
+  "KeyVaultNetworkSecurityPerimeterConfigurationProvisioningState",
+  "csharp"
+);
+@@clientName(
+  Azure.ResourceManager.CommonTypes.NetworkSecurityProfile,
+  "KeyVaultNetworkSecurityProfile",
+  "csharp"
+);
 @@alternateType(
   Azure.ResourceManager.CommonTypes.NetworkSecurityPerimeter.location,
   azureLocation,
+  "csharp"
+);
+@@clientName(
+  NetworkSecurityPerimeterConfigurations.getConfiguration,
+  "GetNetworkSecurityPerimeterConfiguration",
+  "csharp"
+);
+@@clientName(
+  NetworkSecurityPerimeterConfigurations.listConfigurations,
+  "GetNetworkSecurityPerimeterConfigurations",
+  "csharp"
+);
+@@clientName(
+  NetworkSecurityPerimeterConfigurations.reconcileConfiguration,
+  "ReconcileNetworkSecurityPerimeterConfiguration",
   "csharp"
 );
 
@@ -387,9 +427,11 @@ using Azure.Core;
 #suppress "@azure-tools/typespec-azure-core/no-enum" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 enum KeyVaultCreateMode {
   /** Default. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   default,
 
   /** Recover. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   recover,
 }
 /**
@@ -398,9 +440,11 @@ enum KeyVaultCreateMode {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 enum KeyVaultPatchMode {
   /** Default. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   default,
 
   /** Recover. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   recover,
 }
 /**
@@ -409,9 +453,11 @@ enum KeyVaultPatchMode {
 #suppress "@azure-tools/typespec-azure-core/no-enum" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 enum ManagedHsmCreateMode {
   /** Default. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   default,
 
   /** Recover. */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   recover,
 }
 

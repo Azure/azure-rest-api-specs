@@ -13,6 +13,7 @@ namespace Microsoft.Help;
 /**
  * Self Help Solution response.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SolutionResourceSelfHelp resource does not expose the standard ARM LIST operation."
 @tenantResource
 model SolutionResourceSelfHelp
   is Azure.ResourceManager.ProxyResource<SolutionsResourcePropertiesSelfHelp> {

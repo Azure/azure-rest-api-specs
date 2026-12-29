@@ -32,6 +32,7 @@ interface Compliances {
   /**
    * Details of a specific Compliance.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is Azure.ResourceManager.Extension.Read<
     Azure.ResourceManager.Extension.ScopeParameter,
     Compliance,
@@ -41,6 +42,7 @@ interface Compliances {
   /**
    * The Compliance scores of the specific management group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is Azure.ResourceManager.Extension.ListByTarget<
     Azure.ResourceManager.Extension.ScopeParameter,
     Compliance,

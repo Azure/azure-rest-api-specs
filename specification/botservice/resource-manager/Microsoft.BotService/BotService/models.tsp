@@ -276,6 +276,7 @@ model BotProperties {
   /**
    * The Name of the bot
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   displayName: string;
 
   /**
@@ -286,12 +287,14 @@ model BotProperties {
   /**
    * The Icon Url of the bot
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix" "Name kept for backward compatibility"
   iconUrl?: string = "";
 
   /**
    * The bot's endpoint
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-core/no-nullable" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   endpoint: string | null;
 
@@ -385,6 +388,7 @@ model BotProperties {
   /**
    * Whether Cmek is enabled
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isCmekEnabled?: boolean = false;
 
   /**
@@ -408,11 +412,13 @@ model BotProperties {
   /**
    * Whether the bot is in an isolated network
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
 
   /**
    * Whether the bot is streaming supported
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   isStreamingSupported?: boolean = false;
 
   /**
@@ -840,6 +846,7 @@ model Sku {
   /**
    * The sku name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   name: SkuName;
 
   /**
@@ -890,6 +897,8 @@ model Channel {
   /**
    * The channel name
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info" "Back compat: The published channel PUT uses channelName in both the path and the request body discriminator."
   #suppress "@azure-tools/typespec-azure-core/no-string-discriminator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   channelName: string;
 
@@ -911,6 +920,7 @@ model Channel {
   /**
    * Specifies the location of the resource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   location?: string = "global";
 }
@@ -1466,6 +1476,7 @@ model ConnectionSettingProperties {
   /**
    * Scopes associated with the Connection Setting
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   scopes?: string = "";
 
   /**
@@ -1487,6 +1498,7 @@ model ConnectionSettingProperties {
   /**
    * Provisioning state of the resource
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   provisioningState?: string;
 }
@@ -1516,6 +1528,7 @@ model ConnectionSettingResponseList is Azure.Core.Page<ConnectionSetting>;
 /**
  * The response body returned for a request to Bot Service Management to check per subscription hostSettings
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model HostSettingsResponse {
   /**
    * For in-conversation bot user authentication
@@ -1620,6 +1633,7 @@ model PrivateEndpointConnectionListResult {
 /**
  * A list of private link resources
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
 model PrivateLinkResourceListResult {
   /**
    * Array of private link resources

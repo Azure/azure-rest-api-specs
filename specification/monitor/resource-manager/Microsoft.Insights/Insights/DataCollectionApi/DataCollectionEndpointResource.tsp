@@ -49,6 +49,8 @@ interface DataCollectionEndpointResources {
   /**
    * Returns the specified data collection endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("DataCollectionEndpoints")
   @summary("Returns the specified data collection endpoint.")
   get is ArmResourceRead<
@@ -59,6 +61,8 @@ interface DataCollectionEndpointResources {
   /**
    * Creates or updates a data collection endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("DataCollectionEndpoints")
   @summary("Creates or updates a data collection endpoint.")
   create is Azure.ResourceManager.Legacy.CreateOrUpdateSync<
@@ -70,6 +74,8 @@ interface DataCollectionEndpointResources {
   /**
    * Updates part of a data collection endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @patch(#{ implicitOptionality: false })
   @tag("DataCollectionEndpoints")
   @summary("Updates part of a data collection endpoint.")
@@ -83,6 +89,8 @@ interface DataCollectionEndpointResources {
   /**
    * Deletes a data collection endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("DataCollectionEndpoints")
   @summary("Deletes a data collection endpoint.")
   delete is ArmResourceDeleteSync<
@@ -93,6 +101,8 @@ interface DataCollectionEndpointResources {
   /**
    * Lists all data collection endpoints in the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("DataCollectionEndpoints")
   @summary("Lists all data collection endpoints in the specified resource group.")
   listByResourceGroup is ArmResourceListByParent<
@@ -103,6 +113,7 @@ interface DataCollectionEndpointResources {
   /**
    * Lists all data collection endpoints in the specified subscription
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
   @tag("DataCollectionEndpoints")
   @summary("Lists all data collection endpoints in the specified subscription")
   listBySubscription is ArmListBySubscription<
@@ -113,6 +124,8 @@ interface DataCollectionEndpointResources {
   /**
    * Lists associations for the specified data collection endpoint.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponseCommonV2 for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @list
   @get
   @action("associations")

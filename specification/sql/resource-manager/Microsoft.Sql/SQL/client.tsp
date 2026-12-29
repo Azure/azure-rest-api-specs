@@ -6,6 +6,17 @@ using Azure.ClientGenerator.Core.Legacy;
 using Azure.Core;
 using Microsoft.Sql;
 
+@@clientName(ReaderEndpoints.createOrUpdate::parameters.resource, "parameters");
+@@clientName(ReaderEndpoints.update::parameters.properties, "parameters");
+
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Preserves x-ms-client-flatten from the source reader endpoint Swagger. Approval is required for flattening on this new public API."
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(ReaderEndpoint.properties);
+
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Preserves x-ms-client-flatten from the source reader endpoint PATCH Swagger. Approval is required for flattening on this new public API."
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  ReaderEndpointUpdate.properties
+);
+
 // TODO: remove this when breaking change is allowed
 @@alternateType(
   SecurityAlertsPolicyProperties.state,
@@ -19,6 +30,21 @@ using Microsoft.Sql;
 );
 
 @@clientName(Microsoft.Sql, "SqlManagementClient", "java,javascript,python");
+
+@@clientName(ServerProtectionSettingsOperations, "ServerProtectionSettings");
+@@clientName(
+  ServerProtectionSettingsOperations.createOrUpdate::parameters.resource,
+  "parameters"
+);
+
+@@clientName(
+  ManagedInstanceServerProtectionSettingsOperations,
+  "ManagedInstanceServerProtectionSettings"
+);
+@@clientName(
+  ManagedInstanceServerProtectionSettingsOperations.createOrUpdate::parameters.resource,
+  "parameters"
+);
 
 @@clientName(SyncAgentLinkedDatabaseProperties.userName, "username", "java");
 @@clientName(SyncMemberProperties.userName, "username", "java");
@@ -785,6 +811,11 @@ using Microsoft.Sql;
 @@alternateType(ServicePrincipal.clientId, uuid, "csharp");
 @@alternateType(ServicePrincipal.tenantId, uuid, "csharp");
 @@alternateType(
+  ManagedDatabaseProperties.legacyRestorableDroppedDatabaseId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
   ManagedDatabaseProperties.restorableDroppedDatabaseId,
   armResourceIdentifier,
   "csharp"
@@ -1315,81 +1346,97 @@ union ManagedInstancePropertiesProvisioningState {
   /**
    * Created
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Created: "Created",
 
   /**
    * InProgress
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   InProgress: "InProgress",
 
   /**
    * Succeeded
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /**
    * Failed
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 
   /**
    * Canceled
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Canceled: "Canceled",
 
   /**
    * Creating
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Creating: "Creating",
 
   /**
    * Deleting
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Deleting: "Deleting",
 
   /**
    * Updating
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Updating: "Updating",
 
   /**
    * Unknown
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unknown: "Unknown",
 
   /**
    * Accepted
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Accepted: "Accepted",
 
   /**
    * Deleted
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Deleted: "Deleted",
 
   /**
    * Unrecognized
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Unrecognized: "Unrecognized",
 
   /**
    * Running
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Running: "Running",
 
   /**
    * NotSpecified
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NotSpecified: "NotSpecified",
 
   /**
    * Registering
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Registering: "Registering",
 
   /**
    * TimedOut
    */
+  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   TimedOut: "TimedOut",
 }
 // Inherited from the original autorest.md settings.
@@ -1508,6 +1555,11 @@ union SqlNameAvailabilityResourceType {
   "csharp"
 );
 @@alternateType(ManagedInstanceOperation.name, uuid, "csharp");
+@@alternateType(
+  DistributedAvailabilityGroupDatabaseOperation.name,
+  uuid,
+  "csharp"
+);
 @@alternateType(InstancePoolOperation.name, uuid, "csharp");
 @@clientName(ElasticPools.cancel, "CancelElasticPoolOperation", "csharp");
 
@@ -1930,3 +1982,65 @@ union BlobAuditingPolicyNameType {
 }
 @@alternateType(BlobAuditingPolicyName, BlobAuditingPolicyNameType, "csharp");
 @@clientName(BlobAuditingPolicyNameType, "BlobAuditingPolicyName", "csharp");
+
+// 2026-11-01-preview C# customizations
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Avoid colliding with the live-database ManagedBackupShortTermRetentionPolicy resource name in C#."
+@@clientOption(
+  ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies.get,
+  "resource-name",
+  "ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicy",
+  "csharp"
+);
+@@clientName(Queries.listByDatabase, "GetTopQueries", "csharp");
+@@clientName(
+  ReaderEndpointsList.listByDatabase,
+  "GetReaderEndpoints",
+  "csharp"
+);
+@@clientName(TopQueriesQueryText.listByQuery, "GetQueryTexts", "csharp");
+@@clientName(TopQueryStatistics.listByQuery, "GetQueryStatistics", "csharp");
+@@alternateType(ReaderEndpoint.location, azureLocation, "csharp");
+@@clientName(
+  RestorableDroppedManagedInstanceProperties.zoneRedundant,
+  "IsZoneRedundant",
+  "csharp"
+);
+@@alternateType(QueryTextDatabase.type, armResourceType, "csharp");
+@@clientName(QueryTextDatabase.type, "ResourceType", "csharp");
+@@alternateType(TopQueriesDatabase.type, armResourceType, "csharp");
+@@clientName(TopQueriesDatabase.type, "ResourceType", "csharp");
+@@clientName(
+  RestorableDroppedManagedInstanceProperties.reservedStorageSizeGb,
+  "ReservedStorageSizeInGB",
+  "csharp"
+);
+@@clientName(ExecutionType, "QueryExecutionType", "csharp");
+@@clientName(MetricQuery, "QueryStatisticsMetric", "csharp");
+@@clientName(ExternalAdminStatus, "SqlExternalAdministratorStatus", "csharp");
+@@clientName(
+  RestorableDroppedManagedInstanceByLocation,
+  "RestorableDroppedManagedInstance",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Drop the ByLocation suffix from the RestorableDroppedManagedInstance resource and collection names in C#."
+@@clientOption(
+  RestorableDroppedManagedInstancesByLocation.get,
+  "resource-name",
+  "RestorableDroppedManagedInstance",
+  "csharp"
+);
+@@clientName(
+  ReaderEndpointProperties.readerEndpointPrimaryInfo,
+  "PrimaryInfo",
+  "csharp"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Avoid repeating ServerProtection in the auto-flattened C# property name on ServerProtectionSettingsData."
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  ServerProtectionSettings.properties,
+  "csharp"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Avoid repeating ServerProtection in the auto-flattened C# property name on ManagedInstanceServerProtectionSettingsData."
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  ManagedInstanceServerProtectionSettings.properties,
+  "csharp"
+);

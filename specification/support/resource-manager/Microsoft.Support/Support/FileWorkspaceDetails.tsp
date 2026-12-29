@@ -13,6 +13,7 @@ namespace Microsoft.Support;
 /**
  * Object that represents FileWorkspaceDetails resource
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published FileWorkspaceDetails resource does not expose the standard ARM LIST operation."
 model FileWorkspaceDetails
   is Azure.ResourceManager.ProxyResource<FileWorkspaceDetailsProperties> {
   ...ResourceNameParameter<
@@ -51,6 +52,7 @@ interface FileWorkspaces {
    * Creates a new file workspace for the specified subscription.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing bodyless PUT contract for backward compatibility."
   create is FileWorkspaceOps.CreateOrUpdateSync<
     FileWorkspaceDetails,
     Request = void,
@@ -84,6 +86,7 @@ interface FileWorkspacesNoSubscription {
    * Creates a new file workspace.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing bodyless PUT contract for backward compatibility."
   create is FileWorkspacesNoSubscriptionOps.CreateOrUpdateSync<
     FileWorkspaceDetails,
     Request = void,

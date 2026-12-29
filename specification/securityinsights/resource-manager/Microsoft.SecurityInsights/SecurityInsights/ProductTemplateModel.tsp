@@ -76,6 +76,7 @@ interface ProductTemplateModels {
   /**
    * Gets a template by its identifier.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentProductTemplates")
   get is ProductTemplateModelsOps.Read<
     ProductTemplateModel,
@@ -85,6 +86,7 @@ interface ProductTemplateModels {
   /**
    * Gets all templates in the catalog.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentProductTemplates")
   list is Extension.ListByTarget<
     OperationalInsights,

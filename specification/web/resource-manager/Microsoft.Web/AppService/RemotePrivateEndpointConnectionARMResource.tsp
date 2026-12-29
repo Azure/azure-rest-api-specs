@@ -65,6 +65,7 @@ interface RemotePrivateEndpointConnectionARMResources {
   /**
    * Description for Gets a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a private endpoint connection")
   getPrivateEndpointConnection is RemotePrivateEndpointConnectionARMResourceOps.Read<
     RemotePrivateEndpointConnectionARMResource,
@@ -74,6 +75,7 @@ interface RemotePrivateEndpointConnectionARMResources {
   /**
    * Description for Approves or rejects a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Approves or rejects a private endpoint connection")
@@ -91,6 +93,7 @@ interface RemotePrivateEndpointConnectionARMResources {
   /**
    * Description for Deletes a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a private endpoint connection")
   deletePrivateEndpointConnection is RemotePrivateEndpointConnectionARMResourceOps.DeleteWithoutOkAsync<
@@ -114,6 +117,7 @@ interface RemotePrivateEndpointConnectionARMResources {
   /**
    * Description for Gets the list of private endpoints associated with a hosting environment
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the list of private endpoints associated with a hosting environment")
   getPrivateEndpointConnectionList is RemotePrivateEndpointConnectionARMResourceOps.List<
     RemotePrivateEndpointConnectionARMResource,
@@ -151,6 +155,7 @@ interface StaticSites {
   /**
    * Description for Gets a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a private endpoint connection")
   getPrivateEndpointConnection is StaticSiteOps.Read<
     RemotePrivateEndpointConnectionARMResource,
@@ -160,6 +165,7 @@ interface StaticSites {
   /**
    * Description for Approves or rejects a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Approves or rejects a private endpoint connection")
@@ -177,6 +183,7 @@ interface StaticSites {
   /**
    * Description for Deletes a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a private endpoint connection")
   deletePrivateEndpointConnection is StaticSiteOps.DeleteWithoutOkAsync<
@@ -200,6 +207,7 @@ interface StaticSites {
   /**
    * Description for Gets the list of private endpoint connections associated with a static site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the list of private endpoint connections associated with a static site")
   getPrivateEndpointConnectionList is StaticSiteOps.List<
     RemotePrivateEndpointConnectionARMResource,
@@ -239,6 +247,7 @@ interface RemotePrivateEndpointConnectionARMResourceOperationGroup {
   /**
    * Description for Gets a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a private endpoint connection")
   getPrivateEndpointConnection is PrivateEndpointConnectionOperationGroupOps.Read<
     RemotePrivateEndpointConnectionARMResource,
@@ -248,6 +257,7 @@ interface RemotePrivateEndpointConnectionARMResourceOperationGroup {
   /**
    * Description for Approves or rejects a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Approves or rejects a private endpoint connection")
@@ -265,6 +275,7 @@ interface RemotePrivateEndpointConnectionARMResourceOperationGroup {
   /**
    * Description for Deletes a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a private endpoint connection")
   deletePrivateEndpointConnection is PrivateEndpointConnectionOperationGroupOps.DeleteWithoutOkAsync<
@@ -288,6 +299,7 @@ interface RemotePrivateEndpointConnectionARMResourceOperationGroup {
   /**
    * Description for Gets the list of private endpoint connections associated with a site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the list of private endpoint connections associated with a site")
   getPrivateEndpointConnectionList is PrivateEndpointConnectionOperationGroupOps.List<
     RemotePrivateEndpointConnectionARMResource,
@@ -332,6 +344,7 @@ interface PrivateEndpointConnectionSlotOperationGroup {
   /**
    * Description for Gets a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets a private endpoint connection")
   getPrivateEndpointConnectionSlot is PrivateEndpointConnectionSlotOperationGroupOps.Read<
     RemotePrivateEndpointConnectionARMResource,
@@ -341,6 +354,7 @@ interface PrivateEndpointConnectionSlotOperationGroup {
   /**
    * Description for Approves or rejects a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Approves or rejects a private endpoint connection")
@@ -358,6 +372,7 @@ interface PrivateEndpointConnectionSlotOperationGroup {
   /**
    * Description for Deletes a private endpoint connection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Deletes a private endpoint connection")
@@ -382,6 +397,7 @@ interface PrivateEndpointConnectionSlotOperationGroup {
   /**
    * Description for Gets the list of private endpoint connections associated with a site
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets the list of private endpoint connections associated with a site")
   @segment("privateEndpointConnections")
   getPrivateEndpointConnectionListSlot is PrivateEndpointConnectionSlotOperationGroupOps.List<

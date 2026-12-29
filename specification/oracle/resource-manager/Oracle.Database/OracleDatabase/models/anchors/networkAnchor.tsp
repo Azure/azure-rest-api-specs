@@ -52,16 +52,19 @@ model NetworkAnchorProperties {
   @visibility(Lifecycle.Create, Lifecycle.Update, Lifecycle.Read)
   ociBackupCidrBlock?: string;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v20250701_preview)
   @doc("Indicates whether DNS zone sync from OCI to Azure is enabled")
   @visibility(Lifecycle.Create, Lifecycle.Update, Lifecycle.Read)
   isOracleToAzureDnsZoneSyncEnabled?: boolean = false;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v20250701_preview)
   @doc("Indicates whether the Oracle DNS listening endpoint is enabled")
   @visibility(Lifecycle.Create, Lifecycle.Update, Lifecycle.Read)
   isOracleDnsListeningEndpointEnabled?: boolean = false;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @added(Versions.v20250701_preview)
   @doc("Indicates whether the Oracle DNS forwarding endpoint is enabled")
   @visibility(Lifecycle.Create, Lifecycle.Update, Lifecycle.Read)

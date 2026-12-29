@@ -19,6 +19,8 @@ interface OperationsOperationGroup {
   /**
    * Operation to return the list of available operations.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Returns the list of available operations.")
   @autoRoute
   @get
@@ -37,6 +39,8 @@ interface ReplicationAppliancesOperationGroup {
   /**
    * Gets the list of Azure Site Recovery appliances for the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of appliances.")
   @autoRoute
   @get
@@ -69,6 +73,8 @@ interface ReplicationNetworksOperationGroup {
   /**
    * Lists the networks available in a vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of networks. View-only API.")
   @autoRoute
   @get
@@ -95,6 +101,8 @@ interface ReplicationNetworkMappingsOperationGroup {
   /**
    * Lists all ASR network mappings in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets all the network mappings under a vault.")
   @autoRoute
   @get
@@ -121,6 +129,8 @@ interface ReplicationProtectionContainersOperationGroup {
   /**
    * Lists the protection containers in a vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of all protection containers in a vault.")
   @autoRoute
   @get
@@ -147,6 +157,8 @@ interface ReplicationMigrationItemsOperationGroup {
   /**
    * Gets the list of migration items in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of migration items in the vault.")
   @autoRoute
   @get
@@ -191,6 +203,8 @@ interface ReplicationProtectedItemsOperationGroup {
   /**
    * Gets the list of ASR replication protected items in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of replication protected items.")
   @autoRoute
   @get
@@ -267,6 +281,8 @@ interface ReplicationProtectionContainerMappingsOperationGroup {
   /**
    * Lists the protection container mappings in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of all protection container mappings in a vault.")
   @autoRoute
   @get
@@ -293,6 +309,8 @@ interface ReplicationRecoveryServicesProvidersOperationGroup {
   /**
    * Lists the registered recovery services providers in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of registered recovery services providers in the vault. This is a view only api.")
   @autoRoute
   @get
@@ -319,6 +337,8 @@ interface ReplicationStorageClassificationsOperationGroup {
   /**
    * Lists the storage classifications in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of storage classification objects under a vault.")
   @autoRoute
   @get
@@ -345,6 +365,8 @@ interface ReplicationStorageClassificationMappingsOperationGroup {
   /**
    * Lists the storage classification mappings in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of storage classification mappings objects under a vault.")
   @autoRoute
   @get
@@ -371,6 +393,8 @@ interface ReplicationvCentersOperationGroup {
   /**
    * Lists the vCenter servers registered in the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of vCenter registered under the vault.")
   @autoRoute
   @get
@@ -397,6 +421,8 @@ interface ReplicationJobsOperationGroup {
   /**
    * The operation to export the details of the Azure Site Recovery jobs of the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Exports the details of the Azure Site Recovery jobs of the vault.")
   @autoRoute
   @action("replicationJobs/export")
@@ -422,6 +448,9 @@ interface SupportedOperatingSystemsOperationGroup {
   /**
    * Gets the data of supported operating systems by SRS.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the data of supported operating systems by SRS.")
   @autoRoute
   @get
@@ -453,6 +482,9 @@ interface ReplicationVaultHealthOperationGroup {
   /**
    * Gets the health details of the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the health summary for the vault.")
   @autoRoute
   @get
@@ -473,6 +505,8 @@ interface ReplicationVaultHealthOperationGroup {
   /**
    * Refreshes health summary of the vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Refreshes health summary of the vault.")
   @autoRoute
   @action("replicationVaultHealth/default/refresh")

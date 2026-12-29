@@ -6,6 +6,11 @@ using Azure.ClientGenerator.Core;
 using Azure.ClientGenerator.Core.Legacy;
 using Microsoft.Confluent;
 
+// Go SaaS acronym casing
+@@clientName(ActivateSaaSParameterRequest.saasGuid, "SaaSGUID", "go");
+@@clientName(SaaSResourceDetailsResponse.saasId, "SaaSID", "go");
+@@clientName(OfferDetail.saasResourceId, "SaaSResourceID", "go");
+
 @@clientName(
   Microsoft.Confluent,
   "ConfluentManagementClient",
@@ -66,6 +71,16 @@ using Microsoft.Confluent;
 @@clientName(OrganizationResource, "ConfluentOrganization", "csharp");
 @@clientName(OrganizationResources, "ConfluentOrganization", "csharp");
 @@clientName(ConnectorResource, "ConfluentConnector", "csharp");
+@@clientName(ConnectorClass, "ConfluentConnectorClass", "csharp");
+@@clientName(ConnectorStatus, "ConfluentConnectorStatus", "csharp");
+@@clientName(ConnectorType, "ConfluentConnectorType", "csharp");
+@@clientName(ConnectorInfoBase, "ConfluentConnectorInfo", "csharp");
+@@clientName(
+  ConnectorServiceTypeInfoBase,
+  "ConfluentConnectorServiceTypeInfo",
+  "csharp"
+);
+@@clientName(PartnerInfoBase, "ConfluentPartnerConnectorInfo", "csharp");
 @@alternateType(OrganizationResourceProperties.organizationId, uuid, "csharp");
 @@clientName(ConfluentAgreementResource, "ConfluentAgreement", "csharp");
 @@clientName(ConfluentAgreementProperties.accepted, "IsAccepted", "csharp");
@@ -293,6 +308,7 @@ using Microsoft.Confluent;
   "ActivateSaaSParameterContent",
   "csharp"
 );
+@@alternateType(ActivateSaaSParameterRequest.saasGuid, uuid, "csharp");
 @@clientName(
   SaaSResourceDetailsResponse,
   "SaaSResourceDetailsResult",
@@ -320,5 +336,36 @@ using Microsoft.Confluent;
 @@alternateType(
   LatestLinkedSaaSResponse.saaSResourceId,
   armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(OfferDetail.saasResourceId, armResourceIdentifier, "csharp");
+
+@@clientName(MonitorResource, "ConfluentMonitor", "csharp");
+@@clientName(
+  MonitorResourceUpdateParameters,
+  "ConfluentMonitorPatch",
+  "csharp"
+);
+@@clientName(MonitorTagRule, "ConfluentMonitorTagRule", "csharp");
+@@clientName(
+  MonitorTagRuleProperties,
+  "ConfluentMonitorTagRuleProperties",
+  "csharp"
+);
+@@clientName(TagAction, "ConfluentLogFilterAction", "csharp");
+@@clientName(FilteringTag, "ConfluentLogFilteringTag", "csharp");
+@@clientName(LogRules, "ConfluentLogRules", "csharp");
+@@clientName(MonitoringStatus, "ConfluentMonitorStatus", "csharp");
+@@clientName(MonitorProperties, "ConfluentMonitorProperties", "csharp");
+@@clientName(MonitorProperties.dictionary, "KeyValuePairs", "csharp");
+@@clientName(LogRules.sendAadLogs, "IsAadLogSendingEnabled", "csharp");
+@@clientName(
+  LogRules.sendSubscriptionLogs,
+  "IsSubscriptionLogSendingEnabled",
+  "csharp"
+);
+@@clientName(
+  LogRules.sendActivityLogs,
+  "IsActivityLogSendingEnabled",
   "csharp"
 );

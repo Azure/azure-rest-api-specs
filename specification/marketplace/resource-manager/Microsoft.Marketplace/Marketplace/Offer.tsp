@@ -29,11 +29,13 @@ interface Offers {
   /**
    * Gets information about a specific offer.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<Offer, Error = ErrorResponse>;
 
   /**
    * Update or add an offer to a specific collection of the private store.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     Offer,
@@ -44,11 +46,13 @@ interface Offers {
   /**
    * Deletes an offer from the given collection of private store.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<Offer, Error = ErrorResponse>;
 
   /**
    * Get a list of all private offers in the given private store and collection
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   list is ArmResourceListByParent<
     Offer,
     Response = ArmResponse<OfferListResponse>,
@@ -58,6 +62,7 @@ interface Offers {
   /**
    * Retrieve offer information with plans under required contexts restrictions.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   contextsView is ArmResourceActionSync<
     Offer,
     CollectionOffersByAllContextsPayload,
@@ -69,6 +74,7 @@ interface Offers {
   /**
    * Upsert an offer with multiple context details.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   upsertOfferWithMultiContext is ArmResourceActionSync<
     Offer,
     MultiContextAndPlansPayload,

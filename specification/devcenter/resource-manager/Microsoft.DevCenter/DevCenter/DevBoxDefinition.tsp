@@ -124,6 +124,7 @@ interface DevBoxDefinitionOperationGroupOps
       ResourceName = "ProjectDevBoxDefinition"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published DevBoxDefinition tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations
 interface DevBoxDefinitionOperationGroup {
   @doc("Gets a Dev Box definition configured for a project.")

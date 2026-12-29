@@ -21,6 +21,7 @@ namespace Azure.OpenAI;
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
 #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
+#suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listBatches response contract for backward compatibility."
 @get
 @added(ServiceApiVersions.v2024_07_01_Preview)
 @route("/batches")

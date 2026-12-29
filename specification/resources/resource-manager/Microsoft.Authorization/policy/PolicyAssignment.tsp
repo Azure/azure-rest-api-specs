@@ -15,6 +15,7 @@ namespace Microsoft.Authorization;
 /**
  * The policy assignment.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published PolicyAssignment resource does not expose the standard ARM LIST operation."
 model PolicyAssignment
   is Azure.ResourceManager.ExtensionResource<PolicyAssignmentProperties> {
   ...ResourceNameParameter<
@@ -108,6 +109,7 @@ interface PolicyAssignments {
   /**
    * This operation retrieves a single policy assignment, given its name and the scope it was created at.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   get is Extension.Read<
     Extension.ScopeParameter,
     PolicyAssignment,
@@ -115,6 +117,7 @@ interface PolicyAssignments {
       /**
        * Comma-separated list of additional properties to be included in the response. Supported values are 'LatestDefinitionVersion, EffectiveDefinitionVersion'.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing PolicyAssignments.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -123,6 +126,7 @@ interface PolicyAssignments {
   /**
    *  This operation creates or updates a policy assignment with the given scope and name. Policy assignments apply to all resources contained within their scope. For example, when you assign a policy at resource group scope, that policy applies to all resources in the group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "For backward compatibility"
   create is Extension.CreateOrReplaceSync<
     Extension.ScopeParameter,
@@ -133,6 +137,7 @@ interface PolicyAssignments {
   /**
    *  This operation updates a policy assignment with the given scope and name. Policy assignments apply to all resources contained within their scope. For example, when you assign a policy at resource group scope, that policy applies to all resources in the group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   @patch(#{ implicitOptionality: false })
   update is Extension.CustomPatchSync<
     Extension.ScopeParameter,
@@ -143,6 +148,7 @@ interface PolicyAssignments {
   /**
    * This operation deletes a policy assignment, given its name and the scope it was created in. The scope of a policy assignment is the part of its ID preceding '/providers/Microsoft.Authorization/policyAssignments/{policyAssignmentName}'.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Back compat: Published ARM operation path predates standard resource path rules."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "Existing DELETE 200 response body is retained for backward compatibility."
   delete is Extension.DeleteSync<
     Extension.ScopeParameter,

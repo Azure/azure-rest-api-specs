@@ -85,11 +85,17 @@ enum Versions {
   v2026_08_31_preview: "2026-08-31-preview",
 
   /**
+   * The 2026-10-31-preview API version.
+   */
+  v2026_10_31_preview: "2026-10-31-preview",
+
+  /**
    * The 2026-11-01 API version.
    */
   v2026_11_01: "2026-11-01",
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
 interface Operations
   extends Azure.ResourceManager.Legacy.Operations<
       ArmResponse<ClientDiscoveryResponse>,

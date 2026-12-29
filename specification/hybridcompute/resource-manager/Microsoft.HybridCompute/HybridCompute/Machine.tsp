@@ -104,6 +104,7 @@ interface Machines {
       /**
        * The expand expression to apply on the operation.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Machines.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: InstanceViewTypes;
     }
@@ -120,6 +121,7 @@ interface Machines {
       /**
        * Expands referenced resources.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing Machines.createOrUpdate.$expand retains the $expand query parameter for PUT operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     },
@@ -213,6 +215,7 @@ interface Machines {
   /**
    * The operation to get network information of hybrid machine
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/list-response-envelope" "Back compat: Published ARM list operation uses legacy response envelope."
   @tag("MachineNetworkProfile")
   @get
   @action("networkProfile")

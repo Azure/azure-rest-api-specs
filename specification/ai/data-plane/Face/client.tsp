@@ -133,6 +133,7 @@ namespace FaceAdministrationClient {
     get is FaceListOperations.getLargeFaceList;
     @doc("Please refer to https://learn.microsoft.com/rest/api/face/face-list-operations/update-large-face-list for more details.")
     update is FaceListOperations.updateLargeFaceList;
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LargeFaceList.getLargeFaceLists; renaming it would change the client API."
     @doc("Please refer to https://learn.microsoft.com/rest/api/face/face-list-operations/get-large-face-lists for more details.")
     getLargeFaceLists is FaceListOperations.getLargeFaceLists;
     @doc("Please refer to https://learn.microsoft.com/rest/api/face/face-list-operations/get-large-face-list-training-status for more details.")
@@ -171,6 +172,7 @@ namespace FaceAdministrationClient {
     get is PersonGroupOperations.getLargePersonGroup;
     @doc("Please refer to https://learn.microsoft.com/rest/api/face/person-group-operations/update-large-person-group for more details.")
     update is PersonGroupOperations.updateLargePersonGroup;
+    #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method LargePersonGroup.getLargePersonGroups; renaming it would change the client API."
     @doc("Please refer to https://learn.microsoft.com/rest/api/face/person-group-operations/get-large-person-groups for more details.")
     getLargePersonGroups is PersonGroupOperations.getLargePersonGroups;
     @doc("Please refer to https://learn.microsoft.com/rest/api/face/person-group-operations/get-large-person-group-training-status for more details.")

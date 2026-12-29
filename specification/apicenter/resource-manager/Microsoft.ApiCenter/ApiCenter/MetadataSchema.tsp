@@ -26,6 +26,7 @@ model MetadataSchema is ProxyResource<MetadataSchemaProperties> {
 interface MetadataSchemas {
   @doc("Returns details of the metadata schema.")
   get is ArmResourceRead<MetadataSchema>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
   @doc("Checks if specified metadata schema exists.")
   @head
   head(

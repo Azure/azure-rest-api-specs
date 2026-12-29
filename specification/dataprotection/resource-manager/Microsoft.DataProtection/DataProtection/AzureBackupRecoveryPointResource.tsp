@@ -30,6 +30,7 @@ interface AzureBackupRecoveryPointResources {
   /**
    * Gets a Recovery Point using recoveryPointId for a Datasource.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<
     Resource = AzureBackupRecoveryPointResource,
     Error = CloudError
@@ -38,6 +39,7 @@ interface AzureBackupRecoveryPointResources {
   /**
    * Returns a list of Recovery Points for a DataSource in a vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @list
   list is ArmResourceListByParent<
     AzureBackupRecoveryPointResource,

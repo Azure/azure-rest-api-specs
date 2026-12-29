@@ -14,6 +14,7 @@ namespace Microsoft.Web;
 /**
  * Describes main public IP address and any extra virtual IPs.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AddressResponse resource does not expose the standard ARM LIST operation."
 @singleton("virtualip")
 @parentResource(AppServiceEnvironmentResource)
 model AddressResponse
@@ -38,6 +39,7 @@ interface AddressResponses {
   /**
    * Description for Get IP addresses assigned to an App Service Environment.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get IP addresses assigned to an App Service Environment.")
   getVipInfo is ArmResourceRead<AddressResponse, Error = DefaultErrorResponse>;
 }

@@ -35,13 +35,18 @@ interface Policies {
   /**
    * Gets the details of a replication policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the requested policy.")
   get is ArmResourceRead<Policy, Error = never>;
 
   /**
    * The operation to create a replication policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   @summary("Creates the policy.")
   create is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     Policy,
@@ -56,6 +61,8 @@ interface Policies {
   /**
    * The operation to update a replication policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @patch(#{ implicitOptionality: false })
   @summary("Updates the policy.")
   update is ArmCustomPatchAsync<
@@ -67,6 +74,8 @@ interface Policies {
   /**
    * The operation to delete a replication policy.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @summary("Delete the policy.")
   delete is ArmResourceDeleteWithoutOkAsync<Policy, Error = never>;
@@ -74,6 +83,8 @@ interface Policies {
   /**
    * Lists the replication policies for a vault.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/missing-error-response" "Back compat: Published ARM operation omits a default error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation does not define an error response."
   @summary("Gets the list of replication policies.")
   list is ArmResourceListByParent<
     Policy,

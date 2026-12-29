@@ -20,6 +20,7 @@ alias PlacementScoresBase = Azure.ResourceManager.ProxyResource<PlacementScoresP
 /**
  * Contains metadata of the Spot Placement Scores resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SpotPlacementScoresBase resource does not expose the standard ARM LIST operation."
 @singleton("spot")
 @parentResource(SubscriptionLocationResource)
 model SpotPlacementScoresBase is PlacementScoresBase {
@@ -34,6 +35,7 @@ model SpotPlacementScoresBase is PlacementScoresBase {
 /**
  * Contains metadata of the compute placement scoring resource.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published ComputePlacementScoresBase resource does not expose the standard ARM LIST operation."
 @added(Versions.v2026_10_05_preview)
 @singleton("regular")
 @parentResource(SubscriptionLocationResource)

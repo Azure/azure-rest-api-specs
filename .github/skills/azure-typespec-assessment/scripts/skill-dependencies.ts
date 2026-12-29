@@ -2,8 +2,9 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isRecord, readJsonObject } from "./cli.ts";
-import { dependencyProcessCommand } from "./npm-command.ts";
+import { readJsonObject } from "./cli.ts";
+import { dependencyProcessCommand, pnpmCommand } from "./pnpm-command.ts";
+import { withDependencyLock } from "./dependency-lock.ts";
 
 const SKILL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const INSTALL_LOCK = ".dependency-install.lock";
@@ -116,10 +117,11 @@ export function skillDependencyInstallCommand({
   executable: string;
   args: string[];
 } {
-  return {
-    executable: platform === "win32" ? "npx.cmd" : "npx",
-    args: ["--yes", `pnpm@${managerVersion}`, "install", "--frozen-lockfile", "--ignore-scripts"],
-  };
+  return pnpmCommand(
+    managerVersion,
+    ["install", "--frozen-lockfile", "--ignore-scripts", "--ignore-pnpmfile", "--prod=false"],
+    platform,
+  );
 }
 
 function installSkillDependencies(root: string): void {
@@ -183,49 +185,27 @@ export async function ensureSkillDependencies({
     };
   }
 
-  const lockPath = path.join(root, INSTALL_LOCK);
-  const waitStarted = Date.now();
-
-  let lock: number | undefined;
-  while (lock === undefined) {
-    try {
-      lock = fs.openSync(lockPath, "wx");
-    } catch (error) {
-      const code = isRecord(error) ? error.code : undefined;
-      if (code !== "EEXIST") throw error;
-      if (Date.now() - waitStarted >= timeoutMs) {
+  return withDependencyLock(
+    path.join(root, INSTALL_LOCK),
+    async () => {
+      let installedNow = false;
+      if (installedVersion(root) !== expected) {
+        log("Installing Azure TypeSpec assessment skill dependencies...");
+        await Promise.resolve(runInstall(root));
+        installedNow = true;
+      }
+      const installed = installedVersion(root);
+      if (installed !== expected) {
         throw new Error(
-          `Timed out waiting for assessment skill dependency installation; remove stale lock ${lockPath} if no installation is running.`,
-          { cause: error },
+          `${REQUIRED_PACKAGE} installed version ${installed ?? "missing"} does not match lock version ${expected}.`,
         );
       }
-      await wait(100);
-    }
-  }
-
-  try {
-    let installedNow = false;
-    if (installedVersion(root) !== expected) {
-      log("Installing Azure TypeSpec assessment skill dependencies...");
-      await Promise.resolve(runInstall(root));
-      installedNow = true;
-    }
-    const installed = installedVersion(root);
-    if (installed !== expected) {
-      throw new Error(
-        `${REQUIRED_PACKAGE} installed version ${installed ?? "missing"} does not match lock version ${expected}.`,
-      );
-    }
-    return {
-      installed: installedNow,
-      packages: { [REQUIRED_PACKAGE]: expected },
-      durationMs: Math.round(performance.now() - started),
-    };
-  } finally {
-    try {
-      fs.closeSync(lock);
-    } finally {
-      fs.rmSync(lockPath, { force: true });
-    }
-  }
+      return {
+        installed: installedNow,
+        packages: { [REQUIRED_PACKAGE]: expected },
+        durationMs: Math.round(performance.now() - started),
+      };
+    },
+    { timeoutMs, log, wait },
+  );
 }

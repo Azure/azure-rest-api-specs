@@ -37,12 +37,14 @@ interface TemplateModels {
    * - properties/mainTemplate
    * - properties/dependantTemplates
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentTemplates")
   get is Extension.Read<OperationalInsights, TemplateModel, Error = CloudError>;
 
   /**
    * Install a template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentTemplates")
   install is Extension.CreateOrReplaceSync<
     OperationalInsights,
@@ -53,6 +55,7 @@ interface TemplateModels {
   /**
    * Delete an installed template.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentTemplates")
   delete is Extension.DeleteSync<
     OperationalInsights,
@@ -66,6 +69,7 @@ interface TemplateModels {
    * - properties/mainTemplate
    * - properties/dependantTemplates
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @tag("ContentTemplates")
   list is Extension.ListByTarget<
     OperationalInsights,

@@ -44,6 +44,7 @@ interface SavingsPlanModels {
       /**
        * May be used to expand the detail information of some properties.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing savings plan GET requests use $expand to include additional property details."
       @query("$expand")
       $expand?: string;
     }
@@ -52,6 +53,8 @@ interface SavingsPlanModels {
   /**
    * Update savings plan.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published savings plan update returns a bodyless 404 response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
     SavingsPlanModel,

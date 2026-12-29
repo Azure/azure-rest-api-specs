@@ -45,6 +45,7 @@ op createMessage(
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "not yet an Azure operation"
 #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
 #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "not yet versioned"
+#suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing listMessages response contract for backward compatibility."
 @get
 @route("/threads/{threadId}/messages")
 @added(ServiceApiVersions.v2024_02_15_preview)

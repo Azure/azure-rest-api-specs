@@ -1,18 +1,17 @@
-import { extractInputs } from "../context.ts";
-import type { Context, Core, GitHub, GitHubScriptArgs, WebhookEvent } from "../github.ts";
+import type { Core, GitHub } from "@azure-tools/github-core/github";
+import type { IssueCommentsCache } from "@azure-tools/github-core/comment";
 import {
   ALLOWED_BOT_LOGINS,
   evaluatePackageNameAuthorization,
-  loadPackageNamePolicy,
   type PackageNamePolicy,
 } from "./policy.ts";
 import { createApproversConfig } from "./approvers.ts";
 import { buildUnauthorizedApplyComment } from "../label-policy-comments.ts";
-import { removeLabelIfPresent } from "./labels.ts";
+import { removeLabelIfPresent } from "@azure-tools/github-core/label";
+import { ANALYSIS_REQUIRED_MARKER, getReviewComment } from "./project-reviews.ts";
 
 export type ValidateContext = {
   github: GitHub;
-  context: Context;
   core: Core;
   approversConfig: import("./approvers.ts").ApproversConfig;
   owner: string;
@@ -26,7 +25,9 @@ export type ValidateContext = {
 /**
  * Get all authorized approvers as a flat list.
  */
-function getAllApprovers(approversConfig: import("./approvers.ts").ApproversConfig): string[] {
+export function getAllApprovers(
+  approversConfig: import("./approvers.ts").ApproversConfig,
+): string[] {
   const mgmtApprovers = approversConfig["management-plane"]?.all ?? [];
 
   const dpValues: string[][] = Object.values(approversConfig["data-plane"] ?? {});
@@ -45,24 +46,24 @@ async function handleUnlabeled({
   targetLabel,
   actor,
   prNumber,
-}: ValidateContext) {
+}: ValidateContext): Promise<boolean> {
   const isNamespacePending =
     targetLabel.startsWith("package-name-") && targetLabel.endsWith("-pending");
   if (!isNamespacePending && targetLabel !== "package-name-review-required") {
     core.info(`${targetLabel} is not a namespace label, skipping`);
-    return;
+    return false;
   }
 
   if (ALLOWED_BOT_LOGINS.includes(actor)) {
     core.info(`${actor} is a trusted bot, allowing label removal`);
-    return;
+    return false;
   }
 
   const allApprovers: string[] = getAllApprovers(approversConfig);
   const actorLower = actor.toLowerCase();
   if (allApprovers.some((u) => u.toLowerCase() === actorLower)) {
     core.info(`${actor} is an authorized approver, allowing label removal`);
-    return;
+    return false;
   }
 
   core.warning(`${actor} is not authorized to remove ${targetLabel}, re-applying`);
@@ -80,6 +81,7 @@ async function handleUnlabeled({
     issue_number: prNumber,
     body: `⚠️ @${actor} is not authorized to remove \`${targetLabel}\`. Only authorized namespace approvers can remove namespace labels.\n\nLabel has been re-applied.`,
   });
+  return true;
 }
 
 /**
@@ -96,7 +98,12 @@ async function handleLabeled({
   isMgmt,
   labels,
   packageNamePolicy,
-}: ValidateContext & { labels: string[]; packageNamePolicy: PackageNamePolicy }) {
+  commentsCache,
+}: ValidateContext & {
+  labels: string[];
+  packageNamePolicy: PackageNamePolicy;
+  commentsCache: IssueCommentsCache;
+}): Promise<boolean> {
   let langsToApprove: string[];
 
   if (targetLabel === "package-name-approved-all") {
@@ -117,7 +124,7 @@ async function handleLabeled({
         issue_number: prNumber,
         body: `⚠️ \`package-name-approved-all\` is only available on management-plane PRs. Use per-language \`package-name-<lang>-approved\` labels instead.\n\nLabel removed.`,
       });
-      return;
+      return true;
     }
 
     langsToApprove = labels
@@ -127,7 +134,7 @@ async function handleLabeled({
     const match = targetLabel.match(/^package-name-(\w+)-approved$/);
     if (!match) {
       core.info(`${targetLabel} is not a namespace approval label`);
-      return;
+      return false;
     }
 
     // Authorization is enforced synchronously below.
@@ -167,7 +174,14 @@ async function handleLabeled({
         }),
       });
     }
-    return;
+    return true;
+  }
+
+  const comments = await commentsCache.get();
+  const botComment = getReviewComment(comments);
+  if (botComment.body?.split("\n").includes(ANALYSIS_REQUIRED_MARKER)) {
+    core.warning("Fresh package-name analysis is required before accepting approvals");
+    return false;
   }
 
   core.info(`Approving languages: ${langsToApprove.join(", ")} by ${actor}`);
@@ -200,18 +214,7 @@ async function handleLabeled({
     (label: string) => label.startsWith("package-name-") && label.endsWith("-pending"),
   );
 
-  const comments = await github.paginate(github.rest.issues.listComments, {
-    owner,
-    repo,
-    issue_number: prNumber,
-  });
-  const botComment = comments.find(
-    (comment: { user?: { type?: string } | null; body?: string }) =>
-      comment.user?.type === "Bot" &&
-      (comment.body?.includes("<!-- package-name-review-bot -->") ?? false),
-  );
-
-  if (botComment?.body) {
+  if (botComment.id !== undefined && botComment.body) {
     // Update comment table using structural parsing (split by | to find Status column)
     // rather than fragile regex that breaks when status text changes.
     const lines = botComment.body.split("\n");
@@ -249,6 +252,7 @@ async function handleLabeled({
       comment_id: botComment.id,
       body,
     });
+    commentsCache.recordUpdated(botComment.id, body);
   }
 
   if (pendingLabels.length === 0) {
@@ -269,55 +273,77 @@ async function handleLabeled({
         (comment.body?.includes("## \u2705 Package Name Approved") ?? false),
     );
     if (!approvalCommentExists) {
-      await github.rest.issues.createComment({
+      const body =
+        "## \u2705 Package Name Approved\n\nAll required package name approvals received. This PR is clear to merge from a package name perspective.";
+      const { data: comment } = await github.rest.issues.createComment({
         owner,
         repo,
         issue_number: prNumber,
-        body: "## \u2705 Package Name Approved\n\nAll required package name approvals received. This PR is clear to merge from a package name perspective.",
+        body,
+      });
+      commentsCache.recordCreated({
+        id: comment.id,
+        body,
+        user: comment.user ?? { login: "github-actions[bot]", type: "Bot" },
       });
     }
   }
+  return true;
 }
 
+export type LabelChange = {
+  github: GitHub;
+  core: Core;
+  owner: string;
+  repo: string;
+  prNumber: number;
+  action: "labeled" | "unlabeled";
+  targetLabel: string;
+  actor: string;
+  /** PR labels after the change. */
+  labels: string[];
+  packageNamePolicy: PackageNamePolicy;
+  commentsCache: IssueCommentsCache;
+};
+
 /**
- * Validate namespace label changes by authorized approvers.
- * Handles both labeled (approval) and unlabeled (guard against unauthorized removal).
+ * Validate one package-name label change against the approver policy: revert unauthorized
+ * changes and apply the side effects of authorized approvals.
  */
-export default async function validateApproval({ github, context, core }: GitHubScriptArgs) {
-  const packageNamePolicy = await loadPackageNamePolicy();
+export async function validateLabelChange({
+  github,
+  core,
+  owner,
+  repo,
+  prNumber,
+  action,
+  targetLabel,
+  actor,
+  labels,
+  packageNamePolicy,
+  commentsCache,
+}: LabelChange): Promise<boolean> {
   const approversConfig = createApproversConfig(packageNamePolicy);
-
-  const { owner, repo, issue_number } = await extractInputs(github, context, core);
-
-  const payload = context.payload as WebhookEvent<"pull-request", "labeled" | "unlabeled">;
-
-  const labels: string[] = payload.pull_request.labels.map((label: { name: string }) => label.name);
-  const targetLabel = payload.label?.name;
-  if (!targetLabel) {
-    throw new Error("Pull request label event is missing a label name.");
-  }
-  const actor = payload.sender.login;
   // Plane from resource-manager (self-healing), not the add-only "Mgmt" label (#46785).
   const isMgmt = labels.includes("resource-manager");
 
-  if (payload.action === "unlabeled") {
+  if (action === "unlabeled") {
     return await handleUnlabeled({
       github,
-      context,
       core,
       approversConfig,
       owner,
       repo,
       targetLabel,
       actor,
-      prNumber: issue_number,
+      prNumber,
       isMgmt,
     });
   }
 
   if (!labels.includes("package-name-review-required")) {
     core.info("No namespace review, skipping");
-    return;
+    return false;
   }
 
   // Plane is derived from the labels summarize-checks reconciles (resource-manager /
@@ -327,21 +353,21 @@ export default async function validateApproval({ github, context, core }: GitHub
   // Mirrors check-label's tri-state skip (#46785).
   if (!isMgmt && !labels.includes("data-plane")) {
     core.info("Plane not yet reconciled (no resource-manager/data-plane label), skipping");
-    return;
+    return false;
   }
 
   return await handleLabeled({
     github,
-    context,
     core,
     approversConfig,
     owner,
     repo,
     targetLabel,
     actor,
-    prNumber: issue_number,
+    prNumber,
     isMgmt,
     labels,
     packageNamePolicy,
+    commentsCache,
   });
 }

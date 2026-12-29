@@ -318,3 +318,9 @@ suppressions:
         - Operation VirtualMachines.beginUpdateAndWait has a new signature
         - Class NetworkCloud no longer has parameter apiVersion
         - Class NetworkCloud no longer has parameter subscriptionId
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-networkcloud
+      breaking-changes:
+        - "`models.StorageAppliance$DefinitionStages`: `withStorageApplianceSkuId(java.lang.String)` was removed in stage 6"
+        - "`models.StorageAppliance$DefinitionStages`: `withRackSlot(long)` was removed in stage 7"
+        - "`models.StorageAppliance$DefinitionStages`: `withSerialNumber(java.lang.String)` was removed in stage 8"

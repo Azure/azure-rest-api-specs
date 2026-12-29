@@ -29,6 +29,7 @@ alias VirtualNetworkId = Azure.Core.armResourceIdentifier<[
 /** A reusable query option to force delete a resource. */
 model QueryForceDelete {
   /** Forces the resource to be deleted. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing resource DELETE requests expose the force query option; removing it would change force-delete behavior."
   @query("force")
   force?: ForceDelete;
 }

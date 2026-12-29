@@ -15,6 +15,7 @@ namespace Microsoft.EventHub;
 /**
  * Upgrade preferences for an Event Hubs Dedicated cluster.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published UpgradePreferences resource does not expose the standard ARM LIST operation."
 @added(Versions.v2026_07_01_preview)
 @singleton("default")
 @parentResource(Cluster)
@@ -179,11 +180,13 @@ interface UpgradePreferencesOperations {
   /**
    * Gets the upgrade preferences for an Event Hubs Dedicated cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<UpgradePreferences, Error = ErrorResponse>;
 
   /**
    * Creates or updates the upgrade preferences for an Event Hubs Dedicated cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "The service returns 200 for both create and update."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     UpgradePreferences,
@@ -194,6 +197,7 @@ interface UpgradePreferencesOperations {
   /**
    * Starts an immediate eight-hour upgrade override when an upgrade is pending.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The service returns 200 when an upgrade starts and 204 when no upgrade is pending."
   @action("upgradeNow")
   upgradeNow is ArmResourceActionSync<

@@ -27,7 +27,16 @@ These are the global settings for the AppLink.
 ```yaml
 openapi-type: arm
 openapi-subtype: rpaas
-tag: package-2026-08-01-preview
+tag: package-2026-11-01
+```
+
+### Tag: package-2026-11-01
+
+These settings apply only when `--tag=package-2026-11-01` is specified on the command line.
+
+```yaml $(tag) == 'package-2026-11-01'
+input-file:
+  - Microsoft.AppLink/stable/2026-11-01/openapi.json
 ```
 
 ### Tag: package-2026-08-01-preview

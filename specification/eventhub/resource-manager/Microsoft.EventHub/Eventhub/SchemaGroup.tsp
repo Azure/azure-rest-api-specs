@@ -32,16 +32,19 @@ model SchemaGroup
   location?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published SchemaGroup tracked resource does not expose a PATCH operation."
 @armResourceOperations
 interface SchemaGroups {
   /**
    * Gets the details of an EventHub schema group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   get is ArmResourceRead<SchemaGroup, Error = ErrorResponse>;
 
   /**
    * Creates or Updates an EventHub schema group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "Existing PUT operation response codes match the original OpenAPI specification. Changing would be a breaking change for existing clients."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     SchemaGroup,
@@ -52,11 +55,13 @@ interface SchemaGroups {
   /**
    * Deletes an EventHub schema group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   delete is ArmResourceDeleteSync<SchemaGroup, Error = ErrorResponse>;
 
   /**
    * Gets all the Schema Groups in a Namespace.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
   listByNamespace is ArmResourceListByParent<
     SchemaGroup,
     Parameters = {

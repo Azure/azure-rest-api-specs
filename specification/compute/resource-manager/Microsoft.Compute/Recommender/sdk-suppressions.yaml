@@ -1,0 +1,9 @@
+suppressions:
+  azure-sdk-for-js:
+    - package: '@azure/arm-computerecommender'
+      breaking-changes:
+        - Type of property spotPlacementScores of class ComputeRecommenderManagementClient has changed
+        - Removed Interface ComputeDiagnosticBase
+        - Removed Interface DiagnosticProperties
+        - Interface PlacementScore no longer has parameter isQuotaAvailable
+        - Parameter desiredSizes of interface SpotPlacementScoresInput is now required

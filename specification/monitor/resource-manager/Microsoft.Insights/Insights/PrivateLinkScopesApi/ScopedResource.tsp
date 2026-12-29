@@ -30,12 +30,14 @@ interface ScopedResources {
   /**
    * Gets a scoped resource in a private link scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("PrivateLinkScopedResources")
   get is ArmResourceRead<ScopedResource>;
 
   /**
    * Add an Azure monitor scoped resource in the private link scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PrivateLinkScopedResources")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
@@ -53,6 +55,7 @@ interface ScopedResources {
   /**
    * Deletes an Azure monitor scoped resource with a given name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @tag("PrivateLinkScopedResources")
   delete is ArmResourceDeleteWithoutOkAsync<
@@ -66,6 +69,7 @@ interface ScopedResources {
   /**
    * Gets all scoped resources on a private link scope.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: the combined Monitor client inherits resourcegroups from the existing AlertRulesIncidents scope override."
   @tag("PrivateLinkScopedResources")
   listByPrivateLinkScope is ArmResourceListByParent<
     ScopedResource,

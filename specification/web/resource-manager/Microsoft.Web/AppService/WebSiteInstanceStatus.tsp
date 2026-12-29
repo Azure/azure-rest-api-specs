@@ -60,6 +60,7 @@ interface WebSiteInstanceStatuses {
   /**
    * Description for Gets all scale-out instances of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets all scale-out instances of an app.")
   getInstanceInfo is WebSiteInstanceStatusOps.Read<
     WebSiteInstanceStatus,
@@ -69,6 +70,7 @@ interface WebSiteInstanceStatuses {
   /**
    * Description for Gets all scale-out instances of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets all scale-out instances of an app.")
   listInstanceIdentifiers is WebSiteInstanceStatusOps.List<
     WebSiteInstanceStatus,
@@ -113,6 +115,7 @@ interface WebSiteInstanceStatusOperationGroup {
   /**
    * Description for Gets all scale-out instances of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets all scale-out instances of an app.")
   getInstanceInfoSlot is WebSiteInstanceStatusOperationGroupOps.Read<
     WebSiteInstanceStatus,
@@ -122,6 +125,7 @@ interface WebSiteInstanceStatusOperationGroup {
   /**
    * Description for Gets all scale-out instances of an app.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Gets all scale-out instances of an app.")
   listInstanceIdentifiersSlot is WebSiteInstanceStatusOperationGroupOps.List<
     WebSiteInstanceStatus,

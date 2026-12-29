@@ -13,6 +13,7 @@ namespace Microsoft.BillingBenefits;
 /**
  * Savings plan order alias
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published SavingsPlanOrderAliasModel resource does not expose the standard ARM LIST operation."
 @tenantResource
 model SavingsPlanOrderAliasModel
   is Azure.ResourceManager.ProxyResource<SavingsPlanOrderAliasProperties> {

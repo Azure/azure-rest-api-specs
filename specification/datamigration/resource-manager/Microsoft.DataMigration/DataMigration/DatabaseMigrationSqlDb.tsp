@@ -13,6 +13,7 @@ namespace Microsoft.DataMigration;
 /**
  * Database Migration Resource for SQL Database.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published DatabaseMigrationSqlDb resource does not expose the standard ARM LIST operation."
 model DatabaseMigrationSqlDb
   is Azure.ResourceManager.ProxyResource<DatabaseMigrationPropertiesSqlDb> {
   ...ResourceNameParameter<
@@ -102,12 +103,14 @@ interface DatabaseMigrationSqlDbs {
        * Optional migration operation ID. If this is provided, then details of migration operation for that ID are retrieved. If not provided (default), then details related to most recent or current operation are retrieved.
        */
       #suppress "@azure-tools/typespec-azure-core/no-format" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DatabaseMigrationSqlDbs.get.migrationOperationId retains the migrationOperationId query parameter for GET operations; preserve wire compatibility."
       @query("migrationOperationId")
       migrationOperationId?: Azure.Core.uuid;
 
       /**
        * Complete migration details be included in the response.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DatabaseMigrationSqlDbs.get.$expand retains the $expand query parameter for GET operations; preserve wire compatibility."
       @query("$expand")
       $expand?: string;
     }
@@ -134,6 +137,7 @@ interface DatabaseMigrationSqlDbs {
       /**
        * Optional force delete boolean. If this is provided as true, migration will be deleted even if active.
        */
+      #suppress "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op" "Back compat: Existing DatabaseMigrationSqlDbs.delete.force retains the force query parameter for DELETE operations; preserve wire compatibility."
       @query("force")
       force?: boolean;
     },

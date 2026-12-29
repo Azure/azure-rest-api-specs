@@ -10,5 +10,6 @@ using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 namespace Microsoft.Peering;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
 interface Operations
   extends Azure.ResourceManager.Legacy.Operations<Response = ArmResponse<OperationListResult>> {}

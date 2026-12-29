@@ -57,6 +57,7 @@ interface RedisResources {
   /**
    * Create or replace (overwrite/recreate, with potential downtime) an existing Redis cache.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   create is RedisResourcesOps.CreateOrUpdateAsync<
     RedisResource,
     Request = RedisCreateParameters,
@@ -72,6 +73,7 @@ interface RedisResources {
   /**
    * Update an existing Redis cache.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: Published ARM operation uses legacy response status codes."
   #suppress "@azure-tools/typespec-azure-resource-manager/no-response-body" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   @patch(#{ implicitOptionality: false })
   update is RedisResourcesOps.CustomPatchAsync<

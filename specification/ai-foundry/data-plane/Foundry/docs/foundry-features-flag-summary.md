@@ -8,6 +8,13 @@ Guidelines on when an opt-in HTTP request header is needed:
 1. If a preview instead conditionally impacts behavior in an otherwise GA API, only require the header when creating or updating a persisted preview-enabled "thing," and apply "preview" infixes wherever possible to component names and discriminator values.
 1. GA APIs referencing an already-created preview "thing" don't expressly require a header, nor do get/list/delete operations.
 
+## GA Skills
+
+Skills operations do not require the `Foundry-Features: Skills=V1Preview` header.
+Skills API operations and their request/response models have no required-preview metadata. SDK profiles that
+previously relocated Skills under `.beta.skills` expose them under `.skills`;
+other beta sub-clients are unchanged. Attaching Skills to agents remains in preview.
+
 ## v1 GA routes with optional "Foundry-Features" HTTP request header to enable preview features
 
 You will need to include this HTTP request header, with a value specified below,
@@ -51,6 +58,10 @@ enforcement.
 You must include this HTTP request header, with the value specified below,
 in order to successfully complete operations using these routes.
 
+These operations still use `api-version=v1`. Their
+`x-ms-foundry-meta.required_previews` metadata marks them as preview operations
+independently of the wire API version.
+
 | Operation Group | Operation | Method | Path | Foundry-Features Header Value |
 |-----------------|-----------|--------|------|-------------------------------|
 | Evaluators | List Latest Versions | GET | `/evaluators` | Required: `Evaluations=V1Preview` |
@@ -90,13 +101,6 @@ in order to successfully complete operations using these routes.
 | Memory Stores | Update Memory Item | POST | `/memory_stores/{name}/items/{memory_id}` | Required: `MemoryStores=V1Preview` |
 | Memory Stores | Get Memory Item | GET | `/memory_stores/{name}/items/{memory_id}` | Required: `MemoryStores=V1Preview` |
 | Memory Stores | Delete Memory Item | DELETE | `/memory_stores/{name}/items/{memory_id}` | Required: `MemoryStores=V1Preview` |
-| Skills | Create | POST | `/skills` | Required: `Skills=V1Preview` |
-| Skills | Create From Package | POST | `/skills:import` | Required: `Skills=V1Preview` |
-| Skills | Get | GET | `/skills/{name}` | Required: `Skills=V1Preview` |
-| Skills | Download | GET | `/skills/{name}:download` | Required: `Skills=V1Preview` |
-| Skills | List | GET | `/skills` | Required: `Skills=V1Preview` |
-| Skills | Update | POST | `/skills/{name}` | Required: `Skills=V1Preview` |
-| Skills | Delete | DELETE | `/skills/{name}` | Required: `Skills=V1Preview` |
 | Agent Insight Monitors | List | GET | `/agent_insight_monitors` | Required: `AgentInsights=V1Preview` |
 | Agent Insight Monitors | Create | POST | `/agent_insight_monitors` | Required: `AgentInsights=V1Preview` |
 | Agent Insight Monitors | Get | GET | `/agent_insight_monitors/{monitor_id}` | Required: `AgentInsights=V1Preview` |
@@ -110,5 +114,22 @@ in order to successfully complete operations using these routes.
 | Agent Insight Monitors | List Insights | GET | `/agent_insight_monitors/{monitor_id}/insights` | Required: `AgentInsights=V1Preview` |
 | Agent Insight Monitors | Get Insight | GET | `/agent_insight_monitors/{monitor_id}/insights/{insight_id}` | Required: `AgentInsights=V1Preview` |
 | Agent Insight Monitors | Update Insight | PATCH | `/agent_insight_monitors/{monitor_id}/insights/{insight_id}` | Required: `AgentInsights=V1Preview` |
+| Fine-Tuning Sessions | Create | POST | `/fine_tuning_sessions` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | List | GET | `/fine_tuning_sessions` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Get | GET | `/fine_tuning_sessions/{sessionId}` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Delete | DELETE | `/fine_tuning_sessions/{sessionId}` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Save Checkpoint | POST | `/fine_tuning_sessions/{sessionId}/checkpoint` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Save Sampler Weights | POST | `/fine_tuning_sessions/{sessionId}/checkpoint_sample` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | List Checkpoints | GET | `/fine_tuning_sessions/{sessionId}/checkpoints` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Get Checkpoint | GET | `/fine_tuning_sessions/{sessionId}/checkpoints/{checkpointId}` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Prepare Checkpoint Download | POST | `/fine_tuning_sessions/{sessionId}/checkpoints/{checkpointId}/download` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Read Checkpoint File | GET | `/fine_tuning_sessions/{sessionId}/checkpoints/{checkpointId}/download/files/{fileId}` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Unload | POST | `/fine_tuning_sessions/{sessionId}/complete` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Forward | POST | `/fine_tuning_sessions/{sessionId}/forward` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Forward and Backward | POST | `/fine_tuning_sessions/{sessionId}/forward_backward` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Heartbeat | POST | `/fine_tuning_sessions/{sessionId}/heartbeat` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Optimizer Step | POST | `/fine_tuning_sessions/{sessionId}/optim_step` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Get Operation | GET | `/fine_tuning_sessions/{sessionId}/request/{requestId}` | Required: `FineTuningSessions=V1Preview` |
+| Fine-Tuning Sessions | Sample | POST | `/fine_tuning_sessions/{sessionId}/sample` | Required: `FineTuningSessions=V1Preview` |
 
 Note that only v1 operations are included in the above table. If an operation (or interface) is decorated with `@removed(Versions.v1)` the are not included here.

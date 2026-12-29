@@ -40,7 +40,8 @@ model GremlinDatabaseGetResults
   identity?: ManagedServiceIdentity;
 }
 
-@armResourceOperations(#{ omitTags: true })
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published GremlinDatabaseGetResults tracked resource does not expose a PATCH operation."
+@armResourceOperations
 interface GremlinDatabaseGetResultsOperationGroup {
   /**
    * Gets the Gremlin databases under an existing Azure Cosmos DB database account with the provided name.
@@ -51,6 +52,7 @@ interface GremlinDatabaseGetResultsOperationGroup {
    * Create or update an Azure Cosmos DB Gremlin database
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing PUT request payload for backward compatibility."
   createUpdateGremlinDatabase is Azure.ResourceManager.Legacy.CreateOrUpdateAsync<
     GremlinDatabaseGetResults,
     Request = GremlinDatabaseCreateUpdateParameters,

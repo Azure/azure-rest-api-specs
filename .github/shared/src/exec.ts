@@ -1,5 +1,5 @@
 import child_process from "node:child_process";
-import spawn from "cross-spawn";
+import { spawn } from "cross-spawn";
 import { readFile } from "node:fs/promises";
 import { findPackageJSON } from "node:module";
 import { pathToFileURL } from "node:url";

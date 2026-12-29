@@ -91,6 +91,7 @@ interface SyncGroups {
   /**
    * Cancels a sync group synchronization.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published SyncGroups_CancelSync POST response is HTTP 200 without a body."
   cancelSync is ArmResourceActionSync<SyncGroup, void, OkResponse>;
 
   /**
@@ -155,6 +156,7 @@ interface SyncGroups {
   /**
    * Triggers a sync group synchronization.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-post-response" "Back compat: A published SyncGroups_TriggerSync POST response is HTTP 200 without a body."
   triggerSync is ArmResourceActionSync<SyncGroup, void, OkResponse>;
 }
 

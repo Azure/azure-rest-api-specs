@@ -26,6 +26,7 @@ model ApiVersion is ProxyResource<ApiVersionProperties> {
 interface ApiVersions {
   @doc("Returns details of the API version.")
   get is ArmResourceRead<ApiVersion>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "Back compat: Preserves the existing hand-written HEAD existence-check operation and its generated API and SDK shape."
   @doc("Checks if specified API version exists.")
   @head
   head(

@@ -164,6 +164,7 @@ model ScheduledActionProperties {
   @Azure.ResourceManager.identifiers(#["destination"])
   notificationSettings: Array<NotificationProperties>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties" "Back compat: Published ARM PATCH body schema includes legacy non-patchable properties."
   @doc("Tell if the scheduled action is disabled or not")
   disabled?: boolean = false;
 

@@ -52,11 +52,13 @@ interface SecurityConnectors {
   /**
    * Retrieves details of a specific security connector
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<SecurityConnector, Error = CloudError>;
 
   /**
    * Creates or updates a security connector. If a security connector is already created and a subsequent request is issued for the same security connector id, then it will be updated.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   createOrUpdate is ArmResourceCreateOrReplaceSync<
     SecurityConnector,
     Error = CloudError
@@ -65,6 +67,7 @@ interface SecurityConnectors {
   /**
    * Updates a security connector
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchSync<
     SecurityConnector,
@@ -75,11 +78,13 @@ interface SecurityConnectors {
   /**
    * Deletes a security connector.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   delete is ArmResourceDeleteSync<SecurityConnector, Error = CloudError>;
 
   /**
    * Lists all the security connectors in the specified resource group. Use the 'nextLink' property in the response to get the next page of security connectors for the specified resource group.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByResourceGroup is ArmResourceListByParent<
     SecurityConnector,
     Response = ArmResponse<SecurityConnectorsList>,
@@ -89,6 +94,7 @@ interface SecurityConnectors {
   /**
    * Lists all the security connectors in the specified subscription. Use the 'nextLink' property in the response to get the next page of security connectors for the specified subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   list is ArmListBySubscription<
     SecurityConnector,
     Response = ArmResponse<SecurityConnectorsList>,

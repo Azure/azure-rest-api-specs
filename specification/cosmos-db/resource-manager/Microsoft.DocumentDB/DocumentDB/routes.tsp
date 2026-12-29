@@ -14,10 +14,12 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.DocumentDB;
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("DatabaseAccounts")
 interface DatabaseAccountsOperationGroup {
   /**
    * Checks that the Azure Cosmos DB account name already exists. A valid account name may contain only lowercase letters, numbers, and the '-' character, and must be between 3 and 50 characters.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes" "Back compat: the published account-name HEAD check returns HTTP 404 when the name is available and valid."
   @route("/providers/Microsoft.DocumentDB/databaseAccountNames/{accountName}")
   @head
   checkNameExists(
@@ -38,10 +40,12 @@ interface DatabaseAccountsOperationGroup {
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@tag("RestorableDatabaseAccounts")
 interface RestorableDatabaseAccountsOperationGroup {
   /**
    * Lists all the restorable Azure Cosmos DB database accounts available under the subscription. This call requires 'Microsoft.DocumentDB/locations/restorableDatabaseAccounts/read' permission.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
   @action("restorableDatabaseAccounts")

@@ -49,12 +49,14 @@ interface PlatformWorkloadIdentityRoleSets {
   /**
    * This operation returns Platform Workload Identity Role Set as a string
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Gets a mapping of an OpenShift version to identity requirements, which includes operatorName, roleDefinitionName, roleDefinitionId, and serviceAccounts.")
   get is PlatformWorkloadIdentityRoleSetsOps.Read<PlatformWorkloadIdentityRoleSet>;
 
   /**
    * This operation returns a list of Platform Workload Identity Role Sets as a string
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Lists a mapping of OpenShift versions to identity requirements, which include operatorName, roleDefinitionName, roleDefinitionId, and serviceAccounts.")
   list is PlatformWorkloadIdentityRoleSetsOps.List<
     PlatformWorkloadIdentityRoleSet,

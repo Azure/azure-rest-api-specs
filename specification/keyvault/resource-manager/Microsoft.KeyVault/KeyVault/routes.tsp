@@ -19,6 +19,7 @@ interface VaultsOperationGroup {
   /**
    * Gets information about the deleted vaults in a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   @get
   @action("deletedVaults")
@@ -32,6 +33,7 @@ interface VaultsOperationGroup {
   /**
    * The List operation gets information about the vaults associated with the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-api-version" "FIXME: review suppression and update justification"
   #suppress "@azure-tools/typespec-azure-resource-manager/use-interface" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
@@ -68,6 +70,7 @@ interface VaultsOperationGroup {
   /**
    * Checks that the vault name is valid and is not already in use.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   checkNameAvailability is ArmProviderActionSync<
     Request = VaultCheckNameAvailabilityParameters,
@@ -83,6 +86,7 @@ interface ManagedHsmsOperationGroup {
   /**
    * The List operation gets information about the deleted managed HSMs associated with the subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ManagedHsmError for its error response."
   @autoRoute
   @get
   @action("deletedManagedHSMs")
@@ -96,6 +100,7 @@ interface ManagedHsmsOperationGroup {
   /**
    * Checks that the managed hsm name is valid and is not already in use.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @autoRoute
   checkMhsmNameAvailability is ArmProviderActionSync<
     Request = CheckMhsmNameAvailabilityParameters,

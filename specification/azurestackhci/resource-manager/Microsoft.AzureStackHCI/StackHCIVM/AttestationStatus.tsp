@@ -11,6 +11,7 @@ using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
 namespace Microsoft.AzureStackHCI;
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published AttestationStatus resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "For backward compatibility"
 @doc("The attestation status of the virtual machine")
 @singleton("default")

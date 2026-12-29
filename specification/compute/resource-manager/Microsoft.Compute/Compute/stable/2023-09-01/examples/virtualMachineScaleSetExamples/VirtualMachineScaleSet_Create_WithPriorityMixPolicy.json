@@ -19,7 +19,7 @@
           "regularPriorityPercentageAboveBase": 50
         },
         "virtualMachineProfile": {
-          "priority": "spot",
+          "priority": "Spot",
           "storageProfile": {
             "imageReference": {
               "publisher": "Canonical",
@@ -28,7 +28,7 @@
               "version": "latest"
             },
             "osDisk": {
-              "createOption": "fromImage",
+              "createOption": "FromImage",
               "caching": "ReadWrite",
               "managedDisk": {
                 "storageAccountType": "Standard_LRS"
@@ -93,7 +93,7 @@
             "regularPriorityPercentageAboveBase": 50
           },
           "virtualMachineProfile": {
-            "priority": "spot",
+            "priority": "Spot",
             "storageProfile": {
               "imageReference": {
                 "publisher": "Canonical",
@@ -102,7 +102,7 @@
                 "version": "latest"
               },
               "osDisk": {
-                "createOption": "fromImage",
+                "createOption": "FromImage",
                 "caching": "ReadWrite",
                 "managedDisk": {
                   "storageAccountType": "Standard_LRS"
@@ -111,8 +111,7 @@
             },
             "osProfile": {
               "computerNamePrefix": "{vmss-name}",
-              "adminUsername": "{your-username}",
-              "adminPassword": "{your-password}"
+              "adminUsername": "{your-username}"
             },
             "networkProfile": {
               "networkInterfaceConfigurations": [
@@ -169,7 +168,7 @@
             "regularPriorityPercentageAboveBase": 50
           },
           "virtualMachineProfile": {
-            "priority": "spot",
+            "priority": "Spot",
             "storageProfile": {
               "imageReference": {
                 "publisher": "Canonical",
@@ -178,7 +177,7 @@
                 "version": "latest"
               },
               "osDisk": {
-                "createOption": "fromImage",
+                "createOption": "FromImage",
                 "caching": "ReadWrite",
                 "managedDisk": {
                   "storageAccountType": "Standard_LRS"
@@ -187,8 +186,7 @@
             },
             "osProfile": {
               "computerNamePrefix": "{vmss-name}",
-              "adminUsername": "{your-username}",
-              "adminPassword": "{your-password}"
+              "adminUsername": "{your-username}"
             },
             "networkProfile": {
               "networkInterfaceConfigurations": [

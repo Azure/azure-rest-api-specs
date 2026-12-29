@@ -150,12 +150,14 @@ interface SandboxGroups {
   /**
    * List SandboxGroup resources by subscription ID
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List SandboxGroup resources by subscription ID")
   listBySubscription is ArmListBySubscription<SandboxGroup, Error = CloudError>;
 
   /**
    * List SandboxGroup resources by resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List SandboxGroup resources by resource group")
   listByResourceGroup is ArmResourceListByParent<
     SandboxGroup,
@@ -165,12 +167,14 @@ interface SandboxGroups {
   /**
    * Get a SandboxGroup
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get a SandboxGroup")
   get is ArmResourceRead<SandboxGroup, Error = CloudError>;
 
   /**
    * Create a SandboxGroup
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Create a SandboxGroup")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     SandboxGroup,
@@ -182,6 +186,7 @@ interface SandboxGroups {
   /**
    * Update a SandboxGroup
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Update a SandboxGroup")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -193,12 +198,14 @@ interface SandboxGroups {
   /**
    * Delete a SandboxGroup
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Delete a SandboxGroup")
   delete is ArmResourceDeleteWithoutOkAsync<SandboxGroup, Error = CloudError>;
 
   /**
    * Get an access token and endpoint for connecting to the SandboxGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get an access token and endpoint for connecting to the SandboxGroup.")
   @post
   connect is ArmResourceActionSync<
@@ -347,6 +354,7 @@ interface AiAgentsGroups {
   /**
    * List AiAgentsGroup resources by subscription ID
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List AiAgentsGroup resources by subscription ID")
   listBySubscription is ArmListBySubscription<
     AiAgentsGroup,
@@ -356,6 +364,7 @@ interface AiAgentsGroups {
   /**
    * List AiAgentsGroup resources by resource group
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("List AiAgentsGroup resources by resource group")
   listByResourceGroup is ArmResourceListByParent<
     AiAgentsGroup,
@@ -365,12 +374,14 @@ interface AiAgentsGroups {
   /**
    * Get an AiAgentsGroup
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get an AiAgentsGroup")
   get is ArmResourceRead<AiAgentsGroup, Error = CloudError>;
 
   /**
    * Create an AiAgentsGroup
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Create an AiAgentsGroup")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     AiAgentsGroup,
@@ -382,6 +393,7 @@ interface AiAgentsGroups {
   /**
    * Update an AiAgentsGroup
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Update an AiAgentsGroup")
   @patch(#{ implicitOptionality: false })
   update is ArmCustomPatchAsync<
@@ -393,12 +405,14 @@ interface AiAgentsGroups {
   /**
    * Delete an AiAgentsGroup
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Delete an AiAgentsGroup")
   delete is ArmResourceDeleteWithoutOkAsync<AiAgentsGroup, Error = CloudError>;
 
   /**
    * Get an access token and endpoint for connecting to the AiAgentsGroup.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   @summary("Get an access token and endpoint for connecting to the AiAgentsGroup.")
   @post
   connect is ArmResourceActionSync<

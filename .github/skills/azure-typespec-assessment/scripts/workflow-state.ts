@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { isRecord, readJsonObject } from "./cli.ts";
+import type { AssessmentRuntime, RuntimePhaseProvenance } from "./assessment-runtime.ts";
 
 export const WORKFLOW_STATE_FILE = "workflow-state.json";
 
@@ -27,6 +28,10 @@ type WorkflowState = {
   phases: Record<string, WorkflowPhase>;
   telemetry: Record<string, unknown>;
   artifactHashes?: Record<string, string>;
+  runtime?: AssessmentRuntime;
+  runtimePhases?: Partial<
+    Record<"preparation" | "materialization" | "finalization", RuntimePhaseProvenance>
+  >;
   [key: string]: unknown;
 };
 type WorkflowPhase = {
@@ -93,14 +98,29 @@ export function resolveWorkPath(work: string, relativePath: string): string {
   return resolved;
 }
 
+export function normalizeWorkRelativePath(work: string, relativePath: string): string {
+  const root = path.resolve(work);
+  const resolved = resolveWorkPath(work, relativePath);
+  const normalized = path.relative(root, resolved).replaceAll("\\", "/");
+  if (!normalized) {
+    throw new Error(
+      `Artifact path must address a file within the work directory: ${relativePath}.`,
+    );
+  }
+  return normalized;
+}
+
 export function hashArtifacts(work: string, relativePaths: string[]): Record<string, string> {
+  const normalizedPaths = [
+    ...new Set(relativePaths.map((relativePath) => normalizeWorkRelativePath(work, relativePath))),
+  ].sort();
   return Object.fromEntries(
-    [...new Set(relativePaths)].sort().map((relativePath) => {
+    normalizedPaths.map((relativePath) => {
       const file = resolveWorkPath(work, relativePath);
       if (!fs.existsSync(file)) {
         throw new Error(`Missing canonical artifact: ${relativePath}.`);
       }
-      return [relativePath.replaceAll("\\", "/"), sha256File(file)];
+      return [relativePath, sha256File(file)];
     }),
   );
 }

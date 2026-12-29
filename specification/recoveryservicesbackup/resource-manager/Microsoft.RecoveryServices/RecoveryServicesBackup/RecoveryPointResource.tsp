@@ -14,6 +14,7 @@ namespace Microsoft.RecoveryServices;
 /**
  * Base class for backup copies. Workload-specific backup copies are derived from this class.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "Back compat: Published RecoveryPointResource resource does not expose the standard ARM LIST operation."
 #suppress "@azure-tools/typespec-azure-resource-manager/beyond-nesting-levels" "Backward compatibility with existing API structure."
 @parentResource(ProtectedItemResource)
 model RecoveryPointResource is ProxyResource<RecoveryPoint> {
@@ -37,6 +38,7 @@ model RecoveryPointResource is ProxyResource<RecoveryPoint> {
   eTag?: string;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published RecoveryPointResource tracked resource does not expose a PUT operation."
 @armResourceOperations
 interface RecoveryPoints {
   /**
@@ -85,6 +87,8 @@ interface RecoveryPoints {
   @removed(Versions.v2026_07_01)
   @added(Versions.v2026_08_31_preview)
   @removed(Versions.v2026_10_01)
+  @added(Versions.v2026_10_31_preview)
+  @removed(Versions.v2026_11_01)
   @patch(#{ implicitOptionality: true })
   update is ArmCustomPatchSync<
     RecoveryPointResource,
@@ -128,6 +132,19 @@ interface ItemLevelRecoveryConnections {
     RecoveryPointResource,
     ILRRequestResource,
     AcceptedResponse
+  >;
+
+  /**
+   * Browses one page of files and directories in a provisioned vaulted Azure Files recovery point. Provision Instant
+   * Item Recovery must complete successfully before this operation is called.
+   */
+  @added(Versions.v2026_10_31_preview)
+  @removed(Versions.v2026_11_01)
+  @action("browse")
+  browse is ArmResourceActionSync<
+    RecoveryPointResource,
+    AzureFileShareBrowseRecoveryPointRequestResource,
+    ArmResponse<AzureFileShareBrowseRecoveryPointResponseResource>
   >;
 
   /**

@@ -32,11 +32,13 @@ interface BandwidthSchedules {
   /**
    * Gets the properties of the specified bandwidth schedule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   get is ArmResourceRead<BandwidthSchedule, Error = CloudError>;
 
   /**
    * Creates or updates a bandwidth schedule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<
     BandwidthSchedule,
@@ -50,6 +52,7 @@ interface BandwidthSchedules {
   /**
    * Deletes the specified bandwidth schedule.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   delete is ArmResourceDeleteWithoutOkAsync<
     BandwidthSchedule,
@@ -63,6 +66,7 @@ interface BandwidthSchedules {
   /**
    * Gets all the bandwidth schedules for a Data Box Edge/Data Box Gateway device.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   listByDataBoxEdgeDevice is ArmResourceListByParent<
     BandwidthSchedule,
     Response = ArmResponse<BandwidthSchedulesList>,

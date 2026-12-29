@@ -35,6 +35,7 @@ interface TopLevelDomains {
   /**
    * Description for Get details of a top-level domain.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get details of a top-level domain.")
   get is ArmResourceRead<
     TopLevelDomain,
@@ -45,6 +46,7 @@ interface TopLevelDomains {
   /**
    * Description for Get all top-level domains supported for registration.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @summary("Get all top-level domains supported for registration.")
   list is ArmResourceListByParent<
     TopLevelDomain,
@@ -56,6 +58,7 @@ interface TopLevelDomains {
   /**
    * Description for Gets all legal agreements that user needs to accept before purchasing a domain.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
   @list
   @summary("Gets all legal agreements that user needs to accept before purchasing a domain.")
   listAgreements is ArmResourceActionSync<
