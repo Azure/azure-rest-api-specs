@@ -743,7 +743,7 @@ model DrillStartRequest {
   @doc("Mode of starting the Drill")
   mode: DrillMode;
 
-  @doc("Execution type of the run. Defaults to FailoverWithFaultInjection.")
+  @doc("Execution type of the run. Defaults to FailoverWithFaultInjection. FailoverWithoutFaultInjection invokes an unplanned failover while the source region is healthy; source workloads may be shut down and data written since the last recovery point can be lost.")
   @added(Versions.v2027_01_31_preview)
   executionType?: DrillExecutionType;
 
