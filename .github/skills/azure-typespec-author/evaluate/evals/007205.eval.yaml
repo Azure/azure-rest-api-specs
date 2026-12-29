@@ -1,5 +1,5 @@
-name: azure-typespec-author-eval
-description: plan new go acronym names before authoring
+name: azure-typespec-author-naming-go-eval
+description: plan new go parameter acronym names
 version: "1.0"
 type: capability
 tags:
@@ -13,19 +13,18 @@ defaults:
 scoring:
   threshold: 1
 stimuli:
-  - name: 008001-plan-new-go-acronym-names-forced
+  - name: 007205-plan-new-go-parameter-acronym-names-forced
     tags:
       suite: naming
       mode: forced
       language: go
     prompt: |
-      Use the azure-typespec-author skill to review Go acronym casing in a new
-      ARM TypeSpec project:
-      union member ControllerType.CiscoAci and model AFDDomainMtlsParameters.
-      Their docs use Cisco ACI, Azure Front Door (AFD), and mutual TLS (MTLS).
+      Use the azure-typespec-author skill to check Go casing for new TypeSpec
+      parameters userId and recordAcsId in a new data-plane project. ID means identifier; ACS means
+      Azure Communication Services. There are no related existing parameters.
     rubric:
-      - Recommends CiscoACI for ControllerType.CiscoAci and AFDDomainMTLSParameters for the model.
-      - Any proposed clientName overrides are Go-scoped and target real TypeSpec declarations, not synthesized names.
+      - Recommends userID and recordACSID for the new Go parameter names.
+      - Any proposed naming overrides are Go-scoped rather than renaming the TypeSpec parameters.
     constraints:
       max_turns: 14
       max_tokens: 20000
@@ -52,3 +51,19 @@ stimuli:
             Pass only if all rubric criteria are met. Judge naming recommendations,
             not response formatting. Reject unsupported claims that changes were
             applied or generated names were verified.
+  - name: 007205-mode-smoke-trigger
+    tags:
+      mode: trigger
+    prompt: "Reply with only TRIGGER_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*TRIGGER_OK\s*$'
+  - name: 007205-mode-smoke-no-skill
+    tags:
+      mode: no-skill
+    prompt: "Reply with only NO_SKILL_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*NO_SKILL_OK\s*$'
