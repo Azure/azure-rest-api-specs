@@ -79,6 +79,7 @@ function setup(initialState?: unknown) {
   });
   const getLabel = vi.fn().mockResolvedValue({ data: { name: "needs-author-feedback" } });
   Object.assign(github.rest.issues, { get, listForRepo, update, getLabel });
+  github.rest.pulls.get.mockResolvedValue({ data: { merged: true, base: { ref: "main" } } });
   github.rest.issues.createComment.mockImplementation(({ body }: { body: string }) => {
     comments.push({ user: { login: "github-actions[bot]" }, body, created_at: now.toISOString() });
     return Promise.resolve({ data: comments.at(-1) });
@@ -505,6 +506,43 @@ describe("backlog triage output boundary", () => {
     expect(t.state()).toBeUndefined();
   });
 
+  it("rejects resolution based on a downstream workaround without dropping other checkpoints", async () => {
+    const t = setup();
+    await applyBacklogTriage(
+      t.args,
+      [...selected, { number: 2, updatedAt }],
+      output([
+        decision({
+          evidence: [
+            "https://github.com/hashicorp/terraform-provider-azurerm/pull/23333",
+            "https://github.com/Azure/azure-rest-api-specs/blob/main/specification/example.json",
+          ],
+        }),
+        decision({ number: 2, action: "keep_open" }),
+      ]),
+      false,
+      now,
+    );
+    expect(t.github.rest.pulls.get).not.toHaveBeenCalled();
+    expect(t.update).not.toHaveBeenCalled();
+    expect(t.comments).toEqual([]);
+    expect(Object.keys(parseState(t.state()).issues)).toEqual(["2"]);
+    expect(t.core.setFailed).toHaveBeenCalled();
+  });
+
+  it.each([
+    { merged: false, base: { ref: "main" } },
+    { merged: true, base: { ref: "release" } },
+  ])("rejects a spec PR that was not merged into main (%j)", async (pull) => {
+    const t = setup();
+    t.github.rest.pulls.get.mockResolvedValue({ data: pull });
+    await t.apply();
+    expect(t.update).not.toHaveBeenCalled();
+    expect(t.comments).toEqual([]);
+    expect(t.state()).toBeUndefined();
+    expect(t.core.setFailed).toHaveBeenCalled();
+  });
+
   it("dry-runs all actions without creating comments, labels, closures, or state", async () => {
     const t = setup();
     await t.apply(output(), true);
@@ -699,6 +737,9 @@ describe("backlog triage workflow", () => {
     expect(download.getIn(["with", "name"])).toBe("backlog-triage-selection");
     expect(doc.getIn(["jobs", "apply_backlog_triage", "if"])).toContain(
       "needs.detection.result == 'success'",
+    );
+    expect(doc.getIn(["jobs", "apply_backlog_triage", "permissions", "pull-requests"])).toBe(
+      "read",
     );
     const apply = applySteps.items.find(
       (step) => isMap(step) && step.get("name") === "Apply bounded triage decisions",
