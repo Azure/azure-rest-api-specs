@@ -40,8 +40,8 @@ model DeploymentScriptBaseParameters {
 @discriminator("kind")
 @Azure.ResourceManager.Private.armResourceInternal({})
 @Http.Private.includeInapplicableMetadataInPayload(false)
-// Keep location and tags on this envelope to preserve the published ResourceData hierarchy.
-model DeploymentScript extends Azure.ResourceManager.Foundations.Resource {
+model DeploymentScript
+  extends Azure.ResourceManager.Foundations.TrackedResource {
   ...ResourceNameParameter<
     Resource = DeploymentScript,
     KeyName = "scriptName",
@@ -50,22 +50,15 @@ model DeploymentScript extends Azure.ResourceManager.Foundations.Resource {
   >;
 
   /**
+   * Type of the script.
+   */
+  kind: ScriptType;
+
+  /**
    * Optional property. Managed identity to be used for this deployment script. Currently, only user-assigned MSI is supported.
    */
   @madeOptional(Versions.v2020_10_01)
   identity?: ManagedServiceIdentity;
-
-  /** The location of the ACI and the storage account for the deployment script. */
-  location: Azure.Core.azureLocation;
-
-  /** Resource tags. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Resource tags preserve the existing string dictionary."
-  tags?: Record<string>;
-
-  /**
-   * Type of the script.
-   */
-  kind: ScriptType;
 }
 
 @@clientName(DeploymentScripts.create::parameters.resource, "deploymentScript");
@@ -114,12 +107,7 @@ interface DeploymentScripts {
   #suppress "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing" "Back compat: published deployment script operations use the resourcegroups path segment."
   delete is ArmResourceDeleteSync<
     DeploymentScript,
-    BaseParameters = DeploymentScriptBaseParameters,
-    Parameters = {
-      /** Response media type, including error responses. */
-      @header
-      accept: "application/json";
-    }
+    BaseParameters = DeploymentScriptBaseParameters
   >;
 
   /**

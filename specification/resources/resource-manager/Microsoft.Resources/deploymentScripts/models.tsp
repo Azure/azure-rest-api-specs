@@ -271,6 +271,8 @@ model AzurePowerShellScriptProperties extends DeploymentScriptPropertiesBase {
  * Common properties for the deployment script.
  */
 model DeploymentScriptPropertiesBase {
+  ...ScriptConfigurationBase;
+
   /**
    * Container settings.
    */
@@ -304,8 +306,6 @@ model DeploymentScriptPropertiesBase {
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "For backward compatibility"
   @visibility(Lifecycle.Read)
   outputs?: Record<unknown>;
-
-  ...ScriptConfigurationBase;
 }
 
 /**
