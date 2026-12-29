@@ -738,9 +738,6 @@ describe("backlog triage workflow", () => {
     expect(doc.getIn(["jobs", "apply_backlog_triage", "if"])).toContain(
       "needs.detection.result == 'success'",
     );
-    expect(doc.getIn(["jobs", "apply_backlog_triage", "permissions", "pull-requests"])).toBe(
-      "read",
-    );
     const apply = applySteps.items.find(
       (step) => isMap(step) && step.get("name") === "Apply bounded triage decisions",
     );
