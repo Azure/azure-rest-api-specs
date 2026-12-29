@@ -30,7 +30,11 @@
                     "description": "Deploys the DR load balancer.",
                     "timeoutInMinutes": 60,
                     "templateSpecVersionId": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/rg-templates/providers/Microsoft.Resources/templateSpecs/dr-network/versions/1.0.0",
-                    "deploymentScope": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/rg-dr"
+                    "deploymentScope": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/rg-dr",
+                    "associatedIdentity": {
+                      "type": "UserAssigned",
+                      "userAssignedIdentity": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/regional-recovery-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/regional-recovery-identity"
+                    }
                   }
                 ]
               }
@@ -78,7 +82,11 @@
                       "description": "Deploys the DR load balancer.",
                       "timeoutInMinutes": 60,
                       "templateSpecVersionId": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/rg-templates/providers/Microsoft.Resources/templateSpecs/dr-network/versions/1.0.0",
-                      "deploymentScope": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/rg-dr"
+                      "deploymentScope": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/rg-dr",
+                      "associatedIdentity": {
+                        "type": "UserAssigned",
+                        "userAssignedIdentity": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/regional-recovery-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/regional-recovery-identity"
+                      }
                     }
                   ]
                 },
@@ -147,7 +155,11 @@
                       "description": "Deploys the DR load balancer.",
                       "timeoutInMinutes": 60,
                       "templateSpecVersionId": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/rg-templates/providers/Microsoft.Resources/templateSpecs/dr-network/versions/1.0.0",
-                      "deploymentScope": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/rg-dr"
+                      "deploymentScope": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/rg-dr",
+                      "associatedIdentity": {
+                        "type": "UserAssigned",
+                        "userAssignedIdentity": "/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/regional-recovery-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/regional-recovery-identity"
+                      }
                     }
                   ]
                 },

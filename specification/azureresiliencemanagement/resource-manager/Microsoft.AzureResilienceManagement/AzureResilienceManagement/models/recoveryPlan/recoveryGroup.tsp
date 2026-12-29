@@ -105,6 +105,9 @@ model RecoveryGroupAzureTemplateAction extends RecoveryGroupBaseAction {
 
   @doc("The location used to store deployment metadata. Required when deploymentScope is a subscription.")
   deploymentLocation?: azureLocation;
+
+  @doc("The identity used to read the Template Spec version and deploy it at deploymentScope. It needs read access to templateSpecVersionId and permission to create deployments at deploymentScope.")
+  associatedIdentity?: AssociatedIdentity;
 }
 
 // Define the main model
