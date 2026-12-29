@@ -3,6 +3,8 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.Resources;
 
+@@clientName(Microsoft.Resources, "SoftDeleteMgmtClient", "python");
+
 @@clientLocation(DeleteOptionsDefinitions.get, "DeleteOptions");
 @@clientLocation(DeleteOptionsDefinitions.create, "DeleteOptions");
 @@clientName(
