@@ -49,7 +49,7 @@ model ServiceCatalogProperties {
   @visibility(Lifecycle.Read)
   managedOnBehalfOfConfiguration?: CommonTypes.ManagedOnBehalfOfConfiguration;
 
-  @doc("Services to keep installed in the service catalog. Each serviceName (case-insensitive) may appear at most once; an empty list means an empty catalog. On update, the list must include every installed service; a request that omits an installed service is rejected with 400 Bad Request, so services are never removed implicitly. To keep an installed service unchanged, list it with its installed version.")
+  @doc("The complete set of services in the service catalog. Each serviceName (case-insensitive) may appear at most once; an empty list means an empty catalog. On create or update, listed services are installed or updated, and installed services not in the list are removed. To keep an installed service unchanged, list it with its installed version; this is accepted even if that version is no longer offered.")
   @identifiers(#["serviceName"])
   services: ServiceCatalogItem[];
 }
@@ -57,7 +57,7 @@ model ServiceCatalogProperties {
 @added(Microsoft.Mission.Versions.v2026_11_01_preview)
 @doc("Service Catalog patchable Properties")
 model ServiceCatalogPatchProperties {
-  @doc("Services to install or update. Each serviceName (case-insensitive) may appear at most once. When sent, the list must include every installed service; a request that omits an installed service is rejected with 400 Bad Request. To keep an installed service unchanged, list it with its installed version. Omitting services leaves the installed services unchanged.")
+  @doc("The complete set of services in the service catalog. When sent, the list replaces the installed services as a whole: listed services are installed or updated, and installed services not in the list are removed; an empty list removes all services. Each serviceName (case-insensitive) may appear at most once. To keep an installed service unchanged, list it with its installed version; this is accepted even if that version is no longer offered. Omitting services leaves the installed services unchanged.")
   @identifiers(#["serviceName"])
   services?: ServiceCatalogItem[];
 }
