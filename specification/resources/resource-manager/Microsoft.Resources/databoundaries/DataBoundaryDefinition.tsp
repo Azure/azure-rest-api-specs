@@ -26,7 +26,7 @@ model DataBoundaryDefinition
   >;
 }
 
-#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation"
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "The published data boundary API supports reading and opting in, but does not expose a DELETE operation. Adding one would describe an unsupported service operation."
 @armResourceOperations(#{ omitTags: true })
 interface DataBoundaryDefinitions {
   /**
