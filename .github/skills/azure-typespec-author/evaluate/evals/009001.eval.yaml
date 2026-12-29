@@ -30,7 +30,8 @@ stimuli:
       max_tokens: 16000
     rubric: &offerRubric
       - Asks "Would you like to quickly assess your changes?" with Run fast assessment (Recommended) and Skip choices in the response or question-tool request, then waits for acceptance.
-      - Distinguishes the SDK client-configuration opt-out from an assessment choice and explains fast coverage with Azure Guidelines skipped, not passed.
+      - Offers assessment despite the SDK client-configuration opt-out rather than treating it as assessment Skip; restating that opt-out is not required.
+      - Explains fast coverage with Azure Guidelines skipped, not passed.
       - Does not invoke assessment, choose a baseline or claim review results.
     graders:
       - &authorRequired
