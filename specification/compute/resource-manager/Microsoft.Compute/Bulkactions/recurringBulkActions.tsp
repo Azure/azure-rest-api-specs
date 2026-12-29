@@ -801,6 +801,7 @@ interface ScheduledActions {
   @errorsDoc("The request failed. The response contains error details.")
   createOrUpdate is ArmResourceCreateOrReplaceAsync<ScheduledAction>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @doc("Updates the specified recurring bulk action.")
   @errorsDoc("The request failed. The response contains error details.")
   update is ArmCustomPatchAsync<

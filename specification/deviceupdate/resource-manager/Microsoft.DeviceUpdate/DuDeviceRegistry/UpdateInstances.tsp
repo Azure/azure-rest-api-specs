@@ -104,6 +104,7 @@ interface UpdateInstances {
   /**
    * Initiate account linking. Validates and persists binding, sets linkingState=InProgress.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @access(Access.internal)
   @action("linkInitiate")
   linkInitiate is ArmResourceActionAsync<
@@ -118,6 +119,7 @@ interface UpdateInstances {
   /**
    * Notify linking state change (commit, fail, or namespaceDeleted).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @access(Access.internal)
   @action("linkNotify")
   linkNotify is ArmResourceActionAsync<
@@ -132,6 +134,7 @@ interface UpdateInstances {
   /**
    * Update linking properties (e.g., identity rotation).
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @access(Access.internal)
   @action("linkUpdate")
   linkUpdate is ArmResourceActionAsync<

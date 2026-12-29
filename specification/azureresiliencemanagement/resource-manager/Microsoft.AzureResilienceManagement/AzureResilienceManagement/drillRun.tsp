@@ -40,6 +40,7 @@ interface DrillRunsOld {
   /**
   POST Actions
   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @removed(Versions.v2026_06_01_preview)
@@ -78,6 +79,7 @@ interface DrillRunsOld {
     OptionalRequestBody = true
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   #deprecated "The testFailOver operation is deprecated and has no direct replacement in 2026-09-30-preview. Clients must stop calling this operation."
   @route(ServiceGroupRoute)
   @removed(Versions.v2026_04_01_preview)
@@ -96,6 +98,7 @@ interface DrillRunsOld {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   #deprecated "The testFailOverCleanup operation is deprecated and has no direct replacement in 2026-09-30-preview. Clients must stop calling this operation."
   @route(ServiceGroupRoute)
   @removed(Versions.v2026_04_01_preview)
@@ -114,6 +117,7 @@ interface DrillRunsOld {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @removed(Versions.v2026_06_01_preview)
@@ -253,6 +257,7 @@ interface DrillRuns {
   @sharedRoute
   list is ArmResourceListByParent<DrillRun, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @sharedRoute
   @armResourceAction(DrillRun)
@@ -269,6 +274,7 @@ interface DrillRuns {
     OptionalRequestBody = true
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @sharedRoute
   @armResourceAction(DrillRun)
@@ -285,6 +291,7 @@ interface DrillRuns {
     OptionalRequestBody = true
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
@@ -300,6 +307,7 @@ interface DrillRuns {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
@@ -315,6 +323,7 @@ interface DrillRuns {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @armResourceAction(DrillRun)
   @post
