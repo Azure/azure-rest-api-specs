@@ -2530,6 +2530,9 @@
           }
         },
         "x-ms-examples": {
+          "RecoveryPlans_CreateOrUpdate_AzureTemplateAction": {
+            "$ref": "./examples/RecoveryPlans_CreateOrUpdate_AzureTemplateAction.json"
+          },
           "RecoveryPlans_CreateOrUpdate_CyberRecovery": {
             "$ref": "./examples/RecoveryPlans_CreateOrUpdate_CyberRecovery.json"
           },
@@ -10440,7 +10443,8 @@
       "description": "Specifies the type of recovery orchestration group actions.",
       "enum": [
         "ManualAction",
-        "CustomRunbook"
+        "CustomRunbook",
+        "AzureTemplate"
       ],
       "x-ms-enum": {
         "name": "RecoveryGroupActionType",
@@ -10455,9 +10459,67 @@
             "name": "CustomRunbook",
             "value": "CustomRunbook",
             "description": "A custom runbook action type for the recovery orchestration group."
+          },
+          {
+            "name": "AzureTemplate",
+            "value": "AzureTemplate",
+            "description": "Action that deploys an Azure Resource Manager Template Spec version at a customer-specified deployment scope."
           }
         ]
       }
+    },
+    "RecoveryGroupAzureTemplateAction": {
+      "type": "object",
+      "description": "Defines an Azure Resource Manager template action for the recovery orchestration group. Supported only for recovery plans of type Regional.",
+      "properties": {
+        "templateSpecVersionId": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "The Azure resource ID of the Template Spec version to deploy.",
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.Resources/templateSpecs/versions"
+              }
+            ]
+          }
+        },
+        "deploymentScope": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "The Azure Resource Manager scope at which the template is deployed.",
+          "x-ms-arm-id-details": {
+            "allowedResources": [
+              {
+                "type": "Microsoft.Resources/subscriptions",
+                "scopes": [
+                  "Tenant"
+                ]
+              },
+              {
+                "type": "Microsoft.Resources/resourceGroups",
+                "scopes": [
+                  "Subscription"
+                ]
+              }
+            ]
+          }
+        },
+        "deploymentLocation": {
+          "$ref": "#/definitions/Azure.Core.azureLocation",
+          "description": "The location used to store deployment metadata. Required when deploymentScope is a subscription."
+        }
+      },
+      "required": [
+        "templateSpecVersionId",
+        "deploymentScope"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/definitions/RecoveryGroupBaseAction"
+        }
+      ],
+      "x-ms-discriminator-value": "AzureTemplate"
     },
     "RecoveryGroupBaseAction": {
       "type": "object",
