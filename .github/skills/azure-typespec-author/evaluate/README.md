@@ -130,10 +130,17 @@ fixture setup:
 
 ```powershell
 vally lint -e evals/009001.eval.yaml
-vally eval --suite assessment-forced --workers 1 --runs 1 --require-pass
-vally eval --suite assessment-trigger --workers 1 --runs 1 --require-pass
-vally eval --suite assessment-no-skill --workers 1 --runs 1
+vally eval --suite assessment-forced --workers 1 --runs 1 --require-pass --workspace C:\eval-workspaces\assessment-forced
+vally eval --suite assessment-trigger --workers 1 --runs 1 --require-pass --workspace C:\eval-workspaces\assessment-trigger
+vally eval --suite assessment-no-skill --workers 1 --runs 1 --workspace C:\eval-workspaces\assessment-no-skill
 ```
+
+Choose a workspace root outside repositories and other ancestors containing
+`.github/skills` or `.agents/skills`. Copilot config-home isolation does not stop
+ancestor project-skill discovery: an inherited skill can shadow the mounted
+candidate, including under a user's home directory. Check runtime
+`skill.invoked.path` evidence, not just the copied files; no-skill trials must
+also have an empty runtime skill catalog.
 
 The skill-only `assessment-decisions` environment retains the usual routing
 competitors and skill-input cleanup, but has no MCP server or fixture files.
