@@ -1109,6 +1109,13 @@ using Azure.ClientGenerator.Core.Legacy;
   "SecurityInsightsSentinelOnboardingState",
   "csharp"
 );
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the published C# Sentinel onboarding resource and collection names."
+@@clientOption(
+  Microsoft.SecurityInsights.SentinelOnboardingStates.get,
+  "resource-name",
+  "SecurityInsightsSentinelOnboardingState",
+  "csharp"
+);
 @@clientName(ServicePrincipal, "SourceControlServicePrincipal", "csharp");
 @@clientName(SettingList, "SecurityInsightsSettingList", "csharp");
 @@clientName(Settings, "SecurityInsightsSetting", "csharp");
