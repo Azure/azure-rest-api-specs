@@ -210,4 +210,23 @@ directive:
       These are Azure subscription identifiers, which are GUIDs.
       Carried forward from package-2026-11-30-preview; see
       https://github.com/Azure/azure-rest-api-specs/pull/47089#discussion_r4209716799.
+  - suppress: PatchBodyParametersSchema
+    from: openapi.json
+    where: $.paths["/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}"].patch.parameters[3].schema.properties.properties
+    reason: >-
+      resiliencyType is the discriminator of the polymorphic properties.resiliencyPlanProperties
+      (RecoveryPlanResiliencyPropertiesUpdate: InfrastructureResiliency / CyberResiliency). It must be
+      present when a PATCH sends resiliencyPlanProperties so the service can select the subtype;
+      making it optional would make the payload ambiguous. The PATCH body itself and every other
+      property remain optional.
+      Unchanged since package-2026-11-30-preview; not introduced by this api-version.
+  - suppress: PatchBodyParametersSchema
+    from: openapi.json
+    where: $.paths["/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/recoveryConfigProfiles/{recoveryConfigProfileName}"].patch.parameters[4].schema.properties.properties
+    reason: >-
+      workloadType is the discriminator of the polymorphic properties.workloadConfig
+      (WorkloadConfigUpdate). It must be present when a PATCH sends workloadConfig so the service can
+      select the subtype; making it optional would make the payload ambiguous. The PATCH body itself
+      and every other property remain optional.
+      Unchanged since package-2026-11-30-preview; not introduced by this api-version.
 ```
