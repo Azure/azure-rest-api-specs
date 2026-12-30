@@ -161,7 +161,7 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
     """)
   audio?: VoiceAgentAudioConfig;
 
-  @doc("Optional background ambience and event cues, stored with the agent version and separate from the audio configuration. Currently rendered only for telephony calls, not browser WebRTC or direct voice WebSocket sessions. Omit this property to disable all auxiliary audio. Persisted conversation recordings do not include the soundscape mix.")
+  @doc("Optional background ambience and event cues, stored with the agent version and separate from the audio configuration. Rendered for telephony calls and real-time WebRTC sessions (disabled when an avatar is active), not direct voice WebSocket sessions. Omit this property to disable all auxiliary audio. Persisted conversation recordings do not include the soundscape mix.")
   soundscape?: VoiceAgentSoundscapeConfig;
 
   @doc("""
@@ -297,7 +297,7 @@ model VoiceAgentSoundscapeConfig {
   @doc("An interruptible cue played before the first agent speech.")
   opening?: VoiceAgentSoundscapeTrackConfig;
 
-  @doc("A one-shot cue played after queued agent speech drains and before a committed call transfer.")
+  @doc("A one-shot cue played on telephony calls after queued agent speech drains and before a committed call transfer. Ignored on WebRTC sessions.")
   transfer?: VoiceAgentSoundscapeTrackConfig;
 
   @doc("A one-shot cue played after queued agent speech drains and before a committed session end.")
