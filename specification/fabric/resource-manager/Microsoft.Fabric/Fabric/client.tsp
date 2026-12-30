@@ -55,6 +55,11 @@ namespace Microsoft.Fabric {
   );
   @@clientName(Quota, "FabricCapacitiesQuota", "csharp");
   @@clientName(FabricCapacities.listSkus, "GetSkusFabricCapacities", "csharp");
+  @@clientName(
+    FabricCapacities.listUsages,
+    "getFabricCapacityUsages",
+    "csharp"
+  );
   @@clientName(QuotaName, "FabricCapacitiesQuotaName", "csharp");
 }
 
