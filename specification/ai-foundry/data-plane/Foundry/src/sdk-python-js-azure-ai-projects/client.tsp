@@ -655,7 +655,7 @@ namespace JavaScriptToolCompatibility {
 );
 
 // --------------------------------------------------------------------------------
-// Beta Voice Agent Live Conversations sub-client
+// Voice Agent Live Conversations sub-client
 // --------------------------------------------------------------------------------
 
 @@clientName(AgentEndpointLiveConversations.listLiveAgentConversations, "list");

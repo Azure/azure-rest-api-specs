@@ -19,6 +19,21 @@ namespace Azure.AI.ProjectsInternal {
   }
 
   @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
+  union VoiceAgentLiveClientEventTypeExtension {
+    rtc_call_sdp_create: "rtc.call.sdp.create",
+    session_avatar_connect: "session.avatar.connect",
+  }
+
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
+  union VoiceAgentLiveServerEventTypeExtension {
+    rtc_call_sdp_created: "rtc.call.sdp.created",
+    session_avatar_configured: "session.avatar.configured",
+    session_avatar_connecting: "session.avatar.connecting",
+    session_avatar_switch_to_speaking: "session.avatar.switch_to_speaking",
+    session_avatar_switch_to_idle: "session.avatar.switch_to_idle",
+  }
+
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentServerEventTypeExtension {
     warning: "warning",
     session_subagent_started: "session.subagent.started",
@@ -129,7 +144,7 @@ namespace Azure.AI.Projects {
     @doc("Signaling and audio are exchanged as JSON events over the WebSocket. This is the default.")
     websocket: "websocket",
 
-    @doc("WebRTC: the WebSocket carries only SDP signaling; media and the data channel are peer-to-peer.")
+    @doc("WebRTC: audio is WebRTC media and the WebSocket carries the SDP exchange. Each connection operation describes which other events stay on the WebSocket.")
     webrtc: "webrtc",
   }
 
@@ -1137,7 +1152,9 @@ namespace Azure.AI.Projects {
   // ---------------------------------------------------------------------------
 
   /*
-   * Native Live events with Foundry conversation correlation and delegation ownership; no additional event types.
+   * Native Live events with Foundry conversation correlation and delegation ownership. The additional event types
+   * are the transport=webrtc SDP exchange (rtc.call.sdp.create, rtc.call.sdp.created) and, for an agent with an
+   * avatar, the avatar's connection and speaking state (session.avatar.*).
    * For foundry_managed_agent sessions, session delegation reports the pinned Foundry target and delegation
    * targets report foundry_managed_agent; GPT Live itself runs native client delegation.
    * response.event correlates backend output by delegation_id, preserving IDs, sequence numbers and tags.
@@ -1151,16 +1168,163 @@ namespace Azure.AI.Projects {
 
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Expose the native Live client event union in OpenAPI."
   @doc("A client event sent over a GPT Live voice-agent WebSocket.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentLiveClientEvent {
     native: OpenAI.LiveClientEvent,
   }
 
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Expose the native Live server event union in OpenAPI."
   @doc("A server event received over a GPT Live voice-agent WebSocket.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentLiveServerEvent {
     native: OpenAI.LiveServerEvent,
+  }
+
+  // The WebRTC SDP exchange extends the native Live hierarchies, so the unions above already include it.
+  alias VoiceAgentLiveClientEventTypeExtension = Azure.AI.ProjectsInternal.VoiceAgentLiveClientEventTypeExtension;
+
+  alias VoiceAgentLiveServerEventTypeExtension = Azure.AI.ProjectsInternal.VoiceAgentLiveServerEventTypeExtension;
+
+  @doc("Foundry members added to the native Live client-event discriminator.")
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
+  union VoiceAgentLiveClientEventTypeExtensions {
+    @doc("The Foundry Live client-event kinds.")
+    voice_agent: VoiceAgentLiveClientEventTypeExtension,
+  }
+
+  #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Registering Foundry-only literals in the imported Live discriminator union preserves a single polymorphic hierarchy."
+  @@copyVariants(
+    OpenAI.LiveClientEventType,
+    VoiceAgentLiveClientEventTypeExtensions
+  );
+
+  @doc("Foundry members added to the native Live server-event discriminator.")
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
+  union VoiceAgentLiveServerEventTypeExtensions {
+    @doc("The Foundry Live server-event kinds.")
+    voice_agent: VoiceAgentLiveServerEventTypeExtension,
+  }
+
+  #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Registering Foundry-only literals in the imported Live discriminator union preserves a single polymorphic hierarchy."
+  @@copyVariants(
+    OpenAI.LiveServerEventType,
+    VoiceAgentLiveServerEventTypeExtensions
+  );
+
+  @doc("""
+    The `rtc.call.sdp.create` Live client event. With `transport=webrtc`, send it once, as the first message.
+    Foundry creates the session from the agent definition and uses only this offer.
+    """)
+  @usage(VoiceAgentClientEventUsage)
+  model VoiceAgentLiveClientEventRtcCallSdpCreate
+    extends OpenAI.LiveClientEvent {
+    @doc("The event type. Always `rtc.call.sdp.create`.")
+    type: VoiceAgentLiveClientEventTypeExtension.rtc_call_sdp_create;
+
+    @doc("An optional client-generated event identifier.")
+    event_id?: string;
+
+    @doc("The complete SDP offer, sent after ICE gathering. It must contain audio and no data channel or video.")
+    sdp_offer: string;
+  }
+
+  @doc("The `rtc.call.sdp.created` Live server event: the SDP answer for a `transport=webrtc` session. `session.started` follows.")
+  @usage(VoiceAgentServerEventUsage)
+  model VoiceAgentLiveServerEventRtcCallSdpCreated
+    extends OpenAI.LiveServerEvent {
+    @doc("The event type. Always `rtc.call.sdp.created`.")
+    type: VoiceAgentLiveServerEventTypeExtension.rtc_call_sdp_created;
+
+    @doc("The server-generated event identifier.")
+    event_id: string;
+
+    @doc("The SDP answer. Apply it as the peer connection's remote description.")
+    sdp_answer: string;
+
+    @doc("The Live session ID, the same as `session.id` in the following `session.started`.")
+    session_id?: string;
+  }
+
+  @doc("""
+    The `session.avatar.connect` Live client event: the offer of the avatar's peer connection. For an agent with an
+    avatar, send it once, in answer to `session.avatar.configured` and before any other event.
+    """)
+  @usage(VoiceAgentClientEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentLiveClientEventSessionAvatarConnect
+    extends OpenAI.LiveClientEvent {
+    @doc("The event type. Always `session.avatar.connect`.")
+    type: VoiceAgentLiveClientEventTypeExtension.session_avatar_connect;
+
+    @doc("An optional client-generated event identifier.")
+    event_id?: string;
+
+    @doc("The client's SDP offer for avatar media negotiation.")
+    client_sdp: string;
+  }
+
+  @doc("""
+    The `session.avatar.configured` Live server event, the first event of a session with an avatar (after
+    `rtc.call.sdp.created` with `transport=webrtc`). Answer it with `session.avatar.connect`; `session.avatar.connecting`
+    follows, and `session.started` once the avatar is connected.
+    """)
+  @usage(VoiceAgentServerEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentLiveServerEventSessionAvatarConfigured
+    extends OpenAI.LiveServerEvent {
+    @doc("The event type. Always `session.avatar.configured`.")
+    type: VoiceAgentLiveServerEventTypeExtension.session_avatar_configured;
+
+    @doc("The server-generated event identifier.")
+    event_id: string;
+
+    @doc("The session's avatar settings as the voice service applies them, including the ICE servers for the avatar's peer connection.")
+    avatar: VoiceAgentSessionAvatarConfig;
+  }
+
+  @doc("The `session.avatar.connecting` Live server event: the answer for the avatar's peer connection.")
+  @usage(VoiceAgentServerEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentLiveServerEventSessionAvatarConnecting
+    extends OpenAI.LiveServerEvent {
+    @doc("The event type. Always `session.avatar.connecting`.")
+    type: VoiceAgentLiveServerEventTypeExtension.session_avatar_connecting;
+
+    @doc("The server-generated event identifier.")
+    event_id: string;
+
+    @doc("The server's SDP answer for avatar media negotiation.")
+    server_sdp: string;
+  }
+
+  @doc("The `session.avatar.switch_to_speaking` Live server event: the avatar started speaking.")
+  @usage(VoiceAgentServerEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentLiveServerEventSessionAvatarSwitchToSpeaking
+    extends OpenAI.LiveServerEvent {
+    @doc("The event type. Always `session.avatar.switch_to_speaking`.")
+    type: VoiceAgentLiveServerEventTypeExtension.session_avatar_switch_to_speaking;
+
+    @doc("The server-generated event identifier.")
+    event_id: string;
+
+    @doc("The avatar's speaking turn.")
+    turn_id?: string;
+  }
+
+  @doc("The `session.avatar.switch_to_idle` Live server event: the avatar stopped speaking.")
+  @usage(VoiceAgentServerEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentLiveServerEventSessionAvatarSwitchToIdle
+    extends OpenAI.LiveServerEvent {
+    @doc("The event type. Always `session.avatar.switch_to_idle`.")
+    type: VoiceAgentLiveServerEventTypeExtension.session_avatar_switch_to_idle;
+
+    @doc("The server-generated event identifier.")
+    event_id: string;
+
+    @doc("The avatar's speaking turn.")
+    turn_id?: string;
   }
 
   #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Add Foundry persistence correlation to the primary session-started event without replacing native session metadata."
@@ -1173,16 +1337,21 @@ namespace Azure.AI.Projects {
   );
 
   @doc("Live session resource reported to Foundry clients. GPT Live runs native client delegation for foundry_managed_agent sessions; Foundry reports the effective owner.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveSessionResource {
-    ...OmitProperties<OpenAI.LiveSessionResourceParam, "delegation">;
+    ...OmitProperties<OpenAI.LiveSessionResourceParam, "delegation" | "audio">;
+
+    @doc("Startup audio settings, including the input noise reduction and echo cancellation that the voice service applies.")
+    audio?: VoiceAgentLiveAudioConfig;
 
     @doc("Delegation owner. foundry_managed_agent sessions report the pinned target, including the resolved agent_version.")
     delegation?: VoiceAgentLiveDelegation | null;
+
+    @doc("The session's avatar settings as the voice service applies them, when the agent has an avatar.")
+    @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+    avatar?: VoiceAgentSessionAvatarConfig;
   }
 
   @doc("Live delegation trigger metadata reported to Foundry clients. This object contains metadata, not the task text.")
-  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   model VoiceAgentLiveDelegationItem {
     ...OmitProperties<OpenAI.LiveDelegationItem, "target">;
 
