@@ -66,7 +66,6 @@ interface DeletedResourcesDefinitions {
     ArmResponse<DeletedResourceUndeleteResult>,
     LroHeaders = ArmLroLocationHeader<FinalResult = DeletedResourceUndeleteResult> &
       Azure.Core.Foundations.RetryAfterHeader
-
   >;
 }
 
