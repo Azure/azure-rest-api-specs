@@ -294,6 +294,15 @@ namespace Azure.AI.Projects {
     /** The model targeted in this attempt. */
     `model`: string;
 
+    /**
+     * Parameter paths actually removed from this attempt's isolated request payload.
+     * Empty when nothing was removed, including in strict mode. Unknown native parameters
+     * are never included. A later attempt can retain parameters removed for an earlier attempt.
+     * Omitted when compatibility metadata is unavailable.
+     */
+    @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
+    parameters_dropped?: string[];
+
     /** How this attempt concluded — whether the model served the request successfully or encountered an error. */
     result: ModelRouterAttemptResult;
   }
@@ -323,8 +332,44 @@ namespace Azure.AI.Projects {
     /** Session affinity metadata for the routing decision. Omitted when affinity metadata is unavailable or the preview feature is not enabled. */
     session_affinity?: SessionAffinityDetails;
 
+    /** Effective parameter compatibility policy and excluded candidates. Omitted when compatibility metadata is unavailable or the preview feature is not enabled. */
+    @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
+    parameter_compatibility?: ModelRouterParameterCompatibility;
+
     /** Ordered trace of routing decisions. Contains one entry for Chat Completions, and may contain multiple entries for Responses API or agent scenarios where multiple inference turns occur. */
     routing_trace: RoutingTraceEntry[];
+  }
+
+  /** Effective parameter compatibility metadata for Model Router inference. */
+  @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
+  model ModelRouterParameterCompatibility {
+    /** The effective inference setting after resolving the request value or the false default. */
+    require_parameters: boolean;
+
+    /** Candidates excluded by eligibility checks, not attempted calls. Empty when no candidates were excluded. */
+    excluded_candidates: ModelRouterExcludedCandidate[];
+  }
+
+  /** A model excluded before execution because it cannot satisfy routing eligibility requirements. */
+  @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
+  model ModelRouterExcludedCandidate {
+    /** The excluded model. */
+    `model`: string;
+
+    /** The reason this candidate was excluded. */
+    reason_code: ModelRouterExclusionReason;
+
+    /** Known parameter paths that prevent eligibility, without parameter values. Empty when the exclusion has no incompatible parameters. */
+    incompatible_parameters: string[];
+  }
+
+  /** Reasons a model can be excluded before an inference attempt. */
+  @extension("x-ms-foundry-meta", ModelRoutersRequiredPreviews)
+  union ModelRouterExclusionReason {
+    string,
+
+    /** The candidate cannot satisfy capability or parameter/value requirements under the selected policy. */
+    unsupported_by_model_capability: "unsupported_by_model_capability",
   }
 
   /** Effective Model Router session affinity metadata for a request. */

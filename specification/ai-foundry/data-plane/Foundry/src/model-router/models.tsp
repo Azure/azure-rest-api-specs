@@ -48,11 +48,11 @@ union RankSessionAffinityStrategy {
 union RankExclusionReasonCode {
   string,
 
-  /** The model is not supported for the requested payload format. */
-  unsupported_model: "unsupported_model",
+  /** The ranker does not recognize or support the model. */
+  unsupported_by_ranker: "unsupported_by_ranker",
 
-  /** The model cannot confirm support for capabilities that the request requires. */
-  incompatible_request: "incompatible_request",
+  /** The model cannot satisfy capability or parameter/value requirements under the selected policy. */
+  unsupported_by_model_capability: "unsupported_by_model_capability",
 }
 
 /** Inline feedback about the model that served the previous successful turn, including a fallback. */
@@ -149,6 +149,13 @@ model RankExclusion {
 
   /** Why the model was excluded. Treat unknown values as exclusions. */
   reason_code: RankExclusionReasonCode;
+
+  /**
+   * Blocking parameter paths when parameters caused the exclusion, without parameter values.
+   * Omit for non-parameter exclusions, rather than returning an empty list.
+   * This rule applies to successful Rank responses and error.additionalInfo.exclusions diagnostics.
+   */
+  incompatible_parameters?: string[];
 }
 
 /** Effective session affinity for a Rank response. */
