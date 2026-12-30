@@ -3,6 +3,8 @@ import "@azure-tools/typespec-client-generator-core";
 using Azure.ClientGenerator.Core;
 using Microsoft.Resources;
 
+@@clientName(Microsoft.Resources, "SoftDeleteMgmtClient", "python");
+
 @@clientLocation(DeleteOptionsDefinitions.get, "DeleteOptions");
 @@clientLocation(DeleteOptionsDefinitions.create, "DeleteOptions");
 @@clientName(
@@ -18,11 +20,51 @@ using Microsoft.Resources;
 );
 @@clientLocation(
   DeletedResourcesDefinitions.deletedResourcesBySubscriptionIdList,
-  "DeletedResourcesBySubscriptionId"
+  "DeletedResourcesBySubscriptionId",
+  "!csharp"
 );
 @@clientName(
   DeletedResourcesDefinitions.deletedResourcesBySubscriptionIdList,
-  "List"
+  "List",
+  "!csharp"
 );
-@@clientLocation(DeletedResourcesDefinitions.purge, "DeletedResource");
-@@clientLocation(DeletedResourcesDefinitions.undelete, "DeletedResource");
+@@clientLocation(
+  DeletedResourcesDefinitions.purge,
+  "DeletedResource",
+  "!csharp"
+);
+@@clientLocation(
+  DeletedResourcesDefinitions.undelete,
+  "DeletedResource",
+  "!csharp"
+);
+
+// .NET-only names; the wire contract is unchanged.
+@@clientName(DeletedResourcesDefinition, "DeletedResource", "csharp");
+@@clientName(DeletedResourcesProperties, "DeletedResourceProperties", "csharp");
+@@clientName(DeleteOptionsDefinition, "DeleteOptions", "csharp");
+@@alternateType(
+  DeletedResourcesProperties.originalResourceId,
+  Azure.Core.armResourceIdentifier,
+  "csharp"
+);
+@@alternateType(
+  DeletedResourcesProperties.originalResourceLocation,
+  Azure.Core.azureLocation,
+  "csharp"
+);
+@@alternateType(
+  DeletedResourceGroupProperties.deletedResourceGroupId,
+  Azure.Core.uuid,
+  "csharp"
+);
+@@alternateType(
+  DeletedResourcesProperties.deletedResourceId,
+  Azure.Core.uuid,
+  "csharp"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Flatten deleteOptions properties so the C# SDK exposes RetentionTime instead of DeleteOptionsRetentionTime"
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  DeleteOptionsDefinition.properties,
+  "csharp"
+);

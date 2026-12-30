@@ -6,11 +6,17 @@
     "subscriptionId": "00000000-0000-0000-0000-000000000000"
   },
   "responses": {
+    "200": {
+      "description": "Resource recovery completed successfully.",
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/TestRG618E66FC/providers/Microsoft.Network/virtualNetworks/testVnet",
+        "status": "Succeeded"
+      }
+    },
     "202": {
       "description": "Accepted",
       "headers": {
         "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/TestRG618E66FC/providers/Microsoft.Resources/DeletedResources/11111111-0000-0000-0000-000000000000/asyncOperations/00000000-0000-0000-0000-000000000111",
-        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/TestRG618E66FC/providers/Microsoft.Resources/DeletedResources/11111111-0000-0000-0000-000000000000/asyncOperations/00000000-0000-0000-0000-000000000111",
         "Retry-After": "15"
       }
     }

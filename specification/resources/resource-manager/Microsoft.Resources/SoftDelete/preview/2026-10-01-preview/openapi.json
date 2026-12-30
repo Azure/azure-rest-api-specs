@@ -47,6 +47,12 @@
     },
     {
       "name": "DeletedResourcesDefinitions"
+    },
+    {
+      "name": "DeletedResourceGroups"
+    },
+    {
+      "name": "DeletedResourcesByDeletedResourceGroup"
     }
   ],
   "paths": {
@@ -89,13 +95,16 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups": {
       "get": {
         "operationId": "DeletedResourceGroups_ListBySubscription",
+        "tags": [
+          "DeletedResourceGroups"
+        ],
         "description": "Gets all soft-deleted resource group records in a subscription.",
         "parameters": [
           {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
           },
           {
             "name": "$top",
@@ -144,21 +153,24 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}": {
       "get": {
         "operationId": "DeletedResourceGroups_Get",
+        "tags": [
+          "DeletedResourceGroups"
+        ],
         "description": "Gets a soft deleted resource group record.",
         "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
-          },
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
             "name": "deletedResourceGroupId",
             "in": "path",
-            "description": "The unique identifier (GUID) of the soft-deleted resource group.",
+            "description": "The unique identifier (GUID) of the soft-deleted resource group. This is not the original resource group name.",
             "required": true,
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
           }
         ],
         "responses": {
@@ -185,21 +197,24 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources": {
       "get": {
         "operationId": "DeletedResourcesByDeletedResourceGroup_List",
+        "tags": [
+          "DeletedResourcesByDeletedResourceGroup"
+        ],
         "description": "Lists all soft-deleted resources under a soft-deleted resource group.",
         "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
-          },
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
             "name": "deletedResourceGroupId",
             "in": "path",
-            "description": "The unique identifier (GUID) of the soft-deleted resource group.",
+            "description": "The unique identifier (GUID) of the soft-deleted resource group. This is not the original resource group name.",
             "required": true,
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
           },
           {
             "name": "$filter",
@@ -233,7 +248,7 @@
           "200": {
             "description": "Azure operation completed successfully.",
             "schema": {
-              "$ref": "#/definitions/DeletedResourcesListResult"
+              "$ref": "#/definitions/DeletedResourceGroupDeletedResourceListResult"
             }
           },
           "default": {
@@ -259,21 +274,24 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources/{deletedResourceId}": {
       "get": {
         "operationId": "DeletedResourcesByDeletedResourceGroup_Get",
+        "tags": [
+          "DeletedResourcesByDeletedResourceGroup"
+        ],
         "description": "Gets a soft-deleted resource scoped under a soft-deleted resource group.",
         "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
-          },
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
             "name": "deletedResourceGroupId",
             "in": "path",
-            "description": "The unique identifier (GUID) of the soft-deleted resource group.",
+            "description": "The unique identifier (GUID) of the soft-deleted resource group. This is not the original resource group name.",
             "required": true,
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
           },
           {
             "name": "deletedResourceId",
@@ -287,7 +305,7 @@
           "200": {
             "description": "Azure operation completed successfully.",
             "schema": {
-              "$ref": "#/definitions/DeletedResourcesDefinition"
+              "$ref": "#/definitions/DeletedResourceGroupDeletedResource"
             }
           },
           "default": {
@@ -307,21 +325,24 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources/{deletedResourceId}/purge": {
       "post": {
         "operationId": "DeletedResourcesByDeletedResourceGroup_Purge",
+        "tags": [
+          "DeletedResourcesByDeletedResourceGroup"
+        ],
         "description": "Permanently purges a soft-deleted resource scoped under a soft-deleted resource group.",
         "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
-          },
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
             "name": "deletedResourceGroupId",
             "in": "path",
-            "description": "The unique identifier (GUID) of the soft-deleted resource group.",
+            "description": "The unique identifier (GUID) of the soft-deleted resource group. This is not the original resource group name.",
             "required": true,
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
           },
           {
             "name": "deletedResourceId",
@@ -373,21 +394,24 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/purge": {
       "post": {
         "operationId": "DeletedResourceGroups_Purge",
-        "description": "Permanently deletes a soft-deleted resource group.",
+        "tags": [
+          "DeletedResourceGroups"
+        ],
+        "description": "Permanently purges a soft-deleted resource group.",
         "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
-          },
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
             "name": "deletedResourceGroupId",
             "in": "path",
-            "description": "The unique identifier (GUID) of the soft-deleted resource group.",
+            "description": "The unique identifier (GUID) of the soft-deleted resource group. This is not the original resource group name.",
             "required": true,
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
           }
         ],
         "responses": {
@@ -432,21 +456,24 @@
     "/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/undelete": {
       "post": {
         "operationId": "DeletedResourceGroups_Undelete",
+        "tags": [
+          "DeletedResourceGroups"
+        ],
         "description": "Recovers a soft-deleted resource group.",
         "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
-          },
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
           },
           {
+            "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
             "name": "deletedResourceGroupId",
             "in": "path",
-            "description": "The unique identifier (GUID) of the soft-deleted resource group.",
+            "description": "The unique identifier (GUID) of the soft-deleted resource group. This is not the original resource group name.",
             "required": true,
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
           }
         ],
         "responses": {
@@ -495,7 +522,7 @@
         "tags": [
           "DeletedResourcesDefinitions"
         ],
-        "description": "Get deleted resources by subscription id",
+        "description": "List deleted resources in a subscription.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
@@ -565,10 +592,7 @@
             "in": "path",
             "description": "The name of the resource.",
             "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 63,
-            "pattern": "^[a-z][a-z0-9]*$"
+            "type": "string"
           }
         ],
         "responses": {
@@ -627,10 +651,7 @@
             "in": "path",
             "description": "The name of the resource.",
             "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 63,
-            "pattern": "^[a-z][a-z0-9]*$"
+            "type": "string"
           },
           {
             "name": "deleteOptionsDefinition",
@@ -704,10 +725,7 @@
             "in": "path",
             "description": "The name of the resource.",
             "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 63,
-            "pattern": "^[a-z][a-z0-9]*$"
+            "type": "string"
           }
         ],
         "responses": {
@@ -737,7 +755,7 @@
         "tags": [
           "DeletedResourcesDefinitions"
         ],
-        "description": "Get deleted resources by resource group name",
+        "description": "List deleted resources in a resource group.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
@@ -825,7 +843,7 @@
         "tags": [
           "DeletedResourcesDefinitions"
         ],
-        "description": "Deletes soft deleted resource.",
+        "description": "Permanently purges a soft-deleted resource.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
@@ -848,6 +866,23 @@
           "200": {
             "description": "The request has succeeded."
           },
+          "202": {
+            "description": "Resource operation accepted.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "204": {
+            "description": "There is no content to send for this request, but the headers may be useful."
+          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -859,7 +894,11 @@
           "Purge deleted resource": {
             "$ref": "./examples/PurgeDeletedResource.json"
           }
-        }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location"
+        },
+        "x-ms-long-running-operation": true
       }
     },
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Resources/deletedResources/{deletedResourceId}/undelete": {
@@ -888,19 +927,22 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeletedResourceUndeleteResult"
+            }
+          },
           "202": {
             "description": "Resource operation accepted.",
             "headers": {
-              "Azure-AsyncOperation": {
-                "type": "string",
-                "description": "A link to the status monitor"
-              },
               "Location": {
                 "type": "string",
                 "description": "The Location header contains the URL where the status of the long running operation can be checked."
               },
               "Retry-After": {
-                "type": "string",
+                "type": "integer",
+                "format": "int32",
                 "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
               }
             }
@@ -918,7 +960,8 @@
           }
         },
         "x-ms-long-running-operation-options": {
-          "final-state-via": "location"
+          "final-state-via": "location",
+          "final-state-schema": "#/definitions/DeletedResourceUndeleteResult"
         },
         "x-ms-long-running-operation": true
       }
@@ -928,11 +971,6 @@
     "Azure.Core.azureLocation": {
       "type": "string",
       "description": "Represents an Azure geography region where supported resource providers live."
-    },
-    "Azure.Core.uuid": {
-      "type": "string",
-      "format": "uuid",
-      "description": "Universally Unique Identifier"
     },
     "DeleteOptionsDefinition": {
       "type": "object",
@@ -974,6 +1012,42 @@
         }
       ]
     },
+    "DeletedResourceGroupDeletedResource": {
+      "type": "object",
+      "description": "A soft-deleted resource scoped under a soft-deleted resource group.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/DeletedResourcesProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v6/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "DeletedResourceGroupDeletedResourceListResult": {
+      "type": "object",
+      "description": "The response of a DeletedResourceGroupDeletedResource list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The DeletedResourceGroupDeletedResource items on this page",
+          "items": {
+            "$ref": "#/definitions/DeletedResourceGroupDeletedResource"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
     "DeletedResourceGroupListResult": {
       "type": "object",
       "description": "Paged list of deleted resource groups.",
@@ -1000,8 +1074,9 @@
       "description": "Deleted resource group properties.",
       "properties": {
         "deletedResourceGroupId": {
-          "$ref": "#/definitions/Azure.Core.uuid",
-          "description": "Unique identifier for the soft-deleted resource group.",
+          "type": "string",
+          "description": "Unique identifier (GUID) of the soft-deleted resource group, assigned by ARM.",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
           "readOnly": true
         },
         "originalResourceGroupName": {
@@ -1190,6 +1265,62 @@
             "name": "Deleting",
             "value": "Deleting",
             "description": "The deleted resource is being purged."
+          }
+        ]
+      },
+      "readOnly": true
+    },
+    "DeletedResourceUndeleteResult": {
+      "type": "object",
+      "description": "Result of a deleted resource undelete (recovery) operation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "The fully qualified ID of the resource being recovered."
+        },
+        "status": {
+          "$ref": "#/definitions/DeletedResourceUndeleteStatus",
+          "description": "The status of the undelete operation."
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ]
+    },
+    "DeletedResourceUndeleteStatus": {
+      "type": "string",
+      "description": "Status of a deleted resource undelete (recovery) operation.",
+      "enum": [
+        "Accepted",
+        "Succeeded",
+        "Failed",
+        "Canceled"
+      ],
+      "x-ms-enum": {
+        "name": "DeletedResourceUndeleteStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Accepted",
+            "value": "Accepted",
+            "description": "The operation has been accepted and is in progress."
+          },
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "The operation completed successfully."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "The operation failed."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "The operation was canceled."
           }
         ]
       },
