@@ -71,4 +71,16 @@ model ConnectionAuthorization {
 
   @doc("When `url` expires. Present only with `url`.")
   expires_at?: FoundryTimestamp;
+
+  @doc("The provider account the user authorized with, for example the GitHub user. Present only when `status` is `authorized` and the provider account is known; clients must not rely on it.")
+  account?: ConnectionAuthorizationAccount;
+}
+
+@doc("A provider account. Compare accounts by `id`, not `username`.")
+model ConnectionAuthorizationAccount {
+  @doc("The stable provider subject, for example the GitHub user id or the OIDC `sub`.")
+  id: string;
+
+  @doc("The provider handle, for example the GitHub login. It can change.")
+  username?: string;
 }
