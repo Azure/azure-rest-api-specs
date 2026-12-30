@@ -950,6 +950,11 @@ namespace Azure.AI.Projects {
   @@usage(FabricIQPreviewTool, Usage.input | Usage.output);
   @@clientName(FabricIQPreviewTool.server_url, "ServerUri");
   @@usage(WebIQPreviewTool, Usage.input | Usage.output);
+  @@usage(KnowledgeBasePreviewTool, Usage.input | Usage.output);
+  @@usage(KnowledgeBaseToolParameters, Usage.input | Usage.output);
+  @@access(KnowledgeBasePreviewTool, Access.public);
+  @@access(KnowledgeBaseToolParameters, Access.public);
+  @@clientName(KnowledgeBaseToolParameters, "ProjectKnowledgeBaseReference");
   @@clientName(
     CaptureStructuredOutputsTool.outputs,
     "OutputDefinition",
