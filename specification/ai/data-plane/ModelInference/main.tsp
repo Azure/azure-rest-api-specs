@@ -8,16 +8,15 @@ using TypeSpec.Versioning;
 
 #suppress "@azure-tools/typespec-autorest/unsupported-http-auth-scheme"
 @useAuth(
-
-    | ApiKeyAuth<ApiKeyLocation.header, "api-key">
-    | BearerAuth
-    | OAuth2Auth<[
-        {
-          type: OAuth2FlowType.implicit,
-          authorizationUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
-          scopes: ["https://cognitiveservices.azure.com/.default"],
-        }
-      ]>
+  | ApiKeyAuth<ApiKeyLocation.header, "api-key">
+  | BearerAuth
+  | OAuth2Auth<[
+      {
+        type: OAuth2FlowType.implicit,
+        authorizationUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+        scopes: ["https://cognitiveservices.azure.com/.default"],
+      }
+    ]>
 )
 @doc("""
   **Deprecated**: The Azure AI Model Inference API is deprecated and will be retired in the future.

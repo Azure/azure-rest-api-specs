@@ -1465,16 +1465,14 @@ union SqlNameAvailabilityResourceType {
 );
 @@usage(
   RecommendedSensitivityLabelUpdateProperties,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   RecommendedSensitivityLabelUpdate,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(EndpointCertificate, Azure.ClientGenerator.Core.Usage.input, "csharp");
@@ -1932,16 +1930,14 @@ union SqlNameAvailabilityResourceType {
 @@clientName(DataMaskingRuleState, "SqlDataMaskingRuleState", "csharp");
 @@usage(
   DataMaskingFunction,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   DataMaskingRuleState,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@access(

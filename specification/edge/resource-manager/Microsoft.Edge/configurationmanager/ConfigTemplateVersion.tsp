@@ -19,9 +19,9 @@ namespace Microsoft.Edge;
 model ConfigTemplateVersionProperties {
   #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Suppress no-unnamed-types since property represents a flexible configuration value"
   #suppress "@azure-tools/typespec-autorest/union-unsupported" "Union of string | Record<unknown> is required to support both legacy string-encoded JSON and structured object payloads during client migration from prior API versions"
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing configurations dictionary contract for backward compatibility."
   @doc("Configuration values")
   @typeChangedFrom(Versions.v2026_05_01_preview, string)
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing configurations dictionary contract for backward compatibility."
   configurations: string | Record<unknown>;
 
   @doc("Provisioning state of resource")

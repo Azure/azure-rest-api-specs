@@ -154,12 +154,11 @@ model AzureAIBenchmarkDataSourceConfig extends AzureAIDataSourceConfig {
 #suppress "deprecated" "Deprecated status inherited from source OpenAI specification"
 @@changePropertyType(
   OpenAI.Eval.data_source_config,
-
-    | OpenAI.CreateEvalCustomDataSourceConfig
-    | OpenAI.CreateEvalLogsDataSourceConfig
-    | OpenAI.CreateEvalStoredCompletionsDataSourceConfig
-    | AzureAIDataSourceConfig
-    | AzureAIBenchmarkDataSourceConfig
+  | OpenAI.CreateEvalCustomDataSourceConfig
+  | OpenAI.CreateEvalLogsDataSourceConfig
+  | OpenAI.CreateEvalStoredCompletionsDataSourceConfig
+  | AzureAIDataSourceConfig
+  | AzureAIBenchmarkDataSourceConfig
 );
 
 /** Adding Azure AI Evaluator and inspect_ai types to testing criteria for foundry extension. */
@@ -203,12 +202,11 @@ model Eval is OpenAI.Eval {
 #suppress "deprecated" "Deprecated status inherited from source OpenAI specification"
 @@changePropertyType(
   OpenAI.CreateEvalRequest.data_source_config,
-
-    | OpenAI.CreateEvalCustomDataSourceConfig
-    | OpenAI.CreateEvalLogsDataSourceConfig
-    | OpenAI.CreateEvalStoredCompletionsDataSourceConfig
-    | AzureAIDataSourceConfig
-    | AzureAIBenchmarkDataSourceConfig
+  | OpenAI.CreateEvalCustomDataSourceConfig
+  | OpenAI.CreateEvalLogsDataSourceConfig
+  | OpenAI.CreateEvalStoredCompletionsDataSourceConfig
+  | AzureAIDataSourceConfig
+  | AzureAIBenchmarkDataSourceConfig
 );
 
 @@doc(
@@ -796,11 +794,10 @@ model UserConversationSimulationEvalRunDataSource extends EvalRunDataSource {
 #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Auto-suppressed warnings non-applicable rules during import."
 @@changePropertyType(
   OpenAI.EvalRun.data_source,
-
-    | OpenAI.CreateEvalJsonlRunDataSource
-    | OpenAI.CreateEvalCompletionsRunDataSource
-    | OpenAI.CreateEvalResponsesRunDataSource
-    | EvalRunDataSource /* RedTeamEvalRunDataSource | TargetCompletionEvalRunDataSource | UserConversationSimulationEvalRunDataSource | SyntheticDataGenerationWithSimulationEvalRunDataSource | AzureAIResponsesEvalRunDataSource | TracesEvalRunDataSource | AzureAIBenchmarkPreviewEvalRunDataSource | TraceSourceEvalRunDataSource */
+  | OpenAI.CreateEvalJsonlRunDataSource
+  | OpenAI.CreateEvalCompletionsRunDataSource
+  | OpenAI.CreateEvalResponsesRunDataSource
+  | EvalRunDataSource /* RedTeamEvalRunDataSource | TargetCompletionEvalRunDataSource | UserConversationSimulationEvalRunDataSource | SyntheticDataGenerationWithSimulationEvalRunDataSource | AzureAIResponsesEvalRunDataSource | TracesEvalRunDataSource | AzureAIBenchmarkPreviewEvalRunDataSource | TraceSourceEvalRunDataSource */
 );
 
 #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Using experimental feature"
@@ -964,11 +961,10 @@ model EvalRun is OpenAI.EvalRun {
 #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Auto-suppressed warnings non-applicable rules during import."
 @@changePropertyType(
   OpenAI.CreateEvalRunRequest.data_source,
-
-    | OpenAI.CreateEvalJsonlRunDataSource
-    | OpenAI.CreateEvalCompletionsRunDataSource
-    | OpenAI.CreateEvalResponsesRunDataSource
-    | EvalRunDataSource /* RedTeamEvalRunDataSource | TargetCompletionEvalRunDataSource | UserConversationSimulationEvalRunDataSource | SyntheticDataGenerationWithSimulationEvalRunDataSource | AzureAIResponsesEvalRunDataSource | TracesEvalRunDataSource | AzureAIBenchmarkPreviewEvalRunDataSource | TraceSourceEvalRunDataSource */
+  | OpenAI.CreateEvalJsonlRunDataSource
+  | OpenAI.CreateEvalCompletionsRunDataSource
+  | OpenAI.CreateEvalResponsesRunDataSource
+  | EvalRunDataSource /* RedTeamEvalRunDataSource | TargetCompletionEvalRunDataSource | UserConversationSimulationEvalRunDataSource | SyntheticDataGenerationWithSimulationEvalRunDataSource | AzureAIResponsesEvalRunDataSource | TracesEvalRunDataSource | AzureAIBenchmarkPreviewEvalRunDataSource | TraceSourceEvalRunDataSource */
 );
 
 @@doc(

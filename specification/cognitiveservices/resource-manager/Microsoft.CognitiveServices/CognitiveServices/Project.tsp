@@ -63,27 +63,25 @@ interface Projects {
   @tag("CognitiveServicesProjects")
   @returnTypeChangedFrom(
     Versions.v2026_09_15_preview,
-
-      | ArmResourceUpdatedResponse<Project>
-      | ArmResourceCreatedResponse<Project>
-      | (ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = Project> &
-          Azure.Core.Foundations.RetryAfterHeader> & {
-          @bodyRoot
-          _: Project,
-        })
-      | ErrorResponse
+    | ArmResourceUpdatedResponse<Project>
+    | ArmResourceCreatedResponse<Project>
+    | (ArmAcceptedLroResponse<LroHeaders = ArmLroLocationHeader<FinalResult = Project> &
+        Azure.Core.Foundations.RetryAfterHeader> & {
+        @bodyRoot
+        _: Project,
+      })
+    | ErrorResponse
   )
   @returnTypeChangedFrom(
     Versions.v2026_11_15_preview,
-
-      | ArmResourceUpdatedResponse<Project>
-      | ArmResourceCreatedResponse<Project>
-      | (ArmAcceptedLroResponse<LroHeaders = ArmCombinedLroHeaders<FinalResult = Project> &
-          Azure.Core.Foundations.RetryAfterHeader> & {
-          @bodyRoot
-          _: Project,
-        })
-      | ErrorResponse
+    | ArmResourceUpdatedResponse<Project>
+    | ArmResourceCreatedResponse<Project>
+    | (ArmAcceptedLroResponse<LroHeaders = ArmCombinedLroHeaders<FinalResult = Project> &
+        Azure.Core.Foundations.RetryAfterHeader> & {
+        @bodyRoot
+        _: Project,
+      })
+    | ErrorResponse
   )
   create is ArmResourceCreateOrReplaceAsync<
     Project,
@@ -120,11 +118,10 @@ interface Projects {
   @tag("CognitiveServicesProjects")
   @returnTypeChangedFrom(
     Versions.v2026_09_15_preview,
-
-      | ArmDeletedResponse
-      | ArmDeleteAcceptedLroResponse
-      | ArmDeletedNoContentResponse
-      | ErrorResponse
+    | ArmDeletedResponse
+    | ArmDeleteAcceptedLroResponse
+    | ArmDeletedNoContentResponse
+    | ErrorResponse
   )
   delete is ArmResourceDeleteWithoutOkAsync<
     Project,

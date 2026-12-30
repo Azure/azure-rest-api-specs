@@ -14,8 +14,8 @@ namespace Microsoft.DataFactory;
 /**
  * Pipeline resource type.
  */
-@parentResource(Factory)
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing PipelineResource additional-properties contract for backward compatibility."
+@parentResource(Factory)
 model PipelineResource is Azure.ResourceManager.ProxyResource<Pipeline, false> {
   ...ResourceNameParameter<
     Resource = PipelineResource,

@@ -36,33 +36,29 @@ using Azure.ResourceManager;
 @@access(Certificate, Access.public, "java");
 @@usage(
   Certificate,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "java"
 );
 @@access(CustomerCertificate, Access.public, "java");
 @@usage(
   CustomerCertificate,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "java"
 );
 @@access(ManagedCertificate, Access.public, "java");
 @@usage(
   ManagedCertificate,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "java"
 );
 @@access(AzureFirstPartyManagedCertificate, Access.public, "java");
 @@usage(
   AzureFirstPartyManagedCertificate,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "java"
 );
 
@@ -822,9 +818,8 @@ using Azure.ResourceManager;
 );
 @@usage(
   DeepCreatedCustomDomainProperties,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@clientName(
@@ -1224,46 +1219,40 @@ using Azure.ResourceManager;
 );
 @@usage(
   Sku,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   ManagedRuleSetDefinition,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   ManagedRuleSetDefinitionProperties,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   ManagedRuleGroupDefinition,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   ManagedRuleDefinition,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(CustomDomain, Azure.ClientGenerator.Core.Usage.input, "csharp");
 @@usage(IpAddressGroup, Azure.ClientGenerator.Core.Usage.input, "csharp");
 @@usage(
   CustomDomainPropertiesParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@alternateType(WebApplicationFirewallPolicy.etag, Azure.Core.eTag, "csharp");

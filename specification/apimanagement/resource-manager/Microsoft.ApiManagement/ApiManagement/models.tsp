@@ -5628,9 +5628,9 @@ model ConnectivityIssue {
   /**
    * Provides additional context on the issue.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing context dictionary array contract for backward compatibility."
   @visibility(Lifecycle.Read)
   @identifiers(#[])
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing context dictionary array contract for backward compatibility."
   context?: Record<string>[];
 }
 

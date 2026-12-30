@@ -150,9 +150,8 @@ namespace ComputeCombine;
 @@access(AvailabilitySetSkuTypes, Access.public, "java");
 @@usage(
   AvailabilitySetSkuTypes,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "java"
 );
 

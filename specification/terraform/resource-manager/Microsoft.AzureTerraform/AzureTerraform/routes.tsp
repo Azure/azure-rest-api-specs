@@ -20,9 +20,8 @@ interface Terraform {
   @useFinalStateVia("azure-async-operation")
   @returnTypeChangedFrom(
     Versions.v2025_09_01_preview,
-
-      | ArmAcceptedLroResponse<"Resource operation accepted.", LroHeaders>
-      | ErrorResponse
+    | ArmAcceptedLroResponse<"Resource operation accepted.", LroHeaders>
+    | ErrorResponse
   )
   exportTerraform is ArmProviderActionAsync<
     BaseExportModel,
