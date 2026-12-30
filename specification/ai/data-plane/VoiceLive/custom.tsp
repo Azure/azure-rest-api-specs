@@ -680,12 +680,11 @@ model AudioInputTranscriptionOptions {
   #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Keeping inline union to avoid breaking changes."
   @typeChangedFrom(
     Versions.v2026_04_10,
-
-      | string
-      | "whisper-1"
-      | "gpt-4o-transcribe"
-      | "gpt-4o-mini-transcribe"
-      | "azure-speech"
+    | string
+    | "whisper-1"
+    | "gpt-4o-transcribe"
+    | "gpt-4o-mini-transcribe"
+    | "azure-speech"
   )
   `model`:
     | string
@@ -730,20 +729,18 @@ model EouDetection {
   #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Keeping inline union to avoid breaking changes."
   @typeChangedFrom(
     Versions.v2026_06_01_preview,
-
-      | "semantic_detection_v1"
-      | "semantic_detection_v1_en"
-      | "semantic_detection_v1_multilingual"
-      | string
+    | "semantic_detection_v1"
+    | "semantic_detection_v1_en"
+    | "semantic_detection_v1_multilingual"
+    | string
   )
   @typeChangedFrom(
     Versions.v2026_07_15,
-
-      | "semantic_detection_v1"
-      | "semantic_detection_v1_en"
-      | "semantic_detection_v1_multilingual"
-      | "smart_end_of_turn_detection"
-      | string
+    | "semantic_detection_v1"
+    | "semantic_detection_v1_en"
+    | "semantic_detection_v1_multilingual"
+    | "smart_end_of_turn_detection"
+    | string
   )
   `model`:
     | "semantic_detection_v1"

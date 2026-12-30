@@ -101,8 +101,8 @@ model AccountPropertiesRead {
 }
 
 /** API-specific properties returned without stored credentials. */
-@added(Versions.v2026_11_01)
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ApiPropertiesRead dictionary contract for backward compatibility."
+@added(Versions.v2026_11_01)
 model ApiPropertiesRead is OmitProperties<
   ApiProperties,
   | "qnaAzureSearchEndpointKey"

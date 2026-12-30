@@ -386,9 +386,8 @@ namespace Azure.ResourceManager.Models {
 // Retain the released public model and compatibility factory signatures after replacing its collection usage.
 @@usage(
   Microsoft.Network.InternetIngressPublicIpsProperties,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@clientLocation(
@@ -1703,114 +1702,98 @@ union ProvisioningStateUnion {
 // Do not change HTTP operations or properties explicitly marked Read.
 @@usage(
   Microsoft.Network.IPConfiguration,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.ResourceNavigationLink,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.ServiceAssociationLink,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.ContainerNetworkInterface,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.VirtualNetworkApplianceIpConfiguration,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.BgpServiceCommunity,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.ExpressRouteServiceProvider,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.ApplicationGatewayFirewallRuleSet,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.ApplicationGatewaySslPredefinedPolicy,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.PeerExpressRouteCircuitConnection,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.ExpressRouteProviderPort,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.VirtualNetworkGatewayConnectionListEntity,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.ApplicationGatewayPrivateLinkResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.AzureFirewallFqdnTag,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.ExpressRoutePortsLocation,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   Microsoft.Network.NetworkVirtualApplianceSku,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -4953,8 +4936,8 @@ op replaceprivateDnsZoneGroupsList(
 );
 
 /** Properties of the load balancer. */
-@clientName("LoadBalancingRuleProperties", "csharp")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing LoadBalancingRulePropertiesWithAdditionalProperties additional-properties contract for backward compatibility."
+@clientName("LoadBalancingRuleProperties", "csharp")
 model LoadBalancingRulePropertiesWithAdditionalProperties {
   ...Microsoft.Network.LoadBalancingRulePropertiesFormat;
   ...Record<unknown>;
@@ -5915,8 +5898,8 @@ model LoadBalancingRulePropertiesWithAdditionalProperties {
 );
 
 /** Properties of Inbound NAT pool. */
-@clientName("LoadBalancerInboundNatPoolProperties", "csharp")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing LoadBalancerInboundNatPoolPropertiesWithAdditionalProperties additional-properties contract for backward compatibility."
+@clientName("LoadBalancerInboundNatPoolProperties", "csharp")
 model LoadBalancerInboundNatPoolPropertiesWithAdditionalProperties {
   ...Microsoft.Network.InboundNatPoolPropertiesFormat;
   ...Record<unknown>;

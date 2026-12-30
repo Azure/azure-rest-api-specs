@@ -213,8 +213,8 @@ model ResourceProvisionPayload {
   baseProfile?: Record<unknown>;
 
   #suppress "@azure-tools/typespec-azure-resource-manager/missing-x-ms-identifiers" "reviewed this with ARM, we are a pass through to compute RP and doing any property specific validation, compute RP will do that."
-  @doc("JSON array, that contains VM properties that should to be overridden for each VM in the batch (if you want to create 100 VMs, they all need a distinct computerName property, you pass computerNames for each VM in batch in this array), service will merge baseProfile with VM specific overrides and create a merged VMProfile.")
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing resourceOverrides dictionary array contract for backward compatibility."
+  @doc("JSON array, that contains VM properties that should to be overridden for each VM in the batch (if you want to create 100 VMs, they all need a distinct computerName property, you pass computerNames for each VM in batch in this array), service will merge baseProfile with VM specific overrides and create a merged VMProfile.")
   resourceOverrides?: Record<unknown>[];
 
   @doc("Number of VMs to be created")

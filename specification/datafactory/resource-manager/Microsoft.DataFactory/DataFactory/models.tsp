@@ -4358,8 +4358,8 @@ model IntegrationRuntimeListResponse
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-property" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntime additional-properties contract for backward compatibility."
+@discriminator("type")
 model IntegrationRuntime {
   ...Record<unknown>;
 
@@ -4438,8 +4438,8 @@ model IntegrationRuntimeStatusResponse {
 /**
  * Integration runtime status.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing IntegrationRuntimeStatus additional-properties contract for backward compatibility."
+@discriminator("type")
 model IntegrationRuntimeStatus {
   ...Record<unknown>;
 
@@ -4924,8 +4924,8 @@ model LinkedServiceListResponse is Azure.Core.Page<LinkedServiceResource>;
  * The nested object which contains the information and credential which can be used to connect with related store or compute resource.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing LinkedService additional-properties contract for backward compatibility."
+@discriminator("type")
 model LinkedService {
   ...Record<unknown>;
 
@@ -5009,8 +5009,8 @@ model DatasetListResponse is Azure.Core.Page<DatasetResource>;
  * The Azure Data Factory nested object which identifies data within different data stores, such as tables, files, folders, and documents.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Dataset additional-properties contract for backward compatibility."
+@discriminator("type")
 model Dataset {
   ...Record<unknown>;
 
@@ -5153,8 +5153,8 @@ model Pipeline {
 /**
  * A pipeline activity.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Activity additional-properties contract for backward compatibility."
+@discriminator("type")
 model Activity {
   ...Record<unknown>;
 
@@ -5618,8 +5618,8 @@ model TriggerListResponse is Azure.Core.Page<TriggerResource>;
  * Azure data factory nested object which contains information about creating pipeline run
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Trigger additional-properties contract for backward compatibility."
+@discriminator("type")
 model Trigger {
   ...Record<unknown>;
 
@@ -6277,8 +6277,8 @@ model CredentialListResponse is Azure.Core.Page<CredentialResource>;
  * The Azure Data Factory nested object which contains the information and credential which can be used to connect with related store or compute resource.
  */
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing Credential additional-properties contract for backward compatibility."
+@discriminator("type")
 model Credential {
   ...Record<unknown>;
 
@@ -7248,8 +7248,8 @@ model PowerQuerySink extends DataFlowSink {
 /**
  * Dataset location.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing DatasetLocation additional-properties contract for backward compatibility."
+@discriminator("type")
 model DatasetLocation {
   ...Record<unknown>;
 
@@ -7503,8 +7503,8 @@ model DatasetSchemaDataElement {
 /**
  * The format definition of a storage.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing DatasetStorageFormat additional-properties contract for backward compatibility."
+@discriminator("type")
 model DatasetStorageFormat {
   ...Record<unknown>;
 
@@ -19892,8 +19892,8 @@ model ActivityPolicy {
 /**
  * Connector read setting.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing StoreReadSettings additional-properties contract for backward compatibility."
+@discriminator("type")
 model StoreReadSettings {
   ...Record<unknown>;
 
@@ -20298,8 +20298,8 @@ model SftpWriteSettings extends StoreWriteSettings {
 /**
  * Connector write settings.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing StoreWriteSettings additional-properties contract for backward compatibility."
+@discriminator("type")
 model StoreWriteSettings {
   ...Record<unknown>;
 
@@ -20892,8 +20892,8 @@ model LakeHouseWriteSettings extends StoreWriteSettings {
 /**
  * Format read settings.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing FormatReadSettings additional-properties contract for backward compatibility."
+@discriminator("type")
 model FormatReadSettings {
   ...Record<unknown>;
 
@@ -20907,8 +20907,8 @@ model FormatReadSettings {
 /**
  * Compression read settings.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CompressionReadSettings additional-properties contract for backward compatibility."
+@discriminator("type")
 model CompressionReadSettings {
   ...Record<unknown>;
 
@@ -21069,8 +21069,8 @@ model BinaryReadSettings extends FormatReadSettings {
 /**
  * Format write settings.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing FormatWriteSettings additional-properties contract for backward compatibility."
+@discriminator("type")
 model FormatWriteSettings {
   ...Record<unknown>;
 
@@ -21230,8 +21230,8 @@ model AvroSource extends CopySource {
 /**
  * A copy activity source.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CopySource additional-properties contract for backward compatibility."
+@discriminator("type")
 model CopySource {
   ...Record<unknown>;
 
@@ -21431,8 +21431,8 @@ model DelimitedTextSink extends CopySink {
 /**
  * A copy activity sink.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CopySink additional-properties contract for backward compatibility."
+@discriminator("type")
 model CopySink {
   ...Record<unknown>;
 
@@ -23217,8 +23217,8 @@ model TeradataImportCommand extends ImportSettings {
 /**
  * Import command settings.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ImportSettings additional-properties contract for backward compatibility."
+@discriminator("type")
 model ImportSettings {
   ...Record<unknown>;
 
@@ -24404,8 +24404,8 @@ model SnowflakeExportCopyCommand extends ExportSettings {
 /**
  * Export command settings.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing ExportSettings additional-properties contract for backward compatibility."
+@discriminator("type")
 model ExportSettings {
   ...Record<unknown>;
 
@@ -25673,8 +25673,8 @@ model LakeHouseTableSink extends CopySink {
 /**
  * A copy activity translator.
  */
-@discriminator("type")
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing CopyTranslator additional-properties contract for backward compatibility."
+@discriminator("type")
 model CopyTranslator {
   ...Record<unknown>;
 
@@ -27469,8 +27469,8 @@ model DatabricksNotebookActivityTypeProperties {
   /**
    * A list of libraries to be installed on the cluster that will execute the job.
    */
-  @identifiers(#[])
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing libraries dictionary array contract for backward compatibility."
+  @identifiers(#[])
   libraries?: Record<unknown>[];
 }
 
@@ -27510,8 +27510,8 @@ model DatabricksSparkJarActivityTypeProperties {
   /**
    * A list of libraries to be installed on the cluster that will execute the job.
    */
-  @identifiers(#[])
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing libraries dictionary array contract for backward compatibility."
+  @identifiers(#[])
   libraries?: Record<unknown>[];
 }
 
@@ -27551,8 +27551,8 @@ model DatabricksSparkPythonActivityTypeProperties {
   /**
    * A list of libraries to be installed on the cluster that will execute the job.
    */
-  @identifiers(#[])
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Preserve the existing libraries dictionary array contract for backward compatibility."
+  @identifiers(#[])
   libraries?: Record<unknown>[];
 }
 

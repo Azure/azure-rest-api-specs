@@ -2277,207 +2277,178 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 @@usage(LocationGetResult, Azure.ClientGenerator.Core.Usage.input, "csharp");
 @@usage(
   DatabaseAccountCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   RestorableSqlDatabasePropertiesResourceDatabase,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   RestorableSqlContainerPropertiesResourceContainer,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   MongoDBDatabaseGetPropertiesOptions,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   MongoDBCollectionGetPropertiesOptions,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   MaterializedViewsBuilderServiceResourceProperties,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   GremlinGraphGetPropertiesOptions,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   GremlinDatabaseGetPropertiesOptions,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   ThroughputSettingsGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   MongoDBDatabaseGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   MongoDBCollectionGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   GremlinGraphGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   GremlinDatabaseGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   SqlUserDefinedFunctionGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   SqlTriggerGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   SqlStoredProcedureGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   SqlContainerGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   CassandraTableGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   CassandraKeyspaceGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   DataTransferServiceResourceProperties,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   TableGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   TableGetPropertiesOptions,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   SqlDatabaseGetPropertiesOptions,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   SqlContainerGetPropertiesOptions,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   ClientEncryptionKeyGetPropertiesResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   CassandraTableGetPropertiesOptions,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   CassandraKeyspaceGetPropertiesOptions,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 @@usage(
   PrivateLinkResource,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
 @@access(ThroughputSettingsGetResults, Access.public, "csharp");
 @@usage(
   ThroughputSettingsGetResults,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2670,9 +2641,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   DatabaseAccountCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2683,9 +2653,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   ThroughputSettingsUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2696,9 +2665,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   SqlDatabaseCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2709,9 +2677,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   SqlContainerCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2722,9 +2689,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   SqlStoredProcedureCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2735,9 +2701,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   SqlUserDefinedFunctionCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2748,9 +2713,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   SqlTriggerCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2761,9 +2725,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   MongoDBDatabaseCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2774,9 +2737,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   MongoDBCollectionCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2787,9 +2749,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   TableCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2800,9 +2761,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   CassandraKeyspaceCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2813,9 +2773,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   CassandraTableCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2826,9 +2785,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   CassandraViewCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2839,9 +2797,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   GremlinDatabaseCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 
@@ -2852,9 +2809,8 @@ op sqlResourcesGetSqlRoleDefinitionCustomized(
 );
 @@usage(
   GremlinGraphCreateUpdateParameters,
-
-    | Azure.ClientGenerator.Core.Usage.input
-    | Azure.ClientGenerator.Core.Usage.output,
+  | Azure.ClientGenerator.Core.Usage.input
+  | Azure.ClientGenerator.Core.Usage.output,
   "csharp"
 );
 

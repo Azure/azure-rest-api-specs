@@ -26,11 +26,10 @@ model EtagConditionalRequestHeaders {
 model EtagConditionalRequestProperties {
   /** ETag conditional request headers. */
   @traitContext(
-
-      | TraitContext.Read
-      | TraitContext.Update
-      | TraitContext.Delete
-      | TraitContext.Create
+    | TraitContext.Read
+    | TraitContext.Update
+    | TraitContext.Delete
+    | TraitContext.Create
   )
   @traitLocation(TraitLocation.Parameters)
   parameters: EtagConditionalRequestHeaders;
