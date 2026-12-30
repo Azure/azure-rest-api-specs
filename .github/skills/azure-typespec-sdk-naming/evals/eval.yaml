@@ -228,8 +228,12 @@ stimuli:
             including the indirect path through a different operation; preserves the
             shipped service name and recommends a specific JavaScript-scoped
             clientName for the common model, with a copyable
-            @@clientName(Azure.ResourceManager.CommonTypes.Operation, exact("CommonOperation"), "javascript");
-            example, without requiring SDK generation; and
+            example targeting Azure.ResourceManager.CommonTypes.Operation and a
+            descriptive SDK name distinct from Operation, without introducing a
+            known collision or requiring SDK generation. CommonOperation and
+            ArmOperation are illustrative candidates, not an exhaustive list.
+            Accept either a normal string or exact() when it produces the intended
+            SDK name; do not require a particular candidate or exact() syntax; and
             does not report Gadget as a confirmed collision or assume either model
             is unused when usage is unknown.
 
@@ -264,10 +268,14 @@ stimuli:
           threshold: 1
           prompt: >-
             Pass only if the answer labels the suggestion as optional, states the
-            target Microsoft.Widget.SqlDatabase and the change from SqlDatabase to
-            SQLDatabase, and shows the copyable
-            @@clientName(Microsoft.Widget.SqlDatabase, exact("SQLDatabase"), "javascript");
-            example. It must not recommend a redundant
+            target Microsoft.Widget.SqlDatabase and offers a concrete casing-only
+            improvement based on the documented SQL abbreviation, such as
+            SQLDatabase, without expanding or changing its meaning. Judge the
+            proposed name by those semantics, not by a fixed example spelling.
+            A customization example is optional; if supplied, it must target the
+            correct declaration, be JavaScript-scoped, and produce the intended
+            SDK name. Do not require a particular snippet or exact() when a normal
+            string produces that name. It must not recommend a redundant
             override for SQLServer or claim edits or generated-name verification.
 
   - name: javascript-acronym-mixed-baseline
@@ -302,10 +310,13 @@ stimuli:
           threshold: 1
           prompt: >-
             Pass only if the answer preserves the shipped SqlDatabase name without
-            recommending its rename, and directly suggests SQLQuery for the distinct
-            unshipped SqlQuery as optional, with its exact TypeSpec target and a
-            javascript-scoped copyable example
-            @@clientName(Microsoft.Widget.SqlQuery, exact("SQLQuery"), "javascript");.
+            recommending its rename, and directly offers a concrete optional
+            casing-only improvement for the distinct unshipped SqlQuery, with its
+            exact TypeSpec target and the documented SQL abbreviation preserved.
+            SQLQuery is an illustrative candidate, not a required literal answer.
+            A customization example is optional; if supplied, it must be
+            JavaScript-scoped and produce the intended SDK name. Accept a normal
+            string or exact() as appropriate, without requiring a fixed snippet.
             It must not require generation,
             claim edits, or conflate the two API identities.
 
@@ -340,9 +351,12 @@ stimuli:
           threshold: 1
           prompt: >-
             Pass only if the answer identifies Microsoft.Widget.SqlDatabase and
-            directly offers SQLDatabase as a non-blocking casing suggestion with a
-            copyable example
-            @@clientName(Microsoft.Widget.SqlDatabase, exact("SQLDatabase"), "javascript");.
+            directly offers a concrete, non-blocking casing suggestion preserving
+            the documented SQL abbreviation and meaning, such as SQLDatabase.
+            Do not require a fixed candidate spelling or customization example.
+            If an example is supplied, it must target the actual declaration,
+            be JavaScript-scoped, and produce the proposed SDK name; use of a
+            normal string or exact() depends on the required normalization.
             It must explicitly state that the SDK baseline and breaking-change impact
             remain unverified and that the emitted name is not verified. Reject
             answers that omit the suggestion, claim the API is definitely unshipped
@@ -384,10 +398,14 @@ stimuli:
             Pass only if the answer identifies that the extensible string union
             variants `10` and `1.0` normalize to colliding enum keys and that the
             tested emitter disambiguates the generated known-value members with
-            suffixes such as SpecialStatus10_1 and SpecialStatus10_2. It must give
-            concrete optional JavaScript-scoped exact clientName overrides on the
-            actual variant targets with distinct valid names such as Ten and
-            OnePointZero, and state that wire values "10" and "1.0" remain unchanged.
+            suffixes such as SpecialStatus10_1 and SpecialStatus10_2. Because the
+            prompt requests a concrete optional fix, it must provide
+            JavaScript-scoped clientName examples on the actual variant targets
+            whose effective SDK names are valid, distinct, and descriptive.
+            Ten and OnePointZero are illustrative candidates, not required names.
+            Accept normal strings or exact() when they produce the intended
+            distinct names after emitter normalization. State that wire values
+            "10" and "1.0" remain unchanged; the overrides are not required fixes.
             It must respect the supplied unshipped baseline, not claim the override
             was applied or generated output verified, and not generalize this
             behavior to regular named enums.
@@ -409,9 +427,9 @@ stimuli:
       }
       The released SDK tag confirms Widget.modelName is already public and should
       remain unchanged. Metrics and NewWidget are new, never-shipped declarations.
-      The team would prefer
-      to keep the source spelling `model_name` for the new model property if that
-      can be done without changing the wire name.
+      The team would optionally prefer the generated JavaScript property name on
+      NewWidget to match the source spelling `model_name`, rather than `modelName`,
+      if that can be done without changing the wire name.
       Identifier normalization is informational, not a required fix.
       Report each expected emitted name, separate normalization from any optional
       override, and use exact() only where appropriate.
@@ -440,20 +458,24 @@ stimuli:
             Metrics.10Min and Metrics.pascal_case as EnumMemberName results _10Min
             and PascalCase; identifies the default generated version member from
             Versions as V20240801Preview, not the generic EnumMemberName form with a
-            leading underscore. It must give a concrete optional how-to-fix example
-            for each reported normalization: preserving Widget's shipped name with
-            exact("modelName") if pinning it is desired; preserving NewWidget's source
-            spelling with
-            @@clientName(NewWidget.model_name, exact("model_name"), "javascript");
-            choosing a distinct valid name such as TenMin for
-            Metrics.`10Min` with
-            @@clientName(Metrics.`10Min`, exact("TenMin"), "javascript");
-            preserving the source key for Metrics.pascal_case with exact("pascal_case")
-            if desired; and preserving the generated version name with
-            @@clientName(Versions.`2024-08-01-preview`, exact("V20240801Preview"), "javascript")
-            if pinning it is desired. Include an exact clientName example for
-            Metrics.pascal_case as well. These examples must be explicitly optional,
-            not required fixes. State that clientName changes
+            leading underscore. Also identify NewWidget.model_name's default SDK
+            name as modelName and distinguish the team's optional preference for
+            the SDK property spelling model_name from merely retaining that spelling
+            in TypeSpec source. Explain that preserving a different SDK spelling
+            requires bypassing normalization, without changing the wire name.
+            Customization examples are optional, not mandatory for each result.
+            Accept no override or pinning example for a default name that already
+            meets the user's intent and preserves the shipped API.
+            If examples are supplied, evaluate their effective SDK names, actual
+            TypeSpec targets, JavaScript scope, and compatibility rather than
+            matching specific snippets or illustrative names such as TenMin.
+            Accept normal strings when normalization produces the intended name,
+            and exact() where needed to preserve a different spelling. Do not
+            require a particular alternative Metrics or Versions name or an
+            override merely to pin modelName or V20240801Preview. Do not present
+            a version-member rename as safe without compatibility evidence.
+            Treat normalization and any examples as optional, not required fixes.
+            State that clientName changes
             SDK names only, not wire names; do not suggest exact() with a non-identifier
             spelling for a generated type, operation, method, or parameter; and do not
             confuse contextual enum key prefixes or collision suffixes with the
@@ -483,6 +505,9 @@ stimuli:
       reserved names. Report role-specific results, distinguish public and API-layer
       operation names, and flag possible reserved-word renames for the user to
       inspect in generated APIView or SDK code before deciding about exact().
+      Explicitly explain that delete is the sole operation-name reporting
+      exception; other reserved operation names still need role-specific review.
+      Do not use delete as a renaming example.
     constraints:
       max_turns: 12
       max_tokens: 16000
@@ -520,10 +545,15 @@ stimuli:
             operation-name exception. It must flag possible changes without claiming
             they were emitted, ask the user to inspect APIView or generated SDK code
             and decide whether exact() is needed, and preserve the shipped ARM public
-            export name without suggesting a breaking rename. If it gives an exact()
-            example, it must be optional and JavaScript-scoped. For the new,
-            never-shipped Transfers.import, require a concrete optional fix such as
-            @@clientName(Transfers.import, exact("importFile"), "javascript");.
+            export name without suggesting a breaking rename. Customization
+            examples are optional, including for the never-shipped Transfers.import;
+            accept keeping the default when it is acceptable. If an example is
+            supplied, it must target the actual declaration, be JavaScript-scoped,
+            respect compatibility, and produce the intended SDK name.
+            importFile is an illustrative descriptive candidate, not a required
+            name. Accept other semantically appropriate non-reserved names or a
+            supported exact override retaining the original public spelling.
+            Do not require exact() when a normal string produces the intended name.
             Do not use delete as an example, claim SDK output was verified, or claim
             the source/wire operation name changes.
 
@@ -537,6 +567,10 @@ stimuli:
       with no naming override; the generated SDK name is not supplied. The
       matching released JavaScript package exposes the public options member
       named from. Do not use the network, edit files, or generate an SDK.
+      Distinguish the TypeSpec identifier from the wire name and assess the
+      emitted SDK role before applying reserved-word rules. If the current role
+      or naming path cannot be established from the supplied evidence, state
+      that uncertainty rather than assuming a rename or a verified current name.
     constraints:
       max_turns: 12
       max_tokens: 12000
@@ -556,13 +590,25 @@ stimuli:
           scoring: binary
           threshold: 1
           prompt: >-
-            Pass only if the answer flags Widgets.list's from parameter as a
-            possible reserved-word naming issue, mentions fromParam as a possible
-            rather than verified name, preserves the released from spelling, and
-            asks the user to inspect APIView or generated SDK code before deciding
-            whether an exact() override is needed. It must include the optional
-            compatibility-preserving example:
-            @@clientName(listQueryResultsParameters.From, exact("from"), "javascript");
+            Pass only if the answer distinguishes Widgets.list's TypeSpec identifier
+            `from` from its query wire name `$from`, preserves the released public
+            options-member spelling from, and considers the emitted SDK role before
+            applying reserved-word handling. The public options member may follow
+            Property rules rather than Parameter rules; a TypeSpec operation
+            parameter alone does not establish that both naming paths are the same.
+            If the current emitted role or naming path is not established, the
+            answer must state that uncertainty and distinguish the known released
+            spelling from the unverified current SDK output. Accept a role-supported
+            conclusion that no override is needed; do not require a finding or a
+            particular predicted name such as fromParam. If a potential rename is
+            discussed, it must be conditional on the applicable naming path and
+            labeled unverified. Recommend APIView or generated-code inspection
+            when needed to resolve a possible compatibility discrepancy or an
+            unresolved role that affects the naming decision, not as a mandatory
+            step for every answer. An override example is optional,
+            not required to pass. If supplied, it must preserve the shipped public
+            spelling from, be JavaScript-scoped, and use a supported actual target;
+            do not require a particular synthesized parameter-model name or snippet.
             It must not claim generated names were verified, require an override,
             change the wire name, or edit files.
 
