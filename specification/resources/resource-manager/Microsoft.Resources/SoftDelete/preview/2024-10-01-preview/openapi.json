@@ -92,7 +92,7 @@
         "tags": [
           "DeletedResourcesDefinitions"
         ],
-        "description": "Get deleted resources by subscription id",
+        "description": "List deleted resources in a subscription.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -162,10 +162,7 @@
             "in": "path",
             "description": "The name of the resource.",
             "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 63,
-            "pattern": "^[a-z][a-z0-9]*$"
+            "type": "string"
           }
         ],
         "responses": {
@@ -224,10 +221,7 @@
             "in": "path",
             "description": "The name of the resource.",
             "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 63,
-            "pattern": "^[a-z][a-z0-9]*$"
+            "type": "string"
           },
           {
             "name": "deleteOptionsDefinition",
@@ -301,10 +295,7 @@
             "in": "path",
             "description": "The name of the resource.",
             "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 63,
-            "pattern": "^[a-z][a-z0-9]*$"
+            "type": "string"
           }
         ],
         "responses": {
@@ -334,7 +325,7 @@
         "tags": [
           "DeletedResourcesDefinitions"
         ],
-        "description": "Get deleted resources by resource group name",
+        "description": "List deleted resources in a resource group.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -422,7 +413,7 @@
         "tags": [
           "DeletedResourcesDefinitions"
         ],
-        "description": "Deletes soft deleted resource.",
+        "description": "Permanently purges a soft-deleted resource.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -445,6 +436,23 @@
           "200": {
             "description": "The request has succeeded."
           },
+          "202": {
+            "description": "Resource operation accepted.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "204": {
+            "description": "There is no content to send for this request, but the headers may be useful."
+          },
           "default": {
             "description": "An unexpected error response.",
             "schema": {
@@ -456,7 +464,11 @@
           "Purge deleted resource": {
             "$ref": "./examples/PurgeDeletedResource.json"
           }
-        }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location"
+        },
+        "x-ms-long-running-operation": true
       }
     },
     "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Resources/deletedResources/{deletedResourceId}/undelete": {
@@ -485,19 +497,22 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeletedResourceUndeleteResult"
+            }
+          },
           "202": {
             "description": "Resource operation accepted.",
             "headers": {
-              "Azure-AsyncOperation": {
-                "type": "string",
-                "description": "A link to the status monitor"
-              },
               "Location": {
                 "type": "string",
                 "description": "The Location header contains the URL where the status of the long running operation can be checked."
               },
               "Retry-After": {
-                "type": "string",
+                "type": "integer",
+                "format": "int32",
                 "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
               }
             }
@@ -515,7 +530,8 @@
           }
         },
         "x-ms-long-running-operation-options": {
-          "final-state-via": "location"
+          "final-state-via": "location",
+          "final-state-schema": "#/definitions/DeletedResourceUndeleteResult"
         },
         "x-ms-long-running-operation": true
       }
@@ -579,6 +595,62 @@
             "name": "Canceled",
             "value": "Canceled",
             "description": "The deletion was canceled."
+          }
+        ]
+      },
+      "readOnly": true
+    },
+    "DeletedResourceUndeleteResult": {
+      "type": "object",
+      "description": "Result of a deleted resource undelete (recovery) operation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "arm-id",
+          "description": "The fully qualified ID of the resource being recovered."
+        },
+        "status": {
+          "$ref": "#/definitions/DeletedResourceUndeleteStatus",
+          "description": "The status of the undelete operation."
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ]
+    },
+    "DeletedResourceUndeleteStatus": {
+      "type": "string",
+      "description": "Status of a deleted resource undelete (recovery) operation.",
+      "enum": [
+        "Accepted",
+        "Succeeded",
+        "Failed",
+        "Canceled"
+      ],
+      "x-ms-enum": {
+        "name": "DeletedResourceUndeleteStatus",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Accepted",
+            "value": "Accepted",
+            "description": "The operation has been accepted and is in progress."
+          },
+          {
+            "name": "Succeeded",
+            "value": "Succeeded",
+            "description": "The operation completed successfully."
+          },
+          {
+            "name": "Failed",
+            "value": "Failed",
+            "description": "The operation failed."
+          },
+          {
+            "name": "Canceled",
+            "value": "Canceled",
+            "description": "The operation was canceled."
           }
         ]
       },

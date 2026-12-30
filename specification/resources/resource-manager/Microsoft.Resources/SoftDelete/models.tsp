@@ -12,67 +12,6 @@ using Azure.ResourceManager.Foundations;
 namespace Microsoft.Resources;
 
 /**
- * The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system"
- */
-union Origin {
-  string,
-
-  /**
-   * user
-   */
-  user: "user",
-
-  /**
-   * system
-   */
-  system: "system",
-
-  /**
-   * user,system
-   */
-  `user,system`: "user,system",
-}
-
-/**
- * Enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.
- */
-union ActionType {
-  string,
-
-  /**
-   * Internal
-   */
-  Internal: "Internal",
-}
-
-/**
- * The type of identity that created the resource.
- */
-union CreatedByType {
-  string,
-
-  /**
-   * User
-   */
-  User: "User",
-
-  /**
-   * Application
-   */
-  Application: "Application",
-
-  /**
-   * ManagedIdentity
-   */
-  ManagedIdentity: "ManagedIdentity",
-
-  /**
-   * Key
-   */
-  Key: "Key",
-}
-
-/**
  * State of the deletedResource.
  */
 union DeletedResourceProvisioningState {
@@ -137,7 +76,7 @@ model OperationDisplay {
 /**
  * Delete option properties
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "For backward compatibility"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "deleteOptions is a configuration singleton whose PUT completes synchronously, so it has no provisioningState; matches the shipped 2024-10-01-preview and 2025-03-01 contracts."
 model DeleteOptionsProperties {
   /**
    * ISO 8601 duration format (e.g., P3Y6M4DT12H30M5S)

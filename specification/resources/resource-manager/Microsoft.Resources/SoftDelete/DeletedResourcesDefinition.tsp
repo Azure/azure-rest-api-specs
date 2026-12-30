@@ -23,67 +23,76 @@ model DeletedResourcesDefinition
   >;
 }
 
-/**
- * Retry-After header typed as string to preserve parity with the shipped 2025-03-01 contract.
- */
-model RetryAfterStringHeader {
-  /**
-   * The Retry-After header can indicate how long the client should wait before polling the operation status.
-   */
-  @header("Retry-After")
-  retryAfter?: string;
-}
-
 @armResourceOperations
 interface DeletedResourcesDefinitions {
   /**
    * Get deleted resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeletedResources_Get")
   get is ArmResourceRead<DeletedResourcesDefinition>;
 
   /**
-   * Get deleted resources by resource group name
+   * List deleted resources in a resource group.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeletedResourcesByResourceGroupName_List")
   list is ArmResourceListByParent<
     DeletedResourcesDefinition,
     Response = ArmResponse<DeletedResourcesListResult>
   >;
 
   /**
-   * Get deleted resources by subscription id
+   * List deleted resources in a subscription.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeletedResourcesBySubscriptionId_List")
   deletedResourcesBySubscriptionIdList is ArmListBySubscription<
     DeletedResourcesDefinition,
     Response = ArmResponse<DeletedResourcesListResult>
   >;
 
   /**
-   * Deletes soft deleted resource.
+   * Permanently purges a soft-deleted resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeletedResource_Purge")
-  purge is ArmResourceActionSync<DeletedResourcesDefinition, void, OkResponse>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Purge contract implemented by ARM: 200 when purged synchronously, 202 with Location and Retry-After when accepted for asynchronous purge, 204 when there is nothing to purge."
+  purge is ArmResourceActionAsync<
+    DeletedResourcesDefinition,
+    void,
+    OkResponse | NoContentResponse,
+    LroHeaders = ArmLroLocationHeader & Azure.Core.Foundations.RetryAfterHeader
+  >;
 
   /**
    * Recovers soft deleted resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
-  @operationId("DeletedResource_Undelete")
-  undelete is ArmResourceActionNoResponseContentAsync<
+  undelete is ArmResourceActionAsync<
     DeletedResourcesDefinition,
     void,
-    LroHeaders = ArmCombinedLroHeaders<
-      StatusMonitor = ArmOperationStatus,
-      PollingUrlValue = string
-    > &
-      RetryAfterStringHeader
+    ArmResponse<DeletedResourceUndeleteResult>,
+    LroHeaders = ArmLroLocationHeader<FinalResult = DeletedResourceUndeleteResult> &
+      Azure.Core.Foundations.RetryAfterHeader
   >;
+}
+
+/** Status of a deleted resource undelete (recovery) operation. */
+union DeletedResourceUndeleteStatus {
+  string,
+
+  /** The operation has been accepted and is in progress. */
+  Accepted: "Accepted",
+
+  /** The operation completed successfully. */
+  Succeeded: "Succeeded",
+
+  /** The operation failed. */
+  Failed: "Failed",
+
+  /** The operation was canceled. */
+  Canceled: "Canceled",
+}
+
+/** Result of a deleted resource undelete (recovery) operation. */
+model DeletedResourceUndeleteResult {
+  /** The fully qualified ID of the resource being recovered. */
+  id: Azure.Core.armResourceIdentifier;
+
+  /** The status of the undelete operation. */
+  status: DeletedResourceUndeleteStatus;
 }
 
 @@doc(DeletedResourcesDefinition.name, "The deleted resource id.");
@@ -92,8 +101,6 @@ interface DeletedResourcesDefinitions {
 /**
  * The response of a DeletedResourcesDefinition list operation.
  */
-#suppress "@azure-tools/typespec-azure-core/friendly-name" "Pinning the original hand-written list-result model name to avoid a breaking rename."
-@friendlyName("DeletedResourcesListResult")
 model DeletedResourcesListResult {
   @doc("The DeletedResourcesDefinition items on this page")
   @pageItems
