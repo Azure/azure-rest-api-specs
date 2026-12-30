@@ -3,6 +3,7 @@
   "operationId": "Agents_createAgent_Agents_createAgentFromCode",
   "parameters": {
     "api-version": "v1",
+    "Foundry-Features": "VoiceAgents=V1Preview",
     "name": "customer-support-voice-agent",
     "description": "A voice bridge for a hosted customer support agent.",
     "definition": {
@@ -11,7 +12,11 @@
       "conversation_engine": {
         "type": "hosted_agent",
         "name": "customer-support-text-agent",
-        "version": "3"
+        "version": "3",
+        "session_prewarming": {
+          "type": "auto"
+        },
+        "session_sharing": null
       },
       "output_modalities": [
         "audio"
@@ -26,6 +31,7 @@
         "id": "agent_customer_support_voice",
         "name": "customer-support-voice-agent",
         "state": "enabled",
+        "configuration_state": "enabled",
         "versions": {
           "latest": {
             "metadata": null,
@@ -40,7 +46,11 @@
               "conversation_engine": {
                 "type": "hosted_agent",
                 "name": "customer-support-text-agent",
-                "version": "3"
+                "version": "3",
+                "session_prewarming": {
+                  "type": "auto"
+                },
+                "session_sharing": null
               },
               "output_modalities": [
                 "audio"
