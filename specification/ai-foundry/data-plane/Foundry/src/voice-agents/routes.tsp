@@ -693,7 +693,7 @@ alias TelephonyCallListTimeQueryParameters = {
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "This interface combines agent-contained binding and call resources, call actions, and a singleton transfer-target collection, so it does not map to one standard resource operation template."
 @tag("Agent Telephony")
 interface AgentTelephony {
-  /** Creates a telephony binding for the voice agent named in the path. Creating a SIP binding requires the `VoiceAgents=V1Preview` opt-in. */
+  /** Creates a telephony binding for the voice agent named in the path. Creating a SIP or Infobip binding requires the `VoiceAgents=V1Preview` opt-in. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.createTelephonyBinding; renaming it would change the client API."
   @summary("Create an agent telephony binding")
   @parameterVisibility(Lifecycle.Create)
@@ -752,7 +752,7 @@ interface AgentTelephony {
     TelephonyBindingResponse
   >;
 
-  /** Updates a telephony binding owned by the voice agent named in the path. Updating a SIP binding requires the `VoiceAgents=V1Preview` opt-in. */
+  /** Updates a telephony binding owned by the voice agent named in the path. Updating a SIP or Infobip binding requires the `VoiceAgents=V1Preview` opt-in. Only the label can be changed for an Infobip binding. */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Telephony.updateTelephonyBinding; renaming it would change the client API."
   @summary("Update an agent telephony binding")
   @patch
