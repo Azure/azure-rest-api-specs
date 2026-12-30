@@ -1,0 +1,68 @@
+{
+  "parameters": {
+    "api-version": "2026-07-01",
+    "networkSecurityPerimeterName": "nsp2",
+    "parameters": {
+      "location": "westus2",
+      "properties": {
+        "createMode": "GeoLinkedPerimeter",
+        "remotePerimeterId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp1"
+      }
+    },
+    "resourceGroupName": "rg1",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "title": "Create a geo-linked Network Security Perimeter",
+  "responses": {
+    "200": {
+      "body": {
+        "name": "nsp2",
+        "type": "Microsoft.Network/networkSecurityPerimeters",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp2",
+        "location": "westus2",
+        "properties": {
+          "perimeterGuid": "00000000-0000-0000-0000-000000000004",
+          "provisioningState": "Succeeded",
+          "createMode": "GeoLinkedPerimeter",
+          "remotePerimeterId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp1"
+        },
+        "tags": {}
+      }
+    },
+    "201": {
+      "body": {
+        "name": "nsp2",
+        "type": "Microsoft.Network/networkSecurityPerimeters",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp2",
+        "location": "westus2",
+        "properties": {
+          "perimeterGuid": "00000000-0000-0000-0000-000000000004",
+          "provisioningState": "Succeeded",
+          "createMode": "GeoLinkedPerimeter",
+          "remotePerimeterId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp1"
+        },
+        "tags": {}
+      }
+    },
+    "202": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Network/locations/westus2/networkSecurityPerimeterOperationStatuses/00000000-0000-0000-0000-000000000003?api-version=2026-07-01",
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Network/locations/westus2/networkSecurityPerimeterOperationStatuses/00000000-0000-0000-0000-000000000003?api-version=2026-07-01"
+      },
+      "body": {
+        "name": "nsp2",
+        "type": "Microsoft.Network/networkSecurityPerimeters",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp2",
+        "location": "westus2",
+        "properties": {
+          "perimeterGuid": "00000000-0000-0000-0000-000000000004",
+          "provisioningState": "Creating",
+          "createMode": "GeoLinkedPerimeter",
+          "remotePerimeterId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp1"
+        },
+        "tags": {}
+      }
+    }
+  },
+  "operationId": "NetworkSecurityPerimeters_CreateOrUpdate"
+}

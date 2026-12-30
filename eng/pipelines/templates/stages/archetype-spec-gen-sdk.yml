@@ -311,6 +311,14 @@ stages:
               npm_config_userconfig: "$(Agent.TempDirectory)/gen-sdk/.npmrc"
               TYPESPEC_EMITTER: $(TypeSpecEmitter)
 
+          # Replaces the auto-injected scan so the cloned SDK repo is skipped; its
+          # dependencies are governed by that repo's own pipelines, not this one.
+          - task: ComponentGovernanceComponentDetection@0
+            displayName: "Component Detection"
+            condition: succeededOrFailed()
+            inputs:
+              ignoreDirectories: $(SdkRepoDirectory)
+
           - template: /eng/common/pipelines/templates/steps/publish-artifact.yml
             parameters:
               ArtifactName: $(SpecGenSdkArtifactName)

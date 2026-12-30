@@ -2358,6 +2358,16 @@ union ProvisioningStateUnion {
   "csharp"
 );
 @@clientName(
+  Microsoft.Network.ApplicationGatewayBackendSettingsPropertiesFormat.validateCertChainAndExpiry,
+  "IsValidateCertChainAndExpiryEnabled",
+  "csharp"
+);
+@@clientName(
+  Microsoft.Network.ApplicationGatewayBackendSettingsPropertiesFormat.validateSNI,
+  "IsValidateSniEnabled",
+  "csharp"
+);
+@@clientName(
   Microsoft.Network.ConnectionMonitorHttpConfiguration.preferHTTPS,
   "PreferHttps",
   "csharp"
@@ -4308,6 +4318,11 @@ op replaceprivateDnsZoneGroupsList(
   "java"
 );
 @@clientName(
+  Microsoft.Network.ApplicationGatewayBackendSettingsPropertiesFormat.validateSNI,
+  "validateSni",
+  "java"
+);
+@@clientName(
   Microsoft.Network.ApplicationGatewayPrivateLinkIpConfigurationProperties.privateIPAddress,
   "privateIpAddress",
   "java"
@@ -5737,6 +5752,12 @@ model LoadBalancingRulePropertiesWithAdditionalProperties {
 @@clientName(
   Microsoft.Network.NspLinkStatus,
   "NetworkSecurityPerimeterLinkStatus",
+  "csharp"
+);
+
+@@clientName(
+  Microsoft.Network.NspCreateMode,
+  "NetworkSecurityPerimeterCreateMode",
   "csharp"
 );
 

@@ -170,3 +170,28 @@ using Microsoft.Carbon;
   utcDateTime,
   "csharp"
 );
+@@clientName(
+  BillingAccountQueryFilter,
+  "BillingAccountCarbonEmissionQueryFilter",
+  "csharp"
+);
+@@clientName(
+  BillingAccountCategoryTypeEnum,
+  "BillingAccountCarbonEmissionCategoryType",
+  "csharp"
+);
+@@clientName(
+  BillingAccountOrderByColumnEnum,
+  "BillingAccountCarbonEmissionQueryOrderByColumn",
+  "csharp"
+);
+@@alternateType(
+  BillingAccountQueryFilter.locationList,
+  azureLocation[],
+  "csharp"
+);
+@@alternateType(
+  BillingAccountQueryFilter.resourceTypeList,
+  armResourceType[],
+  "csharp"
+);

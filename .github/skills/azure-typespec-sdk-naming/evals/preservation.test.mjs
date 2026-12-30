@@ -15,7 +15,7 @@ for (const file of [
 ]) {
   const source = fs.readFileSync(file, "utf8");
   const pattern = source.match(/pattern: '(\(\?sm\).*)'/)?.[1];
-  assert.ok(pattern, `Missing preservation assertion in ${file}`);
+  assert.ok(pattern, `Missing preservation assertion in ${file.href}`);
   const matches = new RegExp(pattern.replace("(?sm)", ""), "sm");
 
   await test(`${file.pathname}: accepts insertions without requiring contiguous originals`, () => {
