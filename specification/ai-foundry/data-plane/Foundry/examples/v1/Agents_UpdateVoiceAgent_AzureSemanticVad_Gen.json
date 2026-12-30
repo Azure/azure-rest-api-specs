@@ -18,9 +18,16 @@
             "prefix_padding_ms": 250,
             "silence_duration_ms": 450,
             "end_of_utterance_detection": {
-              "model": "semantic_detection_v1",
+              "model": "microsoft-decision-1.1",
               "threshold_level": "high",
-              "timeout_ms": 1500
+              "timeout_ms": 3000,
+              "assistant_backchannel": {
+                "threshold": 0.7,
+                "criteria": {
+                  "acknowledge": "Acknowledge a pause after the caller reads a group of digits.",
+                  "stay_silent": "Stay silent when the caller asks for time to find the number."
+                }
+              }
             },
             "speech_duration_ms": 120,
             "remove_filler_words": true,
@@ -29,8 +36,30 @@
             "languages": [
               "en-US"
             ],
-            "auto_truncate": true
+            "auto_truncate": true,
+            "speech_start_detection": {
+              "while_assistant_speaking": {
+                "num_words": 2,
+                "interruption_phrases": [
+                  "stop"
+                ],
+                "turn_taking_classifier": {
+                  "threshold": 0.6
+                }
+              },
+              "while_assistant_not_speaking": {
+                "num_words": 1
+              }
+            }
+          },
+          "transcription": {
+            "model": "azure-speech-streaming",
+            "language": "en-US"
           }
+        },
+        "output": {
+          "voice_type": "azure-standard",
+          "voice": "en-US-AvaNeural"
         }
       }
     }
@@ -63,9 +92,16 @@
                     "prefix_padding_ms": 250,
                     "silence_duration_ms": 450,
                     "end_of_utterance_detection": {
-                      "model": "semantic_detection_v1",
+                      "model": "microsoft-decision-1.1",
                       "threshold_level": "high",
-                      "timeout_ms": 1500
+                      "timeout_ms": 3000,
+                      "assistant_backchannel": {
+                        "threshold": 0.7,
+                        "criteria": {
+                          "acknowledge": "Acknowledge a pause after the caller reads a group of digits.",
+                          "stay_silent": "Stay silent when the caller asks for time to find the number."
+                        }
+                      }
                     },
                     "speech_duration_ms": 120,
                     "remove_filler_words": true,
@@ -74,8 +110,30 @@
                     "languages": [
                       "en-US"
                     ],
-                    "auto_truncate": true
+                    "auto_truncate": true,
+                    "speech_start_detection": {
+                      "while_assistant_speaking": {
+                        "num_words": 2,
+                        "interruption_phrases": [
+                          "stop"
+                        ],
+                        "turn_taking_classifier": {
+                          "threshold": 0.6
+                        }
+                      },
+                      "while_assistant_not_speaking": {
+                        "num_words": 1
+                      }
+                    }
+                  },
+                  "transcription": {
+                    "model": "azure-speech-streaming",
+                    "language": "en-US"
                   }
+                },
+                "output": {
+                  "voice_type": "azure-standard",
+                  "voice": "en-US-AvaNeural"
                 }
               }
             }
