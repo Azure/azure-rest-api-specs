@@ -60,7 +60,13 @@ interface DeletedResourcesDefinitions {
   /**
    * Deletes soft deleted resource.
    */
-  purge is ArmResourceActionSync<DeletedResourcesDefinition, void, OkResponse>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Purge contract implemented by ARM: 200 when purged synchronously, 202 with Location when purged asynchronously, 204 when not found."
+  purge is ArmResourceActionAsync<
+    DeletedResourcesDefinition,
+    void,
+    OkResponse | NoContentResponse,
+    LroHeaders = ArmLroLocationHeader & Azure.Core.Foundations.RetryAfterHeader
+  >;
 
   /**
    * Recovers soft deleted resource.
