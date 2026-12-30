@@ -1,0 +1,45 @@
+# cspell:ignore dedupe
+name: Dependabot sync
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
+    paths:
+      - "**/package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+          # Pushing the lockfile back to the PR branch needs the workflow token.
+          persist-credentials: true
+
+      - uses: ./.github/actions/setup-node-install-deps
+        with:
+          install-command: "pnpm install --no-frozen-lockfile"
+
+      - run: pnpm dedupe
+        name: Deduplicate lockfile
+
+      - name: Commit and push changes
+        run: |
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git -c user.name="github-actions[bot]" \
+                -c user.email="github-actions[bot]@users.noreply.github.com" \
+                commit -m "Deduplicate pnpm lockfile"
+            git push
+          fi

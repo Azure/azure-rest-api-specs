@@ -13,7 +13,10 @@ using TypeSpec.OpenAPI;
 namespace Microsoft.ApiManagement;
 
 model PrivateEndpointConnection is PrivateEndpointConnectionResource;
-alias PrivateEndpointOperations = PrivateEndpoints<PrivateEndpointConnection>;
+alias PrivateEndpointOperations = PrivateEndpoints<
+  PrivateEndpointConnection,
+  "ApiManagementPrivateEndpointConnection"
+>;
 
 /** Legacy operations for private endpoint connections under an API Management service. */
 alias PrivateEndpointConnectionLegacyOps = Azure.ResourceManager.Legacy.LegacyOperations<
@@ -39,7 +42,7 @@ alias PrivateEndpointConnectionLegacyOps = Azure.ResourceManager.Legacy.LegacyOp
     @key
     privateEndpointConnectionName: string;
   },
-  ResourceName = "ApiManagementServiceResourcePrivateEndpointConnection"
+  ResourceName = "ApiManagementPrivateEndpointConnection"
 >;
 
 @armResourceOperations
