@@ -88,6 +88,7 @@ interface Applications {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Preserve the existing resource response contract for backward compatibility."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   getAzureAsyncOperationStatus is ArmResourceRead<
     Application,
     Response = ArmResponse<AsyncOperationResult>,

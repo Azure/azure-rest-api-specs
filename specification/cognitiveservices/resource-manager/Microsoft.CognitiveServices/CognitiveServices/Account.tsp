@@ -289,6 +289,7 @@ interface Accounts {
    * Test the rai safety provider associated with the subscription.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "Operation response for 'privateLinkResourcesList' matches existing service endpoint behavior"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   @tag("TestRaiExternalSafetyProvider")
   @put
   createOrUpdate is AccountOps.CreateOrUpdateSync<

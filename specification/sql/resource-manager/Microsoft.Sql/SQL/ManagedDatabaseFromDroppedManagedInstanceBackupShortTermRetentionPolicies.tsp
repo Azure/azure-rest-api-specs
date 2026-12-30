@@ -39,6 +39,7 @@ alias ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyOps
 )
 interface ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies {
   /** Gets the short-term retention policy for a database under a dropped managed instance. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyOps.Read<ManagedBackupShortTermRetentionPolicy>;
 
   /** Lists short-term retention policies for a database under a dropped managed instance. */

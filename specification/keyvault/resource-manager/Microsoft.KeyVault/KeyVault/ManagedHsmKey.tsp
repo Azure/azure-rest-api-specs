@@ -132,6 +132,7 @@ interface ManagedHsmKeyOperationGroup {
    * Gets the specified version of the specified key in the specified managed HSM.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   getVersion is ManagedHsmKeyOperationGroupOps.Read<
     ManagedHsmKey,
     OverrideErrorType = CloudError

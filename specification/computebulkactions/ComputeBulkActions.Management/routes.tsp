@@ -17,6 +17,7 @@ interface Operations extends Azure.ResourceManager.Operations {}
 #suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Back compat: Published LocationBasedLaunchBulkInstancesOperation tracked resource does not expose a PATCH/PUT operation."
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface BulkActions {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   @doc("Gets an instance of LaunchBulkInstancesOperations.")
   get is ArmResourceRead<
     Resource = LocationBasedLaunchBulkInstancesOperation,

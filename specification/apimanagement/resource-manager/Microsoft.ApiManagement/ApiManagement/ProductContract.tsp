@@ -342,6 +342,7 @@ interface ProductContracts {
    * Adds an API to the specified product.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   @put
   productApiCreateOrUpdate is ProductContractOps.CreateOrUpdateSync<
     ProductContract,
@@ -424,6 +425,7 @@ interface ProductContracts {
    * Adds the association between the specified developer group with the specified product.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-operation-response" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   @put
   productGroupCreateOrUpdate is ProductContractOps.CreateOrUpdateSync<
     ProductContract,

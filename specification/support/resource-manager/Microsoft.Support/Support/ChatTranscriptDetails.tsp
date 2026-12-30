@@ -70,6 +70,7 @@ interface ChatTranscripts {
   /**
    * Returns chatTranscript details for a support ticket under a subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is ChatTranscriptOps.Read<ChatTranscriptDetails>;
 
   /**
