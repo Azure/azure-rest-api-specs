@@ -9,9 +9,9 @@
     - options.@azure-tools/typespec-ts.*
     - options.@azure-tools/typespec-go.*
   reason: >
-    This combined project preserves the existing .NET Resources SDK, which spans
-    resources, deployment scripts, and data boundaries. Other languages continue
-    to generate from the individual service projects.
+    This combined project generates Azure.ResourceManager.Resources from
+    deployment scripts and data boundaries. Other languages continue to generate
+    from the individual service projects.
 
 - tool: TypeSpecValidation
   paths:
@@ -24,6 +24,7 @@
     - options.@azure-typespec/http-client-csharp-mgmt.namespace
     - options.@azure-typespec/http-client-csharp-mgmt.emitter-output-dir
   reason: >
-    The .NET SDK is generated from the combined Microsoft.Resources project.
-    These standalone projects intentionally omit the C# emitter options to avoid
-    generating separate .NET SDKs.
+    The general Resources operations already ship in Azure.ResourceManager.
+    The standalone projects intentionally omit the .NET emitter because the
+    combined project generates the .NET SDK for deployment scripts and data
+    boundaries.
