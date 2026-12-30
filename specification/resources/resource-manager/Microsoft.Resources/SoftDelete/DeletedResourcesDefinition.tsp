@@ -23,17 +23,6 @@ model DeletedResourcesDefinition
   >;
 }
 
-/**
- * Retry-After header typed as string to preserve parity with the shipped 2025-03-01 contract.
- */
-model RetryAfterStringHeader {
-  /**
-   * The Retry-After header can indicate how long the client should wait before polling the operation status.
-   */
-  @header("Retry-After")
-  retryAfter?: string;
-}
-
 @armResourceOperations
 interface DeletedResourcesDefinitions {
   /**
@@ -71,15 +60,40 @@ interface DeletedResourcesDefinitions {
   /**
    * Recovers soft deleted resource.
    */
-  undelete is ArmResourceActionNoResponseContentAsync<
+  undelete is ArmResourceActionAsync<
     DeletedResourcesDefinition,
     void,
-    LroHeaders = ArmCombinedLroHeaders<
-      StatusMonitor = ArmOperationStatus,
-      PollingUrlValue = string
-    > &
-      RetryAfterStringHeader
+    ArmResponse<DeletedResourceUndeleteResult>,
+    LroHeaders = ArmLroLocationHeader<FinalResult = DeletedResourceUndeleteResult> &
+      Azure.Core.Foundations.RetryAfterHeader
+
   >;
+}
+
+/** Status of a deleted resource undelete (recovery) operation. */
+union DeletedResourceUndeleteStatus {
+  string,
+
+  /** The operation has been accepted and is in progress. */
+  Accepted: "Accepted",
+
+  /** The operation completed successfully. */
+  Succeeded: "Succeeded",
+
+  /** The operation failed. */
+  Failed: "Failed",
+
+  /** The operation was canceled. */
+  Canceled: "Canceled",
+}
+
+/** Result of a deleted resource undelete (recovery) operation. */
+model DeletedResourceUndeleteResult {
+  /** The fully qualified ID of the resource being recovered. */
+  id: Azure.Core.armResourceIdentifier;
+
+  /** The status of the undelete operation. */
+  status: DeletedResourceUndeleteStatus;
 }
 
 @@doc(DeletedResourcesDefinition.name, "The deleted resource id.");

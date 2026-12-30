@@ -62,8 +62,7 @@ input-file:
 LintDiff findings on the subscription-scoped DeletedResourceGroups surface are
 suppressed below to keep the spec at parity with its ARM-reviewed design. The
 `PostResponseCodes` suppression covers purge, which models ARM's actual
-200/202/204 behavior in all api-versions, and undelete, which keeps its shipped
-202-only long-running shape.
+200/202/204 behavior in all api-versions.
 
 ```yaml
 directive:
@@ -71,15 +70,12 @@ directive:
     from: openapi.json
     where:
       - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Resources/deletedResources/{deletedResourceId}/purge"].post
-      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Resources/deletedResources/{deletedResourceId}/undelete"].post
       - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/purge"].post
-      - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/undelete"].post
       - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources/{deletedResourceId}/purge"].post
     reason: >-
       Purge returns 200 (completed synchronously), 202 with Location/Retry-After
       (accepted, long-running) or 204 (nothing to purge), matching ARM's
-      implementation; the same contract is applied to all api-versions. Undelete is
-      a 202-only long-running operation, matching the shipped contract. LintDiff
-      PostResponseCodes does not allow 200 and 202 together on a POST, or a
-      202-only POST, so it is suppressed for these operations.
+      implementation; the same contract is applied to all api-versions. LintDiff
+      PostResponseCodes only allows {202, 200, default} or {202, 204, default}
+      for a long-running POST, so it is suppressed for these operations.
 ```
