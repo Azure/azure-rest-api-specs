@@ -15,6 +15,8 @@ import "./resourcetypes/enclaveEndpoint/enclaveEndpoint.tsp";
 import "./resourcetypes/postActions/approvalspostactions.tsp";
 import "./resourcetypes/postActions/checkaddressspaceavailability.tsp";
 import "./resourcetypes/dedicatedHub/dedicatedHub.tsp";
+import "./resourcetypes/serviceCatalog/catalogService.tsp";
+import "./resourcetypes/serviceCatalog/serviceCatalog.tsp";
 import "./resourcetypes/transitHub/transitHub.tsp";
 import "./resourcetypes/virtualEnclave/virtualenclave.tsp";
 import "./resourcetypes/workload/workload.tsp";
@@ -264,6 +266,32 @@ model DedicatedHubResource is TrackedResource<DedicatedHubProperties> {
   @path
   @pattern("^[a-zA-Z][a-zA-Z0-9-_]*[a-zA-Z0-9]$")
   @doc("The name of the Dedicated Hub Resource")
+  name: string;
+}
+
+@added(Microsoft.Mission.Versions.v2026_11_01_preview)
+@doc("ServiceCatalog Model Resource")
+model ServiceCatalogResource is TrackedResource<
+  ServiceCatalogProperties,
+  false
+> {
+  @key("serviceCatalogName")
+  @segment("serviceCatalogs")
+  @pattern("^[a-zA-Z][a-zA-Z0-9-]*[a-zA-Z0-9]$")
+  @path
+  @doc("The name of the ServiceCatalog Resource")
+  name: string;
+}
+
+@added(Microsoft.Mission.Versions.v2026_11_01_preview)
+@subscriptionResource
+@doc("A service that can be added to a service catalog. The resource name is the service name to use as services[].serviceName, e.g. keyVaultV2. Returns the services offered in this cloud; the list doesn't depend on the calling subscription.")
+model CatalogServiceResource is ProxyResource<CatalogServiceProperties> {
+  @key("catalogServiceName")
+  @segment("catalogServices")
+  @pattern("^[a-zA-Z][a-zA-Z0-9-]*[a-zA-Z0-9]$")
+  @path
+  @doc("The name of the catalog service, e.g. keyVaultV2.")
   name: string;
 }
 
