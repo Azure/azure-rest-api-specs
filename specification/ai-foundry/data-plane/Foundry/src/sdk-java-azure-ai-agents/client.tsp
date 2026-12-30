@@ -767,6 +767,20 @@ using Azure.AI.Projects;
 @@clientName(VoiceAgentHandoffCondition.delay_ms, "delay", "java");
 @@clientName(VoiceAgentHandoffEdgeState.delay_ms, "delay", "java");
 @@clientName(
+  VoiceAgentLifecycleConfig,
+  "VoiceAgentLifecycleConfiguration",
+  "java"
+);
+@@clientName(VoiceAgentLifecycleIdle.timeout_seconds, "timeout", "java");
+@@clientName(VoiceAgentLifecycleIdleEngagement.after_seconds, "delay", "java");
+@@clientName(VoiceAgentLifecycleMaxDuration.seconds, "duration", "java");
+@@clientName(VoiceAgentLifecycleNearEnd.lead_time_seconds, "leadTime", "java");
+@@clientName(
+  VoiceAgentServerEventSessionLifecycleEnded.duration_ms,
+  "duration",
+  "java"
+);
+@@clientName(
   VoiceAgentServerEventSessionHandoffCompleted.prepare_duration_ms,
   "prepareDuration",
   "java"
@@ -912,6 +926,18 @@ using Azure.AI.Projects;
 @@clientName(
   VoiceAgentServerEventSessionHandoffCompleted,
   "VoiceAgentSessionHandoffCompletedEvent"
+);
+@@clientName(
+  VoiceAgentServerEventSessionLifecycleEnding,
+  "VoiceAgentSessionLifecycleEndingEvent"
+);
+@@clientName(
+  VoiceAgentServerEventSessionLifecycleCancelled,
+  "VoiceAgentSessionLifecycleCancelledEvent"
+);
+@@clientName(
+  VoiceAgentServerEventSessionLifecycleEnded,
+  "VoiceAgentSessionLifecycleEndedEvent"
 );
 @@clientName(VoiceAgentServerEventWarning, "VoiceAgentWarningEvent");
 @@clientName(VoiceAgentServerEventWarningDetails, "VoiceAgentWarningDetails");

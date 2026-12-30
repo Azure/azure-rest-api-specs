@@ -49,6 +49,9 @@ namespace Azure.AI.ProjectsInternal {
     session_handoff_started: "session.handoff.started",
     session_handoff_completed: "session.handoff.completed",
     session_handoff_aborted: "session.handoff.aborted",
+    session_lifecycle_ending: "session.lifecycle.ending",
+    session_lifecycle_cancelled: "session.lifecycle.cancelled",
+    session_lifecycle_ended: "session.lifecycle.ended",
   }
 
   #suppress "@azure-tools/typespec-autorest/union-unsupported" "A WebSocket message may be sent by either the client or the server."
@@ -240,6 +243,9 @@ namespace Azure.AI.Projects {
     session_handoff_started: VoiceAgentServerEventSessionHandoffStarted,
     session_handoff_completed: VoiceAgentServerEventSessionHandoffCompleted,
     session_handoff_aborted: VoiceAgentServerEventSessionHandoffAborted,
+    session_lifecycle_ending: VoiceAgentServerEventSessionLifecycleEnding,
+    session_lifecycle_cancelled: VoiceAgentServerEventSessionLifecycleCancelled,
+    session_lifecycle_ended: VoiceAgentServerEventSessionLifecycleEnded,
   }
 
   @doc("An animation output produced by a voice-agent session.")
@@ -354,6 +360,10 @@ namespace Azure.AI.Projects {
 
     @doc("The session expiration time as a Unix timestamp in seconds.")
     expires_at?: FoundryTimestamp | null;
+
+    @doc("The installed session lifecycle policy, when one is configured. Clients cannot change it during the session.")
+    @extension("x-ms-foundry-meta", VoiceAgentLifecycleRequiredPreview)
+    lifecycle?: VoiceAgentLifecycleConfig | null;
   }
 
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
