@@ -212,6 +212,11 @@ model RegionalDrillProperties extends DrillProperties {
   @added(Versions.v2026_08_31_preview)
   @visibility(Lifecycle.Create, Lifecycle.Read)
   drillType: DrillType.Regional;
+
+  @doc("Readiness for a FailoverWithoutFaultInjection run. NeedsAttention = failover-blocking issue; FI-only issues are ignored.")
+  @added(Versions.v2027_01_31_preview)
+  @visibility(Lifecycle.Read)
+  failoverExecutionReadinessState?: ExecutionReadinessState;
 }
 
 /**
@@ -738,6 +743,10 @@ model DrillStartRequest {
   @doc("Mode of starting the Drill")
   mode: DrillMode;
 
+  @doc("Execution type of the run. Defaults to FailoverWithFaultInjection. FailoverWithoutFaultInjection invokes an unplanned failover while the source region is healthy; source workloads may be shut down and data written since the last recovery point can be lost.")
+  @added(Versions.v2027_01_31_preview)
+  executionType?: DrillExecutionType;
+
   #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Maintaining compatibility with current SDKs."
   @doc("Inputs needed for the Recovery Orchestration Plan")
   @removed(Versions.v2026_04_01_preview)
@@ -914,6 +923,10 @@ model ValidateForExecutionProperties {
   @added(Versions.v2026_03_01_preview)
   @madeOptional(Versions.v2026_06_01_preview)
   sourceLocations?: string[];
+
+  @doc("Execution type to validate for. Defaults to FailoverWithFaultInjection. For FailoverWithoutFaultInjection, use recoveryQualificationState; drillQualificationState is informational.")
+  @added(Versions.v2027_01_31_preview)
+  executionType?: DrillExecutionType;
 }
 
 @doc("Request body of the Validate For Execute Action of Drill.")

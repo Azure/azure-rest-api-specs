@@ -25,6 +25,10 @@ union RecoveryGroupActionType {
   @doc("A custom runbook action type for the recovery orchestration group.")
   CustomRunbook: "CustomRunbook",
 
+  @added(Versions.v2027_01_31_preview)
+  @doc("Action that deploys an Azure Resource Manager Template Spec version at a customer-specified deployment scope.")
+  AzureTemplate: "AzureTemplate",
+
   string,
 }
 
@@ -71,6 +75,38 @@ model RecoveryGroupCustomRunbookAction extends RecoveryGroupBaseAction {
   parameters?: Record<string>;
 
   @doc("The identity associated with actionResourceId for RBAC.")
+  associatedIdentity?: AssociatedIdentity;
+}
+
+@added(Versions.v2027_01_31_preview)
+@doc("Defines an Azure Resource Manager template action for the recovery orchestration group. Supported only for recovery plans of type Regional.")
+model RecoveryGroupAzureTemplateAction extends RecoveryGroupBaseAction {
+  @doc("The type of the recovery orchestration group action.")
+  type: RecoveryGroupActionType.AzureTemplate;
+
+  @doc("The Azure resource ID of the Template Spec version to deploy.")
+  templateSpecVersionId: armResourceIdentifier<[
+    {
+      type: "Microsoft.Resources/templateSpecs/versions";
+    }
+  ]>;
+
+  @doc("The Azure Resource Manager scope at which the template is deployed.")
+  deploymentScope: armResourceIdentifier<[
+    {
+      type: "Microsoft.Resources/subscriptions";
+      scopes: ["Tenant"];
+    },
+    {
+      type: "Microsoft.Resources/resourceGroups";
+      scopes: ["Subscription"];
+    }
+  ]>;
+
+  @doc("The location used to store deployment metadata. Required when deploymentScope is a subscription.")
+  deploymentLocation?: azureLocation;
+
+  @doc("The identity used to read the Template Spec version and deploy it at deploymentScope. It needs read access to templateSpecVersionId and permission to create deployments at deploymentScope.")
   associatedIdentity?: AssociatedIdentity;
 }
 
