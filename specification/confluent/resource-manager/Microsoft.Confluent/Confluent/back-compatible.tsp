@@ -11,7 +11,7 @@ using Microsoft.Confluent;
 @@clientLocation(
   OrganizationResourceAPIKeyActions.getClusterAPIKey,
   "Organization",
-  "!csharp"
+  "!(csharp, java)"
 );
 @@clientName(
   OrganizationResourceAPIKeyActions.getClusterAPIKey,
@@ -20,7 +20,7 @@ using Microsoft.Confluent;
 @@clientLocation(
   OrganizationResourceAPIKeyActions.deleteClusterAPIKey,
   "Organization",
-  "!csharp"
+  "!(csharp, java)"
 );
 @@clientName(
   OrganizationResourceAPIKeyActions.deleteClusterAPIKey,
