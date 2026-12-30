@@ -230,6 +230,7 @@ interface ReplicationProtectionClusterOperationGroup {
   /**
    * Track the results of an asynchronous operation on the replication protection cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   @summary("Tracks the Replication protection cluster async operation.")
   getOperationResults is ReplicationProtectionClusterOperationGroupOps.Read<ReplicationProtectionCluster>;
 

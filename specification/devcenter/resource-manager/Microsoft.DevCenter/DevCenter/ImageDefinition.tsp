@@ -136,6 +136,7 @@ interface ProjectCatalogImageDefinitionOps
 
 @armResourceOperations
 interface ProjectCatalogImageDefinitions {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   @doc("Gets an Image Definition from the catalog.")
   getByProjectCatalog is ProjectCatalogImageDefinitionOps.Read<ImageDefinition>;
 

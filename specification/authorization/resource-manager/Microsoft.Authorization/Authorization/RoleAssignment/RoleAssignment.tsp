@@ -154,6 +154,7 @@ interface RoleAssignments {
   /**
    * Get a role assignment by scope and name.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is RoleAssignmentQuerysOps.Read<RoleAssignment>;
 
   /**

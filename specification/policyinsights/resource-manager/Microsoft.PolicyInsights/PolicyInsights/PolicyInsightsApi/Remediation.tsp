@@ -120,6 +120,7 @@ interface Remediations {
    * Gets an existing remediation at management group scope.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   getAtManagementGroup is RemediationManagementGroupOps.Read<
     Remediation,
     ErrorType = ErrorResponse
@@ -178,6 +179,7 @@ interface Remediations {
    * Gets an existing remediation at subscription scope.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   getAtSubscription is RemediationSubscriptionOps.Read<
     Remediation,
     ErrorType = ErrorResponse
@@ -268,6 +270,7 @@ interface Remediations {
    * Gets an existing remediation at resource group scope.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   getAtResourceGroup is RemediationResourceGroupOps.Read<
     Remediation,
     OverrideErrorType = ErrorResponse

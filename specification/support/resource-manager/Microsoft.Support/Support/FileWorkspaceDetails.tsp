@@ -45,6 +45,7 @@ interface FileWorkspaces {
   /**
    * Gets details for a specific file workspace in an Azure subscription.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is FileWorkspaceOps.Read<FileWorkspaceDetails>;
 
   // FIXME: (ArmResourceCreateOrReplace): ArmResourceCreateOrReplaceAsync/ArmResourceCreateOrReplaceSync should have a body parameter.

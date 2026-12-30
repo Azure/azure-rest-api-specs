@@ -226,6 +226,7 @@ interface ArcApplications {
   /**
    * Get a specific application inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Application,
@@ -247,6 +248,7 @@ interface ArcCertificates {
   /**
    * Get a specific certificate inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Certificate,
@@ -268,6 +270,7 @@ interface ArcWindowsRoles {
   /**
    * Get a specific windows role inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     WindowsRole,
@@ -289,6 +292,7 @@ interface ArcUsers {
   /**
    * Get a specific user account inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     User,
@@ -310,6 +314,7 @@ interface ArcServices {
   /**
    * Get a specific service inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Service,
@@ -331,6 +336,7 @@ interface ArcGroups {
   /**
    * Get a specific group inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     Group,
@@ -352,6 +358,7 @@ interface ArcDeviceInfos {
   /**
    * Get a specific device info inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     DeviceInfo,
@@ -373,6 +380,7 @@ interface ArcFirmwareResources {
   /**
    * Get a specific firmware inventory item for an Arc machine.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is Azure.ResourceManager.Extension.Read<
     HybridComputeMachine,
     FirmwareResource,

@@ -181,6 +181,7 @@ interface Tasks {
    */
   #suppress "@azure-tools/typespec-client-generator-core/no-repeated-client-name" "Back compat: Preserve the existing SDK method Tasks.getResourceGroupLevelTask; renaming it would change the client API."
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   getResourceGroupLevelTask is TaskOps.Read<
     SecurityTask,
     OverrideErrorType = CloudError

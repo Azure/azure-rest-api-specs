@@ -90,6 +90,7 @@ interface Attestations {
    * Gets an existing attestation at subscription scope.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   getAtSubscription is AttestationSubscriptionOps.Read<
     Attestation,
     ErrorType = ErrorResponse
@@ -145,6 +146,7 @@ interface Attestations {
    * Gets an existing attestation at resource group scope.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses ErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   getAtResourceGroup is AttestationResourceGroupOps.Read<
     Attestation,
     OverrideErrorType = ErrorResponse

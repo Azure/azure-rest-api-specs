@@ -142,6 +142,7 @@ interface ContainerAppsLabelHistory {
    * Gets the revision history associated with a Container App label.
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses DefaultErrorResponse for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   @summary("Get the history of a label.")
   getLabelHistory is LabelHistoryOps.Read<LabelHistory>;
 

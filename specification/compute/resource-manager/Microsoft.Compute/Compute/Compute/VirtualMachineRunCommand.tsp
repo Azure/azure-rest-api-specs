@@ -167,6 +167,7 @@ interface VirtualMachineScaleSetVMRunCommands {
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   @operationId("VirtualMachineScaleSetVMRunCommands_Get")
   get is VirtualMachineScaleSetVMRunCommandOps.Read<
     VirtualMachineRunCommand,

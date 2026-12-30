@@ -139,6 +139,7 @@ interface VirtualMachineScaleSetVMDiagnosticRunCommands {
    * The operation to get the VMSS VM diagnostic run command.
    */
   #suppress "@azure-tools/typespec-azure-core/no-openapi" "non-standard operations"
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   @added(Versions.v2026_04_01)
   @operationId("VirtualMachineScaleSetVMDiagnosticRunCommands_Get")
   get is VirtualMachineScaleSetVMDiagnosticRunCommandOps.Read<

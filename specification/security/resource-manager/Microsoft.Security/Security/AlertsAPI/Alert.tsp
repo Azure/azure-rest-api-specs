@@ -151,6 +151,7 @@ interface AlertOperationGroup {
    * Get an alert that is associated a resource group or a resource in a resource group
    */
   #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-error" "Back compat: The published operation uses CloudError for its error response."
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   @tag("Alerts")
   getResourceGroupLevel is AlertOperationGroupOps.Read<
     Alert,

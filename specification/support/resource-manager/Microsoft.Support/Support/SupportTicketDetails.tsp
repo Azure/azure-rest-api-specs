@@ -65,6 +65,7 @@ interface SupportTickets {
   /**
    * Get ticket details for an Azure subscription. Support ticket data is available for 18 months after ticket creation. If a ticket was created more than 18 months ago, a request for data might cause an error.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict" "Back compat: Preserve the existing logical resource name to avoid changing generated SDK resource and collection names."
   get is SupportTicketOps.Read<SupportTicketDetails>;
 
   /**
