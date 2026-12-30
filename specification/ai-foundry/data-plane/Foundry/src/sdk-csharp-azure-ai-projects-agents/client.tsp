@@ -106,6 +106,7 @@ namespace Azure.AI.Projects {
   @@clientName(A2ATool.base_url, "BaseUri", "csharp");
   @@clientName(A2APreviewTool.base_url, "BaseUri", "csharp");
   @@clientName(OpenAI.MCPTool.server_url, "ServerUri", "csharp");
+  @@clientName(VoiceAgentLiveMcpTool.server_url, "ServerUri", "csharp");
   @@clientName(TelephonyBinding.incoming_call_url, "IncomingCallUri", "csharp");
   @@clientName(
     TelephonyBindingListItem.incoming_call_url,
