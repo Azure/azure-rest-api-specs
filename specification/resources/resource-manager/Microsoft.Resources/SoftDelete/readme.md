@@ -61,10 +61,9 @@ input-file:
 
 LintDiff findings on the subscription-scoped DeletedResourceGroups surface are
 suppressed below to keep the spec at parity with its ARM-reviewed design. The
-`PostResponseCodes` suppression preserves the exact response shapes of the
-already-shipped `Microsoft.Resources/SoftDelete` OpenAPI baseline (top-level
-deletedResources ops) and of the ARM-reviewed DeletedResourceGroups design
-(deletedResourceGroups ops added in 2026-10-01-preview).
+`PostResponseCodes` suppression covers purge, which models ARM's actual
+200/202/204 behavior in all api-versions, and undelete, which keeps its shipped
+202-only long-running shape.
 
 ```yaml
 directive:
@@ -77,14 +76,10 @@ directive:
       - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/undelete"].post
       - $.paths["/subscriptions/{subscriptionId}/providers/Microsoft.Resources/deletedResourceGroups/{deletedResourceGroupId}/deletedResources/{deletedResourceId}/purge"].post
     reason: >-
-      The purge and undelete POST operations preserve the exact response shapes of
-      their approved contracts: the top-level deletedResources purge/undelete match
-      the already-shipped OpenAPI baseline (Microsoft.Resources/SoftDelete), and the
-      deletedResourceGroups purge/undelete added in 2026-10-01-preview match the
-      ARM-reviewed DeletedResourceGroups design. Purge returns a body-less 200 and
-      undelete is a 202-only long-running operation. LintDiff PostResponseCodes
-      prefers a 204 for the body-less success and a 200/204 companion for the async
-      return, but adding those would diverge from the response contracts already
-      released to customers and blessed in api-review; the impl-accurate response
-      codes are deferred to a future api-version.
+      Purge returns 200 (completed synchronously), 202 with Location/Retry-After
+      (accepted, long-running) or 204 (nothing to purge), matching ARM's
+      implementation; the same contract is applied to all api-versions. Undelete is
+      a 202-only long-running operation, matching the shipped contract. LintDiff
+      PostResponseCodes does not allow 200 and 202 together on a POST, or a
+      202-only POST, so it is suppressed for these operations.
 ```

@@ -76,7 +76,7 @@ model OperationDisplay {
 /**
  * Delete option properties
  */
-#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "For backward compatibility"
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state" "deleteOptions is a configuration singleton whose PUT completes synchronously, so it has no provisioningState; matches the shipped 2024-10-01-preview and 2025-03-01 contracts."
 model DeleteOptionsProperties {
   /**
    * ISO 8601 duration format (e.g., P3Y6M4DT12H30M5S)
