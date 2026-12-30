@@ -18,7 +18,7 @@ For other options on installation see [Installing AutoRest](https://aka.ms/autor
 
 ## General OpenAPI tooling
 
-The definition is Swagger 2.0. Before importing it into tools such as Swagger UI, set the standard `host` field in a local copy to your namespace's fully qualified domain name, such as `your-namespace.servicebus.windows.net`. Supply only the hostname, without a scheme or path. The checked-in `example-namespace.servicebus.windows.net` is a placeholder, not your namespace. Requests use HTTPS.
+The definition is Swagger 2.0. Before importing it into tools such as Swagger UI, set the standard `host` field in a local copy to the hostname from `properties.serviceBusEndpoint` in the [Namespaces - Get](https://learn.microsoft.com/rest/api/servicebus/controlplane/namespaces/get) response. Supply only the hostname, without the scheme, port, or path. The checked-in `host` is a placeholder, not a template for constructing a namespace hostname. Requests use HTTPS.
 
 AutoRest consumers continue to supply the existing `endpoint` parameter through `x-ms-parameterized-host`. Keep that extension and its parameter unchanged when configuring `host` for general OpenAPI tooling. Swagger 2.0 does not support variables in its standard `host` field.
 
