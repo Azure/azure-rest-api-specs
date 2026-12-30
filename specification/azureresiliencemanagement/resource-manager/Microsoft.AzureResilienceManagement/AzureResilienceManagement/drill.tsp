@@ -126,6 +126,7 @@ interface DrillsOld {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @removed(Versions.v2026_04_01_preview)
@@ -214,6 +215,7 @@ interface Drills {
   @sharedRoute
   create is ArmResourceCreateOrReplaceAsync<Drill, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   #suppress "@typespec/http/deprecated-implicit-optionality" "Legacy implicit optionality - DO NOT COPY"
   @route(ServiceGroupRoute)
   @patch(#{ implicitOptionality: true })
@@ -241,6 +243,7 @@ interface Drills {
   /**
   POST Actions
   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @armResourceAction(Drill)
   @post
@@ -259,6 +262,7 @@ interface Drills {
   /**
   POST Actions
   */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @armResourceAction(Drill)
   @post
@@ -274,6 +278,7 @@ interface Drills {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @armResourceAction(Drill)
   @post

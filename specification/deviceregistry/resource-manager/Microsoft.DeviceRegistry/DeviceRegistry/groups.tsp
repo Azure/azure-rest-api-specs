@@ -130,6 +130,7 @@ interface Groups {
   delete is ArmResourceDeleteSync<Group>;
   listByNamespace is ArmResourceListByParent<Group>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "The final response has no content, so 204 is returned."
   @doc("Refreshes the members of this group.")
   @useFinalStateVia("azure-async-operation")
