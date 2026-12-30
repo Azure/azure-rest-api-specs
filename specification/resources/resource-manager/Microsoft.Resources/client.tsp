@@ -6,6 +6,13 @@ import "./databoundaries/main.tsp";
 using Azure.ClientGenerator.Core;
 using Azure.ClientGenerator.Core.Legacy;
 
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Preserve the published ResourceData base type while retaining location and tags as deployment script properties."
+@@hierarchyBuilding(
+  DeploymentScriptsClient.DeploymentScript,
+  Azure.ResourceManager.Foundations.Resource,
+  "csharp"
+);
+
 // Merged services must agree on their shared ARM common-types dependency.
 @@Azure.ResourceManager.armCommonTypesVersion(
   DeploymentScriptsClient.Versions.v2019_10_01_preview,
