@@ -49,6 +49,12 @@ namespace Azure.AI.ProjectsInternal {
     session_handoff_started: "session.handoff.started",
     session_handoff_completed: "session.handoff.completed",
     session_handoff_aborted: "session.handoff.aborted",
+    system_tool_preparation_in_progress: "system_tool_preparation.in_progress",
+    system_tool_preparation_completed: "system_tool_preparation.completed",
+    system_tool_preparation_failed: "system_tool_preparation.failed",
+    response_system_tool_in_progress: "response.system_tool.in_progress",
+    response_system_tool_completed: "response.system_tool.completed",
+    response_system_tool_failed: "response.system_tool.failed",
   }
 
   #suppress "@azure-tools/typespec-autorest/union-unsupported" "A WebSocket message may be sent by either the client or the server."
@@ -59,6 +65,33 @@ namespace Azure.AI.ProjectsInternal {
   union VoiceAgentWebSocketMessage {
     client: VoiceAgentClientEvent,
     server: VoiceAgentServerEvent,
+  }
+
+  @doc("Fields shared by the preparation events for a system tool.")
+  model VoiceAgentSystemToolPreparationFields {
+    @doc("The unique identifier of this server event.")
+    event_id: string;
+
+    @doc("Identifies one preparation attempt across its progress and terminal events.")
+    preparation_id: string;
+
+    @doc("The built-in tool being prepared.")
+    name: VoiceAgentSystemToolName;
+  }
+
+  @doc("Fields identifying the output item of a system tool that reports its result.")
+  model VoiceAgentSystemToolExecutionFields {
+    @doc("The unique identifier of this server event.")
+    event_id: string;
+
+    @doc("The response containing the tool invocation.")
+    response_id: string;
+
+    @doc("The tool item's identifier.")
+    item_id: string;
+
+    @doc("The item's zero-based position in the response output.")
+    output_index: int32;
   }
 
   @doc("Fields shared by server events that report the lifecycle of a subagent consultation.")
@@ -240,6 +273,12 @@ namespace Azure.AI.Projects {
     session_handoff_started: VoiceAgentServerEventSessionHandoffStarted,
     session_handoff_completed: VoiceAgentServerEventSessionHandoffCompleted,
     session_handoff_aborted: VoiceAgentServerEventSessionHandoffAborted,
+    system_tool_preparation_in_progress: VoiceAgentServerEventSystemToolPreparationInProgress,
+    system_tool_preparation_completed: VoiceAgentServerEventSystemToolPreparationCompleted,
+    system_tool_preparation_failed: VoiceAgentServerEventSystemToolPreparationFailed,
+    response_system_tool_in_progress: VoiceAgentServerEventSystemToolInProgress,
+    response_system_tool_completed: VoiceAgentServerEventSystemToolCompleted,
+    response_system_tool_failed: VoiceAgentServerEventSystemToolFailed,
   }
 
   @doc("An animation output produced by a voice-agent session.")
@@ -402,7 +441,7 @@ namespace Azure.AI.Projects {
 
   @doc("Additional item kinds used by the Voice Agent service.")
   union VoiceAgentConversationItemTypeExtension {
-    @doc("A service-managed system-tool intent, not a provider result.")
+    @doc("A system-tool invocation, optionally including the service-reported result.")
     system_tool: "system_tool",
   }
 
@@ -418,7 +457,7 @@ namespace Azure.AI.Projects {
     VoiceAgentConversationItemTypeExtensions
   );
 
-  @doc("Service-generated system-tool intent, not a provider result. Clients cannot create it or complete it with `function_call_output`.")
+  @doc("Service-generated system-tool invocation. Clients cannot create it or complete it with `function_call_output`. Only tools that report a result include `output` or `error` on the final item.")
   @usage(VoiceAgentServerEventUsage)
   model VoiceAgentSystemToolItem extends OpenAI.RealtimeConversationItem {
     @doc("The output-item kind. Always `system_tool`.")
@@ -439,10 +478,25 @@ namespace Azure.AI.Projects {
     @doc("The invocation identifier used for correlation and duplicate suppression.")
     call_id: string;
 
-    @doc("Original JSON-encoded intent: literals remain visible and references stay unexpanded. Excludes private values, resolved arguments and executor-only settings.")
+    @doc("Original JSON-encoded intent: literals remain visible and references stay unexpanded. Excludes private values, resolved arguments and executor-only settings. For `name_lookup`, decode as `VoiceAgentNameLookupArguments`.")
     arguments: string;
 
+    @doc("JSON-encoded result on success. For `name_lookup`, decode as `VoiceAgentNameLookupResult`. A lookup with no matches is a successful execution.")
+    output?: string;
+
+    @doc("Execution failure, present instead of `output` when the tool reports an error. For `name_lookup`, codes include `invalid_input`, `list_unavailable`, and `temporarily_unavailable`.")
+    error?: VoiceAgentSystemToolError;
+
     ...VoiceConversationItemPersistence;
+  }
+
+  @doc("A system-tool preparation or execution error.")
+  model VoiceAgentSystemToolError {
+    @doc("Machine-readable reason for the failure.")
+    code: string;
+
+    @doc("A description of the failure.")
+    message: string;
   }
 
   @doc("The generation status of a system-tool item. It does not indicate provider success.")
@@ -515,6 +569,145 @@ namespace Azure.AI.Projects {
 
     @doc("The complete, unexpanded model arguments as a JSON string.")
     arguments: string;
+  }
+
+  @doc("A system tool started preparing at session start or after a tool configuration update. Preparation does not block the session.")
+  @usage(VoiceAgentServerEventUsage)
+  model VoiceAgentServerEventSystemToolPreparationInProgress
+    extends OpenAI.RealtimeServerEvent {
+    @doc("The event type. Always `system_tool_preparation.in_progress`.")
+    type: VoiceAgentServerEventTypeExtension.system_tool_preparation_in_progress;
+
+    ...Azure.AI.ProjectsInternal.VoiceAgentSystemToolPreparationFields;
+  }
+
+  @doc("The system tool is ready for this session.")
+  @usage(VoiceAgentServerEventUsage)
+  model VoiceAgentServerEventSystemToolPreparationCompleted
+    extends OpenAI.RealtimeServerEvent {
+    @doc("The event type. Always `system_tool_preparation.completed`.")
+    type: VoiceAgentServerEventTypeExtension.system_tool_preparation_completed;
+
+    ...Azure.AI.ProjectsInternal.VoiceAgentSystemToolPreparationFields;
+  }
+
+  @doc("The system tool could not be prepared. The session continues without the tool being ready.")
+  @usage(VoiceAgentServerEventUsage)
+  model VoiceAgentServerEventSystemToolPreparationFailed
+    extends OpenAI.RealtimeServerEvent {
+    @doc("The event type. Always `system_tool_preparation.failed`.")
+    type: VoiceAgentServerEventTypeExtension.system_tool_preparation_failed;
+
+    ...Azure.AI.ProjectsInternal.VoiceAgentSystemToolPreparationFields;
+
+    @doc("Why preparation failed, for example `dataset_unavailable` for a name list.")
+    error: VoiceAgentSystemToolError;
+  }
+
+  @doc("The service started executing a system tool that reports its result.")
+  @usage(VoiceAgentServerEventUsage)
+  model VoiceAgentServerEventSystemToolInProgress
+    extends OpenAI.RealtimeServerEvent {
+    @doc("The event type. Always `response.system_tool.in_progress`.")
+    type: VoiceAgentServerEventTypeExtension.response_system_tool_in_progress;
+
+    ...Azure.AI.ProjectsInternal.VoiceAgentSystemToolExecutionFields;
+  }
+
+  @doc("Execution succeeded. The following `response.output_item.done` carries the tool item's `output`.")
+  @usage(VoiceAgentServerEventUsage)
+  model VoiceAgentServerEventSystemToolCompleted
+    extends OpenAI.RealtimeServerEvent {
+    @doc("The event type. Always `response.system_tool.completed`.")
+    type: VoiceAgentServerEventTypeExtension.response_system_tool_completed;
+
+    ...Azure.AI.ProjectsInternal.VoiceAgentSystemToolExecutionFields;
+  }
+
+  @doc("Execution failed. The following `response.output_item.done` carries the tool item's `error`.")
+  @usage(VoiceAgentServerEventUsage)
+  model VoiceAgentServerEventSystemToolFailed
+    extends OpenAI.RealtimeServerEvent {
+    @doc("The event type. Always `response.system_tool.failed`.")
+    type: VoiceAgentServerEventTypeExtension.response_system_tool_failed;
+
+    ...Azure.AI.ProjectsInternal.VoiceAgentSystemToolExecutionFields;
+  }
+
+  @doc("Decoded model-generated `name_lookup` arguments, not fields on the agent definition.")
+  @usage(VoiceAgentServerEventUsage)
+  model VoiceAgentNameLookupArguments {
+    @doc("One to three nonblank spellings of the same name, starting with the caller's own words.")
+    @minItems(1)
+    @maxItems(3)
+    spoken_names: string[];
+
+    @doc("Overrides `default_max_choices` for this invocation only.")
+    @minValue(1)
+    @maxValue(10)
+    max_choices?: int32;
+  }
+
+  @doc("Whether zero, one, or multiple people matched before the result limit was applied.")
+  union VoiceAgentNameLookupStatus {
+    string,
+
+    @doc("Exactly one person matched.")
+    one_match: "one_match",
+
+    @doc("More than one person matched, even if only one was returned.")
+    multiple_matches: "multiple_matches",
+
+    @doc("The lookup succeeded but no person matched.")
+    no_match: "no_match",
+  }
+
+  @doc("How the caller's spoken name matched the list.")
+  union VoiceAgentNameLookupMatchType {
+    string,
+
+    @doc("The caller's first spelling matches a returned name or alias exactly.")
+    exact: "exact",
+
+    @doc("The result needs confirmation, for example because the name sounds similar.")
+    approximate: "approximate",
+  }
+
+  @doc("A person returned from the configured name list.")
+  model VoiceAgentNameLookupMatch {
+    @doc("The entry identifier from the dataset.")
+    @minLength(1)
+    @maxLength(128)
+    id: string;
+
+    @doc("The person's primary name.")
+    @minLength(1)
+    @maxLength(200)
+    name: string;
+
+    @doc("Business data supplied with this entry, if present.")
+    data?: Record<unknown>;
+  }
+
+  @doc("Decoded `output` of a successful `name_lookup` invocation.")
+  @usage(VoiceAgentServerEventUsage)
+  model VoiceAgentNameLookupResult {
+    @doc("The lookup outcome before truncation.")
+    status: VoiceAgentNameLookupStatus;
+
+    @doc("Match quality, or null when no person matched.")
+    match_type: VoiceAgentNameLookupMatchType | null;
+
+    @doc("Number of qualifying people excluded by the result limit.")
+    @minValue(0)
+    omitted: int32;
+
+    @doc("Matching people in ranked order, empty when there is no match.")
+    @maxItems(10)
+    matches: VoiceAgentNameLookupMatch[];
+
+    @doc("Guidance for the model, present only when `omitted` is greater than zero.")
+    next_step?: string;
   }
 
   @doc("Decoded model-generated language-switch arguments, not a new client ingress. Unsupported speech components do not gain language support from this tool.")

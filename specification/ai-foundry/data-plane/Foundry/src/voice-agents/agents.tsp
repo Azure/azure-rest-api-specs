@@ -184,7 +184,7 @@ model VoiceAgentDefinition extends VoiceAgentBaseDefinition {
 
   @doc("""
     The tools the voice agent may use. Supported tool kinds are `function` (executed by the client), `mcp`,
-    `system` (service-managed session controls), and `toolbox`. Server-side tools such as `web_search`,
+    `system` (built-in tools executed by the voice service), and `toolbox`. Server-side tools such as `web_search`,
     `azure_ai_search`, and `openapi` are provided through a toolbox rather than declared directly.
     """)
   tools?: VoiceAgentTool[];
@@ -627,7 +627,7 @@ union VoiceAgentToolType {
   @doc("A tool exposed by an MCP server.")
   mcp: "mcp",
 
-  @doc("A service-managed control that acts on the active voice session.")
+  @doc("A built-in tool executed by the voice service.")
   system: "system",
 
   @doc("A reference to a Foundry toolbox.")
@@ -689,13 +689,13 @@ model VoiceAgentMcpTool extends VoiceAgentTool {
   response_scheduling?: VoiceAgentToolResponseScheduling = VoiceAgentToolResponseScheduling.when_idle;
 }
 
-@doc("A service-managed control that acts on the active voice session without customer code or external authentication.")
+@doc("A built-in tool that the voice service executes during a session without customer code.")
 @discriminator("name")
 model VoiceAgentSystemTool extends VoiceAgentTool {
   @doc("The type of the tool. Always `system`.")
   type: VoiceAgentToolType.system;
 
-  @doc("The service-managed control action. Known values are stable; additional values may be added over time.")
+  @doc("The name of the built-in tool.")
   name: VoiceAgentSystemToolName;
 
   @doc("An optional description of the system tool.")
@@ -725,7 +725,35 @@ model VoiceAgentDigitRecognitionSystemTool extends VoiceAgentSystemTool {
   name: VoiceAgentSystemToolName.digit_recognition;
 }
 
-@doc("A service-managed voice-session control action. Known values are stable; additional values may be added over time.")
+@doc("""
+  Finds people by spoken name in a single-file JSONL or CSV dataset in the agent's project.
+  Each entry needs a unique `id` and a `name`. Optional `data` is returned to the model and the client.
+  The Foundry account's managed identity needs read access to the dataset.
+  """)
+model VoiceAgentNameLookupSystemTool extends VoiceAgentSystemTool {
+  @doc("The built-in tool name. Always `name_lookup`.")
+  name: VoiceAgentSystemToolName.name_lookup;
+
+  @doc("The dataset name and pinned version, for example `employees` and `7`. Both must be nonblank and at most 255 characters each. The service rejects `latest` regardless of case.")
+  dataset: VersionedDatasetReference;
+
+  @doc("""
+    BCP 47 language tag of the name list, not the caller's language. Defaults to `en`.
+    The pattern checks subtag structure. The service validates the full tag, including grandfathered tags
+    and duplicate variants or extension singletons. Each subtag is at most eight characters.
+    The service uses spelling-based matching when phonetic matching is unavailable.
+    """)
+  @minLength(2)
+  @pattern("^(?:[A-Za-z]{2,8}(?:-(?:[0-9A-WY-Za-wy-z]-)?[A-Za-z0-9]{2,8})*(?:-[xX](?:-[A-Za-z0-9]{1,8})+)?|[xX](?:-[A-Za-z0-9]{1,8})+|[iI]-[A-Za-z]{3,8})$")
+  language?: string = "en";
+
+  @doc("Maximum number of people to return when the model omits `max_choices` on an invocation. Defaults to 3.")
+  @minValue(1)
+  @maxValue(10)
+  default_max_choices?: int32 = 3;
+}
+
+@doc("The name of a built-in voice agent tool. Known values are stable; additional values may be added over time.")
 union VoiceAgentSystemToolName {
   string,
 
@@ -752,6 +780,9 @@ union VoiceAgentSystemToolName {
 
   @doc("Sends a text message from the Agent's SMS-capable number.")
   send_sms: "send_sms",
+
+  @doc("Finds people by spoken name in a project dataset.")
+  name_lookup: "name_lookup",
 }
 
 @doc("Bare session variable name, such as `verification_code`, without a namespace or braces. Tool arguments reference it with `{{name}}`.")

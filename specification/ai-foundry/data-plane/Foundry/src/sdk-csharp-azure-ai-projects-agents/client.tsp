@@ -304,6 +304,7 @@ namespace Azure.AI.Projects {
   @@clientName(OpenAI.InlineSkillSourceParam, "InlineSkillSource", "csharp");
   @@clientName(SkillReference, "AgentSkillReference", "csharp");
   @@clientName(OpenAI.SkillReferenceParam, "SkillReference", "csharp");
+  @@clientName(VersionedDatasetReference, "PinnedDatasetReference", "csharp");
   @@clientName(
     HeaderTelemetryEndpointAuth,
     "HeaderTelemetryEndpointAuthentication",
