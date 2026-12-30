@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "api-version": "2024-10-01-preview",
+    "deleteOptionsDefinition": {
+      "properties": {
+        "retentionTime": "P1DT12H30M"
+      }
+    },
+    "resourceGroupName": "TestRG618E66FC",
+    "resourceName": "testresource1",
+    "resourceProviderNamespace": "Providers.Test",
+    "resourceType": "softDeleteSupportedResources",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "name": "default",
+        "type": "Microsoft.Resources/deleteOptions",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/TestRG618E66FC/providers/Providers.Test/softDeleteSupportedResources/testresource1/providers/Microsoft.Resources/deleteOptions/default",
+        "properties": {
+          "retentionTime": "P1DT12H30M"
+        }
+      }
+    },
+    "201": {
+      "body": {
+        "name": "default",
+        "type": "Microsoft.Resources/deleteOptions",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/TestRG618E66FC/providers/Providers.Test/softDeleteSupportedResources/testresource1/providers/Microsoft.Resources/deleteOptions/default",
+        "properties": {
+          "retentionTime": "P1DT12H30M"
+        }
+      }
+    }
+  },
+  "operationId": "DeleteOptions_Create",
+  "title": "create delete options object"
+}

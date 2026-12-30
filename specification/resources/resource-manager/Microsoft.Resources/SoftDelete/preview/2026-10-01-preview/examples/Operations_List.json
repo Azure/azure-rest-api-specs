@@ -1,0 +1,106 @@
+{
+  "parameters": {
+    "api-version": "2026-10-01-preview"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "nextLink": null,
+        "value": [
+          {
+            "name": "Microsoft.Resources/deletedResources/read",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deletedResources",
+              "operation": "Get Deleted Resources",
+              "description": "Gets a soft deleted resource."
+            }
+          },
+          {
+            "name": "Microsoft.Resources/deletedResources/undelete/action",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deletedResources",
+              "operation": "Recover Deleted Resource",
+              "description": "Recover a soft deleted resource."
+            }
+          },
+          {
+            "name": "Microsoft.Resources/deletedResources/purge/action",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deletedResources",
+              "operation": "Purge Deleted Resource",
+              "description": "Hard deletes a resource which is soft deleted."
+            }
+          },
+          {
+            "name": "Microsoft.Resources/deletedResourceGroups/read",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deletedResourceGroups",
+              "operation": "Get Deleted Resource Groups",
+              "description": "Gets a soft deleted resource group."
+            }
+          },
+          {
+            "name": "Microsoft.Resources/deletedResourceGroups/undelete/action",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deletedResourceGroups",
+              "operation": "Recover Deleted Resource Group",
+              "description": "Recovers a soft deleted resource group."
+            }
+          },
+          {
+            "name": "Microsoft.Resources/deletedResourceGroups/purge/action",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deletedResourceGroups",
+              "operation": "Purge Deleted Resource Group",
+              "description": "Permanently deletes a soft deleted resource group."
+            }
+          },
+          {
+            "name": "Microsoft.Resources/deleteOptions/write",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deleteOptions",
+              "operation": "Put Delete Options",
+              "description": "Creates a delete options resource which stores metadata for soft deleting a resource."
+            }
+          },
+          {
+            "name": "Microsoft.Resources/deleteOptions/read",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deleteOptions",
+              "operation": "Get Delete Options",
+              "description": "Gets a delete options resource which stores metadata for soft deleting a resource."
+            }
+          },
+          {
+            "name": "Microsoft.Resources/deleteOptions/delete",
+            "isDataAction": false,
+            "display": {
+              "provider": "Microsoft.Resources",
+              "resource": "deleteOptions",
+              "operation": "Delete Delete Options",
+              "description": "Deletes a delete options resource which stores metadata for soft deleting a resource."
+            }
+          }
+        ]
+      }
+    }
+  },
+  "operationId": "Operations_List",
+  "title": "Operation List"
+}

@@ -1,0 +1,27 @@
+{
+  "operationId": "DeletedResourcesByDeletedResourceGroup_Get",
+  "title": "Get Deleted Resource By Deleted Resource Group",
+  "parameters": {
+    "api-version": "2026-10-01-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "deletedResourceGroupId": "22222222-0000-0000-0000-000000000000",
+    "deletedResourceId": "11111111-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Resources/deletedResourceGroups/22222222-0000-0000-0000-000000000000/deletedResources/11111111-0000-0000-0000-000000000000",
+        "name": "11111111-0000-0000-0000-000000000000",
+        "type": "Microsoft.Resources/deletedResourceGroups/deletedResources",
+        "properties": {
+          "deletedResourceId": "11111111-0000-0000-0000-000000000000",
+          "originalResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/TestRG618E66FC/providers/TestResourceProvider/TestSoftDeleteResourceType/test1",
+          "originalResourceLocation": "WestEurope",
+          "provisioningState": "Succeeded",
+          "purgeTime": "2026-06-24T18:53:15.3413842Z",
+          "softDeletedTime": "2026-05-24T18:53:15.3413842Z"
+        }
+      }
+    }
+  }
+}
