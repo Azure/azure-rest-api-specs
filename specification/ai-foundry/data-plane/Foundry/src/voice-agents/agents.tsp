@@ -1210,7 +1210,7 @@ model VoiceAgentEchoCancellation {
   @doc("Whether reference audio comes from server playback or a client-provided channel.")
   reference_source?: VoiceAgentEchoCancellationReferenceSource = VoiceAgentEchoCancellationReferenceSource.server;
 
-  @doc("The number of input channels: 1 for a `server` reference, or 2 interleaved channels for a `client` reference. Saving a realtime voice agent definition without it uses the count for its reference. Everywhere else, state 2 with a `client` reference.")
+  @doc("The number of input channels: 1 for a `server` reference, or 2 interleaved channels for a `client` reference. Set it to 2 whenever you use a `client` reference.")
   @minValue(1)
   @maxValue(2)
   channels?: int32;
