@@ -58,3 +58,13 @@ using Microsoft.Resources;
   Azure.Core.uuid,
   "csharp"
 );
+@@alternateType(
+  DeletedResourcesProperties.deletedResourceId,
+  Azure.Core.uuid,
+  "csharp"
+);
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Flatten deleteOptions properties so the C# SDK exposes RetentionTime instead of DeleteOptionsRetentionTime"
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  DeleteOptionsDefinition.properties,
+  "csharp"
+);
