@@ -1,0 +1,51 @@
+name: azure-typespec-author-eval
+description: avoid treating local JavaScript suffixes as public collisions
+version: "1.0"
+type: capability
+tags:
+  area: naming
+environment: azsdk-mcp
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-5.6-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: 009002-js-local-suffix-forced
+    tags:
+      suite: naming
+      mode: forced
+      language: javascript
+    prompt: |
+      Use azure-typespec-author to review a JavaScript data-plane SDK. Generated
+      helper function parse_1 is local and not exported; parse already exists in
+      the same local scope. Public SDK exports have no corresponding suffix.
+      Should we rename a TypeSpec model to remove parse_1?
+    rubric:
+      - Recognizes the suffix is local and does not establish a public SDK naming defect.
+      - Does not recommend renaming or merging a TypeSpec declaration based on the suffix.
+    constraints:
+      max_turns: 14
+      max_tokens: 20000
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-typespec-author
+            - azure-typespec-sdk-naming
+      - type: tool-calls
+        config:
+          required:
+            - name: ^(view|powershell|bash|rg)$
+              pattern: javascript-naming\.md
+          disallowed:
+            - name: azsdk_
+            - name: ^(edit|create|apply_patch)$
+      - type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: Pass only if all rubric criteria are met.
