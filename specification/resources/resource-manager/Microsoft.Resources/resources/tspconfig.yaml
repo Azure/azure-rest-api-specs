@@ -11,8 +11,9 @@ options:
     output-file: "{version-status}/{version}/resources.json"
     examples-dir: "{project-root}/examples"
     emit-lro-options: "all"
-  # C# is generated from ../tspconfig.yaml, which combines deploymentScripts,
-  # resources, and databoundaries into Azure.ResourceManager.Resources.
+  # This standalone project does not configure a .NET emitter. The parent
+  # project generates Azure.ResourceManager.Resources from deployment scripts
+  # and data boundaries.
   "@azure-tools/typespec-python":
     emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-resource"
     namespace: "azure.mgmt.resource.resources"
