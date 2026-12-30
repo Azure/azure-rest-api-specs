@@ -13,9 +13,16 @@ using Azure.Core.Experimental;
 namespace Azure.AI.ProjectsInternal {
   using Azure.AI.Projects;
 
+  @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
   union VoiceAgentClientEventTypeExtension {
     session_avatar_connect: "session.avatar.connect",
     rtc_call_sdp_create: "rtc.call.sdp.create",
+
+    @doc("Client execution outcome for a delegated system tool. In preview and requires `VoiceAgents=V1Preview`.")
+    system_tool_result: "system_tool.result",
+
+    @doc("Client request to cancel an in-flight delegated system tool. In preview and requires `VoiceAgents=V1Preview`.")
+    system_tool_cancel: "system_tool.cancel",
   }
 
   @extension("x-ms-foundry-meta", VoiceAgentConditionalPreview)
@@ -49,6 +56,18 @@ namespace Azure.AI.ProjectsInternal {
     session_handoff_started: "session.handoff.started",
     session_handoff_completed: "session.handoff.completed",
     session_handoff_aborted: "session.handoff.aborted",
+
+    @doc("Announces client-owned system tools active for this WebSocket session. In preview and requires `VoiceAgents=V1Preview`.")
+    session_system_tools_ready: "session.system_tools.ready",
+
+    @doc("Requests the connected client to execute a delegated system tool. In preview and requires `VoiceAgents=V1Preview`.")
+    system_tool_requested: "system_tool.requested",
+
+    @doc("Acknowledges a client-reported `system_tool.result`. In preview and requires `VoiceAgents=V1Preview`.")
+    system_tool_result_acknowledged: "system_tool.result.acknowledged",
+
+    @doc("Notifies the client that a delegated system-tool call was cancelled or expired. In preview and requires `VoiceAgents=V1Preview`.")
+    system_tool_cancelled: "system_tool.cancelled",
   }
 
   #suppress "@azure-tools/typespec-autorest/union-unsupported" "A WebSocket message may be sent by either the client or the server."
@@ -155,6 +174,8 @@ namespace Azure.AI.Projects {
     session_update: VoiceAgentClientEventSessionUpdate,
     session_avatar_connect: VoiceAgentClientEventSessionAvatarConnect,
     rtc_call_sdp_create: VoiceAgentClientEventRtcCallSdpCreate,
+    system_tool_result: VoiceAgentClientEventSystemToolResult,
+    system_tool_cancel: VoiceAgentClientEventSystemToolCancel,
   }
 
   #suppress "@azure-tools/typespec-autorest/union-unsupported" "Server transport messages are selected by their `type` property."
@@ -240,6 +261,10 @@ namespace Azure.AI.Projects {
     session_handoff_started: VoiceAgentServerEventSessionHandoffStarted,
     session_handoff_completed: VoiceAgentServerEventSessionHandoffCompleted,
     session_handoff_aborted: VoiceAgentServerEventSessionHandoffAborted,
+    session_system_tools_ready: VoiceAgentServerEventSessionSystemToolsReady,
+    system_tool_requested: VoiceAgentServerEventSystemToolRequested,
+    system_tool_result_acknowledged: VoiceAgentServerEventSystemToolResultAcknowledged,
+    system_tool_cancelled: VoiceAgentServerEventSystemToolCancelled,
   }
 
   @doc("An animation output produced by a voice-agent session.")
@@ -552,9 +577,9 @@ namespace Azure.AI.Projects {
   model VoiceAgentCollectSmsStartArguments {
     ...VoiceAgentCollectionStartArguments;
 
-    @doc("The expected SMS sender in canonical E.164 form, explicitly selected at start without Caller ID fallback. This is routing, not authenticated identity.")
+    @doc("Optional assertion of the current telephone peer in canonical E.164 form. Omit or set to null to use the current telephone peer's Caller ID; another sender is not supported. This is routing, not authenticated identity.")
     @pattern("^\\+[1-9][0-9]{1,14}$")
-    from_phone_number: string;
+    from_phone_number?: string | null;
   }
 
   #suppress "@azure-tools/typespec-autorest/union-unsupported" "Model-generated keypad completion selects one typed object, not a new client-ingress union."
@@ -1121,6 +1146,168 @@ namespace Azure.AI.Projects {
     delta: string;
   }
 
+  @doc("A system tool that a direct WebSocket client may opt in to execute locally via `client_system_tools`.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  union VoiceAgentClientSystemTool {
+    string,
+
+    @doc("Execute the agent's configured `transfer` system tool on the client side.")
+    transfer: "transfer",
+  }
+
+  @doc("Execution owner reported in `session.system_tools.ready`.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  union VoiceAgentClientSystemToolExecutionMode {
+    string,
+
+    @doc("The connected WebSocket client executes the listed system tools.")
+    client: "client",
+  }
+
+  @doc("Terminal status reported by the client for a delegated `transfer` system tool.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  union VoiceAgentClientTransferStatus {
+    string,
+
+    @doc("The client completed the external transfer.")
+    transferred: "transferred",
+
+    @doc("The destination did not answer the transfer attempt.")
+    not_answered: "not_answered",
+
+    @doc("The transfer was not executed before external side effects occurred.")
+    not_executed: "not_executed",
+
+    @doc("The transfer failed or its outcome could not be confirmed.")
+    failed_or_uncertain: "failed_or_uncertain",
+  }
+
+  @doc("Reason a client-executed system-tool request was cancelled.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  union VoiceAgentClientSystemToolCancellationReason {
+    string,
+
+    @doc("The client did not report a result before `expires_at`.")
+    deadline_exceeded: "deadline_exceeded",
+
+    @doc("The Live session switched to a different delegation before completion.")
+    delegation_changed: "delegation_changed",
+
+    @doc("The client cancelled the request via `system_tool.cancel`.")
+    client_cancelled: "client_cancelled",
+  }
+
+  @doc("The `session.system_tools.ready` server event announcing client-executed system tools on the session.")
+  @usage(VoiceAgentServerEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentServerEventSessionSystemToolsReady
+    extends OpenAI.RealtimeServerEvent {
+    type: VoiceAgentServerEventTypeExtension.session_system_tools_ready;
+    event_id: string;
+
+    @doc("The execution owner. Always `client`.")
+    execution: VoiceAgentClientSystemToolExecutionMode;
+
+    @doc("System tools delegated to the client for this session.")
+    tools: VoiceAgentClientSystemTool[];
+  }
+
+  @doc("The `system_tool.requested` server event asking the client to execute a declared transfer target.")
+  @usage(VoiceAgentServerEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentServerEventSystemToolRequested
+    extends OpenAI.RealtimeServerEvent {
+    type: VoiceAgentServerEventTypeExtension.system_tool_requested;
+    event_id: string;
+
+    @doc("Correlation identifier for this system-tool invocation.")
+    call_id: string;
+
+    @doc("The delegated system-tool name.")
+    name: VoiceAgentClientSystemTool;
+
+    @doc("Identifier of the model response that triggered this request.")
+    response_id: string;
+
+    @doc("Configured logical transfer target name selected by the model.")
+    target: string;
+
+    @doc("Optional model-provided handoff summary or reason.")
+    reason: string | null;
+
+    @doc("Unix timestamp (in seconds) after which the request expires as `failed_or_uncertain`.")
+    expires_at: FoundryTimestamp;
+  }
+
+  @doc("The `system_tool.result` client event reporting the terminal outcome of a client-executed system tool.")
+  @usage(VoiceAgentClientEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentClientEventSystemToolResult
+    extends OpenAI.RealtimeClientEvent {
+    type: VoiceAgentClientEventTypeExtension.system_tool_result;
+    event_id?: string;
+
+    @doc("Correlation identifier matching `system_tool.requested.call_id`.")
+    call_id: string;
+
+    @doc("The delegated system-tool name.")
+    name: VoiceAgentClientSystemTool;
+
+    @doc("Terminal execution status.")
+    status: VoiceAgentClientTransferStatus;
+  }
+
+  @doc("The `system_tool.result.acknowledged` server event confirming receipt of `system_tool.result`.")
+  @usage(VoiceAgentServerEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentServerEventSystemToolResultAcknowledged
+    extends OpenAI.RealtimeServerEvent {
+    type: VoiceAgentServerEventTypeExtension.system_tool_result_acknowledged;
+    event_id: string;
+
+    @doc("Correlation identifier matching `system_tool.result.call_id`.")
+    call_id: string;
+
+    @doc("The delegated system-tool name.")
+    name: VoiceAgentClientSystemTool;
+
+    @doc("Accepted terminal status.")
+    status: VoiceAgentClientTransferStatus;
+  }
+
+  @doc("The `system_tool.cancel` client event cancelling an in-flight client-executed system tool.")
+  @usage(VoiceAgentClientEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentClientEventSystemToolCancel
+    extends OpenAI.RealtimeClientEvent {
+    type: VoiceAgentClientEventTypeExtension.system_tool_cancel;
+    event_id?: string;
+
+    @doc("Correlation identifier matching `system_tool.requested.call_id`.")
+    call_id: string;
+
+    @doc("The delegated system-tool name.")
+    name: VoiceAgentClientSystemTool;
+  }
+
+  @doc("The `system_tool.cancelled` server event notifying the client that a delegated system-tool request ended without a client result.")
+  @usage(VoiceAgentServerEventUsage)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceAgentServerEventSystemToolCancelled
+    extends OpenAI.RealtimeServerEvent {
+    type: VoiceAgentServerEventTypeExtension.system_tool_cancelled;
+    event_id: string;
+
+    @doc("Correlation identifier matching `system_tool.requested.call_id`.")
+    call_id: string;
+
+    @doc("The delegated system-tool name.")
+    name: VoiceAgentClientSystemTool;
+
+    @doc("Why the request was cancelled.")
+    reason: VoiceAgentClientSystemToolCancellationReason;
+  }
+
   #suppress "@azure-tools/typespec-client-generator-core/csharp-model-suffix" "Name kept for backward compatibility"
   @doc("The response that switches an HTTP connection to the voice-agent WebSocket protocol.")
   model VoiceAgentWebSocketUpgradeResponse {
@@ -1154,6 +1341,8 @@ namespace Azure.AI.Projects {
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   union VoiceAgentLiveClientEvent {
     native: OpenAI.LiveClientEvent,
+    system_tool_result: VoiceAgentClientEventSystemToolResult,
+    system_tool_cancel: VoiceAgentClientEventSystemToolCancel,
   }
 
   #suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Expose the native Live server event union in OpenAPI."
@@ -1161,6 +1350,10 @@ namespace Azure.AI.Projects {
   @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
   union VoiceAgentLiveServerEvent {
     native: OpenAI.LiveServerEvent,
+    session_system_tools_ready: VoiceAgentServerEventSessionSystemToolsReady,
+    system_tool_requested: VoiceAgentServerEventSystemToolRequested,
+    system_tool_result_acknowledged: VoiceAgentServerEventSystemToolResultAcknowledged,
+    system_tool_cancelled: VoiceAgentServerEventSystemToolCancelled,
   }
 
   #suppress "@azure-tools/typespec-azure-core/experimental-feature" "Add Foundry persistence correlation to the primary session-started event without replacing native session metadata."
