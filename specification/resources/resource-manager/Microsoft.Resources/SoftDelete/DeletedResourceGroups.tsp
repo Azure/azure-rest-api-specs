@@ -177,8 +177,8 @@ interface DeletedResourceGroups {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
-  /** Permanently deletes a soft-deleted resource group. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Preserves the reviewed purge contract (200, 202 with Location, 204) implemented by ARM; carried over from Azure/azure-rest-api-specs-pr#30590."
+  /** Permanently purges a soft-deleted resource group. */
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Purge contract implemented by ARM: 200 when purged synchronously, 202 with Location and Retry-After when accepted for asynchronous purge, 204 when there is nothing to purge."
   purge is ArmResourceActionAsync<
     DeletedResourceGroup,
     void,
@@ -219,7 +219,7 @@ interface DeletedResourcesByDeletedResourceGroup {
   >;
 
   /** Permanently purges a soft-deleted resource scoped under a soft-deleted resource group. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Preserves the reviewed purge contract (200, 202 with Location, 204) implemented by ARM; carried over from Azure/azure-rest-api-specs-pr#30590."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Purge contract implemented by ARM: 200 when purged synchronously, 202 with Location and Retry-After when accepted for asynchronous purge, 204 when there is nothing to purge."
   purge is ArmResourceActionAsync<
     DeletedResourceGroupDeletedResource,
     void,

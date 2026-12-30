@@ -92,7 +92,7 @@
         "tags": [
           "DeletedResourcesDefinitions"
         ],
-        "description": "Get deleted resources by subscription id",
+        "description": "List deleted resources in a subscription.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -162,10 +162,7 @@
             "in": "path",
             "description": "The name of the resource.",
             "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 63,
-            "pattern": "^[a-z][a-z0-9]*$"
+            "type": "string"
           }
         ],
         "responses": {
@@ -224,10 +221,7 @@
             "in": "path",
             "description": "The name of the resource.",
             "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 63,
-            "pattern": "^[a-z][a-z0-9]*$"
+            "type": "string"
           },
           {
             "name": "deleteOptionsDefinition",
@@ -301,10 +295,7 @@
             "in": "path",
             "description": "The name of the resource.",
             "required": true,
-            "type": "string",
-            "minLength": 3,
-            "maxLength": 63,
-            "pattern": "^[a-z][a-z0-9]*$"
+            "type": "string"
           }
         ],
         "responses": {
@@ -334,7 +325,7 @@
         "tags": [
           "DeletedResourcesDefinitions"
         ],
-        "description": "Get deleted resources by resource group name",
+        "description": "List deleted resources in a resource group.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -422,7 +413,7 @@
         "tags": [
           "DeletedResourcesDefinitions"
         ],
-        "description": "Deletes soft deleted resource.",
+        "description": "Permanently purges a soft-deleted resource.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"

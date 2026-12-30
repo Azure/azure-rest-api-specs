@@ -1,11 +1,11 @@
-# Resource
+# SoftDelete
 
 > see https://aka.ms/autorest
-> This is the AutoRest configuration file for microsoftphysicalnetwork.
+> This is the AutoRest configuration file for SoftDelete (Microsoft.Resources).
 
 ## Getting Started
 
-To build the SDKs for My API, simply install AutoRest via `npm` (`npm install -g autorest`) and then run:
+To build the SDKs for SoftDelete, simply install AutoRest via `npm` (`npm install -g autorest`) and then run:
 
 > `autorest readme.md`
 
@@ -21,7 +21,7 @@ For other options on installation see [Installing AutoRest](https://aka.ms/autor
 
 ### Basic Information
 
-These are the global settings for the Resource API.
+These are the global settings for the SoftDelete API.
 
 ```yaml
 openapi-type: arm
@@ -59,10 +59,10 @@ input-file:
 
 ### Suppression
 
-LintDiff findings on the subscription-scoped DeletedResourceGroups surface are
-suppressed below to keep the spec at parity with its ARM-reviewed design. The
-`PostResponseCodes` suppression covers purge, which models ARM's actual
-200/202/204 behavior in all api-versions.
+The `PostResponseCodes` LintDiff rule is suppressed below for the three purge
+operations (deleted resource, deleted resource group, and deleted resource
+within a deleted resource group), which model ARM's actual 200/202/204
+behavior in all api-versions.
 
 ```yaml
 directive:

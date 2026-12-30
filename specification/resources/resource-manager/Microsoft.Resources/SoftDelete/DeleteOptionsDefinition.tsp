@@ -53,9 +53,6 @@ interface DeleteOptionsOps
          */
         @path
         @key
-        @minLength(3)
-        @maxLength(63)
-        @pattern("^[a-z][a-z0-9]*$")
         resourceName: string,
       },
       {},
@@ -91,7 +88,10 @@ interface DeleteOptionsDefinitions {
   delete is DeleteOptionsOps.DeleteSync<DeleteOptionsDefinition>;
 }
 
-@@doc(DeleteOptionsDefinition.name, "");
+@@doc(
+  DeleteOptionsDefinition.name,
+  "The name of the delete options resource. Must be 'default'."
+);
 @@doc(DeleteOptionsDefinition.properties, "Delete option properties");
 @@doc(
   DeleteOptionsDefinitions.create::parameters.resource,

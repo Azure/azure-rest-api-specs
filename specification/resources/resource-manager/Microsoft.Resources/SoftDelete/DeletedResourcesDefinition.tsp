@@ -31,7 +31,7 @@ interface DeletedResourcesDefinitions {
   get is ArmResourceRead<DeletedResourcesDefinition>;
 
   /**
-   * Get deleted resources by resource group name
+   * List deleted resources in a resource group.
    */
   list is ArmResourceListByParent<
     DeletedResourcesDefinition,
@@ -39,7 +39,7 @@ interface DeletedResourcesDefinitions {
   >;
 
   /**
-   * Get deleted resources by subscription id
+   * List deleted resources in a subscription.
    */
   deletedResourcesBySubscriptionIdList is ArmListBySubscription<
     DeletedResourcesDefinition,
@@ -47,9 +47,9 @@ interface DeletedResourcesDefinitions {
   >;
 
   /**
-   * Deletes soft deleted resource.
+   * Permanently purges a soft-deleted resource.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Purge contract implemented by ARM: 200 when purged synchronously, 202 with Location when purged asynchronously, 204 when not found."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes" "Purge contract implemented by ARM: 200 when purged synchronously, 202 with Location and Retry-After when accepted for asynchronous purge, 204 when there is nothing to purge."
   purge is ArmResourceActionAsync<
     DeletedResourcesDefinition,
     void,
