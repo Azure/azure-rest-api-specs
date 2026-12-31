@@ -1,5 +1,6 @@
 import "@typespec/rest";
 import "./helpers.tsp";
+import "./filter-metadata.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.Rest;
@@ -208,6 +209,35 @@ model GatePatchProperties {
   state: GateState;
 }
 
+@doc("Fields supported by the Gates list filter.")
+@added(Versions.v2025_04_01_preview)
+model GateFilterFields {
+  @doc("The state of the Gate.")
+  state: GateState;
+
+  @doc("The type of the Gate.")
+  gateType: GateType;
+}
+
+@doc("Field names for constructing a Gates list filter. These are not complete filter expressions.")
+@added(Versions.v2025_04_01_preview)
+#suppress "@azure-tools/typespec-azure-core/no-enum" "These are named filter fragments for SDKs, not a wire parameter enum."
+enum GateFilterKey {
+  @doc("Filter by GateState.")
+  State: "state",
+
+  @doc("Filter by GateType.")
+  GateType: "gateType",
+}
+
+@doc("The filter parameter for listing Gates.")
+model GateListFilterParameter {
+  @query("$filter")
+  @doc("Filter Gates using '<field> eq <value>', for example 'state eq Pending'. The supported fields are state (GateState) and gateType (GateType). Supply one expression per $filter query parameter; a field name alone is not a valid filter.")
+  @fleetFilter(GateFilterKey, GateFilterFields, FleetFilterOperator.Equal)
+  filter?: string;
+}
+
 @armResourceOperations
 @added(Versions.v2025_04_01_preview)
 interface Gates {
@@ -229,7 +259,7 @@ interface Gates {
 
   listByFleet is ArmResourceListByParent<
     Gate,
-    Parameters = FilterQueryParameter &
+    Parameters = GateListFilterParameter &
       TopQueryParameter &
       SkipTokenQueryParameter
   >;
