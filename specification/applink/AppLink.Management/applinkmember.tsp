@@ -16,8 +16,11 @@ namespace Microsoft.AppLink;
 @doc("A member of an Azure Kubernetes Application Network resource.")
 @parentResource(AppLink)
 model AppLinkMember is TrackedResource<AppLinkMemberProperties> {
-  ...ResourceNameParameter<AppLinkMember>;
+  ...ResourceNameParameter<AppLinkMember, NamePattern = "^[a-zA-Z0-9-]{1,63}$">;
 }
+
+@@minLength(AppLinkMember.name, 1);
+@@maxLength(AppLinkMember.name, 63);
 
 @doc("AppLink Member properties")
 model AppLinkMemberProperties {
