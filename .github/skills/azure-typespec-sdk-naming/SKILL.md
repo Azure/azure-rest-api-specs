@@ -1,6 +1,6 @@
 ---
 name: azure-typespec-sdk-naming
-description: 'Apply shared SDK naming guidance during TypeSpec authoring, customization, and read-only review. WHEN: "plan SDK names", "check TypeSpec SDK naming", "review SDK naming conventions", "fix naming in client.tsp", "add a language-scoped clientName override". Covers C# management and Go naming conventions.'
+description: 'Apply shared SDK naming guidance during TypeSpec authoring, customization, and read-only review. WHEN: "plan SDK names", "check TypeSpec SDK naming", "review SDK naming conventions", "fix naming in client.tsp", "add a language-scoped clientName override". Covers C# management, Go, and Java data-plane naming conventions.'
 license: MIT
 metadata:
   version: "1.0.0"

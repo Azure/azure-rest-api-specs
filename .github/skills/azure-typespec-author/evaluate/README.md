@@ -132,6 +132,8 @@ with the file's numeric ID. Replace the smoke stimulus in each mode you want to 
 a real case, keeping its `mode` tag. To backfill an existing eval, copy only the missing
 mode blocks and replace `CASE_ID`.
 
+Java naming cases `010001` through `010008` run in forced mode in the same `azsdk-mcp` environment and `naming-forced` suite, using `gpt-6.2-sol` for the agent and the prompt grader. Case `010006` invokes the shared naming skill directly for a naming-only `client.tsp` review; the other cases run through `azure-typespec-author` and the shared naming skill. They cover data-plane acronyms, shipped names in a migration, generic and `java.lang` type names, booleans and timestamps, enum members and long-running operations, unscoped overrides, a duration companion mapping, and the ARM boundary of the data-plane profile.
+
 ### Local forced smoke test
 
 Use these commands for the usual local check. Use forced mode only for this remediation work:

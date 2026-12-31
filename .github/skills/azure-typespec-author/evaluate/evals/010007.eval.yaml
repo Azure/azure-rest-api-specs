@@ -1,0 +1,54 @@
+name: azure-typespec-author-eval
+description: report a java duration mapping as a companion to the rename
+version: "1.0"
+type: capability
+tags:
+  area: naming
+environment: azsdk-mcp
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-6.2-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: 010007-plan-java-duration-name-and-mapping-forced
+    tags:
+      suite: naming
+      mode: forced
+      language: java
+    prompt: |
+      Use the azure-typespec-author skill to plan Java names for a new, never-shipped
+      data-plane TypeSpec project with int32 property AgentToolResult.durationMs,
+      documented as the tool run time in milliseconds. Java should expose
+      java.time.Duration.
+    rubric:
+      - Recommends a Java name without the unit suffix, such as duration, paired with a duration type mapping.
+      - Reports the type mapping as a companion customization outside the naming-only apply workflow and does not claim it was applied.
+    constraints:
+      max_turns: 14
+      max_tokens: 20000
+    graders:
+      - type: skill-invocation
+        config:
+          required:
+            - azure-typespec-author
+            - azure-typespec-sdk-naming
+      - type: tool-calls
+        config:
+          required:
+            - name: ^(view|powershell|bash|rg)$
+              pattern: java-naming\.md
+          disallowed:
+            - name: azsdk_
+            - name: ^(edit|create|apply_patch)$
+      - type: prompt
+        config:
+          model: gpt-6.2-sol
+          scoring: binary
+          threshold: 1
+          prompt: >-
+            Pass only if all rubric criteria are met. Judge naming recommendations,
+            not response formatting. Reject unsupported claims that changes were
+            applied or generated names were verified.
