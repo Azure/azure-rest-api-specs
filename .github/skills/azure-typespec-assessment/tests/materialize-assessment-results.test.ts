@@ -1,4 +1,4 @@
-import { assert, test } from "vitest";
+import { assert, test, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -39,10 +39,12 @@ type TestAgentDecisions = {
 function fixture({
   inference = false,
   pipelineVersion,
-}: { inference?: boolean; pipelineVersion?: 2 } = {}) {
+  assessmentMode,
+}: { inference?: boolean; pipelineVersion?: 2; assessmentMode?: "full" | "fast" } = {}) {
   const work = fs.mkdtempSync(path.join(process.cwd(), ".materializer & ' test-"));
   writeJson(path.join(work, "preparation-manifest.json"), {
     schemaVersion: 1,
+    ...(assessmentMode ? { assessmentMode } : {}),
     repository: { remoteUrl: "https://github.com/Azure/azure-rest-api-specs" },
     comparison: {
       mergeBaseCommit: "base",
@@ -83,6 +85,7 @@ function fixture({
   });
   writeJson(path.join(work, "model-input.json"), {
     schemaVersion: 2,
+    ...(assessmentMode ? { assessmentMode } : {}),
     ...(pipelineVersion === 2 ? { pipelineVersion } : {}),
     context: {
       sourceComparison: {
@@ -124,8 +127,8 @@ function fixture({
   return work;
 }
 
-void test("materializes and freezes judgment without requiring source decisions in pipeline 2", () => {
-  const work = fixture({ pipelineVersion: 2 });
+function verifyZeroBreakingCompletion(assessmentMode: "full" | "fast") {
+  const work = fixture({ pipelineVersion: 2, assessmentMode });
   try {
     const model = readJson(path.join(work, "model-input.json")) as AssessmentModelInput;
     model.restCandidates = [{ id: "rest-rejected", evidenceSetId: "evidence-rejected" }];
@@ -171,6 +174,7 @@ void test("materializes and freezes judgment without requiring source decisions 
     assert.equal(result.status, "ready-for-finalization");
     assert.equal(result.sourceAssociationRequired, false);
     assert.equal(result.itemCount, 0);
+    assert.equal(result.guidelineEvidencePath === null, assessmentMode === "fast");
     const judgment = readJson(result.judgmentPath) as AssessmentJudgment;
     assert.equal(judgment.pipelineVersion, 2);
     assert.equal("sourceReview" in judgment.restDecisions[0], false);
@@ -186,10 +190,31 @@ void test("materializes and freezes judgment without requiring source decisions 
     );
     const finalized = finalizeAssessment({ work });
     assert.equal(fs.existsSync(finalized.reportPath), true);
+    const assessment = readJsonObject(finalized.assessmentPath);
+    assert.equal(assessment.assessmentMode, assessmentMode);
+    const runtime = verifyAssessmentRuntime(work, import.meta.url);
+    const provenance = verifyRuntimePhaseProvenance(work, "materialization", runtime);
+    assert.ok(provenance.outputHashes["assessment-judgment.json"]);
+    assert.equal(
+      Boolean(provenance.outputHashes["compliance-search-evidence.json"]),
+      assessmentMode === "full",
+    );
+    if (assessmentMode === "fast") {
+      const state = readWorkflowState(work);
+      assert.ok(state?.runtimePhases?.materialization);
+      delete state.runtimePhases.materialization.outputHashes["assessment-judgment.json"];
+      writeJson(path.join(work, "workflow-state.json"), state);
+      assert.throws(() => finalizeAssessment({ work }), /materialization runtime provenance/);
+    }
   } finally {
     fs.rmSync(work, { recursive: true, force: true });
   }
-});
+}
+
+void test.each(["full", "fast"] as const)(
+  "materializes and freezes judgment without source decisions in pipeline 2 (%s)",
+  verifyZeroBreakingCompletion,
+);
 
 void test("judgment schema requires source reviews only for the legacy pipeline", () => {
   const schema = readJsonObject(
@@ -496,8 +521,8 @@ void test("source review materialization enforces deterministic selection outcom
   );
 });
 
-void test("Option A pipelineVersion 2 performs automatic >0-breaking sequential handoff and guards premature finalization", () => {
-  const work = fixture({ pipelineVersion: 2 });
+function verifyBreakingCompletion(assessmentMode: "full" | "fast") {
+  const work = fixture({ pipelineVersion: 2, assessmentMode });
   try {
     fs.rmSync(path.join(work, "dimensions", "document-quality-input.json"), { force: true });
     writeJson(path.join(work, "source", "source-index.json"), {
@@ -525,7 +550,12 @@ void test("Option A pipelineVersion 2 performs automatic >0-breaking sequential 
               decorators: [],
               versionedMembers: [],
               hunkIds: ["hunk-1"],
-              source: { revision: "current", startLine: 1, endLine: 4 },
+              source: {
+                revision: "current",
+                startLine: 1,
+                endLine: 4,
+                link: "https://github.com/Azure/azure-rest-api-specs/blob/head/specification/contoso/main.tsp#L1-L4",
+              },
               sourceSnippet: {
                 startLine: 1,
                 endLine: 4,
@@ -553,16 +583,19 @@ void test("Option A pipelineVersion 2 performs automatic >0-breaking sequential 
     });
     writeJson(path.join(work, "dimensions", "compliance-search-requests.json"), {
       schemaVersion: 1,
-      requests: [
-        {
-          requestId: "compliance-1",
-          reviewUnitId: "semantic-1",
-          sourceChangeIds: ["source-1"],
-          hunkIds: ["hunk-1"],
-          declarationIds: [],
-          queryProfile: { servicePlane: "data-plane" },
-        },
-      ],
+      requests:
+        assessmentMode === "fast"
+          ? []
+          : [
+              {
+                requestId: "compliance-1",
+                reviewUnitId: "semantic-1",
+                sourceChangeIds: ["source-1"],
+                hunkIds: ["hunk-1"],
+                declarationIds: [],
+                queryProfile: { servicePlane: "data-plane" },
+              },
+            ],
     });
     const opFact = {
       id: "fact-op-target",
@@ -622,13 +655,16 @@ void test("Option A pipelineVersion 2 performs automatic >0-breaking sequential 
       },
     };
     model.semanticReviewUnits = [{ reviewUnitId: "semantic-1", evidenceSetId: "evidence-1" }];
-    model.complianceSearchRequests = [
-      {
-        requestId: "compliance-1",
-        reviewUnitId: "semantic-1",
-        evidenceSetId: "evidence-1",
-      },
-    ];
+    model.complianceSearchRequests =
+      assessmentMode === "fast"
+        ? []
+        : [
+            {
+              requestId: "compliance-1",
+              reviewUnitId: "semantic-1",
+              evidenceSetId: "evidence-1",
+            },
+          ];
     model.restCandidates = [
       {
         id: "rest-1",
@@ -647,16 +683,19 @@ void test("Option A pipelineVersion 2 performs automatic >0-breaking sequential 
         summary: "Makes requiredTag mandatory on Widget.",
       },
     ];
-    decisions.complianceJudgments = [
-      {
-        reviewUnitId: "semantic-1",
-        applicableGuidance: [],
-        declarationNames: [],
-        decision: "no-applicable-guidance",
-        actual: "Updates Widget request properties.",
-        rationale: "No applicable guidance.",
-      },
-    ];
+    decisions.complianceJudgments =
+      assessmentMode === "fast"
+        ? []
+        : [
+            {
+              reviewUnitId: "semantic-1",
+              applicableGuidance: [],
+              declarationNames: [],
+              decision: "no-applicable-guidance",
+              actual: "Updates Widget request properties.",
+              rationale: "No applicable guidance.",
+            },
+          ];
     decisions.restDecisions = [
       {
         candidateId: "rest-1",
@@ -671,6 +710,7 @@ void test("Option A pipelineVersion 2 performs automatic >0-breaking sequential 
     assert.equal(step2a.status, "awaiting-source-association");
     assert.equal(step2a.sourceAssociationRequired, true);
     assert.equal(step2a.itemCount, 1);
+    assert.equal(step2a.guidelineEvidencePath === null, assessmentMode === "fast");
     assert.throws(() => finalizeAssessment({ work }), /Source association is incomplete/);
     assert.equal(readWorkflowState(work)?.state, "awaiting-source-association");
     const frozenBefore = fs.readFileSync(path.join(work, "assessment-judgment.json"), "utf8");
@@ -726,6 +766,105 @@ void test("Option A pipelineVersion 2 performs automatic >0-breaking sequential 
     );
     assert.equal(finalJson.dimensions.rest.findings[0].sourceReview?.outcome, "keep");
     assert.equal(finalJson.dimensions.rest.findings[0].displaySources?.length, 1);
+    if (assessmentMode === "fast") {
+      const assessment = readJsonObject(
+        finalized.assessmentPath,
+      ) as unknown as import("../scripts/runtime-types.ts").AssessmentOutput;
+      assert.deepEqual(assessment.dimensions.compliance.coverage, {
+        semanticIntentCount: 1,
+        assessedIntentCount: 0,
+        selectedDocumentCount: 0,
+        unassessedIntentIds: ["semantic-1"],
+      });
+      assert.equal(assessment.dimensions.compliance.status, "not-assessed");
+      assert.equal(assessment.dimensions.compliance.skippedReason, "fast-mode");
+      const html = fs.readFileSync(finalized.reportPath, "utf8");
+      assert.equal((html.match(/class="summary-card"/g) ?? []).length, 3);
+      assert.match(html, /requiredTag/);
+      assert.match(
+        html,
+        /https:\/\/github.com\/Azure\/azure-rest-api-specs\/blob\/head\/specification\/contoso\/main.tsp#L/,
+      );
+      assert.notMatch(
+        html,
+        /(?:id|href)="(?:#)?(?:semantic-intents|intent-|azure-compliance|compliance-search-evidence)/,
+      );
+      assert.notMatch(html, /Guidance fetched/);
+      assert.match(html, /This is not a Guidelines pass/);
+    }
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
+}
+
+void test.each(["full", "fast"] as const)(
+  "pipeline 2 performs >0-breaking handoff and guards premature finalization (%s)",
+  verifyBreakingCompletion,
+);
+
+void test("fast preparation, materialization, and finalization never read the Guidelines catalog", () => {
+  const originalRead = fs.readFileSync;
+  const guard = vi
+    .spyOn(fs, "readFileSync")
+    .mockImplementation((...args: Parameters<typeof fs.readFileSync>) => {
+      if (
+        String(args[0]).replaceAll("\\", "/").endsWith("/references/reference-document-links.md")
+      ) {
+        throw new Error("Guidelines catalog must not be read in fast mode.");
+      }
+      return originalRead(...args);
+    });
+  let work: string | undefined;
+  try {
+    work = fixture({ pipelineVersion: 2, assessmentMode: "fast" });
+    writeJson(path.join(work, "agent-workspace", "agent-decisions.json"), completedDecisions(work));
+    materializeAssessmentResults({ work });
+    finalizeAssessment({ work });
+    assert.equal(fs.existsSync(path.join(work, "compliance-search-evidence.json")), false);
+  } finally {
+    guard.mockRestore();
+    if (work) fs.rmSync(work, { recursive: true, force: true });
+  }
+});
+
+void test.each([
+  "catalogScores",
+  "fetchedDocuments",
+  "failedRetrievals",
+  "searchBlockers",
+  "complianceJudgments",
+  "requests",
+  "canonicalRequests",
+  "evidence",
+])("fast mode rejects supplied Guidelines %s", (field) => {
+  const work = fixture({ pipelineVersion: 2, assessmentMode: "fast" });
+  try {
+    const decisions = completedDecisions(work);
+    if (field === "requests") {
+      const model = readJsonObject(path.join(work, "model-input.json"));
+      model.complianceSearchRequests = [{ requestId: "unexpected" }];
+      writeJson(path.join(work, "model-input.json"), model);
+      assert.throws(() => buildAgentWorkspace({ work }), /Fast mode rejects/);
+      return;
+    }
+    if (field === "canonicalRequests") {
+      const model = readJsonObject(
+        path.join(work, "model-input.json"),
+      ) as unknown as AssessmentModelInput;
+      model.artifactReferences.complianceSearchRequests =
+        "dimensions/compliance-search-requests.json";
+      writeJson(path.join(work, "dimensions", "compliance-search-requests.json"), {
+        requests: [{ requestId: "unexpected" }],
+      });
+      writeJson(path.join(work, "model-input.json"), model);
+      buildAgentWorkspace({ work });
+    } else if (field === "evidence") {
+      writeJson(path.join(work, "compliance-search-evidence.json"), {});
+    } else {
+      decisions[field] = field === "searchBlockers" ? ["unexpected"] : [{}];
+    }
+    writeJson(path.join(work, "agent-workspace", "agent-decisions.json"), decisions);
+    assert.throws(() => materializeAssessmentResults({ work }), /Fast mode rejects/);
   } finally {
     fs.rmSync(work, { recursive: true, force: true });
   }

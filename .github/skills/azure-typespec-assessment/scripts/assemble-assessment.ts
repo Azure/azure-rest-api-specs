@@ -1,6 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
+  assertNoFastGuidelines,
+  resolveAssessmentMode,
+  skippedGuidelines,
+} from "./assessment-mode.ts";
+import {
   deriveSafety,
   dimensionCompatibility,
   restContractIdentity,
@@ -993,6 +998,27 @@ export function assembleAssessment({
   const modelInput: Partial<AssessmentModelInput> = fs.existsSync(modelInputPath)
     ? readJsonObject(modelInputPath)
     : {};
+  const assessmentMode = resolveAssessmentMode(manifest.assessmentMode);
+  if (resolveAssessmentMode(modelInput.assessmentMode) !== assessmentMode) {
+    throw new Error("Assessment mode differs between preparation manifest and model input.");
+  }
+  if (assessmentMode === "fast") {
+    const requestsPath = path.join(
+      work,
+      modelInput.artifactReferences?.complianceSearchRequests ??
+        "dimensions/compliance-search-requests.json",
+    );
+    assertNoFastGuidelines({
+      requests: modelInput.complianceSearchRequests,
+      canonicalRequests: fs.existsSync(requestsPath)
+        ? readJsonObject(requestsPath).requests
+        : undefined,
+      decisions: answer.complianceDecisions,
+      evidence: fs.existsSync(path.join(work, "compliance-search-evidence.json"))
+        ? true
+        : undefined,
+    });
+  }
   let sourceAssociationResult: SourceAssociationResult | undefined;
   if (modelInput.pipelineVersion === 2) {
     if (answer.pipelineVersion !== 2)
@@ -1344,52 +1370,55 @@ export function assembleAssessment({
       ...inferenceBlockers.filter((blocker) => blocker.allowedDimensions.includes("downstream")),
     ],
   };
-  const complianceDimension = hasComplianceInput
-    ? assembleCompliance({
-        requests: complianceRequests,
-        evidence: complianceEvidence as ComplianceSearchEvidence,
-        decisions: answer.complianceDecisions,
-        sourceChanges: sourceIndex.sourceChanges,
-        initialBlockers:
-          semantic.status === "blocked"
-            ? semantic.blockers.length
-              ? semantic.blockers
-              : ["semantic-analysis-blocked: Azure Guidelines requires Semantic intents."]
-            : [],
-      })
-    : hasComplianceContract
-      ? {
-          status: "passed",
-          summary: "No assessed Semantic intents require Azure Guidelines review.",
-          coverage: {
-            semanticIntentCount: 0,
-            assessedIntentCount: 0,
-            selectedDocumentCount: 0,
-            unassessedIntentIds: [],
-          },
-          intentAssessments: [],
-          findings: [],
-          retrievalFailures: [],
-          blockers: [],
-        }
-      : {
-          status: "not-assessed",
-          summary: "Azure Guidelines search input was not available.",
-          coverage: {
-            semanticIntentCount: 0,
-            assessedIntentCount: 0,
-            selectedDocumentCount: 0,
-            unassessedIntentIds: [],
-          },
-          intentAssessments: [],
-          findings: [],
-          retrievalFailures: [],
-          blockers: [
-            {
-              message: "compliance-search-input-missing: rerun deterministic analysis.",
-            },
-          ],
-        };
+  const complianceDimension =
+    assessmentMode === "fast"
+      ? skippedGuidelines(assessedSemanticIntentIds)
+      : hasComplianceInput
+        ? assembleCompliance({
+            requests: complianceRequests,
+            evidence: complianceEvidence as ComplianceSearchEvidence,
+            decisions: answer.complianceDecisions,
+            sourceChanges: sourceIndex.sourceChanges,
+            initialBlockers:
+              semantic.status === "blocked"
+                ? semantic.blockers.length
+                  ? semantic.blockers
+                  : ["semantic-analysis-blocked: Azure Guidelines requires Semantic intents."]
+                : [],
+          })
+        : hasComplianceContract
+          ? {
+              status: "passed",
+              summary: "No assessed Semantic intents require Azure Guidelines review.",
+              coverage: {
+                semanticIntentCount: 0,
+                assessedIntentCount: 0,
+                selectedDocumentCount: 0,
+                unassessedIntentIds: [],
+              },
+              intentAssessments: [],
+              findings: [],
+              retrievalFailures: [],
+              blockers: [],
+            }
+          : {
+              status: "not-assessed",
+              summary: "Azure Guidelines search input was not available.",
+              coverage: {
+                semanticIntentCount: 0,
+                assessedIntentCount: 0,
+                selectedDocumentCount: 0,
+                unassessedIntentIds: [],
+              },
+              intentAssessments: [],
+              findings: [],
+              retrievalFailures: [],
+              blockers: [
+                {
+                  message: "compliance-search-input-missing: rerun deterministic analysis.",
+                },
+              ],
+            };
   const documentQualityPath = path.join(work, DOCUMENT_QUALITY_ARTIFACT);
   const documentQualityDimension = assembleDocumentQuality({
     input: fs.existsSync(documentQualityPath)
@@ -1403,6 +1432,7 @@ export function assembleAssessment({
   });
   return {
     schemaVersion: 1,
+    assessmentMode,
     generatedAt: new Date().toISOString(),
     title: `TypeSpec assessment: ${manifest.projects.map((project) => project.path).join(", ")}`,
     repository: manifest.repository,

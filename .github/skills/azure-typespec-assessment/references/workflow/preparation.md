@@ -66,7 +66,7 @@ blockers. A true new project has no prior contract, which is not the same as an
 unavailable head projection.
 
 Reuse target-only Semantic analysis with the real base-to-head TypeSpec source
-diff. Continue Azure Guidelines and compiler-driven Documentation Completeness
+diff. Continue Azure Guidelines (full mode only) and compiler-driven Documentation Completeness
 when their own evidence is ready. Missing before artifacts must not imply
 historical operation absence or compatibility. REST/downstream skip candidates
 and inference for this project and report not-assessed/unknown/blocked; safety
@@ -74,6 +74,13 @@ remains limited to these two dimensions. Mixed projects retain available
 comparisons and findings, while missing-baseline hunks cannot become no-impact.
 
 ## Commands
+
+The coordinator accepts `--assessment-mode full|fast` (default `full`).
+Pass `--assessment-mode fast` for an explicitly requested fast assessment.
+Invalid modes fail before output creation or Git resolution. The manifest,
+bounded model input, agent index, no-change/blocked outputs and final assessment
+retain the mode. Fast omits Guidelines work, not source comparison, compiler
+evidence, inference, source association or Documentation Completeness.
 
 The coordinator verifies and, when necessary, installs the skill's own locked
 dependencies before loading the assessment implementation. Do not run a

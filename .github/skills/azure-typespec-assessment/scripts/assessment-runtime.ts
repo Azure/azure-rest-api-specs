@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isRecord, readJsonObject } from "./cli.ts";
+import { resolveAssessmentMode, type AssessmentMode } from "./assessment-mode.ts";
 import {
   hashArtifacts,
   normalizeWorkRelativePath,
@@ -45,14 +46,18 @@ export class AssessmentRuntimeError extends Error {
   }
 }
 
-export function captureAssessmentRuntime(metaUrl: string): AssessmentRuntime {
+export function captureAssessmentRuntime(
+  metaUrl: string,
+  mode: AssessmentMode = "full",
+): AssessmentRuntime {
   const root = fs.realpathSync(path.resolve(path.dirname(fileURLToPath(metaUrl)), ".."));
   // Only assessment code, schemas, presentation assets, and the guidance catalog are pinned.
   const files = fs
     .readdirSync(path.join(root, "scripts"), { withFileTypes: true })
     .filter((entry) => entry.isFile() && /\.(?:ts|json|css)$/.test(entry.name))
     .map((entry) => `scripts/${entry.name}`);
-  files.push("package.json", "references/reference-document-links.md");
+  files.push("package.json");
+  if (mode === "full") files.push("references/reference-document-links.md");
   return {
     schemaVersion: 1,
     root,
@@ -107,7 +112,7 @@ export function verifyAssessmentRuntime(work: string, metaUrl: string): Assessme
   const index = readJsonObject(indexFile);
   let actual: AssessmentRuntime;
   try {
-    actual = captureAssessmentRuntime(metaUrl);
+    actual = captureAssessmentRuntime(metaUrl, resolveAssessmentMode(index.assessmentMode));
   } catch (error) {
     throw new AssessmentRuntimeError(
       `Cannot fingerprint the executing runtime: ${error instanceof Error ? error.message : String(error)}`,
@@ -173,7 +178,7 @@ function requiredMaterializationInputs(work: string): string[] {
   return [AGENT_INDEX_FILE, decisionsFile];
 }
 
-function requiredMaterializationOutputs(work: string): string[] {
+function requiredMaterializationOutputs(work: string, runtime: AssessmentRuntime): string[] {
   const outputs = ["assessment-judgment.json", "compliance-search-evidence.json"];
   try {
     const indexFile = resolveWorkPath(work, AGENT_INDEX_FILE);
@@ -183,6 +188,10 @@ function requiredMaterializationOutputs(work: string): string[] {
       const materialized = isRecord(requiredOutputs?.materialized)
         ? requiredOutputs.materialized
         : undefined;
+      if (index.assessmentMode === "fast" && materialized?.guidelineEvidence === null) {
+        verifyRuntimePhaseProvenance(work, "preparation", runtime);
+        outputs.splice(outputs.indexOf("compliance-search-evidence.json"), 1);
+      }
       if (typeof materialized?.inference === "string" && materialized.inference.trim()) {
         outputs.push(normalizeWorkRelativePath(work, materialized.inference));
       }
@@ -203,7 +212,7 @@ export function verifyRuntimePhaseProvenance(
   const value = readWorkflowState(work)?.runtimePhases?.[phase];
   const requiredInputs = phase === "materialization" ? requiredMaterializationInputs(work) : [];
   const requiredOutputs =
-    phase === "preparation" ? [AGENT_INDEX_FILE] : requiredMaterializationOutputs(work);
+    phase === "preparation" ? [AGENT_INDEX_FILE] : requiredMaterializationOutputs(work, runtime);
   if (
     !value ||
     value.schemaVersion !== 1 ||

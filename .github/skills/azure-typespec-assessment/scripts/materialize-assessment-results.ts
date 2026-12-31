@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { assertNoFastGuidelines, resolveAssessmentMode } from "./assessment-mode.ts";
 import {
   AssessmentRuntimeError,
   createRuntimePhaseProvenance,
@@ -78,6 +79,7 @@ type MaterializedComplianceDocument = Omit<ComplianceDocument, "guidance"> & {
   })[];
 };
 type AgentIndex = {
+  assessmentMode?: import("./assessment-mode.ts").AssessmentMode;
   input?: {
     path?: string;
   };
@@ -93,7 +95,7 @@ type AgentIndex = {
     agentDecisions?: string;
     materialized?: {
       inference?: string | null;
-      guidelineEvidence?: string;
+      guidelineEvidence?: string | null;
       judgment?: string;
     };
     schemas?: {
@@ -1218,6 +1220,10 @@ function assertSearchEvidence(
 }
 
 function validateIndexCoverage(index: AgentIndex, modelInput: AssessmentModelInput) {
+  const assessmentMode = resolveAssessmentMode(modelInput.assessmentMode);
+  if (resolveAssessmentMode(index.assessmentMode) !== assessmentMode) {
+    throw new Error("Agent index assessment mode does not match model input.");
+  }
   if (index.input?.path !== "model-input.json") {
     throw new Error("Agent index must reference canonical model-input.json.");
   }
@@ -1256,7 +1262,8 @@ function validateIndexCoverage(index: AgentIndex, modelInput: AssessmentModelInp
     index.requiredOutputs?.agentDecisions !== DECISIONS_FILE ||
     index.requiredOutputs?.materialized?.inference !==
       (modelInput.inferenceRequests.length ? "inference.json" : null) ||
-    index.requiredOutputs?.materialized?.guidelineEvidence !== "compliance-search-evidence.json" ||
+    index.requiredOutputs?.materialized?.guidelineEvidence !==
+      (assessmentMode === "fast" ? null : "compliance-search-evidence.json") ||
     index.requiredOutputs?.materialized?.judgment !== "assessment-judgment.json" ||
     index.requiredOutputs?.schemas?.agentDecisions !== "scripts/agent-decisions.schema.json" ||
     index.materialization?.script !== "scripts/materialize-assessment-results.ts"
@@ -1365,9 +1372,11 @@ export function materializeAssessmentResults({
       resolveWorkPath(root, index.input.path),
     ) as AssessmentModelInput;
     validateIndexCoverage(index, modelInput);
+    const fast = resolveAssessmentMode(modelInput.assessmentMode) === "fast";
 
     const artifacts: Map<string, Record<string, unknown>> = new Map();
     for (const relativePath of Object.values(modelInput.artifactReferences ?? {})) {
+      if (relativePath === undefined) continue;
       artifacts.set(
         relativePath.replaceAll("\\", "/"),
         readJsonObject(resolveWorkPath(root, relativePath)),
@@ -1377,11 +1386,32 @@ export function materializeAssessmentResults({
     const materializationInputs = hashArtifacts(root, [INDEX_FILE, normalizedDecisionsPath]);
     const agentDecisions = readJsonObject(resolveWorkPath(root, normalizedDecisionsPath));
     validateCompactDecisions(agentDecisions);
+    if (fast) {
+      const requestPath = resolveWorkPath(
+        root,
+        modelInput.artifactReferences.complianceSearchRequests ??
+          "dimensions/compliance-search-requests.json",
+      );
+      assertNoFastGuidelines({
+        requests: modelInput.complianceSearchRequests,
+        canonicalRequests: fs.existsSync(requestPath)
+          ? readJsonObject(requestPath).requests
+          : undefined,
+        catalogScores: agentDecisions.catalogScores,
+        fetchedDocuments: agentDecisions.fetchedDocuments,
+        failedRetrievals: agentDecisions.failedRetrievals,
+        searchBlockers: agentDecisions.searchBlockers,
+        complianceJudgments: agentDecisions.complianceJudgments,
+        evidence: fs.existsSync(resolveWorkPath(root, "compliance-search-evidence.json"))
+          ? true
+          : undefined,
+      });
+    }
     if ((agentDecisions.schemaVersion === 2) !== (modelInput.pipelineVersion === 2)) {
       throw new Error("Agent decisions pipeline does not match the canonical model input.");
     }
     const requests = canonicalRequests(modelInput, artifacts);
-    const catalog = readComplianceCatalog();
+    const catalog = fast ? [] : readComplianceCatalog();
     const sourceArtifact = modelInput.artifactReferences?.sourceIndex ?? "source/source-index.json";
     const rawSourceChanges = artifacts.get(sourceArtifact.replaceAll("\\", "/"))?.sourceChanges;
     requireArray(rawSourceChanges, "Canonical source changes");
@@ -1402,12 +1432,13 @@ export function materializeAssessmentResults({
             candidates,
             sourceChanges,
           );
-    const { evidence, catalogById, fetchedById } = materializeSearch(
-      agentDecisions,
-      requests,
-      catalog,
-      resolvedDeclarations,
-    );
+    const { evidence, catalogById, fetchedById } = fast
+      ? {
+          evidence: undefined,
+          catalogById: new Map<string, CatalogEntry>(),
+          fetchedById: new Map<string, MaterializedComplianceDocument>(),
+        }
+      : materializeSearch(agentDecisions, requests, catalog, resolvedDeclarations);
     const judgment = materializeJudgment(
       agentDecisions,
       modelInput,
@@ -1418,7 +1449,7 @@ export function materializeAssessmentResults({
       resolvedDeclarations,
       sourceReviews,
     );
-    if (requests.length) {
+    if (requests.length && evidence) {
       assertSearchEvidence(evidence);
       assembleCompliance({
         requests,
@@ -1476,7 +1507,7 @@ export function materializeAssessmentResults({
         artifacts: {
           ...(workflowState?.artifacts ?? {}),
           inference: inference ? "inference.json" : null,
-          guidelineEvidence: "compliance-search-evidence.json",
+          guidelineEvidence: fast ? null : "compliance-search-evidence.json",
           judgment: "assessment-judgment.json",
           agentDecisions: normalizedDecisionsPath,
         },
@@ -1500,7 +1531,9 @@ export function materializeAssessmentResults({
             decisionsPath: handoff.decisionsPath,
             draftPath: handoff.draftPath,
             inferencePath: inference ? resolveWorkPath(root, "inference.json") : null,
-            guidelineEvidencePath: resolveWorkPath(root, "compliance-search-evidence.json"),
+            guidelineEvidencePath: fast
+              ? null
+              : resolveWorkPath(root, "compliance-search-evidence.json"),
             judgmentPath: resolveWorkPath(root, "assessment-judgment.json"),
             materializationMs,
             outputBytes,
@@ -1511,7 +1544,9 @@ export function materializeAssessmentResults({
             itemCount: 0,
             sourceAssociationPath: handoff.outputPath,
             inferencePath: inference ? resolveWorkPath(root, "inference.json") : null,
-            guidelineEvidencePath: resolveWorkPath(root, "compliance-search-evidence.json"),
+            guidelineEvidencePath: fast
+              ? null
+              : resolveWorkPath(root, "compliance-search-evidence.json"),
             judgmentPath: resolveWorkPath(root, "assessment-judgment.json"),
             materializationMs,
             outputBytes,
@@ -1522,7 +1557,7 @@ export function materializeAssessmentResults({
       sourceAssociationRequired: false as const,
       itemCount: 0,
       inferencePath: inference ? resolveWorkPath(root, "inference.json") : null,
-      guidelineEvidencePath: resolveWorkPath(root, "compliance-search-evidence.json"),
+      guidelineEvidencePath: fast ? null : resolveWorkPath(root, "compliance-search-evidence.json"),
       judgmentPath: resolveWorkPath(root, "assessment-judgment.json"),
       materializationMs,
       outputBytes,

@@ -38,6 +38,15 @@ validated report.
 
 ## Results
 
+Full mode is the default. To request a faster assessment, ask for **fast mode**
+or add `--assessment-mode fast` to the coordinator command. Fast retains REST
+and downstream SDK compatibility, compiler-derived Documentation Completeness,
+internal semantic analysis, inference, and source association. It skips all
+Azure Guidelines work and evidence. Its report shows only the three assessed
+dimensions with direct TypeSpec source links and an explicit omission notice.
+Guidelines are **not assessed**, never passed. Use `--assessment-mode full`
+for the complete Guidelines workflow.
+
 The agent starts a local-only report server after rendering and returns a
 clickable `http://127.0.0.1:<port>/assessment.html` link. Keep the assessment
 session running while viewing the report. Structured results remain available
