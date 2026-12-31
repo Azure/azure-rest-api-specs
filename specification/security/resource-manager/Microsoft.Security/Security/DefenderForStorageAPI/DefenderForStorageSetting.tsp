@@ -112,6 +112,7 @@ alias DefenderForStorageMalwareScansOps = Azure.ResourceManager.Legacy.Extension
 /**
  * Manages Defender for Storage settings and malware scans.
  */
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations(#{ omitTags: true })
 interface DefenderForStorageSettings {
   /**

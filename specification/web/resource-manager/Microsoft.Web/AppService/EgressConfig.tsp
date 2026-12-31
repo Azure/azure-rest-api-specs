@@ -259,6 +259,7 @@ interface EgressConfigOps
       ResourceName = "EgressConfig"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @added(Versions.v2026_09_01)
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
@@ -334,6 +335,7 @@ interface EgressConfigSlotOps
       ResourceName = "EgressConfigSlot"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @added(Versions.v2026_09_01)
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })

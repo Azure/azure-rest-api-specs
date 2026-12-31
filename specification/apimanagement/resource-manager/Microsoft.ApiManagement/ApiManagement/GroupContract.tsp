@@ -152,6 +152,7 @@ alias WorkspaceGroupUserOps = Azure.ResourceManager.Legacy.RoutedOperations<
   }
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface GroupContracts {
   /**
@@ -404,6 +405,7 @@ interface WorkspaceGroupOps
       ResourceName = "ServiceWorkspaceGroup"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface WorkspaceGroup {
   /**

@@ -60,6 +60,7 @@ alias JobExecutionOps = Azure.ResourceManager.Legacy.LegacyOperations<
   ResourceName = "SqlServerJobExecution"
 >;
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
 @armResourceOperations
 @Azure.ResourceManager.Legacy.feature(Features.JobExecutions)

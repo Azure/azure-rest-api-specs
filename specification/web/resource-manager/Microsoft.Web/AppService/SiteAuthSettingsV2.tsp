@@ -55,6 +55,7 @@ interface SiteAuthSettingsV2Ops
       ResourceName = "WebSiteAuthSettingsV2"
     > {}
 
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Back compat: Legacy resource defines PUT without a DELETE operation."
 @tag("WebApps")
 @armResourceOperations(#{ omitTags: true })
 interface SiteAuthSettingsV2s {
