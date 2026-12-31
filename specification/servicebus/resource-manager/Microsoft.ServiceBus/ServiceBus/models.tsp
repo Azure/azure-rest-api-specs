@@ -34,12 +34,16 @@ union CreatedByType {
  */
 union TlsVersion {
   string,
+
   /** TLS 1.0. For API version 2026-01-01 and later, requests with this value are accepted for compatibility and normalized to '1.2'. */
   `1.0`: "1.0",
+
   /** TLS 1.1. For API version 2026-01-01 and later, requests with this value are accepted for compatibility and normalized to '1.2'. */
   `1.1`: "1.1",
+
   /** TLS 1.2. */
   `1.2`: "1.2",
+
   /** TLS 1.3. */
   `1.3`: "1.3",
 }
