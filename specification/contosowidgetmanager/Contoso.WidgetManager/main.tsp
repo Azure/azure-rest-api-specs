@@ -22,6 +22,9 @@ enum Versions {
 
   @doc("The 2022-12-01 version.")
   v2022_12_01: "2022-12-01",
+
+  @doc("The 2023-01-01-preview version.")
+  v2023_01_01_Preview: "2023-01-01-preview",
 }
 
 @doc("A widget.")
@@ -36,6 +39,7 @@ model WidgetSuite {
   manufacturerId: string;
 
   @doc("The faked shared model.")
+  @removed(Versions.v2023_01_01_Preview)
   sharedModel?: FakedSharedModel;
 }
 
