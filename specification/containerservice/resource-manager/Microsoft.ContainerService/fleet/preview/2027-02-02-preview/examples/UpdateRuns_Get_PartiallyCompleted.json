@@ -1,0 +1,97 @@
+{
+  "operationId": "UpdateRuns_Get",
+  "title": "Gets a partially completed UpdateRun.",
+  "parameters": {
+    "api-version": "2027-02-02-preview",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "rg-fleet",
+    "fleetName": "production-fleet",
+    "updateRunName": "run-1"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-fleet/providers/Microsoft.ContainerService/fleets/production-fleet/updateRuns/run-1",
+        "name": "run-1",
+        "type": "Microsoft.ContainerService/fleets/updateRuns",
+        "properties": {
+          "provisioningState": "Succeeded",
+          "strategy": {
+            "stages": [
+              {
+                "name": "production",
+                "maxAllowedFailures": "1",
+                "groups": [
+                  {
+                    "name": "canary",
+                    "maxAllowedFailures": "1"
+                  }
+                ]
+              }
+            ]
+          },
+          "managedClusterUpdate": {
+            "upgrade": {
+              "type": "Full",
+              "kubernetesVersion": "1.35.0"
+            }
+          },
+          "status": {
+            "status": {
+              "startTime": "2027-02-02T01:00:00Z",
+              "completedTime": "2027-02-02T01:05:00Z",
+              "state": "PartiallyCompleted"
+            },
+            "failureCount": 1,
+            "stages": [
+              {
+                "name": "production",
+                "status": {
+                  "startTime": "2027-02-02T01:00:00Z",
+                  "completedTime": "2027-02-02T01:05:00Z",
+                  "state": "PartiallyCompleted"
+                },
+                "failureCount": 1,
+                "maxAllowedFailures": 1,
+                "groups": [
+                  {
+                    "name": "canary",
+                    "status": {
+                      "startTime": "2027-02-02T01:00:00Z",
+                      "completedTime": "2027-02-02T01:05:00Z",
+                      "state": "PartiallyCompleted"
+                    },
+                    "failureCount": 1,
+                    "maxAllowedFailures": 1,
+                    "members": [
+                      {
+                        "name": "member-one",
+                        "status": {
+                          "startTime": "2027-02-02T01:00:00Z",
+                          "completedTime": "2027-02-02T01:02:00Z",
+                          "state": "Completed"
+                        }
+                      },
+                      {
+                        "name": "member-two",
+                        "status": {
+                          "startTime": "2027-02-02T01:02:00Z",
+                          "completedTime": "2027-02-02T01:05:00Z",
+                          "state": "Failed",
+                          "error": {
+                            "code": "UpgradeFailed",
+                            "message": "The member cluster upgrade failed."
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
