@@ -154,6 +154,9 @@
       "name": "ManagedComputeCapacities"
     },
     {
+      "name": "ManagedComputeCapacityReservations"
+    },
+    {
       "name": "AccountCostControls"
     },
     {
@@ -1037,6 +1040,45 @@
           },
           "List Managed Compute Capacities With Unsupported DataZone Location": {
             "$ref": "./examples/ListManagedComputeCapacitiesWithUnsupportedLocation.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations": {
+      "get": {
+        "operationId": "ManagedComputeCapacityReservations_ListBySubscription",
+        "tags": [
+          "ManagedComputeCapacityReservations"
+        ],
+        "description": "Lists managed compute capacity reservations in a subscription.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ManagedComputeCapacityReservationListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "ListManagedComputeCapacityReservationsBySubscription": {
+            "$ref": "./examples/ListManagedComputeCapacityReservationsBySubscription.json"
           }
         },
         "x-ms-pageable": {
@@ -13717,6 +13759,311 @@
         },
         "x-ms-long-running-operation": true
       }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations": {
+      "get": {
+        "operationId": "ManagedComputeCapacityReservations_ListByResourceGroup",
+        "tags": [
+          "ManagedComputeCapacityReservations"
+        ],
+        "description": "Lists managed compute capacity reservations in a resource group.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ManagedComputeCapacityReservationListResult"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "ListManagedComputeCapacityReservationsByResourceGroup": {
+            "$ref": "./examples/ListManagedComputeCapacityReservationsByResourceGroup.json"
+          }
+        },
+        "x-ms-pageable": {
+          "nextLinkName": "nextLink"
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/managedComputeCapacityReservations/{reservationName}": {
+      "get": {
+        "operationId": "ManagedComputeCapacityReservations_Get",
+        "tags": [
+          "ManagedComputeCapacityReservations"
+        ],
+        "description": "Gets the specified managed compute capacity reservation.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "reservationName",
+            "in": "path",
+            "description": "The name of the managed compute capacity reservation.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ManagedComputeCapacityReservation"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "GetManagedComputeCapacityReservation": {
+            "$ref": "./examples/GetManagedComputeCapacityReservation.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "ManagedComputeCapacityReservations_CreateOrUpdate",
+        "tags": [
+          "ManagedComputeCapacityReservations"
+        ],
+        "description": "Creates or replaces a managed compute capacity reservation.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "reservationName",
+            "in": "path",
+            "description": "The name of the managed compute capacity reservation.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "The managed compute capacity reservation to create or replace.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ManagedComputeCapacityReservation"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'ManagedComputeCapacityReservation' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/ManagedComputeCapacityReservation"
+            }
+          },
+          "201": {
+            "description": "Resource 'ManagedComputeCapacityReservation' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/ManagedComputeCapacityReservation"
+            },
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "description": "A link to the status monitor"
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "CreateOrUpdateManagedComputeCapacityReservation": {
+            "$ref": "./examples/CreateOrUpdateManagedComputeCapacityReservation.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "original-uri",
+          "final-state-schema": "#/definitions/ManagedComputeCapacityReservation"
+        },
+        "x-ms-long-running-operation": true
+      },
+      "patch": {
+        "operationId": "ManagedComputeCapacityReservations_Update",
+        "tags": [
+          "ManagedComputeCapacityReservations"
+        ],
+        "description": "Updates the tags or capacity of the specified managed compute capacity reservation.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "reservationName",
+            "in": "path",
+            "description": "The name of the managed compute capacity reservation.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
+          },
+          {
+            "name": "properties",
+            "in": "body",
+            "description": "The managed compute capacity reservation patch properties.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ManagedComputeCapacityReservationPatch"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ManagedComputeCapacityReservation"
+            }
+          },
+          "202": {
+            "description": "Resource update request accepted.",
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "description": "A link to the status monitor"
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              },
+              "location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "UpdateManagedComputeCapacityReservation": {
+            "$ref": "./examples/UpdateManagedComputeCapacityReservation.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location",
+          "final-state-schema": "#/definitions/ManagedComputeCapacityReservation"
+        },
+        "x-ms-long-running-operation": true
+      },
+      "delete": {
+        "operationId": "ManagedComputeCapacityReservations_Delete",
+        "tags": [
+          "ManagedComputeCapacityReservations"
+        ],
+        "description": "Deletes the specified managed compute capacity reservation.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../../../common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "reservationName",
+            "in": "path",
+            "description": "The name of the managed compute capacity reservation.",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
+          },
+          {
+            "$ref": "#/parameters/ManagedComputeCapacityReservationDeleteParameters"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Resource deletion accepted.",
+            "headers": {
+              "Azure-AsyncOperation": {
+                "type": "string",
+                "format": "uri",
+                "description": "A link to the status monitor"
+              },
+              "Location": {
+                "type": "string",
+                "description": "The Location header contains the URL where the status of the long running operation can be checked."
+              },
+              "Retry-After": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The Retry-After header can indicate how long the client should wait before polling the operation status."
+              }
+            }
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "DeleteManagedComputeCapacityReservation": {
+            "$ref": "./examples/DeleteManagedComputeCapacityReservation.json"
+          }
+        },
+        "x-ms-long-running-operation-options": {
+          "final-state-via": "location"
+        },
+        "x-ms-long-running-operation": true
+      }
     }
   },
   "definitions": {
@@ -21412,6 +21759,249 @@
         }
       }
     },
+    "ManagedComputeCapacityReservation": {
+      "type": "object",
+      "description": "A managed compute capacity reservation for dedicated accelerator capacity.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/ManagedComputeCapacityReservationProperties",
+          "description": "Properties of the managed compute capacity reservation."
+        },
+        "sku": {
+          "$ref": "#/definitions/ManagedComputeCapacityReservationSku",
+          "description": "The reservation SKU."
+        }
+      },
+      "required": [
+        "properties",
+        "sku"
+      ],
+      "allOf": [
+        {
+          "$ref": "../../../../../../common-types/resource-management/v3/types.json#/definitions/TrackedResource"
+        }
+      ]
+    },
+    "ManagedComputeCapacityReservationAttachedDeployments": {
+      "type": "object",
+      "description": "Deployments attached to a managed compute capacity reservation.",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The number of attached deployments."
+        },
+        "value": {
+          "type": "array",
+          "description": "The attached deployments.",
+          "items": {}
+        }
+      },
+      "required": [
+        "count"
+      ]
+    },
+    "ManagedComputeCapacityReservationCapacityAllocation": {
+      "type": "string",
+      "description": "How reserved accelerators are allocated.",
+      "enum": [
+        "Contiguous",
+        "Flexible"
+      ],
+      "x-ms-enum": {
+        "name": "ManagedComputeCapacityReservationCapacityAllocation",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Contiguous",
+            "value": "Contiguous",
+            "description": "All reserved accelerators are allocated in one dedicated cluster."
+          },
+          {
+            "name": "Flexible",
+            "value": "Flexible",
+            "description": "Reserved accelerators may be distributed across placement blocks."
+          }
+        ]
+      }
+    },
+    "ManagedComputeCapacityReservationDeploymentTypeProperties": {
+      "type": "object",
+      "description": "Deployment-specific properties of a managed compute capacity reservation.",
+      "properties": {
+        "acceleratorType": {
+          "type": "string",
+          "description": "The accelerator type to reserve, for example `H100_80GB`.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "capacityAllocation": {
+          "$ref": "#/definitions/ManagedComputeCapacityReservationCapacityAllocation",
+          "description": "How the reserved accelerators are allocated.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "attachedDeployments": {
+          "$ref": "#/definitions/ManagedComputeCapacityReservationAttachedDeployments",
+          "description": "The deployments attached to the reservation.",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "acceleratorType",
+        "capacityAllocation"
+      ]
+    },
+    "ManagedComputeCapacityReservationListResult": {
+      "type": "object",
+      "description": "The response of a ManagedComputeCapacityReservation list operation.",
+      "properties": {
+        "value": {
+          "type": "array",
+          "description": "The ManagedComputeCapacityReservation items on this page",
+          "items": {
+            "$ref": "#/definitions/ManagedComputeCapacityReservation"
+          }
+        },
+        "nextLink": {
+          "type": "string",
+          "format": "uri",
+          "description": "The link to the next page of items"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ManagedComputeCapacityReservationPatch": {
+      "type": "object",
+      "description": "The patch model for a managed compute capacity reservation.",
+      "properties": {
+        "tags": {
+          "type": "object",
+          "description": "Resource tags.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "sku": {
+          "$ref": "#/definitions/ManagedComputeCapacityReservationSkuPatch",
+          "description": "The reservation SKU update. Only capacity can be changed."
+        }
+      }
+    },
+    "ManagedComputeCapacityReservationProperties": {
+      "type": "object",
+      "description": "Properties of a managed compute capacity reservation.",
+      "properties": {
+        "scopeId": {
+          "type": "string",
+          "description": "The reservation scope: an empty string for global capacity, or `US` or `EU` for a data zone.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "requestExpiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The optional deadline for fulfilling the reservation request.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "availableCapacity": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The number of accelerators available for deployments.",
+          "readOnly": true
+        },
+        "usedCapacity": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The number of accelerators currently used by deployments.",
+          "readOnly": true
+        },
+        "provisioningState": {
+          "$ref": "#/definitions/ProvisioningState",
+          "description": "The provisioning state of the reservation.",
+          "readOnly": true
+        },
+        "deploymentTypeProperties": {
+          "$ref": "#/definitions/ManagedComputeCapacityReservationDeploymentTypeProperties",
+          "description": "The deployment-specific properties of the reservation."
+        }
+      },
+      "required": [
+        "scopeId",
+        "deploymentTypeProperties"
+      ]
+    },
+    "ManagedComputeCapacityReservationSku": {
+      "type": "object",
+      "description": "The SKU of a managed compute capacity reservation.",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/ManagedComputeCapacityReservationSkuName",
+          "description": "The managed compute offer.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
+        },
+        "capacity": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The number of accelerators to reserve.",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "name",
+        "capacity"
+      ]
+    },
+    "ManagedComputeCapacityReservationSkuName": {
+      "type": "string",
+      "description": "The managed compute offer of a reservation.",
+      "enum": [
+        "GlobalManagedCompute",
+        "DataZoneManagedCompute"
+      ],
+      "x-ms-enum": {
+        "name": "ManagedComputeCapacityReservationSkuName",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "GlobalManagedCompute",
+            "value": "GlobalManagedCompute",
+            "description": "Capacity may be placed in any eligible region."
+          },
+          {
+            "name": "DataZoneManagedCompute",
+            "value": "DataZoneManagedCompute",
+            "description": "Capacity is placed within the data zone identified by `properties.scopeId`."
+          }
+        ]
+      }
+    },
+    "ManagedComputeCapacityReservationSkuPatch": {
+      "type": "object",
+      "description": "The SKU fields that can be updated.",
+      "properties": {
+        "capacity": {
+          "type": "integer",
+          "format": "int32",
+          "description": "The new number of accelerators to reserve.",
+          "minimum": 1
+        }
+      }
+    },
     "ManagedComputeDeployment": {
       "type": "object",
       "description": "Cognitive Services account managed compute deployment, backed by managed compute (GPU) resources.",
@@ -27770,6 +28360,15 @@
       "description": "The offer name to query capacity for (required).",
       "required": true,
       "type": "string",
+      "x-ms-parameter-location": "method"
+    },
+    "ManagedComputeCapacityReservationDeleteParameters": {
+      "name": "keepDeployments",
+      "in": "query",
+      "description": "Whether to keep attached deployments. If capacity cannot safely be released, deletion fails with\n`ReservationReleaseUnavailable` when true or `ReservationInUse` when false.",
+      "required": false,
+      "type": "boolean",
+      "default": false,
       "x-ms-parameter-location": "method"
     },
     "RaiBindingListParameters": {
