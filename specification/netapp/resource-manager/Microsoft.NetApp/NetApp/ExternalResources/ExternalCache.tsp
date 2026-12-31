@@ -18,6 +18,8 @@ namespace Microsoft.NetApp;
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 @parentResource(ExternalSvm)
 model ExternalCache
   is Azure.ResourceManager.ProxyResource<ExternalCacheProperties> {
@@ -37,6 +39,8 @@ model ExternalCache
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model ExternalCacheProperties {
   /**
    * Azure lifecycle management
@@ -105,6 +109,8 @@ model ExternalCacheProperties {
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model ExternalCacheList is Azure.Core.Page<ExternalCache>;
 
 @added(Versions.v2026_08_15_preview)
@@ -112,6 +118,8 @@ model ExternalCacheList is Azure.Core.Page<ExternalCache>;
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 @armResourceOperations
 interface ExternalCaches {
   /**

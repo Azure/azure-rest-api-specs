@@ -21,6 +21,8 @@ namespace Microsoft.NetApp;
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 @resource("externalClusters")
 model ExternalCluster
   is Azure.ResourceManager.TrackedResource<ExternalClusterProperties> {
@@ -41,6 +43,8 @@ model ExternalCluster
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model ExternalClusterProperties {
   /**
    * Azure lifecycle management
@@ -67,6 +71,8 @@ model ExternalClusterProperties {
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model ExternalClusterPatchProperties {
   /**
    * Intercluster LIFs, external cluster IPs for cluster peer connection
@@ -87,6 +93,8 @@ model ExternalClusterPatchProperties {
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model KeyVaultClusterPeerPassphrasePatchProperties {
   /**
    * The Azure Key Vault URI where the passphrase for cluster peering handshake is stored
@@ -119,6 +127,8 @@ model KeyVaultClusterPeerPassphrasePatchProperties {
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model KeyVaultClusterPeerPassphraseProperties {
   /**
    * The Azure Key Vault URI where the passphrase for cluster peering handshake is stored
@@ -150,6 +160,8 @@ model KeyVaultClusterPeerPassphraseProperties {
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 model ExternalClusterList is Azure.Core.Page<ExternalCluster>;
 
 @added(Versions.v2026_08_15_preview)
@@ -157,6 +169,8 @@ model ExternalClusterList is Azure.Core.Page<ExternalCluster>;
 @added(Versions.v2026_09_15_preview)
 @removed(Versions.v2026_10_01)
 @added(Versions.v2026_10_15_preview)
+@removed(Versions.v2026_11_01)
+@added(Versions.v2026_11_15_preview)
 @armResourceOperations
 interface ExternalClusters {
   /**
