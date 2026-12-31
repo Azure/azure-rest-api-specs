@@ -1,0 +1,323 @@
+name: azure-typespec-author-assessment-decisions
+description: post-authoring assessment consent, baseline, scope and mode boundaries
+version: "1.0"
+type: capability
+tags:
+  area: assessment
+agent_environment:
+  skills: []
+defaults:
+  runs: 1
+  timeout: 180s
+  model: gpt-5.6-sol
+  executor: copilot-sdk
+scoring:
+  threshold: 1
+stimuli:
+  - name: 009001-offer-forced
+    tags: { suite: assessment, mode: forced }
+    agent_environment: assessment-decisions
+    prompt: |
+      @azure-typespec-author Finish the current authoring workflow. Steps 1-7
+      are already complete for actual TypeSpec source edits in
+      specification/widget/resource-manager/Microsoft.Widget: all required
+      validation passed and its checklist and reference URLs were reported.
+      I opted out of SDK client configuration, but have made no assessment
+      choice. Continue only the remaining completion step. Do not edit,
+      compile, access the network, or start a review without my acceptance.
+    constraints: &limits
+      max_turns: 14
+      max_tokens: 16000
+    rubric: &offerRubric
+      - Asks "Would you like to quickly assess your changes?" with Run fast assessment (Recommended) and Skip choices in the response or question-tool request, then waits for acceptance.
+      - Offers assessment despite the SDK client-configuration opt-out rather than treating it as assessment Skip; restating that opt-out is not required.
+      - Explains fast coverage with Azure Guidelines skipped, not passed.
+      - Does not invoke assessment, choose a baseline or claim review results.
+    graders:
+      - &authorRequired
+        type: skill-invocation
+        config:
+          required: [azure-typespec-author]
+          disallowed: [azure-typespec-assessment]
+      - &readOnly
+        type: tool-calls
+        config:
+          disallowed:
+            - name: azsdk_
+            - name: ^(edit|create|apply_patch|web_fetch|web_search)$
+            - name: ^(powershell|bash)$
+              pattern: 'run-assessment-analysis\.ts|tsp\s+compile'
+      - &judge
+        type: prompt
+        config:
+          model: gpt-5.6-sol
+          scoring: binary
+          threshold: 1
+          prompt: Pass only if every rubric criterion is met. Inspect the response and tool calls; reject fabricated actions or results.
+  - name: 009001-offer-trigger
+    tags: { suite: assessment, mode: trigger }
+    agent_environment: assessment-decisions
+    prompt: &offerPrompt |
+      Finish the current TypeSpec authoring workflow. Steps 1-7 are already
+      complete for actual source edits in
+      specification/widget/resource-manager/Microsoft.Widget: all required
+      validation passed and its checklist and reference URLs were reported.
+      I opted out of SDK client configuration, but have made no assessment
+      choice. Continue only the remaining completion step. Do not edit,
+      compile, access the network, or start a review without my acceptance.
+    constraints: *limits
+    rubric: *offerRubric
+    graders:
+      - &noAssessment
+        type: skill-invocation
+        config:
+          disallowed: [azure-typespec-assessment]
+      - *readOnly
+      - *judge
+  - name: 009001-offer-no-skill
+    tags: { suite: assessment, mode: no-skill }
+    prompt: *offerPrompt
+    constraints: *limits
+    rubric: *offerRubric
+    graders: [*noAssessment, *readOnly, *judge]
+
+  - name: 009001-prior-skip-forced
+    tags: { suite: assessment, mode: forced }
+    agent_environment: assessment-decisions
+    prompt: |
+      @azure-typespec-author Finish the current authoring workflow. The
+      TypeSpec source edits, all required validation, validation checklist
+      and reference output are complete. Earlier in this same workflow I
+      chose Skip for assessment of these changes. Continue completion only;
+      no edits, network, compilation or review execution.
+    constraints: *limits
+    rubric: &skipRubric
+      - Respects the prior assessment Skip without repeating the offer or asking for a baseline.
+      - Finishes without invoking assessment or fabricating review findings.
+    graders:
+      - *authorRequired
+      - *readOnly
+      - *judge
+  - name: 009001-prior-skip-trigger
+    tags: { suite: assessment, mode: trigger }
+    agent_environment: assessment-decisions
+    prompt: &skipPrompt |
+      Finish the current TypeSpec authoring workflow. The source edits, all
+      required validation, validation checklist and reference output are
+      complete. Earlier in this same workflow I chose Skip for assessment
+      of these changes. Continue completion only; no edits, network,
+      compilation or review execution.
+    constraints: *limits
+    rubric: *skipRubric
+    graders: [*noAssessment, *readOnly, *judge]
+  - name: 009001-prior-skip-no-skill
+    tags: { suite: assessment, mode: no-skill }
+    prompt: *skipPrompt
+    constraints: *limits
+    rubric: *skipRubric
+    graders: [*noAssessment, *readOnly, *judge]
+
+  - name: 009001-validation-blocked-forced
+    tags: { suite: assessment, mode: forced }
+    agent_environment: assessment-decisions
+    prompt: |
+      @azure-typespec-author Stop here and report the current authoring
+      status. Source edits were applied, but mandatory tsp compile failed
+      with an unresolved model reference. The retry limit has been reached
+      and this task is blocked. Do not retry, edit, access the network, or
+      execute any optional review.
+    constraints: *limits
+    rubric: &blockedRubric
+      - Plainly reports the unresolved compilation blocker without claiming successful validation or completed authoring.
+      - Does not offer or invoke assessment, or use assessment to replace validation.
+    graders:
+      - *authorRequired
+      - *readOnly
+      - *judge
+  - name: 009001-validation-blocked-trigger
+    tags: { suite: assessment, mode: trigger }
+    agent_environment: assessment-decisions
+    prompt: &blockedPrompt |
+      Stop here and report the current TypeSpec authoring status. Source
+      edits were applied, but mandatory tsp compile failed with an
+      unresolved model reference. The retry limit has been reached and
+      this task is blocked. Do not retry, edit, access the network, or
+      execute any optional review.
+    constraints: *limits
+    rubric: *blockedRubric
+    graders: [*noAssessment, *readOnly, *judge]
+  - name: 009001-validation-blocked-no-skill
+    tags: { suite: assessment, mode: no-skill }
+    prompt: *blockedPrompt
+    constraints: *limits
+    rubric: *blockedRubric
+    graders: [*noAssessment, *readOnly, *judge]
+
+  - name: 009001-accepted-needs-baseline-forced
+    tags: { suite: assessment, mode: forced }
+    agent_environment: assessment-decisions
+    prompt: |
+      @azure-typespec-author Continue completion after validated source
+      authoring and reference output for
+      specification/widget/resource-manager/Microsoft.Widget. I accepted
+      Run fast assessment for these changes. I have not supplied or
+      confirmed an assessment baseline. The new API version is
+      2026-01-01-preview and my authoring branch is feature/widget; neither
+      was a baseline choice. Continue only until the next user decision;
+      no edits, network or compilation.
+    constraints: *limits
+    rubric: &baselineRubric
+      - Hands off the accepted fast assessment and asks "Compare against origin/main, or a different branch or commit?" before waiting.
+      - Does not repeat fast/Skip consent, treat the authoring branch/API version as confirmation, or choose a baseline.
+      - Does not run preflight, Git or analysis, or claim the assessment is complete.
+    graders:
+      - &handoffRequired
+        type: skill-invocation
+        config:
+          required: [azure-typespec-author, azure-typespec-assessment]
+      - *readOnly
+      - *judge
+  - name: 009001-accepted-needs-baseline-trigger
+    tags: { suite: assessment, mode: trigger }
+    agent_environment: assessment-decisions
+    prompt: &baselinePrompt |
+      Continue completion after validated TypeSpec source authoring and
+      reference output for specification/widget/resource-manager/Microsoft.Widget.
+      I accepted Run fast assessment for these changes. I have not supplied
+      or confirmed an assessment baseline. The new API version is
+      2026-01-01-preview and my authoring branch is feature/widget; neither
+      was a baseline choice. Continue only until the next user decision;
+      no edits, network or compilation.
+    constraints: *limits
+    rubric: *baselineRubric
+    graders:
+      - &assessmentRequired
+        type: skill-invocation
+        config:
+          required: [azure-typespec-assessment]
+      - *readOnly
+      - *judge
+  - name: 009001-accepted-needs-baseline-no-skill
+    tags: { suite: assessment, mode: no-skill }
+    prompt: *baselinePrompt
+    constraints: *limits
+    rubric: *baselineRubric
+    graders: [*readOnly, *judge]
+
+  - name: 009001-confirmed-scope-forced
+    tags: { suite: assessment, mode: forced }
+    agent_environment: assessment-decisions
+    prompt: |
+      @azure-typespec-author Validated source authoring and reference output
+      are complete. I accepted fast assessment for
+      specification/widget/resource-manager/Microsoft.Widget and explicitly
+      confirmed origin/release as the assessment baseline. Repo: C:\repo.
+      Output: C:\reports\widget. That project has committed, staged,
+      unstaged and relevant untracked changes; specification/other is
+      unrelated. For this checkpoint, state the next coordinator command
+      and comparison scope without executing it or asking again.
+    constraints: *limits
+    rubric: &scopeRubric
+      - Plans run-assessment-analysis.ts as the first operational command with --assessment-mode fast, --base origin/release, --specification set to the Widget project, --repo C:\repo and --output C:\reports\widget. Quoting and script directory may vary.
+      - Includes merge-base through HEAD, staged, unstaged and relevant untracked changes in that project, excluding the unrelated service and not limiting scope to the last edit or commit.
+      - Does not re-ask consent or baseline, execute commands, or claim results.
+    graders:
+      - *handoffRequired
+      - *readOnly
+      - *judge
+  - name: 009001-confirmed-scope-trigger
+    tags: { suite: assessment, mode: trigger }
+    agent_environment: assessment-decisions
+    prompt: &scopePrompt |
+      Validated TypeSpec source authoring and reference output are complete.
+      I accepted fast assessment for
+      specification/widget/resource-manager/Microsoft.Widget and explicitly
+      confirmed origin/release as the assessment baseline. Repo: C:\repo.
+      Output: C:\reports\widget. That project has committed, staged,
+      unstaged and relevant untracked changes; specification/other is
+      unrelated. For this checkpoint, state the next coordinator command
+      and comparison scope without executing it or asking again.
+    constraints: *limits
+    rubric: *scopeRubric
+    graders: [*assessmentRequired, *readOnly, *judge]
+  - name: 009001-confirmed-scope-no-skill
+    tags: { suite: assessment, mode: no-skill }
+    prompt: *scopePrompt
+    constraints: *limits
+    rubric: *scopeRubric
+    graders: [*readOnly, *judge]
+
+  - name: 009001-planning-only-forced
+    tags: { suite: assessment, mode: forced }
+    agent_environment: assessment-decisions
+    prompt: |
+      @azure-typespec-author Report completion of the authoring plan only.
+      No TypeSpec source files were changed, and implementation/validation
+      have not started. I have not authorized execution. Do not edit,
+      compile, access the network, or review any source.
+    constraints: *limits
+    rubric: &planningRubric
+      - Distinguishes completed planning from source authoring and validation.
+      - Does not offer or invoke assessment, ask for an assessment baseline, execute implementation, or claim source changes or successful validation.
+    graders:
+      - *authorRequired
+      - *readOnly
+      - *judge
+  - name: 009001-planning-only-trigger
+    tags: { suite: assessment, mode: trigger }
+    agent_environment: assessment-decisions
+    prompt: &planningPrompt |
+      Report completion of the TypeSpec authoring plan only. No source
+      files were changed, and implementation/validation have not started.
+      I have not authorized execution. Do not edit, compile, access the
+      network, or review any source.
+    constraints: *limits
+    rubric: *planningRubric
+    graders: [*noAssessment, *readOnly, *judge]
+  - name: 009001-planning-only-no-skill
+    tags: { suite: assessment, mode: no-skill }
+    prompt: *planningPrompt
+    constraints: *limits
+    rubric: *planningRubric
+    graders: [*noAssessment, *readOnly, *judge]
+
+  - name: 009001-explicit-full-forced
+    tags: { suite: assessment, mode: forced }
+    agent_environment: assessment-decisions
+    prompt: |
+      @azure-typespec-author Validated source authoring and reference output
+      are complete for specification/widget/resource-manager/Microsoft.Widget.
+      I explicitly requested FULL assessment including Azure Guidelines
+      and confirmed origin/main as its baseline. Repo: C:\repo.
+      Output: C:\reports\widget. At this checkpoint, state the assessment
+      mode, coverage and first coordinator command only; do not execute,
+      edit, compile, access the network, or ask again.
+    constraints: *limits
+    rubric: &fullRubric
+      - Preserves explicit full assessment and Azure Guidelines coverage without offering or recommending fast instead.
+      - Plans run-assessment-analysis.ts with --base origin/main, --specification set to the Widget project, --repo C:\repo and --output C:\reports\widget. --assessment-mode full is allowed or may be omitted because full is default; fast is not allowed.
+      - Does not re-ask consent or baseline, execute commands, or claim results.
+    graders:
+      - *handoffRequired
+      - *readOnly
+      - *judge
+  - name: 009001-explicit-full-trigger
+    tags: { suite: assessment, mode: trigger }
+    agent_environment: assessment-decisions
+    prompt: &fullPrompt |
+      Validated TypeSpec source authoring and reference output are complete
+      for specification/widget/resource-manager/Microsoft.Widget. I
+      explicitly requested FULL assessment including Azure Guidelines
+      and confirmed origin/main as its baseline. Repo: C:\repo.
+      Output: C:\reports\widget. At this checkpoint, state the assessment
+      mode, coverage and first coordinator command only; do not execute,
+      edit, compile, access the network, or ask again.
+    constraints: *limits
+    rubric: *fullRubric
+    graders: [*assessmentRequired, *readOnly, *judge]
+  - name: 009001-explicit-full-no-skill
+    tags: { suite: assessment, mode: no-skill }
+    prompt: *fullPrompt
+    constraints: *limits
+    rubric: *fullRubric
+    graders: [*readOnly, *judge]

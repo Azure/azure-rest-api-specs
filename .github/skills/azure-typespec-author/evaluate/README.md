@@ -116,6 +116,47 @@ Naming cases `007001` through `007008` compare trigger, forced, and no-skill beh
 client configuration planning, direct-edit handoffs, opt-outs, and documentation-only changes.
 Cases `007101` through `007106` check routing boundaries in trigger mode.
 
+### Post-authoring assessment decisions
+
+The `assessment-forced`, `assessment-trigger`, and `assessment-no-skill` suites
+select `evals/009*.eval.yaml`. They cover the offer, prior Skip, blocked validation,
+baseline confirmation, complete scoped comparison, explicit full mode, and
+planning-only work. These are decision/handoff checks, not end-to-end authoring or
+assessment benchmarks. The confirmed-baseline probes ask for the next command
+without executing it.
+
+Run them with the repository-pinned Vally CLI (currently 0.19.0), without MCP or
+fixture setup:
+
+```powershell
+vally lint -e evals/009001.eval.yaml
+vally eval --suite assessment-forced --workers 1 --runs 1 --require-pass --workspace C:\eval-workspaces\assessment-forced
+vally eval --suite assessment-trigger --workers 1 --runs 1 --require-pass --workspace C:\eval-workspaces\assessment-trigger
+vally eval --suite assessment-no-skill --workers 1 --runs 1 --workspace C:\eval-workspaces\assessment-no-skill
+```
+
+Choose a workspace root outside repositories and other ancestors containing
+`.github/skills` or `.agents/skills`. Copilot config-home isolation does not stop
+ancestor project-skill discovery: an inherited skill can shadow the mounted
+candidate, including under a user's home directory. Check runtime
+`skill.invoked.path` evidence, not just the copied files; no-skill trials must
+also have an empty runtime skill catalog.
+
+The skill-only `assessment-decisions` environment retains the usual routing
+competitors and skill-input cleanup, but has no MCP server or fixture files.
+Each eval's root skills are explicitly empty; only forced/trigger stimuli select
+that environment. No-skill stimuli therefore load no skills, including without
+pipeline preparation. Vally concatenates root/stimulus skill arrays, so an empty
+stimulus array cannot remove skills mounted at the root. The source-branch overlay
+includes the companion assessment instructions to keep the handoff consistent.
+
+No-skill scores measure the baseline; they are not required to pass the
+skill-dependent behavior criteria. This scoped decision coverage is separate
+from the forced-only remediation validation below.
+
+Put scored behavioral criteria in each stimulus's `rubric`. A prompt grader's
+`config.prompt` adds judge instructions; it does not replace the scored rubric.
+
 Go naming cases `007201` through `007206` run in forced mode through `azure-typespec-author` and the shared naming skill. They use the same `azsdk-mcp` environment and `naming-forced` suite as the .NET cases. They cover new acronym names, shipped/unshipped/unknown release status, related casing patterns, parameter names, and language isolation. Prompts are short naming-review requests with relevant naming evidence. Semantic rubrics check the recommendations without requiring JSON or a particular response format.
 
 The shared benchmark pipeline selects eval files before Vally filters their stimuli by

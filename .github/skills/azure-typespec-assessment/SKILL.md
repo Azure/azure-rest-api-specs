@@ -37,7 +37,8 @@ Follow the [complete workflow](references/workflow.md). Apply the [classificatio
 
 The coordinator accepts `--assessment-mode full|fast`; omitted mode means `full`,
 including for historical artifacts without a mode. Use fast only when explicitly
-requested. Both modes retain the complete source comparison, internal semantic
+requested, including by accepting the authoring skill's fast-assessment offer.
+Both modes retain the complete source comparison, internal semantic
 analysis, inference, post-judgment source association, runtime provenance, REST
 compatibility, downstream SDK compatibility, and compiler-derived Documentation
 Completeness.
@@ -70,7 +71,7 @@ Do not substitute a `file:` URL or only return filesystem paths.
 
 ## Boundaries
 
-- V1 is standalone and opt-in: run only when the user explicitly requests an assessment or review. Do not invoke this skill from `azure-typespec-author`, or automatically before or after its authoring and validation workflow. Integration is deferred to a future version.
+- Assessment is opt-in: run only when the user explicitly requests an assessment or review, or accepts the post-authoring offer from `azure-typespec-author`. Acceptance selects fast for that offer, not an implicit baseline. Do not run automatically during or after authoring, repeat a declined offer, or replace an explicit full assessment request with fast.
 - In both modes assess the complete comparison: merge-base through `HEAD`, staged, unstaged, and relevant untracked changes.
 - Derive semantic intents from changed TypeSpec source. Use AutoRest only to map those intents to REST operations and assess REST compatibility; use TCGC only for downstream SDK analysis.
 - Check deterministic hunk coverage in `model-input.json`. Resolve only its declared `artifactReferences` and `evidenceSetId` entries when full evidence is needed. Skip inference when all hunks have candidates or explicit deterministic classifications. For `unknown` hunks only, write and validate `inference.json` before final judgment.

@@ -27,7 +27,7 @@ steps:
           ;;
       esac
 
-      echo "Overlaying authoring and naming skills from: $BRANCH_REF"
+      echo "Overlaying authoring, naming and assessment skills from: $BRANCH_REF"
       git fetch origin "$BRANCH_REF"
       rm -rf .github/skills/azure-typespec-author/SKILL.md \
              .github/skills/azure-typespec-author/references \
@@ -42,6 +42,15 @@ steps:
           .github/skills/azure-typespec-sdk-naming/references
       else
         echo "Selected branch predates the naming skill; candidate naming sources remain removed."
+      fi
+      if git cat-file -e FETCH_HEAD:.github/skills/azure-typespec-assessment/SKILL.md 2>/dev/null; then
+        rm -rf .github/skills/azure-typespec-assessment/SKILL.md \
+               .github/skills/azure-typespec-assessment/references
+        git checkout FETCH_HEAD -- \
+          .github/skills/azure-typespec-assessment/SKILL.md \
+          .github/skills/azure-typespec-assessment/references
+      else
+        echo "Selected branch predates assessment; retain the checkout's existing companion."
       fi
       echo "Skill sources overlaid from $BRANCH_REF"
     displayName: "Overlay skill source from SkillBranch (if set)"

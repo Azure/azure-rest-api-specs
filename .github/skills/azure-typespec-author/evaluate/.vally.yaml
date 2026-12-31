@@ -86,6 +86,10 @@ environments:
         env:
           AZSDK_EVAL_MCP_KIND: "mock"
 
+  assessment-decisions:
+    skills: *sdkSkills
+    commands: *cleanSkillInputs
+
   # Legacy remote-KB source startup retained for reference. It is disabled because
   # `dotnet run` performs an implicit build that may download Copilot SDK assets from
   # registry.npmjs.org, which is blocked on managed development devices. Local and
@@ -112,6 +116,15 @@ environments:
   #         AZSDKTOOLS_COLLECT_TELEMETRY: "false"
 
 suites:
+  assessment-forced:
+    evals: ["evals/009*.eval.yaml"]
+    filter: { suite: assessment, mode: forced }
+  assessment-trigger:
+    evals: ["evals/009*.eval.yaml"]
+    filter: { suite: assessment, mode: trigger }
+  assessment-no-skill:
+    evals: ["evals/009*.eval.yaml"]
+    filter: { suite: assessment, mode: no-skill }
   naming-forced:
     evals: ["evals/*.eval.yaml"]
     filter: { suite: naming, mode: forced }
