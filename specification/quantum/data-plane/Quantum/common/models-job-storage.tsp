@@ -29,6 +29,13 @@ model JobSubmission {
   input: HttpPart<TypeSpec.Http.File<"application/octet-stream">>;
 }
 
+/** A single-file artifact upload. */
+@added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
+model JobArtifactUpload {
+  /** File up to 4 MiB, stored unchanged. A nonblank filename is required. */
+  artifact: HttpPart<TypeSpec.Http.File>;
+}
+
 /** A reference to a customer-readable job artifact. */
 @added(QuantumWorkspaceAPIVersion.v2026_11_01_preview)
 model JobArtifact {
