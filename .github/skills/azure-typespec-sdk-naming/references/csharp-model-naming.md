@@ -2,16 +2,13 @@
 
 Load with [C# member naming](csharp-naming.md) for confirmed C# management SDK targets in authoring or read-only review. Apply the [shared scope and compatibility safeguards](naming-conventions.md).
 
-Sources: [.NET management naming conventions](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/Mgmt-Naming-Conventions.md) and [.NET management PR review skill](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/azure-sdk-mgmt-pr-review/SKILL.md).
-
-Additional context: [payload and options-bag naming rules](https://github.com/Azure/azure-sdk-for-net/blob/8ce543a7602e7e3c8402fe808b9b376c1c3ea833/.github/skills/code-review/references/repository-rules.md#naming--review-only)
-from [Azure/azure-sdk-for-net#62615](https://github.com/Azure/azure-sdk-for-net/pull/62615).
+Sources: [Azure SDK for .NET C# naming rules](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md) and [Azure SDK for .NET code-review skill](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/SKILL.md).
 
 Before proposing model overrides, consult the [emitter defaults and override caveats](csharp-naming.md#emitter-defaults-before-overrides). Automatic `Response`-to-`Result` and acronym conversions may already produce the intended name; check their documented exceptions rather than inferring output from TypeSpec spelling alone.
 
 ## Body Role Before Suffix
 
-Choose names from HTTP usage, not a global string replacement:
+Choose names from HTTP usage before generic model-suffix replacements (including `*Options`), not a global string replacement:
 
 - Dedicated PATCH body model: `<Model>Patch`. A nested property model is not itself patched; when renaming a transport wrapper's suffix, use `Content`, not `Patch`.
 - Dedicated PUT/POST transport wrapper: `<Model>Content`, or `<Model>Data` for actual resource data. An output-only transport wrapper uses `Result`.
@@ -21,16 +18,16 @@ Choose names from HTTP usage, not a global string replacement:
 
 ## Model Suffixes
 
-| Existing suffix                      | Preferred name                           | Exception / context                                                                                                      |
-| ------------------------------------ | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `Parameter`, `Parameters`, `Request` | `Content`, or `Patch` for the PATCH body | Apply the HTTP-role rules above                                                                                          |
-| `Response`                           | `Result`                                 | Confirm it represents a response                                                                                         |
-| `Options`                            | `Config`                                 | Preserve `ClientOptions` types and genuine method options bags that aggregate parameters from multiple request locations |
-| `Update`                             | `Patch` / `Content`                      | Contextual review guidance; use the actual body role                                                                     |
-| `Definition`                         | Remove                                   | Keep if removal conflicts with another resource                                                                          |
-| `Data`                               | Remove                                   | Keep for types deriving from `ResourceData` / `TrackedResourceData`                                                      |
-| `Operation`                          | Remove or use a descriptive `Info` name  | Keep for `Operation` / `Operation<T>`; do not invent resource inheritance to justify `Data`                              |
-| `Collection`                         | `Group` / `List` where meaningful        | Preserve domain terminology such as `MongoDBCollection` and emitter-generated `ArmCollection` resource collections       |
+| Existing suffix                      | Preferred name                                                     | Exception / context                                                                                                                                                                                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Parameter`, `Parameters`, `Request` | `Content`, or `Patch` for the PATCH body                           | Apply the HTTP-role rules above                                                                                                                                                                                                                       |
+| `Response`                           | `Result`                                                           | Confirm it represents a response                                                                                                                                                                                                                      |
+| `Options`                            | `Configuration` (or `Config`), or `Content` / `Patch` / `Result`   | Apply the HTTP-role rules above first (`Patch` for PATCH, `Content` for PUT/POST, `Result` for output-only). For non-body models, prefer `Configuration` (`Config` is also accepted). Preserve `ClientOptions` and genuine method options bags        |
+| `Update`                             | `Patch` / `Content`                                                | Contextual review guidance; use the actual body role                                                                                                                                                                                                  |
+| `Definition`                         | Remove                                                             | Keep if removal conflicts with another resource                                                                                                                                                                                                       |
+| `Data`                               | Remove                                                             | Keep for types deriving from `ResourceData` / `TrackedResourceData`                                                                                                                                                                                   |
+| `Operation`                          | Remove or use a descriptive `Info` name                            | Keep for `Operation` / `Operation<T>`; do not invent resource inheritance to justify `Data`                                                                                                                                                           |
+| `Collection`                         | `Group` / `List` where meaningful                                  | Preserve domain terminology such as `MongoDBCollection` and emitter-generated `ArmCollection` resource collections                                                                                                                                    |
 
 ## Resources and Domain Context
 

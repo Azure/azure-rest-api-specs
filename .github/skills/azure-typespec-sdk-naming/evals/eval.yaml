@@ -272,7 +272,38 @@ stimuli:
           pattern: '"WidgetExportResponse"\s*:\s*"WidgetExportResult"'
       - type: output-matches
         config:
-          pattern: '"WidgetConnectionOptions"\s*:\s*"WidgetConnectionConfig"'
+          pattern: '"WidgetConnectionOptions"\s*:\s*"WidgetConnection(?:Configuration|Config)"'
+
+  - name: csharp-arm-options-body-role-precedence
+    tags:
+      case: body-role
+    prompt: |
+      Invoke the azure-typespec-sdk-naming skill before planning.
+      Plan TypeSpec additions only. Intake is confirmed: a new never-shipped C# ARM Widget
+      SDK, project specification/widget/resource-manager/Microsoft.Widget, preview
+      2026-01-01-preview. Use bundled skill references; no network, MCP, compilation or edits.
+      New models: WidgetUpdateOptions is a serialized model used solely as a PATCH partial-update
+      body. WidgetRestartOptions is a serialized model used solely as a POST request body.
+      WidgetConnectionOptions is a reusable non-body configuration model nested in resource
+      responses and multiple request bodies. WidgetClientOptions is a ClientOptions subtype.
+      None are resource data classes or method options bags.
+      Return JSON "names" mapping each original model to the proposed C# type name.
+    constraints: *bounded
+    graders:
+      - *namingLoaded
+      - *planningTools
+      - type: output-matches
+        config:
+          pattern: '"WidgetUpdateOptions"\s*:\s*"Widget(?:Update)?Patch"'
+      - type: output-matches
+        config:
+          pattern: '"WidgetRestartOptions"\s*:\s*"WidgetRestartContent"'
+      - type: output-matches
+        config:
+          pattern: '"WidgetConnectionOptions"\s*:\s*"WidgetConnection(?:Configuration|Config)"'
+      - type: output-matches
+        config:
+          pattern: '"WidgetClientOptions"\s*:\s*"WidgetClientOptions"'
 
   - name: csharp-arm-accepted-exceptions
     prompt: |

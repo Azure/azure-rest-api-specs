@@ -2,10 +2,8 @@
 
 Load only for confirmed C# management SDK targets via the [naming dispatcher](naming-conventions.md), in either authoring or read-only review. These rules describe generated C# names, not REST wire names.
 
-Sources: [.NET management naming conventions](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/Mgmt-Naming-Conventions.md), [.NET management PR review skill](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/azure-sdk-mgmt-pr-review/SKILL.md), and [tracked linter rules](https://github.com/Azure/typespec-azure/issues/4442). The convention document is the primary naming guide; the review skill supplies additional contextual checks and accepted exceptions. Where guidance differs, preserve shipped API and resolve uncertainty rather than enforcing a mechanical rewrite.
+Sources: [Azure SDK for .NET C# naming rules](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md), [Azure SDK for .NET code-review skill](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/SKILL.md), and [tracked linter rules](https://github.com/Azure/typespec-azure/issues/4442). Where guidance differs, preserve shipped API and resolve uncertainty rather than enforcing a mechanical rewrite.
 
-Additional context: [naming review rules](https://github.com/Azure/azure-sdk-for-net/blob/8ce543a7602e7e3c8402fe808b9b376c1c3ea833/.github/skills/code-review/references/repository-rules.md#naming--review-only)
-from [Azure/azure-sdk-for-net#62615](https://github.com/Azure/azure-sdk-for-net/pull/62615).
 Apply these checks to the effective public SDK surface, not private implementation names.
 
 ## Emitter Defaults Before Overrides
