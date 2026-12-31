@@ -17,8 +17,17 @@ model Fabric is Azure.ResourceManager.TrackedResource<FabricProperties, false> {
   @segment("fabrics")
   @visibility(Lifecycle.Read)
   name: string;
+
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property" "Intentional July preview transition from properties.managementMode to required envelope kind, not preservation of the January preview contract. ResourceKindProperty makes kind optional and adds a pattern constraint. A rule exception for the required-kind contract remains to be confirmed; approval is not established by this suppression."
+  @doc("Identifies which party manages the switches. Required in create-or-replace requests and immutable after creation. Replaces properties.managementMode from 2026-01-15-preview: managed maps to PlatformManaged and unmanaged maps to UserManaged. The service automatically projects existing Fabric state into kind. ControllerManaged is a new mode selected explicitly when creating a Fabric.")
+  @added(Versions.v2026_07_15_preview)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  kind: FabricKind;
+
+  ...ManagedServiceIdentityProperty;
 }
 
+@@added(Fabric.identity, Versions.v2026_07_15_preview);
 @@doc(Fabric.properties, "Fabric properties.");
 
 @armResourceOperations

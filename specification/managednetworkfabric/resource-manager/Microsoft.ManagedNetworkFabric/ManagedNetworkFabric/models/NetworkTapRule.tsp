@@ -20,6 +20,10 @@ model NetworkTapRuleProperties {
   @added(Versions.v2025_07_15)
   identitySelector?: IdentitySelector;
 
+  @doc("Controls whether user-provided updates to matchConfigurations are applied to the Network Tap Rule. When set to True, the updates are applied. When set to False or omitted, the updates are ignored.")
+  @added(Versions.v2026_07_15_preview)
+  isMatchConfigurationUpdated?: BooleanEnumProperty;
+
   @doc("List of match configurations.")
   @Azure.ResourceManager.identifiers(#[])
   @minItems(1)
@@ -212,6 +216,10 @@ model NetworkTapRulePatchableProperties {
   @doc("Network Tap Rules file URL.")
   tapRulesUrl?: url;
 
+  @doc("Controls whether user-provided updates to matchConfigurations are applied to the Network Tap Rule. When set to True, the updates are applied. When set to False or omitted, the updates are ignored.")
+  @added(Versions.v2026_07_15_preview)
+  isMatchConfigurationUpdated?: BooleanEnumProperty;
+
   @doc("List of match configurations.")
   @Azure.ResourceManager.identifiers(#[])
   @minItems(1)
@@ -245,7 +253,7 @@ model NetworkTapRulePatchProperties {
   globalNetworkTapRuleActions?: GlobalNetworkTapRuleActionPatchProperties;
 }
 
-#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing API and SDK union representation."
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Pre-existing API contract; preserve the existing extensible integer polling interval union."
 @doc("Polling interval in seconds.")
 union PollingIntervalInSeconds {
   int32,
