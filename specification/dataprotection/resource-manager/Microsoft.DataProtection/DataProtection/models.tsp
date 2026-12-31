@@ -1993,8 +1993,10 @@ model AzureBackupRestoreRequest {
 
   /**
    * Fully qualified Azure Resource Manager ID of the datasource which is being recovered.
+   * Required for API versions 2027-01-01 and later. Must match the datasource protected by the source backup instance.
    */
-  sourceResourceId?: string;
+  @madeRequired(Versions.v2027_01_01)
+  sourceResourceId: string;
 
   /**
    * ResourceGuardOperationRequests on which LAC check will be performed
@@ -3992,10 +3994,12 @@ model TargetDetails {
 
   /**
    * Full ARM Id denoting the restore destination. It is the ARM Id pointing to container / file share
-   * This is optional if the target subscription can be identified with the URL field. If not
-   * then this is needed if CrossSubscriptionRestore field of BackupVault is in any of the disabled states
+   * Required for API versions 2027-01-01 and later. Must identify the same storage account and container or file share as the URL field.
+   * For earlier API versions, this is optional if the target subscription can be identified with the URL field. If not,
+   * then this is needed if CrossSubscriptionRestore field of BackupVault is in any of the disabled states.
    */
-  targetResourceArmId?: string;
+  @madeRequired(Versions.v2027_01_01)
+  targetResourceArmId: string;
 }
 
 /**

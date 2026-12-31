@@ -6261,7 +6261,7 @@
         },
         "sourceResourceId": {
           "type": "string",
-          "description": "Fully qualified Azure Resource Manager ID of the datasource which is being recovered."
+          "description": "Fully qualified Azure Resource Manager ID of the datasource which is being recovered.\nRequired for API versions 2027-01-01 and later. Must match the datasource protected by the source backup instance."
         },
         "resourceGuardOperationRequests": {
           "type": "array",
@@ -10689,7 +10689,7 @@
         },
         "targetResourceArmId": {
           "type": "string",
-          "description": "Full ARM Id denoting the restore destination. It is the ARM Id pointing to container / file share\nThis is optional if the target subscription can be identified with the URL field. If not\nthen this is needed if CrossSubscriptionRestore field of BackupVault is in any of the disabled states"
+          "description": "Full ARM Id denoting the restore destination. It is the ARM Id pointing to container / file share\nRequired for API versions 2027-01-01 and later. Must identify the same storage account and container or file share as the URL field.\nFor earlier API versions, this is optional if the target subscription can be identified with the URL field. If not,\nthen this is needed if CrossSubscriptionRestore field of BackupVault is in any of the disabled states."
         }
       },
       "required": [
