@@ -69,4 +69,11 @@ enum Versions {
    */
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
   v2026_11_01: "2026-11-01",
+
+  /**
+   * The 2027-01-01-preview API version.
+   */
+  @Azure.Core.previewVersion
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
+  v2027_01_01_preview: "2027-01-01-preview",
 }
