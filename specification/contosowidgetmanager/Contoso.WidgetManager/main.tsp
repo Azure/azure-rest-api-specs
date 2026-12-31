@@ -37,6 +37,9 @@ model WidgetSuite {
 
   @doc("The faked shared model.")
   sharedModel?: FakedSharedModel;
+
+  @doc("The widget owner.")
+  owner?: MissingOwnerModel;
 }
 
 interface Widgets {
