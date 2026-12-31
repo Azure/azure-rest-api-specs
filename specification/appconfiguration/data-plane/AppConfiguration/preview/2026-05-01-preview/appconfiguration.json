@@ -2544,9 +2544,29 @@
           {
             "name": "resourceType",
             "in": "query",
-            "description": "A filter used to indicate the resource type of the labels. Accepted values: 'kv' for key-value labels, 'ff' for feature flag labels.",
+            "description": "A filter used to indicate the resource type of the labels.",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "kv",
+              "ff"
+            ],
+            "x-ms-enum": {
+              "name": "LabelResourceType",
+              "modelAsString": true,
+              "values": [
+                {
+                  "name": "keyValue",
+                  "value": "kv",
+                  "description": "Labels of key-values."
+                },
+                {
+                  "name": "featureFlag",
+                  "value": "ff",
+                  "description": "Labels of feature flags."
+                }
+              ]
+            }
           }
         ],
         "responses": {
@@ -2650,9 +2670,29 @@
           {
             "name": "resourceType",
             "in": "query",
-            "description": "A filter used to indicate the resource type of the labels. Accepted values: 'kv' for key-value labels, 'ff' for feature flag labels.",
+            "description": "A filter used to indicate the resource type of the labels.",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "kv",
+              "ff"
+            ],
+            "x-ms-enum": {
+              "name": "LabelResourceType",
+              "modelAsString": true,
+              "values": [
+                {
+                  "name": "keyValue",
+                  "value": "kv",
+                  "description": "Labels of key-values."
+                },
+                {
+                  "name": "featureFlag",
+                  "value": "ff",
+                  "description": "Labels of feature flags."
+                }
+              ]
+            }
           }
         ],
         "responses": {
@@ -4635,6 +4675,30 @@
           "type": "string",
           "description": "The URI that can be used to request the next set of paged results."
         }
+      }
+    },
+    "LabelResourceType": {
+      "type": "string",
+      "description": "The resource type that labels are listed for.",
+      "enum": [
+        "kv",
+        "ff"
+      ],
+      "x-ms-enum": {
+        "name": "LabelResourceType",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "keyValue",
+            "value": "kv",
+            "description": "Labels of key-values."
+          },
+          {
+            "name": "featureFlag",
+            "value": "ff",
+            "description": "Labels of feature flags."
+          }
+        ]
       }
     },
     "OperationDetails": {

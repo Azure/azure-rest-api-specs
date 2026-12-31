@@ -548,9 +548,9 @@ alias LabelsRequestParams = {
   ...ClientRequestIdHeader;
 
   @added(Versions.v2026_05_01_preview)
-  @doc("A filter used to indicate the resource type of the labels. Accepted values: 'kv' for key-value labels, 'ff' for feature flag labels.")
+  @doc("A filter used to indicate the resource type of the labels.")
   @query("resourceType")
-  resourceType?: string;
+  resourceType?: LabelResourceType;
 };
 
 #suppress "@azure-tools/typespec-azure-core/use-standard-names" "Legacy name"
