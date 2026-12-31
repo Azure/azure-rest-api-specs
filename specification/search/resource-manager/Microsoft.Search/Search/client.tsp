@@ -1226,6 +1226,11 @@ model AccessRulePropertiesSubscriptionsItem {
   "IsUpgradeAvailable",
   "csharp"
 );
+@@clientName(
+  SearchServiceProperties.knowledgeRetrieval,
+  "KnowledgeRetrievalBillingPlan",
+  "csharp"
+);
 @@clientName(NetworkRuleSet.ipRules, "IPRules", "csharp");
 @@clientName(Sku.name, "SearchSkuName", "csharp");
 @@clientName(SearchServices.adminKeysGet, "GetAdminKey", "csharp");
@@ -1412,7 +1417,11 @@ model SearchServiceNetworkSecurityPerimeterInboundRuleSubscription {
 );
 @@clientName(DataIdentity, "SearchDataIdentity", "csharp");
 @@clientName(DataNoneIdentity, "SearchDataNoneIdentity", "csharp");
-@@clientName(KnowledgeRetrieval, "SearchKnowledgeRetrieval", "csharp");
+@@clientName(
+  KnowledgeRetrieval,
+  "SearchKnowledgeRetrievalBillingPlan",
+  "csharp"
+);
 @@clientName(
   DataUserAssignedIdentity,
   "SearchDataUserAssignedIdentity",
