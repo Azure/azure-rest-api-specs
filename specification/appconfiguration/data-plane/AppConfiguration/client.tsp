@@ -61,6 +61,27 @@ namespace SdkCustomizations;
 @@clientName(getKeyValues, "listConfigurationSettings", "java");
 @@clientName(putKeyValue, "setConfigurationSetting", "java");
 @@clientName(deleteKeyValue, "deleteConfigurationSetting", "java");
+@@clientName(FeatureFlagFilter, "FeatureFilter", "java");
+@@clientName(CompositionType, "SnapshotComposition", "java");
+@@clientName(LabelFields, "SettingLabelFields", "java");
+@@clientName(SnapshotStatus, "ConfigurationSnapshotStatus", "java");
+@@clientName(KeyValueFilter, "ConfigurationSettingsFilter", "java");
+@@clientName(KeyValueFields, "SettingFields", "java");
+@@clientName(KeyValueFields.locked, "isReadOnly", "java");
+@@clientName(Label, "SettingLabel", "java");
+@@clientName(Snapshot, "ConfigurationSnapshot", "java");
+@@clientName(Snapshot.compositionType, "snapshotComposition", "java");
+@@clientName(Snapshot.created, "createdAt", "java");
+@@clientName(Snapshot.expires, "expiresAt", "java");
+@@clientName(Snapshot.size, "sizeInBytes", "java");
+@@clientName(Snapshot.itemsCount, "itemCount", "java");
+@@clientName(Snapshot.etag, "eTag", "java");
+@@clientName(SnapshotFields.composition_type, "snapshotComposition", "java");
+@@clientName(SnapshotFields.created, "createdAt", "java");
+@@clientName(SnapshotFields.expires, "expiresAt", "java");
+@@clientName(SnapshotFields.size, "sizeInBytes", "java");
+@@clientName(SnapshotFields.items_count, "itemCount", "java");
+@@clientName(FeatureFlag.etag, "eTag", "java");
 
 // Python specific customizations
 @@clientName(KeyValueFields, "ConfigurationSettingFields", "python");
