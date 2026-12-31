@@ -56,7 +56,7 @@
         "tags": [
           "DeleteOptionsDefinitions"
         ],
-        "description": "Get delete options of resource.",
+        "description": "Get delete options of resource.\nThe target must be a resource inside a resource group, including child and extension resources.\nSubscription, resource group, management group, and tenant scopes are not supported.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -64,7 +64,7 @@
           {
             "name": "scope",
             "in": "path",
-            "description": "The fully qualified Azure Resource manager identifier of the resource.",
+            "description": "The fully qualified Azure Resource Manager ID of a resource inside a resource group, including child and extension resources. For example, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}'. Subscription, resource group, management group, and tenant scopes are not supported.",
             "required": true,
             "type": "string",
             "x-ms-skip-url-encoding": true
@@ -95,7 +95,7 @@
         "tags": [
           "DeleteOptionsDefinitions"
         ],
-        "description": "Create delete options resource.",
+        "description": "Create delete options resource.\nThe target must be a resource inside a resource group, including child and extension resources.\nSubscription, resource group, management group, and tenant scopes are not supported.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -103,7 +103,7 @@
           {
             "name": "scope",
             "in": "path",
-            "description": "The fully qualified Azure Resource manager identifier of the resource.",
+            "description": "The fully qualified Azure Resource Manager ID of a resource inside a resource group, including child and extension resources. For example, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}'. Subscription, resource group, management group, and tenant scopes are not supported.",
             "required": true,
             "type": "string",
             "x-ms-skip-url-encoding": true
@@ -149,7 +149,7 @@
         "tags": [
           "DeleteOptionsDefinitions"
         ],
-        "description": "Delete delete options of resource.",
+        "description": "Delete delete options of resource.\nThe target must be a resource inside a resource group, including child and extension resources.\nSubscription, resource group, management group, and tenant scopes are not supported.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
@@ -157,7 +157,7 @@
           {
             "name": "scope",
             "in": "path",
-            "description": "The fully qualified Azure Resource manager identifier of the resource.",
+            "description": "The fully qualified Azure Resource Manager ID of a resource inside a resource group, including child and extension resources. For example, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}'. Subscription, resource group, management group, and tenant scopes are not supported.",
             "required": true,
             "type": "string",
             "x-ms-skip-url-encoding": true

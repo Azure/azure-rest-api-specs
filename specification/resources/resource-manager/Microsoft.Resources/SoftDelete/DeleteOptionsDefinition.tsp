@@ -27,12 +27,20 @@ model DeleteOptionsDefinition
   >;
 }
 
+/** The target resource for delete options. */
+model DeleteOptionsScopeParameter is Extension.ScopeParameter;
+
+@@doc(
+  DeleteOptionsScopeParameter.scope,
+  "The fully qualified Azure Resource Manager ID of a resource inside a resource group, including child and extension resources. For example, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}'. Subscription, resource group, management group, and tenant scopes are not supported."
+);
+
 @armResourceOperations
 interface DeleteOptionsOps
   extends Azure.ResourceManager.Legacy.ExtensionOperations<
       {
         ...ApiVersionParameter,
-        ...Extension.ScopeParameter,
+        ...DeleteOptionsScopeParameter,
       },
       {},
       {
@@ -53,16 +61,22 @@ interface DeleteOptionsOps
 interface DeleteOptionsDefinitions {
   /**
    * Get delete options of resource.
+   * The target must be a resource inside a resource group, including child and extension resources.
+   * Subscription, resource group, management group, and tenant scopes are not supported.
    */
   get is DeleteOptionsOps.Read<DeleteOptionsDefinition>;
 
   /**
    * Create delete options resource.
+   * The target must be a resource inside a resource group, including child and extension resources.
+   * Subscription, resource group, management group, and tenant scopes are not supported.
    */
   create is DeleteOptionsOps.CreateOrUpdateSync<DeleteOptionsDefinition>;
 
   /**
    * Delete delete options of resource.
+   * The target must be a resource inside a resource group, including child and extension resources.
+   * Subscription, resource group, management group, and tenant scopes are not supported.
    */
   delete is DeleteOptionsOps.DeleteSync<DeleteOptionsDefinition>;
 }
