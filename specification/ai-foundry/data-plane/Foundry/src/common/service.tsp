@@ -38,5 +38,9 @@ namespace Azure.AI.Projects {
 
     @doc("Microsoft Foundry API version v1.")
     v1: "v1",
+
+    /** Authoring-only version for private preview changes; not a runtime API version. */
+    @Azure.Core.previewVersion
+    PrPr: "virtual-private-preview",
   }
 }

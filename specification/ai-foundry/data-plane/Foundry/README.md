@@ -20,13 +20,30 @@ ownership constraint.
 
 ## Contributing
 
-### Adding preview features
+### Adding private preview features
 
-Make sure that all preview features (routes and TypeSpec models) that are not associated with the `/openai` routes are marked with
-both the `@added` decorator for the target preview version, and the `@removed`
-decorator for the GA `v1` version. If you don't add the `@removed` decorator, your preview
-features will incorrectly appear in the GA `v1` swagger in
-(file `..\data-plane\Azure.AI.Projects\stable\v1\azure-ai-projects.json`).
+Use `@added(Versions.PrPr)` for new private-preview routes, models, and model
+properties. The `virtual-private-preview` projection starts from `v1` but is
+for authoring only: it is not a supported `api-version` value at runtime.
+Do not use it to check in confidential material; the TypeSpec source is public.
+
+The default compile writes only the `v1` OpenAPI documents. To inspect the
+private-preview projection locally, run this from the Foundry directory and use
+an absolute scratch output path:
+
+```powershell
+pnpm exec tsp compile . --arg openapi-api-version=virtual-private-preview --arg "openapi-output-dir=$env:TEMP\foundry-preview"
+```
+
+Keep the public client emitters pinned to `v1`. Do not commit generated
+private-preview OpenAPI documents.
+
+### Historical public-preview contract
+
+`Versions.PuPr` remains in the source to preserve the historical public-preview
+contract. Existing definitions removed for GA keep their `@removed(Versions.v1)`
+decorators. Do not use this pattern for new private-preview definitions; they
+are introduced after `v1`.
 
 For example:
 
@@ -42,42 +59,13 @@ these decorators. The interfaces using those will have the appropriate decorator
 
 ### Compiling and sending a PR
 
-Before you send a PR for changes in this folder, do the following:
+Install dependencies with `pnpm install` from the repository root. From the
+Foundry directory, run `pnpm exec tsp compile .` to regenerate the JSON and
+YAML files under `openapi3/v1`. Review and include any intended changes to these
+files in your PR. A private-preview-only change should leave them unchanged.
 
-Change to folder
-
-```cmd
-cd specification\ai\Azure.AI.Projects
-```
-
-Make sure you have latest tools by running:
-
-```cmd
-npm ci
-```
-
-Create an empty folder named "examples", if one does not already exist
-
-```cmd
-mkdir examples
-```
-
-Compile, validate and re-format by running:
-
-```cmd
-npx tsv .
-```
-
-Fix any errors you see. This command may also update the format
-of some files to make sure all files use a common format.
-
-The above will also automatically create or edit swagger (OpenAPI) files in the
-`..\data-plane\Azure.AI.Projects` folder. Review the changes there to make
-sure they make sense to you. Then add them to your PR.
-
-The `npx tsv .` has a console spew that shows the diff between current and staged
-changes. Once you `git add` all the changed files and run `npx tsv .` again, there should
-no longer be any diffs to show.
+Run `pnpm tsv specification/ai-foundry/data-plane/Foundry --check` from the
+repository root to validate the spec and compare the emitted output.
 
 ## Conversation-level trace data generation
 
