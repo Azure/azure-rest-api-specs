@@ -1,0 +1,39 @@
+{
+  "title": "Lists the published reviews of a product",
+  "operationId": "ProductReviews_List",
+  "parameters": {
+    "uniqueProductId": "my-publisher.my-product",
+    "api-version": "2025-05-01",
+    "source": [
+      "Marketplace"
+    ],
+    "fromStars": 4,
+    "excludeEmptyReviews": true
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "value": [
+          {
+            "id": "0a1b2c3d-4e5f-6789-abcd-ef0123456789",
+            "uniqueProductId": "my-publisher.my-product",
+            "source": "Marketplace",
+            "reviewerName": "Jane Doe",
+            "isAnonymous": false,
+            "sendEmailConsent": true,
+            "rating": 5,
+            "title": "Exactly what we needed",
+            "content": "Deployment took minutes and the dashboards are excellent.",
+            "questionAnswerContent": [],
+            "createdDateTime": "2025-03-28T14:05:12.3456789Z",
+            "lastModifiedDateTime": "2025-03-29T08:41:00Z",
+            "commentsCount": 3,
+            "helpfulCount": 12
+          }
+        ],
+        "count": 1432,
+        "nextLink": "https://catalogapi.azure.com/products/my-publisher.my-product/reviews?api-version=2025-05-01&source=Marketplace&fromStars=4&excludeEmptyReviews=true&skipToken=W3sidG9rZW4iOiIrUklEOn4"
+      }
+    }
+  }
+}
