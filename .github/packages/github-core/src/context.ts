@@ -4,13 +4,44 @@ import { PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import { CoreLogger } from "./core-logger.ts";
 import type { Context, Core, GitHub, WebhookEvent } from "./github.ts";
 import { createLogHook, createRateLimitHook } from "./github.ts";
-import { getIssueNumber } from "./issues.ts";
 
 export type PullRequest =
   RestEndpointMethodTypes["repos"]["listPullRequestsAssociatedWithCommit"]["response"]["data"][number];
 
 export type RestEndpointMethodTypes =
   import("@octokit/plugin-rest-endpoint-methods").RestEndpointMethodTypes;
+
+function matchesWorkflowRunHead(
+  pullRequest: {
+    base: { repo: { id?: number | null } | null };
+    head: { ref?: string | null; repo?: { id?: number | null } | null };
+  },
+  workflowRun: WebhookEvent<"workflow-run">["workflow_run"],
+): boolean {
+  const headRepositoryId = workflowRun.head_repository?.id;
+  const headBranch = workflowRun.head_branch;
+  return (
+    headRepositoryId != null &&
+    !!headBranch &&
+    pullRequest.base.repo?.id === workflowRun.repository.id &&
+    pullRequest.head.repo?.id === headRepositoryId &&
+    pullRequest.head.ref === headBranch
+  );
+}
+
+function getUniquePullRequest(
+  pullRequests: PullRequest[],
+  headSha: string,
+): PullRequest | undefined {
+  if (pullRequests.length > 1) {
+    throw new Error(
+      `Unexpected number of pull requests matching the triggering workflow head for commit ` +
+        `'${headSha}'. Expected: '1'. Actual: '${pullRequests.length}'. PRs:\n` +
+        pullRequests.map((pr) => pr.html_url).join("\n"),
+    );
+  }
+  return pullRequests[0];
+}
 
 /**
  * Extracts inputs from context based on event name and properties.
@@ -138,6 +169,7 @@ export async function extractInputs(
       payload.workflow_run.event == "pull_request_target"
     ) {
       head_sha = payload.workflow_run.head_sha;
+      const targetRepository = getRepositoryInfo(payload.workflow_run.repository);
 
       // Other properties on payload.workflow_run should be the same for both pull_request and pull_request_target.
 
@@ -149,23 +181,42 @@ export async function extractInputs(
       // For pull_request_target, the workflow runs from the base branch, so its artifacts are trusted and
       // override the SHA and are checked against the PR number below.
 
-      const pullRequest = payload.workflow_run.pull_requests?.find((pr) => pr !== null);
-      if (pullRequest) {
-        // TODO: Only include PRs to the same repo as the triggering workflow (existing filter below)
-        // TODO: Throw if more than one open PR to our repo
+      const eventPullRequests = (payload.workflow_run.pull_requests ?? []).filter(
+        (pr) => pr !== null,
+      );
+      const matchingEventPullRequests = eventPullRequests.filter((pr) =>
+        matchesWorkflowRunHead(pr, payload.workflow_run),
+      );
+      let artifactInputs: Awaited<ReturnType<typeof getWorkflowRunArtifactInputs>> | undefined;
+      if (payload.workflow_run.event === "pull_request_target") {
+        artifactInputs = await getWorkflowRunArtifactInputs({
+          github,
+          core,
+          ...targetRepository,
+          runId: payload.workflow_run.id,
+        });
+        if (artifactInputs.headSha) {
+          head_sha = artifactInputs.headSha;
+        }
+      }
 
-        // For non-fork PRs, we should be able to extract the PR number from the payload, which avoids an
-        // unnecessary API call.  The listPullRequestsAssociatedWithCommit() API also seems to return
-        // empty for non-fork PRs.  This should be the same for pull_request and pull_request_target.
-        issue_number = pullRequest.number;
+      const payloadPullRequest =
+        matchingEventPullRequests.length === 1 ? matchingEventPullRequests[0] : undefined;
+      if (artifactInputs?.issueNumber) {
+        if (payloadPullRequest && payloadPullRequest.number !== artifactInputs.issueNumber) {
+          throw new Error(
+            `Workflow artifacts reference PR ${artifactInputs.issueNumber}, but the event references PR ${payloadPullRequest.number}`,
+          );
+        }
+        issue_number = artifactInputs.issueNumber;
+      } else if (payloadPullRequest) {
+        issue_number = payloadPullRequest.number;
       } else {
-        // For fork PRs, we must call an API in the head repository to get the PR number in the base repository
-
-        // Owner and repo for the PR head (at least one should differ from base for fork PRs)
+        // If the event payload does not uniquely identify a PR, query the head repository for
+        // associated PRs and narrow them using the trusted workflow head metadata.
         const { owner: head_owner, repo: head_repo } = getRepositoryInfo(
           payload.workflow_run.head_repository,
         );
-
         let pullRequests: PullRequest[] = [];
 
         try {
@@ -180,66 +231,52 @@ export async function extractInputs(
               per_page: PER_PAGE_MAX,
             })
           ).filter(
-            // Only include PRs to the same repo as the triggering workflow.
-            //
-            // Other unique keys like "full_name" should also work, but "id" is the safest since it's
-            // supposed to be guaranteed unique and never change (repos can be renamed or change owners).
-            (pr) => pr.base.repo.id === payload.workflow_run.repository.id,
+            (pr) =>
+              matchesWorkflowRunHead(pr, payload.workflow_run) &&
+              (!matchingEventPullRequests.length ||
+                matchingEventPullRequests.some((eventPr) => eventPr.number === pr.number)),
           );
         } catch (error) {
-          // Short message always
           core.info(`Error: ${error instanceof Error ? error.message : "unknown"}`);
-
-          // Long message only in debug
           core.debug(`Error: ${inspect(error)}`);
         }
 
-        if (pullRequests.length === 0) {
-          // There are three cases where the "commits" REST API called above can return
-          // empty, even if there is an open PR from the commit:
-          //
-          // 1. If the head branch of a fork PR is the default branch of the fork repo, the
-          //    API always returns empty. (#33315)
-          // 2. If a PR was just merged, the API may return empty for a brief window (#33416).
-          // 3. The API may fail occasionally for no known reason (#33417).
-          //
-          // In any case, the solution is to fall back to the (lower-rate-limit) search API.
-          // The search API is confirmed to work in case #1, but has not been tested in #2 or #3.
-          issue_number = (await getIssueNumber(github, head_sha, coreLogger)).issueNumber;
-        } else if (pullRequests.length === 1) {
-          issue_number = pullRequests[0].number;
+        const associatedPullRequest = getUniquePullRequest(pullRequests, head_sha);
+        if (associatedPullRequest) {
+          issue_number = associatedPullRequest.number;
         } else {
-          throw new Error(
-            `Unexpected number of pull requests associated with commit '${head_sha}'. ` +
-              `Expected: '1'. Actual: '${pullRequests.length}'. PRs:\n` +
-              pullRequests.map((pr) => pr.html_url).join("\n"),
-          );
-        }
-        if (!issue_number) {
-          core.info(
-            `Could not find PR for ${head_sha} in ${head_owner}:${head_repo} from either the "commits" or "search" REST APIs`,
-          );
-        }
-      }
-
-      if (payload.workflow_run.event === "pull_request_target") {
-        const artifactInputs = await getWorkflowRunArtifactInputs({
-          github,
-          core,
-          ...getRepositoryInfo(payload.workflow_run.repository),
-          runId: payload.workflow_run.id,
-        });
-        if (artifactInputs.headSha) {
-          // The artifact can be newer than the SHA that triggered the run if a push landed in between.
-          head_sha = artifactInputs.headSha;
-        }
-        if (artifactInputs.issueNumber) {
-          if (issue_number && issue_number !== artifactInputs.issueNumber) {
+          // The commits API can return empty for fork default branches, recently merged PRs,
+          // or transient failures. In those cases, look up open PRs by source branch.
+          const headBranch = payload.workflow_run.head_branch;
+          const headRepositoryId = payload.workflow_run.head_repository?.id;
+          if (!headBranch || headRepositoryId == null) {
             throw new Error(
-              `Workflow artifacts reference PR ${artifactInputs.issueNumber}, but the event references PR ${issue_number}`,
+              `Cannot identify a PR for commit '${head_sha}' without the workflow head repository ID and branch.`,
             );
           }
-          issue_number = artifactInputs.issueNumber;
+          const candidates = (
+            await github.paginate(github.rest.pulls.list, {
+              ...targetRepository,
+              state: "open",
+              head: `${head_owner}:${headBranch}`,
+              per_page: PER_PAGE_MAX,
+            })
+          ).filter(
+            (pr) =>
+              matchesWorkflowRunHead(pr, payload.workflow_run) &&
+              (!matchingEventPullRequests.length ||
+                matchingEventPullRequests.some((eventPr) => eventPr.number === pr.number)) &&
+              (payload.workflow_run.event !== "pull_request" ||
+                matchingEventPullRequests.length > 0 ||
+                pr.head.sha === head_sha),
+          );
+          issue_number = getUniquePullRequest(candidates, head_sha)?.number ?? NaN;
+        }
+
+        if (!issue_number) {
+          core.info(
+            `Could not find PR for ${head_sha} in ${head_owner}:${head_repo} from the commit or source branch lookups`,
+          );
         }
       }
     } else if (

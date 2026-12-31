@@ -74,6 +74,7 @@ function makeSuppressionsRun(
     status: string;
     conclusion: string | null;
     run_started_at: string | undefined;
+    created_at: string;
     updated_at: string;
     html_url: string;
     head_branch: string;
@@ -86,6 +87,7 @@ function makeSuppressionsRun(
     status: CheckStatus.COMPLETED,
     conclusion: CheckConclusion.FAILURE,
     run_started_at: "2026-01-01T00:00:00Z",
+    created_at: "2026-01-01T00:00:00Z",
     updated_at: "2026-01-01T00:00:00Z",
     html_url: "https://github.com/test-owner/test-repo/actions/runs/300",
     head_branch: "feature",
@@ -527,12 +529,14 @@ describe("reconcileTypeSpecSuppressions", () => {
           id: 300,
           status: CheckStatus.COMPLETED,
           conclusion: CheckConclusion.FAILURE,
+          created_at: "2026-01-01T00:00:00Z",
           updated_at: "2026-01-01T00:00:00Z",
         }),
         makeSuppressionsRun({
           id: 301,
           status: CheckStatus.IN_PROGRESS,
           conclusion: null,
+          created_at: "2026-01-01T00:05:00Z",
           updated_at: "2026-01-01T00:05:00Z",
         }),
       ],

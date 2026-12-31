@@ -62,6 +62,7 @@ function createMockGithubImpl() {
         createReviewComment: vi.fn().mockResolvedValue({ data: { id: 1 } }),
         deleteReviewComment: vi.fn(),
         get: vi.fn(),
+        list: vi.fn().mockResolvedValue({ data: [] }),
         listFiles: vi.fn().mockResolvedValue({ data: [] }),
         listReviewComments: vi.fn().mockResolvedValue({ data: [] }),
         updateReviewComment: vi.fn(),
