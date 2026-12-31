@@ -87,7 +87,8 @@ alias BrowserSessionOptionalProperties = {
   @doc("The URL to view the live browser session.")
   @visibility(Lifecycle.Read)
   @added(Versions.v2026_06_01_preview)
-  liveViewUri?: string;
+  @typeChangedFrom(Versions.v2027_01_01_preview, string)
+  liveViewUri?: url;
 
   @added(Versions.v2026_10_01_preview)
   @doc("The artifact configuration and finalized artifacts for the browser session.")

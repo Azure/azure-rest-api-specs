@@ -11,8 +11,10 @@ namespace Playwright;
 
 @doc("A reusable browser profile containing saved browser state.")
 @added(Versions.v2026_12_01_preview)
+@removed(Versions.v2027_01_01_preview)
+@renamedFrom(Versions.v2027_01_01_preview, "BrowserProfile")
 @resource("browser-profiles")
-model BrowserProfile {
+model BrowserProfileV20261201 {
   @doc("The browser profile ID in GUID format.")
   @key("browserProfileId")
   @visibility(Lifecycle.Read)
@@ -63,14 +65,49 @@ model BrowserProfile {
 @added(Versions.v2026_12_01_preview)
 interface BrowserProfiles {
   @doc("Creates or updates a browser profile with the specified ID. Omitted properties remain unchanged on update.")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "createOrUpdate")
+  createOrUpdateV20261201 is Operations.ResourceCreateOrUpdate<BrowserProfileV20261201>;
+
+  @doc("Gets the browser profile with the specified ID.")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "get")
+  getV20261201 is Operations.ResourceRead<BrowserProfileV20261201>;
+
+  @doc("Lists browser profiles. Follow the nextLink URL in the response to retrieve the next page.")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "list")
+  listV20261201 is Operations.ResourceList<BrowserProfileV20261201>;
+
+  @doc("Deletes the browser profile with the specified ID.")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "delete")
+  deleteV20261201 is Operations.ResourceDelete<BrowserProfileV20261201>;
+
+  @added(Versions.v2027_01_01_preview)
+  @doc("Creates or updates a browser profile with the specified ID. Omitted properties remain unchanged on update.")
   createOrUpdate is Operations.ResourceCreateOrUpdate<BrowserProfile>;
 
+  @added(Versions.v2027_01_01_preview)
   @doc("Gets the browser profile with the specified ID.")
   get is Operations.ResourceRead<BrowserProfile>;
 
+  @added(Versions.v2027_01_01_preview)
   @doc("Lists browser profiles. Follow the nextLink URL in the response to retrieve the next page.")
-  list is Operations.ResourceList<BrowserProfile>;
+  list is Operations.ResourceList<
+    BrowserProfile,
+    Azure.Core.Traits.ListQueryParametersTrait<SkipListParameters>
+  >;
 
+  @added(Versions.v2027_01_01_preview)
   @doc("Deletes the browser profile with the specified ID.")
   delete is Operations.ResourceDelete<BrowserProfile>;
+}
+
+@doc("A reusable browser profile containing saved browser state.")
+@added(Versions.v2027_01_01_preview)
+@resource("browser-profiles")
+@parentResource(Workspace)
+model BrowserProfile {
+  ...BrowserProfileV20261201;
 }
