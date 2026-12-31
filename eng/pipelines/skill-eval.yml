@@ -59,8 +59,17 @@ extends:
             parameters:
               vallyRoot: .github/skills
               evalGlobs:
-                - "*/evals/*.eval.yaml"
-                - "*/evals/eval.yaml"
+                # Keep benchmarks requiring dedicated pipeline setup out of nightly discovery.
+                - "arm-api-reviewer-issue/evals/*.eval.yaml"
+                - "arm-api-reviewer-issue/evals/eval.yaml"
+                - "azsdk-*/evals/*.eval.yaml"
+                - "azsdk-*/evals/eval.yaml"
+                - "azure-api-review/evals/*.eval.yaml"
+                - "azure-api-review/evals/eval.yaml"
+                - "azure-ps-design-review/evals/*.eval.yaml"
+                - "azure-ps-design-review/evals/eval.yaml"
+                - "openai-typespec-update/evals/*.eval.yaml"
+                - "openai-typespec-update/evals/eval.yaml"
                 - "evals/arm-api-reviewer/vally/eval-*.yaml"
       - stage: Eval
         displayName: Run eval shards
