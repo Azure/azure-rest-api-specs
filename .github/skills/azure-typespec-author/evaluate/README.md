@@ -132,7 +132,7 @@ with the file's numeric ID. Replace the smoke stimulus in each mode you want to 
 a real case, keeping its `mode` tag. To backfill an existing eval, copy only the missing
 mode blocks and replace `CASE_ID`.
 
-JavaScript naming cases `009001` through `009006` cover direct ARM common-types TypeSpec collisions in both compatibility-baseline directions, local and enum suffixes, missing source evidence, synthesized names, and released-name compatibility in the same forced suite. The ARM collision cases require an immediate finding and concrete rename recommendation without SDK generation.
+JavaScript naming cases `007301` through `007306` cover direct ARM common-types TypeSpec collisions in both compatibility-baseline directions, local and enum suffixes, missing source evidence, synthesized names, and released-name compatibility in the same forced suite. The ARM collision cases require an immediate finding and concrete rename recommendation without SDK generation.
 
 ### Local forced smoke test
 
