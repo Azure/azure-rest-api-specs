@@ -41920,7 +41920,9 @@
       "properties": {
         "password": {
           "type": "string",
-          "description": "Certificate password."
+          "format": "password",
+          "description": "Certificate password.",
+          "x-ms-secret": true
         },
         "friendlyName": {
           "type": "string",
@@ -43561,7 +43563,9 @@
         },
         "connectionString": {
           "type": "string",
-          "description": "The connection string to use to connect to the database."
+          "format": "password",
+          "description": "The connection string to use to connect to the database.",
+          "x-ms-secret": true
         },
         "region": {
           "type": "string",
@@ -43583,7 +43587,9 @@
         },
         "connectionString": {
           "type": "string",
-          "description": "The connection string to use to connect to the database."
+          "format": "password",
+          "description": "The connection string to use to connect to the database.",
+          "x-ms-secret": true
         },
         "region": {
           "type": "string",
@@ -52949,7 +52955,9 @@
         },
         "passwordSecret": {
           "type": "string",
-          "description": "Password Secret"
+          "format": "password",
+          "description": "Password Secret",
+          "x-ms-secret": true
         },
         "userManagedIdentityClientId": {
           "type": "string",
@@ -55130,7 +55138,9 @@
       "properties": {
         "password": {
           "type": "string",
-          "description": "The password for basic auth."
+          "format": "password",
+          "description": "The password for basic auth.",
+          "x-ms-secret": true
         },
         "secretUrl": {
           "type": "string",

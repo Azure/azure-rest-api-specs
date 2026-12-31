@@ -5268,7 +5268,7 @@ model CertificateProperties {
   /**
    * Certificate password.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @secret
   password?: string;
 
   /**
@@ -9177,6 +9177,7 @@ model DatabaseConnectionProperties {
   /**
    * The connection string to use to connect to the database.
    */
+  @secret
   connectionString?: string;
 
   /**
@@ -9220,6 +9221,7 @@ model DatabaseConnectionPatchRequestProperties {
   /**
    * The connection string to use to connect to the database.
    */
+  @secret
   connectionString?: string;
 
   /**
@@ -9355,7 +9357,7 @@ model StaticSiteBasicAuthPropertiesARMResourceProperties {
   /**
    * The password for basic auth.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @secret
   password?: string;
 
   /**
@@ -13690,7 +13692,7 @@ model SiteContainerProperties {
   /**
    * Password Secret
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/secret-prop" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @secret
   passwordSecret?: string;
 
   /**
