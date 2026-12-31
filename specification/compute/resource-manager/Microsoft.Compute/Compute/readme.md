@@ -907,6 +907,18 @@ input-file:
   - stable/2026-03-03/GalleryRP.json
 ```
 
+### Tag: package-2027-02-01-preview
+
+These settings apply only when `--tag=package-2027-02-01-preview` is specified on the command line.
+
+``` yaml $(tag) == 'package-2027-02-01-preview'
+input-file:
+  - preview/2027-02-01-preview/ComputeRP.json
+  - stable/2026-03-02/DiskRP.json
+  - stable/2021-07-01/skus.json
+  - stable/2025-12-03/GalleryRP.json
+```
+
 ### Tag: package-2026-04-01
 
 These settings apply only when `--tag=package-2026-04-01` is specified on the command line.
