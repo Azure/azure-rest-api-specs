@@ -1,9 +1,9 @@
 {
   "parameters": {
     "api-version": "2026-01-01",
-    "namespaceName": "sdk-Namespace-2924",
+    "namespaceName": "contoso-eventhubs-dual-dns",
     "resourceGroupName": "ArunMonocle",
-    "subscriptionId": "subID"
+    "subscriptionId": "00000000-0000-0000-0000-000000000001"
   },
   "responses": {
     "200": {
@@ -12,14 +12,15 @@
           {
             "name": "namespace",
             "type": "Microsoft.EventHub/namespaces/privateLinkResources",
-            "id": "subscriptions/subID/resourceGroups/SDK-EventHub-4794/providers/Microsoft.EventHub/namespaces/sdk-Namespace-5828/privateLinkResources/namespace",
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/ArunMonocle/providers/Microsoft.EventHub/namespaces/contoso-eventhubs-dual-dns/privateLinkResources/namespace",
             "properties": {
               "groupId": "namespace",
               "requiredMembers": [
                 "namespace"
               ],
               "requiredZoneNames": [
-                "privatelink.EventHub.windows.net"
+                "privatelink.servicebus.windows.net",
+                "privatelink.eventhubs.azure.net"
               ]
             }
           }
