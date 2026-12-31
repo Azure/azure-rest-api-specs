@@ -166,6 +166,7 @@ using Http;
   "csharp"
 );
 @@clientName(DeviceRegistry, "IotHubDeviceRegistry", "csharp");
+@@alternateType(DeviceRegistry.namespaceUuid, Azure.Core.uuid, "csharp");
 @@clientName(
   EncryptionPropertiesDescription,
   "IotHubEncryptionProperties",
@@ -268,6 +269,22 @@ using Http;
   "csharp"
 );
 @@clientName(RoutingEventHubProperties.endpointUri, "Endpoint", "csharp");
+@@alternateType(RoutingEventStreamProperties.endpointUri, url, "csharp");
+@@alternateType(
+  RoutingEventStreamProperties.workspaceId,
+  Azure.Core.uuid,
+  "csharp"
+);
+@@alternateType(
+  RoutingEventStreamProperties.eventStreamId,
+  Azure.Core.uuid,
+  "csharp"
+);
+@@alternateType(
+  RoutingEventStreamProperties.sourceId,
+  Azure.Core.uuid,
+  "csharp"
+);
 @@clientName(
   RoutingServiceBusQueueEndpointProperties.endpointUri,
   "Endpoint",
