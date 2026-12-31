@@ -22068,6 +22068,22 @@
       ],
       "x-ms-discriminator-value": "AccountKey"
     },
+    "AccountManagedIdentityAuthTypeWorkspaceConnectionProperties": {
+      "type": "object",
+      "description": "Workspace connection properties for authentication using the account's managed identity.",
+      "properties": {
+        "audience": {
+          "type": "string",
+          "description": "The audience for the Microsoft Entra access token."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/WorkspaceConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AccountManagedIdentity"
+    },
     "AcrDetails": {
       "type": "object",
       "description": "Details of ACR account to be used for the Registry",
@@ -22113,6 +22129,54 @@
           "default": 0
         }
       }
+    },
+    "AgentUserImpersonationAuthTypeWorkspaceConnectionProperties": {
+      "type": "object",
+      "description": "Workspace connection properties for authentication with an agent impersonating a user.",
+      "properties": {
+        "audience": {
+          "type": "string",
+          "description": "The audience for the Microsoft Entra access token."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/WorkspaceConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AgentUserImpersonation"
+    },
+    "AgenticIdentityTokenAuthTypeWorkspaceConnectionProperties": {
+      "type": "object",
+      "description": "Workspace connection properties for authentication using an agentic identity token.",
+      "properties": {
+        "audience": {
+          "type": "string",
+          "description": "The audience for the Microsoft Entra access token."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/WorkspaceConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AgenticIdentityToken"
+    },
+    "AgenticUserAuthTypeWorkspaceConnectionProperties": {
+      "type": "object",
+      "description": "Workspace connection properties for agentic user authentication.",
+      "properties": {
+        "audience": {
+          "type": "string",
+          "description": "The audience for the Microsoft Entra access token."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/WorkspaceConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AgenticUser"
     },
     "AksComputeSecrets": {
       "type": "object",
@@ -28582,6 +28646,16 @@
         }
       ],
       "x-ms-discriminator-value": "Default"
+    },
+    "DelegatedSasAuthTypeWorkspaceConnectionProperties": {
+      "type": "object",
+      "description": "Workspace connection properties for delegated shared access signature authentication.\nThe caller does not supply credentials. Only the list secrets action can return a\nscoped token in `credentials.scopedToken` for this authentication type.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/WorkspaceConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "DelegatedSAS"
     },
     "DeltaModelCurrentState": {
       "type": "object",
@@ -38753,6 +38827,22 @@
         }
       }
     },
+    "ProjectManagedIdentityAuthTypeWorkspaceConnectionProperties": {
+      "type": "object",
+      "description": "Workspace connection properties for authentication using the project's managed identity.",
+      "properties": {
+        "audience": {
+          "type": "string",
+          "description": "The audience for the Microsoft Entra access token."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/WorkspaceConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "ProjectManagedIdentity"
+    },
     "PromptSettings": {
       "type": "object",
       "properties": {
@@ -43859,6 +43949,22 @@
       "required": [
         "adminUserName"
       ]
+    },
+    "UserEntraTokenAuthTypeWorkspaceConnectionProperties": {
+      "type": "object",
+      "description": "Workspace connection properties for authentication using a user's Microsoft Entra token.",
+      "properties": {
+        "audience": {
+          "type": "string",
+          "description": "The audience for the Microsoft Entra access token."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/WorkspaceConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "UserEntraToken"
     },
     "UserIdentity": {
       "type": "object",

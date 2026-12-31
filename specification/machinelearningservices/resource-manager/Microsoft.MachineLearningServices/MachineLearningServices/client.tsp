@@ -1157,6 +1157,11 @@ using Microsoft.MachineLearningServices;
   "MachineLearningSasAuthTypeWorkspaceConnection",
   "csharp"
 );
+@@clientName(
+  DelegatedSasAuthTypeWorkspaceConnectionProperties,
+  "DelegatedSASAuthTypeWorkspaceConnectionProperties",
+  "go"
+);
 @@clientName(ScheduleActionBase, "MachineLearningScheduleAction", "csharp");
 @@clientName(SkuResource, "MachineLearningSkuDetail", "csharp");
 @@clientName(MLTableData, "MachineLearningTable", "csharp");
