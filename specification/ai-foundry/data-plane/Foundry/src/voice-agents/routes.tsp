@@ -690,6 +690,25 @@ alias TelephonyCallListTimeQueryParameters = {
   @query started_before?: FoundryTimestamp;
 };
 
+/** Accepts a pending inbound call for a voice agent whose inbound call policy is in `decide` mode. */
+@summary("Accept a pending agent telephony call")
+@post
+@route("/agents/{agent_name}/telephony/calls/{call_id}:accept")
+@extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+op AcceptTelephonyCallOperation<Options extends Reflection.Model> is FoundryDataPlaneRequiredPreviewOperation<
+  AgentDefinitionOptInKeys.voice_agents_v1_preview,
+  {
+    /** The name of the voice agent that owns the pending call. */
+    @path agent_name: string;
+
+    /** The service-generated call identifier. */
+    @path call_id: TelephonyCallId;
+
+    ...Options;
+  },
+  TelephonyCallRecord
+>;
+
 #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "This interface combines agent-contained binding and call resources, call actions, and a singleton transfer-target collection, so it does not map to one standard resource operation template."
 @tag("Agent Telephony")
 interface AgentTelephony {
@@ -870,6 +889,28 @@ interface AgentTelephony {
     AgentDefinitionOptInKeys.voice_agents_v1_preview,
     {
       /** The name of the voice agent that owns the active call. */
+      @path agent_name: string;
+
+      /** The service-generated call identifier. */
+      @path call_id: TelephonyCallId;
+    },
+    TelephonyCallRecord
+  >;
+
+  acceptTelephonyCall is AcceptTelephonyCallOperation<{
+    /** Options for accepting the pending call. */
+    @body body?: TelephonyCallAcceptRequest;
+  }>;
+
+  /** Rejects a pending inbound call for a voice agent whose inbound call policy is in `decide` mode. */
+  @summary("Reject a pending agent telephony call")
+  @post
+  @route("/agents/{agent_name}/telephony/calls/{call_id}:reject")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  rejectTelephonyCall is FoundryDataPlaneRequiredPreviewOperation<
+    AgentDefinitionOptInKeys.voice_agents_v1_preview,
+    {
+      /** The name of the voice agent that owns the pending call. */
       @path agent_name: string;
 
       /** The service-generated call identifier. */
