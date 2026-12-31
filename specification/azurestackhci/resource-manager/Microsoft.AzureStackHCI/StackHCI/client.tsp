@@ -154,6 +154,7 @@ using Microsoft.AzureStackHCI;
   "csharp"
 );
 @@clientName(DeploymentSetting, "HciClusterDeploymentSetting", "csharp");
+@@clientName(CapacitySetting, "HciClusterCapacitySetting", "csharp");
 @@clientName(Offer, "HciClusterOffer", "csharp");
 @@clientName(Publisher, "HciClusterPublisher", "csharp");
 @@clientName(SecuritySetting, "HciClusterSecuritySetting", "csharp");
@@ -881,3 +882,86 @@ using Microsoft.AzureStackHCI;
   DeploymentMode | null,
   "csharp"
 );
+
+// ==================== 2027-01-01 GPU, capacity settings, and node API naming ====================
+// Scoped model renames
+@@clientName(
+  GpuCreatePartitionJobProperties,
+  "HciGpuCreatePartitionJobProperties",
+  "csharp"
+);
+@@clientName(StorageProfile, "EdgeMachineStorageProfile", "csharp");
+@@clientName(PartitionDetails, "GpuPartition", "csharp");
+@@clientName(WorkloadDetails, "GpuWorkloadDetails", "csharp");
+
+// Flatten CapacitySettingPatch.properties so AppliedPolicy is exposed without redundant CapacitySettingPatch prefix
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Flatten CapacitySettingPatch.properties so AppliedPolicy is exposed directly on CapacitySettingPatch"
+@@Azure.ClientGenerator.Core.Legacy.flattenProperty(
+  CapacitySettingPatch.properties,
+  "csharp"
+);
+
+// DateTimeOffset property names (On suffix convention)
+@@clientName(CapacitySettingProperties.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(ReportedCapacitySnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(CapacityStorageSnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(CapacityCpuSnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(CapacityMemorySnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(CapacityGpuSnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(CapacityNetworkingSnapshot.lastUpdated, "LastUpdatedOn", "csharp");
+@@clientName(EdgeMachineGpuJobProperties.startTimeUtc, "StartsOn", "csharp");
+@@clientName(EdgeMachineGpuJobProperties.endTimeUtc, "EndsOn", "csharp");
+
+// Boolean property names (approved predicate prefixes)
+@@clientName(EdgeMachineGpuProperties.assignable, "IsAssignable", "csharp");
+@@clientName(
+  EdgeMachineGpuProperties.partitionable,
+  "IsPartitionable",
+  "csharp"
+);
+
+// Enum / extensible union member names (acronym PascalCase and remove redundant type noun prefix)
+@@clientName(GpuMode.GPUP, "GpuP", "csharp");
+@@clientName(GpuMode.DDA, "Dda", "csharp");
+@@clientName(HciJobType.ConfigureCVM, "ConfigureCvm", "csharp");
+@@clientName(ClusterNodeState.NodeUp, "Up", "csharp");
+@@clientName(ClusterNodeState.NodeDown, "Down", "csharp");
+@@clientName(ClusterNodeState.NodePaused, "Paused", "csharp");
+@@clientName(ClusterNodeState.NodeJoining, "Joining", "csharp");
+
+// Consistent partition size naming and pluralized list name
+@@clientName(CapacityGpuGroup.partitionSizeInMB, "PartitionSizeInMb", "csharp");
+@@clientName(
+  GpuPartitionDetails.partitionSizeMb,
+  "PartitionSizeInMb",
+  "csharp"
+);
+@@clientName(
+  GpuPartitionDetails.validPartitionCount,
+  "ValidPartitionCounts",
+  "csharp"
+);
+
+// Typed GPU mode and decimal-string numeric properties (wire format preserved as string via SDK serialization hooks)
+@@alternateType(CapacityGpuGroup.mode, GpuMode, "csharp");
+@@alternateType(CapacityGpuGroup.partitionSizeInMB, int32, "csharp");
+@@alternateType(CapacityGpuGroup.totalAssignableGpuCount, int32, "csharp");
+@@alternateType(CapacityGpuGroup.reservedAssignableGpuCount, int32, "csharp");
+@@alternateType(CapacityGpuGroup.consumedAssignableGpuCount, int32, "csharp");
+@@alternateType(CapacityGpuGroup.totalPartitionableGpuCount, int32, "csharp");
+@@alternateType(
+  CapacityGpuGroup.reservedPartitionableGpuCount,
+  int32,
+  "csharp"
+);
+@@alternateType(
+  CapacityGpuGroup.consumedPartitionableGpuCount,
+  int32,
+  "csharp"
+);
+@@alternateType(CapacityVolumeSnapshot.sizeInBytes, int64, "csharp");
+@@alternateType(CapacityVolumeSnapshot.sizeRemainingInBytes, int64, "csharp");
+@@alternateType(CapacityVolumeSnapshot.sizeConsumedInBytes, int64, "csharp");
+@@alternateType(GpuPartitionDetails.partitionSizeMb, int32, "csharp");
+@@alternateType(GpuPartitionDetails.validPartitionCount, int32[], "csharp");
+@@alternateType(EdgeMachineGpuProperties.totalMemoryInBytes, int64, "csharp");
