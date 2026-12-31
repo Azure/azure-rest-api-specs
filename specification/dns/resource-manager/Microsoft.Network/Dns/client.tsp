@@ -9,6 +9,12 @@ using Microsoft.Network;
 
 @@clientName(Microsoft.Network.RecordSetProperties.TTL, "ttl", "java");
 
+// Go initialisms for SVCB/HTTPS names.
+@@clientName(RecordSetProperties.SVCBRecords, "SVCBRecords", "go");
+@@clientName(RecordSetProperties.HTTPSRecords, "HTTPSRecords", "go");
+@@clientName(SvcbRecord, "SVCBRecord", "go");
+@@clientName(HttpsRecord, "HTTPSRecord", "go");
+
 // Add .NET SDK config
 @@scope(Microsoft.Network.Zones.listAllByDnsZone, "!csharp");
 @@alternateType(
@@ -37,6 +43,8 @@ using Microsoft.Network;
     DS: "DnsDSRecord",
     TLSA: "DnsTlsaRecord",
     NAPTR: "DnsNaptrRecord",
+    SVCB: "DnsSvcbRecord",
+    HTTPS: "DnsHttpsRecord",
   },
   "csharp"
 );
@@ -52,6 +60,8 @@ using Microsoft.Network;
 @@clientName(RecordSetProperties.DSRecords, "DnsDSRecords", "csharp");
 @@clientName(RecordSetProperties.TLSARecords, "DnsTlsaRecords", "csharp");
 @@clientName(RecordSetProperties.NAPTRRecords, "DnsNaptrRecords", "csharp");
+@@clientName(RecordSetProperties.SVCBRecords, "DnsSvcbRecords", "csharp");
+@@clientName(RecordSetProperties.HTTPSRecords, "DnsHttpsRecords", "csharp");
 @@clientName(RecordSetProperties.SOARecord, "DnsSoaRecord", "csharp");
 @@clientName(RecordType, "DnsRecordType", "csharp");
 @@clientName(RecordType.AAAA, "Aaaa", "csharp");
@@ -63,6 +73,8 @@ using Microsoft.Network;
 @@clientName(RecordType.TXT, "Txt", "csharp");
 @@clientName(RecordType.TLSA, "Tlsa", "csharp");
 @@clientName(RecordType.NAPTR, "Naptr", "csharp");
+@@clientName(RecordType.SVCB, "Svcb", "csharp");
+@@clientName(RecordType.HTTPS, "Https", "csharp");
 @@clientName(Digest, "DSRecordDigest", "csharp");
 @@clientName(ARecord, "DnsARecordInfo", "csharp");
 @@clientName(AaaaRecord, "DnsAaaaRecordInfo", "csharp");
@@ -77,6 +89,10 @@ using Microsoft.Network;
 @@clientName(DsRecord, "DnsDSRecordInfo", "csharp");
 @@clientName(TlsaRecord, "DnsTlsaRecordInfo", "csharp");
 @@clientName(NaptrRecord, "DnsNaptrRecordInfo", "csharp");
+@@clientName(SvcbRecord, "DnsSvcbRecordInfo", "csharp");
+@@clientName(HttpsRecord, "DnsHttpsRecordInfo", "csharp");
+@@clientName(SvcParam, "DnsSvcParam", "csharp");
+@@clientName(SvcParam.value, "Values", "csharp");
 @@clientName(SoaRecord.expireTime, "expireTimeInSeconds", "csharp");
 @@clientName(SoaRecord.retryTime, "retryTimeInSeconds", "csharp");
 @@clientName(SoaRecord.minimumTTL, "minimumTtlInSeconds", "csharp");
