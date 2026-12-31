@@ -3,12 +3,14 @@ import { CommitStatusState, PER_PAGE_MAX } from "../../../shared/src/github.ts";
 import { getWorkflowRunArtifactInputs } from "../../../packages/github-core/src/context.ts";
 import { getLatestCommitStatuses } from "../../../packages/github-core/src/commit-statuses.ts";
 import type { GitHubScriptArgs } from "../../../packages/github-core/src/github.ts";
+import { verifyFinalCriticVerdict } from "./arm-critic-verification.ts";
 import {
   addSpecificationChanges,
   ARM_SEMANTIC_REVIEW_STATUS,
   checkPullRequestSize,
   evaluateSemanticReview,
   getLatestSemanticReviewStatus,
+  isSuccessfulCriticVerdict,
   MANUAL_REVIEW_DESCRIPTION_PREFIX,
   parseSemanticReviewResult,
   REVIEW_INCOMPLETE_DESCRIPTION_PREFIX,
@@ -150,7 +152,8 @@ async function publishStatus(
  * This runs inside the reviewer workflow, before workflow_run consumers are triggered.
  *
  * Steps: read the trusted `head-sha` and `issue-number` artifacts; parse and validate the model's
- * result; independently check the PR's size; map the evidence to a status; publish it. Any failure
+ * result; verify the final Critic against GitHub-hosted runtime logs for this attempt; independently
+ * check the PR's size; map the evidence to a status; publish it. Any failure
  * while validating or reading the PR is published as `Review incomplete` with a fixed description,
  * and the details go to the run log.
  *
@@ -198,10 +201,35 @@ export default async function publishArmSemanticReviewStatus({
     );
 
     status = evaluateSemanticReview(result);
-    if (
+    const claimsVerifiedCompletion =
       result.completion === SemanticReviewCompletion.Complete &&
-      result.reviewScope === SemanticReviewScope.Full
-    ) {
+      isSuccessfulCriticVerdict(result.criticVerdict);
+    if (claimsVerifiedCompletion) {
+      const attempt = process.env.GITHUB_RUN_ATTEMPT ?? "";
+      if (!/^[1-9]\d*$/.test(attempt) || !Number.isSafeInteger(Number(attempt))) {
+        throw new Error("Missing or invalid workflow run attempt");
+      }
+      const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
+        owner,
+        repo,
+        run_id: context.runId,
+        attempt_number: Number(attempt),
+        per_page: PER_PAGE_MAX,
+      });
+      const agents = jobs.filter((job) => job.name === "agent");
+      if (agents.length !== 1 || agents[0].conclusion !== "success") {
+        throw new Error("Missing or unsuccessful ARM reviewer agent job");
+      }
+      const { data: jobLog } = await github.rest.actions.downloadJobLogsForWorkflowRun({
+        owner,
+        repo,
+        job_id: agents[0].id,
+      });
+      if (typeof jobLog !== "string") throw new Error("ARM reviewer job log is unavailable");
+      verifyFinalCriticVerdict(jobLog, result, `${owner}/${repo}#${issueNumber}`, headSha);
+      core.info("Final Critic verdict matches this attempt's runtime invocation and response");
+    }
+    if (claimsVerifiedCompletion && result.reviewScope === SemanticReviewScope.Full) {
       // Only a claim of a full, complete review can authorize signoff, so only that claim needs
       // verifying. A scoped or incomplete review (the oversized PRs, where the check is the most
       // expensive) is already withheld.
@@ -214,7 +242,7 @@ export default async function publishArmSemanticReviewStatus({
         };
       }
     } else {
-      core.info("The reviewer did not claim a full, complete review: skipping the size check");
+      core.info("Review is not verified, full, and complete: skipping the size check");
     }
   } catch (error) {
     // Any failure here, including a transient GitHub API error, is reported as incomplete rather
