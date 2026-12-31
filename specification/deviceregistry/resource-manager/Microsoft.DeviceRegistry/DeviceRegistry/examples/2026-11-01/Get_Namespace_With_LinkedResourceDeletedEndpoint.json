@@ -1,0 +1,56 @@
+{
+  "title": "Get a Namespace with a Linked Resource Deleted Endpoint",
+  "operationId": "Namespaces_Get",
+  "description": "Get a namespace whose messaging endpoint linked successfully and whose IoT Hub was later reported deleted.",
+  "parameters": {
+    "api-version": "2026-11-01",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "namespaceName": "my-namespace"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.DeviceRegistry/namespaces/my-namespace",
+        "name": "my-namespace",
+        "type": "Microsoft.DeviceRegistry/namespaces",
+        "location": "eastus",
+        "identity": {
+          "principalId": "00000000-0000-0000-0000-000000000001",
+          "tenantId": "00000000-0000-0000-0000-000000000002",
+          "type": "SystemAssigned"
+        },
+        "systemData": {
+          "createdBy": "user@contoso.com",
+          "createdByType": "User",
+          "createdAt": "2026-05-27T00:00:00Z",
+          "lastModifiedBy": "user@contoso.com",
+          "lastModifiedByType": "User",
+          "lastModifiedAt": "2026-05-27T00:00:00Z"
+        },
+        "properties": {
+          "provisioningState": "Succeeded",
+          "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+          "messaging": {
+            "endpoints": {
+              "hub-primary": {
+                "endpointType": "Microsoft.Devices/IotHubs",
+                "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Devices/IotHubs/my-hub",
+                "inboundCallerIdentity": {
+                  "type": "SystemAssigned"
+                },
+                "linkingState": "LinkedResourceDeleted",
+                "address": "my-hub.service.azure-devices.net",
+                "deviceAddress": "my-hub.device.azure-devices.net",
+                "provisioning": {
+                  "availability": "Available",
+                  "allocationWeight": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

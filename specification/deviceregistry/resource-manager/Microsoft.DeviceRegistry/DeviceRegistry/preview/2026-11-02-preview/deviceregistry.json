@@ -1188,6 +1188,9 @@
           "Get a Namespace with a Failed Linking Endpoint": {
             "$ref": "./examples/Get_Namespace_With_FailedLinkingEndpoint.json"
           },
+          "Get a Namespace with a Linked Resource Deleted Endpoint": {
+            "$ref": "./examples/Get_Namespace_With_LinkedResourceDeletedEndpoint.json"
+          },
           "Get a Namespace with a Linked Updating Endpoint": {
             "$ref": "./examples/Get_Namespace_With_LinkedUpdatingEndpoint.json"
           }
@@ -13418,7 +13421,8 @@
       "enum": [
         "InProgress",
         "Succeeded",
-        "Failed"
+        "Failed",
+        "LinkedResourceDeleted"
       ],
       "x-ms-enum": {
         "name": "NamespaceLinkingStateValue",
@@ -13438,6 +13442,11 @@
             "name": "Failed",
             "value": "Failed",
             "description": "Linking failed."
+          },
+          {
+            "name": "LinkedResourceDeleted",
+            "value": "LinkedResourceDeleted",
+            "description": "Linking succeeded. The linked resource was later reported deleted."
           }
         ]
       },
