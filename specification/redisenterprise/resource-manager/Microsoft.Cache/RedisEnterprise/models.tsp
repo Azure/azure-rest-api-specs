@@ -1316,6 +1316,13 @@ model DatabaseProperties {
   evictionPolicy?: EvictionPolicy;
 
   /**
+   * Default lifetime, in seconds, for newly written cache keys that do not specify an expiration. When omitted, no default expiration is applied.
+   */
+  @added(Versions.v2026_10_01_preview)
+  @minValue(1)
+  ttl?: int32;
+
+  /**
    * Persistence settings
    */
   persistence?: Persistence;
