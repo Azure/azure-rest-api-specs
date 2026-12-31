@@ -173,3 +173,72 @@ union PutKeyValueRequestContentTypeGo {
 );
 @@access(PutKeyValueRequestContentTypeGo, Access.internal, "!go");
 @@scope(PutKeyValueRequestContentTypeGo, "go");
+
+// Rust specific customizations
+@@clientName(AzureAppConfiguration, "Configuration", "rust");
+@@clientName(KeyValue, "ConfigurationSetting", "rust");
+@@clientName(KeyValueFields, "SettingFields", "rust");
+@@clientName(KeyValueListResult, "ConfigurationSettingListResult", "rust");
+@@clientName(KeyValueFilter, "ConfigurationSettingsFilter", "rust");
+@@clientName(KeyValue.locked, "isReadOnly", "rust");
+@@clientName(KeyValueFields.locked, "isReadOnly", "rust");
+@@clientName(Label, "SettingLabel", "rust");
+@@clientName(LabelFields, "SettingLabelFields", "rust");
+@@clientName(LabelListResult, "SettingLabelListResult", "rust");
+@@clientName(Snapshot, "ConfigurationSnapshot", "rust");
+@@clientName(SnapshotStatus, "ConfigurationSnapshotStatus", "rust");
+@@clientName(CompositionType, "SnapshotComposition", "rust");
+@@clientName(Snapshot.compositionType, "snapshotComposition", "rust");
+@@clientName(Snapshot.created, "createdOn", "rust");
+@@clientName(Snapshot.expires, "expiresOn", "rust");
+@@clientName(Snapshot.size, "sizeInBytes", "rust");
+@@clientName(Snapshot.itemsCount, "itemCount", "rust");
+@@clientName(SnapshotFields.composition_type, "snapshotComposition", "rust");
+@@clientName(SnapshotFields.created, "createdOn", "rust");
+@@clientName(SnapshotFields.expires, "expiresOn", "rust");
+@@clientName(SnapshotFields.size, "sizeInBytes", "rust");
+@@clientName(SnapshotFields.items_count, "itemCount", "rust");
+
+@@clientName(getKeyValue, "getConfigurationSetting", "rust");
+@@clientName(getKeyValues, "listConfigurationSettings", "rust");
+@@clientName(putKeyValue, "setConfigurationSetting", "rust");
+@@clientName(deleteKeyValue, "deleteConfigurationSetting", "rust");
+@@clientName(checkKeyValue, "checkConfigurationSetting", "rust");
+@@clientName(checkKeyValues, "checkConfigurationSettings", "rust");
+@@clientName(putLock, "createReadOnlyLock", "rust");
+@@clientName(deleteLock, "deleteReadOnlyLock", "rust");
+@@clientName(updateSnapshot, "updateSnapshotStatus", "rust");
+
+#suppress "@azure-tools/typespec-azure-core/no-closed-literal-union" "Matches the existing service contract."
+@doc("Supported content types for writing a configuration setting.")
+union PutKeyValueRequestContentTypeRust {
+  @doc("An App Configuration key-value.")
+  applicationVndMicrosoftAppconfigKvJson: "application/vnd.microsoft.appconfig.kv+json",
+
+  @doc("An App Configuration key-value collection.")
+  applicationVndMicrosoftAppconfigKvsetJson: "application/vnd.microsoft.appconfig.kvset+json",
+
+  @doc("JSON content.")
+  applicationJson: "application/json",
+
+  @doc("JSON text.")
+  textJson: "text/json",
+
+  @doc("Content with a JSON media type suffix.")
+  applicationAnyJson: "application/*+json",
+
+  @doc("A JSON Patch document.")
+  applicationJsonPatchJson: "application/json-patch+json",
+}
+@@clientName(
+  PutKeyValueRequestContentTypeRust,
+  "SetConfigurationSettingRequestContentType",
+  "rust"
+);
+@@alternateType(
+  PutKeyValueRequestContentType.contentType,
+  PutKeyValueRequestContentTypeRust,
+  "rust"
+);
+@@access(PutKeyValueRequestContentTypeRust, Access.internal, "!rust");
+@@scope(PutKeyValueRequestContentTypeRust, "rust");
