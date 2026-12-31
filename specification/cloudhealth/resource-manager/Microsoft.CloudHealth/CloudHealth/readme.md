@@ -30,6 +30,21 @@ openapi-subtype: rpaas
 tag: package-2026-11-01
 ```
 
+### Tag: package-2026-12-01-preview
+
+These settings apply only when `--tag=package-2026-12-01-preview` is specified on the command line.
+
+```yaml $(tag) == 'package-2026-12-01-preview'
+input-file:
+  - preview/2026-12-01-preview/cloudhealth.json
+suppressions:
+  - code: AvoidAdditionalProperties
+    reason: Approved scenario for dynamic annotation key-value properties
+    where:
+      - $.definitions.DataAnnotation.properties.annotationDetails
+      - $.definitions.AddDataAnnotationRequest.properties.annotationDetails
+```
+
 ### Tag: package-2026-11-01
 
 These settings apply only when `--tag=package-2026-11-01` is specified on the command line.

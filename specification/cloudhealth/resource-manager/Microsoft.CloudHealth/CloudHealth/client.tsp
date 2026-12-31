@@ -12,6 +12,20 @@ using Microsoft.CloudHealth;
 
 @@clientName(Microsoft.CloudHealth, "CloudHealthMgmtClient", "python");
 
+// Java: retain the SDK names while avoiding collisions with version-removed members.
+@@clientName(AzureResourceHealthSignal.enabled, "legacyEnabled", "java");
+@@clientName(AzureResourceHealthSignal.configuration, "enabled", "java");
+@@clientName(
+  ResourceHealthAvailabilityStateSignalBehavior.Enabled,
+  "LegacyEnabled",
+  "java"
+);
+@@clientName(
+  ResourceHealthAvailabilityStateSignalBehavior.Automatic,
+  "Enabled",
+  "java"
+);
+
 // CSharp
 @@clientName(
   AuthenticationSetting,
@@ -46,8 +60,14 @@ using Microsoft.CloudHealth;
   "csharp"
 );
 @@clientName(Entity, "HealthModelEntity", "csharp");
+@@clientName(Entities.update, "updateProperties", "csharp");
 @@clientName(EntityProperties, "HealthModelEntityProperties", "csharp");
 @@clientName(EntityCoordinates, "HealthModelEntityCoordinates", "csharp");
+@@clientName(
+  EntityCoordinatesUpdate,
+  "HealthModelEntityCoordinatesPatch",
+  "csharp"
+);
 @@clientName(EntityImpact, "HealthModelEntityImpact", "csharp");
 @@clientName(Relationship, "HealthModelRelationship", "csharp");
 @@clientName(
@@ -70,6 +90,7 @@ using Microsoft.CloudHealth;
 @@clientName(AggregationType, "HealthStateAggregationType", "csharp");
 @@clientName(AggregationUnit, "HealthStateAggregationUnit", "csharp");
 @@clientName(IconDefinition, "HealthModelEntityIcon", "csharp");
+@@clientName(IconDefinitionUpdate, "HealthModelEntityIconPatch", "csharp");
 @@clientName(RefreshInterval, "EntitySignalRefreshInterval", "csharp");
 @@clientName(RefreshInterval.PT1M, "OneMinute", "csharp");
 @@clientName(RefreshInterval.PT5M, "FiveMinutes", "csharp");
@@ -174,6 +195,11 @@ using Microsoft.CloudHealth;
   "csharp"
 );
 @@clientName(LookBackWindow, "DynamicThresholdLookBackWindow", "csharp");
+@@clientName(PublicNetworkAccess, "HealthModelPublicNetworkAccess", "csharp");
+
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the public platform signal container as signals are added."
+#suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Preserve the public platform signal container as signals are added."
+@@clientOption(PlatformSignals, "disable-safe-flatten", true, "csharp");
 
 // JavaScript SDK visibility workaround:
 // For write operations whose body models contain server-side read-only properties
@@ -203,8 +229,13 @@ namespace Microsoft.CloudHealth {
     specification: DiscoveryRuleSpecification;
 
     @added(Versions.v2026_05_01_preview)
+    @removed(Versions.v2026_12_01_preview)
     @doc("Whether to automatically add a signal for the Azure resource's availability state from Azure Resource Health to the discovered entities. Defaults to `Enabled`.")
     addResourceHealthSignal?: ResourceHealthAvailabilityStateSignalBehavior;
+
+    @added(Versions.v2026_12_01_preview)
+    @doc("Platform signal policies for discovered resources. Omission uses Automatic; responses include normalized policy without entity signal state.")
+    platformSignals?: PlatformSignals;
   }
 
   @parentResource(HealthModel)

@@ -33,6 +33,10 @@ enum Versions {
 
   @doc("2026-11-01")
   v2026_11_01: "2026-11-01",
+
+  @doc("2026-12-01-preview")
+  @previewVersion
+  v2026_12_01_preview: "2026-12-01-preview",
 }
 
 alias ProviderName = "Microsoft.CloudHealth";
@@ -46,6 +50,10 @@ scalar stringModelResourceName extends string;
 
 // Regex for all our proxy resource name validations. Up to 260 characters, alphanumeric and hyphens, must start and end with an alphanumeric character
 alias proxyResourceNameRegex = "^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$";
+
+@added(Versions.v2026_12_01_preview)
+@doc("An IP address or IP range in CIDR notation (IPv4 /0-/32 or IPv6 /0-/128).")
+scalar ipAddressOrRange extends string;
 
 @maxLength(4096)
 @doc("String with max length validation of 4096 characters")
@@ -78,6 +86,49 @@ model HealthModelProperties {
   @visibility(Lifecycle.Read)
   @doc("The status of the last operation.")
   provisioningState?: HealthModelProvisioningState;
+
+  @added(Versions.v2026_12_01_preview)
+  @visibility(Lifecycle.Read)
+  @doc("The data plane endpoint URL for interacting with the health model's data.")
+  dataPlaneUri?: url;
+
+  @added(Versions.v2026_12_01_preview)
+  @doc("Controls public-network access to the data plane only; never gates control-plane operations. Defaults to `Enabled`. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`.")
+  publicNetworkAccess?: PublicNetworkAccess = PublicNetworkAccess.Enabled;
+
+  @added(Versions.v2026_12_01_preview)
+  @doc("IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. An empty array allows all public IPs. On PUT an omitted list defaults to empty. Supplied values must be non-null.")
+  @maxItems(100)
+  dataPlaneIpAllowList?: ipAddressOrRange[] = #[];
+}
+
+// Keep PUT defaults out of the PATCH schema.
+alias HealthModelPatchProperties = {
+  @added(Versions.v2026_12_01_preview)
+  @doc("Controls public-network access to the data plane only; never gates control-plane operations. `Disabled` denies all data-plane requests and ignores `dataPlaneIpAllowList`. Omitting this property leaves the stored value unchanged.")
+  publicNetworkAccess?: PublicNetworkAccess;
+
+  @added(Versions.v2026_12_01_preview)
+  @doc("IP addresses or CIDR ranges allowed to reach the data plane when `publicNetworkAccess` is `Enabled`. Omitting the property preserves the stored list. A supplied array replaces the stored list; an empty array clears it and allows all public IPs. Supplied values must be non-null.")
+  @maxItems(100)
+  dataPlaneIpAllowList?: ipAddressOrRange[];
+};
+
+model HealthModelUpdate is Azure.ResourceManager.Foundations.ResourceUpdateModel<
+  HealthModel,
+  HealthModelPatchProperties
+>;
+
+@added(Versions.v2026_12_01_preview)
+@doc("Whether requests from the public network are allowed.")
+union PublicNetworkAccess {
+  string,
+
+  @doc("Data plane requests are allowed, subject to `dataPlaneIpAllowList`.")
+  Enabled: "Enabled",
+
+  @doc("All data plane requests are denied.")
+  Disabled: "Disabled",
 }
 
 #suppress "@azure-tools/typespec-azure-core/documentation-required" "Self-explanatory"
@@ -476,6 +527,34 @@ model EntityProperties {
   alerts?: EntityAlerts;
 }
 
+@added(Versions.v2026_12_01_preview)
+@doc("Updates an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted properties preserve their stored values. Explicit null values are not accepted. Canvas position and icon properties merge recursively. A supplied tags dictionary replaces the stored dictionary; an empty dictionary clears it. Signal groups, signal aggregation groups, and alerts can only be changed through PUT. Use PUT for removals that cannot be represented by this update.")
+model EntityUpdate is Azure.ResourceManager.Foundations.ResourceUpdateModel<
+  Entity,
+  EntityPatchProperties
+>;
+
+alias EntityPatchProperties = {
+  ...OmitDefaults<PickProperties<
+    EntityProperties,
+    "displayName" | "tags" | "healthObjective" | "impact"
+  >>;
+
+  @doc("Positioning properties to merge into the entity's model canvas position.")
+  canvasPosition?: EntityCoordinatesUpdate;
+
+  @doc("Icon properties to merge into the entity's visual icon definition.")
+  icon?: IconDefinitionUpdate;
+};
+
+@added(Versions.v2026_12_01_preview)
+@doc("Positioning properties to update.")
+model EntityCoordinatesUpdate is OptionalProperties<EntityCoordinates>;
+
+@added(Versions.v2026_12_01_preview)
+@doc("Visual icon properties to update.")
+model IconDefinitionUpdate is OptionalProperties<IconDefinition>;
+
 @doc("Status of a signal")
 model SignalStatus {
   @visibility(Lifecycle.Read)
@@ -793,8 +872,13 @@ model AzureResourceHealthSignalStatus is SignalStatus {
 @added(Versions.v2026_05_01_preview)
 @doc("Azure resource health signal configuration")
 model AzureResourceHealthSignal {
+  @removed(Versions.v2026_12_01_preview)
   @doc("Whether to automatically add a signal for the Azure resource's availability state from Azure Resource Health. Defaults to Enabled.")
   enabled?: ResourceHealthAvailabilityStateSignalBehavior = ResourceHealthAvailabilityStateSignalBehavior.Enabled;
+
+  @added(Versions.v2026_12_01_preview)
+  @doc("Resource Health assignment policy. Automatic applies the signal when supported; Disabled opts out. Defaults to Automatic.")
+  configuration?: ResourceHealthAvailabilityStateSignalBehavior = ResourceHealthAvailabilityStateSignalBehavior.Automatic;
 
   @visibility(Lifecycle.Read)
   @doc("The unique name of the Azure resource health signal. System assigned.")
@@ -803,6 +887,13 @@ model AzureResourceHealthSignal {
   @visibility(Lifecycle.Read)
   @doc("Current status of the Azure resource health signal.")
   status?: AzureResourceHealthSignalStatus;
+}
+
+@added(Versions.v2026_12_01_preview)
+@doc("Configuration and system-managed details for platform signals.")
+model PlatformSignals {
+  @doc("Azure Resource Health policy and read-only signal details. Omission uses Automatic.")
+  azureResourceHealth?: AzureResourceHealthSignal;
 }
 
 @doc("A grouping of Azure resource signals")
@@ -824,8 +915,13 @@ model AzureResourceSignals {
   signals?: AzureResourceSignal[];
 
   @added(Versions.v2026_05_01_preview)
+  @removed(Versions.v2026_12_01_preview)
   @doc("Optional configuration for automatically adding a signal based on the resource's availability state in Azure Resource Health.")
   resourceHealth?: AzureResourceHealthSignal;
+
+  @added(Versions.v2026_12_01_preview)
+  @doc("Configuration and system-managed details for platform signals. Omission uses automatic assignment; responses include the normalized policy.")
+  platformSignals?: PlatformSignals;
 }
 
 @doc("A grouping of Log Analytics workspace signals.")
@@ -1011,8 +1107,13 @@ model DiscoveryRuleProperties {
   specification: DiscoveryRuleSpecification;
 
   @added(Versions.v2026_05_01_preview)
+  @removed(Versions.v2026_12_01_preview)
   @doc("Whether to automatically add a signal for the Azure resource's availability state from Azure Resource Health to the discovered entities. Defaults to `Enabled`: discovery rules updated via this API version without setting this field will begin emitting a Resource Health availability signal. Pass `Disabled` to preserve pre-`2026-05-01-preview` behavior.")
   addResourceHealthSignal?: ResourceHealthAvailabilityStateSignalBehavior = ResourceHealthAvailabilityStateSignalBehavior.Enabled;
+
+  @added(Versions.v2026_12_01_preview)
+  @doc("Platform signal policies for discovered resources. Omission uses Automatic; responses include normalized policy without entity signal state.")
+  platformSignals?: PlatformSignals;
 
   @visibility(Lifecycle.Read)
   @doc("Error details if the last discovery operation failed.")
@@ -1083,6 +1184,11 @@ union DiscoveryRuleRecommendedSignalsBehavior {
 union ResourceHealthAvailabilityStateSignalBehavior {
   string,
 
+  @added(Versions.v2026_12_01_preview)
+  @doc("Apply Resource Health when the resource supports it.")
+  Automatic: "Automatic",
+
+  @removed(Versions.v2026_12_01_preview)
   @doc("Automatically add resource health availability state signal")
   Enabled: "Enabled",
 
@@ -1585,13 +1691,7 @@ interface HealthModels {
   create is ArmResourceCreateOrUpdateAsync<HealthModel>;
   #suppress "@typespec/http/deprecated-implicit-optionality" "Legacy implicit optionality - DO NOT COPY"
   @patch(#{ implicitOptionality: true })
-  update is ArmCustomPatchAsync<
-    HealthModel,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      HealthModel,
-      HealthModelProperties
-    >
-  >;
+  update is ArmCustomPatchAsync<HealthModel, HealthModelUpdate>;
   delete is ArmResourceDeleteWithoutOkAsync<HealthModel>;
   listByResourceGroup is ArmResourceListByParent<HealthModel>;
   listBySubscription is ArmListBySubscription<HealthModel>;
@@ -1628,6 +1728,10 @@ interface Entities {
   get is ArmResourceRead<Entity>;
 
   createOrUpdate is ArmResourceCreateOrReplaceAsync<Entity>;
+
+  @added(Versions.v2026_12_01_preview)
+  @doc("Update an existing entity's display name, canvas position, icon, tags, health objective, or impact. Omitted properties are unchanged. Explicit null values are not accepted. Canvas position and icon properties merge recursively; a supplied tags dictionary replaces the stored dictionary. Signal groups, signal aggregation groups, and alerts remain PUT-only.")
+  update is ArmCustomPatchSync<Entity, EntityUpdate>;
 
   delete is ArmResourceDeleteWithoutOkAsync<Entity>;
 

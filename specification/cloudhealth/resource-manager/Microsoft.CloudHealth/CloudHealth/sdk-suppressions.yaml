@@ -1,0 +1,11 @@
+suppressions:
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-cloudhealth
+      breaking-changes:
+        # Resource Health settings are grouped under platformSignals.azureResourceHealth.
+        - "`models.AzureResourceSignals`: `resourceHealth()` was removed"
+        - "`models.AzureResourceSignals`: `withResourceHealth(models.AzureResourceHealthSignal)` was removed"
+        - "`models.DiscoveryRuleProperties`: `withAddResourceHealthSignal(models.ResourceHealthAvailabilityStateSignalBehavior)` was removed"
+        - "`models.DiscoveryRuleProperties`: `addResourceHealthSignal()` was removed"
+        # Entity updates use the dedicated PATCH properties model.
+        - "`models.Entity$Update`: `withProperties(models.EntityProperties)` was removed"
