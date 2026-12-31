@@ -1,0 +1,21 @@
+{
+  "operationId": "SaasBillingAccountLevel_Delete",
+  "title": "Delete a billing-scoped SaaS resource",
+  "parameters": {
+    "billingAccountName": "11111111-2222-3333-4444-555555555555:66666666-7777-8888-9999-000000000000",
+    "billingProfileName": "ABCD-EFGH-IJK-LMN",
+    "invoiceSectionName": "QRST-UVWX-YZA-BCD",
+    "resourceName": "contoso-saas",
+    "api-version": "2026-04-01"
+  },
+  "responses": {
+    "202": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/providers/Microsoft.SaaS/operationStatuses/e24b5b6b-2dfc-41ea-c457-46d0c42494af?api-version=2026-04-01",
+        "Location": "https://management.azure.com/providers/Microsoft.SaaS/operationResults/e24b5b6b-2dfc-41ea-c457-46d0c42494af?api-version=2026-04-01",
+        "Retry-After": "10"
+      }
+    },
+    "204": {}
+  }
+}

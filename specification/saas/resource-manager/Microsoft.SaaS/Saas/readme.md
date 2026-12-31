@@ -40,6 +40,26 @@ input-file:
 
 ### Suppression
 
+```yaml $(tag) == 'package-2026-04-01'
+directive:
+  - suppress: ParametersInPointGet
+    from: saas.json
+    where: $.paths["/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoiceSections/{invoiceSectionName}/providers/Microsoft.SaaS/saasresources/{resourceName}"].get.parameters
+    reason: >-
+      The optional `$expandCustomerData` query parameter explicitly opts into purchaser email on a point GET,
+      matching the existing SaaS subscription and tenant GET contracts. Default GET, PUT, and collection
+      responses exclude customer data so downstream control-plane caches do not store PII.
+  - suppress: GetCollectionResponseSchema
+    from: saas.json
+    where: $.paths["/providers/Microsoft.SaaS/saasresources"]
+    reason: >-
+      The rule matches paths after the last /providers segment and incorrectly pairs the tenant-level
+      collection with the billing invoice-section point GET. The tenant collection and tenant point GET
+      both use SaasTenantResource; the billing point GET uses SaasBillingResource at a different scope.
+      Both resource envelopes reference the same SaasResourceProperties model. The billing extension
+      deliberately omits the legacy tenant resource's tags. This does not change the tenant collection schema.
+```
+
 ```yaml
 directive:
   - suppress: ParametersInPointGet
