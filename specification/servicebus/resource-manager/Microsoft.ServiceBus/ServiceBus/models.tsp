@@ -438,7 +438,7 @@ model SystemData {
 #suppress "@azure-tools/typespec-azure-core/casing-style" "Required to preserve wire compatibility with the legacy Service Bus ARM REST contract during OpenAPI-to-TypeSpec conversion; changing this shape would be a breaking change."
 model SBNamespaceProperties {
   /**
-   * The minimum TLS version for the cluster to support, e.g. '1.2'
+   * The minimum TLS version for the namespace. Use '1.2' or '1.3' for new deployments. Starting with API version 2026-01-01, requests with '1.0' or '1.1' are accepted for compatibility and normalized to '1.2'.
    */
   minimumTlsVersion?: TlsVersion;
 
