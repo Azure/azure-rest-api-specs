@@ -578,6 +578,17 @@ union StatusTypes {
    */
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   AwaitingConnection: "AwaitingConnection",
+
+  /**
+   * The agent has limited functionality because one or more required health checks are failing.
+   */
+  @added(Versions.v2026_12_01)
+  Degraded: "Degraded",
+
+  /**
+   * The agent's authentication credential has expired.
+   */
+  Expired: "Expired",
 }
 
 /**
@@ -1332,6 +1343,24 @@ model ResourceUpdate {
 }
 
 /**
+ * The minimum RSA key size, in bits, for TPM-backed machine identity keys. If omitted on creation, the service uses 2048. If omitted when updating an existing machine, the stored value is preserved.
+ */
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Numeric union; this project does not enable experimental union inheritance."
+@added(Versions.v2026_12_01)
+union MinimumIdentityKeySize {
+  int32,
+
+  @doc("Allows 2048-bit, 3072-bit, and 4096-bit keys.")
+  Bits2048: 2048,
+
+  @doc("Allows 3072-bit and 4096-bit keys.")
+  Bits3072: 3072,
+
+  @doc("Allows only 4096-bit keys.")
+  Bits4096: 4096,
+}
+
+/**
  * Describes the properties of a hybrid machine.
  */
 model MachineProperties {
@@ -1458,6 +1487,12 @@ model MachineProperties {
    * Specifies the identity key store a machine is using.
    */
   identityKeyStore?: IdentityKeyStore;
+
+  /**
+   * The minimum RSA key size, in bits, for TPM-backed machine identity keys. If omitted on creation, the service uses 2048. If omitted when replacing an existing machine, the stored value is preserved.
+   */
+  @added(Versions.v2026_12_01)
+  minimumIdentityKeySize?: MinimumIdentityKeySize;
 
   /**
    * Endorsement Key Certificate of the Trusted Platform Module (TPM) that the client provides to be used during initial resource onboarding.
@@ -1607,6 +1642,13 @@ model AgentConfiguration {
    */
   @visibility(Lifecycle.Read)
   guestConfigurationEnabled?: string;
+
+  /**
+   * Specifies whether Azure Arc extension downloads are configured to use Delivery Optimization.
+   */
+  @added(Versions.v2026_12_01)
+  @visibility(Lifecycle.Read)
+  deliveryOptimizationEnabled?: string;
 
   /**
    * Name of configuration mode to use. Modes are pre-defined configurations of security controls, extension allowlists and guest configuration, maintained by Microsoft.
@@ -2383,6 +2425,12 @@ model MachineUpdateProperties {
    * Identity key store type of the machine
    */
   identityKeyStore?: string;
+
+  /**
+   * The minimum RSA key size, in bits, for TPM-backed machine identity keys. If omitted, the stored value is preserved.
+   */
+  @added(Versions.v2026_12_01)
+  minimumIdentityKeySize?: MinimumIdentityKeySize;
 
   /**
    * Endorsement Key Certificate of the Trusted Platform Module (TPM) that the client provides to be used during initial resource onboarding.
