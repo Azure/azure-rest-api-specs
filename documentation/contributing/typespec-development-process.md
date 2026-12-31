@@ -151,8 +151,10 @@ Please first review recommended folder structure detailed in the [specification 
 7. Send a pull request .
 
    - commit all your changes.
-   - push your branch to your fork of the repo.
-   - send a pull request to the original repo from your forked repo.
+   - push your branch to the repository.
+   - send a pull request from that branch.
+
+   See the [contribution guide](../../CONTRIBUTING.md#pull-requests) for repository access and pull request requirements.
 
    See the ARM Wiki for information on the [supported repos and branches for management-plane services](https://armwiki.azurewebsites.net/rpaas/swaggeronboarding.html#supported-github-reposbranches).
 
