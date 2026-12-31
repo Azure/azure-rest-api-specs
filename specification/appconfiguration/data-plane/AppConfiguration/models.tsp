@@ -160,6 +160,18 @@ union LabelFields {
   string,
 }
 
+@doc("The resource type that labels are listed for.")
+@added(Versions.v2026_05_01_preview)
+union LabelResourceType {
+  @doc("Labels of key-values.")
+  keyValue: "kv",
+
+  @doc("Labels of feature flags.")
+  featureFlag: "ff",
+
+  string,
+}
+
 @doc("The result of a list request.")
 model KeyListResult {
   @doc("The collection value.")
