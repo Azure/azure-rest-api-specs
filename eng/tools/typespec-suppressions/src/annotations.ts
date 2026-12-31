@@ -2,9 +2,9 @@ import type { SuppressionChange, SuppressionRecord } from "./types.ts";
 
 /**
  * The origin of a suppression within the diff: newly added in the PR, or an existing
- * suppression whose justification changed.
+ * suppression whose justification changed, or an advisory-only unused addition.
  */
-export type SuppressionOrigin = "new" | "changed";
+export type SuppressionOrigin = "new" | "changed" | "unused";
 
 /**
  * A category of inline suppression annotation. Each category maps to a distinct
@@ -13,6 +13,7 @@ export type SuppressionOrigin = "new" | "changed";
  * `required-fix`, `auto-generated`, or `policy-violation`.
  */
 export type SuppressionAnnotationCategoryId =
+  | "unused-suppression"
   | "missing-justification"
   | "new-suppression"
   | "changed-justification";
@@ -32,6 +33,12 @@ const SUPPRESSION_ANNOTATION_CATEGORIES: Record<
   SuppressionAnnotationCategoryId,
   SuppressionAnnotationCategory
 > = {
+  "unused-suppression": {
+    level: "warning",
+    icon: "⚠️",
+    title: "Unused Suppression",
+    body: "No diagnostic matched this suppression during no-emit compilation.",
+  },
   "missing-justification": {
     level: "error",
     icon: "❌",
@@ -60,14 +67,15 @@ const SUPPRESSION_ANNOTATION_CATEGORIES: Record<
 };
 
 /**
- * Classifies a suppression into an annotation category. A missing (blank/whitespace)
- * justification always wins — it is a blocking author error regardless of whether the
- * suppression is new or merely changed.
+ * Checked suppressions require justification; unused suppressions remain warnings.
  */
 export function classifySuppression(
   suppression: SuppressionRecord,
   origin: SuppressionOrigin,
 ): SuppressionAnnotationCategoryId {
+  if (origin === "unused") {
+    return "unused-suppression";
+  }
   if (!suppression.justification?.trim()) {
     return "missing-justification";
   }
@@ -100,8 +108,13 @@ function escapeAnnotationProperty(value: string): string {
 export function formatSuppressionAnnotation(
   suppression: SuppressionRecord,
   origin: SuppressionOrigin,
+  unused = false,
 ): string {
-  const category = SUPPRESSION_ANNOTATION_CATEGORIES[classifySuppression(suppression, origin)];
+  const classification = classifySuppression(suppression, origin);
+  const category =
+    SUPPRESSION_ANNOTATION_CATEGORIES[
+      unused && classification !== "missing-justification" ? "unused-suppression" : classification
+    ];
   const title = `${category.icon} ${category.title}`;
   const properties = [
     `file=${escapeAnnotationProperty(suppression.sourceFile)}`,
@@ -117,13 +130,28 @@ export function formatSuppressionAnnotation(
  * changed suppressions, so they surface as inline comments on the pull request diff. New
  * suppressions are classified with origin `"new"`; changed suppressions are anchored to
  * their head-side (`after`) location and classified with origin `"changed"`.
+ * Unused new or changed suppressions are advisory warnings.
  */
 export function emitSuppressionAnnotations(reported: {
   newSuppressions: SuppressionRecord[];
   changedSuppressions: SuppressionChange[];
+  unusedSuppressions?: SuppressionRecord[];
 }): void {
+  const key = (record: SuppressionRecord) =>
+    JSON.stringify([
+      record.specPath,
+      record.sourceFile,
+      record.location.line,
+      record.location.column,
+      record.ruleName,
+    ]);
+  const unused = new Set((reported.unusedSuppressions ?? []).map(key));
+  const reportedNew = new Set(reported.newSuppressions.map(key));
   const records: { record: SuppressionRecord; origin: SuppressionOrigin }[] = [
     ...reported.newSuppressions.map((record) => ({ record, origin: "new" as const })),
+    ...(reported.unusedSuppressions ?? [])
+      .filter((record) => !reportedNew.has(key(record)))
+      .map((record) => ({ record, origin: "unused" as const })),
     ...reported.changedSuppressions.map((change) => ({
       record: change.after,
       origin: "changed" as const,
@@ -131,6 +159,6 @@ export function emitSuppressionAnnotations(reported: {
   ];
 
   for (const { record, origin } of records) {
-    console.log(formatSuppressionAnnotation(record, origin));
+    console.log(formatSuppressionAnnotation(record, origin, unused.has(key(record))));
   }
 }
