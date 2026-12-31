@@ -98,17 +98,21 @@ union SkuTier {
 }
 
 /**
- * The minimum TLS version for the cluster to support, e.g. '1.2'
+ * The minimum TLS version for the namespace.
  */
 union TlsVersion {
   string,
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "The enum value name is self-descriptive and does not require additional documentation."
+
+  /** TLS 1.0. For API version 2026-01-01 and later, requests with this value are accepted for compatibility and normalized to '1.2'. */
   `1.0`: "1.0",
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "The enum value name is self-descriptive and does not require additional documentation."
+
+  /** TLS 1.1. For API version 2026-01-01 and later, requests with this value are accepted for compatibility and normalized to '1.2'. */
   `1.1`: "1.1",
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "The enum value name is self-descriptive and does not require additional documentation."
+
+  /** TLS 1.2. */
   `1.2`: "1.2",
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "The enum value name is self-descriptive and does not require additional documentation."
+
+  /** TLS 1.3. */
   `1.3`: "1.3",
 }
 
@@ -788,7 +792,7 @@ model UserAssignedIdentity {
 #suppress "@azure-tools/typespec-azure-core/casing-style" "The model name preserves the original casing from the OpenAPI specification for backward compatibility."
 model EHNamespaceProperties {
   /**
-   * The minimum TLS version for the cluster to support, e.g. '1.2'
+   * The minimum TLS version for the namespace. Use '1.2' or '1.3' for new deployments. Starting with API version 2026-01-01, requests with '1.0' or '1.1' are accepted for compatibility and normalized to '1.2'.
    */
   minimumTlsVersion?: TlsVersion;
 
