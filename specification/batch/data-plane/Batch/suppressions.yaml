@@ -70,3 +70,9 @@
 - tool: TypeSpecRequirement
   path: ./stable/2024-07-01.20.0/*.json
   reason: Brownfield service not ready to migrate
+- tool: SwaggerAll
+  paths:
+    - openapi3/**
+  reason: >
+    OpenAPI 3.2 output emitted by @typespec/openapi3 for Learn reference docs.
+    It is not OpenAPI 2.0 (Swagger), so Swagger tools must not validate it.
