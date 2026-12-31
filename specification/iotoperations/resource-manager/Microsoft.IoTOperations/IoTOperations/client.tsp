@@ -195,3 +195,92 @@ using Microsoft.IoTOperations;
   "waitForResources",
   "java"
 );
+
+@@clientName(McpGateway, "MCPGatewayClient", "go");
+@@clientName(McpServerConnection, "MCPServerConnectionClient", "go");
+@@clientName(McpAuthorizationPolicy, "MCPAuthorizationPolicyClient", "go");
+
+@@clientName(
+  McpAuthorizationPolicyResource,
+  "MCPAuthorizationPolicyResource",
+  "go"
+);
+@@clientName(
+  McpAuthorizationPolicyProperties,
+  "MCPAuthorizationPolicyProperties",
+  "go"
+);
+@@clientName(McpAuthorizationPolicyRule, "MCPAuthorizationPolicyRule", "go");
+@@clientName(McpAuthorizationAction, "MCPAuthorizationAction", "go");
+@@clientName(McpAuthorizationPrincipal, "MCPAuthorizationPrincipal", "go");
+@@clientName(
+  McpAuthorizationPrincipalType,
+  "MCPAuthorizationPrincipalType",
+  "go"
+);
+@@clientName(
+  McpAuthorizationIdentitiesPrincipal,
+  "MCPAuthorizationIdentitiesPrincipal",
+  "go"
+);
+@@clientName(
+  McpAuthorizationRolePrincipal,
+  "MCPAuthorizationRolePrincipal",
+  "go"
+);
+
+@@clientName(McpGatewayResource, "MCPGatewayResource", "go");
+@@clientName(McpGatewayProperties, "MCPGatewayProperties", "go");
+@@clientName(McpGatewayEndpoint, "MCPGatewayEndpoint", "go");
+@@clientName(McpGatewayAuthentication, "MCPGatewayAuthentication", "go");
+@@clientName(McpGatewayStatus, "MCPGatewayStatus", "go");
+
+@@clientName(McpServerConnectionResource, "MCPServerConnectionResource", "go");
+@@clientName(
+  McpServerConnectionProperties,
+  "MCPServerConnectionProperties",
+  "go"
+);
+@@clientName(McpServerConnectionService, "MCPServerConnectionService", "go");
+@@clientName(
+  McpServerConnectionAuthentication,
+  "MCPServerConnectionAuthentication",
+  "go"
+);
+@@clientName(
+  McpServerConnectionServiceAccountTokenSettings,
+  "MCPServerConnectionServiceAccountTokenSettings",
+  "go"
+);
+@@clientName(
+  McpServerConnectionAuthorization,
+  "MCPServerConnectionAuthorization",
+  "go"
+);
+@@clientName(
+  McpServerConnectionAuthorizationMode,
+  "MCPServerConnectionAuthorizationMode",
+  "go"
+);
+@@clientName(
+  McpServerConnectionPolicyBasedAuthorization,
+  "MCPServerConnectionPolicyBasedAuthorization",
+  "go"
+);
+@@clientName(
+  McpServerConnectionDisabledAuthorization,
+  "MCPServerConnectionDisabledAuthorization",
+  "go"
+);
+@@clientName(
+  McpAuthorizationPolicyReference,
+  "MCPAuthorizationPolicyReference",
+  "go"
+);
+@@clientName(McpServerConnectionStatus, "MCPServerConnectionStatus", "go");
+@@clientName(
+  McpServerConnectionProperties.mcpProtocolVersion,
+  "MCPProtocolVersion",
+  "go"
+);
+@@clientName(AioApplicationExposedServiceProtocol.Grpc, "GRPC", "go");
