@@ -110,7 +110,6 @@ namespace ResourcesSdk {
   unknown,
   "csharp"
 );
-@@access(DeploymentScriptsClient.ScriptType, Access.internal, "csharp");
 @@clientName(
   Azure.ResourceManager.CommonTypes.ErrorAdditionalInfo.type,
   "ErrorAdditionalInfoType",
