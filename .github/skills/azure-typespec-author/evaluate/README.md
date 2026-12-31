@@ -120,7 +120,7 @@ Go naming cases `007201` through `007206` run in forced mode through `azure-type
 
 The shared benchmark pipeline selects eval files before Vally filters their stimuli by
 `mode`. A selected file with no matching stimulus produces `stimuliRun: 0`, which the
-shared shard verdict treats as a failure. The `0071` and `0072` files therefore fill their
+shared shard verdict treats as a failure. The `0071`, `0072`, and `0073` files therefore fill their
 otherwise unsupported modes with smoke stimuli from `evalFileTemplate/temp.eval.yaml`,
 preserving the existing executor and real cases. This avoids empty-eval failures without
 pipeline-specific filtering; the smoke stimuli are excluded from the named `naming-*`
@@ -131,6 +131,8 @@ To create an eval, copy the full template to `evals/<case-id>.eval.yaml`. Fill i
 with the file's numeric ID. Replace the smoke stimulus in each mode you want to test with
 a real case, keeping its `mode` tag. To backfill an existing eval, copy only the missing
 mode blocks and replace `CASE_ID`.
+
+JavaScript naming cases `007301` through `007306` cover direct ARM common-types TypeSpec collisions in both compatibility-baseline directions, local and enum suffixes, missing source evidence, synthesized names, and released-name compatibility in the same forced suite. The ARM collision cases require an immediate finding and concrete rename recommendation without SDK generation.
 
 ### Local forced smoke test
 
