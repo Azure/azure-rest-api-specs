@@ -86,7 +86,7 @@ namespace NetworkSecurityManagementClient {
 @@alternateType(
   NeuroShield.Management.NeuroShieldPatch.tags,
   Record<NeuroShield.Management.NeuroShieldTagValue>,
-  "go"
+  "csharp, go"
 );
 @@alternateType(
   NeuroShield.Management.NeuroShieldProtectedResourceIdentity.userAssignedIdentities,
