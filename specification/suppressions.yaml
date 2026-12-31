@@ -53,6 +53,15 @@
     - splitio/SplitIO.Experimentation.Management
 
 - tool: TypeSpecValidation
+  rules: [FolderStructure]
+  reason: >
+    The .NET SDK generation entry point lives at the Microsoft.Resources provider
+    root to combine the deploymentScripts and databoundaries specs.
+    The individual service projects retain their standard folder structure.
+  paths:
+    - resources/resource-manager/Microsoft.Resources
+
+- tool: TypeSpecValidation
   rules: [Compile]
   sub-rules: [ExtraSwagger]
   reason: Extra swaggers left behind when versions were removed from *.tsp files

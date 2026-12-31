@@ -16,21 +16,18 @@ union Origin {
   string,
 
   /**
-   * user
+   * A user can perform the operation.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   user: "user",
 
   /**
-   * system
+   * The system can perform the operation.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   system: "system",
 
   /**
-   * user,system
+   * Either a user or the system can perform the operation.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   `user,system`: "user,system",
 }
 
@@ -41,18 +38,19 @@ union ActionType {
   string,
 
   /**
-   * Internal
+   * The action is available only through internal APIs.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Internal: "Internal",
 }
 
-#suppress "@azure-tools/typespec-azure-core/documentation-required" "For backward compatibility"
+/**
+ * The fixed name of the data boundary resource.
+ */
 union DefaultName {
   string,
 
   /**
-   * default
+   * The name used in requests for the data boundary resource.
    */
   default: "default",
 }
@@ -64,21 +62,18 @@ union DataBoundary {
   string,
 
   /**
-   * NotDefined
+   * No data boundary has been defined.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   NotDefined: "NotDefined",
 
   /**
-   * Global
+   * The data boundary is global rather than region-specific.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Global: "Global",
 
   /**
-   * EU
+   * The data boundary is the European Union.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   EU: "EU",
 }
 
@@ -89,45 +84,38 @@ union ProvisioningState {
   string,
 
   /**
-   * Accepted
+   * The service accepted the provisioning request.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Accepted: "Accepted",
 
   /**
-   * Running
+   * The provisioning operation is in progress.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Running: "Running",
 
   /**
-   * Creating
+   * The service is creating the resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Creating: "Creating",
 
   /**
-   * Canceled
+   * The provisioning operation was canceled.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Canceled: "Canceled",
 
   /**
-   * Failed
+   * The provisioning operation failed.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Failed: "Failed",
 
   /**
-   * Succeeded
+   * The provisioning operation completed successfully.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Succeeded: "Succeeded",
 
   /**
-   * Updating
+   * The service is updating the resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Updating: "Updating",
 }
 
@@ -138,27 +126,23 @@ union CreatedByType {
   string,
 
   /**
-   * User
+   * A user identity created the resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   User: "User",
 
   /**
-   * Application
+   * An application identity created the resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Application: "Application",
 
   /**
-   * ManagedIdentity
+   * A managed identity created the resource.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   ManagedIdentity: "ManagedIdentity",
 
   /**
-   * Key
+   * The request that created the resource authenticated with a key.
    */
-  #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Key: "Key",
 }
 

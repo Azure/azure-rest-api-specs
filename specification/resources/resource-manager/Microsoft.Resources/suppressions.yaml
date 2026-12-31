@@ -1,0 +1,30 @@
+- tool: TypeSpecValidation
+  paths:
+    - tspconfig.yaml
+  rules:
+    - SdkTspConfigValidation
+  sub-rules:
+    - options.@azure-tools/typespec-java.*
+    - options.@azure-tools/typespec-python.*
+    - options.@azure-tools/typespec-ts.*
+    - options.@azure-tools/typespec-go.*
+  reason: >
+    This combined project generates Azure.ResourceManager.Resources from
+    deployment scripts and data boundaries. Other languages continue to generate
+    from the individual service projects.
+
+- tool: TypeSpecValidation
+  paths:
+    - databoundaries/tspconfig.yaml
+    - deploymentScripts/tspconfig.yaml
+    - resources/tspconfig.yaml
+  rules:
+    - SdkTspConfigValidation
+  sub-rules:
+    - options.@azure-typespec/http-client-csharp-mgmt.namespace
+    - options.@azure-typespec/http-client-csharp-mgmt.emitter-output-dir
+  reason: >
+    The general Resources operations already ship in Azure.ResourceManager.
+    The standalone projects intentionally omit the .NET emitter because the
+    combined project generates the .NET SDK for deployment scripts and data
+    boundaries.
