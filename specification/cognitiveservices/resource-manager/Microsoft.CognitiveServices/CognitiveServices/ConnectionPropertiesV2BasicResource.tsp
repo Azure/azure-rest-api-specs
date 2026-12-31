@@ -81,6 +81,67 @@ model ManagedIdentityAuthTypeConnectionPropertiesRead
   >;
 }
 
+/** Project-managed identity connection properties returned by ordinary resource operations. */
+@added(Versions.v2026_11_01)
+model ProjectManagedIdentityAuthTypeConnectionPropertiesRead
+  extends ConnectionPropertiesV2Read {
+  ...PickProperties<
+    ProjectManagedIdentityAuthTypeConnectionProperties,
+    "authType"
+  >;
+}
+
+/** Account-managed identity connection properties returned by ordinary resource operations. */
+@added(Versions.v2026_11_01)
+model AccountManagedIdentityAuthTypeConnectionPropertiesRead
+  extends ConnectionPropertiesV2Read {
+  ...PickProperties<
+    AccountManagedIdentityAuthTypeConnectionProperties,
+    "authType"
+  >;
+}
+
+/** Delegated shared access signature connection properties returned without a scoped token. */
+@added(Versions.v2026_11_01)
+model DelegatedSasAuthTypeConnectionPropertiesRead
+  extends ConnectionPropertiesV2Read {
+  ...PickProperties<DelegatedSasAuthTypeConnectionProperties, "authType">;
+}
+
+/** User Microsoft Entra token connection properties returned by ordinary resource operations. */
+@added(Versions.v2026_11_01)
+model UserEntraTokenAuthTypeConnectionPropertiesRead
+  extends ConnectionPropertiesV2Read {
+  ...PickProperties<UserEntraTokenAuthTypeConnectionProperties, "authType">;
+}
+
+/** Agent user impersonation connection properties returned by ordinary resource operations. */
+@added(Versions.v2026_11_01)
+model AgentUserImpersonationAuthTypeConnectionPropertiesRead
+  extends ConnectionPropertiesV2Read {
+  ...PickProperties<
+    AgentUserImpersonationAuthTypeConnectionProperties,
+    "authType"
+  >;
+}
+
+/** Agentic identity token connection properties returned by ordinary resource operations. */
+@added(Versions.v2026_11_01)
+model AgenticIdentityTokenAuthTypeConnectionPropertiesRead
+  extends ConnectionPropertiesV2Read {
+  ...PickProperties<
+    AgenticIdentityTokenAuthTypeConnectionProperties,
+    "authType"
+  >;
+}
+
+/** Agentic user connection properties returned by ordinary resource operations. */
+@added(Versions.v2026_11_01)
+model AgenticUserAuthTypeConnectionPropertiesRead
+  extends ConnectionPropertiesV2Read {
+  ...PickProperties<AgenticUserAuthTypeConnectionProperties, "authType">;
+}
+
 /** Username and password connection properties returned by ordinary resource operations. */
 @added(Versions.v2026_11_01)
 model UsernamePasswordAuthTypeConnectionPropertiesRead

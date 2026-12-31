@@ -7202,6 +7202,9 @@
         "x-ms-examples": {
           "CreateProjectConnection": {
             "$ref": "./examples/ProjectConnection/create.json"
+          },
+          "CreateProjectConnectionWithProjectManagedIdentity": {
+            "$ref": "./examples/ProjectConnection/createWithProjectManagedIdentity.json"
           }
         }
       },
@@ -9766,6 +9769,26 @@
         }
       }
     },
+    "AccountManagedIdentityAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for authentication using the account's managed identity.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AccountManagedIdentity"
+    },
+    "AccountManagedIdentityAuthTypeConnectionPropertiesRead": {
+      "type": "object",
+      "description": "Account-managed identity connection properties returned by ordinary resource operations.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2Read"
+        }
+      ],
+      "x-ms-discriminator-value": "AccountManagedIdentity"
+    },
     "AccountModel": {
       "type": "object",
       "description": "Cognitive Services account Model.",
@@ -10809,6 +10832,26 @@
         }
       }
     },
+    "AgentUserImpersonationAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for agent user impersonation authentication.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AgentUserImpersonation"
+    },
+    "AgentUserImpersonationAuthTypeConnectionPropertiesRead": {
+      "type": "object",
+      "description": "Agent user impersonation connection properties returned by ordinary resource operations.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2Read"
+        }
+      ],
+      "x-ms-discriminator-value": "AgentUserImpersonation"
+    },
     "AgenticApplicationProperties": {
       "type": "object",
       "description": "Resource type representing an agentic application as a management construct.",
@@ -10916,6 +10959,46 @@
         ]
       },
       "readOnly": true
+    },
+    "AgenticIdentityTokenAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for agentic identity token authentication.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AgenticIdentityToken"
+    },
+    "AgenticIdentityTokenAuthTypeConnectionPropertiesRead": {
+      "type": "object",
+      "description": "Agentic identity token connection properties returned by ordinary resource operations.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2Read"
+        }
+      ],
+      "x-ms-discriminator-value": "AgenticIdentityToken"
+    },
+    "AgenticUserAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for agentic user authentication.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AgenticUser"
+    },
+    "AgenticUserAuthTypeConnectionPropertiesRead": {
+      "type": "object",
+      "description": "Agentic user connection properties returned by ordinary resource operations.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2Read"
+        }
+      ],
+      "x-ms-discriminator-value": "AgenticUser"
     },
     "ApiKeyAuthConnectionProperties": {
       "type": "object",
@@ -13303,6 +13386,26 @@
           }
         ]
       }
+    },
+    "DelegatedSasAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for delegated shared access signature authentication.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "DelegatedSAS"
+    },
+    "DelegatedSasAuthTypeConnectionPropertiesRead": {
+      "type": "object",
+      "description": "Delegated shared access signature connection properties returned without a scoped token.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2Read"
+        }
+      ],
+      "x-ms-discriminator-value": "DelegatedSAS"
     },
     "Deployment": {
       "type": "object",
@@ -15797,6 +15900,26 @@
           "readOnly": true
         }
       }
+    },
+    "ProjectManagedIdentityAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for authentication using the project's managed identity.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "ProjectManagedIdentity"
+    },
+    "ProjectManagedIdentityAuthTypeConnectionPropertiesRead": {
+      "type": "object",
+      "description": "Project-managed identity connection properties returned by ordinary resource operations.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2Read"
+        }
+      ],
+      "x-ms-discriminator-value": "ProjectManagedIdentity"
     },
     "ProjectProperties": {
       "type": "object",
@@ -18448,6 +18571,26 @@
           "readOnly": true
         }
       }
+    },
+    "UserEntraTokenAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for user Microsoft Entra token authentication.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "UserEntraToken"
+    },
+    "UserEntraTokenAuthTypeConnectionPropertiesRead": {
+      "type": "object",
+      "description": "User Microsoft Entra token connection properties returned by ordinary resource operations.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2Read"
+        }
+      ],
+      "x-ms-discriminator-value": "UserEntraToken"
     },
     "UserOwnedAmlWorkspace": {
       "type": "object",

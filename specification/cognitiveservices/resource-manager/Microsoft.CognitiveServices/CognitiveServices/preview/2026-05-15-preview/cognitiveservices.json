@@ -11353,6 +11353,16 @@
         }
       }
     },
+    "AccountManagedIdentityAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for authentication using the account's managed identity.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AccountManagedIdentity"
+    },
     "AccountModel": {
       "type": "object",
       "description": "Cognitive Services account Model.",
@@ -12112,6 +12122,16 @@
         }
       }
     },
+    "AgentUserImpersonationAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for agent user impersonation authentication.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AgentUserImpersonation"
+    },
     "AgenticApplicationProperties": {
       "type": "object",
       "description": "Resource type representing an agentic application as a management construct.",
@@ -12219,6 +12239,26 @@
         ]
       },
       "readOnly": true
+    },
+    "AgenticIdentityTokenAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for agentic identity token authentication.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AgenticIdentityToken"
+    },
+    "AgenticUserAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for agentic user authentication.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "AgenticUser"
     },
     "ApiKeyAuthConnectionProperties": {
       "type": "object",
@@ -14712,6 +14752,16 @@
           }
         ]
       }
+    },
+    "DelegatedSasAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for delegated shared access signature authentication.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "DelegatedSAS"
     },
     "Deployment": {
       "type": "object",
@@ -17694,6 +17744,16 @@
         }
       }
     },
+    "ProjectManagedIdentityAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for authentication using the project's managed identity.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "ProjectManagedIdentity"
+    },
     "ProjectProperties": {
       "type": "object",
       "description": "Properties of Cognitive Services Project'.",
@@ -20251,6 +20311,16 @@
           "readOnly": true
         }
       }
+    },
+    "UserEntraTokenAuthTypeConnectionProperties": {
+      "type": "object",
+      "description": "Connection properties for user Microsoft Entra token authentication.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ConnectionPropertiesV2"
+        }
+      ],
+      "x-ms-discriminator-value": "UserEntraToken"
     },
     "UserOwnedAmlWorkspace": {
       "type": "object",
