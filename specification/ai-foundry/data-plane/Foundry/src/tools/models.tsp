@@ -368,6 +368,12 @@ namespace Azure.AI.Projects {
      * Name of the custom configuration instance given to config.
      */
     instance_name: string;
+
+    /**
+     * Name of the Web IQ search scope in the project that limits results to the sites it includes.
+     * When set, the scope is used instead of the custom configuration instance.
+     */
+    scope_name?: string;
   }
 
   /**
@@ -884,6 +890,12 @@ namespace Azure.AI.Projects {
      * Name of the custom configuration instance given to config.
      */
     instance_name: string;
+
+    /**
+     * Name of the Web IQ search scope in the project that limits results to the sites it includes.
+     * When set, the scope is used instead of the custom configuration instance.
+     */
+    scope_name?: string;
 
     /**
      * The market where the results come from.
