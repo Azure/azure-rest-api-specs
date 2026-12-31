@@ -1648,4 +1648,31 @@ namespace Azure.AI.Projects {
       @header("Retry-After")
       retry_after: FoundryDurationSeconds;
     };
+
+  @doc("""
+    Request to create a voice agent client secret. It has no properties: the secret is bound to the project, the agent
+    and the calling user, and the agent version, transport and session options are chosen when connecting. Any
+    property is rejected with `400`.
+    """)
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  @clientName("CreateVoiceClientSecretContent", "csharp")
+  model CreateVoiceClientSecretRequest {}
+
+  @doc("A single-use client secret for the issuing user and the specified Foundry project and voice agent. It does not expose a Microsoft Entra access token.")
+  @extension("x-ms-foundry-meta", VoiceAgentRequiredPreview)
+  model VoiceClientSecret {
+    @doc("""
+      The opaque client secret. Redeem it once, before `expires_at`, when opening the voice agent's WebSocket
+      connection (`GET /agents/{agent_name}/endpoint/protocols/voice`) with the `VoiceAgents=V1Preview` opt-in.
+      Send it in exactly one place: the `Authorization: Bearer <value>` header, the
+      `authorization.bearer.<value>` WebSocket subprotocol alongside `realtime`, or, if neither can be set,
+      the `authorization=Bearer%20<value>` query parameter.
+      """)
+    @secret
+    value: string;
+
+    @doc("The redemption deadline in Unix seconds, no more than 60 seconds after issuance. It does not limit the connected session's lifetime.")
+    @encode("unixTimestamp", int64)
+    expires_at: utcDateTime;
+  }
 }
