@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { processArmReviewLabels } from "../../src/summarize-checks/labelling.ts";
 import type { ImpactAssessment, ServiceImpact } from "../../../shared/src/impact.ts";
 import type { ReviewContext } from "../../src/summarize-checks/review-requirements.ts";
 import { updateLabels } from "../../src/summarize-checks/summarize-checks.ts";
@@ -38,6 +37,34 @@ describe("update labels", () => {
     impactAssessment: ImpactAssessment;
     context?: ReviewContext;
   }[] = [
+    ...["ARMChangesRequested", "ARMSignedOff"].map((decision) => ({
+      description: `${decision} supersedes non-blocking feedback`,
+      existingLabels: [
+        "ARMReview",
+        "resource-manager",
+        "TypeSpec",
+        "ARMFeedbackDelivered",
+        decision,
+      ],
+      expectedLabelsToAdd: [],
+      expectedLabelsToRemove: ["ARMFeedbackDelivered"],
+      impactAssessment: impact(),
+      context: { isDraft: false, targetBranch: "main", armFeedbackCurrent: true },
+    })),
+    {
+      description: "Non-blocking feedback does not hide a manual signoff request",
+      existingLabels: [
+        "ARMReview",
+        "resource-manager",
+        "TypeSpec",
+        "ARMFeedbackDelivered",
+        "ARMManualSignoffRequired",
+      ],
+      expectedLabelsToAdd: ["WaitForARMFeedback"],
+      expectedLabelsToRemove: ["ARMFeedbackDelivered"],
+      impactAssessment: impact(),
+      context: { isDraft: false, targetBranch: "main", armFeedbackCurrent: true },
+    },
     {
       description: "Add ARMReview and resource-manager labels when existing labels are empty",
       existingLabels: ["other-label"],
@@ -577,12 +604,11 @@ describe("ARM review process labelling", () => {
   it.each(testCases)(
     "$description",
     ({ existingLabels, expectedLabelsToAdd, expectedLabelsToRemove }) => {
-      const labelContext: import("../../src/summarize-checks/labelling.ts").LabelContext = {
-        present: new Set(),
-        toAdd: new Set(),
-        toRemove: new Set(),
-      };
-      processArmReviewLabels(labelContext, existingLabels);
+      const labelContext = updateLabels(
+        ["resource-manager", "TypeSpec", ...existingLabels],
+        impact(),
+        { isDraft: false, targetBranch: existingLabels.includes("ARMReview") ? "main" : "feature" },
+      );
 
       expect([...labelContext.toAdd].sort()).toEqual(expectedLabelsToAdd.sort());
       expect([...labelContext.toRemove].sort()).toEqual(expectedLabelsToRemove.sort());

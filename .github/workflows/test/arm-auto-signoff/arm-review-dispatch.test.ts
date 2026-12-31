@@ -232,6 +232,7 @@ describe("per-head automatic ARM review dispatch", () => {
     { labels: [{ name: "ARMReview" }] },
     ...[
       "ARMChangesRequested",
+      "ARMFeedbackDelivered",
       "NotReadyForARMReview",
       "ARMManualSignoffRequired",
       "ARMSignedOff",

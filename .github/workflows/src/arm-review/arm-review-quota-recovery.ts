@@ -267,6 +267,7 @@ export async function recoverArmQuotaReview(
       ![
         "NotReadyForARMReview",
         "ARMChangesRequested",
+        "ARMFeedbackDelivered",
         "ARMManualSignoffRequired",
         "ARMSignedOff",
         "skip-arm-review",

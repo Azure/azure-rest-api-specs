@@ -16,7 +16,6 @@ import {
   specReviewApplies,
   type ReviewContext,
 } from "./review-requirements.ts";
-import { includesEvery, includesNone } from "../../../shared/src/array.ts";
 import { link, paragraph, renderMarkdownDoc, unorderedList } from "../../../shared/src/markdown.ts";
 import { labelBadge } from "./label-badge.ts";
 import {
@@ -347,41 +346,6 @@ export const breakingChangesCheckType: Record<
 // #endregion constants
 // #region Required Labels
 
-export function processArmReviewLabels(context: LabelContext, existingLabels: string[]): void {
-  // only kick this off if the ARMReview label is present and NotReadyForARMReview is not present
-  if (existingLabels.includes("ARMReview") && !existingLabels.includes("NotReadyForARMReview")) {
-    // the important part about how this will work depends how the users use it
-    // EG: if they add the "ARMSignedOff" label, we will remove the "ARMChangesRequested" and "WaitForARMFeedback" labels.
-    // if they add the "ARMChangesRequested" label, we will remove the "WaitForARMFeedback" label.
-    // if they remove the "ARMChangesRequested" label, we will add the "WaitForARMFeedback" label.
-    // so if the user or ARM team actually unlabels `ARMChangesRequested`, then we're actually ok
-    // if we are signed off, we should remove the "ARMChangesRequested" and "WaitForARMFeedback" labels
-    if (includesEvery(existingLabels, ["ARMSignedOff"])) {
-      if (existingLabels.includes("ARMChangesRequested")) {
-        context.toRemove.add("ARMChangesRequested");
-      }
-      if (existingLabels.includes("WaitForARMFeedback")) {
-        context.toRemove.add("WaitForARMFeedback");
-      }
-    }
-    // if there are ARM changes requested, we should remove the "WaitForARMFeedback" label as the presence indicates that ARM has reviewed
-    else if (
-      includesEvery(existingLabels, ["ARMChangesRequested"]) &&
-      includesNone(existingLabels, ["ARMSignedOff"])
-    ) {
-      if (existingLabels.includes("WaitForARMFeedback")) {
-        context.toRemove.add("WaitForARMFeedback");
-      }
-    }
-    // finally, if ARMChangesRequested are not present, and we've gotten here by lac;k of signoff, we should add the "WaitForARMFeedback" label
-    else if (includesNone(existingLabels, ["ARMChangesRequested"])) {
-      if (!existingLabels.includes("WaitForARMFeedback")) {
-        context.toAdd.add("WaitForARMFeedback");
-      }
-    }
-  }
-}
-
 export function processImpactAssessment(
   labelContext: LabelContext,
   impactAssessment: ImpactAssessment,
@@ -468,6 +432,7 @@ export function processImpactAssessment(
     processARMReviewWorkflowLabels(
       labelContext,
       reviews.arm,
+      context.armFeedbackCurrent === true,
       ciNewRPNamespaceWithoutRpaaSLabel.shouldBePresent,
       rpaasExceptionLabelPresent,
       ciRpaasRPNotInPrivateRepoLabel.shouldBePresent,
@@ -486,68 +451,17 @@ export function processImpactAssessment(
   ciNewRPNamespaceWithoutRpaaSLabel.applyStateChange(labelContext.toAdd, labelContext.toRemove);
   ciRpaasRPNotInPrivateRepoLabel.applyStateChange(labelContext.toAdd, labelContext.toRemove);
 
-  // this is the only labelling that was part of original pipelinebot logic, it handles the rotation of
-  // ARMChangesRequested, WaitForArmFeedback, and ARMSignedOff labels. The thing is, we only want to make
-  // these changes if the review is actually an ARM review. So we're going to place this after processing an impactAssessment
-  // which will tell us if a the ARMReview label should be present or not.
-  processArmReviewLabels(
-    labelContext,
-    [...new Set([...labelContext.present, ...labelContext.toAdd])].filter(
-      (label) => !labelContext.toRemove.has(label),
-    ),
-  );
-
   return { armReviewLabelShouldBePresent: armReviewLabel.shouldBePresent };
 }
-
-/**
-CODESYNC:
-- requiredLabelsRules.ts / requiredLabelsRules
-- https://github.com/Azure/azure-rest-api-specs/blob/main/.github/comment.yml
-
-This function determines which label from the ARM review workflow labels
-should be present on the PR. It adds and removes the labels as appropriate.
-
-In other words, this function captures the
-ARM review workflow label processing logic.
-
-To be exact, this function executes if and only if the PR in question
-has been determined to have the "ARMReview" label, denoting given PR
-is in scope for ARM review.
-
-The implementation of this function is the source of truth specifying the
-desired behavior.
-
-To understand this implementation, the most important constraint to keep in mind
-is that if "ARMReview" label is present, then exactly one of the following
-labels must be present:
-
-- NotReadyForARMReview
-- WaitForARMFeedback
-- ARMChangesRequested
-- ARMSignedOff
-
-Note that another important place in this codebase where ARM review workflow
-labels are being removed or added to a PR is pipelineBotOnPRLabelEvent.ts.
-*/
 
 function processARMReviewWorkflowLabels(
   labelContext: LabelContext,
   armReviewLabelShouldBePresent: boolean,
+  armFeedbackCurrent: boolean,
   ciNewRPNamespaceWithoutRpaaSLabelShouldBePresent: boolean,
   rpaasExceptionLabelShouldBePresent: boolean,
   ciRpaasRPNotInPrivateRepoLabelShouldBePresent: boolean,
 ) {
-  console.log("ENTER definition processARMReviewWorkflowLabels");
-
-  const notReadyForArmReviewLabel = new Label("NotReadyForARMReview", labelContext.present);
-
-  const waitForArmFeedbackLabel = new Label("WaitForARMFeedback", labelContext.present);
-
-  const armChangesRequestedLabel = new Label("ARMChangesRequested", labelContext.present);
-
-  const armSignedOffLabel = new Label("ARMSignedOff", labelContext.present);
-
   const blockedOnVersioningPolicy = getBlockedOnVersioningPolicy(labelContext);
 
   const blockedOnRpaas = getBlockedOnRpaas(
@@ -564,64 +478,39 @@ function processARMReviewWorkflowLabels(
 
   const blocked = blockedOnRpaas || blockedOnVersioningPolicy || blockedOnArmModeling;
 
-  // If given PR is in scope of ARM review and it is blocked for any reason,
-  // the "NotReadyForARMReview" label should be present, to the exclusion
-  // of all other ARM review workflow labels.
-  notReadyForArmReviewLabel.shouldBePresent = armReviewLabelShouldBePresent && blocked;
-
-  // If given PR is in scope of ARM review and the review is not blocked,
-  // then "ARMSignedOff" label should remain present on the PR if it was
-  // already present. This means that labels "ARMChangesRequested"
-  // and "WaitForARMFeedback" are invalid and will be removed by automation
-  // in presence of "ARMSignedOff".
-  armSignedOffLabel.shouldBePresent =
-    armReviewLabelShouldBePresent && !blocked && armSignedOffLabel.present;
-
-  // If given PR is in scope of ARM review and the review is not blocked and
-  // not signed-off, then the label "ARMChangesRequested" should remain present
-  // if it was already present. This means that labels "WaitForARMFeedback"
-  // is invalid and will be removed by automation in presence of
-  // "WaitForARMFeedback".
-  armChangesRequestedLabel.shouldBePresent =
-    armReviewLabelShouldBePresent &&
-    !blocked &&
-    !armSignedOffLabel.shouldBePresent &&
-    armChangesRequestedLabel.present;
-
-  // If given PR is in scope of ARM review and the review is not blocked and
-  // not signed-off, and ARM reviewer didn't request any changes,
-  // then the label "WaitForARMFeedback" should be present on the PR, whether
-  // it was present before or not.
-  waitForArmFeedbackLabel.shouldBePresent =
-    armReviewLabelShouldBePresent &&
-    !blocked &&
-    !armSignedOffLabel.shouldBePresent &&
-    !armChangesRequestedLabel.shouldBePresent &&
-    (waitForArmFeedbackLabel.present || true);
-
-  const exactlyOneArmReviewWorkflowLabelShouldBePresent =
-    Number(notReadyForArmReviewLabel.shouldBePresent) +
-      Number(armSignedOffLabel.shouldBePresent) +
-      Number(armChangesRequestedLabel.shouldBePresent) +
-      Number(waitForArmFeedbackLabel.shouldBePresent) ===
-      1 || !armReviewLabelShouldBePresent;
-
-  if (!exactlyOneArmReviewWorkflowLabelShouldBePresent) {
-    console.warn("ASSERTION VIOLATION! exactlyOneArmReviewWorkflowLabelShouldBePresent is false");
+  // Select exactly one workflow state for an in-scope PR. Delivery neither grants
+  // sign-off nor supersedes a human request for changes or manual review.
+  const { present, toAdd, toRemove } = labelContext;
+  let state: string | undefined;
+  if (!armReviewLabelShouldBePresent) {
+    state = undefined;
+  } else if (blocked) {
+    state = "NotReadyForARMReview";
+  } else if (present.has("ARMSignedOff")) {
+    state = "ARMSignedOff";
+  } else if (present.has("ARMChangesRequested")) {
+    state = "ARMChangesRequested";
+  } else if (
+    armFeedbackCurrent &&
+    present.has("ARMFeedbackDelivered") &&
+    !present.has("ARMManualSignoffRequired")
+  ) {
+    state = "ARMFeedbackDelivered";
+  } else {
+    state = "WaitForARMFeedback";
   }
 
-  notReadyForArmReviewLabel.applyStateChange(labelContext.toAdd, labelContext.toRemove);
-  armSignedOffLabel.applyStateChange(labelContext.toAdd, labelContext.toRemove);
-  armChangesRequestedLabel.applyStateChange(labelContext.toAdd, labelContext.toRemove);
-  waitForArmFeedbackLabel.applyStateChange(labelContext.toAdd, labelContext.toRemove);
-
-  console.log(
-    `RETURN definition processARMReviewWorkflowLabels. ` +
-      `presentLabels: ${[...labelContext.present].join(",")}, ` +
-      `blockedOnRpaas: ${blockedOnRpaas}, ` +
-      `blockedOnArmModeling: ${blockedOnArmModeling}. ` +
-      `exactlyOneArmReviewWorkflowLabelShouldBePresent: ${exactlyOneArmReviewWorkflowLabelShouldBePresent}. `,
-  );
+  for (const name of [
+    "NotReadyForARMReview",
+    "ARMSignedOff",
+    "ARMChangesRequested",
+    "ARMFeedbackDelivered",
+    "WaitForARMFeedback",
+  ]) {
+    const label = new Label(name, present);
+    label.shouldBePresent = name === state;
+    label.applyStateChange(toAdd, toRemove);
+  }
 }
 
 function getBlockedOnVersioningPolicy(labelContext: LabelContext): boolean {
@@ -926,6 +815,17 @@ const rulesPri0Changes: RequiredLabelRule[] = [
 const rulesPri0ArmRev: RequiredLabelRule[] = [
   {
     precedence: 0,
+    allPrerequisiteLabels: ["ARMReview", "ARMFeedbackDelivered"],
+    anyRequiredLabels: ["ARMSignedOff"],
+    name: "ARM sign-off",
+    awaitingReview: true,
+    nextStep: "Non-blocking feedback delivered. Wait for ARM sign-off.",
+    troubleshootingGuide: wrapInArmReviewMessage([
+      `Non-blocking ARM feedback does not require changes or replace ${labelBadge("ARMSignedOff")}.`,
+    ]),
+  },
+  {
+    precedence: 0,
     anyPrerequisiteLabels: ["WaitForARMFeedback"],
     anyRequiredLabels: ["ARMSignedOff"],
     name: "ARM API review",
@@ -971,6 +871,7 @@ const rulesPri1ArmRev: RequiredLabelRule[] = [
     allPrerequisiteAbsentLabels: [
       "NotReadyForARMReview",
       "WaitForARMFeedback",
+      "ARMFeedbackDelivered",
       "ARMChangesRequested",
       "ARMSignedOff",
     ],

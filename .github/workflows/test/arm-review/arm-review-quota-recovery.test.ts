@@ -260,6 +260,7 @@ describe("one bounded automatic ARM startup recovery", () => {
     ...[
       "NotReadyForARMReview",
       "ARMChangesRequested",
+      "ARMFeedbackDelivered",
       "ARMManualSignoffRequired",
       "ARMSignedOff",
       "skip-arm-review",
@@ -423,6 +424,7 @@ describe("terminal cleanup of a quota-denied retry startup", () => {
   it.each([
     "NotReadyForARMReview",
     "ARMChangesRequested",
+    "ARMFeedbackDelivered",
     "ARMManualSignoffRequired",
     "ARMSignedOff",
     "skip-arm-review",

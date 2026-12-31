@@ -3,6 +3,7 @@ import type { ImpactAssessment } from "../../../shared/src/impact.ts";
 export type ReviewContext = {
   isDraft: boolean;
   targetBranch: string;
+  armFeedbackCurrent?: boolean;
 };
 
 export type ReviewRequirements = {

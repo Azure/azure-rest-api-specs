@@ -292,18 +292,20 @@ addressed in the latest changes._"
 
 ## Label Management
 
-After posting comments:
+Follow the [ARM review label rules](skills/azure-api-review/references/reviewer-posted-parity.md#arm-review-labels):
 
-- If any 🔴 Blocking findings were posted **and** the ARM API Review Critic
-  verified them:
-  **Add** `ARMChangesRequested`, **remove** `WaitForARMFeedback` (if present).
-- If no blocking findings:
-  **Remove** `WaitForARMFeedback` (if present). Do not add
-  `ARMChangesRequested`.
-- If the Critic could not be reached, do **not** add `ARMChangesRequested` even
-  when Blocking findings were posted. Those findings keep their severity, but
-  nothing independently verified them, so a human decides whether they should
-  move the ARM review queue.
+- For a full, complete review, add `ARMChangesRequested` only for posted,
+  Critic-verified Blocking findings. For verified actionable Warnings or
+  Suggestions only, include `ARMFeedbackDelivered: <full-40-char-session-sha>`
+  on its own line before the summary footer, substituting the reviewed SHA.
+  Submit the `COMMENT` review at that commit and add `ARMFeedbackDelivered`
+  instead. Only after recording the result, remove `WaitForARMFeedback` if present.
+- If no verified finding was posted (including a clean or clarification-only
+  review), the review was scoped or incomplete, or the Critic was unavailable,
+  leave labels unchanged. Preserve the original severity of unverified
+  findings.
+- Never change sign-off labels or clear a human change request. If `ARMSignedOff`
+  or `ARMManualSignoffRequired` is present, skip the non-blocking transition.
 
 ---
 

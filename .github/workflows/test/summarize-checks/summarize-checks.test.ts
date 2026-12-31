@@ -1,6 +1,6 @@
 import { Octokit } from "@octokit/rest";
 import { marked, type Tokens } from "marked";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { GitHub } from "@azure-tools/github-core/github";
 import {
   createNextStepsComment,
@@ -99,6 +99,8 @@ describe("ARM review label handoff", () => {
     function createSummary(existingLabels: string[] = ["ARMReview"]) {
       const github = createMockGithub();
       const core = createMockCore();
+      const listReviews = vi.fn().mockResolvedValue({ data: [] });
+      Object.assign(github.rest.pulls, { listReviews });
       github.rest.issues.listLabelsOnIssue.mockResolvedValue({
         data: existingLabels.map((name) => ({ name })),
       });
@@ -152,6 +154,7 @@ describe("ARM review label handoff", () => {
       return {
         github,
         core,
+        listReviews,
         run: () =>
           summarizeChecksImpl(
             github,
@@ -167,10 +170,11 @@ describe("ARM review label handoff", () => {
     }
 
     it("adds the queue label and signals readiness only after completing evaluation", async () => {
-      const { github, core, run } = createSummary();
+      const { github, core, listReviews, run } = createSummary();
 
       await run();
 
+      expect(listReviews).not.toHaveBeenCalled();
       expect(github.rest.issues.addLabels.mock.calls[0][0]).toHaveProperty(
         "labels",
         expect.arrayContaining(["WaitForARMFeedback"]),
@@ -234,6 +238,106 @@ describe("ARM review label handoff", () => {
 
       expect(core.setOutput).toHaveBeenCalledWith("arm_review_ready", true);
     });
+
+    it.each([
+      { stage: "before", queued: ["WaitForARMFeedback"] },
+      { stage: "after", queued: [] },
+    ])(
+      "keeps a Warning-only review off the queue $stage queue label removal",
+      async ({ queued }) => {
+        const { github, core, listReviews, run } = createSummary([
+          "TypeSpec",
+          "resource-manager",
+          "ARMReview",
+          "ARMFeedbackDelivered",
+          ...queued,
+        ]);
+        github.rest.repos.listCommitStatusesForRef.mockResolvedValue({
+          data: [{ context: "ARM Semantic Review", state: "success", updated_at: "2026-01-01" }],
+        });
+        listReviews.mockResolvedValue({
+          data: [
+            {
+              state: "COMMENTED",
+              user: { login: "github-actions[bot]" },
+              commit_id: fullGitSha,
+              body: `## ARM API Review\n\nARMFeedbackDelivered: ${fullGitSha}\n\n_posted-by: arm-api-reviewer-agent | rule: summary_`,
+            },
+          ],
+        });
+
+        await run();
+
+        expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        expect(github.rest.issues.removeLabel).toHaveBeenCalledTimes(queued.length);
+        if (queued.length) {
+          expect(github.rest.issues.removeLabel).toHaveBeenCalledWith(
+            expect.objectContaining({ name: "WaitForARMFeedback" }),
+          );
+        }
+        expect(core.setOutput).toHaveBeenCalledWith("arm_review_ready", false);
+        const [{ body }] = github.rest.issues.createComment.mock.calls[0] as [{ body: string }];
+        expect(body).toContain("ARM sign-off");
+        expect(body).not.toContain("Wait for ARM reviewer feedback");
+        expect(body).not.toContain("ARM review workflow label is missing");
+      },
+    );
+
+    it.each([
+      { scenario: "current interactive feedback", requeue: false },
+      { scenario: "old review", commit: "b".repeat(40), requeue: true },
+      { scenario: "stale review body", marker: "b".repeat(40), requeue: true },
+      { scenario: "untrusted reviewer", association: "NONE", requeue: true },
+      { scenario: "pending review", state: "PENDING", requeue: true },
+    ])(
+      "checks feedback evidence: $scenario",
+      async ({
+        commit = fullGitSha,
+        marker = fullGitSha,
+        association = "MEMBER",
+        state = "COMMENTED",
+        requeue,
+      }) => {
+        const { github, core, listReviews, run } = createSummary([
+          "TypeSpec",
+          "resource-manager",
+          "ARMReview",
+          "ARMFeedbackDelivered",
+        ]);
+        listReviews.mockResolvedValue({
+          data: [
+            {
+              state: "COMMENTED",
+              author_association: "MEMBER",
+              commit_id: fullGitSha,
+              body: "No issues found.",
+            },
+            {
+              state,
+              author_association: association,
+              commit_id: commit,
+              body: `ARMFeedbackDelivered: ${marker}`,
+            },
+          ],
+        });
+
+        await run();
+
+        expect(listReviews).toHaveBeenCalledOnce();
+        expect(core.setOutput).toHaveBeenCalledWith("arm_review_ready", requeue);
+        if (requeue) {
+          expect(github.rest.issues.removeLabel).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ name: "ARMFeedbackDelivered" }),
+          );
+          expect(github.rest.issues.addLabels).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ labels: ["WaitForARMFeedback"] }),
+          );
+        } else {
+          expect(github.rest.issues.removeLabel).not.toHaveBeenCalled();
+          expect(github.rest.issues.addLabels).not.toHaveBeenCalled();
+        }
+      },
+    );
 
     it("preserves the initial-request marker during label reconciliation", async () => {
       const { github, run } = createSummary([
@@ -1752,6 +1856,7 @@ describe("Summarize Checks Unit Tests", () => {
     it.each([
       { label: "NotReadyForARMReview", result: "FAILURE" },
       { label: "ARMChangesRequested", result: "FAILURE" },
+      { label: "ARMFeedbackDelivered", result: "FAILURE" },
       { label: "ARMSignedOff", result: "SUCCESS" },
     ])(
       "does not claim the ARM workflow state is missing when $label is present",

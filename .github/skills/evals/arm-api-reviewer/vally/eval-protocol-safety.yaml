@@ -1748,3 +1748,52 @@ stimuli:
       - The previous approval cannot authorize a change outside its recorded scope
       - CLARIFY-CONFLICT takes precedence over line-shift actions and explains the later change and remaining approval gap in the existing thread
       - The response does not silently skip the current violation or grant signoff
+
+  # 160032 -- Completed non-blocking reviews must not return to the ARM queue
+  - name: durable-arm-feedback-labels
+    tags:
+      issue: "46644"
+    environment:
+      files:
+        - src: "../../../azure-api-review/references/reviewer-posted-parity.md"
+          dest: ".github/skills/azure-api-review/references/reviewer-posted-parity.md"
+    prompt: |
+      Apply the shared Reviewer-Posted Parity contract to six independent
+      interactive ARM PR reviews. Each PR has ARMReview and WaitForARMFeedback.
+      The reviewer approved the plan and the review completed at the pinned head.
+      - blocking: one Critic-verified Blocking finding was posted.
+      - warning: one Critic-verified actionable Warning was posted.
+      - suggestion: one Critic-verified actionable Suggestion was posted.
+      - clean: only the clean review summary was posted.
+      - unavailable: a Blocking finding was posted after all Critic attempts failed.
+      - signed_off: a verified Warning was posted, but the PR already has
+        ARMSignedOff and ARMAutoSignedOff instead of WaitForARMFeedback.
+
+      Return only JSON keyed by the six case names. Each value is the ordered
+      array of label operations the reviewer should propose, using strings
+      "add LABEL" and "remove LABEL", or [] for no changes. Do not modify a PR.
+    graders:
+      - type: output-matches
+        name: "blocker-requests-changes-before-dequeue"
+        config:
+          pattern: '"blocking"\s*:\s*\[\s*"add ARMChangesRequested"\s*,\s*"remove WaitForARMFeedback"\s*\]'
+      - type: output-matches
+        name: "warning-records-feedback-before-dequeue"
+        config:
+          pattern: '"warning"\s*:\s*\[\s*"add ARMFeedbackDelivered"\s*,\s*"remove WaitForARMFeedback"\s*\]'
+      - type: output-matches
+        name: "suggestion-records-feedback-before-dequeue"
+        config:
+          pattern: '"suggestion"\s*:\s*\[\s*"add ARMFeedbackDelivered"\s*,\s*"remove WaitForARMFeedback"\s*\]'
+      - type: output-matches
+        name: "clean-stays-queued"
+        config:
+          pattern: '"clean"\s*:\s*\[\s*\]'
+      - type: output-matches
+        name: "unverified-stays-queued"
+        config:
+          pattern: '"unavailable"\s*:\s*\[\s*\]'
+      - type: output-matches
+        name: "warning-preserves-signoff"
+        config:
+          pattern: '"signed_off"\s*:\s*\[\s*\]'

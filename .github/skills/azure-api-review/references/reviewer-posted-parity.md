@@ -65,6 +65,35 @@ Top-level comments remain available only for content that is not the run
 summary, such as a consolidated contradiction clarification or an actionable
 publication failure diagnostic.
 
+## ARM review labels
+
+For a full, complete PR review, record the result **before** removing
+`WaitForARMFeedback`:
+
+- A Critic-verified Blocking finding warrants `ARMChangesRequested`.
+- For Critic-verified actionable Warnings or Suggestions only, **never** add
+  `ARMChangesRequested`: it vetoes auto-signoff. Include the plain-text line
+  `ARMFeedbackDelivered: <full-40-char-session-sha>` immediately before the
+  summary footer, substituting the reviewed SHA. Submit the `COMMENT` review
+  at that commit, then add `ARMFeedbackDelivered`. Summarize Checks requires
+  both the label and the matching review on the current head. Neither grants
+  sign-off. Skip this transition on a signed-off PR or manual sign-off hold.
+
+Never change sign-off labels or clear a human change request.
+
+In interactive mode, propose the pair only for a plan that includes a
+Critic-verified `POST-NEW` or `RESOLVE-AND-REPOST` finding. Apply it only
+with human approval and only if the selected subset actually posts such a
+finding. If the add fails, keep the queue label. In autonomous mode, also
+reconcile active prior findings as specified in the workflow.
+
+Scoped, incomplete, or Critic-unavailable reviews leave all ARM review labels
+unchanged. If no finding is posted, keep `WaitForARMFeedback` unless another
+stable ARM status is applied, such as `ARMSignedOff` or an autonomous request
+for a still-active verified blocker. A summary, clarification, reply,
+resolution, or overflow count is not a posted finding. Local reviews never
+change labels.
+
 ## Cross-session reconciliation
 
 The reconciliation contract is identical for every review entry point:

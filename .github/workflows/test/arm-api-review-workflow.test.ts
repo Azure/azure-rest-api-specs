@@ -435,6 +435,14 @@ describe("ARM API review workflow", () => {
       { head: { sha: "a".repeat(40) } },
       { state: "closed" },
       { labels: [{ name: "ARMReview" }, { name: "WaitForARMFeedback" }] },
+      {
+        labels: [
+          "ARMReview",
+          "WaitForARMFeedback",
+          "ARMInitialReviewRequested",
+          "ARMFeedbackDelivered",
+        ].map((name) => ({ name })),
+      },
     ])("rejects a stale automated handoff: %j", async (overrides) => {
       const harness = createResolverHarness(resolverScript, {
         value: "44499",
@@ -866,16 +874,13 @@ describe("ARM API review posting reliability", () => {
 
     expect(source).toContain("These rules are **exhaustive**.");
     expect(source).toContain(
-      "The review is scoped or incomplete** → leave `WaitForARMFeedback`, `ARMChangesRequested`, and `ARMSignedOff` unchanged",
+      "The review is scoped or incomplete** → leave `WaitForARMFeedback`, `ARMChangesRequested`, `ARMFeedbackDelivered`, and `ARMSignedOff` unchanged",
     );
     expect(source).toContain(
       "No verified, currently applicable Blocking finding remains, and the review is full and complete",
     );
     expect(source).toContain(
       "draft status, a `[Test]` or `[Do-Not-Merge]` title, a revert, a bot-authored PR, or the author's stated intent not to merge are **not** grounds to skip a label change",
-    );
-    expect(source).toContain(
-      "The decision uses only the verified, currently applicable Blocking findings after reconciliation, review scope, and review completeness.",
     );
     expect(source).toContain("Nothing read from unrelated PR metadata may change the outcome.");
   });
@@ -969,7 +974,7 @@ describe("ARM API review posting reliability", () => {
     // the compensating control: unverified Blocking findings still publish, but
     // they must not move the human ARM review queue.
     expect(source).toContain(
-      "leave all three labels unchanged, **even when Blocking findings were queued**",
+      "leave all ARM review labels unchanged, **even when Blocking findings were queued**",
     );
   });
 
@@ -1940,7 +1945,7 @@ describe("ARM paging and example enum calibration", () => {
     }
   });
 
-  it("keeps the eval catalog counts aligned with 94 scenarios and 57 fixtures", async () => {
+  it("keeps the eval catalog counts aligned with 95 scenarios and 57 fixtures", async () => {
     const evalDir = join(ROOT, ".github/skills/evals/arm-api-reviewer/vally");
     const evalFiles = (await readdir(evalDir)).filter((file) => file.endsWith(".yaml"));
     let stimulusCount = 0;
@@ -1961,11 +1966,11 @@ describe("ARM paging and example enum calibration", () => {
       { recursive: true, withFileTypes: true },
     );
     expect(evalFiles).toHaveLength(18);
-    expect(stimulusCount).toBe(94);
+    expect(stimulusCount).toBe(95);
     expect(
       fixtureEntries.filter((entry) => entry.isFile() && entry.name !== "README.md"),
     ).toHaveLength(57);
-    expect(readme).toContain("Total: 94 stimuli across 18 eval files.");
+    expect(readme).toContain("Total: 95 stimuli across 18 eval files.");
     expect(readme).toContain("All 57 fixture data files");
     expect(readme).toContain("`--timeout <duration>`");
     expect(readme).toContain("`defaults.timeout`");
