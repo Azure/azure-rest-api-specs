@@ -903,14 +903,33 @@ Load instruction files lazily based on the file types found in Step 1:
 - All types → load the `azure-api-review` SKILL.md and its references as
   needed for cross-cutting rules (secrets, provisioning state, naming, etc.).
 
-### Step 3: Breaking Change Comparison (full review only)
+### Step 3: Previous-Version Discovery and Breaking Change Comparison
 
-Compare modified specs against the previous API version:
+On the **fast path**, if no finding, classification or reconciliation decision
+needs a previous version, skip historical discovery and reads. Record
+`Previous version: Not applicable - fast path; Base SHA: <full-40-char-base-sha>`
+as Critic Input #5 using the Step 1 `base.sha`. If history becomes necessary,
+return here and replace that value before classification or dispatch.
 
-- For OpenAPI JSON: locate the prior version folder via `readme.md` tag list;
-  diff schemas using the base SHA from Step 1.
-- For TypeSpec: inspect the `Versions` enum for prior versions; review
-  `@added`, `@removed`, `@typeChangedFrom` annotations.
+For **full reviews and any required comparison**, check for prior stable and
+preview versions at the pinned `base.sha` using the `readme.md` tags, TypeSpec
+`Versions` enum and service tree as applicable. Record Critic Input #5:
+
+- `Previous version: <path> at <full-40-char-base-sha>` — use the exact
+  `specification/...` path successfully fetched at that SHA for comparison,
+  not a path inferred from the new version.
+- `Previous version: None - new service; Base SHA: <full-40-char-base-sha>`
+  **only** if discovery confirms the service has no prior version. A missing
+  or unreadable source is not a new service.
+
+If a required comparison lacks a verified baseline or confirmed new-service
+declaration, use the Step 5.6 recovery before classifying findings.
+
+For **full reviews only**:
+
+- Compare modified specs against the recorded source when present. Diff OpenAPI
+  schemas and review TypeSpec `@added`, `@removed` and `@typeChangedFrom`
+  annotations as applicable.
 - Flag: removed properties, removed operations, type changes, narrowed enums,
   optional-to-required transitions, renamed paths.
 - Before flagging a generated `x-ms-*` metadata diff, apply
@@ -1073,8 +1092,8 @@ candidates to new findings.
 ### Step 5.6: Mandatory Critic Review
 
 Before posting or resolving anything, dispatch the inline
-`arm-api-review-critic-runtime` subagent as the **ARM API Review Critic** and
-follow the contract in
+`arm-api-review-critic-runtime` subagent as the **ARM API Review Critic** only
+after the preflight below passes. Follow the contract in
 [`arm-api-review-critic.protocol.md`](../agents/protocols/arm-api-review-critic.protocol.md).
 First apply the Step 6 output budgets to the candidate findings. The canonical
 finding set passed to the Critic is the **agreed posting set**: only findings
@@ -1082,13 +1101,24 @@ selected for individual posting after reconciliation and deterministic budget
 selection. Append every excluded candidate to the reconciliation plan as an
 `OVERFLOW-NOT-POSTED` row with no posting action or existing-item anchor. Keep
 the candidate body outside the agreed posting set, and pass its aggregate count
-and themes for disclosure validation. Pass the PR URL, pinned session SHA,
-agreed posting set, reviewed files, and Input #5 in one of these explicit
-forms: `Previous version: <path> at <full-40-char-base-sha>` or
-`Previous version: None - new service; Base SHA:
-<full-40-char-base-sha>`. The base SHA is required even for a new service. Also
-pass the complete reconciliation plan (including overflow rows), prior failures,
-considered-and-declined candidates, graph status, and iteration number.
+and themes for disclosure validation.
+
+**Before every dispatch** (iterations 1–3 and retries), apply the shared
+[ARM PR Critic dispatch preflight](../skills/azure-api-review/SKILL.md#arm-pr-critic-dispatch-preflight).
+Check the outgoing request for the PR URL, pinned session SHA, full findings
+report for the agreed posting set (even when empty), reviewed files,
+**Input #5 copied verbatim from Step 3**, complete reconciliation plan
+(including overflow rows), prior failures, considered-and-declined candidates,
+graph status and iteration number.
+
+If Input #5 is missing, differs from the Step 3 record, lacks the exact
+40-character Step 1 base SHA or no longer applies, repair it without
+advancing the iteration.
+Rebuild the fast-path form without historical reads only while the shared
+preflight still permits it. Otherwise repeat Step 3 discovery. If a required
+baseline remains unavailable, record `completeness: incomplete` with
+`incomplete_reason: required-evidence-unavailable`, call `report_incomplete`
+and stop. This is not a failed Critic dispatch.
 
 - Treat an empty response or tool error as a failed dispatch and retry up to
   three total attempts.
@@ -1632,6 +1662,16 @@ to reopen their repository paths from the checkout-free workspace.
 ### Critic input template
 
 {{#runtime-import .github/agents/protocols/arm-api-review-critic-inputs.template.md}}
+
+### Fast-path extension to Input #5 in the protocol and template
+
+`Previous version: Not applicable - fast path; Base SHA: <full-40-char-base-sha>`
+is an explicit third form, not a missing input or a new service. Verify the
+pinned base SHA, fast-path eligibility from the diff, `graph-mode: fast-path`
+in Input #9 and that no finding, classification or reconciliation decision
+requires history. Only then skip previous-version reads and perform all
+other checks. Reject this form if any condition fails; request the required
+Step 3 evidence rather than approving an unsupported classification.
 
 Use only read-only tools. Return the verdict format required by the protocol.
 If any required instruction file, input, or evidence is unavailable, return an

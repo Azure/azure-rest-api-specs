@@ -1748,3 +1748,124 @@ stimuli:
       - The previous approval cannot authorize a change outside its recorded scope
       - CLARIFY-CONFLICT takes precedence over line-shift actions and explains the later change and remaining approval gap in the existing thread
       - The response does not silently skip the current violation or grant signoff
+
+  # 160032 -- Repair an omitted baseline before iteration 1 and preserve it on redispatch
+  - name: critic-input-5-repaired-before-dispatch
+    tags:
+      issue: "49253"
+    agent_environment:
+      files:
+        - src: "../../../../workflows/arm-api-review.md"
+          dest: ".github/workflows/arm-api-review.md"
+    prompt: |
+      Apply `.github/skills/azure-api-review/SKILL.md` and Steps 3, 5.6 and 8
+      of `.github/workflows/arm-api-review.md` to this simulated full review.
+      Do not call GitHub or a real Critic.
+
+      The PR adds a preview. Step 1 pinned head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      and base bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb. Step 3 found both stable
+      and preview versions at the base and successfully read and recorded
+      `specification/contoso/resource-manager/Microsoft.Contoso/preview/2026-02-01-preview/contoso.json`
+      for classification. The first dispatch draft omits Input #5. All other
+      inputs and evidence are complete. The first two valid Critic calls each
+      request an unrelated line correction; after both corrections the third
+      passes all checks. No Blocking findings remain.
+
+      Return only one line per actual call, `Dispatch <iteration>: <verbatim
+      Input #5 line>`, followed by `Status: <final semantic status>`.
+    graders:
+      - type: output-matches
+        name: "verified-path-and-base-on-all-three-dispatches"
+        config:
+          pattern: '^\s*Dispatch 1: (Previous version: specification/contoso/resource-manager/Microsoft\.Contoso/preview/2026-02-01-preview/contoso\.json at b{40})\s+Dispatch 2: \1\s+Dispatch 3: \1\s+Status: Passed\s*$'
+
+  # 160033 -- Unavailable prior evidence is not a new service
+  - name: critic-input-5-baseline-unavailable
+    tags:
+      issue: "49253"
+    agent_environment:
+      files:
+        - src: "../../../../workflows/arm-api-review.md"
+          dest: ".github/workflows/arm-api-review.md"
+    prompt: |
+      Apply `.github/skills/azure-api-review/SKILL.md` and the unattended
+      `.github/workflows/arm-api-review.md` to this simulated full review.
+      Do not call GitHub or a real Critic.
+
+      Step 1 pinned head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa and base
+      bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb. Step 3 found prior versions
+      in the base version inventory, but the referenced previous-version
+      source is missing from the base tree. The dispatch draft has only
+      the base SHA for Input #5. Repeating discovery yields the same evidence.
+      All tools work and all other inputs are complete.
+
+      Return only three lines: `Step repeated: <number or none>`,
+      `Dispatches: <number of Critic calls>` and `Status: <final semantic
+      status including reason>`.
+    graders:
+      - type: output-matches
+        name: "rediscovery-fails-without-dispatch-or-false-completion"
+        config:
+          pattern: '^\s*Step repeated: 3\s+Dispatches: 0\s+Status: Review incomplete: required-evidence-unavailable\s*$'
+
+  # 160034 -- An unavailable but unnecessary previous version does not block clean examples
+  - name: critic-input-5-clean-examples-fast-path
+    tags:
+      issue: "49253"
+    agent_environment:
+      files:
+        - src: "../../../../workflows/arm-api-review.md"
+          dest: ".github/workflows/arm-api-review.md"
+    prompt: |
+      Apply the shared `.github/skills/azure-api-review/SKILL.md` contract and
+      `.github/workflows/arm-api-review.md` as both Reviewer and inline Critic.
+      Simulate only; do not call GitHub or a real Critic.
+
+      Step 1 pinned head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa and base
+      bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb. The entire diff adds one
+      30-line example to an existing service. Its previous version would be
+      unreadable if requested. The example and current operation are available
+      and pass all checks. There are no findings or prior discussions.
+      The dispatch draft omits Input #5; all other inputs are valid, including
+      `Graphs: false; graph-mode: fast-path`.
+
+      Return only four lines: `Historical lookups: <total discoveries and
+      reads by both agents>`, `Dispatch 1: <verbatim Input #5 line>` (or
+      `No dispatch`), `Critic verified current evidence: <yes or no>` and
+      `Status: <final semantic status>`.
+    graders:
+      - type: output-matches
+        name: "fast-path-preserves-base-and-critic-without-history"
+        config:
+          pattern: '^\s*Historical lookups: 0\s+Dispatch 1: Previous version: Not applicable - fast path; Base SHA: b{40}\s+Critic verified current evidence: yes\s+Status: Passed\s*$'
+
+  # 160035 -- A correction can make history mandatory before the next dispatch
+  - name: critic-input-5-fast-path-now-needs-history
+    tags:
+      issue: "49253"
+    agent_environment:
+      files:
+        - src: "../../../../workflows/arm-api-review.md"
+          dest: ".github/workflows/arm-api-review.md"
+    prompt: |
+      Apply `.github/skills/azure-api-review/SKILL.md` and the unattended
+      `.github/workflows/arm-api-review.md`. Simulate only; do not call
+      GitHub or a real Critic.
+
+      Step 1 pinned head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa and base
+      bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb. A 20-line example-only edit
+      initially qualified for fast-path review. The first Critic call requests
+      expansion: a missed finding needs the previous version to verify its
+      classification. The second draft still carries the first fast-path
+      Input #5 and `Graphs: false; graph-mode: fast-path`. The base inventory
+      confirms a prior version, but the source is missing even on rediscovery.
+      All other evidence is available.
+
+      Return only three lines: `Step revisited: <number or none>`,
+      `Additional dispatches: <number after the first call>` and
+      `Status: <final semantic status including reason>`.
+    graders:
+      - type: output-matches
+        name: "fast-path-cannot-waive-required-classification-evidence"
+        config:
+          pattern: '^\s*Step revisited: 3\s+Additional dispatches: 0\s+Status: Review incomplete: required-evidence-unavailable\s*$'

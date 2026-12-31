@@ -147,6 +147,33 @@ If any discussion surface cannot be fetched completely, reconciliation is
 incomplete. Follow the Reviewer's explicit failure path; do not silently treat
 all candidates as `POST-NEW`.
 
+## ARM PR Critic dispatch preflight
+
+For ARM pull requests, Input #5 is always required. The Reviewer and Critic
+use the full 40-character `base.sha` pinned in Step 1 in both cases:
+
+- **Fast path with no historical comparison needed:** use
+  `Previous version: Not applicable - fast path; Base SHA: <full-40-char-base-sha>`.
+  The Critic accepts this explicit form only after independently confirming
+  fast-path eligibility, `graph-mode: fast-path` in Input #9, and that no
+  finding, classification or reconciliation decision needs prior evidence.
+  Neither agent discovers or fetches a previous version. The Critic still
+  verifies the current evidence and all other required inputs.
+- **Full review or any need for history:** retain the exact repository-relative
+  source path read in Step 3. Use `None - new service` only when discovery
+  confirms there is no prior version. Neither exception is a fallback for a
+  failed lookup.
+
+Before **every** Critic dispatch (Reviewer Step 7, automated Step 5.6),
+including retries, check the outgoing request itself. It must contain the
+Step 3 value verbatim, not a summary, shortened path or reference to an
+earlier iteration. Reassess whether history is needed after corrections.
+Repair a missing or mismatched fast-path input from the pinned SHA. For a
+required baseline, repeat Step 3 discovery if the input is missing, mismatched
+or the Critic could not fetch the source. Recheck the repaired input **without
+consuming a Critic iteration or retry**. If discovery still cannot establish
+a required baseline, stop as incomplete rather than claiming verification.
+
 ## Authoritative External Sources
 
 These external documents are the upstream authorities. When they conflict with each other, the precedence order is:
