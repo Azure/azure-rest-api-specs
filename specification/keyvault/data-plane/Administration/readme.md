@@ -26,7 +26,16 @@ These are the global settings for the KeyVault API.
 
 ```yaml
 openapi-type: data-plane
-tag: package-preview-2026-07-01-preview
+tag: package-2027-01-01
+```
+
+### Tag: package-2027-01-01
+
+These settings apply only when `--tag=package-2027-01-01` is specified on the command line.
+
+```yaml $(tag) == 'package-2027-01-01'
+input-file:
+  - stable/2027-01-01/administration.json
 ```
 
 ### Tag: package-preview-2026-07-01-preview

@@ -68,4 +68,9 @@ enum Versions {
    * The 2026-07-01-preview API version.
    */
   v2026_07_01_preview: "2026-07-01-preview",
+
+  /**
+   * The 2027-01-01 API version.
+   */
+  v2027_01_01: "2027-01-01",
 }
