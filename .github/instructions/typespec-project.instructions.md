@@ -132,8 +132,12 @@ enum Versions {
 }
 ```
 
-- Preview API versions **MUST** be annotated with the
-  `@Azure.Core.previewVersion` decorator.
+- If the last member of `Versions` is a preview, annotate **only that member**
+  with `@Azure.Core.previewVersion`. When adding a new preview, move the
+  decorator from the previous preview to the new one. If the last member is
+  stable, omit the decorator entirely. Applying it to an earlier member
+  triggers the `preview-version-last-member` diagnostic, even if that
+  version's name ends in `-preview`.
 - When using versioning decorators (`@added`, `@removed`,
   `@typeChangedFrom`), import `@typespec/versioning`:
 

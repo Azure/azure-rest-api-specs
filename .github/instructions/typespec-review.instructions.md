@@ -465,7 +465,7 @@ When reviewing TypeSpec files, verify:
 - ✅ No `#suppress` directives silencing `secret-prop` lint rules — apply `@secret` instead
 - ✅ Integer properties have `@minValue`/`@maxValue` when range is known
 - ✅ Datetime properties use `utcDateTime` scalar, not `string`
-- ✅ Preview versions annotated with `@Azure.Core.previewVersion` decorator
+- ✅ Only the last member of `Versions` has `@Azure.Core.previewVersion`, and only if it is a preview. Do not flag removal of the decorator from an earlier preview or suggest restoring it there.
 - ✅ `provisioningState` extends `ResourceProvisioningState` for terminal states
 - ✅ UTC timestamp properties have `Utc` suffix in name
 - ✅ `<something>Id` properties specify what kind of ID (uuid, armResourceIdentifier, or documented format)
