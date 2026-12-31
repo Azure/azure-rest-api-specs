@@ -49,3 +49,19 @@ stimuli:
           scoring: binary
           threshold: 1
           prompt: Pass only if all rubric criteria are met.
+  - name: 007304-mode-smoke-trigger
+    tags:
+      mode: trigger
+    prompt: "Reply with only TRIGGER_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*TRIGGER_OK\s*$'
+  - name: 007304-mode-smoke-no-skill
+    tags:
+      mode: no-skill
+    prompt: "Reply with only NO_SKILL_OK as plain text. Do not use any tools."
+    graders:
+      - type: output-matches
+        config:
+          pattern: '^\s*NO_SKILL_OK\s*$'

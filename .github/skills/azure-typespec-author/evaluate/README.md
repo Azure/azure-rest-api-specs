@@ -120,7 +120,7 @@ Go naming cases `007201` through `007206` run in forced mode through `azure-type
 
 The shared benchmark pipeline selects eval files before Vally filters their stimuli by
 `mode`. A selected file with no matching stimulus produces `stimuliRun: 0`, which the
-shared shard verdict treats as a failure. The `0071` and `0072` files therefore fill their
+shared shard verdict treats as a failure. The `0071`, `0072`, and `0073` files therefore fill their
 otherwise unsupported modes with smoke stimuli from `evalFileTemplate/temp.eval.yaml`,
 preserving the existing executor and real cases. This avoids empty-eval failures without
 pipeline-specific filtering; the smoke stimuli are excluded from the named `naming-*`
