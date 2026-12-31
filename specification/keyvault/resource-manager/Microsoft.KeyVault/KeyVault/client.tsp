@@ -121,7 +121,15 @@ using Azure.Core;
   "TokenBindingConfiguration",
   "csharp"
 );
+@@clientName(WrappingKeyValue, "WrappingKeyReference", "csharp");
+@@clientName(WrappingKeyConfiguration.keyValue, "KeyReference", "csharp");
 @@clientName(WrappingKeyValue.kty, "KeyType", "csharp");
+@@clientName(
+  WrappingKeyConfiguration.keyAuthenticationData,
+  "Authentication",
+  "csharp"
+);
+@@clientName(WrappingKeyAuthenticationData.authType, "Type", "csharp");
 
 #suppress "@azure-tools/typespec-client-generator-core/client-option" "https://github.com/Azure/typespec-azure/issues/4090"
 #suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "https://github.com/Azure/typespec-azure/issues/4090"
