@@ -6,6 +6,29 @@ using Azure.ClientGenerator.Core.Legacy;
 using Azure.Core;
 using Microsoft.ContainerService;
 
+// C# API feedback: https://github.com/Azure/azure-sdk-for-net/pull/65886.
+// The service documents managedBy as an ARM ID, but the common property is a
+// string. Preserve its JSON string while exposing the ARM identifier to callers.
+@@alternateType(IdentityBinding.managedBy, armResourceIdentifier, "csharp");
+
+// These service strings are absolute addresses. Generate Uri members so callers
+// need not parse them before configuring OIDC or a sovereign ARM environment.
+@@alternateType(JWTAuthenticatorIssuer.url, url, "csharp");
+@@alternateType(BootstrapAzureConfig.resourceManagerEndpoint, url, "csharp");
+
+// The wire spelling memoryMB describes a binary MiB reservation, not decimal MB.
+// Make the C# unit explicit without changing the service's JSON field.
+// cspell:ignore Mebibytes
+@@clientName(KubeReserved.memoryMB, "MemoryInMebibytes", "csharp");
+
+// This body contains tags, not resource properties. Match the existing .NET tags
+// update parameter name so named arguments remain consistent across resources.
+@@clientName(
+  MaintenanceWindows.updateTags::parameters.properties,
+  "containerServiceTagsObject",
+  "csharp"
+);
+
 // Preserve existing single-response SDK methods; .NET already exposes pageable methods.
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Keep existing SDK list methods and response-envelope return types."
 @@disablePageable(PrivateEndpointConnections.list, "!csharp");
@@ -72,20 +95,21 @@ using Microsoft.ContainerService;
 
 @@clientName(Microsoft.ContainerService.IPFamily, "IpFamily", "javascript");
 
-// These payload models do not inherit the .NET ARM resource client base class.
+// These payloads identify impacted resources rather than ARM resource clients.
+// Use Reference instead of the reserved Resource suffix or the generic Info fallback.
 @@clientName(
   UpgradeInsightImpactedResource,
-  "UpgradeInsightImpactedResourceInfo",
+  "UpgradeInsightImpactedResourceReference",
   "csharp"
 );
 @@clientName(
   ArmImpactedResource,
-  "UpgradeInsightArmImpactedResourceInfo",
+  "UpgradeInsightArmImpactedResourceReference",
   "csharp"
 );
 @@clientName(
   KubernetesImpactedResource,
-  "UpgradeInsightKubernetesImpactedResourceInfo",
+  "UpgradeInsightKubernetesImpactedResourceReference",
   "csharp"
 );
 
@@ -1460,12 +1484,17 @@ using Microsoft.ContainerService;
   armResourceIdentifier,
   "csharp"
 );
+// Preserve the service's mutual-TLS terminology: client-certificate authentication
+// alone does not describe the peer authentication and encryption provided by mTLS.
+@@clientName(TransitEncryptionType.mTLS, "Mtls", "csharp");
+// Subscription extensions share a surface with other services; unqualified SKU
+// and node-image names would be indistinguishable from Compute operations.
+@@clientName(VmSkusOperationGroup.list, "GetContainerServiceVmSkus", "csharp");
 @@clientName(
-  TransitEncryptionType.mTLS,
-  "ClientCertificateAuthentication",
+  ContainerServiceOperationGroup.listNodeImageVersions,
+  "GetContainerServiceNodeImageVersions",
   "csharp"
 );
-@@clientName(VmSkusOperationGroup.list, "GetVmSkus", "csharp");
 @@clientName(
   MachineHardwareProfile,
   "ContainerServiceMachineHardwareProfile",
