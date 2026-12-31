@@ -1,0 +1,35 @@
+{
+  "parameters": {
+    "api-version": "2026-09-01-preview",
+    "namespaceName": "sdk-Namespace-8980",
+    "resourceGroupName": "ResurceGroupSample",
+    "subscriptionId": "SampleSubscription"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "/subscriptions/SampleSubscription/resourceGroups/ResurceGroupSample/providers/Microsoft.EventHub/namespaces/sdk-Namespace-8980/migrations/sku",
+        "name": "sku",
+        "type": "Microsoft.EventHub/namespaces/migrations",
+        "location": "East US",
+        "sku": {
+          "name": "Premium"
+        },
+        "properties": {
+          "migration": {
+            "locations": [
+              {
+                "locationName": "eastus",
+                "clusterArmId": "/subscriptions/SampleSubscription/resourceGroups/ResurceGroupSample/providers/Microsoft.EventHub/clusters/sampleCluster",
+                "replicaState": "Ready"
+              }
+            ],
+            "status": "InProgress"
+          }
+        }
+      }
+    }
+  },
+  "operationId": "NamespaceMigrations_GetSkuMigrationStatus",
+  "title": "NamespaceMigrationsGetSkuMigrationStatus"
+}
