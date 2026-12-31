@@ -136,6 +136,7 @@ interface GoalAssignments {
   @sharedRoute
   get is ArmResourceRead<GoalAssignment, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @doc("Creates or updates a goal assignment.")
   @route(ServiceGroupRoute)
   @sharedRoute
@@ -147,6 +148,7 @@ interface GoalAssignments {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @doc("Updates a goal assignment.")
   @route(ServiceGroupRoute)
   @sharedRoute
@@ -159,6 +161,7 @@ interface GoalAssignments {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @doc("Updates goal resources under a goal assignment.")
   @route(ServiceGroupRoute)
   @TypeSpec.Rest.action("updateGoalResources")
@@ -174,6 +177,7 @@ interface GoalAssignments {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @doc("Refreshes the goal resources under a goal assignment. This operation scans for new resources under the scope of the assignment.")
   @route(ServiceGroupRoute)
   @TypeSpec.Rest.action("refreshGoalResources")
@@ -200,6 +204,7 @@ interface GoalAssignments {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @doc("Recommends capacity improvements for resources under the goal assignment's scope. Returns AI-powered capacity assessments and recommendations.")
   @route(ServiceGroupRoute)
   @TypeSpec.Rest.action("recommendCapacity")
@@ -239,6 +244,7 @@ interface GoalTemplates {
     ServiceGroupParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   #deprecated "GoalTemplate is deprecated and removed in 2026-09-30-preview."
   @doc("Updates a goal template. Deprecated: the GoalTemplate resource type is deprecated and is removed in 2026-09-30-preview. Set resiliency intent directly on the GoalAssignment (requireZonalResiliency, requireRegionalResiliency) and read resource posture from GoalResource (zonalResiliency, regionalResiliency) instead.")
   @route(ServiceGroupRoute)

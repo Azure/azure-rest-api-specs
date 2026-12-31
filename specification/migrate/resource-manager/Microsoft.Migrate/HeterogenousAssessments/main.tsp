@@ -10,6 +10,7 @@ import "./HAApiVersions.tsp";
 
 // Add Assessment service routes here.
 import "./haasmroutes.tsp";
+import "./client.tsp";
 
 // using Autorest;
 using TypeSpec.Http;

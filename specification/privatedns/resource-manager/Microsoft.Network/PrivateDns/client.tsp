@@ -37,7 +37,7 @@ using Microsoft.Network;
 @@clientName(RecordType.TXT, "Txt", "csharp");
 @@clientName(ProvisioningState, "PrivateDnsProvisioningState", "csharp");
 @@clientName(ResolutionPolicy, "PrivateDnsResolutionPolicy", "csharp");
-@@clientName(SubResource, "PrivateDnsSubResourceInfo", "csharp");
+@@clientName(SubResource, "PrivateDnsSubResourceReference", "csharp");
 @@clientName(ARecord, "PrivateDnsARecordInfo", "csharp");
 @@clientName(AaaaRecord, "PrivateDnsAaaaRecordInfo", "csharp");
 @@clientName(CnameRecord, "PrivateDnsCnameRecordInfo", "csharp");
@@ -50,6 +50,16 @@ using Microsoft.Network;
 @@clientName(
   PrivateDnsResourceReferenceRequest,
   "PrivateDnsResourceReferenceContent",
+  "csharp"
+);
+@@clientName(
+  PrivateDnsResourceReference.privateDnsResources,
+  "PrivateDnsRecordReferences",
+  "csharp"
+);
+@@clientName(
+  PrivateDnsResourceReferenceRequestProperties.targetResources,
+  "TargetResourceReferences",
   "csharp"
 );
 @@clientName(

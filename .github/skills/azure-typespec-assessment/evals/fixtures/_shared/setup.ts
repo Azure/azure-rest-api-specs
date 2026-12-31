@@ -32,7 +32,17 @@ if (path.resolve(fixtureRoot) !== path.resolve(process.cwd(), "eval-fixture")) {
   throw new Error("Run setup from the eval workspace with its staged eval-fixture directory.");
 }
 
-for (const name of [".git", ".gitignore", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", projectPath]) {
+for (const name of [
+  ".git",
+  ".gitignore",
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  ".github",
+  "eng",
+  "libs",
+  projectPath,
+]) {
   if (fs.existsSync(path.join(process.cwd(), name))) {
     throw new Error(`Refusing to overwrite existing ${name}; run setup in a fresh eval workspace.`);
   }
@@ -69,26 +79,28 @@ function git(commandArgs: string[], env: NodeJS.ProcessEnv = process.env) {
   }).trim();
 }
 
-function writeSnapshot(files: [string, Buffer][]) {
+function writeSnapshot(files: [string, Buffer][], root = projectPath) {
   for (const [relative, content] of files) {
-    const destination = path.join(process.cwd(), projectPath, relative);
+    const destination = path.join(process.cwd(), root, relative);
     fs.mkdirSync(path.dirname(destination), { recursive: true });
     fs.writeFileSync(destination, content);
   }
 }
 
-const rootFiles: [string, Buffer][] = [
-  ".gitignore",
-  "package.json",
-  "pnpm-lock.yaml",
-  "pnpm-workspace.yaml",
-].map((name) => [name, fs.readFileSync(path.join(fixtureRoot, name))]);
+const rootFiles: [string, Buffer][] = [[".gitignore", fs.readFileSync(path.join(fixtureRoot, ".gitignore"))]];
+const workspaceInputs = filesUnder(path.join(fixtureRoot, "workspace-inputs"));
+for (const required of ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]) {
+  if (!workspaceInputs.some(([name]) => name === required)) {
+    throw new Error(`Assessment workspace dependency inputs are missing ${required}.`);
+  }
+}
 const baseline = filesUnder(path.join(fixtureRoot, "base"));
 const target = filesUnder(path.join(fixtureRoot, "head"));
 
 for (const [relative, content] of rootFiles) {
   fs.writeFileSync(path.join(process.cwd(), relative), content);
 }
+writeSnapshot(workspaceInputs, ".");
 writeSnapshot(baseline);
 fs.rmSync(path.join(fixtureRoot, "base"), { recursive: true, force: true });
 fs.rmSync(path.join(fixtureRoot, "head"), { recursive: true, force: true });
@@ -98,15 +110,10 @@ git(["config", "user.name", "Assessment Eval"]);
 git(["config", "user.email", "assessment-eval@example.invalid"]);
 git(["config", "core.autocrlf", "false"]);
 git(["config", "commit.gpgsign", "false"]);
-git([
-  "add",
-  "--",
-  ".gitignore",
-  "package.json",
-  "pnpm-lock.yaml",
-  "pnpm-workspace.yaml",
-  projectPath,
-]);
+const workspacePathspecs = new Set(
+  workspaceInputs.map(([file]) => file.split(/[\\/]/)[0]),
+);
+git(["add", "--", ".gitignore", ...workspacePathspecs, projectPath]);
 
 const baselineEnv = {
   ...process.env,

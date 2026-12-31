@@ -39,3 +39,16 @@ steps:
     displayName: "Overlay skill source from SkillBranch (if set)"
     env:
       SKILL_BRANCH: $(SkillBranch)
+
+  - script: |
+      set -e
+      export NPM_CONFIG_USERCONFIG="$(Build.SourcesDirectory)/.npmrc"
+      node eng/scripts/install-pnpm.mts
+      pnpm install --frozen-lockfile
+      echo "##vso[task.setvariable variable=ASSESSMENT_EVAL_YAML_DIR]$(Build.SourcesDirectory)/.github/skills/azure-typespec-assessment/node_modules/yaml"
+      echo "##vso[task.setvariable variable=NPM_CONFIG_USERCONFIG]$(Build.SourcesDirectory)/.npmrc"
+    displayName: "Install assessment skill dependencies (pinned)"
+
+  - script: |
+      node --experimental-strip-types .github/skills/azure-typespec-assessment/evals/pipeline/stage-workspace-inputs.ts
+    displayName: "Stage shared assessment workspace dependency inputs"

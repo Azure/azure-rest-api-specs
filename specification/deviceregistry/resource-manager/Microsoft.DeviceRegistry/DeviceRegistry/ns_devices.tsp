@@ -93,6 +93,7 @@ interface NamespaceDevices {
   @renamedFrom(Versions.v2026_11_01, "listByResourceGroup")
   listByNamespace is ArmResourceListByParent<NamespaceDevice>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @doc("A long-running resource action.")
   @added(Versions.v2026_03_01_preview)
   @removed(Versions.v2026_04_01)

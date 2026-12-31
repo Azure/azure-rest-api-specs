@@ -10,6 +10,7 @@ import "./AvsApiVersions.tsp";
 
 // Add Avs Assessment service routes here.
 import "./avsasmroutes.tsp";
+import "./client.tsp";
 
 using TypeSpec.Http;
 using TypeSpec.Rest;

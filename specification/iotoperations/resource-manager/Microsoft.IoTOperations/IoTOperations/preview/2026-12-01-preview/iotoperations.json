@@ -6979,28 +6979,16 @@
       "type": "string",
       "description": "The level of access granted to an application.",
       "enum": [
-        "NotAllowed",
-        "All",
-        "Specific"
+        "All"
       ],
       "x-ms-enum": {
         "name": "AioApplicationAccessMode",
         "modelAsString": true,
         "values": [
           {
-            "name": "NotAllowed",
-            "value": "NotAllowed",
-            "description": "No access is granted beyond the application's implicit access."
-          },
-          {
             "name": "All",
             "value": "All",
             "description": "Access is granted to all resources."
-          },
-          {
-            "name": "Specific",
-            "value": "Specific",
-            "description": "Access is granted only to the resources listed in the configuration."
           }
         ]
       }
@@ -7559,39 +7547,6 @@
       ],
       "x-ms-discriminator-value": "All"
     },
-    "AioApplicationMqttBrokerNotAllowedAccess": {
-      "type": "object",
-      "description": "Configuration that grants no access to additional MQTT topics.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/AioApplicationMqttBrokerAccess"
-        }
-      ],
-      "x-ms-discriminator-value": "NotAllowed"
-    },
-    "AioApplicationMqttBrokerSpecificAccess": {
-      "type": "object",
-      "description": "Configuration that grants access to specific MQTT topics.",
-      "properties": {
-        "allowedTopics": {
-          "type": "array",
-          "description": "The MQTT topic filters that the application can access.",
-          "minItems": 1,
-          "items": {
-            "$ref": "#/definitions/NonEmptyString"
-          }
-        }
-      },
-      "required": [
-        "allowedTopics"
-      ],
-      "allOf": [
-        {
-          "$ref": "#/definitions/AioApplicationMqttBrokerAccess"
-        }
-      ],
-      "x-ms-discriminator-value": "Specific"
-    },
     "AioApplicationPersistentVolumeClaim": {
       "type": "object",
       "description": "A persistent volume claim mounted by the application.",
@@ -7747,39 +7702,6 @@
         }
       ],
       "x-ms-discriminator-value": "All"
-    },
-    "AioApplicationStateStoreNotAllowedAccess": {
-      "type": "object",
-      "description": "Configuration that grants no access to additional State Store keys.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/AioApplicationStateStoreAccess"
-        }
-      ],
-      "x-ms-discriminator-value": "NotAllowed"
-    },
-    "AioApplicationStateStoreSpecificAccess": {
-      "type": "object",
-      "description": "Configuration that grants access to specific State Store keys.",
-      "properties": {
-        "allowedKeys": {
-          "type": "array",
-          "description": "The State Store key names or patterns that the application can access.",
-          "minItems": 1,
-          "items": {
-            "$ref": "#/definitions/NonEmptyString"
-          }
-        }
-      },
-      "required": [
-        "allowedKeys"
-      ],
-      "allOf": [
-        {
-          "$ref": "#/definitions/AioApplicationStateStoreAccess"
-        }
-      ],
-      "x-ms-discriminator-value": "Specific"
     },
     "AioApplicationTrustList": {
       "type": "object",

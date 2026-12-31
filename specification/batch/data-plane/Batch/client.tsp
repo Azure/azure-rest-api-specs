@@ -146,8 +146,28 @@ interface BatchClient {
 
 @@clientName(Azure.Batch.BatchJob.executionInfo, "executionDetails", "java");
 @@clientName(
+  Azure.Batch.BatchJobPreparationAndReleaseTaskStatus.jobPreparationTaskExecutionInfo,
+  "jobPreparationTaskExecutionDetails",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobPreparationAndReleaseTaskStatus.jobReleaseTaskExecutionInfo,
+  "jobReleaseTaskExecutionDetails",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobPreparationTaskExecutionInfo.containerInfo,
+  "containerDetails",
+  "java"
+);
+@@clientName(
   Azure.Batch.BatchJobPreparationTaskExecutionInfo.failureInfo,
   "failureDetails",
+  "java"
+);
+@@clientName(
+  Azure.Batch.BatchJobReleaseTaskExecutionInfo.containerInfo,
+  "containerDetails",
   "java"
 );
 @@clientName(
@@ -381,7 +401,7 @@ interface BatchClient {
 @@clientName(Azure.Batch.BatchTaskExecutionInfo.startTime, "startedAt", "java");
 @@clientName(
   Azure.Batch.BatchTaskStatistics.lastUpdateTime,
-  "lastModifiedAt",
+  "lastUpdatedAt",
   "java"
 );
 @@clientName(Azure.Batch.BatchTaskStatistics.startTime, "startedAt", "java");

@@ -10,7 +10,7 @@ the question and adds `needs-author-feedback`.
 
 | Outcome | Required basis | Action |
 | --- | --- | --- |
-| Resolved | The reported scope is satisfied by a merged fix, current source/consumer, or a concrete answer. | Explain the evidence and close as completed. |
+| Resolved | A PR merged into `main` in this repository fixes the reported defect in the affected operation and API version. | Explain the evidence and close as completed. |
 | Obsolete | The exact feature, service, tool, or workflow is retired or superseded without remaining applicable scope. | Explain the evidence and close as not planned. |
 | Duplicate | Another open issue preserves the same requirement. | Link the canonical issue and close as not planned. |
 | Author feedback | A focused question the reporter can answer would establish applicability or unblock investigation. | Ask the question and add `needs-author-feedback`. |
@@ -20,8 +20,9 @@ the question and adds `needs-author-feedback`.
 Age, silence, Swagger terminology, an unavailable historical CI log, or a changed
 file path are not closure criteria. TypeSpec still generates OpenAPI; schema,
 response-code, paging, compatibility, and generated-client defects can survive
-migration. Conversely, an issue need not remain open for hypothetical old
-consumers after its actual reported need is fixed.
+migration. A downstream retry, normalization, or alternate operation does not
+fix the reported service behavior or contract. Leave workaround-only reports,
+service fixes without a spec PR, and answers without a spec change open for human review.
 
 The workflow distinguishes reporter questions from service-owner support/design
 decisions. It does not put an internal owner decision into the author's timeout.
@@ -67,8 +68,9 @@ was compiled with `gh-aw` v0.88.7.
 
 The agent has read-only GitHub tools. A separate safe-output job validates that
 each decision belongs to the trusted batch, checks closure confidence/evidence,
-and re-fetches issue activity before posting. Changes during investigation are
-skipped, not acted on using stale context. There can be at most five affected
+verifies that the first evidence link for `resolved` points to a PR merged into
+`main` in this repository, and re-fetches issue activity before posting. Issues
+that change during investigation are skipped. There can be at most five affected
 issues per run. Review the full discussion when reopening a mistaken closure;
 the workflow will not automatically close it again.
 

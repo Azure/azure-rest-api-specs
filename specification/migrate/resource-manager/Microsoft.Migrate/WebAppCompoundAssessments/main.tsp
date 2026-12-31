@@ -10,6 +10,7 @@ import "./WACAApiVersions.tsp";
 
 // Add Assessment service routes here.
 import "./wacasmroutes.tsp";
+import "./client.tsp";
 
 // using Autorest;
 using TypeSpec.Versioning;

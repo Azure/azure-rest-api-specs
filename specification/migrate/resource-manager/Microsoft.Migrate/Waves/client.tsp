@@ -10,6 +10,8 @@ using Azure.ResourceManager;
 using TypeSpec.Versioning;
 using Microsoft.Migrate;
 
+@@clientName(Microsoft.Migrate, "MigrateWavesMgmtClient", "python");
+
 // JavaScript SDK visibility workaround:
 // For write operations whose body models contain server-side read-only properties,
 // provide write-specific models that omit those fields so SDK users see a clean API.
