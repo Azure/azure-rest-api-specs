@@ -4277,8 +4277,6 @@ model SkuResource {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
-@removed(Versions.v2026_11_01)
-@added(Versions.v2026_11_15_preview)
 model PatchResourceSku {
   /**
    * The resource model definition representing SKU
@@ -7089,8 +7087,6 @@ model RaiBlocklistItemsBulkDeleteRequest is Array<string>;
  * Gated model access configuration for a managed compute deployment.
  */
 @added(Versions.v2026_09_15_preview)
-@removed(Versions.v2026_11_01)
-@added(Versions.v2026_11_15_preview)
 model GatedModelAccessProperties {
   /**
    * The fully qualified Azure resource ID of the project connection used to authorize access to a gated model during deployment creation.
@@ -7112,8 +7108,6 @@ model GatedModelAccessProperties {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
-@removed(Versions.v2026_11_01)
-@added(Versions.v2026_11_15_preview)
 model ManagedComputeDeploymentProperties {
   /**
    * AzureML Registry model asset URI. Required on creation; immutable after creation.
@@ -7124,9 +7118,29 @@ model ManagedComputeDeploymentProperties {
 
   /**
    * Deployment template identifier. Optional on creation.
+   * Accepts an AzureML Registry deployment template URI.
+   * Example: azureml://registries/{registry}/deploymenttemplates/{template}/versions/{version}
+   */
+  @added(Versions.v2026_11_01)
+  @removed(Versions.v2026_11_15_preview)
+  @renamedFrom(Versions.v2026_11_15_preview, "deploymentTemplate")
+  @visibility(Lifecycle.Read, Lifecycle.Create)
+  deploymentTemplateGa?: string;
+
+  /**
+   * Deployment template identifier. Optional on creation.
    * Accepts an AzureML Registry deployment template URI or a project-scoped deployment template path for VmManagedCompute.
    * Examples: azureml://registries/{registry}/deploymenttemplates/{template}/versions/{version}, projects/{project}/deploymentTemplates/{template}/versions/{version}
    */
+  @added(Versions.v2026_03_15_preview)
+  @removed(Versions.v2026_05_01)
+  @added(Versions.v2026_05_15_preview)
+  @removed(Versions.v2026_07_01)
+  @added(Versions.v2026_07_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_11_01)
+  @added(Versions.v2026_11_15_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   deploymentTemplate?: string;
 
@@ -7146,8 +7160,6 @@ model ManagedComputeDeploymentProperties {
    * Configuration used to authorize access to a gated model during deployment creation.
    */
   @added(Versions.v2026_09_15_preview)
-  @removed(Versions.v2026_11_01)
-  @added(Versions.v2026_11_15_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   gatedModelAccess?: GatedModelAccessProperties;
 
@@ -7161,20 +7173,36 @@ model ManagedComputeDeploymentProperties {
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_09_01)
   @added(Versions.v2026_09_15_preview)
-  @removed(Versions.v2026_11_01)
-  @added(Versions.v2026_11_15_preview)
   @visibility(Lifecycle.Read)
   capabilities?: Record<string>;
 
   /**
    * Foundry compute ARM resource ID for VM-backed managed compute deployments. Required when sku.name is VmManagedCompute; immutable after creation.
    */
+  @added(Versions.v2026_03_15_preview)
+  @removed(Versions.v2026_05_01)
+  @added(Versions.v2026_05_15_preview)
+  @removed(Versions.v2026_07_01)
+  @added(Versions.v2026_07_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_11_01)
+  @added(Versions.v2026_11_15_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   computeId?: string;
 
   /**
    * Scheduling priority for VM-backed managed compute deployments. Immutable after creation.
    */
+  @added(Versions.v2026_03_15_preview)
+  @removed(Versions.v2026_05_01)
+  @added(Versions.v2026_05_15_preview)
+  @removed(Versions.v2026_07_01)
+  @added(Versions.v2026_07_15_preview)
+  @removed(Versions.v2026_09_01)
+  @added(Versions.v2026_09_15_preview)
+  @removed(Versions.v2026_11_01)
+  @added(Versions.v2026_11_15_preview)
   @visibility(Lifecycle.Read, Lifecycle.Create)
   priority?: string;
 
@@ -7219,8 +7247,6 @@ model ManagedComputeDeploymentProperties {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
-@removed(Versions.v2026_11_01)
-@added(Versions.v2026_11_15_preview)
 model ManagedComputeDeploymentProvisioningDetails {
   /**
    * A human-readable status message from the last provisioning operation.
@@ -7244,8 +7270,6 @@ model ManagedComputeDeploymentProvisioningDetails {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
-@removed(Versions.v2026_11_01)
-@added(Versions.v2026_11_15_preview)
 model ManagedComputeDeploymentRoutes {
   /**
    * Relative path to the chat completions scoring endpoint.
@@ -7273,8 +7297,6 @@ model ManagedComputeDeploymentRoutes {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
-@removed(Versions.v2026_11_01)
-@added(Versions.v2026_11_15_preview)
 model ManagedComputeDeploymentListResult {
   /**
    * The link used to get the next page of managed compute deployments.
@@ -7925,8 +7947,6 @@ model WorkbenchListResult {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
-@removed(Versions.v2026_11_01)
-@added(Versions.v2026_11_15_preview)
 model ManagedComputeDeploymentInfo {
   /**
    * Full ARM resource ID of the deployment.
@@ -7964,8 +7984,6 @@ model ManagedComputeDeploymentInfo {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
-@removed(Versions.v2026_11_01)
-@added(Versions.v2026_11_15_preview)
 model ManagedComputeUsage {
   /**
    * Fully qualified resource ID for the managed compute usage.
@@ -8011,19 +8029,19 @@ model ManagedComputeUsage {
   @removed(Versions.v2026_09_01)
   @added(Versions.v2026_09_15_preview)
   @removed(Versions.v2026_11_01)
-  @renamedFrom(Versions.v2026_11_15_preview, "offerScope")
+  @renamedFrom(Versions.v2026_11_01, "offerScope")
   offerScopeLegacy?: string;
 
   /**
    * Offer scope. Supported values are 'Global' and 'DataZone'.
    */
-  @added(Versions.v2026_11_15_preview)
+  @added(Versions.v2026_11_01)
   offerScope?: string;
 
   /**
    * Scope identifier for the managed compute usage. Supported values are '' (empty), 'US', and 'EU'.
    */
-  @added(Versions.v2026_11_15_preview)
+  @added(Versions.v2026_11_01)
   scopeId?: string;
 
   /**
@@ -8043,8 +8061,6 @@ model ManagedComputeUsage {
 @added(Versions.v2026_07_15_preview)
 @removed(Versions.v2026_09_01)
 @added(Versions.v2026_09_15_preview)
-@removed(Versions.v2026_11_01)
-@added(Versions.v2026_11_15_preview)
 model ManagedComputeUsageListResult {
   /**
    * The link used to get the next page of managed compute usages.
