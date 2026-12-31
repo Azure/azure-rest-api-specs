@@ -5,6 +5,7 @@ import "../openai/responses/routes.tsp";
 import "../toolboxes/models.tsp";
 import "../agents/models.tsp";
 import "../skills/models.tsp";
+import "@typespec/http-client";
 
 using Azure.ClientGenerator.Core;
 using Azure.Core.Experimental;
@@ -919,6 +920,11 @@ namespace Azure.AI.Projects {
   );
 
   @@usage(WebSearchConfiguration, Usage.input | Usage.output);
+  // Web IQ scopes are preview; keep ScopeName experimental on the GA WebSearchConfiguration type.
+  @@TypeSpec.HttpClient.experimental(
+    WebSearchConfiguration.scope_name,
+    #{ emitterScope: "@typespec/http-client-csharp", diagnosticId: "AAIP001" }
+  );
   @@usage(WorkIQPreviewTool, Usage.input | Usage.output);
   @@clientName(AzureAISearchTool.azure_ai_search, "AzureAISearch");
   @@clientName(AzureFunctionBinding.type, "Kind");

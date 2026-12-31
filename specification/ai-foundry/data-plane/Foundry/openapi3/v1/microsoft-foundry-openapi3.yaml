@@ -41291,6 +41291,11 @@ components:
         instance_name:
           type: string
           description: Name of the custom configuration instance given to config.
+        scope_name:
+          type: string
+          description: |-
+            Name of the Web IQ search scope in the project that limits results to the sites it includes.
+            When set, the scope is used instead of the custom configuration instance.
         market:
           type: string
           description: The market where the results come from.
@@ -94896,6 +94901,11 @@ components:
         instance_name:
           type: string
           description: Name of the custom configuration instance given to config.
+        scope_name:
+          type: string
+          description: |-
+            Name of the Web IQ search scope in the project that limits results to the sites it includes.
+            When set, the scope is used instead of the custom configuration instance.
       description: A web search configuration for bing custom search
     WebSearchToolboxTool:
       type: object
