@@ -89,3 +89,8 @@ using Microsoft.DependencyMap;
   armResourceIdentifier,
   "csharp"
 );
+@@clientName(
+  Microsoft.DependencyMap.SourceType,
+  "DependencyMapDiscoverySourceType",
+  "csharp"
+);

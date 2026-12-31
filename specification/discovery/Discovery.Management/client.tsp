@@ -382,3 +382,8 @@ model WorkspaceUpdate {
   WorkspaceUpdate,
   "javascript"
 );
+@@clientName(
+  Microsoft.Discovery.StorageStoreType,
+  "DiscoveryStorageStoreType",
+  "csharp"
+);

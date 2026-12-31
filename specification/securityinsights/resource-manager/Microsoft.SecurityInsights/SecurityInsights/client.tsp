@@ -1109,6 +1109,13 @@ using Azure.ClientGenerator.Core.Legacy;
   "SecurityInsightsSentinelOnboardingState",
   "csharp"
 );
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the published C# Sentinel onboarding resource and collection names."
+@@clientOption(
+  Microsoft.SecurityInsights.SentinelOnboardingStates.get,
+  "resource-name",
+  "SecurityInsightsSentinelOnboardingState",
+  "csharp"
+);
 @@clientName(ServicePrincipal, "SourceControlServicePrincipal", "csharp");
 @@clientName(SettingList, "SecurityInsightsSettingList", "csharp");
 @@clientName(Settings, "SecurityInsightsSetting", "csharp");
@@ -1310,7 +1317,7 @@ using Azure.ClientGenerator.Core.Legacy;
   "LastUpdatedOn",
   "csharp"
 );
-@@clientName(TIObjectKind, "TiObjectKind", "csharp");
+@@clientName(TIObjectKind, "ThreatIntelligenceObjectKind", "csharp");
 @@clientName(
   TiTaxiiCheckRequirements,
   "ThreatIntelligenceTaxiiCheckRequirements",
@@ -1666,4 +1673,34 @@ using Azure.ClientGenerator.Core.Legacy;
   ThreatIntelligenceIndicatorOperationGroup.queryIndicators,
   "listQueryIndicators",
   "javascript"
+);
+@@clientName(
+  Microsoft.SecurityInsights.ActionType,
+  "SecurityInsightsAutomationRuleActionType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SecurityInsights.CcpAuthType,
+  "CcpAuthenticationType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SecurityInsights.ConditionType,
+  "SecurityInsightsAutomationRuleConditionType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SecurityInsights.EntityQueryKind,
+  "SecurityInsightsEntityQueryKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SecurityInsights.SettingKind,
+  "SecurityInsightsSettingKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SecurityInsights.ThreatIntelligenceResourceInnerKind,
+  "ThreatIntelligenceResourceKind",
+  "csharp"
 );

@@ -174,3 +174,8 @@ namespace Azure.ResourceManager.Models {
   exact("endIpAddress"),
   "javascript"
 );
+@@clientName(
+  Microsoft.DocumentDB.IdentityProviderType,
+  "MongoClusterIdentityProviderType",
+  "csharp"
+);

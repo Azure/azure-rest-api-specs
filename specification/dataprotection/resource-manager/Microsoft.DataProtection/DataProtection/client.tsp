@@ -1224,3 +1224,8 @@ model BackupFindRestorableTimeRangesResponse
   DocumentationMode.replace,
   "csharp"
 );
+@@clientName(
+  Microsoft.DataProtection.ResourcePropertiesObjectType,
+  "BackupResourcePropertiesType",
+  "csharp"
+);

@@ -85,7 +85,13 @@ union RoleManagementScopeType {
 );
 @@clientName(
   Microsoft.PrivilegedAccess.MemberType,
-  "PrivilegedResourceMemberType"
+  "PrivilegedResourceMemberType",
+  "!csharp"
+);
+@@clientName(
+  Microsoft.PrivilegedAccess.MemberType,
+  "PrivilegedAccessMemberType",
+  "csharp"
 );
 @@clientName(
   Microsoft.PrivilegedAccess.ParentResource,
@@ -1119,4 +1125,9 @@ union RoleManagementScopeType {
   Microsoft.ProviderOperations.ProviderOperationsMetadataListParameters.$expand,
   "resourceTypes",
   "python"
+);
+@@clientName(
+  Microsoft.AttributeNamespaces.DecisionTargetType,
+  "AccessReviewDecisionTargetType",
+  "csharp"
 );

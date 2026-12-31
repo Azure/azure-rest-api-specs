@@ -1632,3 +1632,68 @@ using Microsoft.MachineLearningServices;
   RegistryPrivateEndpointConnectionProperties,
   "javascript"
 );
+@@clientName(
+  Microsoft.MachineLearningServices.ComputeType,
+  "MachineLearningComputeType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.ConnectionAuthType,
+  "MachineLearningWorkspaceConnectionAuthenticationType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.CredentialsType,
+  "MachineLearningDatastoreCredentialsType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.DistributionType,
+  "MachineLearningDistributionType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.IdentityConfigurationType,
+  "MachineLearningIdentityConfigurationType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.NodesValueType,
+  "JobNodeSelectionType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.ReferenceType,
+  "MachineLearningAssetReferenceType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.RuleType,
+  "MachineLearningOutboundRuleType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.ScaleType,
+  "MachineLearningOnlineScaleType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.ScheduleActionType,
+  "MachineLearningScheduleActionType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.SecretsType,
+  "MachineLearningDatastoreSecretsType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.TaskType,
+  "AutoMLTaskType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.MachineLearningServices.WebhookType,
+  "MachineLearningWebhookType",
+  "csharp"
+);

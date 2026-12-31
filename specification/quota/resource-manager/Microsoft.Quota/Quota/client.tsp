@@ -26,6 +26,13 @@ using Microsoft.Quota;
 @@clientName(GroupQuotasEntity, "GroupQuotaEntity", "csharp");
 @@clientName(GroupQuotasEntityBase, "GroupQuotaEntityBase", "csharp");
 @@clientName(GroupQuotaSubscriptionId, "GroupQuotaSubscription", "csharp");
+#suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the published C# GroupQuotaSubscription resource and collection names."
+@@clientOption(
+  Microsoft.Quota.GroupQuotaSubscriptionIds.get,
+  "resource-name",
+  "GroupQuotaSubscription",
+  "csharp"
+);
 @@clientName(
   GroupQuotaSubscriptionIdProperties,
   "GroupQuotaSubscriptionProperties",
@@ -269,3 +276,4 @@ op currentUsagesBasesGet(
   currentUsagesBasesGet,
   "java,python,go,javascript"
 );
+@@clientName(Microsoft.Quota.LimitType, "QuotaLimitObjectType", "csharp");

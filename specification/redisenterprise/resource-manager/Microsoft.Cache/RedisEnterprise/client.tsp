@@ -360,3 +360,8 @@ using Microsoft.Cache;
   Azure.ResourceManager.CommonTypes.PrivateLinkResource.properties,
   "java"
 );
+@@clientName(
+  Microsoft.Cache.SourceType,
+  "RedisEnterpriseMigrationSourceType",
+  "csharp"
+);

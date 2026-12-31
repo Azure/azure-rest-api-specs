@@ -135,3 +135,8 @@ using Azure.ClientGenerator.Core;
   Microsoft.CostManagement.PriceEstimation.getEstimatePricesOperationResult,
   "!java"
 );
+@@clientName(
+  Microsoft.CostManagement.EstimateValueKind,
+  "PriceEstimateValueKind",
+  "csharp"
+);

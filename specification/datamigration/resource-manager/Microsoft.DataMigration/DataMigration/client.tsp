@@ -1359,3 +1359,8 @@ using Microsoft.DataMigration;
 );
 @@clientName(MigrateMISyncCompleteCommandProperties.input, "Input", "csharp");
 @@clientName(MigrateMISyncCompleteCommandProperties.output, "Output", "csharp");
+@@clientName(
+  Microsoft.DataMigration.ResourceType,
+  "DatabaseMigrationResourceType",
+  "csharp"
+);

@@ -159,3 +159,13 @@ using Azure.Core;
 @@clientName(S3WithHmacSourceType.ALIBABA, "Alibaba", "csharp");
 @@clientName(S3WithHmacSourceType.DELL_EMC, "DellEmc", "csharp");
 @@clientName(S3WithHmacSourceType.OTHER, "Other", "csharp");
+@@clientName(
+  Microsoft.StorageMover.CredentialType,
+  "StorageMoverCredentialType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.StorageMover.EndpointType,
+  "StorageMoverEndpointType",
+  "csharp"
+);

@@ -411,3 +411,8 @@ namespace NetworkSecurityManagementClient {
   "CacheValidity",
   "csharp"
 );
+@@clientName(
+  Microsoft.NetworkSecurity.WorkloadType,
+  "AgentFabricWorkloadType",
+  "csharp"
+);

@@ -1827,3 +1827,8 @@ enum ProvisioningStateEnum {
   "BlobAccessPointNetAppONTAPSourcePropertiesUpdate",
   "go"
 );
+@@clientName(
+  Microsoft.Storage.StorageConnectorAuthType,
+  "StorageConnectorAuthenticationType",
+  "csharp"
+);

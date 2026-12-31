@@ -218,3 +218,4 @@ using Microsoft.EdgeOrder;
   "csharp"
 );
 @@usage(OrderResource, Usage.input, "csharp");
+@@clientName(Microsoft.EdgeOrder.BillingType, "EdgeOrderBillingType", "csharp");

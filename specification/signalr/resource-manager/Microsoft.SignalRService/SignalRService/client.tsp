@@ -460,3 +460,13 @@ op SignalRSharedPrivateLinkResourcesDeleteCustomized(
 @@markAsPageable(Replicas.listReplicaSkus, "csharp");
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Change the base type back to TrackedResource for backward compatibility"
 @@markAsPageable(SignalRResources.listSkus, "csharp");
+@@clientName(
+  Microsoft.SignalRService.ClientConnectionCountRuleDiscriminator,
+  "SignalRClientConnectionCountRuleKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.SignalRService.ClientTrafficControlRuleDiscriminator,
+  "SignalRClientTrafficControlRuleKind",
+  "csharp"
+);

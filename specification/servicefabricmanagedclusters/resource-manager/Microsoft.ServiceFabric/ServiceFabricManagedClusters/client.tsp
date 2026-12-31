@@ -837,3 +837,28 @@ namespace Azure.ResourceManager.Models {
 // Note: the flattened/inner `name` property is renamed in csharp via [CodeGenMember]
 // in custom code (to `ManagedClustersSkuName`), with an [Obsolete] shim preserving the
 // previous public surface.
+@@clientName(
+  Microsoft.ServiceFabric.FaultKind,
+  "ManagedClusterFaultSimulationKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ServiceFabric.PartitionScheme,
+  "ManagedServicePartitionSchemeKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ServiceFabric.ServicePlacementPolicyType,
+  "ManagedServicePlacementPolicyType",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ServiceFabric.ServiceScalingMechanismKind,
+  "ManagedServiceScalingMechanismKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ServiceFabric.ServiceScalingTriggerKind,
+  "ManagedServiceScalingTriggerKind",
+  "csharp"
+);

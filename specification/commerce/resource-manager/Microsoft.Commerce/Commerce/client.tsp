@@ -40,7 +40,7 @@ union OfferTermInfoNameForCSharp {
   MonetaryCredit: "Monetary Credit",
 }
 
-@@clientName(OfferTermInfoNameForCSharp, "OfferTermInfoName", "csharp");
+@@clientName(OfferTermInfoNameForCSharp, "CommerceOfferTermType", "csharp");
 @@alternateType(OfferTermInfoName, OfferTermInfoNameForCSharp, "csharp");
 
 #suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "Legacy decorator required for SDK compatibility"

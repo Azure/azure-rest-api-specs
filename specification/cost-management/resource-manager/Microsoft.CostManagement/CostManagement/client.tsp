@@ -588,3 +588,8 @@ model ExportRunReplacement extends Azure.ResourceManager.CommonTypes.Resource {
   "java"
 );
 @@clientName(CostDetailsDataFormat.CsvCostDetailsDataFormat, "CSV", "java");
+@@clientName(
+  Microsoft.CostManagement.SettingsKind,
+  "CostManagementSettingKind",
+  "csharp"
+);

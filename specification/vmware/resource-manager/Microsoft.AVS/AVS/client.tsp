@@ -680,3 +680,12 @@ using Microsoft.AVS;
   ServiceComponents.checkAvailability,
   "!(python,javascript,go,java,csharp)"
 );
+@@clientName(Microsoft.AVS.AddonType, "AvsPrivateCloudAddonType", "csharp");
+@@clientName(Microsoft.AVS.DhcpTypeEnum, "WorkloadNetworkDhcpType", "csharp");
+@@clientName(Microsoft.AVS.HostKind, "AvsHostKind", "csharp");
+@@clientName(Microsoft.AVS.LicenseKind, "AvsLicenseKind", "csharp");
+@@clientName(
+  Microsoft.AVS.PlacementPolicyType,
+  "AvsPlacementPolicyType",
+  "csharp"
+);

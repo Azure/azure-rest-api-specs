@@ -78,7 +78,7 @@ using Microsoft.CloudHealth;
 @@clientName(RefreshInterval.PT30M, "ThirtyMinutes", "csharp");
 @@clientName(RefreshInterval.PT1H, "OneHour", "csharp");
 @@clientName(RefreshInterval.PT2H, "TwoHours", "csharp");
-@@clientName(SignalKind, "EntitySignalKind", "csharp");
+@@clientName(SignalKind, "HealthModelSignalKind", "csharp");
 @@clientName(SignalOperator, "EntitySignalOperator", "csharp");
 
 @@clientName(
@@ -223,4 +223,14 @@ namespace Microsoft.CloudHealth {
   DiscoveryRules.createOrUpdate::parameters.resource,
   DiscoveryRuleResourceCreate,
   "javascript"
+);
+@@clientName(
+  Microsoft.CloudHealth.DiscoveryRuleKind,
+  "HealthModelDiscoveryRuleKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.CloudHealth.SignalRecommendationKind,
+  "HealthModelSignalRecommendationKind",
+  "csharp"
 );

@@ -244,3 +244,5 @@ using Microsoft.Chaos;
 );
 
 @@clientName(Microsoft.Chaos.Operations.list, "listAll", "javascript,python");
+@@clientName(Microsoft.Chaos.FilterType, "ChaosTargetFilterType", "csharp");
+@@clientName(Microsoft.Chaos.SelectorType, "ChaosTargetSelectorType", "csharp");

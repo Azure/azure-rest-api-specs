@@ -1907,3 +1907,13 @@ enum ResourceIdentityType {
 );
 
 @@apiVersion(ResourceSku.apiVersions, false);
+@@clientName(
+  Microsoft.ContainerService.ImpactedResourceKind,
+  "UpgradeInsightImpactedResourceKind",
+  "csharp"
+);
+@@clientName(
+  Microsoft.ContainerService.UpgradeType,
+  "ContainerServiceUpgradeType",
+  "csharp"
+);
