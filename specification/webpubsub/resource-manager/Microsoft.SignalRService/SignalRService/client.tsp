@@ -249,6 +249,9 @@ using Http;
 @@alternateType(SignalRServiceUsage.id, armResourceIdentifier, "csharp");
 @@clientName(LiveTraceCategory.enabled, "IsEnabled", "csharp");
 @@clientName(LiveTraceConfiguration.enabled, "IsEnabled", "csharp");
+@@clientName(PersistentStorage, "WebPubSubPersistentStorage", "csharp");
+@@clientName(ChatSettings, "WebPubSubChatSettings", "csharp");
+@@clientName(ChatMode, "WebPubSubChatMode", "csharp");
 @@clientName(
   WebPubSubResources.list,
   "GetWebPubSubPrivateLinkResources",

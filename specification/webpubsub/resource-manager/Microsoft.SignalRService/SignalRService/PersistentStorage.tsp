@@ -43,7 +43,7 @@ model PersistentStorageProperties {
   provisioningState?: ProvisioningState;
 
   /**
-   * Reference to the storage account to be used for persistent storage.
+   * Reference to the Azure Storage account used for persistent storage. Its 'id' must be a valid 'Microsoft.Storage/storageAccounts' ARM resource ID. A Web PubSub resource supports at most one managed identity at a time (either the system-assigned managed identity or a single user-assigned managed identity, never multiple identities), and that configured managed identity on the parent Web PubSub resource is used to access Azure Table Storage and must be granted Storage Table RBAC permissions (such as Storage Table Data Contributor) on the referenced storage account.
    */
   storageAccount: ResourceReference;
 }
@@ -59,20 +59,12 @@ interface PersistentStorages {
   /**
    * Create or update a persistent storage.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-put-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
   createOrUpdate is ArmResourceCreateOrReplaceAsync<PersistentStorage>;
 
   /**
    * Delete a persistent storage.
    */
-  #suppress "@azure-tools/typespec-azure-resource-manager/arm-delete-operation-response-codes" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
-  delete is ArmResourceDeleteWithoutOkAsync<
-    PersistentStorage,
-    Response =
-      | ArmDeleteAcceptedLroResponse
-      | ArmDeletedNoContentResponse
-      | ErrorResponse
-  >;
+  delete is ArmResourceDeleteWithoutOkAsync<PersistentStorage>;
 
   /**
    * List all persistent storages.
@@ -83,7 +75,10 @@ interface PersistentStorages {
   >;
 }
 
-@@doc(PersistentStorage.name, "Persistent storage name.");
+@@doc(
+  PersistentStorage.name,
+  "User-defined persistent storage resource name. Must be 3 to 63 characters long, contain only case-insensitive ASCII letters, digits, and hyphens, cannot start or end with a hyphen, and cannot contain consecutive hyphens ('--')."
+);
 @@doc(PersistentStorage.properties, "Properties of a persistent storage.");
 @@doc(
   PersistentStorages.createOrUpdate::parameters.resource,

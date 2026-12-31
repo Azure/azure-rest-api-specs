@@ -1,0 +1,52 @@
+{
+  "parameters": {
+    "parameters": {
+      "properties": {
+        "groupId": "sites",
+        "privateLinkResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.Web/sites/myWebApp",
+        "requestMessage": "Please approve"
+      }
+    },
+    "api-version": "2026-01-01",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000",
+    "resourceGroupName": "myResourceGroup",
+    "resourceName": "myWebPubSubService",
+    "sharedPrivateLinkResourceName": "upstream"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "properties": {
+          "groupId": "sites",
+          "privateLinkResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.Web/sites/myWebApp",
+          "provisioningState": "Succeeded",
+          "requestMessage": "Please approve",
+          "status": "Approved"
+        },
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SignalRService/WebPubSub/myWebPubSubService/sharedPrivateLinkResources/upstream",
+        "name": "upstream",
+        "type": "Microsoft.SignalRService/WebPubSub/sharedPrivateLinkResources"
+      }
+    },
+    "201": {
+      "body": {
+        "properties": {
+          "groupId": "sites",
+          "privateLinkResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/myResourceGroup/providers/Microsoft.Web/sites/myWebApp",
+          "provisioningState": "Succeeded",
+          "requestMessage": "Please approve",
+          "status": "Approved"
+        },
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SignalRService/WebPubSub/myWebPubSubService/sharedPrivateLinkResources/upstream",
+        "name": "upstream",
+        "type": "Microsoft.SignalRService/WebPubSub/sharedPrivateLinkResources"
+      },
+      "headers": {
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.SignalRService/locations/eastus/operationResults/11111111-1111-1111-1111-111111111111?api-version=2026-01-01",
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.SignalRService/locations/eastus/operationStatuses/11111111-1111-1111-1111-111111111111?api-version=2026-01-01"
+      }
+    }
+  },
+  "operationId": "WebPubSubSharedPrivateLinkResources_CreateOrUpdate",
+  "title": "WebPubSubSharedPrivateLinkResources_CreateOrUpdate"
+}
