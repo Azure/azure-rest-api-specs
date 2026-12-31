@@ -41,13 +41,6 @@ model TopQueryParameter {
   top?: int32;
 }
 
-@doc("Provides the standard '$filter' query parameter for list operations.")
-model FilterQueryParameter {
-  @query("$filter")
-  @doc("Filter the result list using the given expression.")
-  filter?: string;
-}
-
 #suppress "@azure-tools/cadl-azure-resource-manager/arm-resource-operation-outside-interface" "this is a template"
 @autoRoute
 @doc("Update a {name}", TResource)

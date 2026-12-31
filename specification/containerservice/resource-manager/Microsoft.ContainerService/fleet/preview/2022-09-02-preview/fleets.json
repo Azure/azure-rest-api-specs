@@ -531,7 +531,7 @@
             "$ref": "#/parameters/SkipTokenQueryParameter"
           },
           {
-            "$ref": "#/parameters/FilterQueryParameter"
+            "$ref": "#/parameters/FleetMemberListFilterParameter"
           }
         ],
         "responses": {
@@ -1108,10 +1108,10 @@
     }
   },
   "parameters": {
-    "FilterQueryParameter": {
+    "FleetMemberListFilterParameter": {
       "name": "$filter",
       "in": "query",
-      "description": "Filter the result list using the given expression.",
+      "description": "Filter FleetMembers using '<field> eq <profileName>', for example 'clusterMeshProfile eq my-profile'. The clusterMeshProfile and clusterMeshProfile.Selector fields are available in 2026-03-02-preview, absent in 2026-06-01, and available again from 2026-06-02-preview. The identityBindingProfile and identityBindingProfile.Selector fields are available from 2026-11-02-preview. Profile fields select members associated with that profile. '.Selector' fields preview members matching its selector on each returned page; an empty page does not mean no later pages match. Supply one expression per $filter query parameter.",
       "required": false,
       "type": "string",
       "x-ms-parameter-location": "method",

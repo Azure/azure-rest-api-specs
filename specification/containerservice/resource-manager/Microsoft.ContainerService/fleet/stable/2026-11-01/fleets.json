@@ -1273,7 +1273,7 @@
             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
           },
           {
-            "$ref": "#/parameters/FilterQueryParameter"
+            "$ref": "#/parameters/GateListFilterParameter"
           },
           {
             "$ref": "#/parameters/TopQueryParameter"
@@ -1937,7 +1937,7 @@
             "$ref": "#/parameters/SkipTokenQueryParameter"
           },
           {
-            "$ref": "#/parameters/FilterQueryParameter"
+            "$ref": "#/parameters/FleetMemberListFilterParameter"
           }
         ],
         "responses": {
@@ -6567,17 +6567,116 @@
           "readOnly": true
         }
       }
+    },
+    "FleetMemberFilterKey": {
+      "type": "string",
+      "description": "Field names for constructing a FleetMembers list filter. These are not complete filter expressions.",
+      "enum": [
+        "clusterMeshProfile",
+        "clusterMeshProfile.Selector"
+      ],
+      "x-ms-enum": {
+        "name": "FleetMemberFilterKey",
+        "modelAsString": false,
+        "values": [
+          {
+            "name": "ClusterMeshProfile",
+            "value": "clusterMeshProfile",
+            "description": "Members associated with this ClusterMeshProfile."
+          },
+          {
+            "name": "ClusterMeshProfileSelector",
+            "value": "clusterMeshProfile.Selector",
+            "description": "Preview members matching this ClusterMeshProfile's selector on each returned page."
+          }
+        ]
+      }
+    },
+    "FleetFilterOperator": {
+      "type": "string",
+      "description": "Operators supported in Fleet list filters.",
+      "enum": [
+        "eq"
+      ],
+      "x-ms-enum": {
+        "name": "FleetFilterOperator",
+        "modelAsString": false,
+        "values": [
+          {
+            "name": "Equal",
+            "value": "eq",
+            "description": "Equality."
+          }
+        ]
+      }
+    },
+    "GateFilterKey": {
+      "type": "string",
+      "description": "Field names for constructing a Gates list filter. These are not complete filter expressions.",
+      "enum": [
+        "state",
+        "gateType"
+      ],
+      "x-ms-enum": {
+        "name": "GateFilterKey",
+        "modelAsString": false,
+        "values": [
+          {
+            "name": "State",
+            "value": "state",
+            "description": "Filter by GateState."
+          },
+          {
+            "name": "GateType",
+            "value": "gateType",
+            "description": "Filter by GateType."
+          }
+        ]
+      }
     }
   },
   "parameters": {
-    "FilterQueryParameter": {
+    "FleetMemberListFilterParameter": {
       "name": "$filter",
       "in": "query",
-      "description": "Filter the result list using the given expression.",
+      "description": "Filter FleetMembers using '<field> eq <profileName>', for example 'clusterMeshProfile eq my-profile'. The clusterMeshProfile and clusterMeshProfile.Selector fields are available in 2026-03-02-preview, absent in 2026-06-01, and available again from 2026-06-02-preview. The identityBindingProfile and identityBindingProfile.Selector fields are available from 2026-11-02-preview. Profile fields select members associated with that profile. '.Selector' fields preview members matching its selector on each returned page; an empty page does not mean no later pages match. Supply one expression per $filter query parameter.",
       "required": false,
       "type": "string",
       "x-ms-parameter-location": "method",
-      "x-ms-client-name": "filter"
+      "x-ms-client-name": "filter",
+      "x-fleet-filter": {
+        "keys": {
+          "$ref": "#/definitions/FleetMemberFilterKey"
+        },
+        "operator": {
+          "$ref": "#/definitions/FleetFilterOperator"
+        }
+      }
+    },
+    "GateListFilterParameter": {
+      "name": "$filter",
+      "in": "query",
+      "description": "Filter Gates using '<field> eq <value>', for example 'state eq Pending'. The supported fields are state (GateState) and gateType (GateType). Supply one expression per $filter query parameter; a field name alone is not a valid filter.",
+      "required": false,
+      "type": "string",
+      "x-ms-parameter-location": "method",
+      "x-ms-client-name": "filter",
+      "x-fleet-filter": {
+        "keys": {
+          "$ref": "#/definitions/GateFilterKey"
+        },
+        "operator": {
+          "$ref": "#/definitions/FleetFilterOperator"
+        },
+        "valueSchemas": {
+          "State": {
+            "$ref": "#/definitions/GateState"
+          },
+          "GateType": {
+            "$ref": "#/definitions/GateType"
+          }
+        }
+      }
     },
     "SkipTokenQueryParameter": {
       "name": "$skipToken",

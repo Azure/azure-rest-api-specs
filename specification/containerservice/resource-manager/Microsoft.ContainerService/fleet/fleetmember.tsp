@@ -1,5 +1,6 @@
 import "@typespec/rest";
 import "./helpers.tsp";
+import "./filter-metadata.tsp";
 import "./meshmember.tsp";
 
 using TypeSpec.Http;
@@ -102,6 +103,60 @@ union FleetMemberProvisioningState {
   Updating: "Updating",
 }
 
+@doc("Fields supported by the FleetMembers list filter. Values are profile names in the same Fleet.")
+model FleetMemberFilterFields {
+  @doc("Members associated with this ClusterMeshProfile.")
+  @added(Versions.v2026_03_02_preview)
+  @removed(Versions.v2026_06_01)
+  @added(Versions.v2026_06_02_preview)
+  clusterMeshProfile: string;
+
+  @doc("Preview members matching this ClusterMeshProfile's selector on each returned page.")
+  @added(Versions.v2026_03_02_preview)
+  @removed(Versions.v2026_06_01)
+  @added(Versions.v2026_06_02_preview)
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "The filter key is case-sensitive and contains a dot."
+  `clusterMeshProfile.Selector`: string;
+
+  @doc("Members associated with this IdentityBindingProfile.")
+  @added(Versions.v2026_11_02_preview)
+  identityBindingProfile: string;
+
+  @doc("Preview members matching this IdentityBindingProfile's selector on each returned page.")
+  @added(Versions.v2026_11_02_preview)
+  #suppress "@azure-tools/typespec-azure-core/casing-style" "The filter key is case-sensitive and contains a dot."
+  `identityBindingProfile.Selector`: string;
+}
+
+@doc("Field names for constructing a FleetMembers list filter. These are not complete filter expressions.")
+@added(Versions.v2026_03_02_preview)
+@removed(Versions.v2026_06_01)
+@added(Versions.v2026_06_02_preview)
+#suppress "@azure-tools/typespec-azure-core/no-enum" "These are named filter fragments for SDKs, not a wire parameter enum."
+enum FleetMemberFilterKey {
+  @doc("Members associated with this ClusterMeshProfile.")
+  ClusterMeshProfile: "clusterMeshProfile",
+
+  @doc("Preview members matching this ClusterMeshProfile's selector on each returned page.")
+  ClusterMeshProfileSelector: "clusterMeshProfile.Selector",
+
+  @doc("Members associated with this IdentityBindingProfile.")
+  @added(Versions.v2026_11_02_preview)
+  IdentityBindingProfile: "identityBindingProfile",
+
+  @doc("Preview members matching this IdentityBindingProfile's selector on each returned page.")
+  @added(Versions.v2026_11_02_preview)
+  IdentityBindingProfileSelector: "identityBindingProfile.Selector",
+}
+
+@doc("The filter parameter for listing FleetMembers.")
+model FleetMemberListFilterParameter {
+  @query("$filter")
+  @doc("Filter FleetMembers using '<field> eq <profileName>', for example 'clusterMeshProfile eq my-profile'. The clusterMeshProfile and clusterMeshProfile.Selector fields are available in 2026-03-02-preview, absent in 2026-06-01, and available again from 2026-06-02-preview. The identityBindingProfile and identityBindingProfile.Selector fields are available from 2026-11-02-preview. Profile fields select members associated with that profile. '.Selector' fields preview members matching its selector on each returned page; an empty page does not mean no later pages match. Supply one expression per $filter query parameter.")
+  @fleetFilter(FleetMemberFilterKey, FleetMemberFilterFields, FleetFilterOperator.Equal)
+  filter?: string;
+}
+
 @armResourceOperations
 interface FleetMembers {
   get is ArmResourceRead<FleetMember>;
@@ -160,6 +215,6 @@ interface FleetMembers {
     FleetMember,
     Parameters = TopQueryParameter &
       SkipTokenQueryParameter &
-      FilterQueryParameter
+      FleetMemberListFilterParameter
   >;
 }
