@@ -43,10 +43,10 @@ enum Versions {
   v2025_06_01: "2025-06-01",
 
   /**
-   * The 2026-03-15-preview API version.
+   * The 2026-11-01-preview API version.
    */
   @previewVersion
-  v2026_03_15_preview: "2026-03-15-preview",
+  v2026_11_01_preview: "2026-11-01-preview",
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."

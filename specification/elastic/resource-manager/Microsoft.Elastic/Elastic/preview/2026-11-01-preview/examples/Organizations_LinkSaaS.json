@@ -1,0 +1,33 @@
+{
+  "parameters": {
+    "api-version": "2026-11-01-preview",
+    "monitorName": "myMonitor",
+    "body": {
+      "saaSResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaS"
+    },
+    "resourceGroupName": "myResourceGroup",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "name": "myMonitor",
+        "type": "Microsoft.Elastic/monitors",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Elastic/monitors/myMonitor",
+        "location": "westus2",
+        "properties": {
+          "provisioningState": "Succeeded"
+        }
+      }
+    },
+    "202": {
+      "headers": {
+        "Azure-AsyncOperation": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Elastic/locations/westus2/operationStatuses/operationId?api-version=2026-11-01-preview",
+        "Location": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Elastic/locations/westus2/operations/operationId?api-version=2026-11-01-preview",
+        "Retry-After": 10
+      }
+    }
+  },
+  "operationId": "Organizations_LinkSaaS",
+  "title": "Organizations_LinkSaaS"
+}
