@@ -9,7 +9,7 @@ using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
 
-namespace DataBoundariesClient;
+namespace Microsoft.Resources;
 /**
  * A data boundary definition.
  */

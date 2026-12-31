@@ -28,7 +28,7 @@ using Azure.ClientGenerator.Core.Legacy;
 
 @client({
   name: "ResourceManagementClient",
-  service: [DeploymentScriptsClient, DataBoundariesClient],
+  service: [DeploymentScriptsClient, Microsoft.Resources],
   autoMergeService: true,
 })
 namespace ResourcesSdk {
@@ -120,19 +120,19 @@ namespace ResourcesSdk {
 @@markAsPageable(DeploymentScriptsClient.DeploymentScripts.getLogs, "csharp");
 
 @@clientName(
-  DataBoundariesClient.DataBoundaryDefinition,
+  Microsoft.Resources.DataBoundaryDefinition,
   "DataBoundary",
   "csharp"
 );
-@@clientName(DataBoundariesClient.DataBoundary, "DataBoundaryRegion", "csharp");
-@@clientName(DataBoundariesClient.DefaultName, "DataBoundaryName", "csharp");
+@@clientName(Microsoft.Resources.DataBoundary, "DataBoundaryRegion", "csharp");
+@@clientName(Microsoft.Resources.DefaultName, "DataBoundaryName", "csharp");
 @@clientName(
-  DataBoundariesClient.ProvisioningState,
+  Microsoft.Resources.ProvisioningState,
   "DataBoundaryProvisioningState",
   "csharp"
 );
 @@clientName(
-  DataBoundariesClient.DataBoundaryDefinition.name,
+  Microsoft.Resources.DataBoundaryDefinition.name,
   "name",
   "csharp"
 );
@@ -140,10 +140,10 @@ namespace ResourcesSdk {
 #suppress "@azure-tools/typespec-client-generator-core/client-option" "Preserve the published TenantDataBoundary resource for the tenant-scoped path."
 #suppress "@azure-tools/typespec-client-generator-core/client-option-requires-scope" "Preserve the published TenantDataBoundary resource for the tenant-scoped path."
 @@clientOption(
-  DataBoundariesClient.DataBoundaryDefinitions.getTenant,
+  Microsoft.Resources.DataBoundaryDefinitions.getTenant,
   "resource-name",
   "TenantDataBoundary",
   "csharp"
 );
 
-@@scope(DataBoundariesClient.Operations.list, "!csharp");
+@@scope(Microsoft.Resources.Operations.list, "!csharp");

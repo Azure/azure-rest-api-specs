@@ -3,10 +3,9 @@ import "@azure-tools/typespec-client-generator-core";
 
 using Azure.ClientGenerator.Core;
 
-// Keep the standalone client names when isolating this service from the Resources namespace.
-@@clientName(DataBoundariesClient, "DataBoundaryMgmtClient", "python");
+@@clientName(Microsoft.Resources, "DataBoundaryMgmtClient", "python");
 @@clientName(
-  DataBoundariesClient,
+  Microsoft.Resources,
   "DataboundariesManegementClient",
   "javascript"
 );

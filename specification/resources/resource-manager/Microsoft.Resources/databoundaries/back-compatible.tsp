@@ -1,7 +1,7 @@
 import "@azure-tools/typespec-client-generator-core";
 
 using Azure.ClientGenerator.Core;
-using DataBoundariesClient;
+using Microsoft.Resources;
 
 @@clientLocation(DataBoundaryDefinitions.getTenant, DataBoundaries);
 @@clientLocation(DataBoundaryDefinitions.put, DataBoundaries);

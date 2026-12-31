@@ -25,11 +25,11 @@ using TypeSpec.Versioning;
 /**
  * Provides APIs for data boundary operations.
  */
-@armProviderNamespace("Microsoft.Resources")
+@armProviderNamespace
 @service(#{ title: "DataBoundary" })
 @versioned(Versions)
 @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
-namespace DataBoundariesClient;
+namespace Microsoft.Resources;
 
 /**
  * The available API versions.
