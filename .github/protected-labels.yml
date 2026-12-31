@@ -42,6 +42,9 @@ typespec-suppressions-approved:
   management-plane: &arm-api-reviewers
     team: arm-api-reviewers
 
+# Escalations stay protected even if the PR's plane labels change.
+ARMHumanReviewRequired: *arm-api-reviewers
+
 # ARM signoff and validation approval labels. Data-plane behavior remains unchanged.
 ARMSignedOff: &arm-api-review-policy
   management-plane: *arm-api-reviewers

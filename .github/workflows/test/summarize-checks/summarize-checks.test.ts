@@ -11,7 +11,11 @@ import {
   updateLabels,
 } from "../../src/summarize-checks/summarize-checks.ts";
 import summarizeChecks from "../../src/summarize-checks/summarize-checks.ts";
-import { createMockCore, createMockGithub } from "@azure-tools/github-core/test/mocks";
+import {
+  createMockCore,
+  createMockGithub,
+  createMockRequestError,
+} from "@azure-tools/github-core/test/mocks";
 import { fullGitSha } from "../../../shared/test/examples.ts";
 import { ImpactAssessmentSchema } from "../../src/summarize-checks/labelling.ts";
 import {
@@ -226,6 +230,26 @@ describe("ARM review label handoff", () => {
         expect(github.rest.issues.listLabelsOnIssue).not.toHaveBeenCalled();
       },
     );
+
+    it("keeps the merge gate closed when Universal concurrently revokes the approval", async () => {
+      const { github, core, run } = createSummary([
+        "ARMReview",
+        "ARMSignedOff",
+        "ARMAutoSignedOff",
+        "ARMHumanReviewRequired",
+        "ARMChangesRequested",
+      ]);
+      github.rest.issues.removeLabel.mockRejectedValueOnce(createMockRequestError(404));
+      await run();
+      expect(github.rest.issues.removeLabel.mock.calls).toEqual([
+        [expect.objectContaining({ name: "ARMSignedOff" })],
+        [expect.objectContaining({ name: "ARMAutoSignedOff" })],
+      ]);
+      expect(core.setOutput).toHaveBeenCalledWith("arm_review_ready", false);
+      expect(github.rest.repos.createCommitStatus).toHaveBeenCalledWith(
+        expect.objectContaining({ state: "failure" }),
+      );
+    });
 
     it("allows the dispatch job to recover an already-present queue label", async () => {
       const { core, run } = createSummary(["ARMReview", "WaitForARMFeedback"]);
@@ -1763,6 +1787,15 @@ describe("Summarize Checks Unit Tests", () => {
         expect(status.result).toBe(result);
       },
     );
+
+    it("blocks merging on human escalation even with approval, until explicitly resolved", () => {
+      const labels = ["ARMReview", "ARMSignedOff"];
+      const [comment, held] = summarize({ labels: [...labels, "ARMHumanReviewRequired"] });
+      expect(held.result).toBe("FAILURE");
+      expect(comment).toContain("ARMHumanReviewRequired");
+      expect(comment).not.toContain("ARM review workflow label is missing");
+      expect(summarize({ labels })[1].result).toBe("SUCCESS");
+    });
 
     it("retains ARM workflow repair guidance when the state label is genuinely missing", () => {
       const [comment, status] = summarize({ labels: ["ARMReview"] });

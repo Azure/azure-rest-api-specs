@@ -294,16 +294,15 @@ addressed in the latest changes._"
 
 After posting comments:
 
-- If any 🔴 Blocking findings were posted **and** the ARM API Review Critic
-  verified them:
-  **Add** `ARMChangesRequested`, **remove** `WaitForARMFeedback` (if present).
-- If no blocking findings:
-  **Remove** `WaitForARMFeedback` (if present). Do not add
-  `ARMChangesRequested`.
-- If the Critic could not be reached, do **not** add `ARMChangesRequested` even
-  when Blocking findings were posted. Those findings keep their severity, but
-  nothing independently verified them, so a human decides whether they should
-  move the ARM review queue.
+- For full, complete reviews, escalate only **Critic-verified NEW 🔴 Blocking**
+  findings still applicable at the reviewed head. Propose `ARMHumanReviewRequired`
+  for human judgment, even if `ARMSignedOff` is present. An ARM reviewer
+  can confirm `ARMChangesRequested`. Never grant or revoke sign-off yourself.
+- Warning, Suggestion, Existing Blocking and unverified findings do not trigger
+  escalation. Existing blockers still prevent automatic sign-off. Do not clear
+  a hold after a fix or downgrade.
+  Leave `WaitForARMFeedback` reconciliation to Summarize Checks. Follow the
+  [human decision policy](../documentation/validation/arm-auto-signoff.md).
 
 ---
 

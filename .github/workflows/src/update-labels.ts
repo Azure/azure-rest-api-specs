@@ -11,7 +11,9 @@ import type {
   GitHubScriptArgs,
   WebhookEvent,
 } from "../../packages/github-core/src/github.ts";
+import { LabelAction } from "../../packages/github-core/src/label.ts";
 import { ArmAutoSignoffLabel } from "./arm-auto-signoff/arm-auto-signoff-labels.ts";
+import { getLabelActionImpl } from "./arm-auto-signoff/arm-universal-auto-signoff.ts";
 
 export default async function updateLabels({ github, context, core }: GitHubScriptArgs) {
   const { owner, repo, head_sha, issue_number, run_id } =
@@ -142,6 +144,30 @@ export async function updateLabelsImpl({
 
   const pullRequestUrl = `https://github.com/${owner}/${repo}/pull/${issue_number}`;
   core.info(`pull request url: ${pullRequestUrl}`);
+
+  // A rerun can change eligibility even on the same head. Recompute Universal's whole
+  // decision so a delayed or partial batch cannot leave an approval without its marker.
+  const managed = Object.values(ArmAutoSignoffLabel);
+  if (managed.some((name) => labelsToAdd.includes(name) || labelsToRemove.includes(name))) {
+    const { labelActions } = await getLabelActionImpl({
+      owner,
+      repo,
+      head_sha,
+      issue_number,
+      github,
+      core,
+    });
+    if (
+      managed.some(
+        (name) =>
+          labelsToAdd.includes(name) !== (labelActions[name] === LabelAction.Add) ||
+          labelsToRemove.includes(name) !== (labelActions[name] === LabelAction.Remove),
+      )
+    ) {
+      core.info(`Skipping stale ARM signoff artifacts for #${issue_number} at ${head_sha}`);
+      return;
+    }
+  }
 
   if (labelsToAdd.length > 0) {
     await github.rest.issues.addLabels({

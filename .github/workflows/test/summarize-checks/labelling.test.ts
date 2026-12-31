@@ -515,6 +515,37 @@ describe("service-scoped impact labels", () => {
 });
 
 describe("ARM review process labelling", () => {
+  const ready = ["ARMReview", "resource-manager", "TypeSpec"];
+  const review = (labels: string[]) =>
+    updateLabels([...ready, ...labels], impact(), { isDraft: false, targetBranch: "main" });
+
+  it.each(["ARMAutoSignedOff", "ARMAutoSignedOff-Trivial", "ARMAutoSignedOff-IncrementalTSP"])(
+    "revokes only automated approval when feedback races with %s",
+    (marker) => {
+      for (const veto of ["ARMChangesRequested", "ARMHumanReviewRequired"]) {
+        const result = review(["ARMSignedOff", marker, veto, "WaitForARMFeedback"]);
+        expect([...result.toRemove]).toEqual(["ARMSignedOff", marker, "WaitForARMFeedback"]);
+        expect(result.toAdd.size).toBe(0);
+        expect(review([veto]).toAdd.size).toBe(0);
+      }
+    },
+  );
+
+  it("keeps human approval and feedback separate until an ARM reviewer clears the escalation", () => {
+    const conflict = ["ARMSignedOff", "ARMChangesRequested"];
+    const held = review([...conflict, "ARMHumanReviewRequired"]);
+    expect(held.toRemove.size).toBe(0);
+    expect(held.toAdd.size).toBe(0);
+    expect([...review(conflict).toRemove]).toEqual(["ARMChangesRequested"]);
+    expect([...review([]).toAdd]).toEqual(["WaitForARMFeedback"]);
+  });
+
+  it("does not discard requested changes when readiness temporarily regresses", () => {
+    const result = review(["ARMModelingReviewRequired", "ARMChangesRequested"]);
+    expect([...result.toAdd]).toEqual(["NotReadyForARMReview"]);
+    expect(result.toRemove.size).toBe(0);
+  });
+
   const testCases = [
     {
       existingLabels: ["WaitForARMFeedback", "ARMChangesRequested", "other-label", "ARMReview"],

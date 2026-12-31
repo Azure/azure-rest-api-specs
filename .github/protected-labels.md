@@ -111,6 +111,10 @@ The ARM signoff, suppression, and validation policies leave data-plane behavior 
 policy on data-plane PRs; the other ARM policies explicitly opt data-plane PRs out.
 `WaitForARMFeedback` and `ARMChangesRequested` remain unprotected.
 
+`ARMHumanReviewRequired` is protected independently of plane labels. Trusted review
+automation may add it, but only an ARM reviewer or global approver should remove it,
+after [recording a decision](../documentation/validation/arm-auto-signoff.md).
+
 The same approval policies protect both label additions and removals.
 
 ## Removal protection

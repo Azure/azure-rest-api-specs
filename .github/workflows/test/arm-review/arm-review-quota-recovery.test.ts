@@ -260,6 +260,7 @@ describe("one bounded automatic ARM startup recovery", () => {
     ...[
       "NotReadyForARMReview",
       "ARMChangesRequested",
+      "ARMHumanReviewRequired",
       "ARMManualSignoffRequired",
       "ARMSignedOff",
       "skip-arm-review",

@@ -1,5 +1,6 @@
 import { getLatestCommitStatuses } from "../../../packages/github-core/src/commit-statuses.ts";
 import type { GitHubScriptArgs } from "../../../packages/github-core/src/github.ts";
+import { ARM_HUMAN_REVIEW_REQUIRED } from "../arm-auto-signoff/arm-auto-signoff-labels.ts";
 import {
   ARM_SEMANTIC_REVIEW_STATUS,
   getLatestSemanticReviewStatus,
@@ -267,6 +268,7 @@ export async function recoverArmQuotaReview(
       ![
         "NotReadyForARMReview",
         "ARMChangesRequested",
+        ARM_HUMAN_REVIEW_REQUIRED,
         "ARMManualSignoffRequired",
         "ARMSignedOff",
         "skip-arm-review",

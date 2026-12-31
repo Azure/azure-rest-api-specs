@@ -101,10 +101,12 @@ update-labels                  apply Universal's label artifacts
                                dispatch route: explicitly dispatch Summarize Checks)
 ```
 
-Update Labels applies Universal's label artifacts as-is. Universal re-evaluates on every relevant
-change (push, review result, label), so a newer evaluation reconciles any label written from an
-older one. GitHub does not support atomic compare-and-set for labels, so a short window where
-labels reflect a slightly older evaluation is expected.
+Update Labels reruns Universal's decision on the live PR head, labels and latest commit statuses
+before applying a delayed grant or revocation. It skips the whole sign-off batch if the actions
+no longer match. GitHub does not support atomic compare-and-set for labels.
+Summarize Checks also reconciles a concurrent automated grant against reviewer feedback.
+Universal dispatches Update Labels for an escalation even with no sign-off changes, so the
+merge gate is refreshed after the reviewer's `GITHUB_TOKEN` write.
 
 The explicit Reviewer -> Universal -> Update Labels handoffs do not depend on
 GitHub delivering more `workflow_run` events after a long upstream chain. Both
@@ -213,7 +215,8 @@ trusted correlation described above instead of repeating the AI review.
 ARM Semantic Review passed for the current PR head
 AND Swagger LintDiff and Swagger Avocado passed for the current PR head
 AND ARMReview present, NotReadyForARMReview absent
-AND no ARMChangesRequested, ARMManualSignoffRequired, or unapproved SuppressionReviewRequired
+AND no ARMChangesRequested, ARMHumanReviewRequired, ARMManualSignoffRequired,
+    or unapproved SuppressionReviewRequired
 = add ARMSignedOff + ARMAutoSignedOff
 ```
 
@@ -232,11 +235,24 @@ Legacy markers are `ARMAutoSignedOff-IncrementalTSP` and `ARMAutoSignedOff-Trivi
 retired workflow. They are always removed.
 
 - **Take over an auto-signoff:** remove `ARMAutoSignedOff` and keep `ARMSignedOff`.
-- **Revoke an auto-signoff:** add `ARMManualSignoffRequired`. (`ARMChangesRequested` does not
-  work here: Summarize Checks removes it while `ARMSignedOff` is present.)
+- **Revoke an auto-signoff:** request changes with `ARMChangesRequested` or require manual
+  coverage with `ARMManualSignoffRequired`. Neither clears a pending human escalation.
 - Removing only `ARMSignedOff` is not a revocation: Universal re-adds it while the PR is eligible.
 
 ## Status contract
+
+The trusted publication job checks both counts against the [final Critic and recording
+evidence](../../../../documentation/api-reviewer-agent.md#semantic-review-completion).
+Any active Blocking finding produces `Changes requested:` for a full, complete review.
+Only the NEW subset triggers `ARMHumanReviewRequired`. The agent has no label tools.
+
+The publisher replaces only its own Pending status. Before adding a hold, it checks the
+PR is still open at the reviewed head and the label is absent. A failed write gets one
+guarded retry. Only the same attempt's matching failure permits repairing a missing hold
+without republishing status. The retry checks label history for a subsequent removal and
+rechecks the live PR before writing. A later success does not clear the hold, and Universal
+does not recreate it from an old failure after human resolution.
+See the [state transitions, on-call queue and evidence policy](../../../../documentation/validation/arm-auto-signoff.md).
 
 The automated-review cap is 50 non-example files or 5,000 added+deleted lines under
 `specification/`. Files in an `examples` directory, including TypeSpec source examples and
@@ -260,6 +276,7 @@ no longer the PR head is never read for the new head.
 | File                                                                     | Role                                                                                              |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | [arm-semantic-review.ts](./arm-semantic-review.ts)                       | Pure policy: validate the result, map it to a status, read statuses                               |
+| [arm-critic-verification.ts](./arm-critic-verification.ts)               | Verify the final Critic dispatch, verdict and recorded result against the agent job log           |
 | [arm-semantic-review-workflow.ts](./arm-semantic-review-workflow.ts)     | Publish the status; resolve an unpublished one                                                    |
 | [arm-signoff-dispatch.ts](./arm-signoff-dispatch.ts)                     | Explicit reviewer-to-Universal and Universal-to-Update-Labels handoffs, validated dispatch inputs |
 | [arm-universal-auto-signoff.ts](./arm-universal-auto-signoff.ts)         | Read statuses and labels, decide label actions                                                    |

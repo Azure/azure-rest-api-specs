@@ -1,6 +1,7 @@
 import { isFullGitSha } from "../../../shared/src/git.ts";
 import { getLatestCommitStatuses } from "../../../packages/github-core/src/commit-statuses.ts";
 import type { Core, GitHub, GitHubScriptArgs } from "../../../packages/github-core/src/github.ts";
+import { ARM_HUMAN_REVIEW_REQUIRED } from "./arm-auto-signoff-labels.ts";
 import {
   ARM_SEMANTIC_REVIEW_STATUS,
   getLatestSemanticReviewStatus,
@@ -53,6 +54,7 @@ export async function dispatchArmReview(
       ![
         "NotReadyForARMReview",
         "ARMChangesRequested",
+        ARM_HUMAN_REVIEW_REQUIRED,
         "ARMManualSignoffRequired",
         "ARMSignedOff",
         "skip-arm-review",
