@@ -675,6 +675,7 @@ interface Namespaces {
   listByResourceGroup is ArmResourceListByParent<Namespace>;
   listBySubscription is ArmListBySubscription<Namespace>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @doc("Migrate the resources into Namespace")
   @added(Versions.v2025_10_01)
   migrate is ArmResourceActionAsync<

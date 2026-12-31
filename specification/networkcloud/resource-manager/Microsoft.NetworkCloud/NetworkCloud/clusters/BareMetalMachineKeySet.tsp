@@ -73,6 +73,7 @@ interface BareMetalMachineKeySets {
   /**
    * Delete the bare metal machine key set of the provided cluster.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   delete is ArmResourceDeleteWithoutOkAsync<
     BareMetalMachineKeySet,
     Parameters = {

@@ -72,6 +72,7 @@ interface BareMetalMachines {
   /**
    * Delete the provided bare metal machine. All customer initiated requests will be rejected as the life cycle of this resource is managed by the system.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   delete is ArmResourceDeleteWithoutOkAsync<
     BareMetalMachine,
     Parameters = {

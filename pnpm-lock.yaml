@@ -227,8 +227,8 @@ catalogs:
       specifier: 0.2.0
       version: 0.2.0
     '@azure-tools/typespec-client-generator-cli':
-      specifier: 0.33.1
-      version: 0.33.1
+      specifier: 0.34.0
+      version: 0.34.0
     '@azure-tools/typespec-client-generator-core':
       specifier: 0.75.2
       version: 0.75.2
@@ -378,13 +378,13 @@ catalogs:
       version: 1.0.6
     marked:
       specifier: ^18.3.0
-      version: 18.4.2
+      version: 18.4.4
     memfs:
       specifier: ^4.80.1
       version: 4.80.1
     minimatch:
       specifier: ^11.0.9
-      version: 11.0.13
+      version: 11.0.22
     oav:
       specifier: 4.0.4
       version: 4.0.4
@@ -417,7 +417,7 @@ catalogs:
       version: 4.3.0
     tinybench:
       specifier: ^6.2.5
-      version: 6.2.5
+      version: 6.2.6
     typescript:
       specifier: ~7.1.2
       version: 7.1.2
@@ -435,17 +435,11 @@ catalogs:
       version: 4.6.7
 
 overrides:
-  '@azure-tools/typespec-client-generator-cli>simple-git': 4.1.0
-  '@azure/avocado>minimatch': 11.0.9
-  '@typespec/asset-emitter': 0.79.3
+  '@azure/avocado>minimatch': ^11.0.9
   get-uri: ^6.0.5
-  get-uri@6>basic-ftp: 6.2.4
-  glob@13: 14.0.6
-  js-yaml@^4.0.0: ^4.3.0
-  lodash: ^4.18.1
-  minimatch@^3.0.0: ^3.1.5
+  get-uri@6>basic-ftp: ^6.2.4
+  glob@13: ^14.0.6
   superagent: ^10.2.3
-  undici@^5.0.0: ^6.0.0
 
 importers:
 
@@ -504,7 +498,7 @@ importers:
         version: 0.2.0(fc81538ae72aafaa3f6c5073ea475373)
       '@azure-tools/typespec-client-generator-cli':
         specifier: 'catalog:'
-        version: 0.33.1(ea334f03604cd237e47c73ee0e3b7756)
+        version: 0.34.0(@typespec/compiler@1.19.0(@types/node@26.6.11))
       '@azure-tools/typespec-client-generator-core':
         specifier: 'catalog:'
         version: 0.75.2(d91b18deff29b383700012c8a664a933)
@@ -627,10 +621,10 @@ importers:
         version: 4.4.3
       marked:
         specifier: 'catalog:'
-        version: 18.4.2
+        version: 18.4.4
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.13
+        version: 11.0.22
       pathe:
         specifier: 'catalog:'
         version: 2.0.3
@@ -697,7 +691,7 @@ importers:
         version: 7.8.6
       tinybench:
         specifier: 'catalog:'
-        version: 6.2.5
+        version: 6.2.6
 
   .github/packages/github-core:
     devDependencies:
@@ -779,7 +773,7 @@ importers:
         version: 26.6.11
       marked:
         specifier: 'catalog:'
-        version: 18.4.2
+        version: 18.4.4
 
   .github/packages/github-sdk-validation-dotnet-review:
     dependencies:
@@ -840,7 +834,7 @@ importers:
         version: 4.4.3
       marked:
         specifier: 'catalog:'
-        version: 18.4.2
+        version: 18.4.4
       pathe:
         specifier: 'catalog:'
         version: 2.0.3
@@ -871,7 +865,7 @@ importers:
         version: 7.8.6
       tinybench:
         specifier: 'catalog:'
-        version: 6.2.5
+        version: 6.2.6
 
   .github/skills/azure-typespec-assessment:
     dependencies:
@@ -980,7 +974,7 @@ importers:
         version: 5.4.4
       marked:
         specifier: 'catalog:'
-        version: 18.4.2
+        version: 18.4.4
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -1128,7 +1122,7 @@ importers:
         version: 22.0.1
       marked:
         specifier: 'catalog:'
-        version: 18.4.2
+        version: 18.4.4
       simple-git:
         specifier: 'catalog:'
         version: 4.3.0
@@ -1439,9 +1433,9 @@ packages:
       '@typespec/http-canonicalization': ^0.16.6
       '@typespec/versioning': ^0.89.0
 
-  '@azure-tools/typespec-client-generator-cli@0.33.1':
-    resolution: {integrity: sha512-FOISyeqMVMJTL9PWPE7wO7mEFVF62I+GGLA9h92jVUEXHW0PDczbmBq33sW7Wpr0ubMBQQbqSicEXTGgy3q0rA==}
-    engines: {node: '>=20.19.0'}
+  '@azure-tools/typespec-client-generator-cli@0.34.0':
+    resolution: {integrity: sha512-IS6FVWuqCQzFepBC5pVMQgY+X/XvDt6ZZ9HvhOoiZSPngIgcI23VC0G47EH6KfZrN+TssjZWZmuQve3RnBgf9A==}
+    engines: {node: '>=22.13.0'}
     hasBin: true
     peerDependencies:
       '@typespec/compiler': 1.0.0-rc.1 || >=1.0.0 <2.0.0
@@ -1478,34 +1472,10 @@ packages:
     resolution: {integrity: sha512-UgPgD+qVtm4ASYqoTDazjowimrmMGGEQqPnNk9K/8CZdi2oSLtGqX9S1++2+NDaHlq74VyxbcNMKoxgO+2CCUQ==}
     engines: {node: '>=10.12.0'}
 
-  '@azure/abort-controller@2.2.0':
-    resolution: {integrity: sha512-fNAjWnA/nZ2jz31kxR/AqRaUT8ewHBw/WuBIosK0moMy1C9e5ValbDfFdIxJzVOOYaYkV/b2F1S4H/aHiqfVQg==}
-    engines: {node: '>=22.0.0'}
-
   '@azure/avocado@0.12.1':
     resolution: {integrity: sha512-H+2WEPFPGNqDcsibujCWt/yybp27z+ksSvYtwFv0tZzHnCFJyGWL3qtSmeVzGzHq2JXJ//YfbjAyn/5ZPY5NRQ==}
     engines: {node: '>=22.0.0'}
     hasBin: true
-
-  '@azure/core-auth@1.11.0':
-    resolution: {integrity: sha512-IUZydyTUkDnYdstOW9pFOOUQlBjAepK5teihDE3x6yxsPJs/hsAaaYpeGxdxrgtOiJbBKSjKW7MDk7AEhb4LRg==}
-    engines: {node: '>=22.0.0'}
-
-  '@azure/core-rest-pipeline@1.25.1':
-    resolution: {integrity: sha512-fTIA3CAm/cdODqiXkO6jYOIkU2Ylld7vq65KGc70gTwl12sLQsC8v7I5t6tp2N2CfUONzZBXyeFw7KEu6Ks2zg==}
-    engines: {node: '>=22.0.0'}
-
-  '@azure/core-tracing@1.4.0':
-    resolution: {integrity: sha512-eGwxD0AtncrxeBM4tG8R55Pc3rdX1hNW2WibJAgYpCVA6E93mvvVH+LcssoVjOBrSKWS55yEIHsk0X8ctHmfOQ==}
-    engines: {node: '>=22.0.0'}
-
-  '@azure/core-util@1.14.0':
-    resolution: {integrity: sha512-9n2pWK61veAuN0V20t9lOuoV4CFMdyAZ1ygZzvBGk/pBBJRib/PjL9PLXa/aI2CcPpyHfqVsxxqLCYl6uZlfDw==}
-    engines: {node: '>=22.0.0'}
-
-  '@azure/logger@1.4.0':
-    resolution: {integrity: sha512-rbAE25KUfjU/s3XHUdJgceoCP5dEOpMx85J04kF+QMdta73XkuG9JGHHinch+XIoKpBdqljin+KqURpJriSzLA==}
-    engines: {node: '>=22.0.0'}
 
   '@azure/oad@0.12.4':
     resolution: {integrity: sha512-HQYwZpv5psul/EKCjDFIEapYP54W6/Q9dAZ9iLez/d5e3w1xGbZl5BQHiCeq+VCOBVoj8FrkWMa1mHYBQziZog==}
@@ -1762,8 +1732,8 @@ packages:
     peerDependencies:
       reflect-metadata: ~0.2.2
 
-  '@isaacs/nonrecursive-glob-match@1.1.0':
-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+  '@isaacs/nonrecursive-glob-match@1.1.10':
+    resolution: {integrity: sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w==}
 
   '@jridgewell/resolve-uri@3.1.3':
     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
@@ -2551,9 +2521,6 @@ packages:
   '@simple-git/args-pathspec@1.0.4':
     resolution: {integrity: sha512-EtMX6XjRWSastG2SdkmSQByPtJ9dx/NIjnHbpQPCYt62j4RmSx5rgLTGpw0YCjF5h191gZOmBfheOT23cRSFdw==}
 
-  '@simple-git/argv-parser@3.0.0':
-    resolution: {integrity: sha512-MhLm6/9J7PiVZghJnaJG4tOc+rTotsSINJkjbUqZA7lYmYklOXdk+d0UZ8Pm8WFcMuxafx3oSUIYYYnPY92GTQ==}
-
   '@simple-git/argv-parser@3.1.3':
     resolution: {integrity: sha512-k1vjCmF04QXDnnLY3UXvck1TGzaPL1Ky9WSsX+2hh5YRKW7mmYjUMy1bItZTcfC5TJDx1TScIhRNk2HAOCyPPw==}
 
@@ -2743,9 +2710,6 @@ packages:
 
   '@types/semver@7.8.0':
     resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
-
-  '@types/shell-quote@1.7.5':
-    resolution: {integrity: sha512-+UE8GAGRPbJVQDdxi16dgadcBfQ+KG2vgZhV1+3A1XmHbmwcdwhCUwIdy+d3pAGrbvgRoVSjeI9vOWyq376Yzw==}
 
   '@types/triple-beam@1.3.5':
     resolution: {integrity: sha512-6WaYesThRMCl19iryMYP7/x2OVgCtbIVflDGFpWnb9irXI3UjYE4AzmYuiUKY1AJstGijoY+MgUszMgRxIYTYw==}
@@ -3014,10 +2978,6 @@ packages:
     peerDependencies:
       '@typespec/compiler': ^1.19.0
 
-  '@typespec/ts-http-runtime@0.3.11':
-    resolution: {integrity: sha512-KZlacW7zFdcIOAcpNiV5U9fy0Tfgw7xdEc4rVyuUtQS+UR1Sn32PXuAz+AJ70Y0yzTWh62/pEEpFmWUJl6YySw==}
-    engines: {node: '>=22.0.0'}
-
   '@typespec/versioning@0.89.0':
     resolution: {integrity: sha512-qjaYAOfiND6tUXWstyuLPFWAo/+kPsWNilizG0ht0w43y7zLGDA1jKzaEGbEXjzHN11goDQqDh/TwDAiuCbWpA==}
     engines: {node: '>=22.0.0'}
@@ -3077,10 +3037,6 @@ packages:
     resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
     engines: {node: '>=14.0'}
 
-  agent-base@7.1.4:
-    resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
-    engines: {node: '>= 14'}
-
   ajv-draft-04@1.0.0:
     resolution: {integrity: sha512-mv00Te6nmYbRp5DCwclxtt7yV/joXJPGS7nM+97GdxvuttCOfgI3K4U25zboyeX0O+myI8ERluxQe5wljMmVIw==}
     peerDependencies:
@@ -3115,10 +3071,6 @@ packages:
 
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
-
-  ansi-regex@4.1.1:
-    resolution: {integrity: sha512-ILlv4k/3f6vfQ4OoP2AGvirOktlQ98ZEL1k9FaQjxa3L1abBgbuTDAdPOpvbGncC0BTVQrl+OM8xZGK6tWXt7g==}
-    engines: {node: '>=6'}
 
   ansi-regex@5.0.1:
     resolution: {integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==}
@@ -3212,8 +3164,8 @@ packages:
   brace-expansion@2.1.8:
     resolution: {integrity: sha512-BnlDzDYQoplTsZSvPi86CNzmbcb07X8ufR8fk1zivaiEJlXJkiq1MQyDCVmlWcsWbj6aWXqHnrwwevbrm/Saig==}
 
-  brace-expansion@5.1.2:
-    resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   call-bind-apply-helpers@1.0.2:
@@ -3238,10 +3190,6 @@ packages:
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
-
-  chalk@5.6.2:
-    resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
-    engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
   change-case@5.4.4:
     resolution: {integrity: sha512-HRQyTk2/YPEkt9TnUPbOpr64Uw3KOicFWPVBb+xiHvd6eBx/qPr9xqfBFDT8P2vWsvvz4jbEkfDe71W3VyNu2w==}
@@ -3392,10 +3340,6 @@ packages:
 
   difflib@0.2.4:
     resolution: {integrity: sha512-9YVwmMb0wQHQNr5J9m6BSj6fk4pfGITGQOOs+D9Fl+INODWFOfvhIU1hNv6GgR1RBoC/9NJcwu77zShxV0kT7w==}
-
-  dotenv@16.6.1:
-    resolution: {integrity: sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow==}
-    engines: {node: '>=12'}
 
   dreamopt@0.8.0:
     resolution: {integrity: sha512-vyJTp8+mC+G+5dfgsY+r3ckxlz+QMX40VjPQsZc5gxVAxLmi64TBoVkP54A/pRAXMXsbu2GMMBrZPxNv23waMg==}
@@ -3673,14 +3617,6 @@ packages:
 
   heap@0.2.7:
     resolution: {integrity: sha512-2bsegYkkHO+h/9MGbn6KWcE45cHZgPANo5LXF7EvWdT0yT2EguSVO1nDgU5c8+ZOPwp2vMNa7YFsJhVcDR9Sdg==}
-
-  http-proxy-agent@7.0.2:
-    resolution: {integrity: sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==}
-    engines: {node: '>= 14'}
-
-  https-proxy-agent@7.0.6:
-    resolution: {integrity: sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==}
-    engines: {node: '>= 14'}
 
   human-signals@8.0.1:
     resolution: {integrity: sha512-eKCa6bwnJhvxj14kZk5NCPc6Hb6BdsU9DZcOnmQKSnO1VKrfV0zCvtttPZUsBvjmNDn8rpcJfpwSYnHBjc95MQ==}
@@ -3998,8 +3934,8 @@ packages:
     engines: {node: '>= 18'}
     hasBin: true
 
-  marked@18.4.2:
-    resolution: {integrity: sha512-EHujIgGWudiac7qfNcbxZNaxyQej0dGsZhcxGzbnO4HeqaAntrvOnVE5RGrDRMMLjnmooblSINei/xD05Ma0wQ==}
+  marked@18.4.4:
+    resolution: {integrity: sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -4035,12 +3971,8 @@ packages:
     engines: {node: '>=4.0.0'}
     hasBin: true
 
-  minimatch@11.0.13:
-    resolution: {integrity: sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==}
-    engines: {node: 20 || >=22}
-
-  minimatch@11.0.9:
-    resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
+  minimatch@11.0.22:
+    resolution: {integrity: sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -4259,9 +4191,6 @@ packages:
     resolution: {integrity: sha512-HzMy3Geq23nVALD/M2LliU+F+M+gVNsvkQWWqeBZ8HDiCgzo6YPJ/Omrmtq24EFrIsk0a3EkQGEd7bDOo+IhGA==}
     engines: {node: '>=18'}
 
-  prompt-sync@4.2.0:
-    resolution: {integrity: sha512-BuEzzc5zptP5LsgV5MZETjDaKSWfchl5U9Luiu8SKp7iZWD5tZalOxvNcZRwv+d2phNFr8xlbxmFNcRKfJOzJw==}
-
   proper-lockfile@1.2.0:
     resolution: {integrity: sha512-YNjxtCoY3A+lohlLXWCYrHDhUdfU3MMnuC+ADhloDvJo586LKW23dPrjxGvRGuus05Amcf0cQy6vrjjtbJhWpw==}
 
@@ -4389,9 +4318,6 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  simple-git@4.1.0:
-    resolution: {integrity: sha512-FZJESy4Vxahk4eOadmRsWF5TjhCrfpDP563j8jAMbMEi/phIHPDgzN/tDkRIZ2GyQdLKEeXMPXqA8hhWjAdQZA==}
-
   simple-git@4.3.0:
     resolution: {integrity: sha512-/S0m9P14NxrmRWcf47f+17fX7DQpFiQDjR5OMUfOiKqy/W2FSBmioKSxJAfx1rmSXt6fxF9a1M/CKgqVnSC7ag==}
 
@@ -4458,10 +4384,6 @@ packages:
   string_decoder@1.4.0:
     resolution: {integrity: sha512-r8azg21Y67ckRmeG0hHol5CeDXMs4ZFkFT6eXMO39hX7khvJcopBcYTCeWZ0rQXkMoPh8lVdbjmsOMGL8krxRQ==}
 
-  strip-ansi@5.2.0:
-    resolution: {integrity: sha512-DuRs1gKbBqsMKIZlrffwlug8MHkcnpjs5VPmL1PAh+mA30U0DTotfDZ0d2UUsXpPmPmMMJ6W773MaA3J+lbiWA==}
-    engines: {node: '>=6'}
-
   strip-ansi@6.0.1:
     resolution: {integrity: sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==}
     engines: {node: '>=8'}
@@ -4504,8 +4426,8 @@ packages:
     peerDependencies:
       tslib: ^2
 
-  tinybench@6.2.5:
-    resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
+  tinybench@6.2.6:
+    resolution: {integrity: sha512-0VTuwLCnhglnPcrN1N4QAE2OIjYP25YJy6/o5YEYG6I9vrJ+z60WX4tLgozOyxo4M5P0XwLO/SnwPfH+mlR/Yg==}
     engines: {node: '>=20.0.0'}
 
   tinyexec@1.4.0:
@@ -5033,29 +4955,14 @@ snapshots:
       '@typespec/versioning': 0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))
       yargs: 18.2.1
 
-  '@azure-tools/typespec-client-generator-cli@0.33.1(ea334f03604cd237e47c73ee0e3b7756)':
+  '@azure-tools/typespec-client-generator-cli@0.34.0(@typespec/compiler@1.19.0(@types/node@26.6.11))':
     dependencies:
-      '@azure-tools/typespec-autorest': 0.75.0(ea334f03604cd237e47c73ee0e3b7756)
-      '@azure/core-rest-pipeline': 1.25.1
-      '@types/shell-quote': 1.7.5
-      '@types/yargs': 17.0.35
       '@typespec/compiler': 1.19.0(@types/node@26.6.11)
-      chalk: 5.6.2
-      dotenv: 16.6.1
-      prompt-sync: 4.2.0
       shell-quote: 1.12.0
-      simple-git: 4.1.0
+      simple-git: 4.3.0
       yaml: 2.9.1
       yargs: 17.7.3
     transitivePeerDependencies:
-      - '@azure-tools/typespec-azure-core'
-      - '@azure-tools/typespec-azure-resource-manager'
-      - '@azure-tools/typespec-client-generator-core'
-      - '@typespec/http'
-      - '@typespec/openapi'
-      - '@typespec/rest'
-      - '@typespec/versioning'
-      - '@typespec/xml'
       - supports-color
 
   '@azure-tools/typespec-client-generator-core@0.75.2(d91b18deff29b383700012c8a664a933)':
@@ -5095,10 +5002,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@azure/abort-controller@2.2.0':
-    dependencies:
-      tslib: 2.9.1
-
   '@azure/avocado@0.12.1(tslib@2.9.1)':
     dependencies:
       '@azure/openapi-markdown': 0.9.4
@@ -5114,7 +5017,7 @@ snapshots:
       glob: 14.0.6
       js-yaml: 5.6.0
       jsonpath-plus: 10.4.0
-      minimatch: 11.0.9
+      minimatch: 11.0.22
       node-object-hash: 3.1.1
       yaml: 2.9.1
       yargs: 15.4.1
@@ -5122,45 +5025,6 @@ snapshots:
     transitivePeerDependencies:
       - encoding
       - tslib
-
-  '@azure/core-auth@1.11.0':
-    dependencies:
-      '@azure/abort-controller': 2.2.0
-      '@azure/core-util': 1.14.0
-      tslib: 2.9.1
-    transitivePeerDependencies:
-      - supports-color
-
-  '@azure/core-rest-pipeline@1.25.1':
-    dependencies:
-      '@azure/abort-controller': 2.2.0
-      '@azure/core-auth': 1.11.0
-      '@azure/core-tracing': 1.4.0
-      '@azure/core-util': 1.14.0
-      '@azure/logger': 1.4.0
-      '@typespec/ts-http-runtime': 0.3.11
-      tslib: 2.9.1
-    transitivePeerDependencies:
-      - supports-color
-
-  '@azure/core-tracing@1.4.0':
-    dependencies:
-      tslib: 2.9.1
-
-  '@azure/core-util@1.14.0':
-    dependencies:
-      '@azure/abort-controller': 2.2.0
-      '@typespec/ts-http-runtime': 0.3.11
-      tslib: 2.9.1
-    transitivePeerDependencies:
-      - supports-color
-
-  '@azure/logger@1.4.0':
-    dependencies:
-      '@typespec/ts-http-runtime': 0.3.11
-      tslib: 2.9.1
-    transitivePeerDependencies:
-      - supports-color
 
   '@azure/oad@0.12.4':
     dependencies:
@@ -5393,7 +5257,7 @@ snapshots:
     dependencies:
       reflect-metadata: 0.2.2
 
-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
+  '@isaacs/nonrecursive-glob-match@1.1.10': {}
 
   '@jridgewell/resolve-uri@3.1.3': {}
 
@@ -6001,10 +5865,6 @@ snapshots:
 
   '@simple-git/args-pathspec@1.0.4': {}
 
-  '@simple-git/argv-parser@3.0.0':
-    dependencies:
-      '@simple-git/args-pathspec': 1.0.4
-
   '@simple-git/argv-parser@3.1.3':
     dependencies:
       '@simple-git/args-pathspec': 1.0.4
@@ -6346,8 +6206,6 @@ snapshots:
 
   '@types/semver@7.8.0': {}
 
-  '@types/shell-quote@1.7.5': {}
-
   '@types/triple-beam@1.3.5': {}
 
   '@types/urijs@1.19.26': {}
@@ -6537,14 +6395,6 @@ snapshots:
     dependencies:
       '@typespec/compiler': 1.19.0(@types/node@26.6.11)
 
-  '@typespec/ts-http-runtime@0.3.11':
-    dependencies:
-      http-proxy-agent: 7.0.2
-      https-proxy-agent: 7.0.6
-      tslib: 2.9.1
-    transitivePeerDependencies:
-      - supports-color
-
   '@typespec/versioning@0.89.0(@typespec/compiler@1.19.0(@types/node@26.6.11))':
     dependencies:
       '@typespec/compiler': 1.19.0(@types/node@26.6.11)
@@ -6600,8 +6450,6 @@ snapshots:
 
   adm-zip@0.6.1: {}
 
-  agent-base@7.1.4: {}
-
   ajv-draft-04@1.0.0(ajv@8.20.0):
     optionalDependencies:
       ajv: 8.20.0
@@ -6631,8 +6479,6 @@ snapshots:
       fast-uri: 3.1.9
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
-
-  ansi-regex@4.1.1: {}
 
   ansi-regex@5.0.1: {}
 
@@ -6714,7 +6560,7 @@ snapshots:
     dependencies:
       balanced-match: 1.0.2
 
-  brace-expansion@5.1.2:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -6740,8 +6586,6 @@ snapshots:
   camelcase@5.3.1: {}
 
   chai@6.3.0: {}
-
-  chalk@5.6.2: {}
 
   change-case@5.4.4: {}
 
@@ -6889,8 +6733,6 @@ snapshots:
   difflib@0.2.4:
     dependencies:
       heap: 0.2.7
-
-  dotenv@16.6.1: {}
 
   dreamopt@0.8.0:
     dependencies:
@@ -7198,7 +7040,7 @@ snapshots:
 
   glob@14.0.6:
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.22
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -7245,20 +7087,6 @@ snapshots:
       function-bind: 1.1.2
 
   heap@0.2.7: {}
-
-  http-proxy-agent@7.0.2:
-    dependencies:
-      agent-base: 7.1.4
-      debug: 4.4.3
-    transitivePeerDependencies:
-      - supports-color
-
-  https-proxy-agent@7.0.6:
-    dependencies:
-      agent-base: 7.1.4
-      debug: 4.4.3
-    transitivePeerDependencies:
-      - supports-color
 
   human-signals@8.0.1: {}
 
@@ -7569,7 +7397,7 @@ snapshots:
 
   marked@15.0.12: {}
 
-  marked@18.4.2: {}
+  marked@18.4.4: {}
 
   math-intrinsics@1.1.0: {}
 
@@ -7604,15 +7432,10 @@ snapshots:
 
   mime@2.6.0: {}
 
-  minimatch@11.0.13:
+  minimatch@11.0.22:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.2
-
-  minimatch@11.0.9:
-    dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.2
+      '@isaacs/nonrecursive-glob-match': 1.1.10
+      brace-expansion: 5.1.6
 
   minimatch@3.1.5:
     dependencies:
@@ -7843,10 +7666,6 @@ snapshots:
     dependencies:
       parse-ms: 4.0.0
 
-  prompt-sync@4.2.0:
-    dependencies:
-      strip-ansi: 5.2.0
-
   proper-lockfile@1.2.0:
     dependencies:
       err-code: 1.1.2
@@ -8015,16 +7834,6 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  simple-git@4.1.0:
-    dependencies:
-      '@kwsites/file-exists': 1.1.1
-      '@kwsites/promise-deferred': 1.1.1
-      '@simple-git/args-pathspec': 1.0.4
-      '@simple-git/argv-parser': 3.0.0
-      debug: 4.4.3
-    transitivePeerDependencies:
-      - supports-color
-
   simple-git@4.3.0:
     dependencies:
       '@kwsites/file-exists': 1.1.1
@@ -8117,10 +7926,6 @@ snapshots:
     dependencies:
       safe-buffer: 5.2.1
 
-  strip-ansi@5.2.0:
-    dependencies:
-      ansi-regex: 4.1.1
-
   strip-ansi@6.0.1:
     dependencies:
       ansi-regex: 5.0.1
@@ -8164,7 +7969,7 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  tinybench@6.2.5: {}
+  tinybench@6.2.6: {}
 
   tinyexec@1.4.0: {}
 
@@ -8311,7 +8116,7 @@ snapshots:
       obug: 3.0.0
       picomatch: 4.0.7
       std-env: 4.3.0
-      tinybench: 6.2.5
+      tinybench: 6.2.6
       tinyexec: 1.4.0
       tinyglobby: 0.2.17
       vite: 8.4.0(@types/node@26.6.11)(yaml@2.9.1)

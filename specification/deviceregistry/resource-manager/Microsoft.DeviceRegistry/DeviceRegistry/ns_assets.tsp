@@ -110,6 +110,7 @@ interface NamespaceAssets {
   delete is ArmResourceDeleteWithoutOkAsync<NamespaceAsset>;
   @renamedFrom(Versions.v2026_11_01, "listByResourceGroup")
   listByNamespace is ArmResourceListByParent<NamespaceAsset>;
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @doc("A long-running resource action.")
   @added(Versions.v2026_04_01)
   executeAction is ArmResourceActionAsync<

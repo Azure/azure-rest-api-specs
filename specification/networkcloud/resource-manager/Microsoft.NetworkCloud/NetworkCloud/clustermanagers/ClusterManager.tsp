@@ -74,6 +74,7 @@ interface ClusterManagers {
   /**
    * Delete the provided cluster manager.
    */
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   delete is ArmResourceDeleteWithoutOkAsync<
     ClusterManager,
     Parameters = {

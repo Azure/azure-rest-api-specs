@@ -399,6 +399,7 @@ interface RecoveryPlanActionsOld {
 @doc("Actions for managing Recovery Orchestration Plans.")
 @added(Versions.v2026_09_30_preview)
 interface RecoveryPlanActions {
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @post
   @doc("This action finalizes the recovery orchestration plan, ensuring all necessary configurations are in place.")
@@ -421,6 +422,7 @@ interface RecoveryPlanActions {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @post
   @doc("This action checks if the recovery orchestration plan is eligible for operations like failover and reprotect, ensuring it meets the necessary criteria.")
@@ -488,6 +490,7 @@ interface RecoveryPlanActions {
     OptionalRequestBody = true
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @post
   @doc("This action performs the necessary readiness check on the recovery orchestration plan to ensure it is in the desired state and eligible for all recovery actions, including all protected resources.")
@@ -502,6 +505,7 @@ interface RecoveryPlanActions {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @added(Versions.v2026_12_30_preview)
   @route(ServiceGroupRoute)
   @post
@@ -517,6 +521,7 @@ interface RecoveryPlanActions {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @added(Versions.v2026_12_30_preview)
   @route(ServiceGroupRoute)
   @post
@@ -532,6 +537,7 @@ interface RecoveryPlanActions {
       Azure.Core.Foundations.RetryAfterHeader
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @added(Versions.v2026_12_30_preview)
   @route(ServiceGroupRoute)
   @post
@@ -660,6 +666,7 @@ interface RecoveryJobsOld {
   @sharedRoute
   list is ArmResourceListByParent<RecoveryJob, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -689,6 +696,7 @@ interface RecoveryJobsOld {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   #deprecated "API versions 2025-02-01-preview through 2026-08-31-preview are deprecated. Use 2026-09-30-preview or a later supported API version."
   @route(ServiceGroupRoute)
   @post
@@ -744,6 +752,7 @@ interface RecoveryJobs {
   @sharedRoute
   list is ArmResourceListByParent<RecoveryJob, ServiceGroupParameters>;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @post
   @doc("This action attempts to cancel the ongoing recovery orchestration job.")
@@ -755,6 +764,7 @@ interface RecoveryJobs {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @post
   @doc("This action resumes the ongoing recovery orchestration job that was paused for required user intervention.")
@@ -766,6 +776,7 @@ interface RecoveryJobs {
     ServiceGroupAndRequestHeadersParameters
   >;
 
+  #suppress "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch" "Back compat: Preserve the existing shipped LRO response and final-result contract; aligning them would change generated OpenAPI and SDKs."
   @route(ServiceGroupRoute)
   @post
   @doc("This action retries the ongoing recovery orchestration job for resources that failed in previous attempts.")
