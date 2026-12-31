@@ -6790,7 +6790,7 @@
     },
     "TlsVersion": {
       "type": "string",
-      "description": "The minimum TLS version for the cluster to support, e.g. '1.2'",
+      "description": "The minimum TLS version for the namespace.",
       "enum": [
         "1.0",
         "1.1",
@@ -6803,19 +6803,23 @@
         "values": [
           {
             "name": "1.0",
-            "value": "1.0"
+            "value": "1.0",
+            "description": "TLS 1.0. For API version 2026-01-01 and later, requests with this value are accepted for compatibility and normalized to '1.2'."
           },
           {
             "name": "1.1",
-            "value": "1.1"
+            "value": "1.1",
+            "description": "TLS 1.1. For API version 2026-01-01 and later, requests with this value are accepted for compatibility and normalized to '1.2'."
           },
           {
             "name": "1.2",
-            "value": "1.2"
+            "value": "1.2",
+            "description": "TLS 1.2."
           },
           {
             "name": "1.3",
-            "value": "1.3"
+            "value": "1.3",
+            "description": "TLS 1.3."
           }
         ]
       }
