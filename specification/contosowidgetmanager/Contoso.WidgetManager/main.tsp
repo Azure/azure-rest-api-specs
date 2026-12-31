@@ -22,6 +22,9 @@ enum Versions {
 
   @doc("The 2022-12-01 version.")
   v2022_12_01: "2022-12-01",
+
+  @doc("The 2023-01-01 version.")
+  v2023_01_01: "2023-01-01",
 }
 
 @doc("A widget.")
@@ -36,7 +39,20 @@ model WidgetSuite {
   manufacturerId: string;
 
   @doc("The faked shared model.")
+  @removed(Versions.v2023_01_01)
+  @breakingChangeJustification(
+    "sharedModel was never populated by the service and is retired in 2023-01-01.",
+    #{ kind: "ResourcePropertyRemoved" }
+  )
   sharedModel?: FakedSharedModel;
+
+  @doc("The widget color.")
+  @added(Versions.v2023_01_01)
+  @breakingChangeJustification(
+    "Every widget now has a color assigned at creation; clients must send it starting in 2023-01-01.",
+    #{ kind: "ResourcePropertyAdded" }
+  )
+  color: string;
 }
 
 interface Widgets {
