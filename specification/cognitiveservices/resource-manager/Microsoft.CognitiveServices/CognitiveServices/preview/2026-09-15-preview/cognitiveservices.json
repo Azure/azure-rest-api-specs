@@ -12988,7 +12988,11 @@
         },
         "capabilitySettings": {
           "$ref": "#/definitions/CapabilitySettings",
-          "description": "Reusable default agent capability settings inherited by child projects."
+          "description": "Reusable default agent capability settings inherited by child projects. This property can only be set when the account is created. Account update requests should omit this property or send the current value unchanged; an update request that changes the value is rejected with 400 Bad Request.",
+          "x-ms-mutability": [
+            "read",
+            "create"
+          ]
         },
         "agentHostingConfigurations": {
           "type": "array",

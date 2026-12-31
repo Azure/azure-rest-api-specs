@@ -2313,13 +2313,14 @@ model AccountProperties {
   associatedProjects?: string[];
 
   /**
-   * Reusable default agent capability settings inherited by child projects.
+   * Reusable default agent capability settings inherited by child projects. This property can only be set when the account is created. Account update requests should omit this property or send the current value unchanged; an update request that changes the value is rejected with 400 Bad Request.
    */
   @added(Versions.v2026_07_15_preview)
   @removed(Versions.v2026_09_01)
   @added(Versions.v2026_09_15_preview)
   @removed(Versions.v2026_11_01)
   @added(Versions.v2026_11_15_preview)
+  @visibility(Lifecycle.Read, Lifecycle.Create)
   capabilitySettings?: CapabilitySettings;
 
   /**
