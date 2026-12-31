@@ -2758,7 +2758,20 @@
         "Edm.Half",
         "Edm.Int16",
         "Edm.SByte",
-        "Edm.Byte"
+        "Edm.Byte",
+        "Collection(Edm.String)",
+        "Collection(Edm.Int32)",
+        "Collection(Edm.Int64)",
+        "Collection(Edm.Double)",
+        "Collection(Edm.Boolean)",
+        "Collection(Edm.DateTimeOffset)",
+        "Collection(Edm.GeographyPoint)",
+        "Collection(Edm.ComplexType)",
+        "Collection(Edm.Single)",
+        "Collection(Edm.Half)",
+        "Collection(Edm.Int16)",
+        "Collection(Edm.SByte)",
+        "Collection(Edm.Byte)"
       ],
       "x-ms-enum": {
         "name": "SearchFieldDataType",
@@ -2828,6 +2841,71 @@
             "value": "Edm.Byte",
             "name": "Byte",
             "description": "Indicates that a field contains a 8-bit unsigned integer. This is only valid when used with Collection(Edm.Byte)."
+          },
+          {
+            "value": "Collection(Edm.String)",
+            "name": "CollectionString",
+            "description": "Indicates that a field contains a collection of strings."
+          },
+          {
+            "value": "Collection(Edm.Int32)",
+            "name": "CollectionInt32",
+            "description": "Indicates that a field contains a collection of 32-bit signed integers."
+          },
+          {
+            "value": "Collection(Edm.Int64)",
+            "name": "CollectionInt64",
+            "description": "Indicates that a field contains a collection of 64-bit signed integers."
+          },
+          {
+            "value": "Collection(Edm.Double)",
+            "name": "CollectionDouble",
+            "description": "Indicates that a field contains a collection of IEEE double-precision floating point numbers."
+          },
+          {
+            "value": "Collection(Edm.Boolean)",
+            "name": "CollectionBoolean",
+            "description": "Indicates that a field contains a collection of Boolean values."
+          },
+          {
+            "value": "Collection(Edm.DateTimeOffset)",
+            "name": "CollectionDateTimeOffset",
+            "description": "Indicates that a field contains a collection of date/time values, including timezone information."
+          },
+          {
+            "value": "Collection(Edm.GeographyPoint)",
+            "name": "CollectionGeographyPoint",
+            "description": "Indicates that a field contains a collection of geo-locations in terms of longitude and latitude."
+          },
+          {
+            "value": "Collection(Edm.ComplexType)",
+            "name": "CollectionComplex",
+            "description": "Indicates that a field contains a collection of complex objects that in turn have sub-fields of other types."
+          },
+          {
+            "value": "Collection(Edm.Single)",
+            "name": "CollectionSingle",
+            "description": "Indicates that a field contains a collection of single-precision floating point numbers, such as a vector field."
+          },
+          {
+            "value": "Collection(Edm.Half)",
+            "name": "CollectionHalf",
+            "description": "Indicates that a field contains a collection of half-precision floating point numbers, such as a vector field."
+          },
+          {
+            "value": "Collection(Edm.Int16)",
+            "name": "CollectionInt16",
+            "description": "Indicates that a field contains a collection of 16-bit signed integers, such as a vector field."
+          },
+          {
+            "value": "Collection(Edm.SByte)",
+            "name": "CollectionSByte",
+            "description": "Indicates that a field contains a collection of 8-bit signed integers, such as a vector field."
+          },
+          {
+            "value": "Collection(Edm.Byte)",
+            "name": "CollectionByte",
+            "description": "Indicates that a field contains a collection of 8-bit unsigned integers, such as a packed binary vector field."
           }
         ]
       },
