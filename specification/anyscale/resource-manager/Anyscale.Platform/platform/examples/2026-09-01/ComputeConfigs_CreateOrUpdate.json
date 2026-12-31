@@ -23,7 +23,9 @@
                   "gpu": 0,
                   "memory": 32,
                   "objectStoreMemory": 8,
-                  "customResources": {}
+                  "customResources": {
+                    "special_hardware": 0.5
+                  }
                 },
                 "requiredResources": {
                   "cpu": 8,
@@ -40,7 +42,9 @@
                   "node-pool": "default"
                 },
                 "advancedInstanceConfig": "{}",
-                "flags": {}
+                "flags": {
+                  "replacement_threshold": "15m"
+                }
               },
               "workerNodes": [
                 {
@@ -71,14 +75,19 @@
                     "node-pool": "gpu-pool"
                   },
                   "advancedInstanceConfig": "{}",
-                  "flags": {}
+                  "flags": {
+                    "replacement_threshold": "2m"
+                  }
                 }
               ],
               "zones": [
                 "eastus-1"
               ],
               "advancedInstanceConfig": "{}",
-              "flags": {}
+              "flags": {
+                "idle_termination_seconds": 60,
+                "allow-cross-zone-autoscaling": true
+              }
             }
           ]
         }
@@ -103,7 +112,9 @@
                     "gpu": 0,
                     "memory": 32,
                     "objectStoreMemory": 8,
-                    "customResources": {}
+                    "customResources": {
+                      "special_hardware": 0.5
+                    }
                   },
                   "requiredResources": {
                     "cpu": 8,
@@ -120,7 +131,9 @@
                     "node-pool": "default"
                   },
                   "advancedInstanceConfig": "{}",
-                  "flags": {}
+                  "flags": {
+                    "replacement_threshold": "15m"
+                  }
                 },
                 "workerNodes": [
                   {
@@ -151,14 +164,19 @@
                       "node-pool": "gpu-pool"
                     },
                     "advancedInstanceConfig": "{}",
-                    "flags": {}
+                    "flags": {
+                      "replacement_threshold": "2m"
+                    }
                   }
                 ],
                 "zones": [
                   "eastus-1"
                 ],
                 "advancedInstanceConfig": "{}",
-                "flags": {}
+                "flags": {
+                  "idle_termination_seconds": 60,
+                  "allow-cross-zone-autoscaling": true
+                }
               }
             ]
           },
@@ -201,7 +219,9 @@
                     "gpu": 0,
                     "memory": 32,
                     "objectStoreMemory": 8,
-                    "customResources": {}
+                    "customResources": {
+                      "special_hardware": 0.5
+                    }
                   },
                   "requiredResources": {
                     "cpu": 8,
@@ -218,7 +238,9 @@
                     "node-pool": "default"
                   },
                   "advancedInstanceConfig": "{}",
-                  "flags": {}
+                  "flags": {
+                    "replacement_threshold": "15m"
+                  }
                 },
                 "workerNodes": [
                   {
@@ -249,14 +271,19 @@
                       "node-pool": "gpu-pool"
                     },
                     "advancedInstanceConfig": "{}",
-                    "flags": {}
+                    "flags": {
+                      "replacement_threshold": "2m"
+                    }
                   }
                 ],
                 "zones": [
                   "eastus-1"
                 ],
                 "advancedInstanceConfig": "{}",
-                "flags": {}
+                "flags": {
+                  "idle_termination_seconds": 60,
+                  "allow-cross-zone-autoscaling": true
+                }
               }
             ]
           },

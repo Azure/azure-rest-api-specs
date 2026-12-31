@@ -76,10 +76,9 @@ model ServiceDeploymentConfig {
   /** The container image reference to use for the service, such as registry/repository:tag or registry/repository\@sha256:digest. */
   imageUri?: string;
 
-  /** List of Ray Serve applications to run. At least one application must be specified. Each application must include an 'importPath'. See https://docs.ray.io/en/latest/serve/production-guide/config.html for the Ray Serve config format. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "Ray serve config format"
+  /** List of Ray Serve applications to run. At least one application must be specified. Each application must include an 'import_path'. Application fields use the Ray Serve config format as-is (snake_case). See https://docs.ray.io/en/latest/serve/production-guide/config.html for the Ray Serve config format. */
   @identifiers(#[])
-  applications?: {}[];
+  applications?: RayServeApplication[];
 
   /** The deployment rollout strategy. Defaults to Rollout. */
   rolloutStrategy?: RolloutStrategy;
@@ -106,20 +105,20 @@ model ServiceDeploymentConfig {
   trafficPercent?: int32;
 
   /** HTTP protocol configuration. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "Existing use case"
-  httpConfig?: {};
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "HTTP options pass through Ray configuration (Dict[str, Any]); keep values open without inventing ARM inner-key translations: https://docs.anyscale.com/reference/sdk/service"
+  httpConfig?: Record<unknown>;
 
   /** gRPC protocol configuration. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "Existing use case"
-  grpcConfig?: {};
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "gRPC options pass through Ray configuration (Dict[str, Any]); keep values open without inventing ARM inner-key translations: https://docs.anyscale.com/reference/sdk/service"
+  grpcConfig?: Record<unknown>;
 
   /** Auto-termination timeout in seconds. The service will be unconditionally terminated after this period. Setting to 0 disables auto-termination (default). */
   @minValue(0)
   maxUptimeTimeoutSec?: int32;
 
   /** Environment variables to set on the service cluster. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "Intended to be key value pairs."
-  envVars?: {};
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Service environment variable names are user-defined with string values (Dict[str, str]): https://docs.anyscale.com/reference/sdk/service"
+  envVars?: Record<string>;
 
   /** Tracing configuration for distributed tracing. */
   tracingConfig?: TracingConfig;
@@ -211,6 +210,18 @@ union ServiceVersionState {
 
 // ==================== Supporting Models ====================
 
+/** A Ray Serve application configuration. Additional options, including nullable route_prefix, use the Ray Serve config format supported by the cluster's Ray version. */
+model RayServeApplication {
+  /** Import path of the application, such as 'serve_app:app'. Ray Serve requires this field when deploying an application. */
+  @encodedName("application/json", "import_path")
+  importPath?: string;
+
+  /** Application name, unique within the Ray Serve instance. */
+  name?: string;
+
+  ...Record<unknown>;
+}
+
 /** Inline summary of a service version, returned as part of the service response. */
 model ServiceVersionDetail {
   /** The version string identifier. */
@@ -236,9 +247,8 @@ model ServiceVersionDetail {
   computeConfig: ComputeConfigSpecOrReference;
 
   /** List of Ray Serve applications for this version. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "Ray serve config format"
   @identifiers(#[])
-  applications?: {}[];
+  applications?: RayServeApplication[];
 
   /** External storage configuration for Ray GCS head node fault tolerance. If populated, head node fault tolerance will be enabled. */
   rayGcsExternalStorageConfig?: RayGcsExternalStorageConfig;

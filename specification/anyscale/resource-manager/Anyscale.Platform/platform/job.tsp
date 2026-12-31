@@ -89,9 +89,9 @@ model JobConfig {
   pipRequirements?: string[];
 
   /** Environment variables to set. */
-  #suppress "@azure-tools/typespec-azure-resource-manager/no-empty-model" "Intended to be key value pairs."
+  #suppress "@azure-tools/typespec-azure-resource-manager/arm-no-record" "Job environment variable names are user-defined with string values (Dict[str, str]): https://docs.anyscale.com/reference/sdk/job"
   @visibility(Lifecycle.Create, Lifecycle.Update)
-  envVars?: {};
+  envVars?: Record<string>;
 
   /** Maximum number of times the job will be retried before being marked failed. */
   maxRetries?: int32;
