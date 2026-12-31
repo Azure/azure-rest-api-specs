@@ -115,6 +115,11 @@ enum Versions {
    * The 2026-11-01 API version.
    */
   v2026_11_01: "2026-11-01",
+
+  /**
+   * The 2027-01-01 API version.
+   */
+  v2027_01_01: "2027-01-01",
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response" "Back compat: Published provider operations endpoint predates standard OperationListResult response rules."
