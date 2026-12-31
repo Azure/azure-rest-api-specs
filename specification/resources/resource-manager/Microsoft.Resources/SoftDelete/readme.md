@@ -62,9 +62,7 @@ input-file:
 The `PostResponseCodes` LintDiff rule is suppressed below for the three purge
 operations (deleted resource, deleted resource group, and deleted resource
 within a deleted resource group), which model ARM's actual 200/202/204
-behavior in all api-versions. The `ResourceNameRestriction` rule is suppressed
-for the deleteOptions extension resource, whose `resourceName` is the name of
-the target resource owned by another resource provider.
+behavior in all api-versions.
 
 ```yaml
 directive:
@@ -80,12 +78,4 @@ directive:
       implementation; the same contract is applied to all api-versions. LintDiff
       PostResponseCodes only allows {202, 200, default} or {202, 204, default}
       for a long-running POST, so it is suppressed for these operations.
-  - suppress: ResourceNameRestriction
-    from: openapi.json
-    where:
-      - $.paths["/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}/providers/Microsoft.Resources/deleteOptions/default"]
-    reason: >-
-      resourceName is the name of the target resource that the delete options
-      extension resource is attached to. Its naming rules are owned by that
-      resource's provider, so no single pattern applies.
 ```

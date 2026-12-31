@@ -50,6 +50,140 @@
     }
   ],
   "paths": {
+    "/{scope}/providers/Microsoft.Resources/deleteOptions/default": {
+      "get": {
+        "operationId": "DeleteOptions_Get",
+        "tags": [
+          "DeleteOptionsDefinitions"
+        ],
+        "description": "Get delete options of resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The fully qualified Azure Resource manager identifier of the resource.",
+            "required": true,
+            "type": "string",
+            "x-ms-skip-url-encoding": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DeleteOptionsDefinition"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Get delete options": {
+            "$ref": "./examples/GetDeleteOptions.json"
+          }
+        }
+      },
+      "put": {
+        "operationId": "DeleteOptions_Create",
+        "tags": [
+          "DeleteOptionsDefinitions"
+        ],
+        "description": "Create delete options resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The fully qualified Azure Resource manager identifier of the resource.",
+            "required": true,
+            "type": "string",
+            "x-ms-skip-url-encoding": true
+          },
+          {
+            "name": "deleteOptionsDefinition",
+            "in": "body",
+            "description": "The definition to create deleteOptions resource.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DeleteOptionsDefinition"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'DeleteOptionsDefinition' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/DeleteOptionsDefinition"
+            }
+          },
+          "201": {
+            "description": "Resource 'DeleteOptionsDefinition' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/DeleteOptionsDefinition"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "create delete options object": {
+            "$ref": "./examples/CreateOrUpdateDeleteOptions.json"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "DeleteOptions_Delete",
+        "tags": [
+          "DeleteOptionsDefinitions"
+        ],
+        "description": "Delete delete options of resource.",
+        "parameters": [
+          {
+            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The fully qualified Azure Resource manager identifier of the resource.",
+            "required": true,
+            "type": "string",
+            "x-ms-skip-url-encoding": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource deleted successfully."
+          },
+          "204": {
+            "description": "Resource does not exist."
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
+            }
+          }
+        },
+        "x-ms-examples": {
+          "Delete DeleteOptions": {
+            "$ref": "./examples/DeleteDeleteOptions.json"
+          }
+        }
+      }
+    },
     "/providers/Microsoft.Resources/operations": {
       "get": {
         "operationId": "Operations_List",
@@ -122,200 +256,6 @@
         },
         "x-ms-pageable": {
           "nextLinkName": "nextLink"
-        }
-      }
-    },
-    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}/providers/Microsoft.Resources/deleteOptions/default": {
-      "get": {
-        "operationId": "DeleteOptions_Get",
-        "tags": [
-          "DeleteOptionsDefinitions"
-        ],
-        "description": "Get delete options of resource.",
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
-          },
-          {
-            "name": "resourceProviderNamespace",
-            "in": "path",
-            "description": "The provider namespace.",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "resourceType",
-            "in": "path",
-            "description": "The resource type name. For example the type name of a web app is 'sites' (from Microsoft.Web/sites).",
-            "required": true,
-            "type": "string",
-            "x-ms-skip-url-encoding": true
-          },
-          {
-            "name": "resourceName",
-            "in": "path",
-            "description": "The name of the resource.",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Azure operation completed successfully.",
-            "schema": {
-              "$ref": "#/definitions/DeleteOptionsDefinition"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Get delete options": {
-            "$ref": "./examples/GetDeleteOptions.json"
-          }
-        }
-      },
-      "put": {
-        "operationId": "DeleteOptions_Create",
-        "tags": [
-          "DeleteOptionsDefinitions"
-        ],
-        "description": "Create delete options resource.",
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
-          },
-          {
-            "name": "resourceProviderNamespace",
-            "in": "path",
-            "description": "The provider namespace.",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "resourceType",
-            "in": "path",
-            "description": "The resource type name. For example the type name of a web app is 'sites' (from Microsoft.Web/sites).",
-            "required": true,
-            "type": "string",
-            "x-ms-skip-url-encoding": true
-          },
-          {
-            "name": "resourceName",
-            "in": "path",
-            "description": "The name of the resource.",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "deleteOptionsDefinition",
-            "in": "body",
-            "description": "The definition to create deleteOptions resource.",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/DeleteOptionsDefinition"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Resource 'DeleteOptionsDefinition' update operation succeeded",
-            "schema": {
-              "$ref": "#/definitions/DeleteOptionsDefinition"
-            }
-          },
-          "201": {
-            "description": "Resource 'DeleteOptionsDefinition' create operation succeeded",
-            "schema": {
-              "$ref": "#/definitions/DeleteOptionsDefinition"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "create delete options object": {
-            "$ref": "./examples/CreateOrUpdateDeleteOptions.json"
-          }
-        }
-      },
-      "delete": {
-        "operationId": "DeleteOptions_Delete",
-        "tags": [
-          "DeleteOptionsDefinitions"
-        ],
-        "description": "Delete delete options of resource.",
-        "parameters": [
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ApiVersionParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/SubscriptionIdParameter"
-          },
-          {
-            "$ref": "../../../../../../common-types/resource-management/v5/types.json#/parameters/ResourceGroupNameParameter"
-          },
-          {
-            "name": "resourceProviderNamespace",
-            "in": "path",
-            "description": "The provider namespace.",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "resourceType",
-            "in": "path",
-            "description": "The resource type name. For example the type name of a web app is 'sites' (from Microsoft.Web/sites).",
-            "required": true,
-            "type": "string",
-            "x-ms-skip-url-encoding": true
-          },
-          {
-            "name": "resourceName",
-            "in": "path",
-            "description": "The name of the resource.",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Resource deleted successfully."
-          },
-          "204": {
-            "description": "Resource does not exist."
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "../../../../../../common-types/resource-management/v5/types.json#/definitions/ErrorResponse"
-            }
-          }
-        },
-        "x-ms-examples": {
-          "Delete DeleteOptions": {
-            "$ref": "./examples/DeleteDeleteOptions.json"
-          }
         }
       }
     },

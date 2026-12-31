@@ -1,3 +1,4 @@
+import "./main.tsp";
 import "@azure-tools/typespec-client-generator-core";
 
 using Azure.ClientGenerator.Core;
@@ -43,6 +44,16 @@ using Microsoft.Resources;
 @@clientName(DeletedResourcesDefinition, "DeletedResource", "csharp");
 @@clientName(DeletedResourcesProperties, "DeletedResourceProperties", "csharp");
 @@clientName(DeleteOptionsDefinition, "DeleteOptions", "csharp");
+@@clientName(
+  DeletedResourcesProperties.purgeTime,
+  "scheduledPurgeOn",
+  "csharp"
+);
+@@clientName(
+  DeletedResourceGroupProperties.purgeTime,
+  "scheduledPurgeOn",
+  "csharp"
+);
 @@alternateType(
   DeletedResourcesProperties.originalResourceId,
   Azure.Core.armResourceIdentifier,

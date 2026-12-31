@@ -32,28 +32,7 @@ interface DeleteOptionsOps
   extends Azure.ResourceManager.Legacy.ExtensionOperations<
       {
         ...ApiVersionParameter,
-        ...SubscriptionIdParameter,
-        ...ResourceGroupParameter,
-
-        /**
-         * The provider namespace.
-         */
-        @path
-        @segment("providers")
-        @key
-        resourceProviderNamespace: string,
-
-        /**
-         * The resource type name. For example the type name of a web app is 'sites' (from Microsoft.Web/sites).
-         */
-        @path(#{ allowReserved: true }) @key resourceType: string,
-
-        /**
-         * The name of the resource.
-         */
-        @path
-        @key
-        resourceName: string,
+        ...Extension.ScopeParameter,
       },
       {},
       {
