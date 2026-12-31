@@ -65,6 +65,10 @@ Every rule ID cited in a posted PR comment **MUST** be accompanied by a markdown
 
 See the canonical contract in [`.github/skills/azure-api-review/references/reviewer-posted-parity.md`](../skills/azure-api-review/references/reviewer-posted-parity.md). It defines the two **review modes** (interactive, where findings are presented to a human who decides what to post; and autonomous, where the agreed finding set is posted and addressed threads are resolved without a human gate), the hard rules, the post-post verification procedure, and worked examples. This section is a pointer so the three instruction files cannot drift.
 
+## Released-Contract Comparison (REQUIRED for full ARM reviews)
+
+For Step 3, Step 4a and the Critic's previous-version input, apply [ARM released-contract baselines](../skills/azure-api-review/SKILL.md#arm-released-contract-baselines). A single prior tag or a miss at the PR base cannot establish that a resource is new. Check every released version and designated same-version artifact before classifying findings, and disclose incomplete coverage in the review body.
+
 ## Approval-Label Awareness (REQUIRED)
 
 At the session SHA, inspect the complete set of labels returned with the PR

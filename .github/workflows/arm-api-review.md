@@ -373,6 +373,8 @@ permissions:
   # centralized Copilot billing on the org; see the gh-aw billing reference.)
   copilot-requests: write
   pull-requests: read
+env:
+  ARM_REVIEW_RELEASE_BRANCHES: ${{ vars.ARM_REVIEW_RELEASE_BRANCHES }}
 # The agent reads PR files through the GitHub MCP toolsets, never from disk, so
 # no checkout is needed, and pull_request_target must NOT check out untrusted
 # fork head code (the classic "pwn request" vector). gh-aw still sparse-checks-
@@ -598,6 +600,7 @@ reconciliation throughout.
 - **Authoritative workflow attempt:** `${{ needs.pre_activation.outputs.run_attempt }}`
 - **Authoritative target pull request:** `#${{ needs.pre_activation.outputs.target_pr_number }}`
 - **Authoritative target head SHA:** `${{ needs.pre_activation.outputs.target_head_sha }}`
+- **Designated release branches:** `${{ env.ARM_REVIEW_RELEASE_BRANCHES }}`
 
 The target above was parsed, validated as a pull request, and canonicalized via
 the GitHub Pull Requests API before agent execution. Use it for every GitHub
@@ -863,11 +866,12 @@ Use `"0"` if the failure occurs before finding reconciliation.
 1. Call `pull_request_read(method: "get")` to fetch PR metadata (title, base,
    head SHA, labels, draft status). Immediately pin both full 40-character
    commit SHAs: `head.sha` as the session SHA and `base.sha` as the
-   previous-version source. Branch names are mutable and are not valid
+   base inventory source. Branch names are mutable and are not valid
    substitutes. If either SHA is missing or malformed, call
    `report_incomplete` and stop. Use the head SHA for every changed-file fetch
-   and the base SHA for every previous-version fetch. Retain the approval-label
-   inventory captured during Trigger Validation.
+   and the base SHA for every PR-base fetch. Pin additional release sources
+   separately in Step 3. Retain the approval-label inventory captured during
+   Trigger Validation.
 2. Call `pull_request_read(method: "get_files")` to list changed files.
 3. Filter to `specification/**` files only. If none remain (e.g., all changes
    are outside the spec folder), call `noop` and stop.
@@ -905,11 +909,31 @@ Load instruction files lazily based on the file types found in Step 1:
 
 ### Step 3: Breaking Change Comparison (full review only)
 
-Compare modified specs against the previous API version:
+For each affected ARM resource type, apply the shared
+[ARM released-contract baselines](../skills/azure-api-review/SKILL.md#arm-released-contract-baselines)
+to the pinned head:
 
-- For OpenAPI JSON: locate the prior version folder via `readme.md` tag list;
-  diff schemas using the base SHA from Step 1.
-- For TypeSpec: inspect the `Versions` enum for prior versions; review
+- Enumerate all released stable and preview versions from every applicable
+  `readme.md` tag and `input-file` at the Step 1 base SHA. Include the target
+  version if already present. Do not stop at the latest tag or a missing resource.
+- The Run Context list is a comma-separated list of exact branch names in
+  this repository only (empty means no additional sources). Never derive it
+  from the PR. Resolve each designated `refs/heads/<branch>` once with
+  `get_commit` and use only its full 40-character SHA with `get_file_contents`.
+  Check each release inventory and same-version directory even if the PR base
+  has no matching service. Do not probe other repositories or request more access.
+- Compare each released contract independently; retain affected versions and
+  source paths and distinguish same-version from cross-version approval context
+  when consolidating duplicate findings. If any required source
+  cannot be resolved or read, record it for the Step 6 `baseline incomplete`
+  line, continue with available evidence and record `completeness: incomplete`
+  with `incomplete_reason: required-evidence-unavailable`. Apply the
+  incomplete-review label rules.
+
+For data-plane OpenAPI, retain the prior version from the base `readme.md`
+at the base SHA. For all comparisons:
+
+- For TypeSpec: inspect the `Versions` enum and versioned output; review
   `@added`, `@removed`, `@typeChangedFrom` annotations.
 - Flag: removed properties, removed operations, type changes, narrowed enums,
   optional-to-required transitions, renamed paths.
@@ -929,7 +953,7 @@ Compare modified specs against the previous API version:
 For every full-review PR touching `.tsp` or resource-manager `.json`, apply
 [`think-in-graphs.md`](../skills/azure-api-review/references/think-in-graphs.md)
 and derive the four canonical graph artifacts: resource, operation,
-sensitive-data-flow, and (when a previous version exists) version-delta. Keep
+sensitive-data-flow, and version-delta for each readable baseline. Keep
 the artifacts in the Critic input; do not add them to the public summary.
 
 - Set Critic Input #9 to `Graphs: true` when the graphs are rendered within the
@@ -960,10 +984,12 @@ Run **three** review passes:
 2. **Semantic pass**: property types, constraints, descriptions, examples.
 3. **Security pass**: authentication, secrets, authorization, x-ms-secret.
 
-Classify every finding as `[NEW]` (introduced in this PR) or `[EXISTING]`
-(also present in the previous version). For a new service with no previous
-version, classify findings as `[NEW]`; otherwise, when uncertain, default to
-`[EXISTING]`.
+For full ARM reviews, classify a finding as `[NEW]` only when absent from
+every Step 3 baseline with complete coverage. Use `[EXISTING]` if present
+in any baseline or, explicitly noting uncertainty, if evidence is missing.
+Do not discard a break against one release because another matches the head.
+For other reviews, retain `[NEW]` for violations introduced in the PR and
+`[EXISTING]` for carried-forward or uncertain findings. Skip Step 3 on the fast path.
 
 ### Step 4.5: Downstream-CI Impact Check
 
@@ -985,7 +1011,7 @@ headers, and generated behavior.
 
 ### Step 5: Cross-File Consistency (full review only)
 
-- Verify no breaking changes between adjacent API versions.
+- Verify breaking-change coverage for every Step 3 baseline, not only adjacent versions.
 - Verify `$ref` paths resolve correctly across changed files.
 - Verify example files match operation signatures.
 - Verify `readme.md` tag configs include new files.
@@ -1083,12 +1109,21 @@ selection. Append every excluded candidate to the reconciliation plan as an
 `OVERFLOW-NOT-POSTED` row with no posting action or existing-item anchor. Keep
 the candidate body outside the agreed posting set, and pass its aggregate count
 and themes for disclosure validation. Pass the PR URL, pinned session SHA,
-agreed posting set, reviewed files, and Input #5 in one of these explicit
-forms: `Previous version: <path> at <full-40-char-base-sha>` or
-`Previous version: None - new service; Base SHA:
-<full-40-char-base-sha>`. The base SHA is required even for a new service. Also
-pass the complete reconciliation plan (including overflow rows), prior failures,
-considered-and-declined candidates, graph status, and iteration number.
+agreed posting set and reviewed files. For full ARM reviews, Input #5 is the
+Step 3 baseline list, not a single path. Include `Base SHA: <full-40-char-base-sha>`,
+the designated branches and one record per source, for example:
+
+```text
+Previous version: <path> at <full-40-char-source-sha>; <repository>:<branch>; <resource type>; <api-version>; <read|absent|unavailable>; <reason if unavailable>
+```
+
+Use `unavailable` for unknown path or SHA values after a failed read or
+resolution. Include the proposed disclosure. Only a verified empty service
+history permits `Previous version: None - new service; Base SHA:
+<full-40-char-base-sha>`. For other reviews retain the protocol's single-source
+Input #5 with the base SHA. Also pass the complete reconciliation plan
+(including overflow rows), prior failures, considered-and-declined candidates,
+graph status, and iteration number.
 
 - Treat an empty response or tool error as a failed dispatch and retry up to
   three total attempts.
@@ -1150,6 +1185,8 @@ Critic verification: <verification-status> (N iteration(s), <outcome>).
 <critic-unavailable caution block -- include ONLY when critic-mode is unavailable; omit entirely otherwise>
 
 <scoped-review disclosure line -- include when a scoped review ran OR the file list was truncated; omit this line entirely otherwise>
+
+<baseline incomplete: unread source(s) and reason -- include only for missing Step 3 evidence>
 
 Approval labels observed: `<exact-label-1>`, `<exact-label-2>`.
 
@@ -1279,7 +1316,7 @@ Critic and follow this template):
 ```text
 **[NEW] 🔴 Blocking** **[[RULE-ID](https://github.com/Azure/azure-rest-api-specs/blob/main/.github/<instruction-or-skill-path>#<anchor>)]** `path/to/file.json` - line N - Description of the violation.
 
-**Classification reasoning:** Introduced in this PR because <evidence from the pinned base SHA>.
+**Classification reasoning:** <why NEW or EXISTING, citing the relevant pinned baselines and any uncertainty>.
 
 **Approval context:** <for breaking-change and suppression findings only: name the matching approval label, or state that no label in the applicable family was observed>. If this finding is already covered by an approval, ensure the appropriate label is applied and resolve this conversation; otherwise obtain approval or address the finding.
 
@@ -1522,6 +1559,7 @@ the literal lead-in.
 The review-body block order is fixed and must be emitted exactly as: the
 "Reviewed PR" line, the "Critic verification" line, the Critic-unavailable
 caution block when applicable, the scoped-review disclosure when applicable,
+the `baseline incomplete:` line when applicable,
 "Approval labels observed", the overflow disclosure when applicable, the counts
 table, the one-sentence summary, then findings on unchanged files when
 applicable. Placing the scope disclosure after the approval labels or after the
@@ -1538,8 +1576,10 @@ _posted-by: arm-api-reviewer-agent | rule: summary | category: summary | severit
 
 <!-- markdownlint-enable MD013 -->
 
-If no reviewable issues were found, submit the same review body with `No issues
-found.` rather than calling `noop` or posting a top-level comment. This confirms
+If baseline coverage is incomplete and no findings remain, summarize with
+`No issues found in the readable contracts.` Never omit the disclosure.
+Otherwise, if no reviewable issues were found, submit the same review body with
+`No issues found.` rather than calling `noop` or posting a top-level comment. This confirms
 the review ran and found the PR compliant without creating redundant timeline
 noise.
 
@@ -1557,8 +1597,8 @@ Call `record_arm_semantic_review` exactly once after queuing the review body:
   `SKIP-COVERED`; do not count fixed, verified addressed exceptions, Critic-dropped, or
   overflow-only candidates.
 
-Use `blocking_count: "0"` after a clean re-review. Do not claim `full` or
-`complete` when any required evidence was unavailable. `complete` requires
+Use `blocking_count: "0"` after a clean re-review. Missing required evidence
+prevents `complete` regardless of file scope. `complete` requires
 `incomplete_reason: none`; `incomplete` requires a reason other than `none`.
 Trusted workflow artifacts attach the pull request, head SHA, and run attempt;
 never reproduce those correlation values in this model-generated result. The
@@ -1633,10 +1673,20 @@ to reopen their repository paths from the checkout-free workspace.
 
 {{#runtime-import .github/agents/protocols/arm-api-review-critic-inputs.template.md}}
 
+For full ARM reviews, accept Input #5 as a list of previous-version records.
+Require the PR base SHA separately. Independently check all applicable base
+`readme.md` inputs and designated release inventories, including same-version
+artifacts, at their respective pinned SHAs. Verify each claimed delta against
+the affected releases, not just the latest. Reject a new-service sentinel or
+`[NEW]` classification without complete evidence of absence. An unreadable
+source requires a `baseline incomplete:` disclosure and incomplete result;
+do not certify missing comparisons or reject breaks proven by readable sources.
+
 Use only read-only tools. Return the verdict format required by the protocol.
 If any required instruction file, input, or evidence is unavailable, return an
-explicit failure verdict. Never claim that the review was Critic-verified
-without completing the independent checks.
+explicit failure verdict for the affected checks.
+Never claim that the review was Critic-verified without completing the
+independent checks.
 
 ## end agent: `arm-api-review-critic-runtime`
 

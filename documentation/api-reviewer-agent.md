@@ -292,7 +292,7 @@ For a local review, the agent:
    requested path. Uncommitted files are included.
 3. Runs the full applicable OpenAPI, ARM, TypeSpec, example, suppression, graph,
    and downstream-CI checks.
-4. Locates the nearest applicable previous API version and performs the same
+4. Finds the released contracts at the recorded Git `HEAD` and performs the same
    breaking-change and `[NEW]`/`[EXISTING]` analysis used for PR reviews.
 5. Invokes the ARM API Review Critic to independently re-read the same local
    snapshot before presenting findings.
@@ -335,7 +335,7 @@ For a PR review, the agent will:
 1. Fetch the PR metadata and changed files from GitHub.
 2. **Choose a review track** based on the changed files (see [Review Tracks](#review-tracks) below).
 3. Load the applicable rule sets (OpenAPI, ARM, TypeSpec).
-4. Compare against the previous API version to detect breaking changes (full-review track only).
+4. Compare each affected ARM resource type against its [released contracts](#released-contracts) (full-review track only).
 5. **Run a downstream-CI impact check** on any finding whose proposed fix
    would add or tighten a type, format, decorator, `x-ms-*` extension, or
    schema constraint. If the fix would trigger a required LintDiff rule
@@ -348,6 +348,27 @@ For a PR review, the agent will:
    classification before anything is shown to you. This happens silently on the happy path; you only see
    critic activity when a finding was downgraded, reclassified, dropped, or the critic could not run.
 7. Produce a structured report with every violation tagged as **[NEW]** (introduced in this PR) or **[EXISTING]** (pre-existing).
+
+### Released contracts
+
+The reviewer checks every released stable and preview version listed in the
+base `readme.md`, including an already published copy of the PR's API version.
+It also checks designated release branches, even if the base has no definition
+of the resource. A requirement carried over from the latest release can still
+break clients of an older one.
+
+- **Interactive PR review:** name any additional release branches in your
+  request, for example, `Review PR 12345 with release-widgets as a released baseline`.
+- **Automated review:** maintainers can set the `ARM_REVIEW_RELEASE_BRANCHES`
+  Actions repository variable to a comma-separated list of exact branch names
+  in that repository. If unset, only the PR base is checked. A `release-*`
+  name alone does not prove that a contract shipped.
+
+Each branch is pinned to a commit for the review. The public workflow does not
+search private repositories. If a designated source cannot be read, the
+`baseline incomplete:` line identifies the gap. The reviewer still reports
+verified breaks but does not infer that the resource or finding is new.
+The automated review records an incomplete result and leaves ARM labels unchanged.
 
 ### When the session is invalidated mid-review
 
@@ -417,7 +438,7 @@ The report is organized by severity and origin:
 | **Warnings - New**             | Non-blocking issues introduced in this PR. Should be fixed.                                              |
 | **Warnings - Existing**        | Pre-existing non-blocking issues. Consider fixing.                                                       |
 | **Suggestions**                | Optional improvements.                                                                                   |
-| **Breaking Change Analysis**   | Summary of breaking changes vs. the previous API version.                                                |
+| **Breaking Change Analysis**   | Breaking changes and the released versions affected, with any missing baseline disclosed.                |
 
 Each finding includes:
 

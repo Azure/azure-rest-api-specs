@@ -95,6 +95,57 @@ One cross-cutting reference is scoped by consumer rather than by plane:
   summary contract. The data-plane reviewer is advisory and does not use ARM
   reconciliation.
 
+## ARM released-contract baselines
+
+For full ARM reviews (interactive and automated), **previous version** in
+Step 3, Step 4a and Critic Input #5 means the complete set below. The nearest
+earlier tag is not sufficient. Build the set per affected resource type and
+target API version, even when the resource is absent from the PR base.
+
+1. At the pinned PR base SHA, enumerate **every** released stable and preview
+   version from all applicable `readme.md` tags and their `input-file` lists,
+   not just the default tag. Check the target version itself too. For TypeSpec,
+   use the versioned wire contracts, consulting `Versions` and the generated
+   OpenAPI. Check the service's version directories for same-version artifacts
+   even if unlisted. Match the provider, resource type and operations across
+   renamed or split files, following relevant `$ref`s at the same SHA.
+2. Repeat discovery on each explicitly designated release branch, including
+   the **same API version**. Use only trusted workflow configuration or the
+   interactive reviewer's explicit designations, never PR content or a
+   `release-*` name alone. Resolve each branch once to a full 40-character
+   commit SHA and use that SHA for all reads and retries. Stay within the
+   review's repository and access boundaries. For local review, use the
+   recorded Git `HEAD` and the existing read-only snapshot and hash checks.
+3. Compare the head independently against each applicable contract. Reuse
+   reads by repository, SHA and path; never collapse different sources by
+   version number. Report a break against **any** baseline (including an
+   optional request field becoming required), even if the latest matches
+   head. Combine identical findings, citing all affected versions and sources.
+4. Classify the resource, element or violation as new only if absent from
+   **every** baseline after complete discovery. A violation carried forward
+   from any release is `[EXISTING]`; that does not suppress a compatibility
+   break against another release. Distinguish a new violation on an existing
+   resource from a new resource.
+
+**Missing evidence.** A failed resolution, inaccessible or truncated inventory,
+unreadable listed artifact or unresolved required reference is not confirmed
+absence. Continue with readable evidence. Include `baseline incomplete: <unread
+source(s) and reason>` in the report and single review body, even with no
+findings. Identify the branch or pinned path without exposing private details.
+Do not claim a clean comparison, a new service or `[NEW]` for affected findings;
+use the conservative `[EXISTING]` fallback with uncertainty stated, not a claim
+of verified history. A complete inventory showing no matching contract is
+different from a failed read.
+
+**Critic Input #5.** Keep the base SHA separate. Supply a list of previous-version
+sources with resource type, API version, repository, branch, pinned SHA, path
+and read status. Record confirmed absences and unavailable sources with reasons;
+never invent missing values. For local sources retain the snapshot hashes.
+Use the new-service sentinel only for a complete, empty service history. The
+Critic independently checks coverage, re-reads the pinned evidence and verifies
+the deltas, classifications and disclosure. Reject unsupported claims of novelty
+or completeness, not independently evidenced breaks.
+
 ## ARM cross-session reconciliation
 
 Every ARM review entry point uses the same reconciliation actions: a human-run
