@@ -62,7 +62,7 @@ interface GroupQuotaSubscriptionIdsOps
       {
         ...SubscriptionIdParameter,
       },
-      ResourceName = "ManagementGroupGroupQuotaSubscriptionId"
+      ResourceName = "GroupQuotaSubscription"
     > {}
 
 @armResourceOperations
@@ -72,7 +72,8 @@ interface GroupQuotaSubscriptionIds {
    */
   get is Extension.Read<
     Extension.ManagementGroup<"managementGroupId">,
-    GroupQuotaSubscriptionId
+    GroupQuotaSubscriptionId,
+    OverrideResourceName = "GroupQuotaSubscription"
   >;
 
   /**
@@ -116,7 +117,8 @@ interface GroupQuotaSubscriptionIds {
     Response =
       | ArmDeleteAcceptedLroResponse<LroHeaders = ArmCombinedLroHeaders &
           Azure.Core.Foundations.RetryAfterHeader>
-      | ArmDeletedNoContentResponse
+      | ArmDeletedNoContentResponse,
+    OverrideResourceName = "GroupQuotaSubscription"
   >;
 
   /**
@@ -125,7 +127,8 @@ interface GroupQuotaSubscriptionIds {
   list is Extension.ListByTarget<
     Extension.ManagementGroup<"managementGroupId">,
     GroupQuotaSubscriptionId,
-    Response = ArmResponse<GroupQuotaSubscriptionIdList>
+    Response = ArmResponse<GroupQuotaSubscriptionIdList>,
+    OverrideResourceName = "GroupQuotaSubscription"
   >;
 }
 
