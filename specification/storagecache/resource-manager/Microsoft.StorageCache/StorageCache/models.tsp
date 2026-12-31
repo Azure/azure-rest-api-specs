@@ -191,6 +191,12 @@ union AmlFilesystemHealthStateType {
    */
   #suppress "@azure-tools/typespec-azure-core/documentation-required" "FIXME: Replace this name-only description with meaningful documentation."
   Expanding: "Expanding",
+
+  /**
+   * The AML file system is reserving capacity.
+   */
+  @added(Versions.v2027_01_01)
+  ReservingCapacity: "ReservingCapacity",
 }
 
 /**
@@ -1667,6 +1673,20 @@ model AmlFilesystemPropertiesMaintenanceWindow {
 }
 
 /**
+ * Controls whether file and directory renames and deletes in Lustre are propagated to the container during HSM export.
+ */
+@added(Versions.v2027_01_01)
+union AmlFilesystemExportAdditionalProperties {
+  string,
+
+  /** Do not propagate file and directory renames or deletes from Lustre to the container. */
+  None: "None",
+
+  /** Propagate file and directory renames and deletes from Lustre to the container. */
+  RenameDelete: "RenameDelete",
+}
+
+/**
  * Hydration and archive settings and status
  */
 model AmlFilesystemPropertiesHsm {
@@ -1696,6 +1716,12 @@ model AmlFilesystemHsmSettings {
    * Resource ID of storage container used for logging events and errors.  Must be a separate container in the same storage account as the hydration and archive container. The resource provider must have permission to create SAS tokens on the storage account.
    */
   loggingContainer: string;
+
+  /**
+   * Controls whether file and directory renames and deletes in Lustre are propagated to the container during HSM export.
+   */
+  @added(Versions.v2027_01_01)
+  exportAdditionalProperties?: AmlFilesystemExportAdditionalProperties;
 
   /**
    * Only blobs in the non-logging container that start with this path/prefix get imported into the cluster namespace. This is only used during initial creation of the AML file system. It automatically creates an import job resource that can be deleted.
@@ -1875,6 +1901,26 @@ model AmlFilesystemUpdateProperties {
    * Specifies root squash settings of the AML file system.
    */
   rootSquashSettings?: AmlFilesystemRootSquashSettings;
+
+  /**
+   * Hydration and archive settings to update.
+   */
+  @added(Versions.v2027_01_01)
+  hsm?: AmlFilesystemUpdatePropertiesHsm;
+}
+
+/** Hydration and archive settings to update. */
+@added(Versions.v2027_01_01)
+model AmlFilesystemUpdatePropertiesHsm {
+  /** HSM settings to update. */
+  settings?: AmlFilesystemUpdateHsmSettings;
+}
+
+/** Writable HSM settings for an AML file system update. */
+@added(Versions.v2027_01_01)
+model AmlFilesystemUpdateHsmSettings {
+  /** Controls whether file and directory renames and deletes in Lustre are propagated to the container during HSM export. */
+  exportAdditionalProperties?: AmlFilesystemExportAdditionalProperties;
 }
 
 /**
