@@ -18,6 +18,8 @@ options:
     arm-types-dir: "{project-root}/../../../../common-types/resource-management"
     examples-dir: "{project-root}/examples"
   "@azure-typespec/http-client-csharp-mgmt":
+    # Temporary release-plan 36266 pin; remove after the SDK repins to merged main.
+    api-version: "2026-06-01-preview"
     namespace: "Azure.ResourceManager.Migrate.Waves"
     emitter-output-dir: "{output-dir}/{service-dir}/{namespace}"
   "@azure-tools/typespec-python":
