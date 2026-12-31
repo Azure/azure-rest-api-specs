@@ -1,4 +1,10 @@
 suppressions:
+  azure-sdk-for-java:
+    - package: azure-resourcemanager-compute
+      breaking-changes:
+        - "`models.StorageProfile`: `alignRegionalDisksToVMZone()` was removed"
+        - "`models.StorageProfile`: `withAlignRegionalDisksToVMZone(java.lang.Boolean)` was removed"
+        - "`models.ZonePlacementPolicyType`: `ANY` was removed"
   azure-sdk-for-python:
     - package: azure-mgmt-compute
       breaking-changes:
