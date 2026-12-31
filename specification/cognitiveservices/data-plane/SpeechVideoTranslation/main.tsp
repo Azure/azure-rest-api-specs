@@ -201,7 +201,7 @@ model TranslationInput {
   @doc("Number of speakers in the video, if not provided, it will be auto-detected from the video file.")
   speakerCount?: int32;
 
-  @doc("Indicate whether to enable lip sync, if not provided, the default value is false to disable the lip sync.")
+  @doc("Deprecated. Video translation no longer supports lip sync. Omit this property or set it to false. Setting it to true returns HTTP 400 Bad Request.")
   @added(ApiVersions.v2025_05_20)
   enableLipSync?: boolean;
 
