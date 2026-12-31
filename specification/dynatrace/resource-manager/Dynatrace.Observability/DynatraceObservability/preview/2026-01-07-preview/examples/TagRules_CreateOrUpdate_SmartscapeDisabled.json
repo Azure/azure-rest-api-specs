@@ -1,0 +1,70 @@
+{
+  "parameters": {
+    "api-version": "2026-01-07-preview",
+    "monitorName": "myMonitor",
+    "resource": {
+      "properties": {
+        "logRules": {
+          "sendActivityLogs": "Enabled",
+          "sendSubscriptionLogs": "Disabled",
+          "filteringTags": []
+        },
+        "metricRules": {
+          "sendingMetrics": "Disabled",
+          "filteringTags": []
+        },
+        "smartscape": "Disabled"
+      }
+    },
+    "resourceGroupName": "myResourceGroup",
+    "ruleSetName": "default",
+    "subscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "name": "default",
+        "type": "Dynatrace.Observability/monitors/tagRules",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor/tagRules/default",
+        "properties": {
+          "logRules": {
+            "sendActivityLogs": "Enabled",
+            "sendSubscriptionLogs": "Disabled",
+            "filteringTags": []
+          },
+          "metricRules": {
+            "sendingMetrics": "Disabled",
+            "filteringTags": []
+          },
+          "smartscape": "Disabled",
+          "provisioningState": "Accepted"
+        }
+      }
+    },
+    "201": {
+      "body": {
+        "name": "default",
+        "type": "Dynatrace.Observability/monitors/tagRules",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Dynatrace.Observability/monitors/myMonitor/tagRules/default",
+        "properties": {
+          "logRules": {
+            "sendActivityLogs": "Enabled",
+            "sendSubscriptionLogs": "Disabled",
+            "filteringTags": []
+          },
+          "metricRules": {
+            "sendingMetrics": "Disabled",
+            "filteringTags": []
+          },
+          "smartscape": "Disabled",
+          "provisioningState": "Accepted"
+        }
+      },
+      "headers": {
+        "Azure-AsyncOperation": "https://foo.com/operationstatus"
+      }
+    }
+  },
+  "operationId": "TagRules_CreateOrUpdate",
+  "title": "TagRules_CreateOrUpdate_SmartscapeDisabled"
+}

@@ -5,11 +5,13 @@ import "@typespec/rest";
 import "./models.tsp";
 import "@azure-tools/typespec-azure-resource-manager";
 import "@typespec/openapi";
+import "@typespec/versioning";
 
 using TypeSpec.Rest;
 using TypeSpec.Http;
 using Azure.ResourceManager;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Dynatrace.Observability;
 
@@ -18,6 +20,7 @@ interface MonitorsOperationGroup {
   /**
    * Get the total number of connected resources for the given marketplace subscription Id
    */
+  @added(Versions.v2023_09_20_preview)
   @autoRoute
   getAllConnectedResourcesCount is ArmProviderActionSync<
     Request = MarketplaceSubscriptionIdRequest,
@@ -29,6 +32,7 @@ interface MonitorsOperationGroup {
    * Get Marketplace SaaS resource details
    */
   #suppress "@azure-tools/typespec-azure-core/casing-style" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+  @added(Versions.v2023_03_01_preview)
   @autoRoute
   getMarketplaceSaaSResourceDetails is ArmProviderActionSync<
     Request = MarketplaceSaaSResourceDetailsRequest,
@@ -38,7 +42,25 @@ interface MonitorsOperationGroup {
   >;
 }
 
+#suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+#suppress "@azure-tools/typespec-azure-core/casing-style" "SaaS is the standard abbreviation for Software as a Service"
+interface SaaSOperationGroup {
+  /**
+   * Activate the marketplace SaaS resource
+   */
+  @added(Dynatrace.Observability.Versions.v2026_01_07_preview)
+  @autoRoute
+  @action("activateSaaS")
+  activateSaaS is ArmProviderActionSync<
+    Request = ActivateSaaSParameterRequest,
+    Response = SaaSResourceDetailsResponse,
+    Scope = SubscriptionActionScope,
+    Parameters = {}
+  >;
+}
+
 #suppress "@azure-tools/typespec-azure-resource-manager/arm-resource-interface-requires-decorator" "FixME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2023_09_20_preview)
 interface CreationSupportedOperationGroup {
   /**
    * Informs if the current subscription is being already monitored for selected Dynatrace environment.
@@ -77,3 +99,12 @@ interface CreationSupportedOperationGroup {
     }
   >;
 }
+
+@@returnTypeChangedFrom(
+  MonitorsOperationGroup.getMarketplaceSaaSResourceDetails,
+  Versions.v2024_04_24_preview,
+
+    | ArmResponse<MarketplaceSaaSResourceDetailsResponse>
+    | NotFoundNoBody
+    | ErrorResponse
+);

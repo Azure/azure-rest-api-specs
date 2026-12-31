@@ -4,16 +4,19 @@ import "@typespec/openapi";
 import "@typespec/rest";
 import "./models.tsp";
 import "./MonitorResource.tsp";
+import "@typespec/versioning";
 
 using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Dynatrace.Observability;
 /**
  * The request to update subscriptions needed to be monitored by the Dynatrace monitor resource.
  */
+@added(Versions.v2023_09_20_preview)
 @singleton("default")
 @parentResource(MonitorResource)
 model MonitoredSubscriptionProperties
@@ -26,6 +29,7 @@ model MonitoredSubscriptionProperties
   >;
 }
 
+@added(Versions.v2023_09_20_preview)
 @armResourceOperations
 interface MonitoredSubscriptions {
   /**
@@ -36,7 +40,7 @@ interface MonitoredSubscriptions {
   /**
    * Add the subscriptions that should be monitored by the Dynatrace monitor resource.
    */
-  createOrUpdate is Legacy.CreateOrReplaceAsync<
+  createOrUpdate is Azure.ResourceManager.Legacy.CreateOrReplaceAsync<
     MonitoredSubscriptionProperties,
     LroHeaders = ArmLroLocationHeader<FinalResult = MonitoredSubscriptionProperties> &
       Azure.Core.Foundations.RetryAfterHeader,

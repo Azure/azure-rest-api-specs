@@ -4,16 +4,19 @@ import "@typespec/openapi";
 import "@typespec/rest";
 import "./models.tsp";
 import "./MonitorResource.tsp";
+import "@typespec/versioning";
 
 using TypeSpec.Rest;
 using Azure.ResourceManager;
 using TypeSpec.Http;
 using TypeSpec.OpenAPI;
+using TypeSpec.Versioning;
 
 namespace Dynatrace.Observability;
 /**
  * Single sign-on configurations for a given monitor resource.
  */
+@added(Versions.v2022_10_01_preview)
 @parentResource(MonitorResource)
 model DynatraceSingleSignOnResource is Azure.ResourceManager.ProxyResource<
   DynatraceSingleSignOnProperties,
@@ -28,6 +31,7 @@ model DynatraceSingleSignOnResource is Azure.ResourceManager.ProxyResource<
 }
 
 #suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "FIXME: Update justification, follow aka.ms/tsp/conversion-fix for details"
+@added(Versions.v2022_10_01_preview)
 @armResourceOperations
 interface DynatraceSingleSignOnResources {
   /**
