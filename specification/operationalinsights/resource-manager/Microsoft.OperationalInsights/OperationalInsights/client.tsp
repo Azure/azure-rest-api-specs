@@ -359,6 +359,11 @@ using Microsoft.OperationalInsights;
 @@clientName(SourceEnum, "OperationalInsightsTableCreator", "csharp");
 @@clientName(TableTypeEnum, "OperationalInsightsTableType", "csharp");
 @@clientName(TableSubTypeEnum, "OperationalInsightsTableSubType", "csharp");
+@@clientName(
+  TableProtectionLevelEnum,
+  "OperationalInsightsTableProtectionLevel",
+  "csharp"
+);
 @@clientName(Tag, "OperationalInsightsTag", "csharp");
 @@clientName(WorkspaceCapping, "OperationalInsightsWorkspaceCapping", "csharp");
 @@clientName(
@@ -379,6 +384,16 @@ using Microsoft.OperationalInsights;
 @@clientName(
   WorkspaceFeatures,
   "OperationalInsightsWorkspaceFeatures",
+  "csharp"
+);
+@@clientName(
+  WorkspacePurgeLakeDataBody,
+  "OperationalInsightsWorkspacePurgeLakeDataContent",
+  "csharp"
+);
+@@clientName(
+  WorkspacePurgeLakeDataTimeRange,
+  "OperationalInsightsWorkspacePurgeLakeDataTimeRange",
   "csharp"
 );
 @@alternateType(

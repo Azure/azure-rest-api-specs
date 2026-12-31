@@ -34,6 +34,16 @@ namespace Azure.ResourceManager.Models {
 
 @@clientName(HostEndpointSettings, "ProxyAgentHostEndpointSettings", "csharp");
 @@clientName(
+  HostEndpointSettings.inVMAccessControlProfileReferenceId,
+  "InVmAccessControlProfileReferenceId",
+  "csharp"
+);
+@@alternateType(
+  HostEndpointSettings.inVMAccessControlProfileReferenceId,
+  armResourceIdentifier,
+  "csharp"
+);
+@@clientName(
   SfmcOperationStatus,
   "ServiceFabricManagedClusterOperationStatus",
   "csharp"
@@ -41,6 +51,19 @@ namespace Azure.ResourceManager.Models {
 @@clientName(
   FaultSimulationContentWrapper,
   "StartFaultSimulationContent",
+  "csharp"
+);
+@@clientName(
+  ManagedClusters.listFaultSimulation,
+  "GetFaultSimulations",
+  "csharp"
+);
+@@clientName(NodeTypes.listFaultSimulation, "GetFaultSimulations", "csharp");
+@@clientName(FaultSimulation.startTime, "StartedOn", "csharp");
+@@clientName(FaultSimulation.endTime, "EndedOn", "csharp");
+@@clientName(
+  FaultSimulationConstraints.expirationTime,
+  Azure.ClientGenerator.Core.exact("ExpireOn"),
   "csharp"
 );
 @@clientName(SkuProfile, "ServiceFabricManagedNodeTypeSkuProfile", "csharp");
@@ -741,6 +764,7 @@ namespace Azure.ResourceManager.Models {
   "ShouldAddProxyAgentExtension",
   "csharp"
 );
+@@clientName(ProxyAgentSettings.enabled, "IsEnabled", "csharp");
 @@clientName(
   ManagedMaintenanceWindowStatus.get,
   "GetManagedMaintenanceWindowStatus",
