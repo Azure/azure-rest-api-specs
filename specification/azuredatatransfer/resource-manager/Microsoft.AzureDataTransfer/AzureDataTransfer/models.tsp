@@ -362,7 +362,7 @@ union DataClassType {
   /**
    * Represents transactional request/response data types from API endpoints.
    */
-  "API",
+  API: "API",
 
   /**
    * Represents data types that require continuous, real-time streaming replication (e.g., video).
@@ -410,7 +410,7 @@ union DataClass {
   /**
    * (API) Replicates request/response data through SDK-based integrations.
    */
-  "ApiSDK",
+  ApiSDK: "ApiSDK",
 
   /**
    * (Stream) Enables replication of real-time video streaming data.
